@@ -81,4 +81,4 @@ requires = ["poetry-core>=2.0"]
 build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
-dev = ["pytest>=8.0", "ruff>=0.9.9", "readme-standards==0.1.5; python_version >= \"3.11\""]
+dev = ["pytest>=8.0", "ruff>=0.9.9", "readme-standards==0.1.6; python_version >= \"3.11\""]

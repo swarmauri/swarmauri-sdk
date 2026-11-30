@@ -110,5 +110,5 @@ dev = [
     "pytest-timeout>=2.3.1",
     "ruff>=0.9.9",
     "swarmauri_skill_dummy_filesystem",
-    "readme-standards==0.1.5; python_version >= \"3.11\"",
+    "readme-standards==0.1.6; python_version >= \"3.11\"",
 ]
