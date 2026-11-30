@@ -38,12 +38,6 @@ Swarmauri lip-sync video generation. `SyncLabsLipSync` implements the common
 `LipSyncBase` contract and exposes Sync Labs' queued job lifecycle without
 misrepresenting progress events as streamed video.
 
-[![PyPI Downloads](https://static.pepy.tech/badge/swarmauri_video_lipsync_synclabs)](https://pepy.tech/projects/swarmauri_video_lipsync_synclabs)
-[![Hits](https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/50-community/swarmauri_video_lipsync_synclabs.svg)](https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/50-community/swarmauri_video_lipsync_synclabs/)
-[![Python Versions](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue)](https://pypi.org/project/swarmauri_video_lipsync_synclabs/)
-[![License](https://img.shields.io/pypi/l/swarmauri_video_lipsync_synclabs)](https://pypi.org/project/swarmauri_video_lipsync_synclabs/)
-[![PyPI Version](https://img.shields.io/pypi/v/swarmauri_video_lipsync_synclabs)](https://pypi.org/project/swarmauri_video_lipsync_synclabs/)
-
 ### Why This Package
 
 `swarmauri_video_lipsync_synclabs` isolates this responsibility: Standalone Sync Labs queued lip-sync video provider for Swarmauri. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_video_lipsync_synclabs/swarmauri_video_lipsync_synclabs/__init__.py) exposes `SyncLabsLipSync`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
@@ -80,17 +74,9 @@ Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/s
 
 ### Installation
 
-```bash
-uv add swarmauri_video_lipsync_synclabs
-```
-
-```bash
-pip install swarmauri_video_lipsync_synclabs
-```
-
 Set `SYNC_API_KEY` before submitting billable work.
 
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -98,7 +84,7 @@ uv add swarmauri_video_lipsync_synclabs
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
@@ -106,7 +92,7 @@ python -m pip install swarmauri_video_lipsync_synclabs
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
@@ -324,7 +310,7 @@ should follow the repository contribution and style guides.
 
 ### Development Setup
 
-Work from the `pkgs/50-community/swarmauri_video_lipsync_synclabs` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/50-community/swarmauri_video_lipsync_synclabs` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

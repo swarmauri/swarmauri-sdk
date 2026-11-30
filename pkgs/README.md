@@ -64,7 +64,7 @@ Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/s
 
 ### Installation
 
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 This is a source-only workspace or test harness, not an installable distribution. From its checkout, synchronize the declared environment:
@@ -78,7 +78,7 @@ uv sync
 uv sync --directory pkgs
 ```
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 This is a source-only workspace or test harness, not an installable distribution. Use the uv checkout workflow above; this installer does not install the harness itself.
@@ -88,7 +88,7 @@ This is a source-only workspace or test harness, not an installable distribution
 pip install swarmauri_monorepo
 ```
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 This is a source-only workspace or test harness, not an installable distribution. Use the uv checkout workflow above; this installer does not install the harness itself.
@@ -263,7 +263,7 @@ Follow the [contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/
 
 ### Development Setup
 
-Work from the `pkgs` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

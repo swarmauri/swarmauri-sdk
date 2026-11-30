@@ -67,7 +67,7 @@ Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/s
 
 ### Installation
 
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -76,11 +76,6 @@ uv add swarmauri_signing_jws
 <!-- readme-standards:end installation.uv -->
 
 To add the dependency to a `pyproject.toml` managed by `uv`:
-
-```bash
-uv add swarmauri_signing_jws
-```
-
 Or install it into the active environment:
 
 ```bash
@@ -91,30 +86,20 @@ Optional extras:
 
 - `secp256k1` enables ES256K support through `swarmauri_signing_secp256k1`
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
 python -m pip install swarmauri_signing_jws
 ```
 <!-- readme-standards:end installation.pip -->
-
-```bash
-pip install swarmauri_signing_jws
-```
-
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
 poetry add swarmauri_signing_jws
 ```
 <!-- readme-standards:end installation.poetry -->
-
-```bash
-poetry add swarmauri_signing_jws
-```
-
 ### Quick Start
 
 #### Example
@@ -343,7 +328,7 @@ that will help you get started.
 
 ### Development Setup
 
-Work from the `pkgs/40-standards/swarmauri_signing_jws` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/40-standards/swarmauri_signing_jws` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

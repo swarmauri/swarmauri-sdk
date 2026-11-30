@@ -35,12 +35,6 @@
 
 SkillExecutionTool runs skill-local argv command arrays and returns structured subprocess results.
 
-[![PyPI Downloads](https://static.pepy.tech/badge/swarmauri_tool_skill_execution)](https://pepy.tech/projects/swarmauri_tool_skill_execution)
-[![Hits](https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_tool_skill_execution.svg)](https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_tool_skill_execution/)
-[![Python Versions](https://img.shields.io/pypi/pyversions/swarmauri_tool_skill_execution)](https://pypi.org/project/swarmauri_tool_skill_execution/)
-[![License](https://img.shields.io/pypi/l/swarmauri_tool_skill_execution)](https://pypi.org/project/swarmauri_tool_skill_execution/)
-[![PyPI Version](https://img.shields.io/pypi/v/swarmauri_tool_skill_execution)](https://pypi.org/project/swarmauri_tool_skill_execution/)
-
 ### Why This Package
 
 `swarmauri_tool_skill_execution` isolates this responsibility: Skill-aware subprocess execution tool for Swarmauri agents. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_skill_execution/swarmauri_tool_skill_execution/__init__.py) exposes `SkillExecutionTool`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
@@ -70,15 +64,7 @@ Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/s
 
 ### Installation
 
-```bash
-uv add swarmauri_tool_skill_execution
-```
-
-```bash
-pip install swarmauri_tool_skill_execution
-```
-
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -86,7 +72,7 @@ uv add swarmauri_tool_skill_execution
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
@@ -94,7 +80,7 @@ python -m pip install swarmauri_tool_skill_execution
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
@@ -274,7 +260,7 @@ This package is part of the Swarmauri SDK monorepo.
 
 ### Development Setup
 
-Work from the `pkgs/40-standards/swarmauri_tool_skill_execution` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/40-standards/swarmauri_tool_skill_execution` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

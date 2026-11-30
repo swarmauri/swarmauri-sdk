@@ -70,31 +70,21 @@ Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/s
 
 ### Installation
 
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
 uv add mto
 ```
 <!-- readme-standards:end installation.uv -->
-
-```bash
-uv add mto
-```
-
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
 python -m pip install mto
 ```
 <!-- readme-standards:end installation.pip -->
-
-```bash
-pip install mto
-```
-
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
@@ -275,7 +265,7 @@ Follow the [contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/
 
 ### Development Setup
 
-Work from the `pkgs/70-experimental/mto` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/70-experimental/mto` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ```bash
 uv run --directory pkgs --package mto ruff format experimental/mto

@@ -77,7 +77,7 @@ meson compile -C builddir
 meson install -C builddir
 ```
 
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 `DistanceMetrics` is not declared published. From the source checkout:
@@ -87,7 +87,7 @@ uv pip install .
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 `DistanceMetrics` is not declared published. From the source checkout:
@@ -97,7 +97,7 @@ python -m pip install .
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 `DistanceMetrics` is not declared published. From a separate Poetry project, replace the path with your checkout:
@@ -321,7 +321,7 @@ Follow the [contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/
 
 ### Development Setup
 
-Work from the `pkgs/70-experimental/RapidSimilarity/DistanceMetrics` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/70-experimental/RapidSimilarity/DistanceMetrics` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

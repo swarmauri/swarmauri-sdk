@@ -35,12 +35,6 @@
 
 Alpha Swarmauri Amazon Polly TTS provider. AWS Signature V4 signing with explicit credentials. `name` selects an engine (`standard`, `neural`, `long-form`, `generative`); `voice` selects a compatible voice ID. Engine/voice/region availability must be verified with your account.
 
-[![Downloads](https://img.shields.io/pypi/dm/swarmauri_tts_polly)](https://pepy.tech/projects/swarmauri_tts_polly)
-[![Hits](https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_tts_polly.svg)](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_tts_polly)
-[![Python](https://img.shields.io/pypi/pyversions/swarmauri_tts_polly)](https://pypi.org/project/swarmauri_tts_polly/)
-[![License](https://img.shields.io/pypi/l/swarmauri_tts_polly)](https://pypi.org/project/swarmauri_tts_polly/)
-[![Version](https://img.shields.io/pypi/v/swarmauri_tts_polly?label=swarmauri_tts_polly&color=green)](https://pypi.org/project/swarmauri_tts_polly/)
-
 ### Why This Package
 
 `swarmauri_tts_polly` isolates this responsibility: Alpha Swarmauri Amazon Polly SigV4 text-to-speech provider with file synthesis, async execution, streaming and bounded batches; live API verification pending. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tts_polly/swarmauri_tts_polly/__init__.py) exposes `PollyTTS`, `__version__`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
@@ -81,7 +75,7 @@ pip install --pre swarmauri_tts_polly
 Python 3.10-3.14. This source candidate requires the companion
 `swarmauri_base>=0.11.0.dev12` release before index installation.
 
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -89,7 +83,7 @@ uv add swarmauri_tts_polly
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
@@ -97,7 +91,7 @@ python -m pip install swarmauri_tts_polly
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
@@ -302,7 +296,7 @@ Follow the [contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/
 
 ### Development Setup
 
-Work from the `pkgs/40-standards/swarmauri_tts_polly` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/40-standards/swarmauri_tts_polly` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

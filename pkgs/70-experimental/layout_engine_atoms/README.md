@@ -90,7 +90,7 @@ SwarmaKit Vue components are loaded from unpkg.com CDN at runtime.
 An internet connection is required when the dashboard loads.
 To use a different CDN or self-hosted assets, use `import_map_overrides` in `LayoutOptions`.
 
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 `layout_engine_atoms` is not declared published. From the source checkout:
@@ -100,7 +100,7 @@ uv pip install .
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 `layout_engine_atoms` is not declared published. From the source checkout:
@@ -110,7 +110,7 @@ python -m pip install .
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 `layout_engine_atoms` is not declared published. From a separate Poetry project, replace the path with your checkout:

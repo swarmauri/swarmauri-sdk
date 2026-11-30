@@ -35,12 +35,6 @@
 
 Alpha Swarmauri ElevenLabs speech provider. Single-speaker speech and stream endpoints for Multilingual v2 and Flash v2.5. Dialogue, v4/Turbo dialogue interfaces, WebSockets and cloning are excluded.
 
-[![Downloads](https://img.shields.io/pypi/dm/swarmauri_tts_elevenlabs)](https://pepy.tech/projects/swarmauri_tts_elevenlabs)
-[![Hits](https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_tts_elevenlabs.svg)](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_tts_elevenlabs)
-[![Python](https://img.shields.io/pypi/pyversions/swarmauri_tts_elevenlabs)](https://pypi.org/project/swarmauri_tts_elevenlabs/)
-[![License](https://img.shields.io/pypi/l/swarmauri_tts_elevenlabs)](https://pypi.org/project/swarmauri_tts_elevenlabs/)
-[![Version](https://img.shields.io/pypi/v/swarmauri_tts_elevenlabs?label=swarmauri_tts_elevenlabs&color=green)](https://pypi.org/project/swarmauri_tts_elevenlabs/)
-
 ### Why This Package
 
 `swarmauri_tts_elevenlabs` isolates this responsibility: Alpha Swarmauri ElevenLabs text-to-speech provider with file synthesis, async execution, streaming and bounded batches; live API verification pending. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tts_elevenlabs/swarmauri_tts_elevenlabs/__init__.py) exposes `ElevenLabsTTS`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
@@ -83,7 +77,7 @@ pip install --pre swarmauri_tts_elevenlabs
 This source candidate requires the companion `swarmauri_base>=0.11.0.dev12`
 release before these alpha packages can be installed from the index.
 
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -91,7 +85,7 @@ uv add swarmauri_tts_elevenlabs
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
@@ -99,7 +93,7 @@ python -m pip install swarmauri_tts_elevenlabs
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
@@ -301,7 +295,7 @@ Follow the [contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/
 
 ### Development Setup
 
-Work from the `pkgs/40-standards/swarmauri_tts_elevenlabs` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/40-standards/swarmauri_tts_elevenlabs` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

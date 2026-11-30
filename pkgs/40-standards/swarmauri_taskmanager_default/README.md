@@ -33,12 +33,6 @@
 
 ### Summary
 
-[![Downloads](https://img.shields.io/pypi/dm/swarmauri_taskmanager_default)](https://pepy.tech/project/swarmauri_taskmanager_default)
-[![Hits](https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_taskmanager_default.svg)](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_taskmanager_default)
-[![Python](https://img.shields.io/pypi/pyversions/swarmauri_taskmanager_default)](https://pypi.org/project/swarmauri_taskmanager_default)
-[![License](https://img.shields.io/pypi/l/swarmauri_taskmanager_default)](LICENSE)
-[![Version](https://img.shields.io/pypi/v/swarmauri_taskmanager_default?label=swarmauri_taskmanager_default&color=green)](https://pypi.org/project/swarmauri_taskmanager_default)
-
 Interchangeable tasks component for the composable execution framework.
 
 ### Why This Package
@@ -77,7 +71,7 @@ uv pip install ./pkgs/40-standards/swarmauri_taskmanager_default
 pip install ./pkgs/40-standards/swarmauri_taskmanager_default
 ```
 
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -85,7 +79,7 @@ uv add swarmauri_taskmanager_default
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
@@ -93,7 +87,7 @@ python -m pip install swarmauri_taskmanager_default
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
@@ -299,7 +293,7 @@ Follow the repository [contribution guide](https://github.com/swarmauri/swarmaur
 
 ### Development Setup
 
-Work from the `pkgs/40-standards/swarmauri_taskmanager_default` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/40-standards/swarmauri_taskmanager_default` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

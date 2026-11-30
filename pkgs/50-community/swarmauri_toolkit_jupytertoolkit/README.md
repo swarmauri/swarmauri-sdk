@@ -69,23 +69,10 @@ Choose `swarmauri_toolkit_jupytertoolkit` when your integration needs a unified 
 
 Pick the package manager that fits your project; each command installs the toolkit plus all underlying Jupyter tools.
 
-**pip**
-
-```bash
-pip install swarmauri_toolkit_jupytertoolkit
-```
-
-**Poetry**
-
-```bash
-poetry add swarmauri_toolkit_jupytertoolkit
-```
-
 **uv**
 
 ```bash
 # Add to the current project and update uv.lock
-uv add swarmauri_toolkit_jupytertoolkit
 
 # or install into the active environment without modifying pyproject.toml
 uv pip install swarmauri_toolkit_jupytertoolkit
@@ -93,7 +80,7 @@ uv pip install swarmauri_toolkit_jupytertoolkit
 
 > Tip: Some tools depend on Jupyter client libraries (`jupyter_client`, `nbformat`, `nbconvert`). Make sure your environment includes any system packages required by those libraries (for example LaTeX when exporting to PDF/LaTeX).
 
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -101,7 +88,7 @@ uv add swarmauri_toolkit_jupytertoolkit
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
@@ -109,7 +96,7 @@ python -m pip install swarmauri_toolkit_jupytertoolkit
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
@@ -375,7 +362,7 @@ Follow the [contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/
 
 ### Development Setup
 
-Work from the `pkgs/50-community/swarmauri_toolkit_jupytertoolkit` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/50-community/swarmauri_toolkit_jupytertoolkit` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

@@ -35,7 +35,6 @@
 
 ![Transport Icon](https://img.shields.io/badge/transport-uds_unicast-4B8BF4.svg)
 ![Lifecycle](https://img.shields.io/badge/lifecycle-async%20contexts-1E90FF.svg)
-![License](https://img.shields.io/badge/license-Apache--2.0-green.svg)
 
 The **Swarmauri UDS Unicast Transport** offers reliable, ordered, local-only
 communication over Unix domain sockets. It embraces the unified transport
@@ -74,13 +73,7 @@ Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/s
 uv add --directory pkgs/40-standards/swarmauri_transport_uds_unicast swarmauri_transport_uds_unicast
 ```
 
-**Using pip**
-
-```bash
-pip install swarmauri_transport_uds_unicast
-```
-
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -88,7 +81,7 @@ uv add swarmauri_transport_uds_unicast
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
@@ -96,7 +89,7 @@ python -m pip install swarmauri_transport_uds_unicast
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
@@ -320,7 +313,7 @@ Follow the [contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/
 
 ### Development Setup
 
-Work from the `pkgs/40-standards/swarmauri_transport_uds_unicast` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/40-standards/swarmauri_transport_uds_unicast` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

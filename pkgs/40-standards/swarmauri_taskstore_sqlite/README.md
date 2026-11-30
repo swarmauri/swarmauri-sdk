@@ -33,12 +33,6 @@
 
 ### Summary
 
-[![Downloads](https://img.shields.io/pypi/dm/swarmauri_taskstore_sqlite)](https://pepy.tech/project/swarmauri_taskstore_sqlite)
-[![Hits](https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_taskstore_sqlite.svg)](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_taskstore_sqlite)
-[![Python](https://img.shields.io/pypi/pyversions/swarmauri_taskstore_sqlite)](https://pypi.org/project/swarmauri_taskstore_sqlite)
-[![License](https://img.shields.io/pypi/l/swarmauri_taskstore_sqlite)](LICENSE)
-[![Version](https://img.shields.io/pypi/v/swarmauri_taskstore_sqlite?label=swarmauri_taskstore_sqlite&color=green)](https://pypi.org/project/swarmauri_taskstore_sqlite)
-
 Interchangeable task stores component for the composable execution framework.
 
 ### Why This Package
@@ -77,7 +71,7 @@ uv pip install ./pkgs/40-standards/swarmauri_taskstore_sqlite
 pip install ./pkgs/40-standards/swarmauri_taskstore_sqlite
 ```
 
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -85,7 +79,7 @@ uv add swarmauri_taskstore_sqlite
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
@@ -93,7 +87,7 @@ python -m pip install swarmauri_taskstore_sqlite
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
@@ -301,7 +295,7 @@ Follow the repository [contribution guide](https://github.com/swarmauri/swarmaur
 
 ### Development Setup
 
-Work from the `pkgs/40-standards/swarmauri_taskstore_sqlite` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/40-standards/swarmauri_taskstore_sqlite` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

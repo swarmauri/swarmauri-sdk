@@ -75,18 +75,6 @@ Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/s
 
 Choose the installer that best fits your workflow:
 
-**Using uv**
-
-```bash
-uv add swarmauri-tests-griffe
-```
-
-**Using pip**
-
-```bash
-pip install swarmauri-tests-griffe
-```
-
 Both commands add the plugin as a dependency of your project. Because the plugin
 uses pytest entry points, it is automatically discovered the next time your test
 suite runs?no manual configuration required.
@@ -94,7 +82,7 @@ suite runs?no manual configuration required.
 > **Supported Python versions:** The plugin is tested and published for Python
 > 3.10, 3.11, and 3.12 across the Swarmauri platform.
 
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -102,7 +90,7 @@ uv add swarmauri_tests_griffe
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
@@ -110,7 +98,7 @@ python -m pip install swarmauri_tests_griffe
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
@@ -302,7 +290,7 @@ Follow the [contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/
 
 ### Development Setup
 
-Work from the `pkgs/50-community/swarmauri_tests_griffe` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/50-community/swarmauri_tests_griffe` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

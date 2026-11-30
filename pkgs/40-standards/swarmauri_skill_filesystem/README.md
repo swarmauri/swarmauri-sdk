@@ -35,12 +35,6 @@
 
 FilesystemSkill loads Swarmauri skill packages from explicit filesystem paths.
 
-[![PyPI Downloads](https://static.pepy.tech/badge/swarmauri_skill_filesystem)](https://pepy.tech/projects/swarmauri_skill_filesystem)
-[![Hits](https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_skill_filesystem.svg)](https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_skill_filesystem/)
-[![Python Versions](https://img.shields.io/pypi/pyversions/swarmauri_skill_filesystem)](https://pypi.org/project/swarmauri_skill_filesystem/)
-[![License](https://img.shields.io/pypi/l/swarmauri_skill_filesystem)](https://pypi.org/project/swarmauri_skill_filesystem/)
-[![PyPI Version](https://img.shields.io/pypi/v/swarmauri_skill_filesystem)](https://pypi.org/project/swarmauri_skill_filesystem/)
-
 ### Why This Package
 
 `swarmauri_skill_filesystem` isolates this responsibility: Filesystem-backed skill loader for Swarmauri. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_skill_filesystem/swarmauri_skill_filesystem/__init__.py) exposes `FileSystemSkill`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
@@ -69,15 +63,7 @@ Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/s
 
 ### Installation
 
-```bash
-uv add swarmauri_skill_filesystem
-```
-
-```bash
-pip install swarmauri_skill_filesystem
-```
-
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -85,7 +71,7 @@ uv add swarmauri_skill_filesystem
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
@@ -93,7 +79,7 @@ python -m pip install swarmauri_skill_filesystem
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
@@ -266,7 +252,7 @@ This package is part of the Swarmauri SDK monorepo.
 
 ### Development Setup
 
-Work from the `pkgs/40-standards/swarmauri_skill_filesystem` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/40-standards/swarmauri_skill_filesystem` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

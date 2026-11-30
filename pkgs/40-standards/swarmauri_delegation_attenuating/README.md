@@ -33,12 +33,6 @@
 
 ### Summary
 
-[![Downloads](https://img.shields.io/pypi/dm/swarmauri_delegation_attenuating)](https://pepy.tech/project/swarmauri_delegation_attenuating)
-[![Hits](https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_delegation_attenuating.svg)](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_delegation_attenuating)
-[![Python](https://img.shields.io/pypi/pyversions/swarmauri_delegation_attenuating)](https://pypi.org/project/swarmauri_delegation_attenuating)
-[![License](https://img.shields.io/pypi/l/swarmauri_delegation_attenuating)](LICENSE)
-[![Version](https://img.shields.io/pypi/v/swarmauri_delegation_attenuating?label=swarmauri_delegation_attenuating&color=green)](https://pypi.org/project/swarmauri_delegation_attenuating)
-
 Interchangeable delegations component for the composable execution framework.
 
 ### Why This Package
@@ -77,7 +71,7 @@ uv pip install ./pkgs/40-standards/swarmauri_delegation_attenuating
 pip install ./pkgs/40-standards/swarmauri_delegation_attenuating
 ```
 
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -85,7 +79,7 @@ uv add swarmauri_delegation_attenuating
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
@@ -93,7 +87,7 @@ python -m pip install swarmauri_delegation_attenuating
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
@@ -294,7 +288,7 @@ Follow the repository [contribution guide](https://github.com/swarmauri/swarmaur
 
 ### Development Setup
 
-Work from the `pkgs/40-standards/swarmauri_delegation_attenuating` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/40-standards/swarmauri_delegation_attenuating` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

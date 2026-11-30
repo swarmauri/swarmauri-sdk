@@ -82,7 +82,6 @@ Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/s
 **Using uv**
 
 ```bash
-uv add MediaSigner
 
 # install every optional backend
 uv add "MediaSigner[plugins]"
@@ -93,13 +92,12 @@ The `[plugins]` extra pulls in CMS, JWS, OpenPGP, PDF, and XMLDSig signers.
 **Using pip**
 
 ```bash
-pip install MediaSigner
 
 # with every optional backend
 pip install "MediaSigner[plugins]"
 ```
 
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -107,7 +105,7 @@ uv add MediaSigner
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
@@ -115,7 +113,7 @@ python -m pip install MediaSigner
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
@@ -379,7 +377,7 @@ Follow the [contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/
 
 ### Development Setup
 
-Work from the `pkgs/60-plugins/media_signer` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/60-plugins/media_signer` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

@@ -33,12 +33,6 @@
 
 ### Summary
 
-[![Downloads](https://img.shields.io/pypi/dm/swarmauri_conversation_compacting)](https://pepy.tech/projects/swarmauri_conversation_compacting)
-[![Hits](https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_conversation_compacting.svg)](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_conversation_compacting)
-[![Python](https://img.shields.io/pypi/pyversions/swarmauri_conversation_compacting.svg)](https://pypi.org/project/swarmauri_conversation_compacting/)
-[![License](https://img.shields.io/pypi/l/swarmauri_conversation_compacting)](LICENSE)
-[![Release](https://img.shields.io/pypi/v/swarmauri_conversation_compacting?label=swarmauri_conversation_compacting&color=green)](https://pypi.org/project/swarmauri_conversation_compacting/)
-
 Keep a rolling summary of older conversation turns while retaining recent messages for the next model request. Supports Python 3.11 through 3.14.
 
 ### Why This Package
@@ -74,7 +68,7 @@ uv add --prerelease allow swarmauri_conversation_compacting
 pip install --pre swarmauri_conversation_compacting
 ```
 
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -82,7 +76,7 @@ uv add swarmauri_conversation_compacting
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
@@ -90,7 +84,7 @@ python -m pip install swarmauri_conversation_compacting
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
@@ -296,7 +290,7 @@ Follow the [contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/
 
 ### Development Setup
 
-Work from the `pkgs/40-standards/swarmauri_conversation_compacting` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/40-standards/swarmauri_conversation_compacting` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

@@ -65,19 +65,7 @@ Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/s
 
 ### Installation
 
-**Using uv**
-
-```bash
-uv add swarmauri_signing_pep458
-```
-
-**Using pip**
-
-```bash
-pip install swarmauri_signing_pep458
-```
-
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -85,7 +73,7 @@ uv add swarmauri_signing_pep458
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
@@ -93,7 +81,7 @@ python -m pip install swarmauri_signing_pep458
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash

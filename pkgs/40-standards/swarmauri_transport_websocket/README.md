@@ -33,7 +33,7 @@
 
 ### Summary
 
-[![PyPI version](https://img.shields.io/pypi/v/swarmauri_transport_websocket.svg)](https://pypi.org/project/swarmauri_transport_websocket/) [![Python](https://img.shields.io/pypi/pyversions/swarmauri_transport_websocket.svg)](https://pypi.org/project/swarmauri_transport_websocket/) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![Downloads](https://static.pepy.tech/badge/swarmauri_transport_websocket)](https://pepy.tech/project/swarmauri_transport_websocket) [![Hits](https://hits.sh/github.com/swarmauri/swarmauri-sdk.svg)](https://hits.sh/github.com/swarmauri/swarmauri-sdk/)
+Synchronous and asynchronous WebSocket client transport for Swarmauri.
 
 ### Why This Package
 
@@ -63,12 +63,7 @@ Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/s
 
 ### Installation
 
-```bash
-uv add swarmauri_transport_websocket
-pip install swarmauri_transport_websocket
-```
-
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -76,7 +71,7 @@ uv add swarmauri_transport_websocket
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
@@ -84,7 +79,7 @@ python -m pip install swarmauri_transport_websocket
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
@@ -261,7 +256,7 @@ Follow the [contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/
 
 ### Development Setup
 
-Work from the `pkgs/40-standards/swarmauri_transport_websocket` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/40-standards/swarmauri_transport_websocket` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 
