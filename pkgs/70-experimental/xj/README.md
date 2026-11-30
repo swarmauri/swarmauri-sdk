@@ -63,7 +63,7 @@ Use Python 3.10 through 3.14. Run the source installation commands from the pack
 
 ### Installation
 
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 `xj` is not declared published. From the source checkout:
@@ -73,7 +73,7 @@ uv pip install .
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 `xj` is not declared published. From the source checkout:
@@ -83,7 +83,7 @@ python -m pip install .
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 `xj` is not declared published. From a separate Poetry project, replace the path with your checkout:

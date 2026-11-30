@@ -33,12 +33,6 @@
 
 ### Summary
 
-[![Downloads](https://static.pepy.tech/badge/swarmauri_tool_queryimagevectorstore/month)](https://pepy.tech/project/swarmauri_tool_queryimagevectorstore)
-[![Hits](https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/50-community/swarmauri_tool_queryimagevectorstore.svg)](https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/50-community/swarmauri_tool_queryimagevectorstore/)
-[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue)](https://pypi.org/project/swarmauri_tool_queryimagevectorstore/)
-[![License](https://img.shields.io/pypi/l/swarmauri_tool_queryimagevectorstore)](https://pypi.org/project/swarmauri_tool_queryimagevectorstore/)
-[![Release](https://img.shields.io/pypi/v/swarmauri_tool_queryimagevectorstore)](https://pypi.org/project/swarmauri_tool_queryimagevectorstore/)
-
 `swarmauri_tool_queryimagevectorstore` queries image-vector indexes with either an image input or a precomputed numeric embedding and returns structured ranked matches.
 
 ### Why This Package
@@ -71,15 +65,7 @@ Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/s
 
 ### Installation
 
-```bash
-uv add swarmauri_tool_queryimagevectorstore
-```
-
-```bash
-pip install swarmauri_tool_queryimagevectorstore
-```
-
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -87,7 +73,7 @@ uv add swarmauri_tool_queryimagevectorstore
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
@@ -95,7 +81,7 @@ python -m pip install swarmauri_tool_queryimagevectorstore
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
@@ -301,7 +287,7 @@ Follow the [contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/
 
 ### Development Setup
 
-Work from the `pkgs/50-community/swarmauri_tool_queryimagevectorstore` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/50-community/swarmauri_tool_queryimagevectorstore` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

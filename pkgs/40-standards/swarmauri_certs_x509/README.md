@@ -69,7 +69,7 @@ The package bundles both the local and in-memory key providers, so no
 additional extras are required for the example below. Optional PKCS#11
 support can be enabled when you need to integrate with hardware modules.
 
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -80,13 +80,12 @@ uv add swarmauri_certs_x509
 ```bash
 uv pip install swarmauri_certs_x509
 # or add to pyproject.toml and install dependencies
-uv add swarmauri_certs_x509
 uv sync
 # enable PKCS#11
 uv pip install 'swarmauri_certs_x509[pkcs11]'
 ```
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
@@ -95,12 +94,11 @@ python -m pip install swarmauri_certs_x509
 <!-- readme-standards:end installation.pip -->
 
 ```bash
-pip install swarmauri_certs_x509
 # with PKCS#11 support
 pip install 'swarmauri_certs_x509[pkcs11]'
 ```
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
@@ -109,7 +107,6 @@ poetry add swarmauri_certs_x509
 <!-- readme-standards:end installation.poetry -->
 
 ```bash
-poetry add swarmauri_certs_x509
 # enable PKCS#11
 poetry add swarmauri_certs_x509 --extras pkcs11
 ```
@@ -413,7 +410,7 @@ that will help you get started.
 
 ### Development Setup
 
-Work from the `pkgs/40-standards/swarmauri_certs_x509` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/40-standards/swarmauri_certs_x509` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

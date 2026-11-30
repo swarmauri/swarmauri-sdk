@@ -35,12 +35,6 @@
 
 Alpha Swarmauri DeepInfraQwen3TTS component. Native Qwen3 input/voice/instruct schema, separate from Kokoro and voice design.
 
-[![Downloads](https://img.shields.io/pypi/dm/swarmauri_tts_deepinfra_qwen3)](https://pepy.tech/projects/swarmauri_tts_deepinfra_qwen3)
-[![Hits](https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_tts_deepinfra_qwen3.svg)](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_tts_deepinfra_qwen3)
-[![Python](https://img.shields.io/pypi/pyversions/swarmauri_tts_deepinfra_qwen3)](https://pypi.org/project/swarmauri_tts_deepinfra_qwen3/)
-[![License](https://img.shields.io/pypi/l/swarmauri_tts_deepinfra_qwen3)](https://pypi.org/project/swarmauri_tts_deepinfra_qwen3/)
-[![Version](https://img.shields.io/pypi/v/swarmauri_tts_deepinfra_qwen3?label=swarmauri_tts_deepinfra_qwen3&color=green)](https://pypi.org/project/swarmauri_tts_deepinfra_qwen3/)
-
 ### Why This Package
 
 `swarmauri_tts_deepinfra_qwen3` isolates this responsibility: Alpha Swarmauri Deepinfra Qwen3 text-to-speech provider with native JSON audio, async synthesis and bounded batches; live API verification pending. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tts_deepinfra_qwen3/swarmauri_tts_deepinfra_qwen3/__init__.py) exposes `DeepInfraQwen3TTS`, `__version__`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
@@ -80,7 +74,7 @@ pip install --pre swarmauri_tts_deepinfra_qwen3
 
 This source candidate needs swarmauri_base>=0.11.0.dev12 published first.
 
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -88,7 +82,7 @@ uv add swarmauri_tts_deepinfra_qwen3
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
@@ -96,7 +90,7 @@ python -m pip install swarmauri_tts_deepinfra_qwen3
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
@@ -291,7 +285,7 @@ Follow the [contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/
 
 ### Development Setup
 
-Work from the `pkgs/40-standards/swarmauri_tts_deepinfra_qwen3` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/40-standards/swarmauri_tts_deepinfra_qwen3` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

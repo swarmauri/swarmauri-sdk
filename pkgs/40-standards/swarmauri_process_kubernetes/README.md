@@ -33,12 +33,6 @@
 
 ### Summary
 
-[![Downloads](https://img.shields.io/pypi/dm/swarmauri_process_kubernetes)](https://pepy.tech/projects/swarmauri_process_kubernetes)
-[![Hits](https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_process_kubernetes.svg)](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_process_kubernetes)
-[![Python](https://img.shields.io/pypi/pyversions/swarmauri_process_kubernetes)](https://pypi.org/project/swarmauri_process_kubernetes/)
-[![License](https://img.shields.io/pypi/l/swarmauri_process_kubernetes)](LICENSE)
-[![Release](https://img.shields.io/pypi/v/swarmauri_process_kubernetes?label=swarmauri_process_kubernetes&color=green)](https://pypi.org/project/swarmauri_process_kubernetes/)
-
 Stream and control processes in a kubernetes workspace with Python 3 installed.
 
 ### Why This Package
@@ -68,12 +62,7 @@ Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/s
 
 ### Installation
 
-```sh
-uv add swarmauri_process_kubernetes
-pip install swarmauri_process_kubernetes
-```
-
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -81,7 +70,7 @@ uv add swarmauri_process_kubernetes
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
@@ -89,7 +78,7 @@ python -m pip install swarmauri_process_kubernetes
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
@@ -276,7 +265,7 @@ Follow the [contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/
 
 ### Development Setup
 
-Work from the `pkgs/40-standards/swarmauri_process_kubernetes` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/40-standards/swarmauri_process_kubernetes` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

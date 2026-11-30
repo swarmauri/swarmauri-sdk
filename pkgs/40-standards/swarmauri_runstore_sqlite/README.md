@@ -33,11 +33,7 @@
 
 ### Summary
 
-[![Downloads](https://img.shields.io/pypi/dm/swarmauri_runstore_sqlite)](https://pepy.tech/projects/swarmauri-runstore-sqlite)
-[![Hits](https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_runstore_sqlite.svg)](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_runstore_sqlite)
-[![Python](https://img.shields.io/pypi/pyversions/swarmauri_runstore_sqlite)](https://pypi.org/project/swarmauri-runstore-sqlite/)
-[![License](https://img.shields.io/pypi/l/swarmauri_runstore_sqlite)](LICENSE)
-[![Release](https://img.shields.io/pypi/v/swarmauri_runstore_sqlite?label=swarmauri_runstore_sqlite&color=green)](https://pypi.org/project/swarmauri-runstore-sqlite/)
+SQLite checkpoint storage for resumable Swarmauri agent runs.
 
 ### Why This Package
 
@@ -67,12 +63,7 @@ Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/s
 
 ### Installation
 
-```sh
-uv add swarmauri-runstore-sqlite
-pip install swarmauri-runstore-sqlite
-```
-
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -80,7 +71,7 @@ uv add swarmauri_runstore_sqlite
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
@@ -88,7 +79,7 @@ python -m pip install swarmauri_runstore_sqlite
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
@@ -273,7 +264,7 @@ Follow the [contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/
 
 ### Development Setup
 
-Work from the `pkgs/40-standards/swarmauri_runstore_sqlite` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/40-standards/swarmauri_runstore_sqlite` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

@@ -75,18 +75,13 @@ Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/s
 
 ### Installation
 
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
 uv add swarmauri_tokens_remoteoidc
 ```
 <!-- readme-standards:end installation.uv -->
-
-```bash
-uv add swarmauri_tokens_remoteoidc
-```
-
 Install the optional CBOR canonicalisation helpers with the `cbor`
 extra if needed:
 
@@ -96,30 +91,20 @@ poetry add --extras cbor swarmauri_tokens_remoteoidc
 uv add swarmauri_tokens_remoteoidc[cbor]
 ```
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
 python -m pip install swarmauri_tokens_remoteoidc
 ```
 <!-- readme-standards:end installation.pip -->
-
-```bash
-pip install swarmauri_tokens_remoteoidc
-```
-
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
 poetry add swarmauri_tokens_remoteoidc
 ```
 <!-- readme-standards:end installation.poetry -->
-
-```bash
-poetry add swarmauri_tokens_remoteoidc
-```
-
 ### Quick Start
 
 #### Example
@@ -479,7 +464,7 @@ that will help you get started.
 
 ### Development Setup
 
-Work from the `pkgs/40-standards/swarmauri_tokens_remoteoidc` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/40-standards/swarmauri_tokens_remoteoidc` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

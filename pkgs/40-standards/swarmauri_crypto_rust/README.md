@@ -90,7 +90,7 @@ maturin develop
 maturin build --release
 ```
 
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -99,41 +99,26 @@ uv add swarmauri_crypto_rust
 <!-- readme-standards:end installation.uv -->
 
 If you manage dependencies with [uv](https://docs.astral.sh/uv/), add the package to your project manifest:
-
-```bash
-uv add swarmauri_crypto_rust
-```
-
 For ad-hoc usage you can also install directly into the current environment:
 
 ```bash
 uv pip install swarmauri_crypto_rust
 ```
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
 python -m pip install swarmauri_crypto_rust
 ```
 <!-- readme-standards:end installation.pip -->
-
-```bash
-pip install swarmauri_crypto_rust
-```
-
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
 poetry add swarmauri_crypto_rust
 ```
 <!-- readme-standards:end installation.poetry -->
-
-```bash
-poetry add swarmauri_crypto_rust
-```
-
 ### Quick Start
 
 #### Example

@@ -35,12 +35,6 @@
 
 Standalone alpha deepinfra speech synthesis for Swarmauri. DeepInfra `/v1/openai/audio/speech`: Kokoro, Chatterbox Turbo/Multilingual and Orpheus. Catalog model presence does not establish working coverage through this endpoint; verify each model. Native inference, voice cloning and voice design are excluded.
 
-[![Downloads](https://img.shields.io/pypi/dm/swarmauri_tts_deepinfra)](https://pepy.tech/projects/swarmauri_tts_deepinfra)
-[![Hits](https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_tts_deepinfra.svg)](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_tts_deepinfra)
-[![Python](https://img.shields.io/pypi/pyversions/swarmauri_tts_deepinfra)](https://pypi.org/project/swarmauri_tts_deepinfra/)
-[![License](https://img.shields.io/pypi/l/swarmauri_tts_deepinfra)](https://pypi.org/project/swarmauri_tts_deepinfra/)
-[![Version](https://img.shields.io/pypi/v/swarmauri_tts_deepinfra?label=swarmauri_tts_deepinfra&color=green)](https://pypi.org/project/swarmauri_tts_deepinfra/)
-
 ### Why This Package
 
 `swarmauri_tts_deepinfra` isolates this responsibility: Alpha Swarmauri deepinfra text-to-speech provider with file synthesis, async execution, streaming and bounded batches; live API verification pending. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tts_deepinfra/swarmauri_tts_deepinfra/__init__.py) exposes `DeepInfraTTS`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
@@ -84,7 +78,7 @@ pip install --pre swarmauri_tts_deepinfra
 This source candidate requires the companion `swarmauri_base` release providing
 `HttpTTSMixin` (`>=0.11.0.dev8`). Release that dependency before these wheels.
 
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -92,7 +86,7 @@ uv add swarmauri_tts_deepinfra
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
@@ -100,7 +94,7 @@ python -m pip install swarmauri_tts_deepinfra
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
@@ -302,7 +296,7 @@ Follow the [contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/
 
 ### Development Setup
 
-Work from the `pkgs/40-standards/swarmauri_tts_deepinfra` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/40-standards/swarmauri_tts_deepinfra` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 

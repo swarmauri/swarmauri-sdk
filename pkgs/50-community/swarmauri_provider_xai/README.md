@@ -33,7 +33,7 @@
 
 ### Summary
 
-[![PyPI](https://img.shields.io/pypi/v/swarmauri_provider_xai.svg)](https://pypi.org/project/swarmauri_provider_xai/) [![Python](https://img.shields.io/pypi/pyversions/swarmauri_provider_xai.svg)](https://pypi.org/project/swarmauri_provider_xai/) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![Downloads](https://static.pepy.tech/badge/swarmauri_provider_xai)](https://pepy.tech/project/swarmauri_provider_xai) [![Hits](https://hits.sh/github.com/swarmauri/swarmauri-sdk.svg)](https://hits.sh/github.com/swarmauri/swarmauri-sdk/)
+Aggregated xAI provider resources for Swarmauri models.
 
 ### Why This Package
 
@@ -64,9 +64,7 @@ Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/s
 
 ### Installation
 
-`uv add swarmauri_provider_xai` or `pip install swarmauri_provider_xai`.
-
-#### uv
+#### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
 ```bash
@@ -74,7 +72,7 @@ uv add swarmauri_provider_xai
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### pip
+#### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
 ```bash
@@ -82,7 +80,7 @@ python -m pip install swarmauri_provider_xai
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Poetry
+#### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 ```bash
@@ -263,7 +261,7 @@ Follow the [contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/
 
 ### Development Setup
 
-Work from the `pkgs/50-community/swarmauri_provider_xai` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.3` without resolving unrelated runtime packages.
+Work from the `pkgs/50-community/swarmauri_provider_xai` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.5` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 
