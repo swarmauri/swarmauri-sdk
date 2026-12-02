@@ -7,6 +7,7 @@ on:
   pull_request:
     paths:
       - 'pkgs/**'
+      - 'index.toml'
       - 'scripts/**'
       - '.github/workflows/**'
   workflow_dispatch:
@@ -29,6 +30,19 @@ jobs:
         with:
           fetch-depth: 0            # fetch full history for diffing
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install repository validation tools
+        run: python -m pip install index.toml-contracts==0.3.0 packaging pytest
+
+      - name: Validate index.toml
+        run: python -m pytest -q scripts/tests/test_index_toml.py
+
+      - name: Validate Python version declarations
+        run: python scripts/verify_python_support.py
+
       # ──────────────────────────────────────────────────────────────────────────
       # Step: Get changed files  (id=files)
       # ──────────────────────────────────────────────────────────────────────────
@@ -45,10 +59,6 @@ jobs:
       # ──────────────────────────────────────────────────────────────────────────
       # Step: Detect changes and generate package matrix (id=detect)
       # ──────────────────────────────────────────────────────────────────────────
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
       - name: Detect changes and generate test matrix
         id: detect
         run: |
