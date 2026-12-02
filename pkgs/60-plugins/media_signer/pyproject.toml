@@ -1,6 +1,6 @@
 [project]
 name = "MediaSigner"
-version = "0.11.0"
+version = "0.11.1"
 description = "Swarmauri signing facade plugin that aggregates registered SigningBase providers."
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 license = "Apache-2.0"
@@ -156,6 +156,7 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
+markers = ["unit: Unit tests"]
 log_cli = true
 log_cli_level = "INFO"
 log_cli_format = "%(asctime)s [%(levelname)s] %(message)s"

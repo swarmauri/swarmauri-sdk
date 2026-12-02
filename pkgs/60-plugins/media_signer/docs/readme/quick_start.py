@@ -1,18 +1,28 @@
 import asyncio
+from pathlib import Path
+
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from MediaSigner import MediaSigner
-from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
-
-# Optionally pass a key provider so plugins receive a shared source for
-# retrieving signing material.
-key_provider: IKeyProvider | None = None
-signer = MediaSigner(key_provider=key_provider)
 
 
-async def sign_payload(payload: bytes) -> None:
-    signatures = await signer.sign_bytes("jws", key="my-key", payload=payload)
-    assert signatures, "At least one signature should be returned"
-    print(signer.supports("jws"))
+async def main() -> None:
+    private_key = Ed25519PrivateKey.generate()
+    payload = b"example payload"
+    signatures = await MediaSigner().sign_bytes(
+        "JWSSigner",
+        key={
+            "kind": "raw_ed25519_sk",
+            "bytes": private_key.private_bytes_raw(),
+        },
+        payload=payload,
+        alg="EdDSA",
+    )
+    Path("payload.bin").write_bytes(payload)
+    Path("payload.jws").write_bytes(signatures[0].artifact)
+    Path("public.key").write_bytes(private_key.public_key().public_bytes_raw())
+    print("Wrote payload.bin, payload.jws, and public.key")
 
 
-asyncio.run(sign_payload(b"payload"))
+if __name__ == "__main__":
+    asyncio.run(main())

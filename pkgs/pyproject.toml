@@ -216,6 +216,10 @@ members = [
     "60-plugins/EmbedXMP",
     "60-plugins/example_plugin",
     "60-plugins/media_signer",
+    "60-plugins/swarmauri_tool_signimage",
+    "60-plugins/swarmauri_toolkit_image",
+    "60-plugins/swarmauri_agent_image_tool",
+    "60-plugins/swarmauri_agent_image_skill",
     "60-plugins/zdx",
     "40-standards/swarmauri_agent_compacting",
     "40-standards/swarmauri_agent_package_maintenance",
@@ -229,6 +233,7 @@ members = [
     "40-standards/swarmauri_process_kubernetes",
     "40-standards/swarmauri_process_subprocess",
     "40-standards/swarmauri_tool_activateskill",
+    "40-standards/swarmauri_tool_generateimage",
     "40-standards/swarmauri_tool_askuser",
     "40-standards/swarmauri_tool_cancelprocess",
     "40-standards/swarmauri_tool_inspectruntimetool",
@@ -364,6 +369,8 @@ members = [
     "40-standards/swarmauri_publisher_webhook",
     "40-standards/swarmauri_skill_dummy_filesystem",
     "40-standards/swarmauri_skill_dummy_local",
+    "40-standards/swarmauri_skill_image_generation",
+    "40-standards/swarmauri_skill_image_signing",
     "40-standards/swarmauri_skill_filesystem",
     "40-standards/swarmauri_skill_local",
     "40-standards/swarmauri_signing_ca",
@@ -492,6 +499,10 @@ EmbedXMP = { workspace = true }
 mto = { workspace = true }
 monotone_ops = { workspace = true }
 MediaSigner = { workspace = true }
+swarmauri_tool_signimage = { workspace = true }
+swarmauri_toolkit_image = { workspace = true }
+swarmauri_agent_image_tool = { workspace = true }
+swarmauri_agent_image_skill = { workspace = true }
 ptree_dag_extension_example = { workspace = true }
 # QueryEngine = { workspace = true }
 # s = { workspace = true }
@@ -510,6 +521,7 @@ swarmauri_standard = { workspace = true }
 swarmauri_agent_skill = { workspace = true }
 swarmauri_agent_realtime = { workspace = true }
 swarmauri_tool_activateskill = { workspace = true }
+swarmauri_tool_generateimage = { workspace = true }
 swarmauri_tool_askuser = { workspace = true }
 swarmauri_tool_cancelprocess = { workspace = true }
 swarmauri_tool_inspectruntimetool = { workspace = true }
@@ -728,6 +740,8 @@ swarmauri_publisher_redis = { workspace = true }
 swarmauri_publisher_webhook = { workspace = true }
 swarmauri_skill_dummy_filesystem = { workspace = true }
 swarmauri_skill_dummy_local = { workspace = true }
+swarmauri_skill_image_generation = { workspace = true }
+swarmauri_skill_image_signing = { workspace = true }
 swarmauri_skill_filesystem = { workspace = true }
 swarmauri_skill_local = { workspace = true }
 swarmauri_signing_ca = { workspace = true }

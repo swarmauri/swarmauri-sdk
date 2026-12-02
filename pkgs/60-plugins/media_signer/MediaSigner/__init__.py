@@ -1,7 +1,7 @@
-"""Swarmauri signing facade plugin that re-exports the :class:`MediaSigner`."""
+"""Create and verify media signatures with Swarmauri."""
 
 from __future__ import annotations
 
-from ._signer import MediaSigner
+from ._signer import MediaSigner, MediaVerifier
 
-__all__ = ["MediaSigner"]
+__all__ = ["MediaSigner", "MediaVerifier"]

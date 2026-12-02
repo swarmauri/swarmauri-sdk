@@ -6,7 +6,7 @@
 <p align="center">Core interface contracts and shared types for Swarmauri composable intelligence infrastructure components.</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_core/"><img alt="pypi: swarmauri_core" src="https://img.shields.io/pypi/v/swarmauri_core?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/pyproject.toml"><img alt="Source version: 0.11.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.1&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/pyproject.toml"><img alt="Layer: core" src="https://img.shields.io/static/v1?label=Layer&amp;message=core&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
@@ -418,7 +418,7 @@ Changes to `swarmauri_core` follow the maintainer review process of [swarmauri/s
 
 ### Lifecycle and Migration
 
-The `swarmauri_core` source version is `0.11.0`.
+The `swarmauri_core` source version is `0.11.1`.
 
 ---
 
