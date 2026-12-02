@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 from typing import Any, Mapping, MutableMapping, Sequence
 
-from . import MediaSigner
+from . import MediaSigner, MediaVerifier
 from swarmauri_core.signing.types import Signature
 
 BytesLike = bytes | bytearray
@@ -171,7 +171,7 @@ async def _cmd_sign_bytes(args: argparse.Namespace) -> int:
 
 
 async def _cmd_verify_bytes(args: argparse.Namespace) -> int:
-    signer = MediaSigner()
+    verifier = MediaVerifier()
     payload = _read_bytes(args.input)
     sig_payload = _load_json_file(args.sigs)
     if not isinstance(sig_payload, list):
@@ -182,7 +182,7 @@ async def _cmd_verify_bytes(args: argparse.Namespace) -> int:
     ]
     opts = _load_json_file(args.opts)
     require = _load_json_file(args.require)
-    ok = await signer.verify_bytes(
+    ok = await verifier.verify_bytes(
         args.format,
         payload,
         signature_entries,

@@ -1,18 +1,34 @@
 import asyncio
+from pathlib import Path
+from sys import argv
 
-from MediaSigner import MediaSigner
-from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
+from swarmauri_core.signing.types import Signature
 
-# Optionally pass a key provider so plugins receive a shared source for
-# retrieving signing material.
-key_provider: IKeyProvider | None = None
-signer = MediaSigner(key_provider=key_provider)
+from MediaSigner import MediaVerifier
 
 
-async def sign_payload(payload: bytes) -> None:
-    signatures = await signer.sign_bytes("jws", key="my-key", payload=payload)
-    assert signatures, "At least one signature should be returned"
-    print(signer.supports("jws"))
+async def verify(payload: Path, token: Path, public_key: Path) -> bool:
+    signature = Signature(
+        kid=None,
+        version=None,
+        format="jws-compact",
+        mode="attached",
+        alg="EdDSA",
+        artifact=token.read_bytes(),
+        meta={"payload_kind": "bytes"},
+    )
+    return await MediaVerifier().verify_bytes(
+        "JWSSigner",
+        payload.read_bytes(),
+        [signature],
+        opts={
+            "ed_pubkeys": [public_key.read_bytes()],
+            "alg_allowlist": ["EdDSA"],
+        },
+    )
 
 
-asyncio.run(sign_payload(b"payload"))
+if __name__ == "__main__":
+    valid = asyncio.run(verify(*map(Path, argv[1:])))
+    print(valid)
+    raise SystemExit(0 if valid else 1)

@@ -5,7 +5,6 @@ from io import BytesIO
 import httpx
 import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-from MediaSigner import MediaSigner
 from PIL import Image
 from swarmauri_agent_image_skill import ImageSkillAgent
 from swarmauri_agent_image_tool import ImageToolAgent
@@ -132,7 +131,6 @@ def verify(image, sidecar, public_key):
         verify_image_signature(
             image,
             sidecar,
-            signer=MediaSigner(),
             algorithm="EdDSA",
             verify_options={"ed_pubkeys": [public_key]},
         )

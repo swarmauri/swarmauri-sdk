@@ -1,5 +1,6 @@
 import pytest
 import pytest_asyncio
+from MediaSigner import MediaVerifier
 
 from ._helpers import (
     JWS_FORMAT,
@@ -76,4 +77,25 @@ async def test_media_signer_jws_envelope_round_trip(jws_context):
     assert signatures and signatures[0].meta.get("payload_kind") == "envelope"
     assert await signer.verify_envelope(
         JWS_FORMAT, envelope, signatures, canon="json", opts=verify_opts
+    )
+
+
+@pytest.mark.asyncio
+async def test_media_verifier_checks_jws_envelope(jws_context):
+    signer, key_entry, verify_opts = jws_context
+    envelope = {"type": "example", "version": 1}
+    signatures = await signer.sign_envelope(
+        JWS_FORMAT, key_entry, envelope, canon="json", alg="HS256"
+    )
+    verifier = MediaVerifier()
+    assert not hasattr(verifier, "sign_envelope")
+    assert await verifier.verify_envelope(
+        JWS_FORMAT, envelope, signatures, canon="json", opts=verify_opts
+    )
+    assert not await verifier.verify_envelope(
+        JWS_FORMAT,
+        {"type": "changed"},
+        signatures,
+        canon="json",
+        opts=verify_opts,
     )

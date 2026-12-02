@@ -45,13 +45,11 @@ except Exception:  # pragma: no cover - plugin optional
     pass
 
 
-class MediaSigner(ComponentBase):
-    """
-    High-level async facade that routes signing calls to registered plugins.
-    """
+class MediaVerifier(ComponentBase):
+    """Route verification to the registered media signature backends."""
 
     resource: Optional[str] = ResourceTypes.SIGNING.value
-    type: str = "MediaSigner"
+    type: str = "MediaVerifier"
 
     def __init__(self, key_provider: Optional[IKeyProvider] = None) -> None:
         super().__init__()
@@ -59,7 +57,6 @@ class MediaSigner(ComponentBase):
         self._plugins: MutableMapping[str, SigningBase] = {}
         self._load_plugins()
 
-    # ------------------------------------------------------------------
     def _load_plugins(self) -> None:
         registry_entry = self.__class__._registry.get("SigningBase", {})
         subtypes = registry_entry.get("subtypes", {})
@@ -87,33 +84,6 @@ class MediaSigner(ComponentBase):
                 f"No signing plugin registered for format '{fmt}'"
             ) from exc
 
-    # ------------------------------------------------------------------
-    async def sign_bytes(
-        self,
-        fmt: str,
-        key: KeyRef,
-        payload: bytes,
-        *,
-        alg: Optional[Alg] = None,
-        opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
-        return await self._resolve(fmt).sign_bytes(
-            key, payload, alg=alg, opts=opts
-        )
-
-    async def sign_digest(
-        self,
-        fmt: str,
-        key: KeyRef,
-        digest: bytes,
-        *,
-        alg: Optional[Alg] = None,
-        opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
-        return await self._resolve(fmt).sign_digest(
-            key, digest, alg=alg, opts=opts
-        )
-
     async def verify_bytes(
         self,
         fmt: str,
@@ -138,6 +108,79 @@ class MediaSigner(ComponentBase):
     ) -> bool:
         return await self._resolve(fmt).verify_digest(
             digest, signatures, require=require, opts=opts
+        )
+
+    async def verify_envelope(
+        self,
+        fmt: str,
+        env,
+        signatures: Sequence[Signature],
+        *,
+        canon: Optional[str] = None,
+        require: Optional[Mapping[str, object]] = None,
+        opts: Optional[Mapping[str, object]] = None,
+    ) -> bool:
+        return await self._resolve(fmt).verify_envelope(
+            env, signatures, canon=canon, require=require, opts=opts
+        )
+
+    async def verify_stream(
+        self,
+        fmt: str,
+        payload: StreamPayload,
+        signatures: Sequence[Signature],
+        *,
+        require: Optional[Mapping[str, object]] = None,
+        opts: Optional[Mapping[str, object]] = None,
+    ) -> bool:
+        return await self._resolve(fmt).verify_stream(
+            payload, signatures, require=require, opts=opts
+        )
+
+    def supported_formats(self) -> Iterable[str]:
+        return tuple(self._plugins.keys())
+
+    def supports(
+        self, fmt: str, *, key_ref: Optional[str] = None
+    ) -> Mapping[str, Iterable[str]]:
+        plugin = self._resolve(fmt)
+        if key_ref is not None:
+            try:
+                return plugin.supports(key_ref)  # type: ignore[arg-type]
+            except TypeError:
+                pass
+        return plugin.supports()
+
+
+class MediaSigner(MediaVerifier):
+    """Route signing and verification to registered backends."""
+
+    type: str = "MediaSigner"
+
+    async def sign_bytes(
+        self,
+        fmt: str,
+        key: KeyRef,
+        payload: bytes,
+        *,
+        alg: Optional[Alg] = None,
+        opts: Optional[Mapping[str, object]] = None,
+    ) -> Sequence[Signature]:
+        return await self._resolve(fmt).sign_bytes(
+            key, payload, alg=alg, opts=opts
+        )
+
+    async def sign_digest(
+        self,
+        fmt: str,
+        key: KeyRef,
+        digest: bytes,
+        *,
+        alg: Optional[Alg] = None,
+        opts: Optional[Mapping[str, object]] = None,
+    ) -> Sequence[Signature]:
+        return await self._resolve(fmt).sign_digest(
+            key, digest, alg=alg, opts=opts
         )
 
     async def canonicalize_envelope(
@@ -178,45 +221,3 @@ class MediaSigner(ComponentBase):
         return await self._resolve(fmt).sign_stream(
             key, payload, alg=alg, opts=opts
         )
-
-    async def verify_envelope(
-        self,
-        fmt: str,
-        env,
-        signatures: Sequence[Signature],
-        *,
-        canon: Optional[str] = None,
-        require: Optional[Mapping[str, object]] = None,
-        opts: Optional[Mapping[str, object]] = None,
-    ) -> bool:
-        return await self._resolve(fmt).verify_envelope(
-            env, signatures, canon=canon, require=require, opts=opts
-        )
-
-    async def verify_stream(
-        self,
-        fmt: str,
-        payload: StreamPayload,
-        signatures: Sequence[Signature],
-        *,
-        require: Optional[Mapping[str, object]] = None,
-        opts: Optional[Mapping[str, object]] = None,
-    ) -> bool:
-        return await self._resolve(fmt).verify_stream(
-            payload, signatures, require=require, opts=opts
-        )
-
-    # ------------------------------------------------------------------
-    def supported_formats(self) -> Iterable[str]:
-        return tuple(self._plugins.keys())
-
-    def supports(
-        self, fmt: str, *, key_ref: Optional[str] = None
-    ) -> Mapping[str, Iterable[str]]:
-        plugin = self._resolve(fmt)
-        if key_ref is not None:
-            try:
-                return plugin.supports(key_ref)  # type: ignore[arg-type]
-            except TypeError:
-                pass
-        return plugin.supports()

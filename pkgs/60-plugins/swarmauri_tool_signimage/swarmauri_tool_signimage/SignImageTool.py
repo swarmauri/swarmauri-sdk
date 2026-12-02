@@ -8,7 +8,7 @@ from threading import Lock
 from typing import Any, Literal
 
 from cryptography.hazmat.primitives.serialization import load_pem_private_key
-from MediaSigner import MediaSigner
+from MediaSigner import MediaSigner, MediaVerifier
 from pydantic import (
     BaseModel,
     ConfigDict,
@@ -74,9 +74,9 @@ async def verify_image_signature(
     image: bytes,
     signature_file: bytes,
     *,
-    signer: MediaSigner,
     algorithm: str,
     verify_options: dict[str, Any],
+    verifier: MediaVerifier | None = None,
 ) -> bool:
     """Verify the image and manifest with a trusted key and algorithm."""
     try:
@@ -100,7 +100,8 @@ async def verify_image_signature(
     except (ValueError, TypeError, KeyError, AttributeError):
         return False
 
-    return await signer.verify_envelope(
+    verifier = verifier if verifier is not None else MediaVerifier()
+    return await verifier.verify_envelope(
         _FORMAT,
         manifest,
         [signature],

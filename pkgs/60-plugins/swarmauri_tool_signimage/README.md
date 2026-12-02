@@ -137,7 +137,6 @@ import asyncio
 from pathlib import Path
 from sys import argv
 
-from MediaSigner import MediaSigner
 from swarmauri_tool_signimage import verify_image_signature
 
 
@@ -147,7 +146,6 @@ if __name__ == "__main__":
         verify_image_signature(
             image.read_bytes(),
             signature.read_bytes(),
-            signer=MediaSigner(),
             algorithm="EdDSA",
             verify_options={"ed_pubkeys": [trusted_public_key.read_bytes()]},
         )
@@ -156,6 +154,10 @@ if __name__ == "__main__":
     raise SystemExit(0 if valid else 1)
 ```
 <!-- readme-standards:end example.usage -->
+
+The image helper uses `MediaVerifier` by default. Applications can import
+`MediaVerifier` from `MediaSigner` and pass an existing verifier through the
+`verifier` argument. Image verification uses the trusted public key.
 
 **Expected output.** For an intact image and signature file with the matching trusted key, the script prints the following and exits with status `0`. An invalid signature or changed image prints `False` and exits with status `1`.
 
