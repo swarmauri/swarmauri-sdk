@@ -24,7 +24,7 @@ def image_artifact_key(scope: str, artifact_id: str) -> str:
 
 @dataclass(frozen=True)
 class ImageArtifact:
-    """Describe a stored image independently of its provider or signing status."""
+    """Describe a stored image and its generation details."""
 
     artifact_id: str
     media_type: str
