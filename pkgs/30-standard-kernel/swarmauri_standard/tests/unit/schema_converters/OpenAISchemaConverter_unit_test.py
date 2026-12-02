@@ -35,3 +35,20 @@ def test_convert():
     result = [Schema().convert(toolkit.tools[tool]) for tool in toolkit.tools]
     logging.info(result)
     assert json.loads(json.dumps(result))
+
+
+@pytest.mark.unit
+def test_convert_preserves_explicit_json_schema():
+    class SchemaTool(AdditionTool):
+        input_schema: dict
+
+    schema = {
+        "type": "object",
+        "properties": {
+            "values": {"type": "array", "items": {"type": "integer"}}
+        },
+        "required": ["values"],
+        "additionalProperties": False,
+    }
+    result = Schema().convert(SchemaTool(input_schema=schema))
+    assert result["function"]["parameters"] == schema

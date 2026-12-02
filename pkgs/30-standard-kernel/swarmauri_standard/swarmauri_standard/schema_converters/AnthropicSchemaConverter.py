@@ -12,6 +12,14 @@ class AnthropicSchemaConverter(SchemaConverterBase):
     type: Literal["AnthropicSchemaConverter"] = "AnthropicSchemaConverter"
 
     def convert(self, tool: SubclassUnion[ToolBase]) -> Dict[str, Any]:
+        input_schema = getattr(tool, "input_schema", None)
+        if input_schema is not None:
+            return {
+                "name": tool.name,
+                "description": tool.description,
+                "input_schema": input_schema,
+            }
+
         properties = {}
         required = []
 
