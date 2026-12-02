@@ -33,21 +33,22 @@
 
 ### Summary
 
-SkillAgent composes skill instructions with existing Swarmauri agents.
+SkillAgent adds selected skill instructions and resources to a conversation before calling a configured language model.
 
 ### Why This Package
 
-`swarmauri_agent_skill` isolates this responsibility: Skill-aware agent wrapper for Swarmauri. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_skill/swarmauri_agent_skill/__init__.py) exposes `SkillAgent`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
+Import `SkillAgent` from `swarmauri_agent_skill` to compose your model and skills in one agent. The agent selects skills, adds their context to the conversation, and returns the model's reply. [SkillAgent implementation](swarmauri_agent_skill/SkillAgent.py)
 
 ### When to Use
 
-Choose `swarmauri_agent_skill` when your integration needs skill-aware agent wrapper for Swarmauri. Match the imports below to your application boundary and install its declared dependencies before using the example.
+Use `SkillAgent` when the same model needs different instructions for different tasks, such as drafting and reviewing release notes.
 
 ### Features
 
-- Provides a first-class Swarmauri standard component.
-- Uses existing Swarmauri core and base contracts.
-- Keeps skill and agent composition language-agnostic at the package boundary.
+- Use one loaded skill automatically or select among multiple skills by name.
+- Discover filesystem skills from metadata and load instructions when a skill is selected.
+- Use `exec` or `aexec` and choose whether to keep conversation history between requests.
+- Provide a skill execution tool to models that accept a toolkit.
 
 ### Non-Goals
 
@@ -91,17 +92,53 @@ poetry add swarmauri_agent_skill
 
 #### Example
 
+From the package checkout, set `GROQ_API_KEY` in your environment. Run the script from this package's directory. The script sends the example prompt to Groq.
+
+```bash
+uv run --no-project --with swarmauri_agent_skill --with swarmauri_llm_groq python docs/readme/quick_start.py
+```
+
 <!-- readme-standards:begin example.quick-start -->
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_skill/docs/readme/quick_start.py).
 
 ```python
-# SkillAgent wraps an existing AgentBase implementation.
+import os
+
+from swarmauri_agent_skill import SkillAgent
+from swarmauri_base.llms.LLMBase import LLMBase
+from swarmauri_base.skills.SkillBase import SkillBase
+
+
+def create_agent(llm: LLMBase, skill: SkillBase) -> SkillAgent:
+    return SkillAgent(llm=llm, skills=[skill], require_skill=True)
+
+
+def main() -> None:
+    from swarmauri_llm_groq import GroqToolModel
+
+    llm = GroqToolModel(
+        api_key=os.environ["GROQ_API_KEY"],
+        name="openai/gpt-oss-20b",
+    )
+    skill = SkillBase(
+        name="release-summary",
+        description="Summarize a release in one sentence.",
+        instructions="Explain the user-facing change in one sentence.",
+    )
+    agent = create_agent(llm, skill)
+    print(
+        agent.exec("The SDK now supports loading skills from local folders.")
+    )
+
+
+if __name__ == "__main__":
+    main()
 ```
 <!-- readme-standards:end example.quick-start -->
 
 #### Expected Result
 
-The example demonstrates the documented `swarmauri_agent_skill` source boundary or workflow. Complete its required configuration first. README CI checks the maintained source’s syntax and declarations; it does not claim that external services or the application workflow were exercised.
+Pass a configured LLM and a loaded skill to `create_agent`. It returns a `SkillAgent` that selects the single loaded skill when you call `agent.exec(prompt)`.
 
 ---
 
@@ -109,21 +146,92 @@ The example demonstrates the documented `swarmauri_agent_skill` source boundary 
 
 ### Common Workflows
 
+To review a draft with filesystem skills, install `swarmauri_skill_local` alongside the quick-start dependencies. Create `skills/drafting/SKILL.md` and `skills/review/SKILL.md`. Each file needs YAML front matter with `name` and `description`, followed by the instructions. For example, use this content in `skills/review/SKILL.md`.
+
+```markdown
+---
+name: review
+description: Review a release note for clarity.
+---
+Identify unclear claims and suggest concise edits.
+```
+
+Use `name: drafting` with drafting instructions for the other skill. Save a draft to `draft.md`, then run the script. It loads both skill directories, explicitly selects the review skill, and prints the model's review.
+
+```bash
+uv run --no-project --with swarmauri_agent_skill --with swarmauri_llm_groq --with swarmauri_skill_local python docs/readme/usage.py skills/drafting skills/review draft.md
+```
+
+The [Groq example](examples/groq_skill_agent.py) also demonstrates a model invoking the skill execution tool against a local skill script.
+
 <!-- readme-standards:begin example.usage -->
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_skill/docs/readme/usage.py).
 
 ```python
-# SkillAgent wraps an existing AgentBase implementation.
+import argparse
+import os
+from pathlib import Path
+
+from swarmauri_agent_skill import SkillAgent
+from swarmauri_base.llms.LLMBase import LLMBase
+from swarmauri_base.skills.SkillBase import SkillBase
+
+
+def review_draft(
+    llm: LLMBase,
+    drafting_skill: SkillBase,
+    review_skill: SkillBase,
+    draft: str,
+):
+    agent = SkillAgent(
+        llm=llm,
+        skills=[drafting_skill, review_skill],
+        require_skill=True,
+    )
+    return agent.exec(
+        f"Review this draft:\n{draft}",
+        skill_names=[review_skill.name],
+    )
+
+
+def main() -> None:
+    from swarmauri_llm_groq import GroqToolModel
+    from swarmauri_skill_local import LocalSkill
+
+    parser = argparse.ArgumentParser(
+        description="Review a draft with SkillAgent."
+    )
+    parser.add_argument("drafting_skill", type=Path)
+    parser.add_argument("review_skill", type=Path)
+    parser.add_argument("draft", type=Path)
+    args = parser.parse_args()
+
+    llm = GroqToolModel(
+        api_key=os.environ["GROQ_API_KEY"],
+        name="openai/gpt-oss-20b",
+    )
+    print(
+        review_draft(
+            llm,
+            LocalSkill.from_path(args.drafting_skill),
+            LocalSkill.from_path(args.review_skill),
+            args.draft.read_text(encoding="utf-8"),
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()
 ```
 <!-- readme-standards:end example.usage -->
 
 ### Configuration
 
-Configure `swarmauri_agent_skill` through the APIs in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_skill/swarmauri_agent_skill/__init__.py); its [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_skill/pyproject.toml) describes installation requirements, not an implicit service configuration. No additional package-global configuration contract is inferred from dependencies.
+Pass a configured `LLMBase` implementation and loaded skills to `SkillAgent`. Use `turn_mode="single"` for isolated requests or `turn_mode="multi"` to keep conversation history. Pass `skill_names` to `exec` or `aexec` to select specific skills. For lazy loading from directories, use `SkillAgent.from_skill_roots(llm, roots, LocalSkill)`.
 
 ### Error Handling
 
-The inspected `swarmauri_agent_skill` source raises `TypeError`, `ValueError`. Handle these at the calling boundary and consult the implementation for the triggering conditions.
+An unknown name in `skill_names` raises `ValueError`. With `require_skill=True`, a request that matches no skill also raises `ValueError`. Handle provider failures separately from skill selection failures.
 
 ### Best Practices
 

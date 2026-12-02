@@ -1,4 +1,6 @@
 import sys
+from pathlib import Path
+from runpy import run_path
 from typing import Literal
 
 import pytest
@@ -110,6 +112,33 @@ def make_agent(
         execution_mode=execution_mode,
         require_skill=require_skill,
     )
+
+
+@pytest.mark.unit
+def test_readme_examples_create_an_agent_and_select_a_skill(
+    monkeypatch, demo_skill, review_skill
+):
+    examples = Path(__file__).resolve().parents[2] / "docs" / "readme"
+    quick_start = run_path(str(examples / "quick_start.py"))
+    usage = run_path(str(examples / "usage.py"))
+
+    agent = quick_start["create_agent"](EchoSkillLLM(), demo_skill)
+    assert isinstance(agent, SkillAgent)
+    assert agent.select_skills("Write a draft") == [demo_skill]
+
+    predict = EchoSkillLLM.predict
+
+    def verify_context(self, conversation, **kwargs):
+        context = conversation.system_context.content
+        assert "# Skill: review" in context
+        assert "# Skill: demo" not in context
+        return predict(self, conversation, **kwargs)
+
+    monkeypatch.setattr(EchoSkillLLM, "predict", verify_context)
+    reply = usage["review_draft"](
+        EchoSkillLLM(), demo_skill, review_skill, "A short release note."
+    )
+    assert "Review this draft:\nA short release note." in reply
 
 
 def test_skill_agent_is_not_nested_agent(demo_skill):
