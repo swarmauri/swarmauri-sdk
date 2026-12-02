@@ -95,13 +95,19 @@ poetry add swarmauri_agent_skill
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_skill/docs/readme/quick_start.py).
 
 ```python
-# SkillAgent wraps an existing AgentBase implementation.
+from swarmauri_agent_skill import SkillAgent
+from swarmauri_base.llms.LLMBase import LLMBase
+from swarmauri_base.skills.SkillBase import SkillBase
+
+
+def create_agent(llm: LLMBase, skill: SkillBase) -> SkillAgent:
+    return SkillAgent(llm=llm, skills=[skill], require_skill=True)
 ```
 <!-- readme-standards:end example.quick-start -->
 
 #### Expected Result
 
-The example demonstrates the documented `swarmauri_agent_skill` source boundary or workflow. Complete its required configuration first. README CI checks the maintained source’s syntax and declarations; it does not claim that external services or the application workflow were exercised.
+Pass a configured LLM and a loaded skill to `create_agent`. It returns a `SkillAgent` that selects the single loaded skill when you call `agent.exec(prompt)`.
 
 ---
 
@@ -109,11 +115,32 @@ The example demonstrates the documented `swarmauri_agent_skill` source boundary 
 
 ### Common Workflows
 
+To review a draft, pass a configured LLM and two distinct loaded skills to the example below. It selects the review skill by name and returns the model response.
+
 <!-- readme-standards:begin example.usage -->
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_skill/docs/readme/usage.py).
 
 ```python
-# SkillAgent wraps an existing AgentBase implementation.
+from swarmauri_agent_skill import SkillAgent
+from swarmauri_base.llms.LLMBase import LLMBase
+from swarmauri_base.skills.SkillBase import SkillBase
+
+
+def review_draft(
+    llm: LLMBase,
+    drafting_skill: SkillBase,
+    review_skill: SkillBase,
+    draft: str,
+):
+    agent = SkillAgent(
+        llm=llm,
+        skills=[drafting_skill, review_skill],
+        require_skill=True,
+    )
+    return agent.exec(
+        f"Review this draft:\n{draft}",
+        skill_names=[review_skill.name],
+    )
 ```
 <!-- readme-standards:end example.usage -->
 
