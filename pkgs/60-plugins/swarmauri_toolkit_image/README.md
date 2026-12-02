@@ -159,6 +159,13 @@ def save_first_signed_image(toolkit, result, output: Path):
 ```
 <!-- readme-standards:end example.usage -->
 
+**Expected output.** With a successful signing result and `Path("mug.png")`, the helper writes two files to the working directory.
+
+```text
+mug.png
+mug.jws.json
+```
+
 ### Configuration
 
 Use the public constructor or loader shown above. The caller supplies application-specific collaborators when constructing a component.

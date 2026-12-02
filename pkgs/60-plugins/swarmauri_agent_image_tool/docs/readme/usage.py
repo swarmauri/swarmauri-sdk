@@ -1,10 +1,11 @@
 from pathlib import Path
 
-from quick_start import run
+from swarmauri_agent_image_tool import ImageToolAgent
 
 
 def export(model, toolkit, destination: Path):
-    result = run(model, toolkit)
+    agent = ImageToolAgent(llm=model, toolkit=toolkit)
+    result = agent.exec("Generate an image of a blue ceramic mug and sign it.")
     if not result.signing_results:
         raise RuntimeError("No image signature was returned")
     signature = result.signing_results[0]

@@ -138,6 +138,13 @@ print(skill.instructions)
 ```
 <!-- readme-standards:end example.usage -->
 
+**Expected output.** The first line lists the allowed tool. The packaged instructions follow and begin with this sentence.
+
+```text
+['GenerateImageTool']
+Turn the user's request into a clear image prompt and call GenerateImageTool.
+```
+
 ### Configuration
 
 Use the public constructor or loader shown above. The caller supplies application-specific collaborators when constructing a component.

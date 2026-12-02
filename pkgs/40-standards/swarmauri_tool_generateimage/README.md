@@ -146,13 +146,34 @@ s’s OpenAIImgGenModel integration. Install the file storage and standard kerne
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_generateimage/docs/readme/usage.py).
 
 ```python
-from quick_start import main
+from pathlib import Path
+
+from swarmauri_core.image_gens.types import image_artifact_key
+from swarmauri_tool_generateimage import GenerateImageTool
 
 
-if __name__ == "__main__":
-    main()
+def export_pngs(
+    tool: GenerateImageTool, prompt: str, destination: Path
+) -> list[Path]:
+    destination.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for artifact in tool(prompt)["artifacts"]:
+        if artifact["media_type"] != "image/png":
+            continue
+        artifact_id = artifact["artifact_id"]
+        key = image_artifact_key(tool.scope, artifact_id)
+        path = destination / f"{artifact_id}.png"
+        path.write_bytes(tool.storage.get_blob(f"{key}/image"))
+        paths.append(path)
+    return paths
 ```
 <!-- readme-standards:end example.usage -->
+
+**Expected output.** Given one generated PNG and `Path("exports")`, `export_pngs` returns a list containing the path below and writes the original PNG bytes there. The filename uses the generated artifact ID.
+
+```text
+exports/1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d.5e6f70815e6f70815e6f70815e6f7081.png
+```
 
 ### Configuration
 

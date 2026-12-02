@@ -138,6 +138,13 @@ print(skill.instructions)
 ```
 <!-- readme-standards:end example.usage -->
 
+**Expected output.** The first line lists the allowed tool. The packaged instructions follow and begin with this sentence.
+
+```text
+['SignImageTool']
+For a request to sign an image, call SignImageTool with the artifact ID returned by GenerateImageTool or supplied by the user.
+```
+
 ### Configuration
 
 Use the public constructor or loader shown above. The caller supplies application-specific collaborators when constructing a component.

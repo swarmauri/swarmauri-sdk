@@ -157,6 +157,12 @@ if __name__ == "__main__":
 ```
 <!-- readme-standards:end example.usage -->
 
+**Expected output.** For an intact image and signature file with the matching trusted key, the script prints the following and exits with status `0`. An invalid signature or changed image prints `False` and exits with status `1`.
+
+```text
+True
+```
+
 ### Configuration
 
 Use the public constructor or loader shown above. The caller supplies application-specific collaborators when constructing a component.

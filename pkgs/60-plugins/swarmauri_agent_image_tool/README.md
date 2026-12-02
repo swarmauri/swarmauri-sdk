@@ -132,11 +132,12 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 ```python
 from pathlib import Path
 
-from quick_start import run
+from swarmauri_agent_image_tool import ImageToolAgent
 
 
 def export(model, toolkit, destination: Path):
-    result = run(model, toolkit)
+    agent = ImageToolAgent(llm=model, toolkit=toolkit)
+    result = agent.exec("Generate an image of a blue ceramic mug and sign it.")
     if not result.signing_results:
         raise RuntimeError("No image signature was returned")
     signature = result.signing_results[0]
@@ -148,6 +149,14 @@ def export(model, toolkit, destination: Path):
     return result
 ```
 <!-- readme-standards:end example.usage -->
+
+**Expected output.** With `Path("mug.png")` and a successful signed generation, `export` writes `mug.png` and `mug.jws.json`. The returned `ImageAgentResult` includes these values.
+
+| Field | Example value |
+|---|---|
+| `status` | `completed` |
+| `images[0]["signing_status"]` | `signed` |
+| `signing_results[0]["status"]` | `signed` |
 
 ### Configuration
 
