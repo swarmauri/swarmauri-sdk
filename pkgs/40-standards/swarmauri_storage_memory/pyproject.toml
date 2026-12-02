@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_storage_memory"
-version = "0.11.0"
+version = "0.11.1"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 description = "In-memory storage adapter for SwarmauriSDK"
 readme = "README.md"
@@ -22,7 +22,6 @@ classifiers = [
 dependencies = [
     "swarmauri_core",
     "swarmauri_base",
-    "swarmauri_standard",
 ]
 keywords = [
     "swarmauri",
@@ -38,7 +37,6 @@ license-files = ["LICENSE", "NOTICE"]
 [tool.uv.sources]
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 
 [tool.readme_standards]
 policy = "package-guide-v1"
