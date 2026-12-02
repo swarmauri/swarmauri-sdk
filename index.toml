@@ -5607,13 +5607,13 @@ workspace = true
 composes = ["swarmauri_tool_jupyterclearoutput", "swarmauri_tool_jupyterdisplay", "swarmauri_tool_jupyterdisplayhtml", "swarmauri_tool_jupyterexecuteandconvert", "swarmauri_tool_jupyterexecutecell", "swarmauri_tool_jupyterexecutenotebook", "swarmauri_tool_jupyterexecutenotebookwithparameters", "swarmauri_tool_jupyterexporthtml", "swarmauri_tool_jupyterexportlatex", "swarmauri_tool_jupyterexportmarkdown", "swarmauri_tool_jupyterexportpython", "swarmauri_tool_jupyterfromdict", "swarmauri_tool_jupytergetiopubmessage", "swarmauri_tool_jupytergetshellmessage", "swarmauri_tool_jupyterreadnotebook", "swarmauri_tool_jupyterruncell", "swarmauri_tool_jupytershutdownkernel", "swarmauri_tool_jupyterstartkernel", "swarmauri_tool_jupytervalidatenotebook", "swarmauri_tool_jupyterwritenotebook"]
 
 [[packages]]
-id = "swarmauri-toolkit-mcp"
-name = "swarmauri_toolkit_mcp"
-path = "pkgs/50-community/swarmauri_toolkit_mcp"
+id = "swarmauri-toolkit-mcpclient"
+name = "swarmauri_toolkit_mcpclient"
+path = "pkgs/50-community/swarmauri_toolkit_mcpclient"
 ecosystem = "pypi"
 layer = "50-community"
 order = 2
-order_reason = "orchestrator signal from metadata for swarmauri_toolkit_mcp"
+order_reason = "orchestrator signal from metadata for swarmauri_toolkit_mcpclient"
 dependencies = ["swarmauri-base"]
 [packages.metadata.swarmauri]
 family = "toolkit"

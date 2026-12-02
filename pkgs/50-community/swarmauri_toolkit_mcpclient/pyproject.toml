@@ -1,5 +1,5 @@
 [project]
-name = "swarmauri_toolkit_mcp"
+name = "swarmauri_toolkit_mcpclient"
 version = "0.1.0"
 description = "Discover and call Model Context Protocol server tools from Swarmauri agents."
 readme = "README.md"
@@ -32,7 +32,7 @@ dependencies = [
 Repository = "https://github.com/swarmauri/swarmauri-sdk"
 
 [project.entry-points."swarmauri.toolkits"]
-MCPToolkit = "swarmauri_toolkit_mcp:MCPToolkit"
+MCPToolkit = "swarmauri_toolkit_mcpclient:MCPToolkit"
 
 [tool.uv.sources]
 swarmauri_base = { workspace = true }
@@ -55,14 +55,14 @@ brand = "swarmauri"
 brand_catalog = "../../../tools/readme/brands.toml"
 repository = "https://github.com/swarmauri/swarmauri-sdk"
 ref = "master"
-package_path = "pkgs/50-community/swarmauri_toolkit_mcp"
+package_path = "pkgs/50-community/swarmauri_toolkit_mcpclient"
 layer = "community"
 lifecycle = "active"
 license_file = "LICENSE"
 notice_file = "NOTICE"
 
 [tool.readme_standards.distributions.pypi]
-name = "swarmauri_toolkit_mcp"
+name = "swarmauri_toolkit_mcpclient"
 published = false
 
 [tool.readme_standards.examples.quick_start]
@@ -83,11 +83,11 @@ url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-stand
 
 [tool.readme_standards.statuses.tests]
 label = "integration tests"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcp/tests/i9n/test_toolkit.py"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcpclient/tests/i9n/test_toolkit.py"
 
 [tool.readme_standards.statuses.certification]
 label = "not certified"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcp/README.md#certification-status"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcpclient/README.md#certification-status"
 
 [tool.readme_standards.statuses.governance]
 label = "repository policy"
@@ -95,4 +95,4 @@ url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLIC
 
 [tool.readme_standards.statuses.evidence]
 label = "source and tests"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcp/tests/i9n/test_toolkit.py"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcpclient/tests/i9n/test_toolkit.py"

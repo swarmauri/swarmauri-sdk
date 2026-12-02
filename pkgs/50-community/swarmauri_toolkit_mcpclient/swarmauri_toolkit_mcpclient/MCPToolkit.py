@@ -22,7 +22,7 @@ from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.toolkits.ToolkitBase import ToolkitBase
 from swarmauri_base.tools.ParameterBase import ParameterBase
 
-from swarmauri_toolkit_mcp.MCPTool import MCPTool
+from swarmauri_toolkit_mcpclient.MCPTool import MCPTool
 
 
 @asynccontextmanager

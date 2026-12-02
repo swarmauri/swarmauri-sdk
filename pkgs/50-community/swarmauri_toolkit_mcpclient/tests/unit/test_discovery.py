@@ -1,22 +1,25 @@
 """Check paginated discovery and package registration."""
 
 import asyncio
-from importlib.metadata import entry_points, version
+from importlib.metadata import distribution
 from unittest.mock import AsyncMock
 
 import pytest
 from mcp.types import ListToolsResult, Tool
 
-from swarmauri_toolkit_mcp import MCPToolkit, __version__
-from swarmauri_toolkit_mcp.MCPToolkit import _agent_name, _list_tools
+from swarmauri_toolkit_mcpclient import MCPToolkit, __version__
+from swarmauri_toolkit_mcpclient.MCPToolkit import _agent_name, _list_tools
 
 pytestmark = pytest.mark.unit
 
 
 def test_package_metadata():
-    assert __version__ == version("swarmauri_toolkit_mcp")
-    entry = entry_points(group="swarmauri.toolkits", name="MCPToolkit")
-    assert next(iter(entry)).load() is MCPToolkit
+    package = distribution("swarmauri_toolkit_mcpclient")
+    assert __version__ == package.version
+    (entry,) = package.entry_points.select(
+        group="swarmauri.toolkits", name="MCPToolkit"
+    )
+    assert entry.load() is MCPToolkit
 
 
 def test_paginated_discovery():

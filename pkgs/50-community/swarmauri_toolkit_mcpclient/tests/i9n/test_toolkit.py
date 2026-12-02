@@ -12,7 +12,7 @@ import httpx
 import pytest
 from mcp import StdioServerParameters
 
-from swarmauri_toolkit_mcp import MCPToolkit
+from swarmauri_toolkit_mcpclient import MCPToolkit
 
 pytestmark = pytest.mark.i9n
 SERVER = Path(__file__).with_name("fixture_server.py")

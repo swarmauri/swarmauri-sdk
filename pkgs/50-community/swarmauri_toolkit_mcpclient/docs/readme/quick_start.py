@@ -5,7 +5,7 @@ import sys
 
 from mcp import StdioServerParameters
 
-from swarmauri_toolkit_mcp import MCPToolkit
+from swarmauri_toolkit_mcpclient import MCPToolkit
 
 
 if __name__ == "__main__":

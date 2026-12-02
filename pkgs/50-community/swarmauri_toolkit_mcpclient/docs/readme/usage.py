@@ -2,7 +2,7 @@
 
 from swarmauri_standard.agents.ToolAgent import ToolAgent
 
-from swarmauri_toolkit_mcp import MCPToolkit
+from swarmauri_toolkit_mcpclient import MCPToolkit
 
 
 def ask_weather(llm, conversation):

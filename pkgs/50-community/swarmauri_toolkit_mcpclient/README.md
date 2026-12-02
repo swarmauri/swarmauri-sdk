@@ -1,28 +1,28 @@
-# swarmauri_toolkit_mcp
+# swarmauri_toolkit_mcpclient
 
 <!-- readme-standards:begin branding -->
 <p align="center"><a href="https://github.com/swarmauri/swarmauri-sdk"><img src="https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri.brand.theme.svg" alt="Swarmauri SDK" width="300"></a></p>
-<p align="center"><strong>swarmauri_toolkit_mcp</strong></p>
+<p align="center"><strong>swarmauri_toolkit_mcpclient</strong></p>
 <p align="center">Discover and call Model Context Protocol server tools from Swarmauri agents.</p>
 <p align="center">
-<a href="https://pypi.org/project/swarmauri_toolkit_mcp/"><img alt="pypi: swarmauri_toolkit_mcp unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=swarmauri_toolkit_mcp%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcp/pyproject.toml"><img alt="Source version: 0.1.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcp/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcp/pyproject.toml"><img alt="Layer: community" src="https://img.shields.io/static/v1?label=Layer&amp;message=community&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcp/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcp/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcp/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://pypi.org/project/swarmauri_toolkit_mcpclient/"><img alt="pypi: swarmauri_toolkit_mcpclient unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=swarmauri_toolkit_mcpclient%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcpclient/pyproject.toml"><img alt="Source version: 0.1.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcpclient/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcpclient/pyproject.toml"><img alt="Layer: community" src="https://img.shields.io/static/v1?label=Layer&amp;message=community&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcpclient/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcpclient/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcpclient/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=292421&amp;color=994525"></a>
 </p>
 <p align="center">
-<a href="https://pypi.org/project/swarmauri_toolkit_mcp/"><img alt="pypi downloads: swarmauri_toolkit_mcp: unpublished" src="https://img.shields.io/static/v1?label=pypi%20downloads&amp;message=swarmauri_toolkit_mcp%3A%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcp/README.md"><img alt="README hits: swarmauri_toolkit_mcp" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/pkgs/50-community/swarmauri_toolkit_mcp/README.md.svg?label=README%20hits&amp;labelColor=292421&amp;color=08704E"></a>
+<a href="https://pypi.org/project/swarmauri_toolkit_mcpclient/"><img alt="pypi downloads: swarmauri_toolkit_mcpclient: unpublished" src="https://img.shields.io/static/v1?label=pypi%20downloads&amp;message=swarmauri_toolkit_mcpclient%3A%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcpclient/README.md"><img alt="README hits: swarmauri_toolkit_mcpclient" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/pkgs/50-community/swarmauri_toolkit_mcpclient/README.md.svg?label=README%20hits&amp;labelColor=292421&amp;color=08704E"></a>
 </p>
 <p align="center">
 <a href="https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"><img alt="README standards: CI gate" src="https://img.shields.io/static/v1?label=README%20standards&amp;message=CI%20gate&amp;labelColor=292421&amp;color=67437E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcp/tests/i9n/test_toolkit.py"><img alt="Tests: integration tests" src="https://img.shields.io/static/v1?label=Tests&amp;message=integration%20tests&amp;labelColor=292421&amp;color=67437E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcp/README.md#certification-status"><img alt="Certification: not certified" src="https://img.shields.io/static/v1?label=Certification&amp;message=not%20certified&amp;labelColor=292421&amp;color=805500"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcpclient/tests/i9n/test_toolkit.py"><img alt="Tests: integration tests" src="https://img.shields.io/static/v1?label=Tests&amp;message=integration%20tests&amp;labelColor=292421&amp;color=67437E"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcpclient/README.md#certification-status"><img alt="Certification: not certified" src="https://img.shields.io/static/v1?label=Certification&amp;message=not%20certified&amp;labelColor=292421&amp;color=805500"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLICY.md"><img alt="Governance: repository policy" src="https://img.shields.io/static/v1?label=Governance&amp;message=repository%20policy&amp;labelColor=292421&amp;color=67437E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcp/tests/i9n/test_toolkit.py"><img alt="Evidence: source and tests" src="https://img.shields.io/static/v1?label=Evidence&amp;message=source%20and%20tests&amp;labelColor=292421&amp;color=67437E"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcpclient/tests/i9n/test_toolkit.py"><img alt="Evidence: source and tests" src="https://img.shields.io/static/v1?label=Evidence&amp;message=source%20and%20tests&amp;labelColor=292421&amp;color=67437E"></a>
 </p>
 <p align="center"><a href="#overview">Overview</a> · <a href="#installation">Installation</a> · <a href="#quick-start">Quick Start</a> · <a href="#usage">Usage</a> · <a href="#public-api-and-import-surfaces">API</a> · <a href="#contributing">Contributing</a> · <a href="#governance">Governance</a> · <a href="#license">License</a></p>
 <!-- readme-standards:end branding -->
@@ -67,7 +67,7 @@ Use Python 3.10 through 3.14 and a running HTTP MCP server or a local command th
 #### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
-`swarmauri_toolkit_mcp` is not declared published. From the source checkout:
+`swarmauri_toolkit_mcpclient` is not declared published. From the source checkout:
 
 ```bash
 uv pip install .
@@ -77,7 +77,7 @@ uv pip install .
 #### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
-`swarmauri_toolkit_mcp` is not declared published. From the source checkout:
+`swarmauri_toolkit_mcpclient` is not declared published. From the source checkout:
 
 ```bash
 python -m pip install .
@@ -87,10 +87,10 @@ python -m pip install .
 #### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
-`swarmauri_toolkit_mcp` is not declared published. From a separate Poetry project, replace the path with your checkout:
+`swarmauri_toolkit_mcpclient` is not declared published. From a separate Poetry project, replace the path with your checkout:
 
 ```bash
-poetry add /path/to/swarmauri_toolkit_mcp
+poetry add /path/to/swarmauri_toolkit_mcpclient
 ```
 <!-- readme-standards:end installation.poetry -->
 
@@ -99,7 +99,7 @@ poetry add /path/to/swarmauri_toolkit_mcp
 #### Example
 
 <!-- readme-standards:begin example.quick-start -->
-Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcp/docs/readme/quick_start.py).
+Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcpclient/docs/readme/quick_start.py).
 
 ```python
 """Discover and call a tool on the example stdio MCP server."""
@@ -109,7 +109,7 @@ import sys
 
 from mcp import StdioServerParameters
 
-from swarmauri_toolkit_mcp import MCPToolkit
+from swarmauri_toolkit_mcpclient import MCPToolkit
 
 
 if __name__ == "__main__":
@@ -134,14 +134,14 @@ The stdio example prints a structured result containing `{'total': 5}`.
 ### Common Workflows
 
 <!-- readme-standards:begin example.usage -->
-Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcp/docs/readme/usage.py).
+Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcpclient/docs/readme/usage.py).
 
 ```python
 """Give a Swarmauri agent access to a remote weather tool."""
 
 from swarmauri_standard.agents.ToolAgent import ToolAgent
 
-from swarmauri_toolkit_mcp import MCPToolkit
+from swarmauri_toolkit_mcpclient import MCPToolkit
 
 
 def ask_weather(llm, conversation):
@@ -180,12 +180,12 @@ The toolkit owns the MCP client session, paginated tool discovery, name mapping,
 
 ### Public API and Import Surfaces
 
-Import `MCPToolkit` or `MCPTool` from `swarmauri_toolkit_mcp`. The installed toolkit is also available under `swarmauri.toolkits.MCPToolkit`.
+Import `MCPToolkit` or `MCPTool` from `swarmauri_toolkit_mcpclient`. The installed toolkit is also available under `swarmauri.toolkits.MCPToolkit`.
 
 ### Entry Points
 
 <!-- readme-standards:begin entry-points -->
-- `swarmauri.toolkits` → `MCPToolkit` → `swarmauri_toolkit_mcp:MCPToolkit`
+- `swarmauri.toolkits` → `MCPToolkit` → `swarmauri_toolkit_mcpclient:MCPToolkit`
 <!-- readme-standards:end entry-points -->
 
 ### Injected Dependencies
@@ -268,7 +268,7 @@ See [the MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) for
 
 <!-- readme-standards:begin project-links -->
 - [Repository](https://github.com/swarmauri/swarmauri-sdk)
-- [pypi: swarmauri_toolkit_mcp](https://pypi.org/project/swarmauri_toolkit_mcp/)
+- [pypi: swarmauri_toolkit_mcpclient](https://pypi.org/project/swarmauri_toolkit_mcpclient/)
 <!-- readme-standards:end project-links -->
 
 ---
@@ -281,7 +281,7 @@ Submit toolkit changes through the [Swarmauri contribution guide](../../../AGENT
 
 ### Development Setup
 
-From the repository root, run `uv run --directory pkgs --package swarmauri_toolkit_mcp pytest 50-community/swarmauri_toolkit_mcp/tests`.
+From the repository root, run `uv run --directory pkgs --package swarmauri_toolkit_mcpclient pytest 50-community/swarmauri_toolkit_mcpclient/tests`.
 
 ### Notes for Maintainers
 
@@ -310,11 +310,11 @@ This initial community package is available from a repository checkout. Reconnec
 ### License
 
 <!-- readme-standards:begin license -->
-Licensed under `Apache-2.0`. See [LICENSE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcp/LICENSE).
+Licensed under `Apache-2.0`. See [LICENSE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcpclient/LICENSE).
 <!-- readme-standards:end license -->
 
 ### Notices
 
 <!-- readme-standards:begin notices -->
-See [NOTICE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcp/NOTICE) for attribution.
+See [NOTICE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_mcpclient/NOTICE) for attribution.
 <!-- readme-standards:end notices -->
