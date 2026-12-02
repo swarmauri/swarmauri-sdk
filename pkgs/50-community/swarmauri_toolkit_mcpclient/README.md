@@ -162,6 +162,50 @@ def ask_weather(llm, conversation):
 
 Pass HTTP request headers with `headers`, configure the per-request timeout with `timeout`, and choose tools by original server name with `allowed_tools`.
 
+**OAuth for Streamable HTTP**
+
+Pass an MCP SDK OAuth provider as `auth` when opening the toolkit.
+The provider authenticates both discovery and tool requests. Choose the provider
+and token storage in the application before giving the toolkit to an agent.
+
+```python
+from mcp.client.auth.extensions.client_credentials import (
+    ClientCredentialsOAuthProvider,
+)
+
+from swarmauri_toolkit_mcpclient import MCPToolkit
+
+
+def connect_agent(endpoint, issuer, client_id, client_secret, storage):
+    """Open an MCP session for a provisioned agent service principal."""
+    auth = ClientCredentialsOAuthProvider(
+        server_url=endpoint,
+        issuer=issuer,
+        client_id=client_id,
+        client_secret=client_secret,
+        storage=storage,
+    )
+    return MCPToolkit.connect(endpoint, auth=auth)
+```
+
+Use a separate service principal per autonomous agent when the MCP server must
+authorize or audit them individually. Load each principal's credentials from the
+application's secret store and pass its trusted authorization server `issuer`.
+The SDK obtains a new access token when the current service token expires.
+
+For user consent, pass `mcp.client.auth.OAuthClientProvider` with the application's
+redirect and callback handlers. Set `timeout` to accommodate the consent window,
+for example 300 seconds. The SDK uses authorization code with PKCE and renews
+access during the connection when the issuer provides a refresh token. A delegated grant carries the user's permissions. A distinct
+server-visible agent identity requires the issuer and server to support it.
+
+Supply a separate SDK `TokenStorage` scope per agent, authorization issuer, MCP
+resource, and delegated user or grant. The application controls persistence and
+should coordinate concurrent connections that share a refresh-token grant. Use a
+fresh provider per connection and HTTPS in production. A stored client
+registration should be bound to its issuer. Keep credentials in the application
+and turn consent or reauthorization into an application interaction.
+
 ### Error Handling
 
 Check `isError` in the result for server-reported tool failures. Transport and protocol failures raise exceptions. An unknown allowlist entry fails discovery.

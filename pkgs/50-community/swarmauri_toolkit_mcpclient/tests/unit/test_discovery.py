@@ -4,7 +4,9 @@ import asyncio
 from importlib.metadata import distribution
 from unittest.mock import AsyncMock
 
+import httpx
 import pytest
+from mcp import StdioServerParameters
 from mcp.types import ListToolsResult, Tool
 
 from swarmauri_toolkit_mcpclient import MCPToolkit, __version__
@@ -48,3 +50,21 @@ def test_agent_aliases_are_distinct():
     assert _agent_name("same_name") == "same_name"
     assert _agent_name("same.name") != _agent_name("same/name")
     assert len(_agent_name("name" * 20)) == 64
+
+
+def test_http_auth_rejects_stdio_and_conflicting_header():
+    auth = httpx.BasicAuth("test", "test")
+    with pytest.raises(ValueError, match="only to HTTP"):
+        with MCPToolkit.connect(
+            StdioServerParameters(command="unused"), auth=auth
+        ):
+            pytest.fail("A stdio connection accepted HTTP auth")
+    with pytest.raises(
+        ValueError, match="either auth or an Authorization header"
+    ):
+        with MCPToolkit.connect(
+            "https://tools.example.test/mcp",
+            auth=auth,
+            headers={"authorization": "Bearer test"},
+        ):
+            pytest.fail("Multiple client authentication sources were accepted")

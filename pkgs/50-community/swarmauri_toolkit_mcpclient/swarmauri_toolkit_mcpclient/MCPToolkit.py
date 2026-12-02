@@ -29,12 +29,13 @@ from swarmauri_toolkit_mcpclient.MCPTool import MCPTool
 async def _connect(
     server: str | StdioServerParameters,
     headers: Mapping[str, str] | None,
+    auth: httpx.Auth | None,
     timeout: float,
 ) -> AsyncIterator[ClientSession]:
     async with AsyncExitStack() as stack:
         if isinstance(server, str):
             http_client = await stack.enter_async_context(
-                httpx.AsyncClient(headers=headers, timeout=timeout)
+                httpx.AsyncClient(headers=headers, auth=auth, timeout=timeout)
             )
             read, write, _ = await stack.enter_async_context(
                 streamable_http_client(server, http_client=http_client)
@@ -121,6 +122,7 @@ class MCPToolkit(ToolkitBase):
         server: str | StdioServerParameters,
         *,
         headers: Mapping[str, str] | None = None,
+        auth: httpx.Auth | None = None,
         timeout: float = 30,
         allowed_tools: Collection[str] | None = None,
     ) -> Iterator["MCPToolkit"]:
@@ -129,6 +131,7 @@ class MCPToolkit(ToolkitBase):
         Args:
             server: A Streamable HTTP endpoint URL or stdio server parameters.
             headers: Optional authentication or application headers for HTTP.
+            auth: Optional HTTP auth provider, such as an MCP OAuth provider.
             timeout: Request timeout in seconds.
             allowed_tools: Original MCP tool names to expose, if specified.
 
@@ -139,13 +142,22 @@ class MCPToolkit(ToolkitBase):
             raise ValueError("MCP request timeout must be positive.")
         if headers is not None and not isinstance(server, str):
             raise ValueError("MCP headers apply only to HTTP connections.")
+        if auth is not None:
+            if not isinstance(server, str):
+                raise ValueError(
+                    "MCP HTTP auth applies only to HTTP connections."
+                )
+            if headers is not None and any(
+                name.lower() == "authorization" for name in headers
+            ):
+                raise ValueError("Use either auth or an Authorization header.")
         if isinstance(allowed_tools, str):
             raise TypeError("Pass allowed_tools as a collection of names.")
 
         with start_blocking_portal() as portal, ExitStack() as connection:
             session = connection.enter_context(
                 portal.wrap_async_context_manager(
-                    _connect(server, headers, timeout)
+                    _connect(server, headers, auth, timeout)
                 )
             )
             try:
