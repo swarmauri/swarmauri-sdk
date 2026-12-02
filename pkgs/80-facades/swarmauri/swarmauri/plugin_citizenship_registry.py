@@ -120,6 +120,9 @@ class PluginCitizenshipRegistry:
         "swarmauri.tools.ReadSkillResource": (
             "swarmauri_tool_readskillresource.ReadSkillResource"
         ),
+        "swarmauri.tools.GenerateImageTool": (
+            "swarmauri_tool_generateimage.GenerateImageTool"
+        ),
         "swarmauri.tools.ActivateSkill": (
             "swarmauri_tool_activateskill.ActivateSkill"
         ),
@@ -151,6 +154,12 @@ class PluginCitizenshipRegistry:
         "swarmauri.tools.AskUserTool": "swarmauri_tool_askuser.AskUserTool",
         "swarmauri.skills.DummyFileSystemSkill": (
             "swarmauri_skill_dummy_filesystem.DummyFileSystemSkill"
+        ),
+        "swarmauri.skills.ImageGenerationSkill": (
+            "swarmauri_skill_image_generation.ImageGenerationSkill"
+        ),
+        "swarmauri.skills.ImageSigningSkill": (
+            "swarmauri_skill_image_signing.ImageSigningSkill"
         ),
         "swarmauri.skills.DummyLocalSkill": (
             "swarmauri_skill_dummy_local.DummyLocalSkill"

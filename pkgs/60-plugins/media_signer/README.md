@@ -6,7 +6,7 @@
 <p align="center">Swarmauri signing facade plugin that aggregates registered SigningBase providers.</p>
 <p align="center">
 <a href="https://pypi.org/project/MediaSigner/"><img alt="pypi: MediaSigner" src="https://img.shields.io/pypi/v/MediaSigner?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/pyproject.toml"><img alt="Source version: 0.11.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.1&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/pyproject.toml"><img alt="Layer: plugins" src="https://img.shields.io/static/v1?label=Layer&amp;message=plugins&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
@@ -130,29 +130,40 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 import asyncio
+from pathlib import Path
+
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from MediaSigner import MediaSigner
-from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
-
-# Optionally pass a key provider so plugins receive a shared source for
-# retrieving signing material.
-key_provider: IKeyProvider | None = None
-signer = MediaSigner(key_provider=key_provider)
 
 
-async def sign_payload(payload: bytes) -> None:
-    signatures = await signer.sign_bytes("jws", key="my-key", payload=payload)
-    assert signatures, "At least one signature should be returned"
-    print(signer.supports("jws"))
+async def main() -> None:
+    private_key = Ed25519PrivateKey.generate()
+    payload = b"example payload"
+    signatures = await MediaSigner().sign_bytes(
+        "JWSSigner",
+        key={
+            "kind": "raw_ed25519_sk",
+            "bytes": private_key.private_bytes_raw(),
+        },
+        payload=payload,
+        alg="EdDSA",
+    )
+    Path("payload.bin").write_bytes(payload)
+    Path("payload.jws").write_bytes(signatures[0].artifact)
+    Path("public.key").write_bytes(private_key.public_key().public_bytes_raw())
+    print("Wrote payload.bin, payload.jws, and public.key")
 
 
-asyncio.run(sign_payload(b"payload"))
+if __name__ == "__main__":
+    asyncio.run(main())
 ```
 <!-- readme-standards:end example.quick-start -->
 
 #### Expected Result
 
-The example demonstrates the documented `MediaSigner` source boundary or workflow. Complete its required configuration first. README CI checks the maintained source’s syntax and declarations; it does not claim that external services or the application workflow were exercised.
+The script prints `Wrote payload.bin, payload.jws, and public.key`. The payload
+and signature can be verified using the public key file.
 
 ---
 
@@ -165,62 +176,61 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 import asyncio
+from pathlib import Path
+from sys import argv
 
-from MediaSigner import MediaSigner
-from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
+from swarmauri_core.signing.types import Signature
 
-# Optionally pass a key provider so plugins receive a shared source for
-# retrieving signing material.
-key_provider: IKeyProvider | None = None
-signer = MediaSigner(key_provider=key_provider)
+from MediaSigner import MediaVerifier
 
 
-async def sign_payload(payload: bytes) -> None:
-    signatures = await signer.sign_bytes("jws", key="my-key", payload=payload)
-    assert signatures, "At least one signature should be returned"
-    print(signer.supports("jws"))
+async def verify(payload: Path, token: Path, public_key: Path) -> bool:
+    signature = Signature(
+        kid=None,
+        version=None,
+        format="jws-compact",
+        mode="attached",
+        alg="EdDSA",
+        artifact=token.read_bytes(),
+        meta={"payload_kind": "bytes"},
+    )
+    return await MediaVerifier().verify_bytes(
+        "JWSSigner",
+        payload.read_bytes(),
+        [signature],
+        opts={
+            "ed_pubkeys": [public_key.read_bytes()],
+            "alg_allowlist": ["EdDSA"],
+        },
+    )
 
 
-asyncio.run(sign_payload(b"payload"))
+if __name__ == "__main__":
+    valid = asyncio.run(verify(*map(Path, argv[1:])))
+    print(valid)
+    raise SystemExit(0 if valid else 1)
 ```
 <!-- readme-standards:end example.usage -->
 
-**Integrating a key provider**
+**Expected output.** Run the quick-start script in a working directory to create
+`payload.bin`, `payload.jws`, and `public.key`. Pass those three files to the
+usage script in that order. It prints `True` for the original payload and
+`False` if the payload changes.
 
-Any Swarmauri key provider can be shared with the facade so backends receive
-ready-to-use key material:
-
-```python
-import asyncio
-
-from MediaSigner import MediaSigner
-from swarmauri_keyprovider_inmemory import InMemoryKeyProvider
-
-provider = InMemoryKeyProvider(keys={"local://demo": b"secret"})
-signer = MediaSigner(key_provider=provider)
-
-
-async def main() -> None:
-    signatures = await signer.sign_bytes(
-        "jws",
-        key="local://demo",
-        payload=b"demo",
-        alg="HS256",
-        opts={"kid": "demo"},
-    )
-    print(signatures[0].mode)
-
-
-asyncio.run(main())
-```
+For verification of external artifacts, obtain the trusted public key through
+your own trust configuration. Applications that sign with managed keys can
+pass a key provider to `MediaSigner(key_provider=provider)`.
 
 **Discover installed plugins**
 
-Use the facade to list installed signers and inspect their capabilities:
+List the installed signature backends and their capabilities.
 
 ```python
-for format_name in signer.supported_formats():
-    capabilities = signer.supports(format_name)
+from MediaSigner import MediaVerifier
+
+verifier = MediaVerifier()
+for format_name in verifier.supported_formats():
+    capabilities = verifier.supports(format_name)
     print(format_name, list(capabilities))
 ```
 
@@ -248,7 +258,7 @@ Use the explicit `MediaSigner` imports documented below and keep collaborator co
 
 Import namespace: `MediaSigner`.
 
-Source-declared exports or types: `MediaSigner`.
+Import `MediaSigner` for signing and verification or `MediaVerifier` for verification.
 
 Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/MediaSigner/__init__.py) for exact signatures; this inventory does not designate every internal module as stable.
 
@@ -387,14 +397,14 @@ MediaSigner ships a small CLI for quick inspection and automation:
 
 ```bash
 media-signer list                 # List available formats
-media-signer supports jws         # Show capability metadata
-media-signer sign-bytes jws \
+media-signer supports JWSSigner         # Show capability metadata
+media-signer sign-bytes JWSSigner \
   --alg HS256 \
   --key key.json \
   --input payload.bin \
   --output signatures.json
 
-media-signer verify-bytes jws \
+media-signer verify-bytes JWSSigner \
   --input payload.bin \
   --sigs signatures.json \
   --opts verify-keys.json
@@ -417,7 +427,7 @@ Changes to `MediaSigner` follow the maintainer review process of [swarmauri/swar
 
 ### Lifecycle and Migration
 
-The `MediaSigner` source version is `0.11.0`.
+The `MediaSigner` source version is `0.11.1`.
 
 ---
 

@@ -2101,6 +2101,34 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-skill-image-generation"
+name = "swarmauri_skill_image_generation"
+path = "pkgs/40-standards/swarmauri_skill_image_generation"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "skill"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-skill-image-signing"
+name = "swarmauri_skill_image_signing"
+path = "pkgs/40-standards/swarmauri_skill_image_signing"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "skill"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-skill-local"
 name = "swarmauri_skill_local"
 path = "pkgs/40-standards/swarmauri_skill_local"
@@ -2123,7 +2151,7 @@ ecosystem = "pypi"
 layer = "40-standards"
 order = 0
 order_reason = "single-capability package by default"
-dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-standard"]
+dependencies = ["swarmauri-base", "swarmauri-core"]
 [packages.metadata.swarmauri]
 family = "storage"
 role = "atomic-concrete"
@@ -2168,7 +2196,7 @@ ecosystem = "pypi"
 layer = "40-standards"
 order = 0
 order_reason = "single-capability package by default"
-dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-standard"]
+dependencies = ["swarmauri-base", "swarmauri-core"]
 [packages.metadata.swarmauri]
 family = "storage"
 role = "atomic-concrete"
@@ -2482,6 +2510,20 @@ workspace = true
 id = "swarmauri-tool-containernewsession"
 name = "swarmauri_tool_containernewsession"
 path = "pkgs/40-standards/swarmauri_tool_containernewsession"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-generateimage"
+name = "swarmauri_tool_generateimage"
+path = "pkgs/40-standards/swarmauri_tool_generateimage"
 ecosystem = "pypi"
 layer = "40-standards"
 order = 0
@@ -5565,6 +5607,34 @@ workspace = true
 composes = ["swarmauri_tool_jupyterclearoutput", "swarmauri_tool_jupyterdisplay", "swarmauri_tool_jupyterdisplayhtml", "swarmauri_tool_jupyterexecuteandconvert", "swarmauri_tool_jupyterexecutecell", "swarmauri_tool_jupyterexecutenotebook", "swarmauri_tool_jupyterexecutenotebookwithparameters", "swarmauri_tool_jupyterexporthtml", "swarmauri_tool_jupyterexportlatex", "swarmauri_tool_jupyterexportmarkdown", "swarmauri_tool_jupyterexportpython", "swarmauri_tool_jupyterfromdict", "swarmauri_tool_jupytergetiopubmessage", "swarmauri_tool_jupytergetshellmessage", "swarmauri_tool_jupyterreadnotebook", "swarmauri_tool_jupyterruncell", "swarmauri_tool_jupytershutdownkernel", "swarmauri_tool_jupyterstartkernel", "swarmauri_tool_jupytervalidatenotebook", "swarmauri_tool_jupyterwritenotebook"]
 
 [[packages]]
+id = "swarmauri-agent-image-skill"
+name = "swarmauri_agent_image_skill"
+path = "pkgs/60-plugins/swarmauri_agent_image_skill"
+ecosystem = "pypi"
+layer = "60-plugins"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "agent"
+role = "plugin"
+maturity = "plugin"
+workspace = true
+
+[[packages]]
+id = "swarmauri-agent-image-tool"
+name = "swarmauri_agent_image_tool"
+path = "pkgs/60-plugins/swarmauri_agent_image_tool"
+ecosystem = "pypi"
+layer = "60-plugins"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "agent"
+role = "plugin"
+maturity = "plugin"
+workspace = true
+
+[[packages]]
 id = "embedxmp"
 name = "EmbedXMP"
 path = "pkgs/60-plugins/EmbedXMP"
@@ -5590,6 +5660,20 @@ order = 0
 order_reason = "single-capability package by default"
 [packages.metadata.swarmauri]
 family = "example"
+role = "plugin"
+maturity = "plugin"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-signimage"
+name = "swarmauri_tool_signimage"
+path = "pkgs/60-plugins/swarmauri_tool_signimage"
+ecosystem = "pypi"
+layer = "60-plugins"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "tool"
 role = "plugin"
 maturity = "plugin"
 workspace = true
@@ -5639,6 +5723,20 @@ role = "plugin-orchestrator"
 maturity = "plugin"
 workspace = true
 composes = ["EmbedXMP", "MediaSigner"]
+
+[[packages]]
+id = "swarmauri-toolkit-image"
+name = "swarmauri_toolkit_image"
+path = "pkgs/60-plugins/swarmauri_toolkit_image"
+ecosystem = "pypi"
+layer = "60-plugins"
+order = 2
+order_reason = "orchestrator signal from metadata for swarmauri_toolkit_image"
+[packages.metadata.swarmauri]
+family = "toolkit"
+role = "plugin-orchestrator"
+maturity = "plugin"
+workspace = true
 
 [[packages]]
 id = "6w"

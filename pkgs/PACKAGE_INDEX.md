@@ -21,9 +21,9 @@ fail validation because they make composition order ambiguous.
 | `10-interfaces` | 1 | 1 | interface and protocol contracts |
 | `20-bases` | 1 | 1 | reusable base classes, mixins, and component models |
 | `30-standard-kernel` | 1 | 1 | bundled first-party standard component kernel |
-| `40-standards` | 238 | 238 | first-party split standard packages |
+| `40-standards` | 241 | 241 | first-party split standard packages |
 | `50-community` | 130 | 130 | community and provider-specific packages |
-| `60-plugins` | 5 | 5 | plugin packages and plugin examples |
+| `60-plugins` | 9 | 9 | plugin packages and plugin examples |
 | `70-experimental` | 45 | 13 | incubating and planning-stage packages |
 | `80-facades` | 1 | 1 | aggregate user-facing facade packages |
 | `90-deprecated` | 6 | 3 | deprecated compatibility packages |
@@ -192,6 +192,8 @@ fail validation because they make composition order ambiguous.
 | `40.0` | [swarmauri_skill_dummy_filesystem](40-standards/swarmauri_skill_dummy_filesystem/) | `40-standards/swarmauri_skill_dummy_filesystem` | `skill` | `atomic-concrete` | `standard` | yes |
 | `40.0` | [swarmauri_skill_dummy_local](40-standards/swarmauri_skill_dummy_local/) | `40-standards/swarmauri_skill_dummy_local` | `skill` | `atomic-concrete` | `standard` | yes |
 | `40.0` | [swarmauri_skill_filesystem](40-standards/swarmauri_skill_filesystem/) | `40-standards/swarmauri_skill_filesystem` | `skill` | `atomic-concrete` | `standard` | yes |
+| `40.0` | [swarmauri_skill_image_generation](40-standards/swarmauri_skill_image_generation/) | `40-standards/swarmauri_skill_image_generation` | `skill` | `atomic-concrete` | `standard` | yes |
+| `40.0` | [swarmauri_skill_image_signing](40-standards/swarmauri_skill_image_signing/) | `40-standards/swarmauri_skill_image_signing` | `skill` | `atomic-concrete` | `standard` | yes |
 | `40.0` | [swarmauri_skill_local](40-standards/swarmauri_skill_local/) | `40-standards/swarmauri_skill_local` | `skill` | `atomic-concrete` | `standard` | yes |
 | `40.0` | [swarmauri_storage_file](40-standards/swarmauri_storage_file/) | `40-standards/swarmauri_storage_file` | `storage` | `atomic-concrete` | `standard` | yes |
 | `40.0` | [swarmauri_storage_github](40-standards/swarmauri_storage_github/) | `40-standards/swarmauri_storage_github` | `storage` | `atomic-concrete` | `standard` | yes |
@@ -219,6 +221,7 @@ fail validation because they make composition order ambiguous.
 | `40.0` | [swarmauri_tool_containerfeedchars](40-standards/swarmauri_tool_containerfeedchars/) | `40-standards/swarmauri_tool_containerfeedchars` | `tool` | `atomic-concrete` | `standard` | yes |
 | `40.0` | [swarmauri_tool_containermakepr](40-standards/swarmauri_tool_containermakepr/) | `40-standards/swarmauri_tool_containermakepr` | `tool` | `atomic-concrete` | `standard` | yes |
 | `40.0` | [swarmauri_tool_containernewsession](40-standards/swarmauri_tool_containernewsession/) | `40-standards/swarmauri_tool_containernewsession` | `tool` | `atomic-concrete` | `standard` | yes |
+| `40.0` | [swarmauri_tool_generateimage](40-standards/swarmauri_tool_generateimage/) | `40-standards/swarmauri_tool_generateimage` | `tool` | `atomic-concrete` | `standard` | yes |
 | `40.0` | [swarmauri_tool_githubloader](40-standards/swarmauri_tool_githubloader/) | `40-standards/swarmauri_tool_githubloader` | `tool` | `atomic-concrete` | `standard` | yes |
 | `40.0` | [swarmauri_tool_httploaded](40-standards/swarmauri_tool_httploaded/) | `40-standards/swarmauri_tool_httploaded` | `tool` | `atomic-concrete` | `standard` | yes |
 | `40.0` | [swarmauri_tool_inspectruntimetool](40-standards/swarmauri_tool_inspectruntimetool/) | `40-standards/swarmauri_tool_inspectruntimetool` | `tool` | `atomic-concrete` | `standard` | yes |
@@ -436,11 +439,15 @@ fail validation because they make composition order ambiguous.
 
 | Index | Package | Path | Family | Role | Maturity | Workspace |
 |---|---|---|---|---|---|---|
+| `60.0` | [swarmauri_agent_image_skill](60-plugins/swarmauri_agent_image_skill/) | `60-plugins/swarmauri_agent_image_skill` | `agent` | `plugin` | `plugin` | yes |
+| `60.0` | [swarmauri_agent_image_tool](60-plugins/swarmauri_agent_image_tool/) | `60-plugins/swarmauri_agent_image_tool` | `agent` | `plugin` | `plugin` | yes |
 | `60.0` | [EmbedXMP](60-plugins/EmbedXMP/) | `60-plugins/EmbedXMP` | `embedxmp` | `plugin` | `plugin` | yes |
 | `60.0` | [swm_example_plugin](60-plugins/example_plugin/) | `60-plugins/example_plugin` | `example` | `plugin` | `plugin` | yes |
+| `60.0` | [swarmauri_tool_signimage](60-plugins/swarmauri_tool_signimage/) | `60-plugins/swarmauri_tool_signimage` | `tool` | `plugin` | `plugin` | yes |
 | `60.0` | [zdx](60-plugins/zdx/) | `60-plugins/zdx` | `zdx` | `plugin` | `plugin` | yes |
 | `60.1` | [MediaSigner](60-plugins/media_signer/) | `60-plugins/media_signer` | `mediasigner` | `plugin-composite` | `plugin` | yes |
 | `60.2` | [EmbeddedSigner](60-plugins/embedded_signer/) | `60-plugins/embedded_signer` | `embeddedsigner` | `plugin-orchestrator` | `plugin` | yes |
+| `60.2` | [swarmauri_toolkit_image](60-plugins/swarmauri_toolkit_image/) | `60-plugins/swarmauri_toolkit_image` | `toolkit` | `plugin-orchestrator` | `plugin` | yes |
 
 ### `70-experimental`
 
@@ -673,6 +680,8 @@ fail validation because they make composition order ambiguous.
 | [swarmauri_skill_dummy_filesystem](40-standards/swarmauri_skill_dummy_filesystem/) | `skill` | `atomic-concrete` | `inferred` | 0 | single-capability package by default |
 | [swarmauri_skill_dummy_local](40-standards/swarmauri_skill_dummy_local/) | `skill` | `atomic-concrete` | `inferred` | 0 | single-capability package by default |
 | [swarmauri_skill_filesystem](40-standards/swarmauri_skill_filesystem/) | `skill` | `atomic-concrete` | `inferred` | 0 | single-capability package by default |
+| [swarmauri_skill_image_generation](40-standards/swarmauri_skill_image_generation/) | `skill` | `atomic-concrete` | `inferred` | 0 | single-capability package by default |
+| [swarmauri_skill_image_signing](40-standards/swarmauri_skill_image_signing/) | `skill` | `atomic-concrete` | `inferred` | 0 | single-capability package by default |
 | [swarmauri_skill_local](40-standards/swarmauri_skill_local/) | `skill` | `atomic-concrete` | `inferred` | 0 | single-capability package by default |
 | [swarmauri_storage_file](40-standards/swarmauri_storage_file/) | `storage` | `atomic-concrete` | `inferred` | 0 | single-capability package by default |
 | [swarmauri_storage_github](40-standards/swarmauri_storage_github/) | `storage` | `atomic-concrete` | `inferred` | 0 | single-capability package by default |
@@ -700,6 +709,7 @@ fail validation because they make composition order ambiguous.
 | [swarmauri_tool_containerfeedchars](40-standards/swarmauri_tool_containerfeedchars/) | `tool` | `atomic-concrete` | `inferred` | 0 | single-capability package by default |
 | [swarmauri_tool_containermakepr](40-standards/swarmauri_tool_containermakepr/) | `tool` | `atomic-concrete` | `inferred` | 0 | single-capability package by default |
 | [swarmauri_tool_containernewsession](40-standards/swarmauri_tool_containernewsession/) | `tool` | `atomic-concrete` | `inferred` | 0 | single-capability package by default |
+| [swarmauri_tool_generateimage](40-standards/swarmauri_tool_generateimage/) | `tool` | `atomic-concrete` | `inferred` | 0 | single-capability package by default |
 | [swarmauri_tool_githubloader](40-standards/swarmauri_tool_githubloader/) | `tool` | `atomic-concrete` | `inferred` | 0 | single-capability package by default |
 | [swarmauri_tool_httploaded](40-standards/swarmauri_tool_httploaded/) | `tool` | `atomic-concrete` | `inferred` | 0 | single-capability package by default |
 | [swarmauri_tool_inspectruntimetool](40-standards/swarmauri_tool_inspectruntimetool/) | `tool` | `atomic-concrete` | `inferred` | 0 | single-capability package by default |
@@ -937,8 +947,11 @@ fail validation because they make composition order ambiguous.
 
 | Package | Family | Role | Source | Composes | Order reason |
 |---|---|---|---|---:|---|
+| [swarmauri_agent_image_skill](60-plugins/swarmauri_agent_image_skill/) | `agent` | `plugin` | `inferred` | 0 | single-capability package by default |
+| [swarmauri_agent_image_tool](60-plugins/swarmauri_agent_image_tool/) | `agent` | `plugin` | `inferred` | 0 | single-capability package by default |
 | [EmbedXMP](60-plugins/EmbedXMP/) | `embedxmp` | `plugin` | `inferred` | 1 | single-capability package by default |
 | [swm_example_plugin](60-plugins/example_plugin/) | `example` | `plugin` | `inferred` | 0 | single-capability package by default |
+| [swarmauri_tool_signimage](60-plugins/swarmauri_tool_signimage/) | `tool` | `plugin` | `inferred` | 0 | single-capability package by default |
 | [zdx](60-plugins/zdx/) | `zdx` | `plugin` | `inferred` | 0 | single-capability package by default |
 
 ### `60.1`
@@ -952,6 +965,7 @@ fail validation because they make composition order ambiguous.
 | Package | Family | Role | Source | Composes | Order reason |
 |---|---|---|---|---:|---|
 | [EmbeddedSigner](60-plugins/embedded_signer/) | `embeddedsigner` | `plugin-orchestrator` | `inferred` | 2 | raised to order 2 because it depends on same-layer package MediaSigner at 60.1 |
+| [swarmauri_toolkit_image](60-plugins/swarmauri_toolkit_image/) | `toolkit` | `plugin-orchestrator` | `inferred` | 0 | orchestrator signal from metadata for swarmauri_toolkit_image |
 
 ### `70.0`
 
@@ -1084,6 +1098,8 @@ fail validation because they make composition order ambiguous.
 | `40.0` | [swarmauri_agent_skill](40-standards/swarmauri_agent_skill/) | `40-standards` | `40-standards/swarmauri_agent_skill` | `atomic-concrete` | `standard` | yes |
 | `40.0` | [swarmauri_agent_texttospeech](40-standards/swarmauri_agent_texttospeech/) | `40-standards` | `40-standards/swarmauri_agent_texttospeech` | `atomic-concrete` | `standard` | yes |
 | `40.0` | [swarmauri_agent_wimse](40-standards/swarmauri_agent_wimse/) | `40-standards` | `40-standards/swarmauri_agent_wimse` | `atomic-concrete` | `standard` | yes |
+| `60.0` | [swarmauri_agent_image_skill](60-plugins/swarmauri_agent_image_skill/) | `60-plugins` | `60-plugins/swarmauri_agent_image_skill` | `plugin` | `plugin` | yes |
+| `60.0` | [swarmauri_agent_image_tool](60-plugins/swarmauri_agent_image_tool/) | `60-plugins` | `60-plugins/swarmauri_agent_image_tool` | `plugin` | `plugin` | yes |
 
 ### `auth_idp`
 
@@ -1652,6 +1668,8 @@ fail validation because they make composition order ambiguous.
 | `40.0` | [swarmauri_skill_dummy_filesystem](40-standards/swarmauri_skill_dummy_filesystem/) | `40-standards` | `40-standards/swarmauri_skill_dummy_filesystem` | `atomic-concrete` | `standard` | yes |
 | `40.0` | [swarmauri_skill_dummy_local](40-standards/swarmauri_skill_dummy_local/) | `40-standards` | `40-standards/swarmauri_skill_dummy_local` | `atomic-concrete` | `standard` | yes |
 | `40.0` | [swarmauri_skill_filesystem](40-standards/swarmauri_skill_filesystem/) | `40-standards` | `40-standards/swarmauri_skill_filesystem` | `atomic-concrete` | `standard` | yes |
+| `40.0` | [swarmauri_skill_image_generation](40-standards/swarmauri_skill_image_generation/) | `40-standards` | `40-standards/swarmauri_skill_image_generation` | `atomic-concrete` | `standard` | yes |
+| `40.0` | [swarmauri_skill_image_signing](40-standards/swarmauri_skill_image_signing/) | `40-standards` | `40-standards/swarmauri_skill_image_signing` | `atomic-concrete` | `standard` | yes |
 | `40.0` | [swarmauri_skill_local](40-standards/swarmauri_skill_local/) | `40-standards` | `40-standards/swarmauri_skill_local` | `atomic-concrete` | `standard` | yes |
 
 ### `snt`
@@ -1739,6 +1757,7 @@ fail validation because they make composition order ambiguous.
 | `40.0` | [swarmauri_tool_containerfeedchars](40-standards/swarmauri_tool_containerfeedchars/) | `40-standards` | `40-standards/swarmauri_tool_containerfeedchars` | `atomic-concrete` | `standard` | yes |
 | `40.0` | [swarmauri_tool_containermakepr](40-standards/swarmauri_tool_containermakepr/) | `40-standards` | `40-standards/swarmauri_tool_containermakepr` | `atomic-concrete` | `standard` | yes |
 | `40.0` | [swarmauri_tool_containernewsession](40-standards/swarmauri_tool_containernewsession/) | `40-standards` | `40-standards/swarmauri_tool_containernewsession` | `atomic-concrete` | `standard` | yes |
+| `40.0` | [swarmauri_tool_generateimage](40-standards/swarmauri_tool_generateimage/) | `40-standards` | `40-standards/swarmauri_tool_generateimage` | `atomic-concrete` | `standard` | yes |
 | `40.0` | [swarmauri_tool_githubloader](40-standards/swarmauri_tool_githubloader/) | `40-standards` | `40-standards/swarmauri_tool_githubloader` | `atomic-concrete` | `standard` | yes |
 | `40.0` | [swarmauri_tool_httploaded](40-standards/swarmauri_tool_httploaded/) | `40-standards` | `40-standards/swarmauri_tool_httploaded` | `atomic-concrete` | `standard` | yes |
 | `40.0` | [swarmauri_tool_inspectruntimetool](40-standards/swarmauri_tool_inspectruntimetool/) | `40-standards` | `40-standards/swarmauri_tool_inspectruntimetool` | `atomic-concrete` | `standard` | yes |
@@ -1801,6 +1820,7 @@ fail validation because they make composition order ambiguous.
 | `50.0` | [swarmauri_tool_textlength](50-community/swarmauri_tool_textlength/) | `50-community` | `50-community/swarmauri_tool_textlength` | `atomic-concrete` | `community` | yes |
 | `50.0` | [swarmauri_tool_webscraping](50-community/swarmauri_tool_webscraping/) | `50-community` | `50-community/swarmauri_tool_webscraping` | `atomic-concrete` | `community` | yes |
 | `50.0` | [swarmauri_tool_zapierhook](50-community/swarmauri_tool_zapierhook/) | `50-community` | `50-community/swarmauri_tool_zapierhook` | `atomic-concrete` | `community` | yes |
+| `60.0` | [swarmauri_tool_signimage](60-plugins/swarmauri_tool_signimage/) | `60-plugins` | `60-plugins/swarmauri_tool_signimage` | `plugin` | `plugin` | yes |
 
 ### `toolkit`
 
@@ -1811,6 +1831,7 @@ fail validation because they make composition order ambiguous.
 | `40.2` | [swarmauri_toolkit_skillset](40-standards/swarmauri_toolkit_skillset/) | `40-standards` | `40-standards/swarmauri_toolkit_skillset` | `orchestrator` | `standard` | yes |
 | `50.2` | [swarmauri_toolkit_github](50-community/swarmauri_toolkit_github/) | `50-community` | `50-community/swarmauri_toolkit_github` | `orchestrator` | `community` | yes |
 | `50.2` | [swarmauri_toolkit_jupytertoolkit](50-community/swarmauri_toolkit_jupytertoolkit/) | `50-community` | `50-community/swarmauri_toolkit_jupytertoolkit` | `orchestrator` | `community` | yes |
+| `60.2` | [swarmauri_toolkit_image](60-plugins/swarmauri_toolkit_image/) | `60-plugins` | `60-plugins/swarmauri_toolkit_image` | `plugin-orchestrator` | `plugin` | yes |
 
 ### `transport`
 
