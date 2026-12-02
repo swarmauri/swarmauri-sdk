@@ -1,3 +1,4 @@
+import asyncio
 import sys
 from pathlib import Path
 from runpy import run_path
@@ -30,6 +31,7 @@ class EchoSkillLLM(LLMBase):
         return conversation
 
     async def apredict(self, conversation, **kwargs):
+        await asyncio.sleep(0)
         conversation.add_message(
             AgentMessage(content=self._response(conversation))
         )
@@ -353,6 +355,26 @@ async def test_async_concurrent_list_inputs(demo_skill):
     ]
     assert agent.conversation.system_context.content == ""
     assert agent.conversation._history == []
+
+
+@pytest.mark.unit
+@pytest.mark.asyncio
+async def test_async_multiturn_batch_preserves_reply_order(demo_skill):
+    agent = make_agent(
+        demo_skill, execution_mode="concurrent", turn_mode="multi"
+    )
+
+    result = await agent.aexec(["one", "two"])
+
+    assert result == [
+        "systems=1;users=1;last=one",
+        "systems=1;users=2;last=two",
+    ]
+    assert [
+        message.content
+        for message in agent.conversation.history
+        if message.role == "user"
+    ] == ["one", "two"]
 
 
 class CatalogLoader:

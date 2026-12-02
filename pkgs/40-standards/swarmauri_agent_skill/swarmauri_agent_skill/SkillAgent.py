@@ -113,7 +113,8 @@ class SkillAgent(AgentSystemContextMixin, AgentConversationMixin, AgentBase):
             return await self._aexec_one(
                 inputs[0], llm_kwargs=llm_kwargs, skill_names=skill_names
             )
-        if self.execution_mode == "concurrent":
+        # Multi-turn inputs must see the completed turns in shared history.
+        if self.execution_mode == "concurrent" and self.turn_mode == "single":
             return await asyncio.gather(
                 *[
                     self._aexec_one(

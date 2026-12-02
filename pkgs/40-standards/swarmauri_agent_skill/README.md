@@ -227,7 +227,7 @@ if __name__ == "__main__":
 
 ### Configuration
 
-Pass a configured `LLMBase` implementation and loaded skills to `SkillAgent`. Use `turn_mode="single"` for isolated requests or `turn_mode="multi"` to keep conversation history. Pass `skill_names` to `exec` or `aexec` to select specific skills. For lazy loading from directories, use `SkillAgent.from_skill_roots(llm, roots, LocalSkill)`.
+Pass a configured `LLMBase` implementation and loaded skills to `SkillAgent`. Use `turn_mode="single"` for isolated requests or `turn_mode="multi"` to keep conversation history. `aexec` processes multi-turn batches in order, even with `execution_mode="concurrent"`; only isolated single-turn batches run concurrently. Pass `skill_names` to `exec` or `aexec` to select specific skills. For lazy loading from directories, use `SkillAgent.from_skill_roots(llm, roots, LocalSkill)`.
 
 ### Error Handling
 
