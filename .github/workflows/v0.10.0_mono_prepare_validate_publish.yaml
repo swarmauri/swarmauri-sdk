@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       bump_type:
-        description: "Bump type {major,minor,patch,finalize,preserve}"
+        description: "Bump type {major,minor,patch,finalize}"
         required: false
         default: "patch"
       set_version:
@@ -211,35 +211,3 @@ jobs:
 
               core.info(`Batch ${batchIndex} completed successfully.`);
             }
-
-  start-stable:
-    if: ${{ inputs.bump_type == 'preserve' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 235
-    outputs:
-      bulk_run: ${{ steps.publish.outputs.bulk_run }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Dispatch one bulk Trusted Publishing wave
-        id: publish
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python scripts/publish_stable_dispatch.py start
-
-  finish-stable:
-    needs: start-stable
-    runs-on: ubuntu-latest
-    timeout-minutes: 355
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Verify the bulk wave and publish the facade
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BULK_RUN: ${{ needs.start-stable.outputs.bulk_run }}
-        run: python scripts/publish_stable_dispatch.py finish

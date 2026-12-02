@@ -48,7 +48,7 @@ Choose `swarmauri_monorepo` when your integration needs monorepo for multiple in
 - Centralizes the `pkgs/` workspace manifest for the Swarmauri SDK package fleet.
 - Provides one install surface for local workspace development across standards, community, experimental, and plugin packages.
 - Keeps shared dependency and tooling constraints aligned for Python 3.10 through 3.14.
-- Maintains a layered package index in [`index.toml`](../index.toml), with a generated human-readable view in [`PACKAGE_INDEX.md`](PACKAGE_INDEX.md).
+- Uses the layered package catalog in [`index.toml`](../index.toml).
 
 ### Non-Goals
 
@@ -131,11 +131,7 @@ Use the workspace package when you need to install or validate the entire `pkgs/
 uv run --directory pkgs ruff check .
 ```
 
-Refresh or validate the layered package index without moving package directories.
-
-```bash
-python scripts/package_index.py --write
-```
+Update [index.toml](../index.toml) alongside package metadata. Change validation checks both its schema and whether every package directory is listed.
 
 ### Configuration
 
@@ -207,7 +203,7 @@ This source version of `swarmauri_monorepo` declares Python `>=3.10,<3.15`. Cons
 
 Run `python -m pytest tests/unit/test_readme_sources.py` from the `swarmauri_monorepo` package directory for the maintained example source checks (Python compilation and non-Python file presence). Existing package tests include:
 
-- [tests/test_package_index.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/tests/test_package_index.py)
+- [index.toml](../index.toml)
 
 The repository README gate also checks the required heading tree, metadata, managed fragments, and referenced files.
 

@@ -358,7 +358,7 @@ Use the package test suite to verify behavior in a source checkout. Distribution
 - [Swarmauri citizenship notes](pkgs/80-facades/swarmauri/docs/citizenship.md)
 - [Contribution guide](CONTRIBUTING.md)
 - [Style guide](STYLE_GUIDE.md)
-- [Package index](pkgs/PACKAGE_INDEX.md)
+- [index.toml](index.toml)
 
 ### Related Packages
 
@@ -426,7 +426,7 @@ Use the repository contribution guide and SDK style guide for code, tests, and p
 
 ### Lifecycle and Migration
 
-The package index distinguishes foundational packages, standard components, community integrations, plugins, standards-oriented implementations, and early-stage projects. Consult the relevant package README and release history for lifecycle and migration guidance. [Package index](pkgs/PACKAGE_INDEX.md)
+The catalog in index.toml distinguishes foundational packages, standard components, community integrations, plugins, standards-oriented implementations, and early-stage projects. Consult the relevant package README and release history for lifecycle and migration guidance. [index.toml](index.toml)
 
 ---
 
