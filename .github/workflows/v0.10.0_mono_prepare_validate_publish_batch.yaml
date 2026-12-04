@@ -373,9 +373,9 @@ jobs:
       - name: Install build tooling
         run: pip install uv pytest toml packaging
 
-      - name: Install libsodium for sodium package
+      - name: Verify provisioned libsodium
         if: ${{ matrix.package_name == 'swarmauri_crypto_sodium' }}
-        run: sudo apt-get update && sudo apt-get install -y libsodium-dev
+        run: pkg-config --exists libsodium
 
       - name: Enforce publication cadence
         env:
