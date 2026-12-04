@@ -1,0 +1,14 @@
+name: Pull request readme validation
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  readme:
+    uses: swarmauri/swarmauri-sdk/.github/workflows/readme-standards.yml@master
+    with:
+      verify_runner: true

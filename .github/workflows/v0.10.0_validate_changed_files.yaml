@@ -117,7 +117,7 @@ jobs:
   # ─────────────────────────────────────────────────────────────────────────────
   run-tests:
     needs: [runner-policy, detect-changed-files]
-    if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && needs.detect-changed-files.outputs.matrix != '[]' }}
+    if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && (github.event_name != 'pull_request' || inputs.verify_runner) && needs.detect-changed-files.outputs.matrix != '[]' }}
     runs-on: >-
       ${{ needs.runner-policy.outputs.trusted == 'true' &&
         fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
@@ -268,7 +268,7 @@ jobs:
 
   run-tests-overflow:
     needs: [runner-policy, detect-changed-files]
-    if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && needs.detect-changed-files.outputs.overflow_matrix != '[]' }}
+    if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && (github.event_name != 'pull_request' || inputs.verify_runner) && needs.detect-changed-files.outputs.overflow_matrix != '[]' }}
     runs-on: >-
       ${{ needs.runner-policy.outputs.trusted == 'true' &&
         fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
