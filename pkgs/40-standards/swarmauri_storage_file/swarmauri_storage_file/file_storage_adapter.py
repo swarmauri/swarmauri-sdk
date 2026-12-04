@@ -10,6 +10,7 @@ import io
 import os
 import shutil
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from typing import BinaryIO
 
 from swarmauri_base.ComponentBase import ComponentBase
@@ -48,11 +49,14 @@ class FileStorageAdapter(StorageAdapterBase):
         dest = self._full_key(key, allow_empty=False)
         dest.parent.mkdir(parents=True, exist_ok=True)
 
-        tmp = dest.with_suffix(dest.suffix + ".tmp")
-        with open(tmp, "wb") as fh:
-            shutil.copyfileobj(data, fh)
-
-        tmp.replace(dest)
+        temporary = NamedTemporaryFile(dir=dest.parent, delete=False)
+        tmp = Path(temporary.name)
+        try:
+            with temporary:
+                shutil.copyfileobj(data, temporary)
+            tmp.replace(dest)
+        finally:
+            tmp.unlink(missing_ok=True)
 
         return f"{self.root_uri}{normalized_key}"
 
@@ -110,8 +114,7 @@ class FileStorageAdapter(StorageAdapterBase):
     async def remove_object(self, object_key: str) -> None:
         """Delete ``object_key`` when it exists."""
         path = self._full_key(object_key)
-        if path.exists():
-            path.unlink()
+        path.unlink(missing_ok=True)
 
     @classmethod
     def from_uri(cls, uri: str) -> "FileStorageAdapter":

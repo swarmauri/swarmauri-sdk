@@ -1,6 +1,8 @@
 from pathlib import Path
 
 import pytest
+from swarmauri_base.documents.DocumentBase import DocumentBase
+from swarmauri_base.vectors.VectorBase import VectorBase
 
 from swarmauri_vectorstore_fs import FsVectorStore
 from swarmauri_vectorstore_fs.cli import main as cli_main
@@ -211,3 +213,22 @@ def test_cli_query_json_and_show(sample_tree: Path):
         )
         == 0
     )
+
+
+@pytest.mark.unit
+def test_save_and_load_preserves_supplied_vectors(tmp_path: Path):
+    store = FsVectorStore()
+    document = DocumentBase(
+        content="text",
+        metadata={"path": "src/a.py"},
+        embedding=VectorBase(value=[1, 0]),
+    )
+    store.add_document(document)
+    store.save_store(tmp_path.as_posix())
+
+    loaded = FsVectorStore()
+    loaded.load_store(tmp_path.as_posix())
+    restored = loaded.get_document(document.id)
+    assert isinstance(restored, DocumentBase)
+    assert restored.metadata == document.metadata
+    assert restored.embedding.value == document.embedding.value

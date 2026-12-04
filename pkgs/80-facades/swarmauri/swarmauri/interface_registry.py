@@ -50,6 +50,9 @@ class InterfaceRegistry:
             "swarmauri_base.workflows.WorkflowDefinitionBase"
         ),
         "swarmauri.run_stores": "swarmauri_base.run_stores.RunStoreBase",
+        "swarmauri.geo_stores": "swarmauri_base.geo_stores.GeoStoreBase",
+        "swarmauri.image_stores": "swarmauri_base.image_stores.ImageStoreBase",
+        "swarmauri.metrics": "swarmauri_base.metrics.MetricBase",
         "swarmauri.agents": "swarmauri_base.agents.AgentBase",
         "swarmauri.chains": "swarmauri_base.chains.ChainBase",
         "swarmauri.chunkers": "swarmauri_base.chunkers.ChunkerBase",

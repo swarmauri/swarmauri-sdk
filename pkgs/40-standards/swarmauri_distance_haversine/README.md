@@ -274,9 +274,7 @@ Changes to `swarmauri_distance_haversine` follow the maintainer review process o
 
 ### Lifecycle and Migration
 
-- Preferred package: [swarmauri_standard](https://pypi.org/project/swarmauri_standard/)
-- Current state: no active drop-in Haversine metric package exists in the workspace.
-- Migration path: use an active metric or similarity from `swarmauri_standard`, or adapt a geospatial implementation through `swarmauri_base.vector_stores.VectorStoreComparator`.
+For the spherical metric API, use `HaversineMetric` from `swarmauri_metric_haversine`. It accepts `GeoPoint` values or latitude and longitude pairs in degrees and returns meters. Multiply existing kilometer thresholds by 1,000 when migrating. Install the metric from an SDK checkout until a release is available.
 
 ```bash
 uv pip install swarmauri_distance_haversine

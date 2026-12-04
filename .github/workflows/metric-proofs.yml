@@ -1,0 +1,35 @@
+name: Metric proofs
+on:
+  pull_request:
+    paths:
+      - 'pkgs/**/swarmauri_metric_*/**'
+      - 'proofs/metrics/**'
+      - 'scripts/check_metric_packages.py'
+      - '.github/workflows/metric-proofs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: proofs/metrics
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'false'
+      - run: lake update
+        env:
+          MATHLIB_NO_CACHE_ON_UPDATE: '1'
+        working-directory: proofs/metrics
+      - run: python scripts/check_metric_packages.py --fetch-cache
