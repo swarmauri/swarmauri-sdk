@@ -33,6 +33,8 @@
 
 ### Summary
 
+This downstream plugin loads the license-gate facade and supplies Swarmauri dependency exceptions. Existing pylicense command-line options are handled by the facade.
+
 `swarmauri_tests_pylicense` is a [pytest](https://docs.pytest.org/) plugin that
 scans a package's full dependency tree and ensures each dependency declares a
 license. The plugin resolves dependencies recursively, checking every
