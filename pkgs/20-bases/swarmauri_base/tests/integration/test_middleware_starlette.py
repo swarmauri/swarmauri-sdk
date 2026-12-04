@@ -13,7 +13,7 @@ pytestmark = [pytest.mark.i9n, pytest.mark.asyncio]
 
 
 class TrackingMiddleware(MiddlewareBase):
-    """Middleware that records hook order when executed in a Starlette stack."""
+    """Record middleware hook order in a Starlette stack."""
 
     def __init__(self, app: ASGIApp, tracker: list[str]):
         super().__init__(app=app)

@@ -349,7 +349,7 @@ class Response:
 
     @property
     def raw_headers(self) -> list[tuple[bytes, bytes]]:
-        """Return the original header fields with dispatch mutations applied."""
+        """Return the headers with dispatch mutations applied."""
         return self.headers.raw
 
     async def __call__(

@@ -194,7 +194,7 @@ assert tool("hello") == "hello"
 assert tool.batch(["a", "b"]) == ["a", "b"]
 ```
 
-### ASGI middleware dispatch
+**ASGI middleware dispatch**
 
 `MiddlewareBase` supports `dispatch(request, call_next)` on any ASGI HTTP app,
 including Starlette apps. Type middleware against `RequestProtocol` and

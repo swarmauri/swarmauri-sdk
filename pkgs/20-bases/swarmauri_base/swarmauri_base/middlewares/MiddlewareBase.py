@@ -155,11 +155,13 @@ class MiddlewareBase(IMiddleware, ComponentBase):
                         return StreamingResponse(message, messages, prefix)
                     if message["type"] != "http.response.debug":
                         raise RuntimeError(
-                            "Downstream app sent an event before starting the HTTP response."
+                            "Downstream app sent an event before "
+                            "starting the HTTP response."
                         )
                     prefix.append(message)
                 raise RuntimeError(
-                    "Downstream app completed without starting the HTTP response."
+                    "Downstream app completed without starting "
+                    "the HTTP response."
                 )
 
             try:
