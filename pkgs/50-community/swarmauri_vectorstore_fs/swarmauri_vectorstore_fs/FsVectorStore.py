@@ -5,10 +5,12 @@ from typing import Dict, Iterable, List, Literal, Optional, Tuple, Union
 
 from pydantic import Field, PrivateAttr
 from swarmauri_base.ComponentBase import ComponentBase
+from swarmauri_base.documents.DocumentBase import DocumentBase
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
     VectorStoreRetrieveMixin,
 )
+from swarmauri_base.vectors.VectorBase import VectorBase
 from swarmauri_standard.documents.Document import Document
 
 from .BM25FScorer import BM25FScorer
@@ -203,8 +205,7 @@ class FsVectorStore(VectorStoreRetrieveMixin, VectorStoreBase):
         self.max_file_size = payload.get("max_file_size", 1_000_000)
         self.index_metadata = payload.get("index_metadata", {})
         self.documents = [
-            Document.model_validate(document)
-            for document in payload["documents"]
+            self._load_document(document) for document in payload["documents"]
         ]
         self._document_map = {
             document.id: document for document in self.documents
@@ -212,6 +213,16 @@ class FsVectorStore(VectorStoreRetrieveMixin, VectorStoreBase):
         self._scorer = BM25FScorer.from_dict(payload.get("bm25f", {}))
         if not self._scorer.document_fields:
             self._reindex_documents()
+
+    @staticmethod
+    def _load_document(payload: dict) -> DocumentBase:
+        data = dict(payload)
+        if isinstance(data.get("embedding"), dict):
+            data["embedding"] = VectorBase.model_validate(data["embedding"])
+        model = (
+            DocumentBase if data.get("type") == "DocumentBase" else Document
+        )
+        return model.model_validate(data)
 
     def _reindex_documents(self) -> None:
         self._scorer = BM25FScorer()

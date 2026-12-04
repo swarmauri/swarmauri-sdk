@@ -62,6 +62,12 @@ order = 90
 description = "deprecated compatibility packages"
 same_layer_dependencies = "ordered"
 
+[[layers]]
+id = "95-tests"
+order = 95
+description = "development-only test tooling and reusable pytest plugins"
+same_layer_dependencies = "ordered"
+
 [[packages]]
 id = "swarmauri-typing"
 name = "swarmauri_typing"
@@ -6491,3 +6497,185 @@ role = "compat-composite"
 maturity = "deprecated"
 workspace = false
 composes = ["swarmauri_embedding_tfidf"]
+
+[[packages]]
+id = "swarmauri-metric-haversine"
+name = "swarmauri_metric_haversine"
+path = "pkgs/40-standards/swarmauri_metric_haversine"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package"
+[packages.metadata.swarmauri]
+family = "metric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-geostore-memory"
+name = "swarmauri_geostore_memory"
+path = "pkgs/40-standards/swarmauri_geostore_memory"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 1
+order_reason = "follows its same-layer dependencies"
+[packages.metadata.swarmauri]
+family = "geostore"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-imagestore-memory"
+name = "swarmauri_imagestore_memory"
+path = "pkgs/40-standards/swarmauri_imagestore_memory"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package"
+[packages.metadata.swarmauri]
+family = "imagestore"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-imagestore-filesystem"
+name = "swarmauri_imagestore_filesystem"
+path = "pkgs/40-standards/swarmauri_imagestore_filesystem"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 1
+order_reason = "follows its same-layer dependencies"
+[packages.metadata.swarmauri]
+family = "imagestore"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-metric-wgs84"
+name = "swarmauri_metric_wgs84"
+path = "pkgs/40-standards/swarmauri_metric_wgs84"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package"
+[packages.metadata.swarmauri]
+family = "metric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-metric-angular"
+name = "swarmauri_metric_angular"
+path = "pkgs/40-standards/swarmauri_metric_angular"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package"
+[packages.metadata.swarmauri]
+family = "metric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-metric-hausdorff"
+name = "swarmauri_metric_hausdorff"
+path = "pkgs/40-standards/swarmauri_metric_hausdorff"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package"
+[packages.metadata.swarmauri]
+family = "metric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-metric-discrete-frechet"
+name = "swarmauri_metric_discrete_frechet"
+path = "pkgs/40-standards/swarmauri_metric_discrete_frechet"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package"
+[packages.metadata.swarmauri]
+family = "metric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-geostore-sqlite"
+name = "swarmauri_geostore_sqlite"
+path = "pkgs/40-standards/swarmauri_geostore_sqlite"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 1
+order_reason = "follows its same-layer dependencies"
+[packages.metadata.swarmauri]
+family = "geostore"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-geostore-postgis"
+name = "swarmauri_geostore_postgis"
+path = "pkgs/40-standards/swarmauri_geostore_postgis"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package"
+[packages.metadata.swarmauri]
+family = "geostore"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-embedding-workspace"
+name = "swarmauri_embedding_workspace"
+path = "pkgs/40-standards/swarmauri_embedding_workspace"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package"
+[packages.metadata.swarmauri]
+family = "embedding"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-vectorstore-workspace"
+name = "swarmauri_vectorstore_workspace"
+path = "pkgs/40-standards/swarmauri_vectorstore_workspace"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 1
+order_reason = "follows its same-layer dependencies"
+[packages.metadata.swarmauri]
+family = "vectorstore"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tests-lean-proof"
+name = "swarmauri_tests_lean_proof"
+path = "pkgs/95-tests/swarmauri_tests_lean_proof"
+ecosystem = "pypi"
+layer = "95-tests"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "tests"
+role = "pytest-plugin"
+maturity = "experimental"
+workspace = true

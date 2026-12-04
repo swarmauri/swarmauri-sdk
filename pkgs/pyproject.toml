@@ -226,6 +226,18 @@ members = [
     "40-standards/swarmauri_agent_package_maintenance",
     "40-standards/swarmauri_agent_runner",
     "40-standards/swarmauri_agent_wimse",
+    "40-standards/swarmauri_metric_haversine",
+    "40-standards/swarmauri_geostore_memory",
+    "40-standards/swarmauri_imagestore_memory",
+    "40-standards/swarmauri_imagestore_filesystem",
+    "40-standards/swarmauri_metric_wgs84",
+    "40-standards/swarmauri_metric_angular",
+    "40-standards/swarmauri_metric_hausdorff",
+    "40-standards/swarmauri_metric_discrete_frechet",
+    "40-standards/swarmauri_geostore_sqlite",
+    "40-standards/swarmauri_geostore_postgis",
+    "40-standards/swarmauri_embedding_workspace",
+    "40-standards/swarmauri_vectorstore_workspace",
     "40-standards/swarmauri_runstore_sqlite",
     "40-standards/swarmauri_agent_skill",
     "40-standards/swarmauri_agent_realtime",
@@ -465,11 +477,24 @@ members = [
     "40-standards/swarmauri_xmp_webp",
     "40-standards/swm_example_package",
     "80-facades/swarmauri",
+    "95-tests/swarmauri_tests_lean_proof",
     "30-standard-kernel/swarmauri_standard",
     "00-typing/swarmauri_typing",
 ]
 
 [tool.uv.sources]
+swarmauri_vectorstore_workspace = { workspace = true }
+swarmauri_embedding_workspace = { workspace = true }
+swarmauri_geostore_postgis = { workspace = true }
+swarmauri_geostore_sqlite = { workspace = true }
+swarmauri_metric_discrete_frechet = { workspace = true }
+swarmauri_metric_hausdorff = { workspace = true }
+swarmauri_metric_angular = { workspace = true }
+swarmauri_metric_wgs84 = { workspace = true }
+swarmauri_imagestore_filesystem = { workspace = true }
+swarmauri_imagestore_memory = { workspace = true }
+swarmauri_geostore_memory = { workspace = true }
+swarmauri_metric_haversine = { workspace = true }
 swarmauri_delegation_attenuating = { workspace = true }
 swarmauri_execution_default = { workspace = true }
 swarmauri_grantstore_sqlite = { workspace = true }
@@ -774,6 +799,7 @@ swarmauri_storage_s3fs = { workspace = true }
 swarmauri_storage_webdav = { workspace = true }
 swarmauri_tests_griffe = { workspace = true }
 swarmauri_tests_component = { workspace = true }
+swarmauri_tests_lean_proof = { workspace = true }
 swarmauri_tests_loc_tersity = { workspace = true }
 swarmauri_tests_pylicense = { workspace = true }
 swarmauri_tests_readme_examples = { workspace = true }

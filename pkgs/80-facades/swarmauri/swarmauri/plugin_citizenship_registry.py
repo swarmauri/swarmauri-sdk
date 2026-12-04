@@ -291,6 +291,42 @@ class PluginCitizenshipRegistry:
         "swarmauri.key_providers.InMemoryKeyProvider": (
             "swarmauri_standard.key_providers.InMemoryKeyProvider"
         ),
+        "swarmauri.metrics.HaversineMetric": (
+            "swarmauri_metric_haversine.HaversineMetric"
+        ),
+        "swarmauri.geo_stores.MemoryGeoStore": (
+            "swarmauri_geostore_memory.MemoryGeoStore"
+        ),
+        "swarmauri.image_stores.MemoryImageStore": (
+            "swarmauri_imagestore_memory.MemoryImageStore"
+        ),
+        "swarmauri.image_stores.FilesystemImageStore": (
+            "swarmauri_imagestore_filesystem.FilesystemImageStore"
+        ),
+        "swarmauri.metrics.WGS84GeodesicMetric": (
+            "swarmauri_metric_wgs84.WGS84GeodesicMetric"
+        ),
+        "swarmauri.metrics.AngularMetric": (
+            "swarmauri_metric_angular.AngularMetric"
+        ),
+        "swarmauri.metrics.HausdorffMetric": (
+            "swarmauri_metric_hausdorff.HausdorffMetric"
+        ),
+        "swarmauri.metrics.DiscreteFrechetMetric": (
+            "swarmauri_metric_discrete_frechet.DiscreteFrechetMetric"
+        ),
+        "swarmauri.geo_stores.SqliteGeoStore": (
+            "swarmauri_geostore_sqlite.SqliteGeoStore"
+        ),
+        "swarmauri.geo_stores.PostgisGeoStore": (
+            "swarmauri_geostore_postgis.PostgisGeoStore"
+        ),
+        "swarmauri.embeddings.WorkspaceEmbedding": (
+            "swarmauri_embedding_workspace.WorkspaceEmbedding"
+        ),
+        "swarmauri.vector_stores.WorkspaceVectorStore": (
+            "swarmauri_vectorstore_workspace.WorkspaceVectorStore"
+        ),
         "swarmauri.run_stores.SqliteRunStore": (
             "swarmauri_runstore_sqlite.SqliteRunStore"
         ),
