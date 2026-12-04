@@ -9,6 +9,7 @@ on:
       - 'pkgs/**'
       - 'index.toml'
       - 'scripts/**'
+      - 'proofs/**'
       - '.github/workflows/**'
   workflow_dispatch:
 
@@ -20,6 +21,7 @@ jobs:
     outputs:
       matrix: ${{ steps.detect.outputs.matrix }}
       overflow_matrix: ${{ steps.detect.outputs.overflow_matrix }}
+      validate_proofs: ${{ steps.proofs.outputs.validate_proofs }}
 
     steps:
       # ──────────────────────────────────────────────────────────────────────────
@@ -46,14 +48,25 @@ jobs:
       # ──────────────────────────────────────────────────────────────────────────
       # Step: Get changed files  (id=files)
       # ──────────────────────────────────────────────────────────────────────────
+      - name: Detect changes to distributable proofs
+        id: proofs
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          validation=$(python scripts/check_package_proofs.py --needed "$BASE_SHA" "$HEAD_SHA")
+          echo "validate_proofs=$validation" >> "$GITHUB_OUTPUT"
+
       - name: Get changed files
         id: files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || 'HEAD^' }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || 'HEAD' }}
         run: |
           set -eo pipefail
           echo "Collecting changed files …"
           git diff --name-only -z \
-            "${{ github.event.pull_request.base.sha }}" \
-            "${{ github.event.pull_request.head.sha }}" -- pkgs/ > changed_files.bin
+            "$BASE_SHA" "$HEAD_SHA" -- pkgs/ > changed_files.bin
           tr '\0' '\n' < changed_files.bin
 
       # ──────────────────────────────────────────────────────────────────────────
@@ -258,3 +271,25 @@ jobs:
         package_tests: ${{ fromJSON(needs.detect-changed-files.outputs.overflow_matrix) }}
     env: *package-test-env
     steps: *package-test-steps
+
+  validate-package-proofs:
+    needs: detect-changed-files
+    if: ${{ needs.detect-changed-files.outputs.validate_proofs == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: proofs/metrics
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'false'
+      - run: python scripts/check_package_proofs.py --fetch-cache
