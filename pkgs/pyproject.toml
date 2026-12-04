@@ -205,7 +205,6 @@ members = [
     "90-deprecated/swarmauri_experimental",
     "70-experimental/swarmauri_keyprovider_pkcs11",
     "70-experimental/swarmauri_tests_component",
-    "70-experimental/swarmauri_tests_lean_proof",
     "70-experimental/swarmauri_tests_loc_tersity",
     "70-experimental/swarmauri_tests_pylicense",
     "70-experimental/swarmauri_tests_readme_examples",
@@ -478,6 +477,7 @@ members = [
     "40-standards/swarmauri_xmp_webp",
     "40-standards/swm_example_package",
     "80-facades/swarmauri",
+    "95-tests/swarmauri_tests_lean_proof",
     "30-standard-kernel/swarmauri_standard",
     "00-typing/swarmauri_typing",
 ]

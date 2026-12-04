@@ -3,23 +3,24 @@ from pathlib import Path
 import pytest
 
 
+PACKAGE = Path(__file__).resolve().parents[2]
+SOURCE = (
+    PACKAGE / "swarmauri_metric_discrete_frechet" / "proofs" / "Metric.lean"
+)
+
+
 @pytest.mark.lean_proof
-def test_lean_proof_and_distributions(lean_proof, tmp_path):
-    package = Path(__file__).resolve().parents[2]
-    source = (
-        package
-        / "swarmauri_metric_discrete_frechet"
-        / "proofs"
-        / "Metric.lean"
-    )
-    project = package.parents[2] / "proofs" / "metrics"
+def test_lean_proof(lean_proof, lean_project):
     lean_proof.compile(
-        project,
-        source,
+        lean_project,
+        SOURCE,
         theorems=(
             "SwarmauriProofs.discreteFrechet_axioms",
             "SwarmauriProofs.coupled_glue",
             "SwarmauriProofs.quotient_eq_iff_same_reduced",
         ),
     )
-    lean_proof.assert_distributions(package, (source,), tmp_path)
+
+
+def test_proof_distributions(lean_proof, tmp_path):
+    lean_proof.assert_distributions(PACKAGE, (SOURCE,), tmp_path)

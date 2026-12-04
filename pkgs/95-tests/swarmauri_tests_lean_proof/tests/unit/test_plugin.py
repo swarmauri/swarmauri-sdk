@@ -1,4 +1,5 @@
 import io
+from pathlib import Path
 from types import SimpleNamespace
 import tarfile
 import zipfile
@@ -80,3 +81,12 @@ def test_artifact_source_bytes(monkeypatch, lean_proof, tmp_path):
         pass
     with pytest.raises(AssertionError, match="missing Metric.lean"):
         lean_proof.assert_distributions(package, (source,), output)
+
+
+def test_lean_project_materializes_packaged_pins(lean_project):
+    bundled = Path(plugin.__file__).with_name("lean")
+    assert lean_project != bundled
+    for name in ("lean-toolchain", "lakefile.toml", "lake-manifest.json"):
+        assert (lean_project / name).read_bytes() == (
+            bundled / name
+        ).read_bytes()

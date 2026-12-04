@@ -32,8 +32,8 @@ brand = "swarmauri"
 brand_catalog = "../../../tools/readme/brands.toml"
 repository = "https://github.com/swarmauri/swarmauri-sdk"
 ref = "master"
-package_path = "pkgs/70-experimental/swarmauri_tests_lean_proof"
-layer = "experimental"
+package_path = "pkgs/95-tests/swarmauri_tests_lean_proof"
+layer = "tests"
 lifecycle = "experimental"
 license_file = "LICENSE"
 notice_file = "NOTICE"
@@ -60,11 +60,11 @@ url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-stand
 
 [tool.readme_standards.statuses.tests]
 label = "example source"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_tests_lean_proof/tests/unit/test_readme_sources.py"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/95-tests/swarmauri_tests_lean_proof/tests/unit/test_readme_sources.py"
 
 [tool.readme_standards.statuses.certification]
 label = "not certified"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_tests_lean_proof/README.md#certification-status"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/95-tests/swarmauri_tests_lean_proof/README.md#certification-status"
 
 [tool.readme_standards.statuses.governance]
 label = "repository policy"
@@ -79,3 +79,6 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = ["pytest>=8.0", "ruff>=0.9.9", "readme-standards==0.1.6; python_version >= \"3.11\""]
+
+[tool.poetry]
+include = [{ path = "swarmauri_tests_lean_proof/lean", format = ["sdist", "wheel"] }]

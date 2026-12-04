@@ -62,6 +62,12 @@ order = 90
 description = "deprecated compatibility packages"
 same_layer_dependencies = "ordered"
 
+[[layers]]
+id = "95-tests"
+order = 95
+description = "development-only test tooling and reusable pytest plugins"
+same_layer_dependencies = "ordered"
+
 [[packages]]
 id = "swarmauri-typing"
 name = "swarmauri_typing"
@@ -6192,20 +6198,6 @@ maturity = "experimental"
 workspace = true
 
 [[packages]]
-id = "swarmauri-tests-lean-proof"
-name = "swarmauri_tests_lean_proof"
-path = "pkgs/70-experimental/swarmauri_tests_lean_proof"
-ecosystem = "pypi"
-layer = "70-experimental"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "tests"
-role = "experimental-atomic"
-maturity = "experimental"
-workspace = true
-
-[[packages]]
 id = "swarmauri-tests-loc-tersity"
 name = "swarmauri_tests_loc_tersity"
 path = "pkgs/70-experimental/swarmauri_tests_loc_tersity"
@@ -6672,4 +6664,18 @@ order_reason = "follows its same-layer dependencies"
 family = "vectorstore"
 role = "atomic-concrete"
 maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tests-lean-proof"
+name = "swarmauri_tests_lean_proof"
+path = "pkgs/95-tests/swarmauri_tests_lean_proof"
+ecosystem = "pypi"
+layer = "95-tests"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "tests"
+role = "pytest-plugin"
+maturity = "experimental"
 workspace = true

@@ -1,11 +1,13 @@
 """Pytest assertions for Lean theorem audits and packaged proof sources."""
 
+from hashlib import sha256
 import os
 from pathlib import Path
 import re
 import shutil
 import subprocess
 import tarfile
+import tempfile
 import zipfile
 
 import pytest
@@ -17,6 +19,7 @@ _AUDIT = re.compile(
     re.MULTILINE,
 )
 _STANDARD_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
+_PROJECT_FILES = ("lean-toolchain", "lakefile.toml", "lake-manifest.json")
 
 
 def pytest_addoption(parser):
@@ -33,7 +36,8 @@ def pytest_addoption(parser):
 
 def pytest_configure(config):
     config.addinivalue_line(
-        "markers", "lean_proof: verify Lean proofs and distributions"
+        "markers",
+        "lean_proof: compile Lean proof sources and audit named theorems",
     )
 
 
@@ -163,6 +167,27 @@ class LeanProofChecks:
                     assert stream.read() == source, (
                         f"{sdist.name}: {path} differs from source"
                     )
+
+
+@pytest.fixture(scope="session")
+def lean_project(pytestconfig) -> Path:
+    """Make the pinned, packaged Lake project available in pytest's cache."""
+    source = Path(__file__).with_name("lean")
+    files = {name: (source / name).read_bytes() for name in _PROJECT_FILES}
+    revision = sha256(b"\0".join(files.values())).hexdigest()[:16]
+    cache_name = f"swarmauri-lean-{revision}"
+    if os.name == "nt":
+        # Keep Lean dependency paths below the Windows path limit.
+        cache = Path(os.environ.get("LOCALAPPDATA", tempfile.gettempdir()))
+        project = cache / cache_name
+        project.mkdir(parents=True, exist_ok=True)
+    else:
+        project = pytestconfig.cache.mkdir(cache_name)
+    for name, content in files.items():
+        target = project / name
+        if not target.exists() or target.read_bytes() != content:
+            target.write_bytes(content)
+    return project
 
 
 @pytest.fixture(scope="session")
