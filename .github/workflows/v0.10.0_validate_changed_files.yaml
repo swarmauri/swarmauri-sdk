@@ -4,6 +4,11 @@
 name: v0.10.0-Changes-Validate
 
 on:
+  workflow_call:
+    inputs:
+      verify_runner:
+        type: boolean
+        default: false
   pull_request:
     paths:
       - 'pkgs/**'
@@ -12,10 +17,22 @@ on:
       - '.github/workflows/**'
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pull-requests: read
+
 jobs:
+  runner-policy:
+    if: ${{ inputs.verify_runner }}
+    uses: ./.github/workflows/pr-runner-policy.yml
+    permissions:
+      pull-requests: read
   detect-changed-files:
+    needs: runner-policy
     if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ needs.runner-policy.outputs.trusted == 'true' &&
+        fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
     timeout-minutes: 10
     outputs:
       matrix: ${{ steps.detect.outputs.matrix }}
@@ -99,9 +116,11 @@ jobs:
   # Job: run-tests  – executes once per package reported in matrix
   # ─────────────────────────────────────────────────────────────────────────────
   run-tests:
-    needs: detect-changed-files
+    needs: [runner-policy, detect-changed-files]
     if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && needs.detect-changed-files.outputs.matrix != '[]' }}
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ needs.runner-policy.outputs.trusted == 'true' &&
+        fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
     timeout-minutes: 5
     strategy:
       fail-fast: false
@@ -248,9 +267,11 @@ jobs:
           exit "$STATUS"
 
   run-tests-overflow:
-    needs: detect-changed-files
+    needs: [runner-policy, detect-changed-files]
     if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && needs.detect-changed-files.outputs.overflow_matrix != '[]' }}
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ needs.runner-policy.outputs.trusted == 'true' &&
+        fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
     timeout-minutes: 5
     strategy:
       fail-fast: false
