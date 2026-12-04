@@ -86,12 +86,14 @@ def test_counts(path: Path) -> dict:
     """Separate real tests from license items, including skip reasons."""
     counts = Counter()
     reasons = Counter()
+    license_prefixes = ("license_gate:", "swarmauri_tests_pylicense:")
     for case in ET.parse(path).iter("testcase"):
-        kind = (
-            "license"
-            if "swarmauri_tests_pylicense:" in case.get("name", "")
-            else "functional"
+        # Pytest moves the audit prefix into classname when it splits the node ID.
+        classname_parts = case.get("classname", "").split(".")
+        is_license = case.get("name", "").startswith(license_prefixes) or any(
+            part.startswith(license_prefixes) for part in classname_parts
         )
+        kind = "license" if is_license else "functional"
         outcome = next(
             (
                 tag
@@ -173,7 +175,7 @@ def install_inputs(name, packages, version=None):
 def signature(name, packages, version=None):
     dependencies, requirements = install_inputs(name, packages, version)
     signatures = {path: data["_signature"] for path, data in packages.values()}
-    payload = ["runner-v2", requirements, [signatures[p] for p in dependencies]]
+    payload = ["runner-v3", requirements, [signatures[p] for p in dependencies]]
     return hashlib.sha256(json.dumps(payload).encode()).hexdigest()
 
 
