@@ -6192,6 +6192,20 @@ maturity = "experimental"
 workspace = true
 
 [[packages]]
+id = "swarmauri-tests-lean-proof"
+name = "swarmauri_tests_lean_proof"
+path = "pkgs/70-experimental/swarmauri_tests_lean_proof"
+ecosystem = "pypi"
+layer = "70-experimental"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "tests"
+role = "experimental-atomic"
+maturity = "experimental"
+workspace = true
+
+[[packages]]
 id = "swarmauri-tests-loc-tersity"
 name = "swarmauri_tests_loc_tersity"
 path = "pkgs/70-experimental/swarmauri_tests_loc_tersity"

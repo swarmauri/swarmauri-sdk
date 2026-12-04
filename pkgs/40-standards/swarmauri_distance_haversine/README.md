@@ -274,7 +274,8 @@ Changes to `swarmauri_distance_haversine` follow the maintainer review process o
 
 ### Lifecycle and Migration
 
-For the spherical metric API, use `HaversineMetric` from `swarmauri_metric_haversine`. It accepts `GeoPoint` values or latitude and longitude pairs in degrees and returns meters. Multiply existing kilometer thresholds by 1,000 when migrating. Install the metric from an SDK checkout until a release is available.
+- Preferred package: [swarmauri_metric_haversine](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_metric_haversine).
+- Migration path: use `HaversineMetric` for the spherical metric API. It accepts `GeoPoint` values or latitude and longitude pairs in degrees and returns meters. Multiply existing kilometer thresholds by 1,000 when migrating. Install the metric from an SDK checkout until a release is available.
 
 ```bash
 uv pip install swarmauri_distance_haversine

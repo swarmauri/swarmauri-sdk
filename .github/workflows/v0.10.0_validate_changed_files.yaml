@@ -54,7 +54,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          validation=$(python scripts/check_package_proofs.py --needed "$BASE_SHA" "$HEAD_SHA")
+          validation=$(python scripts/run_package_proofs.py --needed "$BASE_SHA" "$HEAD_SHA")
           echo "validate_proofs=$validation" >> "$GITHUB_OUTPUT"
 
       - name: Get changed files
@@ -292,4 +292,4 @@ jobs:
           test: 'false'
           lint: 'false'
           use-mathlib-cache: 'false'
-      - run: python scripts/check_package_proofs.py --fetch-cache
+      - run: python scripts/run_package_proofs.py

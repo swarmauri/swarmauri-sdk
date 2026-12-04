@@ -79,7 +79,12 @@ def test_distance_package_readmes_include_replacement_guidance():
         readme = (package_dir / "README.md").read_text(encoding="utf-8")
 
         assert "Preferred package:" in readme
-        assert "https://pypi.org/project/swarmauri_standard/" in readme
+        preferred_package = (
+            "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_metric_haversine"
+            if package_name == "swarmauri_distance_haversine"
+            else "https://pypi.org/project/swarmauri_standard/"
+        )
+        assert preferred_package in readme
 
 
 @pytest.mark.unit

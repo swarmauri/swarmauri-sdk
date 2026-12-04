@@ -25,6 +25,7 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 HausdorffMetric = "swarmauri_metric_hausdorff:HausdorffMetric"
 
 [tool.uv.sources]
+swarmauri_tests_lean_proof = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 
@@ -81,7 +82,7 @@ requires = ["poetry-core>=2.0"]
 build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
-dev = ["pytest>=8.0", "ruff>=0.9.9", "readme-standards==0.1.6; python_version >= \"3.11\""]
+dev = ["pytest>=8.0", "swarmauri_tests_lean_proof", "ruff>=0.9.9", "readme-standards==0.1.6; python_version >= \"3.11\""]
 
 [tool.poetry]
 include = [{ path = "swarmauri_metric_hausdorff/proofs", format = ["sdist", "wheel"] }]

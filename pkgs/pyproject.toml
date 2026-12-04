@@ -205,6 +205,7 @@ members = [
     "90-deprecated/swarmauri_experimental",
     "70-experimental/swarmauri_keyprovider_pkcs11",
     "70-experimental/swarmauri_tests_component",
+    "70-experimental/swarmauri_tests_lean_proof",
     "70-experimental/swarmauri_tests_loc_tersity",
     "70-experimental/swarmauri_tests_pylicense",
     "70-experimental/swarmauri_tests_readme_examples",
@@ -798,6 +799,7 @@ swarmauri_storage_s3fs = { workspace = true }
 swarmauri_storage_webdav = { workspace = true }
 swarmauri_tests_griffe = { workspace = true }
 swarmauri_tests_component = { workspace = true }
+swarmauri_tests_lean_proof = { workspace = true }
 swarmauri_tests_loc_tersity = { workspace = true }
 swarmauri_tests_pylicense = { workspace = true }
 swarmauri_tests_readme_examples = { workspace = true }
