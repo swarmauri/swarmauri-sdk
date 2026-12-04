@@ -1,12 +1,8 @@
 from unittest.mock import AsyncMock, Mock
 
 import pytest
-from starlette.exceptions import HTTPException
-from starlette.applications import Starlette
-from starlette.requests import Request
-from starlette.responses import JSONResponse
-from starlette.routing import Route
-from starlette.testclient import TestClient
+from swarmauri_base.middlewares.http import HTTPException
+from swarmauri_base.middlewares.http import JSONResponse, Request
 from swarmauri_core.crypto.types import JWAAlg
 from swarmauri_middleware_jwt import BearerTokenExtractor, JWTMiddleware
 from swarmauri_signing_jws import JwsSignerVerifier
@@ -97,21 +93,39 @@ def test_verify_token_sync_and_state_attribute_configuration() -> None:
 
 
 @pytest.mark.unit
-def test_asgi_adapter_does_not_require_fastapi() -> None:
-    import asyncio
+@pytest.mark.asyncio
+async def test_asgi_adapter_authenticates_and_attaches_claims() -> None:
+    async def protected(scope, receive, send):
+        response = JSONResponse({"sub": scope["state"]["jwt_payload"]["sub"]})
+        await response(scope, receive, send)
 
-    async def protected(request: Request) -> JSONResponse:
-        return JSONResponse({"sub": request.state.jwt_payload["sub"]})
+    async def receive():
+        return {"type": "http.disconnect"}
 
-    routes = Starlette(routes=[Route("/protected", protected)])
-    app = JWTMiddleware(secret_key=SECRET, app=routes)
-    token = asyncio.run(_token(SECRET, sub="user"))
+    app = JWTMiddleware(secret_key=SECRET, app=protected)
+    token = await _token(SECRET, sub="user")
+    for headers, status, body in (
+        ([], 401, b'{"detail":"Invalid JWT credential"}'),
+        (
+            [(b"authorization", f"Bearer {token}".encode())],
+            200,
+            b'{"sub":"user"}',
+        ),
+    ):
+        messages = []
 
-    with TestClient(app) as client:
-        unauthorized = client.get("/protected")
-        authorized = client.get(
-            "/protected", headers={"Authorization": f"Bearer {token}"}
+        async def send(message):
+            messages.append(message)
+
+        await app(
+            {
+                "type": "http",
+                "method": "GET",
+                "path": "/protected",
+                "headers": headers,
+            },
+            receive,
+            send,
         )
-
-    assert unauthorized.status_code == 401
-    assert authorized.json() == {"sub": "user"}
+        assert messages[0]["status"] == status
+        assert messages[1]["body"] == body

@@ -1,10 +1,7 @@
 from __future__ import annotations
 
-from collections.abc import Awaitable, Callable
-from typing import Any
-
-from starlette.requests import Request
-from starlette.responses import Response
+from contextlib import AsyncExitStack, aclosing
+from typing import Any, Literal, overload
 
 from swarmauri_core.middlewares.IMiddleware import (
     ASGIApp,
@@ -16,6 +13,18 @@ from swarmauri_core.middlewares.IMiddleware import (
 )
 
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
+from swarmauri_base.middlewares._streaming import (
+    StreamingResponse,
+    response_messages,
+)
+from swarmauri_base.middlewares.http import (
+    CallNext,
+    HTTPException,
+    JSONResponse,
+    Request,
+    RequestProtocol,
+    Response,
+)
 
 
 @ComponentBase.register_model()
@@ -66,8 +75,10 @@ class MiddlewareBase(IMiddleware, ComponentBase):
         return message
 
     async def dispatch(
-        self, request: Any, call_next: Callable[[Any], Awaitable[Any]]
-    ) -> Any:
+        self,
+        request: RequestProtocol,
+        call_next: CallNext,
+    ) -> ASGIApp:
         """ASGI-compatible dispatch hook.
 
         Subclasses can override this method to implement traditional request
@@ -83,9 +94,11 @@ class MiddlewareBase(IMiddleware, ComponentBase):
     async def _dispatch_with_request(
         self, scope: Scope, receive: ReceiveCallable, send: SendCallable
     ) -> None:
-        request = Request(scope, receive=receive)
+        incoming = Request(scope, receive=receive)
 
-        async def call_next(request: Request) -> Response:
+        async def buffered_response(
+            downstream_receive: ReceiveCallable,
+        ) -> Response:
             status_code: int = 200
             response_headers: list[tuple[bytes, bytes]] = []
             body_chunks: list[bytes] = []
@@ -98,24 +111,64 @@ class MiddlewareBase(IMiddleware, ComponentBase):
                     response_headers = list(message.get("headers", []))
                 elif message_type == "http.response.body":
                     body_chunks.append(message.get("body", b""))
-                    if not message.get("more_body", False):
-                        return
                 else:
                     await send(message)
 
-            await self.app(scope, request.receive, send_wrapper)
+            await self.app(scope, downstream_receive, send_wrapper)
 
-            response = Response(
-                content=b"".join(body_chunks), status_code=status_code
+            return Response(
+                content=b"".join(body_chunks),
+                status_code=status_code,
+                raw_headers=response_headers,
             )
-            for key, value in response_headers:
-                response.headers[key.decode("latin-1")] = value.decode(
-                    "latin-1"
-                )
-            return response
 
-        response = await self.dispatch(request, call_next)
-        await response(scope, receive, send)
+        async with AsyncExitStack() as streams:
+
+            @overload
+            async def call_next(
+                request: RequestProtocol, *, stream: Literal[False] = False
+            ) -> Response: ...
+
+            @overload
+            async def call_next(
+                request: RequestProtocol, *, stream: Literal[True]
+            ) -> StreamingResponse: ...
+
+            async def call_next(
+                request: RequestProtocol, *, stream: bool = False
+            ) -> Response | StreamingResponse:
+                downstream_receive = (
+                    incoming._downstream_receive()
+                    if request is incoming
+                    else request.receive
+                )
+                if not stream:
+                    return await buffered_response(downstream_receive)
+                messages = await streams.enter_async_context(
+                    aclosing(
+                        response_messages(self.app, scope, downstream_receive)
+                    )
+                )
+                prefix = []
+                async for message in messages:
+                    if message["type"] == "http.response.start":
+                        return StreamingResponse(message, messages, prefix)
+                    if message["type"] != "http.response.debug":
+                        raise RuntimeError(
+                            "Downstream app sent an event before starting the HTTP response."
+                        )
+                    prefix.append(message)
+                raise RuntimeError(
+                    "Downstream app completed without starting the HTTP response."
+                )
+
+            try:
+                response = await self.dispatch(incoming, call_next)
+            except HTTPException as exc:
+                response = JSONResponse(
+                    {"detail": exc.detail}, exc.status_code, exc.headers
+                )
+            await response(scope, receive, send)
 
     async def __call__(
         self, scope: Scope, receive: ReceiveCallable, send: SendCallable

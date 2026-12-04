@@ -101,7 +101,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 ```python
 import asyncio
 
-from starlette.requests import Request
+from swarmauri_base.middlewares.http import Request
 
 from swarmauri_middleware_bulkhead import BulkheadMiddleware
 
@@ -157,7 +157,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 ```python
 import asyncio
 
-from starlette.requests import Request
+from swarmauri_base.middlewares.http import Request
 
 from swarmauri_middleware_bulkhead import BulkheadMiddleware
 

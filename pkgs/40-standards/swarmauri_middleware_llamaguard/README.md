@@ -108,21 +108,12 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from starlette.applications import Starlette
-from starlette.middleware.base import BaseHTTPMiddleware
-from starlette.requests import Request
 from starlette.responses import JSONResponse
 
 from swarmauri_middleware_llamaguard import LlamaGuardMiddleware
 
 app = Starlette()
-middleware = LlamaGuardMiddleware()  # Uses GROQ_API_KEY from the environment
-
-
-async def llama_guard(request: Request, call_next):
-    return await middleware.dispatch(request, call_next)
-
-
-app.add_middleware(BaseHTTPMiddleware, dispatch=llama_guard)
+app.add_middleware(lambda downstream: LlamaGuardMiddleware(app=downstream))
 
 
 async def health_check(_request):
@@ -148,21 +139,12 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from starlette.applications import Starlette
-from starlette.middleware.base import BaseHTTPMiddleware
-from starlette.requests import Request
 from starlette.responses import JSONResponse
 
 from swarmauri_middleware_llamaguard import LlamaGuardMiddleware
 
 app = Starlette()
-middleware = LlamaGuardMiddleware()  # Uses GROQ_API_KEY from the environment
-
-
-async def llama_guard(request: Request, call_next):
-    return await middleware.dispatch(request, call_next)
-
-
-app.add_middleware(BaseHTTPMiddleware, dispatch=llama_guard)
+app.add_middleware(lambda downstream: LlamaGuardMiddleware(app=downstream))
 
 
 async def health_check(_request):
@@ -328,7 +310,6 @@ The middleware also accepts a custom language model implementation. The followin
 ```python
 # README Example: Basic request filtering
 from starlette.applications import Starlette
-from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 from starlette.testclient import TestClient
@@ -345,14 +326,9 @@ class StubGuardModel:
 
 
 app = Starlette()
-middleware = LlamaGuardMiddleware(llm=StubGuardModel())
-
-
-async def llama_guard(request: Request, call_next):
-    return await middleware.dispatch(request, call_next)
-
-
-app.add_middleware(BaseHTTPMiddleware, dispatch=llama_guard)
+app.add_middleware(
+    lambda downstream: LlamaGuardMiddleware(llm=StubGuardModel(), app=downstream)
+)
 
 async def echo(request: Request):
     return JSONResponse(await request.json())

@@ -42,6 +42,7 @@ def test_readme_example_runs(capsys: pytest.CaptureFixture[str]) -> None:
     code = _readme_python_example(readme_path)
 
     exec_globals = {"__name__": "__main__"}
+    pytest.importorskip("starlette")
     exec(compile(code, str(readme_path), "exec"), exec_globals)
 
     output = capsys.readouterr().out.splitlines()

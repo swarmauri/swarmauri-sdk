@@ -1,9 +1,13 @@
 from logging import getLogger
 from os import getenv
-from typing import Any, Callable, Literal, Optional
+from typing import Any, Literal, Optional
 
-from starlette.requests import Request
-from starlette.responses import JSONResponse, StreamingResponse
+from swarmauri_base.middlewares.http import (
+    CallNext,
+    JSONResponse,
+    RequestProtocol,
+    ResponseProtocol,
+)
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.middlewares.MiddlewareBase import MiddlewareBase
 
@@ -98,8 +102,8 @@ class LlamaGuardMiddleware(MiddlewareBase, ComponentBase):
             return False
 
     async def dispatch(
-        self, request: Request, call_next: Callable[[Request], Any]
-    ) -> Any:
+        self, request: RequestProtocol, call_next: CallNext
+    ) -> ResponseProtocol:
         """Dispatches the request to the next middleware in the chain after
         inspection."""
         # Inspect incoming request body for unsafe content
@@ -112,59 +116,12 @@ class LlamaGuardMiddleware(MiddlewareBase, ComponentBase):
                 )
 
         try:
-            # Proceed with the request chain
             response = await call_next(request)
-
-            # Inspect JSONResponse content
-            if isinstance(response, JSONResponse):
-                if hasattr(response, "body") and response.body:
-                    response_body = response.body
-                else:
-                    import json
-
-                    response_body = (
-                        json.dumps(response.content).encode()
-                        if response.content
-                        else b""
-                    )
-
-                if response_body and not self._is_safe(response_body):
-                    return JSONResponse(
-                        status_code=400,
-                        content={
-                            "error": "Unsafe content detected in response"
-                        },
-                    )
-
-            # Inspect StreamingResponse content
-            if isinstance(response, StreamingResponse):
-                try:
-                    chunks = []
-                    async for chunk in response.body_iterator:
-                        chunks.append(chunk)
-                    full_body = b"".join(chunks)
-                    logger.info(f" {full_body}")
-
-                    if full_body and not self._is_safe(full_body):
-                        logger.info(
-                            "Unsafe content detected in streaming response"
-                        )
-                        return JSONResponse(
-                            status_code=400,
-                            content={
-                                "error": "Unsafe streaming content detected"
-                            },
-                        )
-
-                    async def new_body_iterator():
-                        for chunk in chunks:
-                            yield chunk
-
-                    response.body_iterator = new_body_iterator()
-                except Exception:
-                    # If streaming fails, skip inspection
-                    pass
-
+            if response.body and not self._is_safe(bytes(response.body)):
+                return JSONResponse(
+                    status_code=400,
+                    content={"error": "Unsafe content detected in response"},
+                )
             return response
 
         except Exception as e:

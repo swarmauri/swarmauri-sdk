@@ -1,9 +1,13 @@
 import pytest
-from starlette.applications import Starlette
-from starlette.middleware.base import BaseHTTPMiddleware
-from starlette.responses import JSONResponse
-from starlette.testclient import TestClient
 from swarmauri_middleware_jsonrpc import JsonRpcMiddleware
+
+
+Starlette = pytest.importorskip("starlette.applications").Starlette
+BaseHTTPMiddleware = pytest.importorskip(
+    "starlette.middleware.base"
+).BaseHTTPMiddleware
+JSONResponse = pytest.importorskip("starlette.responses").JSONResponse
+TestClient = pytest.importorskip("starlette.testclient").TestClient
 
 
 @pytest.mark.i9n

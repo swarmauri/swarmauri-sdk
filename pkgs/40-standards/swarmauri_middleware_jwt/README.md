@@ -54,7 +54,7 @@ Choose `swarmauri_middleware_jwt` when your integration needs aSGI Bearer JWT au
   scope, and role validation.
 - Stores authenticated claims on a configurable request-state attribute.
 - Supports synchronous manual verification and asynchronous middleware flows.
-- Uses Starlette request and exception contracts and works with FastAPI.
+- Uses Swarmauri’s ASGI dispatch and works with Starlette and FastAPI applications.
 
 ### Non-Goals
 
