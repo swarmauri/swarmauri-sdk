@@ -4,7 +4,7 @@ import hmac
 from unittest.mock import AsyncMock, Mock
 
 import pytest
-from starlette.exceptions import HTTPException
+from swarmauri_base.middlewares.http import HTTPException
 from swarmauri_middleware_httpsig.HttpSigMiddleware import HttpSigMiddleware
 
 

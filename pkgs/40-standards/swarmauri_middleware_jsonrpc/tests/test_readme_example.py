@@ -6,10 +6,12 @@ import re
 from pathlib import Path
 
 import pytest
-from starlette.applications import Starlette
-from starlette.requests import Request
-from starlette.responses import JSONResponse
-from starlette.testclient import TestClient
+
+
+Starlette = pytest.importorskip("starlette.applications").Starlette
+Request = pytest.importorskip("starlette.requests").Request
+JSONResponse = pytest.importorskip("starlette.responses").JSONResponse
+TestClient = pytest.importorskip("starlette.testclient").TestClient
 
 
 @pytest.mark.example

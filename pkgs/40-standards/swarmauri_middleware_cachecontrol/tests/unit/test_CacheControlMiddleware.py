@@ -3,8 +3,8 @@ from datetime import datetime
 from unittest import mock
 
 import pytest
-from starlette.requests import Request
-from starlette.responses import Response
+from swarmauri_base.middlewares.http import Request
+from swarmauri_base.middlewares.http import Response
 from swarmauri_middleware_cachecontrol.CacheControlMiddleware import (
     CacheControlMiddleware,
 )

@@ -3,14 +3,18 @@
 from collections.abc import Awaitable, Callable
 
 import pytest
-from starlette.applications import Starlette
-from starlette.middleware.base import BaseHTTPMiddleware
-from starlette.responses import JSONResponse
-from starlette.requests import Request
-from starlette.testclient import TestClient
-from starlette.responses import Response
 
 from swarmauri_middleware_ratelimit import RateLimitMiddleware
+
+
+Starlette = pytest.importorskip("starlette.applications").Starlette
+BaseHTTPMiddleware = pytest.importorskip(
+    "starlette.middleware.base"
+).BaseHTTPMiddleware
+JSONResponse = pytest.importorskip("starlette.responses").JSONResponse
+Request = pytest.importorskip("starlette.requests").Request
+TestClient = pytest.importorskip("starlette.testclient").TestClient
+Response = pytest.importorskip("starlette.responses").Response
 
 
 @pytest.mark.example

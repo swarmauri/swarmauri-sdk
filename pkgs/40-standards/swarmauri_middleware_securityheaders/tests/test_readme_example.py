@@ -5,11 +5,13 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from starlette.applications import Starlette
-from starlette.responses import Response
-from starlette.testclient import TestClient
 
 from swarmauri_middleware_securityheaders import SecurityHeadersMiddleware
+
+
+Starlette = pytest.importorskip("starlette.applications").Starlette
+Response = pytest.importorskip("starlette.responses").Response
+TestClient = pytest.importorskip("starlette.testclient").TestClient
 
 
 CODE_BLOCK_PATTERN = re.compile(r"```python\n(?P<code>.*?)\n```", re.DOTALL)
@@ -51,15 +53,15 @@ def test_readme_usage_example_executes() -> None:
     expected_headers = {
         header: value
         for header, value in control_response.headers.items()
-        if header
+        if header.lower()
         in {
-            "Content-Security-Policy",
-            "X-Content-Type-Options",
-            "X-Frame-Options",
-            "X-XSS-Protection",
-            "Strict-Transport-Security",
-            "Referrer-Policy",
-            "Permissions-Policy",
+            "content-security-policy",
+            "x-content-type-options",
+            "x-frame-options",
+            "x-xss-protection",
+            "strict-transport-security",
+            "referrer-policy",
+            "permissions-policy",
         }
     }
 

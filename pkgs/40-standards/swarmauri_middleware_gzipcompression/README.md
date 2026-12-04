@@ -99,8 +99,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 ```python
 import asyncio
 import gzip
-from starlette.requests import Request
-from starlette.responses import Response
+from swarmauri_base.middlewares.http import Request, Response
 
 from swarmauri_middleware_gzipcompression import GzipCompressionMiddleware
 
@@ -159,8 +158,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 ```python
 import asyncio
 import gzip
-from starlette.requests import Request
-from starlette.responses import Response
+from swarmauri_base.middlewares.http import Request, Response
 
 from swarmauri_middleware_gzipcompression import GzipCompressionMiddleware
 
@@ -341,7 +339,7 @@ Work from the `pkgs/40-standards/swarmauri_middleware_gzipcompression` checkout.
 
 **How it works**
 
-Register the `dispatch` method with Starlette’s `BaseHTTPMiddleware`. Compression is only applied when all of the following are true:
+Register `GzipCompressionMiddleware` with the ASGI application. Compression is only applied when all of the following are true:
 
 - The downstream component returns a `starlette.responses.Response` (non-`Response` results pass through unchanged).
 - The response has a compressible media type such as `application/json` or any `text/*` content type.

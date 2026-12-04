@@ -1,9 +1,9 @@
 from typing import Callable, Dict
 
 import pytest
-from starlette.requests import Request
-from starlette.responses import Response
-from starlette.middleware import Middleware
+from swarmauri_base.middlewares.http import Request
+from swarmauri_base.middlewares.http import Response
+from swarmauri_base.middlewares.MiddlewareBase import MiddlewareBase
 from swarmauri_middleware_securityheaders.SecurityHeadersMiddleware import (
     SecurityHeadersMiddleware,
 )
@@ -27,7 +27,7 @@ class TestSecurityHeadersMiddleware:
         middleware = SecurityHeadersMiddleware(app=mock_app)
 
         # Assert
-        assert isinstance(middleware, Middleware)
+        assert isinstance(middleware, MiddlewareBase)
         assert hasattr(middleware, "app")
         assert middleware.app is mock_app
 
@@ -38,7 +38,10 @@ class TestSecurityHeadersMiddleware:
         # Arrange
         mock_request = mocker.Mock(spec=Request)
 
-        async def mock_call_next(request: Request) -> Response:
+        async def mock_call_next(
+            request: Request, *, stream: bool
+        ) -> Response:
+            assert stream
             response = Response()
             return response
 

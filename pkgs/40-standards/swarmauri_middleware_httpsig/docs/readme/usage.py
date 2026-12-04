@@ -4,8 +4,6 @@ import hmac
 import json
 
 from starlette.applications import Starlette
-from starlette.exceptions import HTTPException
-from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 from starlette.testclient import TestClient
@@ -14,19 +12,11 @@ from swarmauri_middleware_httpsig import HttpSigMiddleware
 
 
 app = Starlette()
-http_sig = HttpSigMiddleware(secret_key="supersecret")
-
-
-async def verify_signature(request: Request, call_next):
-    try:
-        return await http_sig.dispatch(request, call_next)
-    except HTTPException as exc:
-        return JSONResponse(
-            status_code=exc.status_code, content={"detail": exc.detail}
-        )
-
-
-app.add_middleware(BaseHTTPMiddleware, dispatch=verify_signature)
+app.add_middleware(
+    lambda downstream: HttpSigMiddleware(
+        secret_key="supersecret", app=downstream
+    )
+)
 
 
 async def echo(request: Request):
