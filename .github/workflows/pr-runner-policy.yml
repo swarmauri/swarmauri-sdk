@@ -1,0 +1,43 @@
+name: Verify trusted Swarmauri PR author
+
+on:
+  workflow_call:
+    outputs:
+      trusted:
+        value: ${{ jobs.runner-policy.outputs.trusted }}
+
+permissions:
+  pull-requests: read
+
+jobs:
+  runner-policy:
+    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.ref == 'master' && !endsWith(github.actor, '[bot]') && !endsWith(github.event.pull_request.user.login, '[bot]') }}
+    runs-on:
+      group: swarmauri-trusted
+      labels: ${{ 'sad-lewin' }}
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      trusted: ${{ steps.verify.outputs.trusted }}
+    steps:
+      - id: verify
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          github_get() {
+            printf 'header = "Authorization: Bearer %s"\n' "$GH_TOKEN" |
+              curl --config - --fail --silent --show-error --max-time 30 \
+                "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/$1"
+          }
+          pr=$(github_get "pulls/$PR_NUMBER")
+          head=$(jq -er '[.head.repo.full_name, .head.sha] | join(":")' <<< "$pr")
+          [[ "$head" == "$GITHUB_REPOSITORY:$PR_HEAD_SHA" ]] || exit 0
+          author=$(jq -er '.user.login | @uri' <<< "$pr")
+          access=$(github_get "collaborators/$author/permission" | jq -er .permission)
+          case "$access" in
+            admin|maintain|write) echo "trusted=true" >> "$GITHUB_OUTPUT" ;;
+          esac

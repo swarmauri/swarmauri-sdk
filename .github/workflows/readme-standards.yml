@@ -1,14 +1,29 @@
 name: README standards
 on:
+  workflow_call:
+    inputs:
+      verify_runner:
+        type: boolean
+        default: false
   push:
     branches: [master]
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
+  pull-requests: read
 jobs:
+  runner-policy:
+    if: ${{ inputs.verify_runner }}
+    uses: ./.github/workflows/pr-runner-policy.yml
+    permissions:
+      pull-requests: read
   readme-standards:
-    runs-on: ubuntu-latest
+    needs: runner-policy
+    if: ${{ !cancelled() }}
+    runs-on: >-
+      ${{ needs.runner-policy.outputs.trusted == 'true' &&
+        fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -32,7 +47,11 @@ jobs:
           path: readme-standards-results.xml
 
   tls-readme-workflow:
-    runs-on: ubuntu-latest
+    needs: runner-policy
+    if: ${{ !cancelled() }}
+    runs-on: >-
+      ${{ needs.runner-policy.outputs.trusted == 'true' &&
+        fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
