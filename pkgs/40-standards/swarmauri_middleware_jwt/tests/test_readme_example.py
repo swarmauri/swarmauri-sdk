@@ -33,6 +33,7 @@ def test_readme_example_runs() -> None:
     namespace: dict[str, object] = {"__name__": "__test__"}
     code = _extract_first_python_block()
 
+    pytest.importorskip("starlette")
     exec(compile(code, str(README_PATH), "exec"), namespace)  # noqa: S102
 
     assert isinstance(namespace["token"], str)

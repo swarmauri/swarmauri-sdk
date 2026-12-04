@@ -194,6 +194,19 @@ assert tool("hello") == "hello"
 assert tool.batch(["a", "b"]) == ["a", "b"]
 ```
 
+**ASGI middleware dispatch**
+
+`MiddlewareBase` supports `dispatch(request, call_next)` on any ASGI HTTP app,
+including Starlette apps. Type middleware against `RequestProtocol` and
+`ResponseProtocol` from `swarmauri_base.middlewares.http`. The request exposes
+the method, URL, headers, client, shared state, and body readers. `call_next`
+returns a buffered response with a status code, body, and mutable headers.
+Call `await call_next(request, stream=True)` to inspect or modify the status
+and headers while ASGI sends the body incrementally. Return the response from
+`dispatch` to send it. Middleware that needs the complete body can use the
+default `await call_next(request)`. Middleware can also return its own ASGI
+response, including `Response` or `JSONResponse` from the same module.
+
 ### Configuration
 
 The [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/swarmauri_base/__init__.py) references configuration keys `PATH`, `PEAGEN_CONFIG`. Consult the constructor or function signature before supplying them; a referenced key is not necessarily a global environment variable.

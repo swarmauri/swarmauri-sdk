@@ -2,7 +2,7 @@ from asyncio import Semaphore
 from typing import Any
 
 import pytest
-from starlette.requests import Request
+from swarmauri_base.middlewares.http import Request
 from swarmauri_middleware_bulkhead.BulkheadMiddleware import BulkheadMiddleware
 
 

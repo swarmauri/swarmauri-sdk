@@ -2,8 +2,8 @@ import json
 import logging
 from typing import Any, Callable
 
-from starlette.requests import Request
-from starlette.responses import Response
+from swarmauri_base.middlewares.http import RequestProtocol as Request
+from swarmauri_base.middlewares.http import Response
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.middlewares.MiddlewareBase import MiddlewareBase
 

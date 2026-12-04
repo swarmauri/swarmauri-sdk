@@ -19,7 +19,6 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
 ]
 dependencies = [
-    "starlette",
     "swarmauri_core",
     "swarmauri_base",
     "swarmauri_signing_jws",

@@ -18,6 +18,7 @@ def test_readme_example_runs(capsys: pytest.CaptureFixture[str]) -> None:
     snippet = match.group(1)
     capsys.readouterr()  # Clear any pre-existing captured output.
 
+    pytest.importorskip("starlette")
     exec(compile(snippet, README_PATH.name, "exec"), {})  # noqa: S102
 
     captured = capsys.readouterr()

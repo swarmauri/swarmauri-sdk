@@ -111,20 +111,11 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from starlette.applications import Starlette
-from starlette.middleware.base import BaseHTTPMiddleware
-from starlette.requests import Request
 from starlette.responses import JSONResponse
 from swarmauri_middleware_securityheaders import SecurityHeadersMiddleware
 
 app = Starlette()
-security_middleware = SecurityHeadersMiddleware(app)
-
-
-async def apply_security_headers(request: Request, call_next):
-    return await security_middleware.dispatch(request, call_next)
-
-
-app.add_middleware(BaseHTTPMiddleware, dispatch=apply_security_headers)
+app.add_middleware(SecurityHeadersMiddleware)
 
 
 async def read_root(_request):
@@ -150,20 +141,11 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from starlette.applications import Starlette
-from starlette.middleware.base import BaseHTTPMiddleware
-from starlette.requests import Request
 from starlette.responses import JSONResponse
 from swarmauri_middleware_securityheaders import SecurityHeadersMiddleware
 
 app = Starlette()
-security_middleware = SecurityHeadersMiddleware(app)
-
-
-async def apply_security_headers(request: Request, call_next):
-    return await security_middleware.dispatch(request, call_next)
-
-
-app.add_middleware(BaseHTTPMiddleware, dispatch=apply_security_headers)
+app.add_middleware(SecurityHeadersMiddleware)
 
 
 async def read_root(_request):
@@ -174,9 +156,7 @@ app.add_route("/", read_root)
 ```
 <!-- readme-standards:end example.usage -->
 
-This pattern instantiates the middleware once and reuses its `dispatch` method
-with Starlette’s `BaseHTTPMiddleware` so that every response includes
-the security headers listed above.
+The middleware adds the security headers before streaming the response body.
 
 ### Configuration
 

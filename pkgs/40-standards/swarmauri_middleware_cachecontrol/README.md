@@ -102,22 +102,15 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from starlette.applications import Starlette
-from starlette.middleware.base import BaseHTTPMiddleware
-from starlette.requests import Request
 from starlette.responses import JSONResponse
 from starlette.testclient import TestClient
 
 from swarmauri_middleware_cachecontrol import CacheControlMiddleware
 
 app = Starlette()
-cache_control = CacheControlMiddleware(max_age=60)
-
-
-async def apply_cache_control(request: Request, call_next):
-    return await cache_control.dispatch(request, call_next)
-
-
-app.add_middleware(BaseHTTPMiddleware, dispatch=apply_cache_control)
+app.add_middleware(
+    lambda downstream: CacheControlMiddleware(max_age=60, app=downstream)
+)
 
 
 async def status(_request):
@@ -160,22 +153,15 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from starlette.applications import Starlette
-from starlette.middleware.base import BaseHTTPMiddleware
-from starlette.requests import Request
 from starlette.responses import JSONResponse
 from starlette.testclient import TestClient
 
 from swarmauri_middleware_cachecontrol import CacheControlMiddleware
 
 app = Starlette()
-cache_control = CacheControlMiddleware(max_age=60)
-
-
-async def apply_cache_control(request: Request, call_next):
-    return await cache_control.dispatch(request, call_next)
-
-
-app.add_middleware(BaseHTTPMiddleware, dispatch=apply_cache_control)
+app.add_middleware(
+    lambda downstream: CacheControlMiddleware(max_age=60, app=downstream)
+)
 
 
 async def status(_request):
@@ -206,7 +192,7 @@ if __name__ == "__main__":
 - `max_age`: Maximum cache lifetime (in seconds) communicated to clients. Defaults to `3600`.
 - `enabled`: When `False`, the middleware skips all cache headers and lets responses pass through untouched. Defaults to `True`.
 
-When enabled, the middleware injects cache headers into outgoing responses and mirrors conditional request headers to return `304 Not Modified` when the client already has fresh content. Register its `dispatch` method with Starlette’s `BaseHTTPMiddleware`.
+When enabled, the middleware injects cache headers into outgoing responses and mirrors conditional request headers to return `304 Not Modified` when the client already has fresh content. Register `CacheControlMiddleware` with the ASGI application.
 
 ### Configuration
 
