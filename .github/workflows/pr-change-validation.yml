@@ -1,0 +1,19 @@
+name: Pull request change validation
+
+on:
+  pull_request:
+    paths:
+      - 'pkgs/**'
+      - 'index.toml'
+      - 'scripts/**'
+      - '.github/workflows/**'
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  branch-checks:
+    uses: swarmauri/swarmauri-sdk/.github/workflows/v0.10.0_validate_changed_files.yaml@master
+    with:
+      verify_runner: true

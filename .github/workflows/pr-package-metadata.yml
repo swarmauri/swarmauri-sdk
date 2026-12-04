@@ -1,0 +1,19 @@
+name: Pull request metadata validation
+
+on:
+  pull_request:
+    paths:
+      - "pkgs/**"
+      - "scripts/verify_package_metadata.py"
+      - ".github/workflows/v0.10.0_package-metadata.yaml"
+      - ".github/workflows/pr-package-metadata.yml"
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  metadata:
+    uses: swarmauri/swarmauri-sdk/.github/workflows/v0.10.0_package-metadata.yaml@master
+    with:
+      verify_runner: true

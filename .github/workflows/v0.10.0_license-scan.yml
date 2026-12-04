@@ -7,8 +7,6 @@ on:
       verify_runner:
         type: boolean
         default: false
-  pull_request:
-    branches: [master, mono/dev]
 permissions:
   contents: read
   pull-requests: read

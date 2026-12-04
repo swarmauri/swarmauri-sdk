@@ -7,11 +7,6 @@ on:
       verify_runner:
         type: boolean
         default: false
-  pull_request:
-    paths:
-      - "pkgs/**"
-      - "scripts/verify_package_metadata.py"
-      - ".github/workflows/v0.10.0_package-metadata.yaml"
   workflow_dispatch:
 
 permissions:
