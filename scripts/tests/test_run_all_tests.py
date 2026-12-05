@@ -2,6 +2,9 @@
 
 import importlib.util
 from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
 
 
 spec = importlib.util.spec_from_file_location(
@@ -32,6 +35,66 @@ def test_pytest_exit_codes_do_not_hide_collection_or_usage_errors():
     assert runner.test_status(5) == "no_tests_collected"
     for code in (1, 2, 3, 4, 124):
         assert runner.test_status(code) == "test_failed"
+
+
+@pytest.mark.parametrize(
+    ("cases", "status", "counts"),
+    [
+        (
+            '<testcase classname=".license_gate:license.example" name="dep==1 [MIT]"/>',
+            "license_only",
+            {"license_passed": 1},
+        ),
+        (
+            '<testcase classname=".license_gate:license-aggregate" name="example"/>'
+            '<testcase classname="test_example" name="test_example">'
+            '<skipped message="unsupported"/></testcase>',
+            "tests_skipped",
+            {"license_passed": 1, "functional_skipped": 1},
+        ),
+        (
+            '<testcase name="swarmauri_tests_pylicense:license-aggregate::example"/>'
+            '<testcase classname=".swarmauri_tests_pylicense:license.example" name="dep"/>'
+            '<testcase classname="test_example" name="test_example"/>',
+            "passed",
+            {"license_passed": 2, "functional_passed": 1},
+        ),
+    ],
+)
+def test_runner_keeps_license_checks_separate(
+    tmp_path, monkeypatch, cases, status, counts
+):
+    package = tmp_path / "pkgs" / "example"
+    tests = package / "tests"
+    tests.mkdir(parents=True)
+    (tests / "test_example.py").touch()
+    packages = {
+        "example": (package, {"project": {"name": "example"}, "_signature": "suite"}),
+        "swarmauri-tests-pylicense": (tmp_path / "adapter", {"_signature": "adapter"}),
+    }
+    args = SimpleNamespace(
+        output=tmp_path / "output", tool_path=[], timeout=10, find_links=None
+    )
+
+    def run_command(command, cwd, env, log, timeout):
+        if "--junitxml" in command:
+            report = Path(command[command.index("--junitxml") + 1])
+            report.write_text(f"<testsuite>{cases}</testsuite>", encoding="utf-8")
+        return 0
+
+    monkeypatch.setattr(runner, "ROOT", tmp_path)
+    monkeypatch.setattr(
+        runner, "package_wheel", lambda *args: (tmp_path / "example.whl", 0)
+    )
+    monkeypatch.setattr(runner, "run_command", run_command)
+
+    result = runner.check("example", "3.12", packages, args)
+
+    assert result["status"] == status
+    assert result["counts"] == counts
+    assert result["skip_reasons"] == (
+        {"unsupported": 1} if status == "tests_skipped" else {}
+    )
 
 
 def test_dependency_closure_handles_cycles_and_name_normalization(tmp_path):
