@@ -186,7 +186,7 @@ members = [
     # "70-experimental/cayaml",
     # "70-experimental/FastTokenizer",
     # "70-experimental/g9",
-    # "70-experimental/jaml",
+    # "70-experimental/jumbl",
     # "70-experimental/jz",
     # "70-experimental/layout_engine",
     # "70-experimental/layout_engine_atoms",
@@ -518,7 +518,7 @@ EmbedXMP = { workspace = true }
 # FastTokenizer = { workspace = true }
 # g9 = { workspace = true }
 # IndexBuilder = { workspace = true }
-# jaml = { workspace = true }
+# jumbl = { workspace = true }
 # jz = { workspace = true }
 # layout-engine = { workspace = true }
 # layout-engine-atoms = { workspace = true }
