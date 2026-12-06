@@ -1,9 +1,9 @@
 [project]
 name = "jumbl"
 version = "0.2.1.dev1"
-description = "Parse, render, and serialize Swarmauri JAML configuration files"
+description = "Parse, render, and serialize Jumbl configuration files"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
-keywords = ["swarmauri", "jaml", "configuration", "parser", "serialization", "experimental"]
+keywords = ["swarmauri", "jumbl", "configuration", "parser", "serialization", "experimental"]
 license = "Apache-2.0"
 readme = "README.md"
 requires-python = ">=3.10,<3.15"

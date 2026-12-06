@@ -5944,15 +5944,15 @@ maturity = "experimental"
 workspace = false
 
 [[packages]]
-id = "fasttokenizer"
-name = "FastTokenizer"
-path = "pkgs/70-experimental/FastTokenizer"
+id = "swarmauri-rust-tokenizer"
+name = "swarmauri-rust-tokenizer"
+path = "pkgs/70-experimental/swarmauri_rust_tokenizer"
 ecosystem = "pypi"
 layer = "70-experimental"
 order = 0
 order_reason = "single-capability package by default"
 [packages.metadata.swarmauri]
-family = "fasttokenizer"
+family = "swarmauri-rust-tokenizer"
 role = "experimental-atomic"
 maturity = "experimental"
 workspace = false

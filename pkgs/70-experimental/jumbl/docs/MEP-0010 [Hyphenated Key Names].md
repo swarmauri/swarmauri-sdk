@@ -69,7 +69,7 @@ build-backend = "poetry.core.masonry.api"
 
 ```toml
 [project]
-name = "jaml"
+name = "jumbl"
 build-backend = "poetry.core.masonry.api"
 ```
 
@@ -81,7 +81,7 @@ build-backend = "poetry.core.masonry.api"
 
 ```toml
 [project]
-name = "jaml"
+name = "jumbl"
 build-backend: str = "poetry.core.masonry.api"
 ```
 

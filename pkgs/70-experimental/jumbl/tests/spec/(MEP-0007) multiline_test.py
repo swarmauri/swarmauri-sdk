@@ -130,7 +130,7 @@ def test_list_of_inline_tables_preserves_structure():
       in an array. The structure and newlines must be preserved.
     """
     toml_str = """[project]
-name = "jaml"
+name = "jumbl"
 authors = [
   { name = "Jacob", email = "jacob@swarmauri.com" },
   { name = "Stewart", email = "stewart@swarmauri.com" }

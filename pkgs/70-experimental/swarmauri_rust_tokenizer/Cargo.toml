@@ -1,15 +1,15 @@
 [package]
-name = "fasttokenizer"
+name = "swarmauri_rust_tokenizer"
 version = "0.1.0"
 edition = "2021"
 authors = ["Michael Nwogha <michael@swarmauri.com>"]
 description = ""
 license = "Apache-2.0"
 readme = "README.md"
-repository = "http://github.com/swarmauri/swarmauri-sdk/pkgs/pkgs/FastTokenizer/"
+repository = "https://github.com/swarmauri/swarmauri-sdk"
 
 [lib]
-name = "fasttokenizer"
+name = "_native"
 crate-type = ["cdylib"]
 
 [dependencies]

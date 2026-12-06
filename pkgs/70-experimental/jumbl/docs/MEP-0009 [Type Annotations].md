@@ -135,9 +135,9 @@ user: table = { name = "Azzy", details = { age = 9, role = "admin" } }
 
 ```toml
 [project]
-name: str = "jaml"
+name: str = "jumbl"
 version: str = "0.1.0.dev8"
-description: str = "Swarmauri's Canon Jaml Handler"
+description: str = "Swarmauri's Jumbl handler"
 authors: list = [{ name: str = "Jacob Stewart", email: str = "jacob@swarmauri.com" }]
 ```
 
