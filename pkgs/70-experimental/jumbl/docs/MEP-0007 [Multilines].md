@@ -81,9 +81,9 @@ This proposal defines the support for multiline constructs in our markup languag
   Lists of inline tables are defined by placing inline tables (using curly braces) inside an array.
   ```toml
   [project]
-  name = "jaml"
+  name = "jumbl"
   version = "0.1.0.dev8"
-  description = "Swarmauri's Canon Jaml Handler"
+  description = "Swarmauri's Canon Jumbl Handler"
   authors = [
     { name = "Jacob Stewart", email = "jacob@swarmauri.com" },
     { name = "Jacob Stewart", email = "jacob@swarmauri.com" },
@@ -144,9 +144,9 @@ She specializes in backend systems.
 
 ```toml
 [project]
-name = "jaml"
+name = "jumbl"
 version = "0.1.0.dev8"
-description = "Swarmauri's Canon Jaml Handler"
+description = "Swarmauri's Canon Jumbl Handler"
 authors = [
   { name = "Jacob Stewart", email = "jacob@swarmauri.com" },
   { name = "Jacob Stewart", email = "jacob@swarmauri.com" },

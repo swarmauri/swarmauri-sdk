@@ -14,7 +14,7 @@ user_settings = { <<: section.defaults, theme = "dark", retries = 5 }
     # 1. Round-trip parse -> AST
     ast = round_trip_loads(jml)
 
-    # 3. Dump the updated AST to a JML string
+    # 3. Dump the updated AST to a Jumbl string
     dumped_str = round_trip_dumps(ast)
 
     # 4. Re-parse with a plain load
@@ -41,7 +41,7 @@ user_settings = { <<: @section.defaults, theme = "dark", retries = 5 }
     # 1. Round-trip parse -> AST
     ast = round_trip_loads(jml)
 
-    # 3. Dump the updated AST to a JML string
+    # 3. Dump the updated AST to a Jumbl string
     dumped_str = round_trip_dumps(ast)
 
     # 4. Re-parse with a plain load

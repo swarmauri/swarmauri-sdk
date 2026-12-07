@@ -402,7 +402,7 @@ class Config(MutableMapping):
         self, context: Optional[Dict[str, Any]] = None
     ) -> Dict[str, Any]:
         """
-        Render the parsed JAML AST to a concrete Python object.
+        Render the parsed Jumbl AST to a concrete Python object.
 
         Detailed DEBUG-level logs trace every transformation step so that
         complex scope interactions are visible during troubleshooting.

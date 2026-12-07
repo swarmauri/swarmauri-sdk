@@ -2,7 +2,7 @@ import pytest
 
 from jumbl import round_trip_loads
 
-# The input JML content (as a multi-line string)
+# The input Jumbl content (as a multi-line string)
 JML_INPUT = r"""
 rootDir = "src"
 packages = ${packages}

@@ -2,7 +2,7 @@ import pytest
 
 from jumbl import loads, round_trip_loads
 
-# The input JML content (as a multi-line string)
+# The input Jumbl content (as a multi-line string)
 JML_INPUT = r"""
 rootDir = "src"
 packages = ${packages}
@@ -72,7 +72,7 @@ packages = {
 @pytest.mark.mep0011a
 def test_v2_round_trip_loads_valid():
     """
-    Validate that the round_trip_loads API correctly parses the JML content
+    Validate that the round_trip_loads API correctly parses the Jumbl content
     into an AST.
     """
     ast = loads(JML_INPUT)

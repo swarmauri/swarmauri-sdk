@@ -1,4 +1,4 @@
-"""Render the deferred expression syntax supported by the original JAML API."""
+"""Render the deferred expression syntax supported by the legacy API."""
 
 from __future__ import annotations
 
