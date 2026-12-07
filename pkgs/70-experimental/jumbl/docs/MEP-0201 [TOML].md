@@ -1,1 +1,1 @@
-Type inference of data types from jaml to toml
+Type inference of data types from jumbl to toml

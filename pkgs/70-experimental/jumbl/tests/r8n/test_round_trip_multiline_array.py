@@ -22,9 +22,9 @@ def test_round_trip_multiline_array_preserves_format():
     Test that round_trip_loads and round_trip_dumps correctly preserve the
     formatting of a multi-line array, including newlines between items.
     """
-    # Parse the JML into an AST preserving formatting, comments, etc.
+    # Parse the Jumbl into an AST preserving formatting, comments, etc.
     ast = round_trip_loads(MULTILINE_ARRAY_JML)
-    # Unparse the AST back into a JML-formatted string
+    # Unparse the AST back into a Jumbl-formatted string
     unparsed_text = round_trip_dumps(ast)
 
     # Check that the unparsed output still has a multiline array.

@@ -91,9 +91,9 @@ This proposal defines the set of data types and structural elements that our new
     _Example:_  
     ```toml
     [project]
-    name = "jaml"
+    name = "jumbl"
     version = "0.1.0.dev8"
-    description = "Swarmauri's Canon Jaml Handler"
+    description = "Swarmauri's Canon Jumbl Handler"
     authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
     ```
 

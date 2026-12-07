@@ -1,1 +1,1 @@
-Type inference of data types from jaml to json
+Type inference of data types from jumbl to json

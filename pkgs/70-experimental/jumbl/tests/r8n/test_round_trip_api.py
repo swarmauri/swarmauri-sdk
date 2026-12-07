@@ -6,7 +6,7 @@ from jumbl import (
     loads,
 )
 
-# Robust JML payload.
+# Robust Jumbl payload.
 ROBUST_JML = """
 [users]
 name: str = "Alice"
@@ -42,9 +42,9 @@ EXPECTED_DATA = {
 
 def test_round_trip_loads():
     """
-    Test that round_trip_loads() correctly parses a robust JML string into an
+    Test that round_trip_loads() correctly parses a robust Jumbl string into an
     AST,
-    and that re-dumping the AST produces a JML string which can be reloaded
+    and that re-dumping the AST produces a Jumbl string which can be reloaded
     into the expected data.
     """
     ast = round_trip_loads(ROBUST_JML)
@@ -56,8 +56,8 @@ def test_round_trip_loads():
 
 def test_round_trip_load(tmp_path):
     """
-    Test that round_trip_load() correctly reads a robust JML file into an AST,
-    and that its round-trip dump produces a JML string that re-parses to the
+    Test that round_trip_load() correctly reads a robust Jumbl file into an AST,
+    and that its round-trip dump produces a Jumbl string that re-parses to the
     expected data.
     """
     file_path = tmp_path / "config.jml"
@@ -71,7 +71,7 @@ def test_round_trip_load(tmp_path):
 
 def test_round_trip_dumps():
     """
-    Test that round_trip_dumps() serializes a DocumentNode AST into a JML
+    Test that round_trip_dumps() serializes a DocumentNode AST into a Jumbl
     string,
     and that this string re-parsed produces the expected plain dictionary.
     """
@@ -84,7 +84,7 @@ def test_round_trip_dumps():
 
 def test_round_trip_dump(tmp_path):
     """
-    Test that round_trip_dump() writes the DocumentNode AST to a file in JML
+    Test that round_trip_dump() writes the DocumentNode AST to a file in Jumbl
     format,
     and that reading this file returns data equivalent to the expected plain
     dictionary.
