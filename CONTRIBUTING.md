@@ -91,6 +91,42 @@ Pull requests that fail any of the above will not be merged.
 
 Swarmauri follows a plugin-based architecture where components can be added via Python's entry point system. Understanding this system is essential for developing new packages.
 
+#### Python support
+
+Set `requires-python = ">=3.11,<3.16"` in `[project]`. Include a classifier for
+each Python release from 3.11 through 3.15 and document the same range in the README.
+
+#### Package README requirements
+
+Every active Python package, including standalone plugins outside the workspace,
+must follow the [README policy](tools/readme/POLICY.md). For each new or changed
+package, verify both parts in its own `pyproject.toml`.
+
+1. Add `"readme-standards==0.1.6; python_version >= '3.11'"` to the existing
+   `dev` list under `[dependency-groups]`. Match the pin in [pkgs/pyproject.toml](pkgs/pyproject.toml).
+   The Python marker applies only to the documentation tool.
+2. Set `policy = "package-guide-v1"` in `[tool.readme_standards]`. Use the
+   [S3 adapter manifest](pkgs/40-standards/swarmauri_storage_s3/pyproject.toml)
+   as a complete example. Adapt the package path, layer, brand catalog, license,
+   notices, distribution and publication status, example sources, tests and
+   evidence links. Use checkout instructions for unpublished packages.
+
+Use the manifest name as the README title. Keep the full heading tree and
+generated regions from the [example README](pkgs/40-standards/swarmauri_storage_s3/README.md).
+Write package-specific features, setup and workflow explanations. Maintain
+quick start and usage examples in `docs/readme/` with matching tests.
+
+From the repository root, replace `PACKAGE` with the package directory and run
+
+```bash
+uv run --no-project --python 3.12 --with readme-standards==0.1.6 readme-standards render --root PACKAGE --write
+uv run --no-project --python 3.12 --with readme-standards==0.1.6 readme-standards check --root PACKAGE
+```
+
+Review the rendered diff and run the example tests. The check must pass before
+submission. Rendering updates managed regions only. Add missing headings and
+authored explanations yourself. See the policy for the full repository check.
+
 #### Package Development Setup
 
 1. **Minimal Development Environment:**

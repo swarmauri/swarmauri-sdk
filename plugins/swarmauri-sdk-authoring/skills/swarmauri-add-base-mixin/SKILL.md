@@ -18,11 +18,13 @@ description: Add or update a Swarmauri SDK base mixin in pkgs/20-bases/swarmauri
 Read these before changing files:
 
 - `../../references/repo-patterns.md`
+- `../../references/package-readme.md`
 - `../../references/inheritance-entrypoints.md`
 - `../../references/registry-rules.md`
 
 ## Completion Checks
 
+- Verify the package-local `readme-standards` dev dependency and `[tool.readme_standards]` configuration. Follow the README reference to render, review and pass `readme-standards check` for each changed package.
 - Do not update `InterfaceRegistry` unless the mixin creates a new resource kind, which should be rare.
 - Do not add package entry points for mixins.
 - Run validation for `pkgs/20-bases/swarmauri_base`.
