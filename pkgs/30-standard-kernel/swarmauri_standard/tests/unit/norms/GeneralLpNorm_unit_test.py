@@ -1,4 +1,6 @@
 import logging
+import subprocess
+import sys
 from unittest.mock import MagicMock, Mock
 
 import numpy as np
@@ -217,3 +219,47 @@ def test_very_large_p():
     result = norm.compute(vector)
     # As p approaches infinity, the Lp norm approaches max(|x_i|)
     assert np.isclose(result, 4.0, atol=0.1)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("p", [1 + 1e-9, 1.5, 2, 3, 10.0, 1e6])
+def test_valid_p_values_are_accepted(p):
+    """Finite values above 1, including ints and values just above 1."""
+    assert GeneralLpNorm(p=p).p == p
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "p,message",
+    [
+        (1, "greater than 1"),
+        (1.0, "greater than 1"),
+        (float("-inf"), "greater than 1"),
+        (float("inf"), "must be finite"),
+        (float("nan"), "must be finite"),
+    ],
+)
+def test_invalid_p_values_keep_their_messages(p, message):
+    """The lower boundary and nonfinite values are rejected as before."""
+    with pytest.raises(ValueError, match=message):
+        GeneralLpNorm(p=p)
+
+
+@pytest.mark.unit
+def test_import_emits_no_v1_validator_warning():
+    """Defining GeneralLpNorm no longer uses the deprecated V1 @validator."""
+    code = (
+        "import warnings\n"
+        "with warnings.catch_warnings(record=True) as caught:\n"
+        "    warnings.simplefilter('always')\n"
+        "    import swarmauri_standard.norms.GeneralLpNorm\n"
+        "print(sum('GeneralLpNorm' in w.filename"
+        " and '@validator' in str(w.message) for w in caught))\n"
+    )
+    result = subprocess.run(
+        [sys.executable, "-c", code],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert result.stdout.strip() == "0"
