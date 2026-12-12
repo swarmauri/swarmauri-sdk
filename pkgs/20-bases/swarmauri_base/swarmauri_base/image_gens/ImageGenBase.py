@@ -19,16 +19,15 @@ class ImageGenBase(IGenImage, ModelBase):
     type: Literal["ImageGenBase"] = "ImageGenBase"
 
     @model_validator(mode="after")
-    @classmethod
-    def _validate_name_in_allowed_models(cls, values):
-        name = values.name
-        allowed_models = values.allowed_models
+    def _validate_name_in_allowed_models(self) -> "ImageGenBase":
+        name = self.name
+        allowed_models = self.allowed_models
         if name and not is_model_allowed(name, allowed_models):
             raise ValueError(
                 f"Model name {name} is not allowed. Choose from "
                 f"{allowed_models}"
             )
-        return values
+        return self
 
     @abstractmethod
     def generate_image(self, *args, **kwargs) -> any:
