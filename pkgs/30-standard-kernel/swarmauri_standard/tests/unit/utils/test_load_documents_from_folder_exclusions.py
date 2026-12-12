@@ -35,7 +35,7 @@ def test_excluded_folder_prunes_descendants(
 def test_unincluded_parent_still_allows_matching_descendant(
     tmp_path: Path,
 ) -> None:
-    """An inclusion filter selects folders rather than pruning other branches."""
+    """An inclusion filter still visits matching descendants."""
     path = tmp_path / "outer" / "keep" / "visible.txt"
     path.parent.mkdir(parents=True)
     path.write_text("visible", encoding="utf-8")

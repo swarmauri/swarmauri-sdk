@@ -49,7 +49,8 @@ def load_documents_from_folder(
 
         if include_folders and current_folder_name not in include_folders:
             logging.info(
-                f"Skipping folder due to inclusion filter: {current_folder_name}"
+                "Skipping folder due to inclusion filter: %s",
+                current_folder_name,
             )
             continue
 
