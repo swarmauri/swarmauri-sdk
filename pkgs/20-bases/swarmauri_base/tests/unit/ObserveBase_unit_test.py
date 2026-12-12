@@ -1,4 +1,4 @@
-"""Unit tests for ``ObserveBase`` registration mechanics."""
+"""Unit tests for ``ObserveBase`` registration and serialization."""
 
 import pytest
 
@@ -18,3 +18,13 @@ def test_observe_base_registration_and_defaults():
     assert obs.type == "CustomObserver"
     reg = DynamicBase._registry["ObserveBase"]["subtypes"]
     assert reg["CustomObserver"] is CustomObserver
+
+
+@pytest.mark.unit
+def test_observer_toml_round_trip():
+    """Preserve observer type, identity, and metadata through TOML."""
+    observer = CustomObserver(name="metrics", owners=["ops"])
+
+    restored = CustomObserver.model_validate_toml(observer.model_dump_toml())
+
+    assert restored == observer
