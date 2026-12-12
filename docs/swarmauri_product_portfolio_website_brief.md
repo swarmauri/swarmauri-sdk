@@ -26,7 +26,7 @@ The portfolio site should make the architecture legible in three layers:
 - The public namespace package is `swarmauri` at version `0.9.1.dev5`.
 - The core/base/standard packages are at version `0.10.1.dev5`.
 - The monorepo workspace package is `swarmauri_monorepo` at version `0.6.2.dev3`.
-- Package metadata targets Python `>=3.10,<3.15`, with classifiers and badges for Python 3.10, 3.11, 3.12, 3.13, and 3.14 in the foundational packages.
+- Package metadata targets Python `>=3.11,<3.16`, with classifiers and badges for Python 3.11, 3.12, 3.13, 3.14, and 3.15 in the foundational packages.
 - The license is Apache-2.0.
 - Author metadata lists Jacob Stewart `<jacob@swarmauri.com>`.
 - The root README describes Swarmauri as a composable intelligence infrastructure SDK for typed, pluggable Python systems.
@@ -88,7 +88,7 @@ The homepage should immediately show that Swarmauri is both an SDK and a package
 - Supporting copy: "Build AI, agent, security, runtime, and integration workflows from independently installable components with stable contracts, Pydantic-backed models, namespace discovery, and provider-specific packages."
 - Primary CTA: "Install Swarmauri"
 - Secondary CTA: "Explore Packages"
-- Technical proof strip: "305 active workspace packages", "Python 3.10-3.14", "Apache-2.0", "Core/Base/Standard architecture", "Entry-point plugin discovery"
+- Technical proof strip: "305 active workspace packages", "Python 3.11-3.15", "Apache-2.0", "Core/Base/Standard architecture", "Entry-point plugin discovery"
 
 Use the Swarmauri brand asset from `assets/swarmauri.brand.theme.svg` or the existing README image path. If the website needs a single product image, show an architectural system map rather than a generic AI illustration.
 
@@ -511,7 +511,7 @@ Swarmauri SDK helps Python teams build pluggable systems from stable component c
 
 - 305 active workspace members in the local `pkgs/` manifest.
 - 173 active standards packages and 108 active community packages.
-- Python 3.10 through 3.14 metadata support in foundational packages.
+- Python 3.11 through 3.15 metadata support in foundational packages.
 - Apache-2.0 license.
 - 223 Python files in `swarmauri_core`, 203 in `swarmauri_base`, and 315 in `swarmauri_standard` at audit time.
 - Entry-point groups include Swarmauri auth IDPs, tools, LLMs, middlewares, cipher suites, vector stores, distances, signings, key providers, parsers, cert services, evaluators, tokens, billing providers, XMP handlers, crypto, MRE crypto, storage adapters, toolkits, publishers, agents, and more.
@@ -626,7 +626,7 @@ Developer relations should produce examples in this order:
 - Prefer direct imports from implementation packages.
 - Keep dependency surfaces narrow.
 - Include both `uv add` and `pip install` commands.
-- Mention Python 3.10-3.14 support.
+- Mention Python 3.11-3.15 support.
 - Use concrete package names rather than abstract category language alone.
 - Where package support is uncertain, show a verified local package example rather than extrapolating.
 
@@ -686,7 +686,7 @@ Each card should include:
 | Claim | Use on website? | Evidence from repo | Caveat |
 | --- | --- | --- | --- |
 | Swarmauri is composable intelligence infrastructure | Yes | Root README and package metadata use this framing. | Keep phrasing technical, not hype-driven. |
-| Swarmauri supports Python 3.10-3.14 | Yes | Foundational package classifiers and requires-python `>=3.10,<3.15`. | Individual packages should still be checked before package-specific claims. |
+| Swarmauri supports Python 3.11-3.15 | Yes | Foundational package classifiers and requires-python `>=3.11,<3.16`. | Individual packages should still be checked before package-specific claims. |
 | Swarmauri has 305 active workspace members | Yes | `pkgs/pyproject.toml` active workspace member count. | Count excludes commented-out workspace entries. |
 | Swarmauri has first-party standard components | Yes | `swarmauri_standard` README and metadata. | Do not imply every component family has mature production coverage. |
 | Swarmauri supports plugin discovery | Yes | `swarmauri` README, docs callflow, entry points across packages. | Explain direct instantiation as preferred user workflow. |

@@ -10,7 +10,7 @@ def get_deepface():
     except ImportError as exc:
         raise RuntimeError(
             "Install swarmauri_experimental[vision] on a TensorFlow-supported "
-            "Python version (currently 3.10 through 3.13)"
+            "Python version within the SDK range (3.11 through 3.13)"
         ) from exc
     return DeepFace
 
