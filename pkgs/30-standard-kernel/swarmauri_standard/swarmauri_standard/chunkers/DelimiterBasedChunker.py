@@ -1,5 +1,7 @@
 import re
-from typing import Any, List, Literal
+from typing import Annotated, Any, List, Literal
+
+from pydantic import Field
 
 from swarmauri_base.chunkers.ChunkerBase import ChunkerBase
 from swarmauri_base.ComponentBase import ComponentBase
@@ -9,14 +11,19 @@ from swarmauri_base.ComponentBase import ComponentBase
 class DelimiterBasedChunker(ChunkerBase):
     """
     A concrete implementation of IChunker that splits text into chunks based on
-    specified delimiters.
+    specified delimiters. Provide at least one delimiter. Each delimiter must
+    be a nonempty literal string.
     """
 
     version: str = "0.1.0.dev13"
-    delimiters: List[str] = [".", "!", "?"]
+    delimiters: List[Annotated[str, Field(min_length=1)]] = Field(
+        default=[".", "!", "?"], min_length=1
+    )
     type: Literal["DelimiterBasedChunker"] = "DelimiterBasedChunker"
 
-    def chunk_text(self, text: str | Any, *args, **kwargs) -> List[str]:
+    def chunk_text(
+        self, text: str | Any, *args: Any, **kwargs: Any
+    ) -> List[str]:
         """
         Chunks the given text based on the delimiters specified during
         initialization.
