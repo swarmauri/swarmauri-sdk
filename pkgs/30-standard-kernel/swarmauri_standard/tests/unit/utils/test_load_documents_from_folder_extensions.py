@@ -18,6 +18,9 @@ pytestmark = pytest.mark.unit
         (None, ["log"], {"note.txt", "notes.md"}),
         (["txt"], ["log"], {"note.txt"}),
         (["txt"], ["txt"], set()),
+        (["txt", "md"], ["md", "log"], {"note.txt"}),
+        ([], ["log"], {"note.txt", "notes.md"}),
+        (["md"], [], {"notes.md"}),
         ([], [], {"note.txt", "notes.md", "debug.log"}),
     ],
     ids=[
@@ -26,6 +29,9 @@ pytestmark = pytest.mark.unit
         "exclude-only",
         "include-and-exclude",
         "exclusion-wins",
+        "partial-overlap",
+        "empty-include",
+        "empty-exclude",
         "empty-filters",
     ],
 )

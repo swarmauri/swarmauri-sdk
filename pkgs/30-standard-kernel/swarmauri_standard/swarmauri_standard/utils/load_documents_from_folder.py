@@ -17,6 +17,9 @@ def load_documents_from_folder(
     Recursively walks through a folder and reads documents from files based on
     inclusion and exclusion criteria.
 
+    Empty extension collections act like omitted filters. When both filters
+    are nonempty, only included extensions outside the exclusion list pass.
+
     Args:
         folder_path (str): The path to the folder containing files.
         include_extensions (list or None): A list of file extensions to
