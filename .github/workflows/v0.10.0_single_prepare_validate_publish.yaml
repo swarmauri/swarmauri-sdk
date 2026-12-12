@@ -22,6 +22,11 @@ on:
           - auto
           - trusted
           - token
+      project_scoped:
+        description: "Use pypi-<normalized-package-name> (requires publish_mode=trusted)"
+        required: false
+        type: boolean
+        default: false
 
 concurrency:
   group: dev-branch-prepare-workflow-${{ github.event.inputs.member }}
@@ -36,6 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       package_name: ${{ steps.package_metadata.outputs.package_name }}
+      publish_environment: ${{ steps.package_metadata.outputs.publish_environment }}
       requires_approval: ${{ steps.package_metadata.outputs.requires_approval }}
     steps:
       - name: Checkout code
@@ -50,10 +56,13 @@ jobs:
         id: package_metadata
         env:
           MEMBER: ${{ github.event.inputs.member }}
+          PROJECT_SCOPED: ${{ inputs.project_scoped }}
+          PUBLISH_MODE: ${{ inputs.publish_mode }}
         run: |
           python - <<'PY'
           import os
           import pathlib
+          import re
           import urllib.error
           import urllib.request
           import tomllib
@@ -69,6 +78,13 @@ jobs:
           if not package_name:
               raise RuntimeError(f"Unable to determine package name for member '{member}'.")
 
+          publish_environment = "pypi-trusted-publishing"
+          if os.environ["PROJECT_SCOPED"] == "true":
+              if os.environ["PUBLISH_MODE"] != "trusted":
+                  raise RuntimeError("project_scoped requires publish_mode=trusted.")
+              normalized_name = re.sub(r"[-_.]+", "-", package_name).lower()
+              publish_environment = f"pypi-{normalized_name}"
+
           requires_approval = "true"
           try:
               with urllib.request.urlopen(f"https://pypi.org/pypi/{package_name}/json") as response:
@@ -81,6 +97,7 @@ jobs:
 
           with open(os.environ["GITHUB_OUTPUT"], "a") as gh_out:
               print(f"package_name={package_name}", file=gh_out)
+              print(f"publish_environment={publish_environment}", file=gh_out)
               print(f"requires_approval={requires_approval}", file=gh_out)
 
           print(f"::notice::Package name detected: {package_name}")
@@ -89,7 +106,7 @@ jobs:
 
   test:
     needs: package-info
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.package-info.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -240,7 +257,7 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ !cancelled() && needs.commit.result == 'success' && (needs.package-info.outputs.requires_approval != 'true' || needs.pypi_approval_gate.result == 'success') }}
     environment:
-      name: pypi-trusted-publishing
+      name: ${{ needs.package-info.outputs.publish_environment }}
       url: https://pypi.org/project/${{ needs.package-info.outputs.package_name }}/
     permissions:
       actions: read
