@@ -66,6 +66,10 @@ class ConversationBase(IConversation, ComponentBase):
         Args:
             messages: Messages to add in their supplied order.
         """
+        # A caller can pass the live history. Appending to it during
+        # iteration would keep extending the batch or skip evicted items.
+        if messages is self.messages:
+            messages = messages.copy()
         for message in messages:
             self.add_message(message)
 

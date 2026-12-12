@@ -243,3 +243,20 @@ def test_batch_respects_existing_history_and_custom_limit(factory) -> None:
 
     assert batch.messages == incoming
     assert batch.history == sequential.history
+
+
+@pytest.mark.unit
+def test_batch_from_live_history_processes_only_original_messages(monkeypatch):
+    conversation = Conversation()
+    original = [HumanMessage(content="q"), AgentMessage(content="a")]
+    conversation.add_messages(original)
+    insert = Conversation.add_message
+
+    def bounded_insert(self, message):
+        # Fail promptly if iteration reaches an appended item.
+        assert len(self.messages) < 2 * len(original)
+        insert(self, message)
+
+    monkeypatch.setattr(Conversation, "add_message", bounded_insert)
+    conversation.add_messages(conversation.history)
+    assert conversation.history == original * 2
