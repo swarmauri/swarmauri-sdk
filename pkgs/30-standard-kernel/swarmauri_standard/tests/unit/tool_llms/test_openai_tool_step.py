@@ -35,7 +35,9 @@ def test_legacy_import_emits_deprecation_warning():
 @pytest.mark.parametrize("model_source", ["canonical", "legacy"])
 def test_proposal_round_trips_without_dispatch(model_source, monkeypatch):
     model_type = (
-        OpenAIToolModel if model_source == "canonical" else import_legacy_openai()
+        OpenAIToolModel
+        if model_source == "canonical"
+        else import_legacy_openai()
     )
     model = model_type(api_key="test")
     assert isinstance(model, IToolStepModel)

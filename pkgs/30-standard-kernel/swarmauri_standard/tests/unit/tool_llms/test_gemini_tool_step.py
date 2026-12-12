@@ -33,9 +33,13 @@ def test_legacy_import_emits_deprecation_warning():
 
 
 @pytest.mark.parametrize("model_source", ["canonical", "legacy"])
-def test_preserves_native_parts_and_correlates_optional_ids(model_source, monkeypatch):
+def test_preserves_native_parts_and_correlates_optional_ids(
+    model_source, monkeypatch
+):
     model_type = (
-        GeminiToolModel if model_source == "canonical" else import_legacy_gemini()
+        GeminiToolModel
+        if model_source == "canonical"
+        else import_legacy_gemini()
     )
     model = model_type(api_key="test")
     assert isinstance(model, IToolStepModel)
