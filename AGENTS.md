@@ -14,6 +14,12 @@ avoid using the ``PluginManager`` unless explicitly directed otherwise.
 
 ## Swarmauri & Tigrbl Package Requirements
 
+- Every active Python package must declare `"readme-standards==0.1.6; python_version >= '3.11'"`
+  in its own `[dependency-groups].dev` list and configure
+  `[tool.readme_standards]` with `policy = "package-guide-v1"`. The workspace
+  dependency alone is insufficient. Follow the [README policy](tools/readme/POLICY.md)
+  and [contributor steps](CONTRIBUTING.md#package-readme-requirements) to maintain
+  examples, render generated regions and pass the package check before submitting.
 - All Swarmauri packages must include the Swarmauri SVG branding in their
   `README.md`, the completed badge set (downloads, hits, supported Python
   versions, license, and release version), a dedicated **Features** section,

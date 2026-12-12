@@ -18,11 +18,13 @@ description: Add or update a Swarmauri SDK core interface in pkgs/10-interfaces/
 Read these before changing files:
 
 - `../../references/repo-patterns.md`
+- `../../references/package-readme.md`
 - `../../references/inheritance-entrypoints.md`
 - `../../references/registry-rules.md`
 
 ## Completion Checks
 
+- Verify the package-local `readme-standards` dev dependency and `[tool.readme_standards]` configuration. Follow the README reference to render, review and pass `readme-standards check` for each changed package.
 - Keep the interface in `swarmauri_core`, not `swarmauri_base`.
 - Do not update `PluginCitizenshipRegistry` for interface-only changes.
 - Run the package validation commands from `../../references/repo-patterns.md` for `pkgs/10-interfaces/swarmauri_core`.

@@ -15,7 +15,8 @@ Use these rules before changing SDK package surfaces.
 
 ## Metadata
 
-- Require Python `>=3.10,<3.13` and classifiers for Python 3.10, 3.11, and 3.12.
+- Require Python `>=3.10,<3.15` and classifiers for Python 3.10 through 3.14.
+- Verify each active package's own readme-standards dev dependency and configuration using [package-readme.md](package-readme.md).
 - Use Apache-2.0 licensing.
 - For new Swarmauri packages, list only Jacob Stewart `<jacob@swarmauri.com>` as the author.
 - Use `Development Status :: 1 - Planning` for new packages unless an existing adjacent package proves a different rule.
