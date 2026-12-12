@@ -111,18 +111,37 @@ class TfidfEmbedding(EmbeddingBase):
             transformed_vectors.append(Vector(value=vector))
         return transformed_vectors
 
-    def infer_vector(self, data: str, documents: List[str]) -> Vector:
+    def infer_vector(
+        self, data: str, documents: List[str], append: bool = True
+    ) -> Vector:
         """
-        Infers a TF-IDF vector for a new document. In this implementation, we
-        append the
-        new document to the provided corpus, re-fit the model, and return the
-        vector for
-        the new document. (Note: This re-fits the model which might be
-        inefficient for
-        production but mirrors the original logic.)
+        Infers a TF-IDF vector for a new document.
+
+        In this implementation, we re-fit the model on the provided corpus
+        plus the new document and return the vector for the new document.
+        Whether `data` is appended to `documents` in place is controlled by
+        `append`. (Note: This re-fits the model which might be inefficient
+        for production but mirrors the original logic.)
+
+        Args:
+            data (str): The new document to infer a vector for.
+            documents (List[str]): The corpus documents. When `append` is
+                True, `data` is appended to this list in place. When
+                `append` is False, this list is left unchanged.
+            append (bool): Whether to append `data` to `documents`. Defaults
+                to True for backwards compatibility. When False, `data` is
+                still included in the inference calculation without changing
+                the supplied list. Both modes return equivalent vectors for
+                identical starting inputs.
+
+        Returns:
+            Vector: The TF-IDF vector for `data`.
         """
-        documents.append(data)
-        vectors = self.fit_transform(documents)
+        if append:
+            documents.append(data)
+            vectors = self.fit_transform(documents)
+        else:
+            vectors = self.fit_transform([*documents, data])
         return vectors[-1]
 
     def save_model(self, path: str) -> None:
