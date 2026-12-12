@@ -90,6 +90,20 @@ def test_program_init_without_values():
 
 
 @pytest.mark.unit
+def test_program_init_created_at_uses_timezone_aware_utc_now():
+    """created_at is taken from datetime.now(UTC) with no offset suffix."""
+    with patch(
+        "swarmauri_standard.programs.Program.datetime"
+    ) as mock_datetime:
+        mock_datetime.now.return_value = datetime(2023, 1, 2, 12, tzinfo=UTC)
+
+        program = Program(id="test-id", version="1.0.0")
+
+    mock_datetime.now.assert_called_once_with(UTC)
+    assert program.metadata["created_at"] == "2023-01-02T12:00:00"
+
+
+@pytest.mark.unit
 def test_program_type():
     """Test that the program type is correctly set."""
     program = Program()
@@ -203,21 +217,6 @@ def test_from_workspace_and_get_source_files(tmp_path):
 
 
 @pytest.mark.unit
-def test_created_at_is_utc_without_offset():
-    """created_at is the current UTC time, without an offset suffix."""
-    with patch(
-        "swarmauri_standard.programs.Program.datetime"
-    ) as mock_datetime:
-        mock_datetime.now.return_value = datetime(
-            2024, 5, 6, 7, 8, 9, tzinfo=UTC
-        )
-        program = Program()
-
-    mock_datetime.now.assert_called_once_with(UTC)
-    assert program.metadata["created_at"] == "2024-05-06T07:08:09"
-
-
-@pytest.mark.unit
 def test_created_at_supplied_by_caller_is_preserved():
     """A caller-supplied created_at is kept as is, also after apply_diff."""
     program = Program(metadata={"created_at": "2020-02-02T02:02:02"})
@@ -233,15 +232,11 @@ def test_created_at_supplied_by_caller_is_preserved():
 def test_updated_at_is_utc_without_offset():
     """updated_at is the current UTC time, without an offset suffix."""
     program = Program(version="1.0.0")
-    stamp = datetime.fromisoformat(
-        program.apply_diff({"content": {}}).metadata["updated_at"]
-    )
-
-    assert stamp.tzinfo is None
-    assert (
-        abs(datetime.now(UTC).replace(tzinfo=None) - stamp).total_seconds()
-        < 60
-    )
+    with patch("swarmauri_standard.programs.Program.datetime") as clock:
+        clock.now.return_value = datetime(2024, 5, 6, 7, 8, 9, tzinfo=UTC)
+        updated = program.apply_diff({"content": {}})
+    clock.now.assert_called_with(UTC)
+    assert updated.metadata["updated_at"] == "2024-05-06T07:08:09"
 
 
 @pytest.mark.unit
