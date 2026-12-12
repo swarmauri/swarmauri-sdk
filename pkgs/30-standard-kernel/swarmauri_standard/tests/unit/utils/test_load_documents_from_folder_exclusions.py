@@ -7,6 +7,9 @@ from swarmauri_standard.utils.load_documents_from_folder import (
 )
 
 
+pytestmark = pytest.mark.unit
+
+
 @pytest.mark.parametrize(
     "excluded", ["skip", "outer/skip"], ids=["top", "nested"]
 )
