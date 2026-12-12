@@ -1028,8 +1028,8 @@
       "example_origin": "public-module import smoke check; no application behavior is certified"
     },
     {
-      "name": "jaml",
-      "manifest": "pkgs/70-experimental/jaml/pyproject.toml",
+      "name": "jumbl",
+      "manifest": "pkgs/70-experimental/jumbl/pyproject.toml",
       "before_sha256": "1f0e558e689a12bad28c50486d2ac48f35bdb535529511db33bf547b253877e3",
       "after_sha256": "4ff4acca95eb55a1f3f0d29ae1447238b5b360cffb186d5f375710951f1e3a1f",
       "example_origin": "public-module import smoke check; no application behavior is certified"
