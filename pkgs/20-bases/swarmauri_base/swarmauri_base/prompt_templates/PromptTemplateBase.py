@@ -47,5 +47,4 @@ class PromptTemplateBase(IPromptTemplate, ComponentBase):
         Generates a prompt using the current template and provided keyword
         arguments for substitution.
         """
-        variables = variables if variables else self.variables
-        return self.generate_prompt(variables)
+        return self.fill(variables)
