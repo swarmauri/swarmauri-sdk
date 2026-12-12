@@ -3,7 +3,7 @@
 <!-- readme-standards:begin branding -->
 <p align="center"><a href="https://github.com/swarmauri/swarmauri-sdk"><img src="https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri.brand.theme.svg" alt="Swarmauri SDK" width="300"></a></p>
 <p align="center"><strong>swarmauri_storage_github_release</strong></p>
-<p align="center">GitHub Release storage adapter for Peagen</p>
+<p align="center">GitHub Release storage adapter</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_storage_github_release/"><img alt="pypi: swarmauri_storage_github_release" src="https://img.shields.io/pypi/v/swarmauri_storage_github_release?labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_storage_github_release/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -34,16 +34,16 @@
 ### Summary
 
 Stores and retrieves artifacts as assets on a GitHub release. The adapter is
-designed to plug directly into the Swarmauri/Peagen storage interfaces while
+designed to plug directly into the Swarmauri storage interfaces while
 still being usable as a standalone utility.
 
 ### Why This Package
 
-`swarmauri_storage_github_release` isolates this responsibility: GitHub Release storage adapter for Peagen. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_storage_github_release/swarmauri_storage_github_release/gh_release_storage_adapter.py) exposes `GithubReleaseStorageAdapter`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
+`swarmauri_storage_github_release` isolates this responsibility: GitHub Release storage adapter. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_storage_github_release/swarmauri_storage_github_release/gh_release_storage_adapter.py) exposes `GithubReleaseStorageAdapter`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
 
 ### When to Use
 
-Choose `swarmauri_storage_github_release` when your integration needs gitHub Release storage adapter for Peagen. Match the imports below to your application boundary and install its declared dependencies before using the example.
+Choose `swarmauri_storage_github_release` when your integration needs gitHub Release storage adapter. Match the imports below to your application boundary and install its declared dependencies before using the example.
 
 ### Features
 
@@ -61,7 +61,7 @@ Choose `swarmauri_storage_github_release` when your integration needs gitHub Rel
 
 ### Non-Goals
 
-`swarmauri_storage_github_release` owns gitHub Release storage adapter for Peagen. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
+`swarmauri_storage_github_release` owns gitHub Release storage adapter. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
 
 ---
 
@@ -215,7 +215,7 @@ Use the explicit `swarmauri_storage_github_release` imports documented below and
 
 ### What It Owns
 
-`swarmauri_storage_github_release` is located in `standards` and owns gitHub Release storage adapter for Peagen. Source-declared APIs include `GithubReleaseStorageAdapter`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_storage_github_release/pyproject.toml) records its direct dependency boundary.
+`swarmauri_storage_github_release` is located in `standards` and owns gitHub Release storage adapter. Source-declared APIs include `GithubReleaseStorageAdapter`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_storage_github_release/pyproject.toml) records its direct dependency boundary.
 
 ### Public API and Import Surfaces
 
@@ -292,7 +292,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 ### Why
 
-**Why select this package?** `swarmauri_storage_github_release` provides gitHub Release storage adapter for Peagen; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
+**Why select this package?** `swarmauri_storage_github_release` provides gitHub Release storage adapter; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
 
 ### How
 

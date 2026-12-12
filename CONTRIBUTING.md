@@ -34,8 +34,7 @@ To suggest improvements to existing features:
    - The proposed improvements and how they enhance the project.
 
 ### Style Guide
-Please follow the [SDK Style Guide](STYLE_GUIDE.md) and the
-[Contribution & Extension Guidelines](pkgs/40-standards/peagen/docs/feature_evolve/15\ \ Contribution\ \&\ Extension\ Guidelines.md).
+Please follow the [SDK Style Guide](STYLE_GUIDE.md).
 
 Code must satisfy the automated checks used in CI:
 
@@ -267,12 +266,7 @@ my_store = MyVectorStore()
 
 Plugins must declare their licence (Apache-2.0 or MIT preferred) and register
 entry points under `[project.entry-points]`. Entry-point names should remain
-stable to preserve backwards compatibility. See the
-[Contribution & Extension Guidelines](pkgs/40-standards/peagen/docs/feature_evolve/15\ \ Contribution\ \&\ Extension\ Guidelines.md)
-for the complete checklist including tests, metrics and documentation.
-Refer to the
-[Dependency Matrix & Licences](pkgs/40-standards/peagen/docs/feature_evolve/16\ \ Dependency\ Matrix\ \&\ Licences.md)
-document for a list of approved dependencies and licences.
+stable to preserve backwards compatibility.
 
 ### Development Setup
 

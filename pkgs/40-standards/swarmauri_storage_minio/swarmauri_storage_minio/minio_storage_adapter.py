@@ -21,7 +21,7 @@ from pydantic import SecretStr
 
 @ComponentBase.register_type(StorageAdapterBase, "MinioStorageAdapter")
 class MinioStorageAdapter(StorageAdapterBase):
-    """Simple wrapper around the MinIO client for use with Peagen."""
+    """Simple wrapper around the MinIO client."""
 
     def __init__(
         self,

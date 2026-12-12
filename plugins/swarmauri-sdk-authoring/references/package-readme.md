@@ -15,7 +15,7 @@ outside the uv workspace.
   distribution name and publication status. Use `published = false` for
   unpublished distributions.
 - Resolve the shared `tools/readme/brands.toml` relative to the package.
-  Use Swarmauri branding by default and the Tigrbl theme for Tigrbl packages.
+  Use Swarmauri branding.
 - Declare quick start and usage sources under `docs/readme/`, real test paths
   and package-specific status links. Use explicit pytest marker decorators.
   Keep certification and evidence claims limited to checks actually performed.

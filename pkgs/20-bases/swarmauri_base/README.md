@@ -209,7 +209,7 @@ response, including `Response` or `JSONResponse` from the same module.
 
 ### Configuration
 
-The [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/swarmauri_base/__init__.py) references configuration keys `PATH`, `PEAGEN_CONFIG`. Consult the constructor or function signature before supplying them; a referenced key is not necessarily a global environment variable.
+The [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/swarmauri_base/__init__.py) references configuration keys `PATH`, `SWARMAURI_CONFIG`. Consult the constructor or function signature before supplying them; a referenced key is not necessarily a global environment variable.
 
 ### Error Handling
 

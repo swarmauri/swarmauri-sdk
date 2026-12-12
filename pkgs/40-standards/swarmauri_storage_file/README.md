@@ -3,7 +3,7 @@
 <!-- readme-standards:begin branding -->
 <p align="center"><a href="https://github.com/swarmauri/swarmauri-sdk"><img src="https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri.brand.theme.svg" alt="Swarmauri SDK" width="300"></a></p>
 <p align="center"><strong>swarmauri_storage_file</strong></p>
-<p align="center">Filesystem storage adapter for Peagen</p>
+<p align="center">Filesystem storage adapter</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_storage_file/"><img alt="pypi: swarmauri_storage_file" src="https://img.shields.io/pypi/v/swarmauri_storage_file?labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_storage_file/pyproject.toml"><img alt="Source version: 0.11.2" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.2&amp;labelColor=292421&amp;color=994525"></a>
@@ -33,16 +33,16 @@
 
 ### Summary
 
-Filesystem-based storage adapter for Peagen that stores binary artifacts on the
+Filesystem-based storage adapter that stores binary artifacts on the
 local disk.
 
 ### Why This Package
 
-`swarmauri_storage_file` isolates this responsibility: Filesystem storage adapter for Peagen. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_storage_file/swarmauri_storage_file/file_storage_adapter.py) exposes `FileStorageAdapter`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
+`swarmauri_storage_file` isolates this responsibility: Filesystem storage adapter. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_storage_file/swarmauri_storage_file/file_storage_adapter.py) exposes `FileStorageAdapter`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
 
 ### When to Use
 
-Choose `swarmauri_storage_file` when your integration needs filesystem storage adapter for Peagen. Match the imports below to your application boundary and install its declared dependencies before using the example.
+Choose `swarmauri_storage_file` when your integration needs filesystem storage adapter. Match the imports below to your application boundary and install its declared dependencies before using the example.
 
 ### Features
 
@@ -62,7 +62,7 @@ Choose `swarmauri_storage_file` when your integration needs filesystem storage a
 
 ### Non-Goals
 
-`swarmauri_storage_file` owns filesystem storage adapter for Peagen. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
+`swarmauri_storage_file` owns filesystem storage adapter. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
 
 ---
 
@@ -203,7 +203,7 @@ Use the explicit `swarmauri_storage_file` imports documented below and keep coll
 
 ### What It Owns
 
-`swarmauri_storage_file` is located in `standards` and owns filesystem storage adapter for Peagen. Source-declared APIs include `FileStorageAdapter`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_storage_file/pyproject.toml) records its direct dependency boundary.
+`swarmauri_storage_file` is located in `standards` and owns filesystem storage adapter. Source-declared APIs include `FileStorageAdapter`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_storage_file/pyproject.toml) records its direct dependency boundary.
 
 ### Public API and Import Surfaces
 
@@ -281,7 +281,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 ### Why
 
-**Why select this package?** `swarmauri_storage_file` provides filesystem storage adapter for Peagen; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
+**Why select this package?** `swarmauri_storage_file` provides filesystem storage adapter; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
 
 ### How
 

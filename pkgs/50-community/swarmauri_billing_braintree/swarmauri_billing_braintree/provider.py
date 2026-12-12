@@ -20,7 +20,6 @@ from swarmauri_base.billing import (
     SubscriptionsMixin,
     WebhooksMixin,
 )
-from swarmauri_core.billing import Capability
 
 
 class BraintreeBillingProvider(
@@ -41,16 +40,16 @@ class BraintreeBillingProvider(
 
     CAPABILITIES = frozenset(
         {
-            Capability.PRODUCTS_PRICES,
-            Capability.HOSTED_CHECKOUT,
-            Capability.ONLINE_PAYMENTS,
-            Capability.SUBSCRIPTIONS,
-            Capability.REFUNDS,
-            Capability.CUSTOMERS,
-            Capability.PAYMENT_METHODS,
-            Capability.REPORTS,
-            Capability.RISK,
-            Capability.WEBHOOKS,
+            "products_prices",
+            "hosted_checkout",
+            "online_payments",
+            "subscriptions",
+            "refunds",
+            "customers",
+            "payment_methods",
+            "reports",
+            "risk",
+            "webhooks",
         }
     )
     component_name: str = "braintree"

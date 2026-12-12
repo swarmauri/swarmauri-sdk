@@ -823,7 +823,6 @@ class EchoTool(ToolBase):
 - Should package pages be generated from `pyproject.toml` metadata and README snippets?
 - Should security-oriented packages be grouped under "Trust Infrastructure", "Security", or "Cryptographic Components"?
 - Should the site expose package lifecycle status from directory placement, classifiers, or a separate metadata field?
-- Should Tigrbl packages inside the workspace appear in the Swarmauri product portfolio or a separate Tigrbl portfolio section?
 - Which package examples should be live-tested and promoted as canonical quickstarts?
 
 ## Publishing Caveats

@@ -12,15 +12,15 @@ except ImportError:
 
 
 def load_filter_config() -> dict:
-    """Read PEAGEN_CONFIG or the nearest peagen.toml if present."""
-    configured = os.environ.get("PEAGEN_CONFIG")
+    """Read SWARMAURI_CONFIG or the nearest swarmauri.toml if present."""
+    configured = os.environ.get("SWARMAURI_CONFIG")
     if configured:
         path = Path(configured).expanduser()
         with path.open("rb") as stream:
             return tomllib.load(stream)
     current = Path.cwd()
     for directory in (current, *current.parents):
-        path = directory / "peagen.toml"
+        path = directory / "swarmauri.toml"
         if path.is_file():
             with path.open("rb") as stream:
                 return tomllib.load(stream)

@@ -1,5 +1,3 @@
-# File: peagen/evaluators/AutomatedReadabilityIndexEvaluator.py
-
 import os
 import re
 from pathlib import Path
