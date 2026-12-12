@@ -2,7 +2,7 @@ import logging
 from typing import Callable, Literal, Optional, TypeVar
 
 import numpy as np
-from pydantic import ConfigDict
+from pydantic import ConfigDict, field_serializer
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.inner_products.InnerProductBase import InnerProductBase
 
@@ -41,10 +41,12 @@ class TraceFormWeightedInnerProduct(InnerProductBase):
         "TraceFormWeightedInnerProduct"
     )
     weight_matrix: np.ndarray
-    model_config = ConfigDict(
-        arbitrary_types_allowed=True,
-        json_encoders={np.ndarray: lambda v: v.tolist()},
-    )
+    model_config = ConfigDict(arbitrary_types_allowed=True)
+
+    @field_serializer("weight_matrix", when_used="json")
+    def _serialize_weight_matrix(self, value: np.ndarray) -> list:
+        """Serialize the weight matrix to nested lists for JSON output."""
+        return np.asarray(value).tolist()
 
     def __init__(self, weight_matrix: Optional[np.ndarray] = None, **kwargs):
         """
