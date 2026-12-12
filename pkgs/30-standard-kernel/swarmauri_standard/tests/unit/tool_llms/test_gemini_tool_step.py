@@ -1,4 +1,5 @@
 import importlib
+import re
 import sys
 
 import httpx
@@ -43,12 +44,18 @@ def _restore_legacy_module():
 
 def import_legacy_gemini():
     sys.modules.pop(LEGACY_MODULE, None)
-    with pytest.deprecated_call() as record:
+    with pytest.warns(
+        DeprecationWarning, match=re.escape(EXPECTED_WARNING)
+    ) as record:
         module = importlib.import_module(LEGACY_MODULE)
-    assert len(record) == 1
-    warning = record.list[0].message
-    assert isinstance(warning, DeprecationWarning)
-    assert str(warning) == EXPECTED_WARNING
+    # Dependencies may emit other warnings during a fresh import.
+    messages = [
+        str(item.message)
+        for item in record
+        if issubclass(item.category, DeprecationWarning)
+        and str(item.message) == EXPECTED_WARNING
+    ]
+    assert messages == [EXPECTED_WARNING]
     return module.GeminiToolModel
 
 
