@@ -64,3 +64,38 @@ def test_call(from_unit, to_unit, value, expected_result):
             f"Expected Temperature {expected_result}, but got "
             f"{result.get(f'temperature_in_{to_unit}')}"
         )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "unit, value, expected",
+    [
+        ("bogus", 10, "Error: Unknown temperature unit."),
+        ("celsius", 10, {"temperature_in_celsius": "10"}),
+        ("fahrenheit", 32, {"temperature_in_fahrenheit": "32"}),
+        ("kelvin", 0, {"temperature_in_kelvin": "0"}),
+    ],
+)
+def test_call_same_unit_validation(unit, value, expected):
+    tool = Tool()
+    result = tool(from_unit=unit, to_unit=unit, value=value)
+    assert type(result) is type(expected)
+    assert result == expected
+
+
+@pytest.mark.unit
+def test_call_preserves_conversion_exception():
+    class ConversionFailure(RuntimeError):
+        pass
+
+    sentinel = ConversionFailure("boom")
+
+    class BadValue:
+        def __mul__(self, other):
+            raise sentinel
+
+    tool = Tool()
+    with pytest.raises(ConversionFailure) as exc_info:
+        tool(from_unit="celsius", to_unit="fahrenheit", value=BadValue())
+
+    assert exc_info.value is sentinel
