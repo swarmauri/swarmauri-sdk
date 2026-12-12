@@ -46,6 +46,21 @@ def test_parse():
                 "http://example.org",
             ],
         ),
+        (
+            "[a](https://a.test)[b](https://b.test)",
+            ["https://a.test", "https://b.test"],
+        ),
+        (
+            "[a](https://a.test/Foo_(bar(baz)))[b](http://b.test?q=1)",
+            ["https://a.test/Foo_(bar(baz))", "http://b.test?q=1"],
+        ),
+        ("`https://example.com`", ["https://example.com"]),
+        (
+            "``https://[::1]:8080/path?q=a[b]#part``",
+            ["https://[::1]:8080/path?q=a[b]#part"],
+        ),
+        ("https://example.com" + ")" * 64_000, ["https://example.com"]),
+        ("https://) and http://.", []),
         ("Visit https://example.com today", ["https://example.com"]),
         (
             "Get http://example.com/v1.2/a%20b?a=1&b=2 now.",
