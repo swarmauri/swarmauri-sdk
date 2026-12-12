@@ -167,6 +167,8 @@ The example demonstrates the documented `swarmauri_keyprovider_local` source bou
 
 ### Common Workflows
 
+Use `KeyAlg.X25519MLKEM768` with an asymmetric key spec. Pass the result of `get_public_jwk` to hybrid JWE encryption. Private JSON contains base64url-encoded X25519 and ML-KEM seeds. Import checks both public components against the seeds.
+
 <!-- readme-standards:begin example.usage -->
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_keyprovider_local/docs/readme/usage.py).
 
