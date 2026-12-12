@@ -11,7 +11,7 @@ from github import Github, UnknownObjectException
 from pydantic import SecretStr
 
 from swarmauri_base.git_filters.config import (
-    load_filter_config as load_peagen_toml,
+    load_filter_config,
 )
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.storage import StorageAdapterBase
@@ -158,7 +158,7 @@ class GithubReleaseFilter(StorageAdapterBase, GitFilterBase):
         repo, tag, *rest = p.path.lstrip("/").split("/", 2)
         prefix = rest[0] if rest else ""
 
-        cfg = load_peagen_toml()
+        cfg = load_filter_config()
         gh_cfg = (
             cfg.get("storage", {}).get("filters", {}).get("gh_release", {})
         )

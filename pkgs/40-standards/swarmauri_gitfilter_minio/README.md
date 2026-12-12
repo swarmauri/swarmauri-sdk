@@ -3,7 +3,7 @@
 <!-- readme-standards:begin branding -->
 <p align="center"><a href="https://github.com/swarmauri/swarmauri-sdk"><img src="https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri.brand.theme.svg" alt="Swarmauri SDK" width="300"></a></p>
 <p align="center"><strong>swarmauri_gitfilter_minio</strong></p>
-<p align="center">MinIO git filter for Peagen</p>
+<p align="center">MinIO git filter</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_gitfilter_minio/"><img alt="pypi: swarmauri_gitfilter_minio" src="https://img.shields.io/pypi/v/swarmauri_gitfilter_minio?labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_minio/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -34,7 +34,7 @@
 ### Summary
 
 `swarmauri_gitfilter_minio` packages the `MinioFilter` plugin used by
-[`peagen`](https://pypi.org/project/peagen/) and other Swarmauri tooling to keep
+Swarmauri tooling to keep
 large Git objects in MinIO (or any S3-compatible) storage instead of the local
 repository. The filter implements both `StorageAdapterBase` and
 `GitFilterBase`, so you can call it directly from Python code or register it as
@@ -42,11 +42,11 @@ a Git clean/smudge filter.
 
 ### Why This Package
 
-`swarmauri_gitfilter_minio` isolates this responsibility: MinIO git filter for Peagen. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_minio/swarmauri_gitfilter_minio/__init__.py) exposes `MinioFilter`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
+`swarmauri_gitfilter_minio` isolates this responsibility: MinIO git filter. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_minio/swarmauri_gitfilter_minio/__init__.py) exposes `MinioFilter`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
 
 ### When to Use
 
-Choose `swarmauri_gitfilter_minio` when your integration needs minIO git filter for Peagen. Match the imports below to your application boundary and install its declared dependencies before using the example.
+Choose `swarmauri_gitfilter_minio` when your integration needs minIO git filter. Match the imports below to your application boundary and install its declared dependencies before using the example.
 
 ### Features
 
@@ -63,7 +63,7 @@ Choose `swarmauri_gitfilter_minio` when your integration needs minIO git filter 
 
 ### Non-Goals
 
-`swarmauri_gitfilter_minio` owns minIO git filter for Peagen. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
+`swarmauri_gitfilter_minio` owns minIO git filter. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
 
 ---
 
@@ -160,7 +160,7 @@ data = buffer.read()
 
 ### Configuration
 
-`MinioFilter.from_uri()` consults `peagen.toml` for credentials under
+`MinioFilter.from_uri()` consults `swarmauri.toml` for credentials under
 `[storage.filters.minio]` and falls back to the `MINIO_ACCESS_KEY` and
 `MINIO_SECRET_KEY` environment variables when the configuration is absent. When
 instantiated, the filter lazily creates the bucket identified by the URI and
@@ -180,7 +180,7 @@ Use the explicit `swarmauri_gitfilter_minio` imports documented below and keep c
 
 ### What It Owns
 
-`swarmauri_gitfilter_minio` is located in `standards` and owns minIO git filter for Peagen. Source-declared APIs include `MinioFilter`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_minio/pyproject.toml) records its direct dependency boundary.
+`swarmauri_gitfilter_minio` is located in `standards` and owns minIO git filter. Source-declared APIs include `MinioFilter`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_minio/pyproject.toml) records its direct dependency boundary.
 
 ### Public API and Import Surfaces
 
@@ -257,7 +257,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 ### Why
 
-**Why select this package?** `swarmauri_gitfilter_minio` provides minIO git filter for Peagen; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
+**Why select this package?** `swarmauri_gitfilter_minio` provides minIO git filter; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
 
 ### How
 

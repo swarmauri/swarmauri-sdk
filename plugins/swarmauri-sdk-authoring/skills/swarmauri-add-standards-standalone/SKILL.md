@@ -1,6 +1,6 @@
 ---
 name: swarmauri-add-standards-standalone
-description: Add a first-class standalone Swarmauri package under pkgs/standards. Use when Codex needs package scaffolding, workspace membership, pyproject metadata, Swarmauri or Tigrbl branding, entry points, first-class citizenship registry rows, exports, tests, and validation.
+description: Add a first-class standalone Swarmauri package under pkgs/standards. Use when Codex needs package scaffolding, workspace membership, pyproject metadata, Swarmauri branding, entry points, first-class citizenship registry rows, exports, tests, and validation.
 ---
 
 # Swarmauri Add Standards Standalone
@@ -27,6 +27,6 @@ Read these before changing files:
 ## Completion Checks
 
 - Verify the package-local `readme-standards` dev dependency and `[tool.readme_standards]` configuration. Follow the README reference to render, review and pass `readme-standards check` for each changed package.
-- Use Swarmauri branding unless the package is clearly Tigrbl.
+- Use Swarmauri branding.
 - Include both `uv` and `pip` install instructions.
 - Run validation for the new member and `pkgs/80-facades/swarmauri` when citizenship changed.

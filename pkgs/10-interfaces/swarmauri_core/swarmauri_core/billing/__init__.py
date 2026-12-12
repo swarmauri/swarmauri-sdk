@@ -3,13 +3,6 @@
 from __future__ import annotations
 
 from abc import ABC
-from .enums import (
-    ALL_CAPABILITIES,
-    CAPABILITY_TO_TIGRBL,
-    Capability,
-    Operation,
-    capabilities_to_tigrbl,
-)
 from .IBalanceTransfers import IBalanceTransfers
 from .IBillingProvider import IBillingProvider
 from .ICustomers import ICustomers
@@ -70,13 +63,29 @@ ALL_API_STRATEGIES: tuple[type[ABC], ...] = (
     IPromotions,
 )
 
+ALL_CAPABILITIES: frozenset[str] = frozenset(
+    [
+        "products_prices",
+        "hosted_checkout",
+        "online_payments",
+        "subscriptions",
+        "invoicing",
+        "marketplace",
+        "risk",
+        "refunds",
+        "customers",
+        "payment_methods",
+        "payouts",
+        "balance_transfers",
+        "reports",
+        "webhooks",
+        "promotions",
+    ]
+)
+
 __all__ = [
     "ALL_API_STRATEGIES",
     "ALL_CAPABILITIES",
-    "CAPABILITY_TO_TIGRBL",
-    "Capability",
-    "Operation",
-    "capabilities_to_tigrbl",
     "IBalanceTransfers",
     "IBillingProvider",
     "ICustomers",

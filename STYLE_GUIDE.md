@@ -198,8 +198,8 @@ pkgs/<tier>/<package>/
 Plugins are exposed through `[project.entry-points]` groups. Example:
 
 ```toml
-[project.entry-points."peagen.publishers"]
-rabbitmq = "peagen.plugins.publishers.rabbitmq_publisher:RabbitMQPublisher"
+[project.entry-points."peagen.plugins.storage_adapters"]
+s3 = "swarmauri_storage_s3.s3_storage_adapter:S3StorageAdapter"
 ```
 
 ### Monorepo Workspace

@@ -137,7 +137,7 @@ print(payload)
 Use this adapter when the workflow should talk to an S3-compatible object API directly.
 
 
-Configure provider credentials and endpoint settings in the constructor or through environment variables owned by the surrounding Swarmauri or Tigrbl workflow.
+Configure provider credentials and endpoint settings in the constructor or through environment variables owned by the surrounding application.
 
 License: Apache-2.0. See `LICENSE`.
 

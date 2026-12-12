@@ -314,8 +314,6 @@ sources. This repository includes manifests for:
 | Path | Purpose |
 | --- | --- |
 | `infra/docs/swarmauri-sdk/api_manifest.yaml` | Generates API docs for the SDK packages. |
-| `infra/docs/peagen/api_manifest.yaml` | Drives documentation for the `peagen` tool. |
-| `infra/docs/tigrbl/api_manifest.yaml` | Builds docs for the `tigrbl` project. |
 | `pkgs/50-community/zdx/api_manifest.yaml` | Template manifest for new sites. |
 
 **Manifest Schema**

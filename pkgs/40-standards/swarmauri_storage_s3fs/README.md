@@ -137,7 +137,7 @@ print(payload)
 Use this adapter when the workflow should use the `s3fs` filesystem API.
 
 
-Configure credentials through `s3fs`, environment variables, or explicit constructor arguments owned by the surrounding Swarmauri or Tigrbl workflow.
+Configure credentials through `s3fs`, environment variables, or explicit constructor arguments owned by the surrounding application.
 
 License: Apache-2.0. See `LICENSE`.
 
