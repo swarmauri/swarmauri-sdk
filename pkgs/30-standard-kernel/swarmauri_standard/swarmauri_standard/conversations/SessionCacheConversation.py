@@ -68,16 +68,16 @@ class SessionCacheConversation(
     @property
     def session(self) -> List[IMessage]:
         """
-        Returns the most recent stored messages, limited by ``session_max_size``.
+        Return the most recent messages up to the session limit.
 
         Boundary behaviour:
         - ``-1`` (default) inherits ``max_size`` at construction.
         - ``0`` returns an empty list; stored history is not cleared.
         - ``1`` to ``len(history)`` returns that many latest messages in order.
         - Sizes larger than the history return the full history.
-        - Values below ``-1`` are rejected when the conversation is constructed.
+        - Values below ``-1`` are rejected at construction.
         """
-        # A size of 0 means an empty session; ``[-0:]`` would return everything.
+        # A slice starting at -0 would include every message.
         if self.session_max_size == 0:
             return []
         return self._history[-self.session_max_size :]
