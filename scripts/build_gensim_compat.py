@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.11"
 # dependencies = []
 # ///
 """Regenerate official Gensim 4.4.0 Cython sources for newer Python wheels.
@@ -48,7 +48,7 @@ def download(url: str, expected: str, path: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--python", nargs="+", default=["3.14"])
+    parser.add_argument("--python", nargs="+", default=["3.14", "3.15"])
     parser.add_argument(
         "--output",
         type=Path,

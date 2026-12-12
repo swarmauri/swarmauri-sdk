@@ -4,7 +4,7 @@ version = "0.11.0"
 description = "In-memory key provider for development and testing"
 license = "Apache-2.0"
 readme = "README.md"
-requires-python = ">=3.10,<3.15"
+requires-python = ">=3.11,<3.16"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 classifiers = [
     "Natural Language :: English",
@@ -14,16 +14,17 @@ classifiers = [
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
+    "swarmauri_crypto_mlkem",
     "swarmauri_core",
     "swarmauri_base",
-    "cryptography",
+    "cryptography>=49",
 ]
 keywords = [
     'swarmauri',
@@ -36,6 +37,9 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_mre_crypto_age = { workspace = true }
+swarmauri_crypto_jwe = { workspace = true }
+swarmauri_crypto_mlkem = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 
@@ -107,6 +111,8 @@ label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
 dev = [
+    "swarmauri_mre_crypto_age",
+    "swarmauri_crypto_jwe",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "pytest-xdist>=3.6.1",

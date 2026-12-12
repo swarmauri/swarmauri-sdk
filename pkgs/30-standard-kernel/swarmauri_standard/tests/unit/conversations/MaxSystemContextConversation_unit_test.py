@@ -128,3 +128,85 @@ def test_history_includes_function_messages():
 
     assert function_message in conversation.history
     assert conversation.history[-1].content == "The answer is three"
+
+
+@pytest.mark.unit
+def test_history_empty_without_system_context():
+    conversation = MaxSystemContextConversation(system_context=None)
+
+    assert conversation.history == []
+
+
+@pytest.mark.unit
+def test_history_populated_without_system_context():
+    conversation = MaxSystemContextConversation(system_context=None)
+    conversation.add_message(HumanMessage(content="hello"))
+
+    assert [message.content for message in conversation.history] == ["hello"]
+
+
+@pytest.mark.unit
+def test_history_empty_with_system_context():
+    conversation = MaxSystemContextConversation(
+        system_context=SystemMessage(content="systest")
+    )
+
+    history = conversation.history
+    assert len(history) == 1
+    assert history[0].content == "systest"
+
+
+@pytest.mark.unit
+def test_history_empty_with_empty_content_system_context():
+    conversation = MaxSystemContextConversation(
+        system_context=SystemMessage(content="")
+    )
+
+    history = conversation.history
+    assert len(history) == 1
+    assert history[0].role == "system"
+    assert history[0].content == ""
+
+
+@pytest.mark.unit
+def test_system_context_appears_once_in_populated_history():
+    conversation = MaxSystemContextConversation(
+        system_context=SystemMessage(content="systest"), max_size=4
+    )
+    conversation.add_messages(
+        [
+            HumanMessage(content="human1"),
+            AgentMessage(content="agent1"),
+        ]
+    )
+
+    assert [message.content for message in conversation.history] == [
+        "systest",
+        "human1",
+        "agent1",
+    ]
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "system_context",
+    [None, SystemMessage(content="systest")],
+)
+@pytest.mark.parametrize(
+    "messages",
+    [
+        [],
+        [HumanMessage(content="human1"), AgentMessage(content="agent1")],
+    ],
+)
+def test_history_serialization_round_trip(system_context, messages):
+    conversation = MaxSystemContextConversation(
+        system_context=system_context, max_size=4
+    )
+    conversation.add_messages(messages)
+
+    restored = conversation.model_validate_json(conversation.model_dump_json())
+
+    assert [
+        (message.role, message.content) for message in restored.history
+    ] == [(message.role, message.content) for message in conversation.history]

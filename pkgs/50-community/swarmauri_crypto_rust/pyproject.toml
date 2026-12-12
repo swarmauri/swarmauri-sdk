@@ -3,7 +3,7 @@ name = "swarmauri_crypto_rust"
 version = "0.11.0"
 description = "Rust-backed crypto provider for Swarmauri using Maturin"
 readme = "README.md"
-requires-python = ">=3.10,<3.15"
+requires-python = ">=3.11,<3.16"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 classifiers = [
     "Natural Language :: English",
@@ -13,11 +13,11 @@ classifiers = [
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
     "swarmauri_core",
@@ -26,7 +26,7 @@ dependencies = [
 keywords = [
     'swarmauri',
     'sdk',
-    'standards',
+    'community',
     'crypto',
     'rust',
     'cryptography',
@@ -63,8 +63,8 @@ brand = "swarmauri"
 brand_catalog = "../../../tools/readme/brands.toml"
 repository = "https://github.com/swarmauri/swarmauri-sdk"
 ref = "master"
-package_path = "pkgs/40-standards/swarmauri_crypto_rust"
-layer = "standards"
+package_path = "pkgs/50-community/swarmauri_crypto_rust"
+layer = "community"
 lifecycle = "active"
 license_file = "LICENSE"
 notice_file = "NOTICE"
@@ -91,11 +91,11 @@ url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-stand
 
 [tool.readme_standards.statuses.tests]
 label = "example source"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/tests/unit/test_readme_sources.py"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/tests/unit/test_readme_sources.py"
 
 [tool.readme_standards.statuses.certification]
 label = "not certified"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/README.md#certification-status"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/README.md#certification-status"
 
 [tool.readme_standards.statuses.governance]
 label = "repository policy"

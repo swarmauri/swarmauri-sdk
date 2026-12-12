@@ -1,7 +1,7 @@
 """
 __init__.py
 
-This file exposes the public API of the JML library.
+This file exposes the public API of the Jumbl library.
 """
 
 from .api import (

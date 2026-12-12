@@ -1,1 +1,1 @@
-Type inference of data types from jaml to yaml
+Type inference of data types from jumbl to yaml

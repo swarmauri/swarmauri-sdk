@@ -2,7 +2,7 @@
 """
 jumbl/unparser.py
 
-Re‑serialises an in‑memory config produced by the JAML parser back to text,
+Re‑serialises an in‑memory config produced by the Jumbl parser back to text,
 **preserving comments, inline‑comments, and comprehension‑based
 table‑array headers**.
 

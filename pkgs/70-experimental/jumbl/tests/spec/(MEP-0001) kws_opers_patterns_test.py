@@ -85,7 +85,7 @@ def test_double_quote_string():
 @pytest.mark.spec
 @pytest.mark.mep0001
 def test_triple_single_quote_string():
-    # The JML source uses triple-single quotes to enclose a
+    # The Jumbl source uses triple-single quotes to enclose a
     # triple-double-quoted string.
     # The inner value should be: """One\nTwo\nThree"""
     source = "triple_single = '''\"\"\"One\nTwo\nThree\"\"\"'''"
@@ -97,7 +97,7 @@ def test_triple_single_quote_string():
 @pytest.mark.spec
 @pytest.mark.mep0001
 def test_triple_double_quote_string():
-    # The JML source contains a triple-double quoted string with embedded
+    # The Jumbl source contains a triple-double quoted string with embedded
     # newlines.
     source = 'triple_double = """Line1\nLine2\nLine3"""'
     data = loads(source)
@@ -108,7 +108,7 @@ def test_triple_double_quote_string():
 @pytest.mark.spec
 @pytest.mark.mep0001
 def test_single_backtick_string():
-    # The JML source uses backticks to represent a raw string.
+    # The Jumbl source uses backticks to represent a raw string.
     source = "single_backtick = `C:/Users/Name`"
     data = loads(source)
     expected = "`C:/Users/Name`"
@@ -118,7 +118,7 @@ def test_single_backtick_string():
 @pytest.mark.spec
 @pytest.mark.mep0001
 def test_triple_backtick_string():
-    # The JML source uses backticks to represent a raw string.
+    # The Jumbl source uses backticks to represent a raw string.
     source = "triple_backtick = ```C:/Users/Name```"
     data = loads(source)
     expected = "```C:/Users/Name```"

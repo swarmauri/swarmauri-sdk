@@ -28,6 +28,11 @@ from cryptography.hazmat.primitives.serialization import (
     load_pem_private_key,
 )
 
+from cryptography.hazmat.primitives.asymmetric.mlkem import (
+    MLKEM768PrivateKey,
+    MLKEM768PublicKey,
+)
+
 from swarmauri_core.crypto.types import JWAAlg
 
 
@@ -212,6 +217,38 @@ def _load_ecdh_recipient_public(jwk_or_pem: Any) -> Tuple[str, Any]:
     raise TypeError("Unsupported recipient public key format for ECDH-ES.")
 
 
+def _bytes_from_any(
+    value: Any, *, allow_mapping_key: str | None = None
+) -> bytes:
+    if allow_mapping_key and isinstance(value, Mapping):
+        if allow_mapping_key not in value:
+            raise ValueError(f"Missing ML-KEM field '{allow_mapping_key}'")
+        return _bytes_from_any(value[allow_mapping_key])
+    if isinstance(value, (bytes, bytearray)):
+        return bytes(value)
+    if isinstance(value, str):
+        return base64.b64decode(
+            value + "=" * (-len(value) % 4), altchars=b"-_", validate=True
+        )
+    raise TypeError("Unsupported key material type; expected bytes or str.")
+
+
+def _load_mlkem768_public(value: Any) -> bytes:
+    if value is None:
+        raise ValueError(
+            "ML-KEM-768 public key is required for hybrid encryption."
+        )
+    return _bytes_from_any(value, allow_mapping_key="pub")
+
+
+def _load_mlkem768_private(value: Any) -> bytes:
+    if value is None:
+        raise ValueError(
+            "ML-KEM-768 private key is required for hybrid decryption."
+        )
+    return _bytes_from_any(value, allow_mapping_key="secret")
+
+
 def _concat_kdf(
     z: bytes,
     enc: JWAAlg,
@@ -322,6 +359,13 @@ class JweCrypto:
         if kid:
             protected["kid"] = kid
         if header_extra:
+            if alg == JWAAlg.ECDH_ES_X25519_MLKEM768 and {
+                "alg",
+                "enc",
+                "epk",
+                "pqc",
+            }.intersection(header_extra):
+                raise ValueError("Reserved hybrid header field")
             protected.update(dict(header_extra))
 
         if protected.get("zip") == "DEF":
@@ -356,6 +400,37 @@ class JweCrypto:
                 ),
             )
             encrypted_key_b64 = _b64u(ekey)
+        elif alg == JWAAlg.ECDH_ES_X25519_MLKEM768:
+            x25519_info = key.get("x25519")
+            if x25519_info is None:
+                raise ValueError("Missing 'x25519' public key.")
+            crv, rpk = _load_ecdh_recipient_public(x25519_info)
+            if crv != "X25519":
+                raise ValueError("Hybrid mode requires an X25519 public key.")
+            esk = x25519.X25519PrivateKey.generate()
+            epk = esk.public_key()
+            z_classical = esk.exchange(rpk)  # type: ignore[arg-type]
+            epk_header = _okp_jwk_from_public_key(epk, crv)
+
+            mlkem_pub = _load_mlkem768_public(
+                key.get("mlkem768")
+                or key.get("mlkem768_pub")
+                or key.get("pqc")
+                or key.get("mlkem")
+            )
+            pqc_secret, pqc_ciphertext = MLKEM768PublicKey.from_public_bytes(
+                mlkem_pub
+            ).encapsulate()
+
+            apu_b = _b64u_dec(protected["apu"]) if "apu" in protected else None
+            apv_b = _b64u_dec(protected["apv"]) if "apv" in protected else None
+            cek = _concat_kdf(z_classical + pqc_secret, enc, apu_b, apv_b)
+            protected["epk"] = epk_header
+            protected["pqc"] = {
+                "kty": "ML-KEM",
+                "kem": "ML-KEM-768",
+                "ct": _b64u(pqc_ciphertext),
+            }
         elif alg == JWAAlg.ECDH_ES:
             crv, rpk = _load_ecdh_recipient_public(key.get("pub") or key)
             if crv == "X448":
@@ -422,6 +497,7 @@ class JweCrypto:
         rsa_private_pem: Optional[Union[str, bytes]] = None,
         rsa_private_password: Optional[Union[str, bytes]] = None,
         ecdh_private_key: Optional[Any] = None,
+        mlkem_private_key: Optional[Any] = None,
         expected_algs: Optional[Iterable[JWAAlg]] = None,
         expected_encs: Optional[Iterable[JWAAlg]] = None,
         aad: Optional[Union[bytes, str]] = None,
@@ -436,6 +512,7 @@ class JweCrypto:
             RSA-OAEP algorithms.
         rsa_private_password (Union[str, bytes]): Password for the RSA key.
         ecdh_private_key (Any): Private key for ECDH-ES.
+        mlkem_private_key (Any): Raw ML-KEM-768 seed for hybrid mode.
         expected_algs (Iterable[JWAAlg]): Allowed algorithm values.
         expected_encs (Iterable[JWAAlg]): Allowed encryption values.
         aad (Union[bytes, str]): Additional authenticated data.
@@ -498,6 +575,45 @@ class JweCrypto:
                     label=None,
                 ),
             )
+        elif alg == JWAAlg.ECDH_ES_X25519_MLKEM768:
+            if not isinstance(ecdh_private_key, x25519.X25519PrivateKey):
+                raise TypeError("Hybrid mode requires an X25519 private key.")
+            if mlkem_private_key is None:
+                raise ValueError("Hybrid mode requires mlkem_private_key.")
+            epk = header.get("epk")
+            if not (isinstance(epk, Mapping) and epk.get("kty") == "OKP"):
+                raise ValueError(
+                    "Missing/invalid 'epk' for hybrid ECDH-ES header."
+                )
+            if epk.get("crv") != "X25519" or not isinstance(epk.get("x"), str):
+                raise ValueError("Hybrid 'epk' must declare crv='X25519'.")
+            z_classical = ecdh_private_key.exchange(
+                x25519.X25519PublicKey.from_public_bytes(_b64u_dec(epk["x"]))
+            )
+
+            pqc_info = header.get("pqc")
+            if not isinstance(pqc_info, Mapping):
+                raise ValueError("Missing 'pqc' object in hybrid header.")
+            if (
+                b64_ekey
+                or pqc_info.get("kty") != "ML-KEM"
+                or pqc_info.get("kem") != "ML-KEM-768"
+            ):
+                raise ValueError("Invalid hybrid key management fields")
+            ct_b64 = pqc_info.get("ct")
+            if not isinstance(ct_b64, str):
+                raise ValueError(
+                    "Hybrid header 'pqc.ct' must be a base64url string."
+                )
+            pqc_ciphertext = _b64u_dec(ct_b64)
+            mlkem_sk = _load_mlkem768_private(mlkem_private_key)
+            pqc_secret = MLKEM768PrivateKey.from_seed_bytes(
+                mlkem_sk
+            ).decapsulate(pqc_ciphertext)
+
+            apu_b = _b64u_dec(header["apu"]) if "apu" in header else None
+            apv_b = _b64u_dec(header["apv"]) if "apv" in header else None
+            cek = _concat_kdf(z_classical + pqc_secret, enc, apu_b, apv_b)
         elif alg == JWAAlg.ECDH_ES:
             if b64_ekey:
                 raise ValueError(

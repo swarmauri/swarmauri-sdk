@@ -25,7 +25,9 @@ class IConversation(ABC):
     @abstractmethod
     def add_messages(self, messages: list[IMessage]):
         """
-        Adds multiple messages to the conversation history.
+        Apply add_message to each message in order, including validation
+        and history limits. On error, stop and propagate the exception.
+        Earlier insertions retain their effects.
         """
 
     @abstractmethod

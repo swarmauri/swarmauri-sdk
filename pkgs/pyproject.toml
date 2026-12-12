@@ -3,17 +3,17 @@ name = "swarmauri_monorepo"
 version = "0.6.2.dev3"
 description = "Monorepo for multiple interdependent Swarmauri Python packages"
 readme = { file = "README.md", content-type = "text/markdown" }
-requires-python = ">=3.10,<3.15"
+requires-python = ">=3.11,<3.16"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 classifiers = [
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 
 package = false
@@ -60,6 +60,7 @@ members = [
     "50-community/swarmauri_certservice_ms_adcs",
     "50-community/swarmauri_certservice_scep",
     "50-community/swarmauri_certservice_stepca",
+    "50-community/swarmauri_crypto_rust",
     "50-community/swarmauri_embedding_mlm",
     "50-community/swarmauri_keyprovider_aws_kms",
     "50-community/swarmauri_keyprovider_gcpkms",
@@ -113,6 +114,7 @@ members = [
     "50-community/swarmauri_parser_textblob",
     "50-community/swarmauri_signing_dsse",
     "50-community/swarmauri_state_clipboard",
+    "50-community/swarmauri_storage_floo",
     "50-community/swarmauri_tests_griffe",
     "50-community/swarmauri_tool_addcontenttorag",
     "50-community/swarmauri_tool_captchagenerator",
@@ -184,7 +186,7 @@ members = [
     # "70-experimental/swarmauri_canon_http",
     # "70-experimental/catoml",
     # "70-experimental/cayaml",
-    # "70-experimental/swarmauri-rust-tokenizer",
+    # "70-experimental/swarmauri_rust_tokenizer",
     # "70-experimental/g9",
     # "70-experimental/jumbl",
     # "70-experimental/jz",
@@ -309,10 +311,10 @@ members = [
     "40-standards/swarmauri_crypto_composite",
     "40-standards/swarmauri_crypto_ecdh_es_a128kw",
     "40-standards/swarmauri_crypto_jwe",
+    "40-standards/swarmauri_crypto_mlkem",
     "40-standards/swarmauri_crypto_nacl_pkcs11",
     "40-standards/swarmauri_crypto_paramiko",
     "40-standards/swarmauri_crypto_pgp",
-    "40-standards/swarmauri_crypto_rust",
     "40-standards/swarmauri_delegation_attenuating",
     "40-standards/swarmauri_distance_minkowski",
     "40-standards/swarmauri_distance_canberra",
@@ -643,6 +645,7 @@ swarmauri_cipher_suite_yubikey_fips = { workspace = true }
 swarmauri_crypto_composite = { workspace = true }
 swarmauri_crypto_ecdh_es_a128kw = { workspace = true }
 swarmauri_crypto_jwe = { workspace = true }
+swarmauri_crypto_mlkem = { workspace = true }
 swarmauri_crypto_nacl_pkcs11 = { workspace = true }
 swarmauri_crypto_paramiko = { workspace = true }
 swarmauri_crypto_pgp = { workspace = true }
@@ -788,6 +791,7 @@ swarmauri_signing_sigv4 = { workspace = true }
 swarmauri_signing_ssh = { workspace = true }
 swarmauri_signing_xmld = { workspace = true }
 swarmauri_state_clipboard = { workspace = true }
+swarmauri_storage_floo = { workspace = true }
 swarmauri_storage_file = { workspace = true }
 swarmauri_storage_github = { workspace = true }
 swarmauri_storage_github_release = { workspace = true }

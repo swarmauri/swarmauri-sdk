@@ -83,7 +83,7 @@ This proposal defines the support for multiline constructs in our markup languag
   [project]
   name = "jumbl"
   version = "0.1.0.dev8"
-  description = "Swarmauri's Jumbl handler"
+  description = "Swarmauri's Canon Jumbl Handler"
   authors = [
     { name = "Jacob Stewart", email = "jacob@swarmauri.com" },
     { name = "Jacob Stewart", email = "jacob@swarmauri.com" },
@@ -146,7 +146,7 @@ She specializes in backend systems.
 [project]
 name = "jumbl"
 version = "0.1.0.dev8"
-description = "Swarmauri's Jumbl handler"
+description = "Swarmauri's Canon Jumbl Handler"
 authors = [
   { name = "Jacob Stewart", email = "jacob@swarmauri.com" },
   { name = "Jacob Stewart", email = "jacob@swarmauri.com" },

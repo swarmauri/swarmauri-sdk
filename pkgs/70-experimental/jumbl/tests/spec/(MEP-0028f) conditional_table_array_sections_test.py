@@ -12,7 +12,7 @@ def test_section_headers_with_clauses():
     the rendered output.
     """
 
-    # The input JML content (as a multi-line string)
+    # The input Jumbl content (as a multi-line string)
     JML_INPUT = r"""
     rootDir = "src"
 

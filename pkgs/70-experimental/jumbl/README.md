@@ -3,11 +3,11 @@
 <!-- readme-standards:begin branding -->
 <p align="center"><a href="https://github.com/swarmauri/swarmauri-sdk"><img src="https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri.brand.theme.svg" alt="Swarmauri SDK" width="300"></a></p>
 <p align="center"><strong>jumbl</strong></p>
-<p align="center">Parse, render, and serialize Jumbl configuration files</p>
+<p align="center">Parse, render, and serialize Swarmauri Jumbl configuration files</p>
 <p align="center">
 <a href="https://pypi.org/project/jumbl/"><img alt="pypi: jumbl" src="https://img.shields.io/pypi/v/jumbl?labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/jumbl%3D%3D0.2.1.dev1/pkgs/70-experimental/jumbl/pyproject.toml"><img alt="Source version: 0.2.1.dev1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.2.1.dev1&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/jumbl%3D%3D0.2.1.dev1/pkgs/70-experimental/jumbl/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/jumbl%3D%3D0.2.1.dev1/pkgs/70-experimental/jumbl/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/jumbl%3D%3D0.2.1.dev1/pkgs/70-experimental/jumbl/pyproject.toml"><img alt="Layer: experimental" src="https://img.shields.io/static/v1?label=Layer&amp;message=experimental&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/jumbl%3D%3D0.2.1.dev1/pkgs/70-experimental/jumbl/README.md#lifecycle-and-migration"><img alt="Lifecycle: experimental" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=experimental&amp;labelColor=292421&amp;color=67437E"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/jumbl%3D%3D0.2.1.dev1/pkgs/70-experimental/jumbl/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -33,15 +33,15 @@
 
 ### Summary
 
-`jumbl`: Parse, render, and serialize Jumbl configuration files
+`jumbl`: Parse, render, and serialize Swarmauri Jumbl configuration files
 
 ### Why This Package
 
-`jumbl` isolates this responsibility: Parse, render, and serialize Jumbl configuration files. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/jumbl%3D%3D0.2.1.dev1/pkgs/70-experimental/jumbl/jumbl/__init__.py) exposes `check_extension`, `dump`, `dumps`, `load`, `loads`, `parser`, `render`, `resolve`, `round_trip_dump`, `round_trip_dumps`, `round_trip_load`, `round_trip_loads`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
+`jumbl` isolates this responsibility: Parse, render, and serialize Swarmauri Jumbl configuration files. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/jumbl%3D%3D0.2.1.dev1/pkgs/70-experimental/jumbl/jumbl/__init__.py) exposes `check_extension`, `dump`, `dumps`, `load`, `loads`, `parser`, `render`, `resolve`, `round_trip_dump`, `round_trip_dumps`, `round_trip_load`, `round_trip_loads`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
 
 ### When to Use
 
-Choose `jumbl` when your integration needs parsing or rendering Jumbl configuration. Match the imports below to your application boundary and install its declared dependencies before using the example.
+Choose `jumbl` when your integration needs parsing or rendering Swarmauri Jumbl configuration. Match the imports below to your application boundary and install its declared dependencies before using the example.
 
 ### Features
 
@@ -56,7 +56,7 @@ Choose `jumbl` when your integration needs parsing or rendering Jumbl configurat
 
 ### Non-Goals
 
-`jumbl` owns parsing or rendering Jumbl configuration. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
+`jumbl` owns parsing or rendering Swarmauri Jumbl configuration. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
 
 ---
 
@@ -64,7 +64,7 @@ Choose `jumbl` when your integration needs parsing or rendering Jumbl configurat
 
 ### Prerequisites
 
-Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/jumbl%3D%3D0.2.1.dev1/pkgs/70-experimental/jumbl/pyproject.toml) declares runtime dependencies including `lark`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/jumbl%3D%3D0.2.1.dev1/pkgs/70-experimental/jumbl/pyproject.toml) declares runtime dependencies including `lark`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -148,7 +148,7 @@ Use the explicit `jumbl` imports documented below and keep collaborator configur
 
 ### What It Owns
 
-`jumbl` is located in `experimental` and owns parsing or rendering Jumbl configuration. Source-declared APIs include `check_extension`, `dump`, `dumps`, `load`, `loads`, `parser`, `render`, `resolve`, `round_trip_dump`, `round_trip_dumps`, `round_trip_load`, `round_trip_loads`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/jumbl%3D%3D0.2.1.dev1/pkgs/70-experimental/jumbl/pyproject.toml) records its direct dependency boundary.
+`jumbl` is located in `experimental` and owns parsing or rendering Swarmauri Jumbl configuration. Source-declared APIs include `check_extension`, `dump`, `dumps`, `load`, `loads`, `parser`, `render`, `resolve`, `round_trip_dump`, `round_trip_dumps`, `round_trip_load`, `round_trip_loads`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/jumbl%3D%3D0.2.1.dev1/pkgs/70-experimental/jumbl/pyproject.toml) records its direct dependency boundary.
 
 ### Public API and Import Surfaces
 
@@ -194,7 +194,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 ### Compatibility
 
-This source version of `jumbl` declares Python `>=3.10,<3.15`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+This source version of `jumbl` declares Python `>=3.11,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
 
 ---
 
@@ -226,7 +226,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 ### Why
 
-**Why select this package?** `jumbl` provides parsing or rendering Jumbl configuration; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
+**Why select this package?** `jumbl` provides parsing or rendering Swarmauri Jumbl configuration; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
 
 ### How
 
@@ -285,7 +285,7 @@ Changes to `jumbl` follow the maintainer review process of [swarmauri/swarmauri-
 
 ### Lifecycle and Migration
 
-The `jumbl` source version is `0.2.1.dev1`. The prerelease keeps the existing JAML syntax and accepts `.jml` and `.jaml` files.
+The `jumbl` source version is `0.2.1.dev1`. The prerelease keeps the existing Jumbl syntax and accepts `.jml` and `.jaml` files.
 
 The matching PyPI name belongs to an unrelated project. This source project is not represented by that registry release; use the checkout instructions and do not install the unrelated distribution as a substitute.
 

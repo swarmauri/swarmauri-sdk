@@ -24,7 +24,7 @@ keywords = [
 license = "Apache-2.0"
 readme = "README.md"
 repository = "http://github.com/swarmauri/swarmauri-sdk"
-requires-python = ">=3.10,<3.15"
+requires-python = ">=3.11,<3.16"
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -32,11 +32,11 @@ classifiers = [
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Topic :: Software Development :: Libraries",
     "Topic :: Software Development :: Libraries :: Python Modules",
@@ -246,23 +246,20 @@ build-backend = "poetry.core.masonry.api"
 [dependency-groups]
 dev = [
     "swarmauri_llm_openai",
-    'swarmauri_tts_deepinfra_kokoro; python_version < "3.13"',
-    'swarmauri_tts_deepinfra_qwen3; python_version < "3.13"',
-    'swarmauri_tts_deepinfra_qwen3_voicedesign; python_version < "3.13"',
-    'swarmauri_tts_elevenlabs_dialogue; python_version < "3.13"',
-    'swarmauri_tts_gemini_dialogue; python_version < "3.13"',
-
-    'swarmauri_tts_azure; python_version < "3.13"',
-    'swarmauri_tts_polly; python_version < "3.13"',
-
-    'swarmauri_tts_cartesia; python_version < "3.13"',
-    'swarmauri_tts_deepgram; python_version < "3.13"',
-    'swarmauri_tts_elevenlabs; python_version < "3.13"',
-    'swarmauri_tts_gemini; python_version < "3.13"',
-
-    'swarmauri_tts_deepinfra; python_version < "3.13"',
-    'swarmauri_tts_openai; python_version < "3.13"',
-    'swarmauri_tts_together; python_version < "3.13"',
+    "swarmauri_tts_deepinfra_kokoro",
+    "swarmauri_tts_deepinfra_qwen3",
+    "swarmauri_tts_deepinfra_qwen3_voicedesign",
+    "swarmauri_tts_elevenlabs_dialogue",
+    "swarmauri_tts_gemini_dialogue",
+    "swarmauri_tts_azure",
+    "swarmauri_tts_polly",
+    "swarmauri_tts_cartesia",
+    "swarmauri_tts_deepgram",
+    "swarmauri_tts_elevenlabs",
+    "swarmauri_tts_gemini",
+    "swarmauri_tts_deepinfra",
+    "swarmauri_tts_openai",
+    "swarmauri_tts_together",
 
     "pytest>=8.0",
     "pytest-xdist>=3.6.1",

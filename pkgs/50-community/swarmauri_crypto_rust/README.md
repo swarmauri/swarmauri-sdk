@@ -6,21 +6,21 @@
 <p align="center">Rust-backed crypto provider for Swarmauri using Maturin</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_crypto_rust/"><img alt="pypi: swarmauri_crypto_rust" src="https://img.shields.io/pypi/v/swarmauri_crypto_rust?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/pyproject.toml"><img alt="Layer: standards" src="https://img.shields.io/static/v1?label=Layer&amp;message=standards&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/pyproject.toml"><img alt="Layer: community" src="https://img.shields.io/static/v1?label=Layer&amp;message=community&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=292421&amp;color=994525"></a>
 </p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_crypto_rust/"><img alt="Monthly PyPI downloads: swarmauri_crypto_rust" src="https://img.shields.io/pypi/dm/swarmauri_crypto_rust?labelColor=292421&amp;color=08704E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/README.md"><img alt="README hits: swarmauri_crypto_rust" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/pkgs/40-standards/swarmauri_crypto_rust/README.md.svg?label=README%20hits&amp;labelColor=292421&amp;color=08704E"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/README.md"><img alt="README hits: swarmauri_crypto_rust" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/pkgs/50-community/swarmauri_crypto_rust/README.md.svg?label=README%20hits&amp;labelColor=292421&amp;color=08704E"></a>
 </p>
 <p align="center">
 <a href="https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"><img alt="README standards: CI gate" src="https://img.shields.io/static/v1?label=README%20standards&amp;message=CI%20gate&amp;labelColor=292421&amp;color=67437E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/tests/unit/test_readme_sources.py"><img alt="Tests: example source" src="https://img.shields.io/static/v1?label=Tests&amp;message=example%20source&amp;labelColor=292421&amp;color=67437E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/README.md#certification-status"><img alt="Certification: not certified" src="https://img.shields.io/static/v1?label=Certification&amp;message=not%20certified&amp;labelColor=292421&amp;color=805500"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/tests/unit/test_readme_sources.py"><img alt="Tests: example source" src="https://img.shields.io/static/v1?label=Tests&amp;message=example%20source&amp;labelColor=292421&amp;color=67437E"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/README.md#certification-status"><img alt="Certification: not certified" src="https://img.shields.io/static/v1?label=Certification&amp;message=not%20certified&amp;labelColor=292421&amp;color=805500"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLICY.md"><img alt="Governance: repository policy" src="https://img.shields.io/static/v1?label=Governance&amp;message=repository%20policy&amp;labelColor=292421&amp;color=67437E"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"><img alt="Evidence: source and CI" src="https://img.shields.io/static/v1?label=Evidence&amp;message=source%20and%20CI&amp;labelColor=292421&amp;color=67437E"></a>
 </p>
@@ -37,7 +37,7 @@
 
 ### Why This Package
 
-`swarmauri_crypto_rust` isolates this responsibility: Rust-backed crypto provider for Swarmauri using Maturin. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/pyproject.toml) exposes the checkout commands documented in Quick Start, allowing consumers to select this package without treating adjacent packages as part of its public contract.
+Install `swarmauri_crypto_rust` to use the Rust-backed `RustCrypto` provider through the Swarmauri `CryptoBase` interface. The provider ships separately from the SDK facade.
 
 ### When to Use
 
@@ -63,7 +63,7 @@ Choose `swarmauri_crypto_rust` when your integration needs rust-backed crypto pr
 
 Building this package from source also requires Rust and Cargo through its declared Maturin backend. A compatible prebuilt wheel avoids the local Rust compilation step.
 
-Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`. Use the source-checkout workflow for this workspace or test harness.
+Use Python 3.11 through 3.15. The package depends on `swarmauri_core` and `swarmauri_base`. Source builds also require a C compiler and linker, provided on Ubuntu by `build-essential`.
 
 ### Installation
 
@@ -76,7 +76,7 @@ using `RustCrypto`.
 Requirements:
 
 - Rust (1.70+)
-- Python (3.10+)
+- Python 3.11 through 3.15
 - Maturin
 
 ```bash
@@ -124,7 +124,7 @@ poetry add swarmauri_crypto_rust
 #### Example
 
 <!-- readme-standards:begin example.quick-start -->
-Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/docs/readme/quick_start.py).
+Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/docs/readme/quick_start.py).
 
 ```python
 from swarmauri_crypto_rust import RustCrypto
@@ -175,7 +175,7 @@ The example demonstrates the documented `swarmauri_crypto_rust` source boundary 
 ### Common Workflows
 
 <!-- readme-standards:begin example.usage -->
-Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/docs/readme/usage.py).
+Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/docs/readme/usage.py).
 
 ```python
 from swarmauri_crypto_rust import RustCrypto
@@ -221,11 +221,11 @@ the Rust backend:
 
 ### Configuration
 
-Configure `swarmauri_crypto_rust` through the APIs in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/pyproject.toml); its [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/pyproject.toml) describes installation requirements, not an implicit service configuration. No additional package-global configuration contract is inferred from dependencies.
+Configure `swarmauri_crypto_rust` through the APIs in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/pyproject.toml); its [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/pyproject.toml) describes installation requirements, not an implicit service configuration. No additional package-global configuration contract is inferred from dependencies.
 
 ### Error Handling
 
-The inspected `swarmauri_crypto_rust` source does not establish a package-wide exception hierarchy. Preserve errors from its declared dependencies and validate inputs using the specific public contract in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/pyproject.toml).
+The inspected `swarmauri_crypto_rust` source does not establish a package-wide exception hierarchy. Preserve errors from its declared dependencies and validate inputs using the specific public contract in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/pyproject.toml).
 
 ### Best Practices
 
@@ -237,11 +237,11 @@ Use the explicit `swarmauri_crypto_rust` imports documented below and keep colla
 
 ### What It Owns
 
-`swarmauri_crypto_rust` is located in `standards` and owns rust-backed crypto provider for Swarmauri using Maturin. Source-declared APIs include the checkout commands documented in Quick Start. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/pyproject.toml) records its direct dependency boundary.
+The community package ships the Python `RustCrypto` class and its private `_rust_crypto` extension. Moving it to `pkgs/50-community` preserves the distribution name and Python imports.
 
 ### Public API and Import Surfaces
 
-`swarmauri_crypto_rust` is a source-checkout harness. No installable Python namespace was found in the package layout; use its documented commands and test files.
+Import `RustCrypto` with `from swarmauri_crypto_rust import RustCrypto`. The facade lists `swarmauri.crypto.RustCrypto` as a second-class provider and recognizes the published `swarmauri.cryptos` entry point.
 
 ### Entry Points
 
@@ -257,7 +257,7 @@ The provider is registered under multiple entry-points:
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_crypto_rust` are `swarmauri-core`, `swarmauri-base`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/pyproject.toml).
+The direct installation dependencies of `swarmauri_crypto_rust` are `swarmauri-core`, `swarmauri-base`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/pyproject.toml).
 
 ### Protocol Consumers
 
@@ -265,7 +265,7 @@ No direct package-manifest dependency on `swarmauri_crypto_rust` was found in th
 
 ### Extensions
 
-For `swarmauri_crypto_rust`, use the source-declared public interfaces (the checkout commands documented in Quick Start) when composing or extending behavior. Its entry-point section below is authoritative for registered plugins; no additional extension loader is inferred from the package name.
+Instantiate `RustCrypto` directly and pass it to consumers that accept `CryptoBase`. The Swarmauri and Peagen entry points above both resolve to the same class.
 
 ---
 
@@ -273,7 +273,7 @@ For `swarmauri_crypto_rust`, use the source-declared public interfaces (the chec
 
 ### Operational Requirements
 
-Operate `swarmauri_crypto_rust` according to its actual entry points and collaborators. The dependency and Python requirements in the [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/pyproject.toml) are prerequisites; deployment topology, credentials, and readiness remain the responsibility of the consuming application unless explicitly documented above.
+Operate `swarmauri_crypto_rust` according to its actual entry points and collaborators. The dependency and Python requirements in the [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/pyproject.toml) are prerequisites; deployment topology, credentials, and readiness remain the responsibility of the consuming application unless explicitly documented above.
 
 ### Health and Observability
 
@@ -281,11 +281,11 @@ This README does not establish a standalone health endpoint for `swarmauri_crypt
 
 ### Security and Resource Limits
 
-Apply the input, credential, and resource constraints implemented in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/pyproject.toml). The `swarmauri_crypto_rust` README gate is a documentation check, not a security review or a substitute for the implementation’s limits and caller authorization.
+Apply the input, credential, and resource constraints implemented in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/pyproject.toml). The `swarmauri_crypto_rust` README gate is a documentation check, not a security review or a substitute for the implementation’s limits and caller authorization.
 
 ### Compatibility
 
-This source version of `swarmauri_crypto_rust` declares Python `>=3.10,<3.15`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+This source version of `swarmauri_crypto_rust` declares Python `>=3.11,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
 
 ---
 
@@ -295,8 +295,8 @@ This source version of `swarmauri_crypto_rust` declares Python `>=3.10,<3.15`. C
 
 Run `python -m pytest tests/unit/test_readme_sources.py` from the `swarmauri_crypto_rust` package directory for the maintained example source checks (Python compilation and non-Python file presence). Existing package tests include:
 
-- [tests/test_readme_example.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/tests/test_readme_example.py)
-- [tests/unit/test_RustCrypto.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/tests/unit/test_RustCrypto.py)
+- [tests/test_readme_example.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/tests/test_readme_example.py)
+- [tests/unit/test_RustCrypto.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/tests/unit/test_RustCrypto.py)
 
 The repository README gate also checks the required heading tree, metadata, managed fragments, and referenced files.
 
@@ -314,7 +314,7 @@ No external certification is asserted for `swarmauri_crypto_rust` by this docume
 
 ### Evidence
 
-The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml) records mechanical documentation results for its tested commit. The [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/pyproject.toml) and example sources support the package-boundary description; external runtime behavior requires its own test evidence.
+The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml) records mechanical documentation results for its tested commit. The [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/pyproject.toml) and example sources support the package-boundary description; external runtime behavior requires its own test evidence.
 
 ---
 
@@ -326,7 +326,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 ### How
 
-**How do I start?** Install or synchronize the environment under Getting Started, follow the maintained example for `swarmauri_crypto_rust`, and consult [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/pyproject.toml) for the exact types and signatures involved.
+**How do I start?** Install or synchronize the environment under Getting Started, follow the maintained example for `swarmauri_crypto_rust`, and consult [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/pyproject.toml) for the exact types and signatures involved.
 
 ### When
 
@@ -338,7 +338,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 ### More Documentation
 
-The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/master/CONTRIBUTING.md), [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/pyproject.toml), and [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/pyproject.toml) provide the supporting context for `swarmauri_crypto_rust`. The [README policy](https://github.com/groupsum/readme-standards/blob/master/docs/outline.md) defines the common document structure.
+The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/master/CONTRIBUTING.md), [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/pyproject.toml), and [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/pyproject.toml) provide the supporting context for `swarmauri_crypto_rust`. The [README policy](https://github.com/groupsum/readme-standards/blob/master/docs/outline.md) defines the common document structure.
 
 ### Related Packages
 
@@ -450,7 +450,7 @@ Rust Layer
 
 ### Ownership and Decision Making
 
-Changes to `swarmauri_crypto_rust` follow the maintainer review process of [swarmauri/swarmauri-sdk](https://github.com/swarmauri/swarmauri-sdk) and its contribution guide. Author attribution remains in the [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/pyproject.toml); this README does not assign new publishing or administrative authority.
+Changes to `swarmauri_crypto_rust` follow the maintainer review process of [swarmauri/swarmauri-sdk](https://github.com/swarmauri/swarmauri-sdk) and its contribution guide. Author attribution remains in the [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/pyproject.toml); this README does not assign new publishing or administrative authority.
 
 ### Standards and Policies
 
@@ -467,7 +467,7 @@ The `swarmauri_crypto_rust` source version is `0.11.0`.
 ### License
 
 <!-- readme-standards:begin license -->
-Licensed under `Apache-2.0`. See [LICENSE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/LICENSE).
+Licensed under `Apache-2.0`. See [LICENSE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/LICENSE).
 <!-- readme-standards:end license -->
 
 Apache-2.0 - See [LICENSE](LICENSE) for details.
@@ -475,5 +475,5 @@ Apache-2.0 - See [LICENSE](LICENSE) for details.
 ### Notices
 
 <!-- readme-standards:begin notices -->
-See [NOTICE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_rust/NOTICE) for attribution.
+See [NOTICE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_crypto_rust/NOTICE) for attribution.
 <!-- readme-standards:end notices -->

@@ -32,11 +32,11 @@ def check_extension(filename: str) -> None:
 
 def dumps(obj: Dict[str, Any]) -> str:
     """
-    Serialize a plain Python dict into a minimal JML string (non-round-trip).
+    Serialize a plain Python dict into a minimal Jumbl string (non-round-trip).
     Discards comments, merges, or advanced formatting.
 
     :param obj: Dictionary to serialize.
-    :return: JML-formatted string.
+    :return: Jumbl-formatted string.
     """
 
     def literal(value):
@@ -56,7 +56,7 @@ def dumps(obj: Dict[str, Any]) -> str:
             return "[" + ", ".join(literal(v) for v in value) + "]"
         if isinstance(value, (int, float)):
             return repr(value)
-        raise TypeError(f"Unsupported JAML value: {type(value).__name__}")
+        raise TypeError(f"Unsupported Jumbl value: {type(value).__name__}")
 
     lines = []
 
@@ -76,7 +76,7 @@ def dumps(obj: Dict[str, Any]) -> str:
 
 def dump(obj: Dict[str, Any], fp: IO[str]) -> None:
     """
-    Serialize a plain dict into JML and write to a file-like object
+    Serialize a plain dict into Jumbl and write to a file-like object
     (non-round-trip).
 
     :param obj: Dictionary to serialize.
@@ -87,9 +87,9 @@ def dump(obj: Dict[str, Any], fp: IO[str]) -> None:
 
 def loads(s: str) -> Dict[str, Any]:
     """
-    Parse a JML string into a plain Python dictionary.
+    Parse a Jumbl string into a plain Python dictionary.
 
-    :param s: JML string to parse.
+    :param s: Jumbl string to parse.
     :return: Parsed dictionary.
     :raises SyntaxError: If parsing fails.
     """
@@ -115,7 +115,7 @@ def loads(s: str) -> Dict[str, Any]:
 
 def load(fp: IO[str]) -> Dict[str, Any]:
     """
-    Parse JML content from a file-like object into a plain dictionary.
+    Parse Jumbl content from a file-like object into a plain dictionary.
 
     :param fp: File-like object to read from.
     :return: Parsed dictionary.
@@ -130,12 +130,12 @@ def load(fp: IO[str]) -> Dict[str, Any]:
 
 def round_trip_dumps(config: Config) -> str:
     """
-    Serialize a Config object back to a JML-formatted string, preserving
+    Serialize a Config object back to a Jumbl-formatted string, preserving
     layout,
     comments, merges, etc., as supported by the unparser.
 
     :param config: Config object from round_trip_loads/load.
-    :return: JML-formatted string.
+    :return: Jumbl-formatted string.
     """
     dumped = config.dumps()
     print("[DEBUG API] round_trip_dumps:\n", dumped)
@@ -144,7 +144,7 @@ def round_trip_dumps(config: Config) -> str:
 
 def round_trip_dump(config: Config, fp: IO[str]) -> None:
     """
-    Serialize a Config object into JML, writing to a file-like object
+    Serialize a Config object into Jumbl, writing to a file-like object
     (round-trip).
 
     :param config: Config object to serialize.
@@ -155,9 +155,9 @@ def round_trip_dump(config: Config, fp: IO[str]) -> None:
 
 def round_trip_loads(s: str) -> Config:
     """
-    Parse a JML string into a Config object, preserving round-trip data.
+    Parse a Jumbl string into a Config object, preserving round-trip data.
 
-    :param s: JML string to parse.
+    :param s: Jumbl string to parse.
     :return: Config object.
     :raises SyntaxError: If parsing fails.
     """
@@ -184,7 +184,7 @@ def round_trip_loads(s: str) -> Config:
 
 def round_trip_load(fp: IO[str]) -> Config:
     """
-    Parse JML content from a file-like object into a Config object, preserving
+    Parse Jumbl from a file-like object into a Config object, preserving
     round-trip data.
 
     :param fp: File-like object to read from.
