@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import os
 from pathlib import Path
 import socket
 import subprocess
@@ -18,8 +19,18 @@ pytestmark = pytest.mark.i9n
 SERVER = Path(__file__).with_name("fixture_server.py")
 
 
-def test_stdio_session_and_async_call():
-    server = StdioServerParameters(command=sys.executable, args=[str(SERVER)])
+@pytest.fixture
+def server():
+    # MCP filters the loader path needed by setup-python's libpython.
+    env = {}
+    if "LD_LIBRARY_PATH" in os.environ:
+        env["LD_LIBRARY_PATH"] = os.environ["LD_LIBRARY_PATH"]
+    return StdioServerParameters(
+        command=sys.executable, args=[str(SERVER)], env=env
+    )
+
+
+def test_stdio_session_and_async_call(server):
     with MCPToolkit.connect(server) as toolkit:
         assert set(toolkit.tools) == {"sum_values", "fail"}
         tool = toolkit.get_tool_by_name("sum_values")
@@ -70,7 +81,7 @@ def test_http_session_respects_allowlist():
             server.terminate()
 
 
-def test_tool_agent_calls_discovered_tool(monkeypatch):
+def test_tool_agent_calls_discovered_tool(monkeypatch, server):
     if sys.version_info < (3, 11):
         pytest.skip("The standard agent package requires Python 3.11 or later")
     from swarmauri_standard.agents.ToolAgent import ToolAgent
@@ -106,7 +117,6 @@ def test_tool_agent_calls_discovered_tool(monkeypatch):
         )
 
     monkeypatch.setattr(httpx.Client, "post", model_response)
-    server = StdioServerParameters(command=sys.executable, args=[str(SERVER)])
     with MCPToolkit.connect(server, allowed_tools={"sum_values"}) as toolkit:
         agent = ToolAgent(
             llm=OpenAIToolModel(api_key="test"),
@@ -119,8 +129,7 @@ def test_tool_agent_calls_discovered_tool(monkeypatch):
         assert result["structuredContent"] == {"total": 7}
 
 
-def test_unknown_allowlist_entry_raises_value_error():
-    server = StdioServerParameters(command=sys.executable, args=[str(SERVER)])
+def test_unknown_allowlist_entry_raises_value_error(server):
     with pytest.raises(ValueError, match="MCP tools not found: missing"):
         with MCPToolkit.connect(server, allowed_tools={"missing"}):
             pytest.fail(
