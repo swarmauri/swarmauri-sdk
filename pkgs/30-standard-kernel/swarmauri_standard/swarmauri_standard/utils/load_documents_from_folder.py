@@ -28,34 +28,30 @@ def load_documents_from_folder(
         explicitly exclude (e.g., ["log", "tmp"]), even if also included.
         include_folders (list or None): A list of folder names to explicitly
         include.
-        exclude_folders (list or None): A list of folder names to explicitly
-        exclude.
+        exclude_folders (list or None): Folder names to exclude along with
+        all of their descendants.
 
     Returns:
         list: A list of Document objects with content and metadata.
     """
     documents = []
-    include_all_folders = (
-        not include_folders and not exclude_folders
-    )  # Include all folders if no filters are provided
-
-    # Traverse through all directories and files
-    for root, dirs, files in os.walk(folder_path):
-        # Folder filtering based on include/exclude folder criteria
-        current_folder_name = os.path.basename(root)
-        if not include_all_folders:
-            if include_folders and current_folder_name not in include_folders:
-                logging.info(
-                    f"Skipping folder due to inclusion filter: "
-                    f"{current_folder_name}"
-                )
-                continue
-            if exclude_folders and current_folder_name in exclude_folders:
+    for root, dirs, files in os.walk(folder_path, topdown=True):
+        current_folder_name = os.path.basename(os.path.normpath(root))
+        if exclude_folders:
+            if current_folder_name in exclude_folders:
                 logging.info(
                     f"Skipping folder due to exclusion filter: "
                     f"{current_folder_name}"
                 )
+                dirs.clear()
                 continue
+            dirs[:] = [name for name in dirs if name not in exclude_folders]
+
+        if include_folders and current_folder_name not in include_folders:
+            logging.info(
+                f"Skipping folder due to inclusion filter: {current_folder_name}"
+            )
+            continue
 
         for file_name in files:
             file_path = os.path.join(root, file_name)
