@@ -111,3 +111,20 @@ def test_normalize_rejects_unsupported_alg(
 ) -> None:
     with pytest.raises(ValueError):
         cipher_suite.normalize(op="encrypt", alg="TLS_AES_128_CCM_SHA256")
+
+
+@pytest.mark.unit
+def test_hybrid_group_is_independent_of_record_suite(cipher_suite):
+    group = "X25519MLKEM768"
+    assert group in cipher_suite.features()["hybrid_groups"]
+    for alg in cipher_suite.supports()["encrypt"]:
+        desc = cipher_suite.normalize(
+            op="encrypt", alg=alg, params={"hybrid_group": group}
+        )
+        assert desc["mapped"] == {"tls": alg, "provider": alg, "group": group}
+    with pytest.raises(ValueError):
+        cipher_suite.normalize(op="encrypt", alg=group)
+    with pytest.raises(ValueError):
+        cipher_suite.normalize(
+            op="encrypt", params={"hybrid_group": "unknown"}
+        )
