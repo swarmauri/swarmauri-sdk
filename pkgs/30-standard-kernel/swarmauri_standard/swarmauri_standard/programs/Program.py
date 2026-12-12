@@ -11,6 +11,11 @@ from swarmauri_core.programs.IProgram import DiffType, IProgram
 logger = logging.getLogger(__name__)
 
 
+def _utc_now_iso() -> str:
+    """Current UTC time as an ISO string without an offset suffix."""
+    return datetime.now(UTC).replace(tzinfo=None).isoformat()
+
+
 class Program(ProgramBase):
     """
     Concrete implementation of ProgramBase providing an immutable program
@@ -62,9 +67,7 @@ class Program(ProgramBase):
         if "program_version" not in self.metadata:
             self.metadata["program_version"] = self.version
         if "created_at" not in self.metadata:
-            self.metadata["created_at"] = (
-                datetime.now(UTC).replace(tzinfo=None).isoformat()
-            )
+            self.metadata["created_at"] = _utc_now_iso()
 
     def diff(self, other: IProgram) -> DiffType:
         """
@@ -162,9 +165,7 @@ class Program(ProgramBase):
             version_parts[-1] = str(int(version_parts[-1]) + 1)
             new_program.version = ".".join(version_parts)
             new_program.metadata["program_version"] = new_program.version
-            new_program.metadata["updated_at"] = (
-                datetime.now(UTC).replace(tzinfo=None).isoformat()
-            )
+            new_program.metadata["updated_at"] = _utc_now_iso()
 
         return new_program
 

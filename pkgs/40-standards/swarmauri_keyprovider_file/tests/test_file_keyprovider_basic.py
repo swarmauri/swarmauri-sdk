@@ -1,4 +1,6 @@
 import json
+import os
+from cryptography.exceptions import InvalidTag
 import pytest
 
 from swarmauri_keyprovider_file import FileKeyProvider
@@ -54,7 +56,7 @@ async def test_create_ed25519_with_formats(tmp_path):
 @pytest.mark.asyncio
 @pytest.mark.unit
 async def test_create_x25519_mlkem768(tmp_path):
-    provider = FileKeyProvider(tmp_path)
+    provider = FileKeyProvider(tmp_path, hybrid_storage_key=os.urandom(32))
     spec = KeySpec(
         klass=KeyClass.asymmetric,
         alg=KeyAlg.X25519MLKEM768,
@@ -75,7 +77,9 @@ async def test_create_x25519_mlkem768(tmp_path):
 @pytest.mark.asyncio
 @pytest.mark.unit
 async def test_import_and_rotate_x25519_mlkem768(tmp_path):
-    source = FileKeyProvider(tmp_path / "src")
+    source = FileKeyProvider(
+        tmp_path / "src", hybrid_storage_key=os.urandom(32)
+    )
     spec = KeySpec(
         klass=KeyClass.asymmetric,
         alg=KeyAlg.X25519MLKEM768,
@@ -85,7 +89,9 @@ async def test_import_and_rotate_x25519_mlkem768(tmp_path):
     created = await source.create_key(spec)
     material_ref = await source.get_key(created.kid, include_secret=True)
 
-    importer = FileKeyProvider(tmp_path / "dst")
+    importer = FileKeyProvider(
+        tmp_path / "dst", hybrid_storage_key=os.urandom(32)
+    )
     imported = await importer.import_key(
         spec,
         material_ref.material,
@@ -100,3 +106,73 @@ async def test_import_and_rotate_x25519_mlkem768(tmp_path):
     assert rotated.type == KeyType.X25519_MLKEM768
     jwk = await importer.get_public_jwk(imported.kid)
     assert jwk["kty"] == "X25519+ML-KEM-768"
+
+    for version, expected in [(1, imported), (2, rotated)]:
+        stored = await importer.get_key(
+            imported.kid, version, include_secret=True
+        )
+        assert stored.material == expected.material
+        path = (
+            tmp_path
+            / "dst"
+            / "keys"
+            / imported.kid
+            / f"v{version}"
+            / "private.pem"
+        )
+        assert expected.material not in path.read_bytes()
+
+
+@pytest.mark.asyncio
+@pytest.mark.unit
+async def test_hybrid_storage_requires_key_and_authenticates_file(tmp_path):
+    spec = KeySpec(
+        klass=KeyClass.asymmetric,
+        alg=KeyAlg.X25519MLKEM768,
+        uses=(KeyUse.ENCRYPT, KeyUse.DECRYPT),
+        export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
+    )
+    without_key = FileKeyProvider(tmp_path)
+    with pytest.raises(ValueError, match="hybrid_storage_key"):
+        await without_key.create_key(spec)
+    assert not list((tmp_path / "keys").iterdir())
+    key = os.urandom(32)
+    provider = FileKeyProvider(tmp_path, hybrid_storage_key=key)
+    created = await provider.create_key(spec)
+    path = tmp_path / "keys" / created.kid / "v1" / "private.pem"
+    encrypted = path.read_bytes()
+    assert created.material not in encrypted
+    if os.name == "posix":
+        assert path.stat().st_mode & 0o077 == 0
+        assert path.parent.stat().st_mode & 0o077 == 0
+    public_only = await without_key.get_key(created.kid)
+    assert (
+        public_only.public == created.public and public_only.material is None
+    )
+    with pytest.raises(ValueError, match="hybrid_storage_key"):
+        await without_key.rotate_key(created.kid)
+    assert await provider.list_versions(created.kid) == (1,)
+    reopened = FileKeyProvider(tmp_path, hybrid_storage_key=key)
+    assert (
+        await reopened.get_key(created.kid, include_secret=True)
+    ).material == created.material
+    wrong = FileKeyProvider(tmp_path, hybrid_storage_key=os.urandom(32))
+    with pytest.raises(InvalidTag):
+        await wrong.get_key(created.kid, include_secret=True)
+    public_path = path.with_name("public.pem")
+    public_path.write_bytes(created.public + b" ")
+    with pytest.raises(InvalidTag):
+        await reopened.get_key(created.kid, include_secret=True)
+    public_path.write_bytes(created.public)
+    path.write_bytes(encrypted[:-1] + bytes([encrypted[-1] ^ 1]))
+    with pytest.raises(InvalidTag):
+        await reopened.get_key(created.kid, include_secret=True)
+    path.write_bytes(created.material)
+    with pytest.raises(ValueError, match="encrypted hybrid"):
+        await reopened.get_key(created.kid, include_secret=True)
+
+
+@pytest.mark.unit
+def test_invalid_hybrid_storage_key_is_rejected(tmp_path):
+    with pytest.raises(ValueError, match="32 bytes"):
+        FileKeyProvider(tmp_path, hybrid_storage_key=b"too short")
