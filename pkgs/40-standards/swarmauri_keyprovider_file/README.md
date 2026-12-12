@@ -146,6 +146,8 @@ The example demonstrates the documented `swarmauri_keyprovider_file` source boun
 
 ### Common Workflows
 
+Choose `KeyAlg.X25519MLKEM768` with an asymmetric key spec for paired X25519 and ML-KEM-768 keys. The public JSON contains an X25519 JWK and ML-KEM public bytes encoded as base64url. Protect the private JSON file as plaintext key material.
+
 <!-- readme-standards:begin example.usage -->
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_keyprovider_file/docs/readme/usage.py).
 

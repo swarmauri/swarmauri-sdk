@@ -150,6 +150,8 @@ The example demonstrates the documented `swarmauri_crypto_jwe` source boundary o
 
 ### Common Workflows
 
+The experimental `ECDH-ES+X25519MLKEM768` mode takes an X25519 public JWK under `x25519` and raw ML-KEM public bytes under `mlkem768`. Decrypt with an X25519 private key and the 64-byte ML-KEM seed. Pin the expected algorithm when hybrid protection is required. This is a private extension.
+
 <!-- readme-standards:begin example.usage -->
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_jwe/docs/readme/usage.py).
 
