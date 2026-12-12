@@ -16,6 +16,31 @@ EXPECTED_WARNING = (
 )
 
 
+pytestmark = pytest.mark.unit
+
+
+@pytest.fixture(autouse=True)
+def _restore_legacy_module():
+    """Restore both import caches after testing a fresh import."""
+    name = LEGACY_MODULE
+    parent, _, attribute = name.rpartition(".")
+    namespace = vars(importlib.import_module(parent))
+    missing = object()
+    old_module = sys.modules.get(name, missing)
+    old_attribute = namespace.get(attribute, missing)
+    try:
+        yield
+    finally:
+        for cache, key, old in (
+            (sys.modules, name, old_module),
+            (namespace, attribute, old_attribute),
+        ):
+            if old is missing:
+                cache.pop(key, None)
+            else:
+                cache[key] = old
+
+
 def import_legacy_gemini():
     sys.modules.pop(LEGACY_MODULE, None)
     with pytest.deprecated_call() as record:
@@ -33,9 +58,13 @@ def test_legacy_import_emits_deprecation_warning():
 
 
 @pytest.mark.parametrize("model_source", ["canonical", "legacy"])
-def test_preserves_native_parts_and_correlates_optional_ids(model_source, monkeypatch):
+def test_preserves_native_parts_and_correlates_optional_ids(
+    model_source, monkeypatch
+):
     model_type = (
-        GeminiToolModel if model_source == "canonical" else import_legacy_gemini()
+        GeminiToolModel
+        if model_source == "canonical"
+        else import_legacy_gemini()
     )
     model = model_type(api_key="test")
     assert isinstance(model, IToolStepModel)
