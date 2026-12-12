@@ -15,11 +15,9 @@ class CSVParser(ParserBase):
     Concrete implementation of IParser for parsing CSV formatted text into
     Document instances.
 
-    The parser can handle input as a CSV formatted string or from a file, with
-    each row
-    represented as a separate Document. Assumes the first row is the header
-    which will
-    be used as keys for document metadata.
+    Each data row becomes a document with the original row as metadata.
+    Nonempty IDs are preserved verbatim. A missing ID column, an empty
+    ID field or an omitted trailing ID uses the document's generated ID.
     """
 
     type: Literal["CSVParser"] = "CSVParser"
@@ -30,7 +28,7 @@ class CSVParser(ParserBase):
 
         Parameters:
         - data (Union[str, Any]): The input data to parse, either as a CSV
-          string or file path.
+          string with a header row.
 
         Returns:
         - List[IDocument]: A list of documents parsed from the CSV data.
@@ -48,13 +46,13 @@ class CSVParser(ParserBase):
         # Read CSV content row by row
         reader = csv.DictReader(data_stream)
         for row in reader:
-            # Each row represents a document, where the column headers are
-            # metadata fields
-            document = Document(
-                doc_id=row.get("id", None),
-                content=row.get("content", ""),
-                metadata=row,
-            )
+            content = row.get("content", "")
+            if row.get("id"):
+                document = Document(
+                    id=row["id"], content=content, metadata=row
+                )
+            else:
+                document = Document(content=content, metadata=row)
             documents.append(document)
 
         return documents
