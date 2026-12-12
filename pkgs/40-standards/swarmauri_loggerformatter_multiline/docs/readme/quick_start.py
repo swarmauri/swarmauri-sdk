@@ -1,0 +1,3 @@
+from swarmauri_loggerformatter_multiline import MultilineFormatter
+
+print(MultilineFormatter.__name__)

@@ -47,6 +47,7 @@ dependencies = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_program_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_standard = { workspace = true }
@@ -125,6 +126,8 @@ asyncio_default_fixture_loop_scope = "function"
 
 [dependency-groups]
 dev = [
+    "swarmauri_program_default>=0.1.0,<0.2",
+
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "pytest-xdist>=3.6.1",

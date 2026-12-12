@@ -153,7 +153,7 @@ print(signer.type)
 **Import an implementation directly.** Install `swarmauri_standard` to use its document and tool classes through their package imports.
 
 ```python
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 from swarmauri_standard.tools.AdditionTool import AdditionTool
 
 doc = Document(content="Direct package import")

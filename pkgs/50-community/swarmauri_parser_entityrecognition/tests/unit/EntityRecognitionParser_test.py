@@ -3,7 +3,7 @@ from swarmauri_parser_entityrecognition.EntityRecognitionParser import (
     EntityRecognitionParser as Parser,
 )
 
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 
 
 @pytest.fixture(scope="module")

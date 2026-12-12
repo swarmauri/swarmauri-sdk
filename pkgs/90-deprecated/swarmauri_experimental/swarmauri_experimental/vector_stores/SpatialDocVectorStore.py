@@ -1,9 +1,9 @@
 from typing import List, Union, Literal
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 from swarmauri.embeddings.concrete.SpatialDocEmbedding import (
     SpatialDocEmbedding,
 )
-from swarmauri_standard.similarities.CosineSimilarity import CosineSimilarity
+from swarmauri_similarity_cosine import CosineSimilarity
 
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (

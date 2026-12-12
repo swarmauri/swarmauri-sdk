@@ -1,0 +1,3 @@
+from swarmauri_similarity_jaccardindex import JaccardIndexSimilarity
+
+print(JaccardIndexSimilarity.__name__)

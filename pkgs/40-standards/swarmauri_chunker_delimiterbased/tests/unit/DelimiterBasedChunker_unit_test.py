@@ -1,0 +1,69 @@
+import pytest
+from pydantic import ValidationError
+
+from swarmauri_chunker_delimiterbased import (
+    DelimiterBasedChunker,
+)
+
+
+@pytest.mark.unit
+def test_ubc_resource():
+    chunker = DelimiterBasedChunker()
+    assert chunker.resource == "Chunker"
+
+
+@pytest.mark.unit
+def test_ubc_type():
+    chunker = DelimiterBasedChunker()
+    assert chunker.type == "DelimiterBasedChunker"
+
+
+@pytest.mark.unit
+def test_chunk_text():
+    unchunked_text = "question? test! period. run on"
+    chunks = ["question?", "test!", "period.", "run on"]
+    assert DelimiterBasedChunker().chunk_text(unchunked_text) == chunks
+
+
+@pytest.mark.unit
+def test_chunk_text_trailing_delimiter():
+    unchunked_text = "Hello. "
+    chunks = ["Hello."]
+    assert DelimiterBasedChunker().chunk_text(unchunked_text) == chunks
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "unchunked_text",
+    [
+        "",
+        "   ",
+    ],
+)
+def test_chunk_text_empty_and_whitespace_only(unchunked_text):
+    assert DelimiterBasedChunker().chunk_text(unchunked_text) == []
+
+
+@pytest.mark.unit
+def test_serialization():
+    chunker = DelimiterBasedChunker()
+    assert (
+        chunker.id
+        == DelimiterBasedChunker.model_validate_json(
+            chunker.model_dump_json()
+        ).id
+    )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("delimiters", [[], [""], [".", ""]])
+def test_reject_empty_delimiters(delimiters):
+    with pytest.raises(ValidationError) as error:
+        DelimiterBasedChunker(delimiters=delimiters)
+    assert error.value.errors()[0]["loc"][0] == "delimiters"
+
+
+@pytest.mark.unit
+def test_literal_delimiters():
+    chunker = DelimiterBasedChunker(delimiters=["||", "*", " "])
+    assert chunker.chunk_text("a||b*c d") == ["a||", "b*", "c", "d"]

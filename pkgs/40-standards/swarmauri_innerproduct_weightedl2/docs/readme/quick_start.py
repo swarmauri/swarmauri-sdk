@@ -1,0 +1,3 @@
+from swarmauri_innerproduct_weightedl2 import WeightedL2InnerProduct
+
+print(WeightedL2InnerProduct.__name__)

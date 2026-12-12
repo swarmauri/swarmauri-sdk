@@ -15,8 +15,8 @@ from swarmauri_base.vector_stores.VectorStoreSaveLoadMixin import (
 )
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_embedding_doc2vec.Doc2VecEmbedding import Doc2VecEmbedding
-from swarmauri_standard.documents.Document import Document
-from swarmauri_standard.vector_stores.CosineSimilarityComparator import (
+from swarmauri_document_default import Document
+from swarmauri_vectorstorecomparator_cosine import (
     CosineSimilarityComparator,
 )
 

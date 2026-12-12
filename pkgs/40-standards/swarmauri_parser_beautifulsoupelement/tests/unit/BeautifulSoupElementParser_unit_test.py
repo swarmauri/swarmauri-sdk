@@ -1,5 +1,5 @@
 import pytest
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 from swarmauri_parser_beautifulsoupelement.BeautifulSoupElementParser import (
     BeautifulSoupElementParser as Parser,
 )

@@ -8,7 +8,7 @@ import nltk
 from nltk.corpus import cmudict
 from swarmauri_base.evaluators.EvaluatorBase import EvaluatorBase
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_standard.programs.Program import Program
+from swarmauri_program_default import Program
 
 
 # Custom download dir for environments like CI

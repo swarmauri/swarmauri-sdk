@@ -1,0 +1,3 @@
+from swarmauri_chunker_fixedlength import FixedLengthChunker
+
+print(FixedLengthChunker.__name__)

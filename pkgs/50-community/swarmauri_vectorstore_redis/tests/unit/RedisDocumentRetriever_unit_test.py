@@ -3,7 +3,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 from swarmauri_base.retrievers.RetrieverBase import RetrieverBase
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 from swarmauri_vectorstore_redis.RedisDocumentRetriever import (
     RedisDocumentRetriever,
 )

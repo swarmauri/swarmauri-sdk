@@ -1,0 +1,5 @@
+from inspect import signature
+
+from swarmauri_measurement_firstimpression import FirstImpressionMeasurement
+
+print(signature(FirstImpressionMeasurement))

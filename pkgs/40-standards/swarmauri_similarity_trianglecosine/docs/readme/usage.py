@@ -1,0 +1,5 @@
+from inspect import signature
+
+from swarmauri_similarity_trianglecosine import TriangleCosineSimilarity
+
+print(signature(TriangleCosineSimilarity.similarity))

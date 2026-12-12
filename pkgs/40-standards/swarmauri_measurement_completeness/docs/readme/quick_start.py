@@ -1,0 +1,3 @@
+from swarmauri_measurement_completeness import CompletenessMeasurement
+
+print(CompletenessMeasurement.__name__)

@@ -6,7 +6,7 @@ from sklearn.feature_extraction.text import (
 )
 
 from swarmauri_base.embeddings.EmbeddingBase import EmbeddingBase
-from swarmauri_standard.vectors.Vector import Vector
+from swarmauri_vector_default import Vector
 from swarmauri_base.ComponentBase import ComponentBase
 
 

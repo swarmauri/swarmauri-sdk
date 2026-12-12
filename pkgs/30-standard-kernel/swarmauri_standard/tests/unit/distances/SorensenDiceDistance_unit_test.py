@@ -3,7 +3,7 @@ import pytest
 from swarmauri_standard.distances.SorensenDiceDistance import (
     SorensenDiceDistance,
 )
-from swarmauri_standard.vectors.Vector import Vector
+from swarmauri_vector_default import Vector
 
 
 @pytest.mark.unit

@@ -3,7 +3,7 @@ import importlib
 import pytest
 
 from swarmauri_standard.factories.Factory import Factory
-from swarmauri_standard.parsers.HTMLTagStripParser import HTMLTagStripParser
+from swarmauri_parser_htmltagstrip import HTMLTagStripParser
 
 
 class _GreetingParser:
@@ -18,8 +18,8 @@ class _CounterParser:
 
 
 @pytest.fixture(autouse=True)
-def reset_factory_registry():
-    Factory._resource_registry = {}
+def reset_factory_registry(monkeypatch):
+    monkeypatch.setattr(Factory, "_resource_registry", {})
 
 
 @pytest.fixture
@@ -133,3 +133,34 @@ def test_factory_registered_type_can_be_created_from_another_instance():
 
     assert isinstance(created, _GreetingParser)
     assert created.prefix == "shared"
+
+
+@pytest.mark.unit
+def test_explicit_registration_needs_no_kernel_module(factory, monkeypatch):
+    module = importlib.import_module("swarmauri_standard.factories.Factory")
+
+    def unexpected_discovery(resource):
+        pytest.fail(f"Unexpected kernel lookup for {resource}")
+
+    monkeypatch.setattr(
+        module, "get_classes_from_module", unexpected_discovery
+    )
+    factory.register("Parser", "HTMLTagStripParser", HTMLTagStripParser)
+    parser = factory.create("Parser", "HTMLTagStripParser")
+    assert parser.parse("<b>hello</b>")[0].content == "hello"
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("register_custom", [False, True])
+def test_implicit_creation_still_discovers_bundled_types(
+    factory, monkeypatch, register_custom
+):
+    module = importlib.import_module("swarmauri_standard.factories.Factory")
+    monkeypatch.setattr(
+        module,
+        "get_classes_from_module",
+        lambda resource, **kwargs: {"Counter": _CounterParser},
+    )
+    if register_custom:
+        factory.register("Bundled", "Greeting", _GreetingParser)
+    assert factory.create("Bundled", "Counter", start=3).start == 3

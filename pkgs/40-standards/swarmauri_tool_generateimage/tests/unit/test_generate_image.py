@@ -95,7 +95,7 @@ def test_reject_unapproved_url_and_image_limit(png):
 @pytest.mark.unit
 def test_deepinfra_sdk_adapter_with_mock_transport(png):
     module = pytest.importorskip(
-        "swarmauri_standard.image_gens.DeepInfraImgGenModel"
+        "swarmauri_imagegen_deepinfra.DeepInfraImgGenModel"
     )
     model = module.DeepInfraImgGenModel(api_key="test")
     response = {

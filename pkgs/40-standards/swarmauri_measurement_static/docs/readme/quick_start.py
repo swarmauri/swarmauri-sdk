@@ -1,0 +1,3 @@
+from swarmauri_measurement_static import StaticMeasurement
+
+print(StaticMeasurement.__name__)
