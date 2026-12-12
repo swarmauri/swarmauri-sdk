@@ -152,6 +152,10 @@ print(adapter.download(key).read().decode("utf-8"))
 
 ### Configuration
 
+Use an HTTPS endpoint with a trusted certificate. For a private CA, pass
+`verify="/path/to/ca.pem"` to the constructor. Plain HTTP, embedded
+credentials and disabled certificate checks are rejected before connecting.
+
 For `[managed.files]`, Floo supplies `STORAGE_BUCKET_FILES`, `STORAGE_S3_ACCESS_KEY_ID_FILES`, `STORAGE_S3_SECRET_ACCESS_KEY_FILES`, `STORAGE_S3_ENDPOINT_FILES` and `STORAGE_S3_REGION_FILES`. For the default service, call `from_env()` with unsuffixed variables such as `STORAGE_BUCKET`.
 
 You can also pass `bucket`, `access_key` and `secret_key` explicitly or call `FlooStorageAdapter.from_uri("floo://bucket/prefix?service=files")` to combine a bucket and prefix with injected credentials.
