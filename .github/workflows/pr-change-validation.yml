@@ -1,12 +1,8 @@
 name: Pull request change validation
 
 on:
+  # The required check must report even when no package matches the diff.
   pull_request:
-    paths:
-      - 'pkgs/**'
-      - 'index.toml'
-      - 'scripts/**'
-      - '.github/workflows/**'
 
 permissions:
   contents: read
@@ -17,3 +13,18 @@ jobs:
     uses: swarmauri/swarmauri-sdk/.github/workflows/v0.10.0_validate_changed_files.yaml@master
     with:
       verify_runner: true
+
+  # The branch rules require this exact name. Reusable jobs have a caller prefix.
+  detect-changed-files:
+    needs: branch-checks
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 2
+    steps:
+      - name: Report change validation result
+        env:
+          RESULT: ${{ needs.branch-checks.result }}
+        run: |
+          echo "Change validation finished with $RESULT"
+          test "$RESULT" = success
