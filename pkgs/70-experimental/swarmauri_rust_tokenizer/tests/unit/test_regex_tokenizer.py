@@ -1,6 +1,6 @@
 import logging
 import pytest
-from fasttokenizer import RegexTokenizer
+from swarmauri_rust_tokenizer import RegexTokenizer
 
 # Set up logging configuration
 logging.basicConfig(level=logging.INFO)

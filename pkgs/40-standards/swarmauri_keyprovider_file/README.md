@@ -146,7 +146,18 @@ The example demonstrates the documented `swarmauri_keyprovider_file` source boun
 
 ### Common Workflows
 
-Choose `KeyAlg.X25519MLKEM768` with an asymmetric key spec for paired X25519 and ML-KEM-768 keys. The public JSON contains an X25519 JWK and ML-KEM public bytes encoded as base64url. Protect the private JSON file as plaintext key material.
+Choose `KeyAlg.X25519MLKEM768` with an asymmetric key spec for paired X25519 and ML-KEM-768 keys. The public JSON contains an X25519 JWK and ML-KEM public bytes encoded as base64url. To persist private hybrid keys, pass a stable, randomly generated 32-byte
+`hybrid_storage_key` to FileKeyProvider. Retrieve it from a secret manager
+outside the storage directory. Keep it across restarts and key rotations.
+The provider encrypts private hybrid material with AES-256-GCM and authenticates
+the key ID, version and public key. Public-only reads need no storage key.
+
+Existing plaintext hybrid files require migration. Back up the original store
+securely and import each private JSON and matching public JSON into a separate
+store configured with a storage key. Verify the new key IDs and update references
+before retiring the old files. The provider never silently reads legacy hybrid
+plaintext as encrypted data. Other key algorithms retain their existing formats.
+Restrict access to the storage root, including filesystem ACLs on Windows.
 
 <!-- readme-standards:begin example.usage -->
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_keyprovider_file/docs/readme/usage.py).

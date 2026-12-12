@@ -81,6 +81,33 @@ class FlooStorageAdapter(S3StorageAdapter):
         # Floo's S3 interface rejects the optional checksums recent AWS
         # SDKs send by default; only send them when an operation requires
         # them. Requires boto3/botocore >= 1.36.
+        endpoint = endpoint_url or os.getenv(
+            f"STORAGE_S3_ENDPOINT{suffix}", DEFAULT_ENDPOINT
+        )
+        try:
+            parsed = urlparse(endpoint)
+            valid = (
+                parsed.scheme == "https"
+                and bool(parsed.hostname)
+                and parsed.username is None
+                and parsed.password is None
+                and not parsed.query
+                and not parsed.fragment
+                and parsed.port != 0
+                and not any(char.isspace() for char in endpoint)
+            )
+        except ValueError:
+            valid = False
+        if not valid:
+            raise ValueError("Floo requires a valid HTTPS storage endpoint")
+        verify = kwargs.get("verify")
+        if kwargs.get("use_ssl", True) is not True or (
+            verify is not None
+            and verify is not True
+            and not (isinstance(verify, str) and verify.strip())
+        ):
+            raise ValueError("Floo requires TLS certificate verification")
+
         config_options = dict(config_kwargs or {})
         config_options.setdefault(
             "request_checksum_calculation", "when_required"
@@ -91,8 +118,7 @@ class FlooStorageAdapter(S3StorageAdapter):
 
         super().__init__(
             bucket,
-            endpoint_url=endpoint_url
-            or os.getenv(f"STORAGE_S3_ENDPOINT{suffix}", DEFAULT_ENDPOINT),
+            endpoint_url=endpoint,
             region_name=region_name
             or os.getenv(f"STORAGE_S3_REGION{suffix}", DEFAULT_REGION),
             access_key=access_key,
