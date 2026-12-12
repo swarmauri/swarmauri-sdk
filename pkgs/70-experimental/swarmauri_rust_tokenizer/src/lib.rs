@@ -13,7 +13,7 @@ use whitespace_tokenizer::WhitespaceTokenizer;
 
 /// A Python module implemented in Rust.
 #[pymodule]
-fn fasttokenizer(m: &Bound<'_, PyModule>) -> PyResult<()> {
+fn _native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     // Register classes
     m.add_class::<Normalizer>()?;
     m.add_class::<RegexTokenizer>()?;

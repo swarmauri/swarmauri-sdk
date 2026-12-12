@@ -1,4 +1,5 @@
 import pytest
+from pydantic import ValidationError
 from swarmauri_base.ComponentBase import ResourceTypes
 
 from swarmauri_standard.conversations.SessionCacheConversation import (
@@ -171,6 +172,70 @@ def test_add_messages():
     assert conversation.history[2].content == "agent1"
     assert conversation.history[3].content == "human2"
     assert conversation.history[4].content == "agent2"
+
+
+@pytest.mark.unit
+def test_session_max_size_zero_is_empty_without_clearing_history():
+    conversation = SessionCacheConversation(session_max_size=0)
+    conversation.add_message(HumanMessage(content="hello"))
+    conversation.add_message(AgentMessage(content="hi"))
+    conversation.add_message(HumanMessage(content="bye"))
+
+    assert len(conversation.session) == 0
+    assert conversation.session_to_dict() == []
+    assert conversation.get_last().content == "bye"
+
+
+def _three_message_conversation(**kwargs):
+    conversation = SessionCacheConversation(**kwargs)
+    conversation.add_message(HumanMessage(content="human1"))
+    conversation.add_message(AgentMessage(content="agent1"))
+    conversation.add_message(HumanMessage(content="human2"))
+    return conversation
+
+
+@pytest.mark.unit
+def test_session_default_inherits_max_size():
+    conversation = _three_message_conversation(max_size=2)
+    assert conversation.session_max_size == 2
+    assert [m.content for m in conversation.session] == ["agent1", "human2"]
+
+
+@pytest.mark.unit
+def test_session_explicit_minus_one_inherits_max_size():
+    conversation = _three_message_conversation(max_size=2, session_max_size=-1)
+    assert conversation.session_max_size == 2
+    assert [m.content for m in conversation.session] == ["agent1", "human2"]
+
+
+@pytest.mark.unit
+def test_session_size_one_returns_most_recent_message():
+    conversation = _three_message_conversation(max_size=2, session_max_size=1)
+    assert [m.content for m in conversation.session] == ["human2"]
+    assert conversation.session_to_dict() == [
+        {"role": "user", "content": "human2"}
+    ]
+
+
+@pytest.mark.unit
+def test_session_size_longer_than_history_returns_all_in_order():
+    conversation = _three_message_conversation(max_size=2, session_max_size=5)
+    assert [m.content for m in conversation.session] == [
+        "human1",
+        "agent1",
+        "human2",
+    ]
+    assert [d["content"] for d in conversation.session_to_dict()] == [
+        "human1",
+        "agent1",
+        "human2",
+    ]
+
+
+@pytest.mark.unit
+def test_session_size_below_minus_one_is_rejected_at_construction():
+    with pytest.raises(ValidationError):
+        SessionCacheConversation(session_max_size=-2)
 
 
 @pytest.mark.unit

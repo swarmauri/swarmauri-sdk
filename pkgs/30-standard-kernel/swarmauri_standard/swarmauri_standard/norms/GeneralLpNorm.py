@@ -2,7 +2,7 @@ import logging
 from typing import Callable, Literal, Optional, Sequence, TypeVar
 
 import numpy as np
-from pydantic import Field, validator
+from pydantic import Field, field_validator
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 from swarmauri_base.norms.NormBase import NormBase
 from swarmauri_core.matrices.IMatrix import IMatrix
@@ -46,8 +46,9 @@ class GeneralLpNorm(NormBase):
     )
     resource: Optional[str] = Field(default=ResourceTypes.NORM.value)
 
-    @validator("p")
-    def validate_p(cls, v):
+    @field_validator("p")
+    @classmethod
+    def validate_p(cls, v: float) -> float:
         """
         Validate that p is greater than 1 and finite.
 
