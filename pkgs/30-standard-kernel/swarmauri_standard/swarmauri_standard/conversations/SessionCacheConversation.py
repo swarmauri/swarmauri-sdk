@@ -62,7 +62,8 @@ class SessionCacheConversation(
         """
         included_fields = {"role", "content"}
         return [
-            message.dict(include=included_fields) for message in self.session
+            message.model_dump(include=included_fields)
+            for message in self.session
         ]
 
     @property
