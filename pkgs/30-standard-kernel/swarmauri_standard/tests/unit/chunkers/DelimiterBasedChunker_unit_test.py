@@ -1,4 +1,5 @@
 import pytest
+from pydantic import ValidationError
 
 from swarmauri_standard.chunkers.DelimiterBasedChunker import (
     DelimiterBasedChunker,
@@ -52,3 +53,17 @@ def test_serialization():
             chunker.model_dump_json()
         ).id
     )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("delimiters", [[], [""], [".", ""]])
+def test_reject_empty_delimiters(delimiters):
+    with pytest.raises(ValidationError) as error:
+        DelimiterBasedChunker(delimiters=delimiters)
+    assert error.value.errors()[0]["loc"][0] == "delimiters"
+
+
+@pytest.mark.unit
+def test_literal_delimiters():
+    chunker = DelimiterBasedChunker(delimiters=["||", "*", " "])
+    assert chunker.chunk_text("a||b*c d") == ["a||", "b*", "c", "d"]
