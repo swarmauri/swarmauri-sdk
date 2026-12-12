@@ -7,6 +7,7 @@ from swarmauri_standard.documents.Document import Document
 def load_documents_from_json_file(
     json_file_path: str | bytes | PathLike[str] | PathLike[bytes] | int,
 ) -> list[Document]:
+    """Load documents with nonempty content from a JSON file."""
     with open(json_file_path, "r") as f:
         data = _json.load(f)
 
@@ -24,6 +25,7 @@ def load_documents_from_json_file(
 
 
 def load_documents_from_json(json: str | bytes | bytearray) -> list[Document]:
+    """Load documents with nonempty content from serialized JSON."""
     data = _json.loads(json)
     documents = [
         Document(
