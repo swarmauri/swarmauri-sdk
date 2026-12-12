@@ -48,13 +48,13 @@ class CSVParser(ParserBase):
         # Read CSV content row by row
         reader = csv.DictReader(data_stream)
         for row in reader:
-            # Each row represents a document, where the column headers are
-            # metadata fields
-            document = Document(
-                doc_id=row.get("id", None),
-                content=row.get("content", ""),
-                metadata=row,
-            )
+            content = row.get("content", "")
+            if "id" in row:
+                document = Document(
+                    id=row["id"], content=content, metadata=row
+                )
+            else:
+                document = Document(content=content, metadata=row)
             documents.append(document)
 
         return documents
