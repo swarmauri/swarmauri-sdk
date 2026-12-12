@@ -1,5 +1,5 @@
 from swamauri_metric_wasserstein import WassersteinMetric
-from swarmauri_standard.vectors.Vector import Vector
+from swarmauri_vector_default import Vector
 
 vector_a = Vector(value=[0.0, 1.0, 2.0])
 vector_b = Vector(value=[0.0, 1.0, 2.0])

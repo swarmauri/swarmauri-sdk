@@ -9,9 +9,9 @@ from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
     VectorStoreRetrieveMixin,
 )
-from swarmauri_standard.documents.Document import Document
-from swarmauri_standard.embeddings.TfidfEmbedding import TfidfEmbedding
-from swarmauri_standard.vector_stores.CosineSimilarityComparator import (
+from swarmauri_document_default import Document
+from swarmauri_embedding_local_tfidf import TfidfEmbedding
+from swarmauri_vectorstorecomparator_cosine import (
     CosineSimilarityComparator,
 )
 

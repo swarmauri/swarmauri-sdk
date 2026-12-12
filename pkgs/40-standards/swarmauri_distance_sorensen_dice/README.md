@@ -275,10 +275,10 @@ Changes to `swarmauri_distance_sorensen_dice` follow the maintainer review proce
 ### Lifecycle and Migration
 
 - Preferred package: [swarmauri_standard](https://pypi.org/project/swarmauri_standard/)
-- Preferred import: `swarmauri_standard.similarities.DiceSimilarity.DiceSimilarity`
+- Preferred import: `swarmauri_similarity_dice.DiceSimilarity.DiceSimilarity`
 
 ```python
-from swarmauri_standard.similarities.DiceSimilarity import DiceSimilarity
+from swarmauri_similarity_dice import DiceSimilarity
 
 similarity = DiceSimilarity()
 score = similarity.similarity({1, 2, 3}, {2, 3, 4})

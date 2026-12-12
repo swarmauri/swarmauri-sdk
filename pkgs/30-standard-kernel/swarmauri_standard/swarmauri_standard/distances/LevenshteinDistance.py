@@ -5,7 +5,7 @@ import numpy as np
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.distances.DistanceBase import DistanceBase
 
-from swarmauri_standard.vectors.Vector import Vector
+from swarmauri_vector_default import Vector
 
 warnings.warn(
     "This distance class will be deprecated in v0.12.0",

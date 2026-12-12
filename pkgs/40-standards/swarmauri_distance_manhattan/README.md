@@ -275,11 +275,11 @@ Changes to `swarmauri_distance_manhattan` follow the maintainer review process o
 ### Lifecycle and Migration
 
 - Preferred package: [swarmauri_standard](https://pypi.org/project/swarmauri_standard/)
-- Preferred import: `swarmauri_standard.metrics.LpMetric.LpMetric`
+- Preferred import: `swarmauri_metric_lp.LpMetric.LpMetric`
 - Migration note: use `LpMetric(p=1)` for Manhattan semantics.
 
 ```python
-from swarmauri_standard.metrics.LpMetric import LpMetric
+from swarmauri_metric_lp import LpMetric
 
 metric = LpMetric(p=1)
 distance = metric.distance([0.0, 1.0], [2.0, 3.0])

@@ -26,7 +26,7 @@ from swarmauri_standard.schema_converters.OpenAISchemaConverter import (
     OpenAISchemaConverter,
 )
 from swarmauri_standard.toolkits.Toolkit import Toolkit
-from swarmauri_standard.utils.retry_decorator import retry_on_status_codes
+from swarmauri_retry_http import retry_on_status_codes
 
 
 @ComponentBase.register_type(ToolLLMBase, "DeepInfraToolModel")

@@ -1,6 +1,6 @@
 import pytest
 from unittest.mock import patch, MagicMock
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 from swarmauri_vectorstore_neo4j.Neo4jVectorStore import Neo4jVectorStore
 
 

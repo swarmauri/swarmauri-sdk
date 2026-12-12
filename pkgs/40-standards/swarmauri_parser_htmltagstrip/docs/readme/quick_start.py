@@ -1,0 +1,3 @@
+from swarmauri_parser_htmltagstrip import HTMLTagStripParser
+
+print(HTMLTagStripParser.__name__)

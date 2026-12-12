@@ -19,6 +19,8 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
+    "swarmauri_vector_default>=0.1.0,<0.2",
+
     "swarmauri_core>=0.11.0.dev5,<0.12",
     "swarmauri_base>=0.11.0.dev5,<0.12",
     "swarmauri_standard>=0.11.0.dev5,<0.12",
@@ -33,6 +35,7 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_vector_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_standard = { workspace = true }

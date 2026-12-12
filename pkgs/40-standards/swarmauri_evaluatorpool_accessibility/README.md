@@ -109,7 +109,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 from swarmauri_evaluatorpool_accessibility.AccessibilityEvaluatorPool import (
     AccessibilityEvaluatorPool,
 )
-from swarmauri_standard.programs.Program import Program
+from swarmauri_program_default import Program
 
 program = Program(
     content={"example.txt": "This is a simple sentence. Here is another one."}
@@ -154,7 +154,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 from swarmauri_evaluatorpool_accessibility.AccessibilityEvaluatorPool import (
     AccessibilityEvaluatorPool,
 )
-from swarmauri_standard.programs.Program import Program
+from swarmauri_program_default import Program
 
 program = Program(
     content={"example.txt": "This is a simple sentence. Here is another one."}

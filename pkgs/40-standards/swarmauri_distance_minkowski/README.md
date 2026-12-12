@@ -94,7 +94,7 @@ poetry add swarmauri_distance_minkowski
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_distance_minkowski/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_standard.metrics.LpMetric import LpMetric
+from swarmauri_metric_lp import LpMetric
 
 metric = LpMetric(p=2)
 distance = metric.distance([1.0, 2.0], [1.0, 2.0])
@@ -278,11 +278,11 @@ Changes to `swarmauri_distance_minkowski` follow the maintainer review process o
 ### Lifecycle and Migration
 
 - Preferred package: [swarmauri_standard](https://pypi.org/project/swarmauri_standard/)
-- Preferred import: `swarmauri_standard.metrics.LpMetric.LpMetric`
+- Preferred import: `swarmauri_metric_lp.LpMetric.LpMetric`
 - Migration note: use `LpMetric(p=<order>)` for Minkowski semantics.
 
 ```python
-from swarmauri_standard.metrics.LpMetric import LpMetric
+from swarmauri_metric_lp import LpMetric
 
 metric = LpMetric(p=2)
 distance = metric.distance([1.0, 2.0], [1.0, 2.0])

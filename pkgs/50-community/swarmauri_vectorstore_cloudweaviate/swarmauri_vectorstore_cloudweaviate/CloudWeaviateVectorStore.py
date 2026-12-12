@@ -7,9 +7,9 @@ from weaviate.classes.init import Auth
 from weaviate.util import generate_uuid5
 from weaviate.classes.query import MetadataQuery
 
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 from swarmauri_embedding_doc2vec.Doc2VecEmbedding import Doc2VecEmbedding
-from swarmauri_standard.vectors.Vector import Vector
+from swarmauri_vector_default import Vector
 
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (

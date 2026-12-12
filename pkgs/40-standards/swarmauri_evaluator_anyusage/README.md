@@ -130,7 +130,7 @@ for report in metadata["detailed_occurrences"]:
         print(f"  line {occurrence['line']}: {occurrence['context']}")
 
 # If you already depend on `swarmauri_standard`, import
-# `from swarmauri_standard.programs.Program import Program` and replace the
+# `from swarmauri_program_default import Program` and replace the
 # ProgramBase construction above with `Program.from_workspace(workspace)`
 # before setting `program.path` to keep the on-disk directory in sync with
 # your Program content.
@@ -178,7 +178,7 @@ for report in metadata["detailed_occurrences"]:
         print(f"  line {occurrence['line']}: {occurrence['context']}")
 
 # If you already depend on `swarmauri_standard`, import
-# `from swarmauri_standard.programs.Program import Program` and replace the
+# `from swarmauri_program_default import Program` and replace the
 # ProgramBase construction above with `Program.from_workspace(workspace)`
 # before setting `program.path` to keep the on-disk directory in sync with
 # your Program content.

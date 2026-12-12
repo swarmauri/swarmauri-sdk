@@ -1,0 +1,3 @@
+from swarmauri_seminorm_pointevaluation import PointEvaluationSeminorm
+
+print(PointEvaluationSeminorm.__name__)

@@ -20,7 +20,7 @@ from swarmauri_base.vlms.VLMBase import VLMBase
 from swarmauri_standard.conversations.Conversation import Conversation
 from swarmauri_standard.messages.AgentMessage import AgentMessage, UsageData
 from swarmauri_standard.utils.file_path_to_base64 import file_path_to_base64
-from swarmauri_standard.utils.retry_decorator import retry_on_status_codes
+from swarmauri_retry_http import retry_on_status_codes
 
 
 @ComponentBase.register_type(VLMBase, "HyperbolicVLM")

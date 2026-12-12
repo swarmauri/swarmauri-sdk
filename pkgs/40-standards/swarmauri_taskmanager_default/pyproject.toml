@@ -25,6 +25,8 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 DefaultTaskManager = "swarmauri_taskmanager_default:DefaultTaskManager"
 
 [tool.uv.sources]
+swarmauri_serviceregistry_default = { workspace = true }
+swarmauri_taskstrategy_roundrobin = { workspace = true }
 swarmauri_execution_default = { workspace = true }
 swarmauri_taskstore_sqlite = { workspace = true }
 swarmauri_runstore_sqlite = { workspace = true }
@@ -81,7 +83,10 @@ url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLIC
 label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
-dev = ["pytest>=8", "pytest-asyncio", "ruff==0.15.21", "swarmauri_execution_default", "swarmauri_taskstore_sqlite", "swarmauri_runstore_sqlite", "swarmauri_standard", "readme-standards==0.1.6; python_version >= \"3.11\""]
+dev = [
+    "swarmauri_serviceregistry_default>=0.1.0,<0.2",
+    "swarmauri_taskstrategy_roundrobin>=0.1.0,<0.2",
+"pytest>=8", "pytest-asyncio", "ruff==0.15.21", "swarmauri_execution_default", "swarmauri_taskstore_sqlite", "swarmauri_runstore_sqlite", "swarmauri_standard", "readme-standards==0.1.6; python_version >= \"3.11\""]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

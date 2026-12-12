@@ -1,0 +1,3 @@
+from swarmauri_prompt_promptgenerator import PromptGenerator
+
+print(PromptGenerator.__name__)

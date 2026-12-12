@@ -1,0 +1,3 @@
+from swarmauri_innerproduct_rkhs import RKHSInnerProduct
+
+print(RKHSInnerProduct.__name__)

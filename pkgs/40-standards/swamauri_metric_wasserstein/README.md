@@ -106,7 +106,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from swamauri_metric_wasserstein import WassersteinMetric
-from swarmauri_standard.vectors.Vector import Vector
+from swarmauri_vector_default import Vector
 
 vector_a = Vector(value=[0.0, 1.0, 2.0])
 vector_b = Vector(value=[0.0, 1.0, 2.0])
@@ -136,7 +136,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from swamauri_metric_wasserstein import WassersteinMetric
-from swarmauri_standard.vectors.Vector import Vector
+from swarmauri_vector_default import Vector
 
 vector_a = Vector(value=[0.0, 1.0, 2.0])
 vector_b = Vector(value=[0.0, 1.0, 2.0])

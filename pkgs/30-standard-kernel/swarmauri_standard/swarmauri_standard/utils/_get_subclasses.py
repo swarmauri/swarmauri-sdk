@@ -1,12 +1,13 @@
 import importlib
 
 
-def get_classes_from_module(module_name: str):
+def get_classes_from_module(module_name: str, *, missing_ok: bool = False):
     """
     Dynamically imports a module and retrieves a dictionary of class names and
     their corresponding class objects.
 
     :param module_name: The name of the module (e.g., "parsers", "agent").
+    :param missing_ok: Return an empty mapping for an absent resource module.
     :return: A dictionary with class names as keys and class objects as values.
     """
     # Convert module name to lowercase to ensure consistency
@@ -30,6 +31,14 @@ def get_classes_from_module(module_name: str):
         }
 
         return classes_dict
+    except ModuleNotFoundError as exc:
+        if exc.name != full_module_path:
+            raise
+        if missing_ok:
+            return {}
+        raise ModuleNotFoundError(
+            f"Resource '{module_name}' is not registered."
+        ) from exc
     except ImportError as e:
         print(f"Error importing module {full_module_path}: {e}")
         raise ModuleNotFoundError(

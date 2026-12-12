@@ -1,0 +1,3 @@
+from swarmauri_loggerformatter_logger import LoggerFormatter
+
+print(LoggerFormatter.__name__)

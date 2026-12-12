@@ -3,7 +3,7 @@ import logging
 import os
 from collections.abc import Collection
 
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 
 
 def load_documents_from_folder(

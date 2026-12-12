@@ -1,5 +1,5 @@
 from swarmauri.vector_stores.AnnoyVectorStore import AnnoyVectorStore
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 
 # Initialize vector store
 vector_store = AnnoyVectorStore(

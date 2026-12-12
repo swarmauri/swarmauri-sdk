@@ -4,7 +4,7 @@ from typing import List, Literal
 
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.metrics.MetricBase import MetricBase
-from swarmauri_standard.vectors.Vector import Vector
+from swarmauri_vector_default import Vector
 
 
 @ComponentBase.register_type(MetricBase, "WassersteinMetric")

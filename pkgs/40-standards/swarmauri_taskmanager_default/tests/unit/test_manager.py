@@ -5,10 +5,10 @@ from swarmauri_taskmanager_default import DefaultTaskManager
 from swarmauri_taskstore_sqlite import SqliteTaskStore
 from swarmauri_runstore_sqlite import SqliteRunStore
 from swarmauri_core.permissions import Permission
-from swarmauri_standard.task_mgmt_strategies.RoundRobinStrategy import (
+from swarmauri_taskstrategy_roundrobin import (
     RoundRobinStrategy,
 )
-from swarmauri_standard.service_registries.ServiceRegistry import (
+from swarmauri_serviceregistry_default import (
     ServiceRegistry,
 )
 

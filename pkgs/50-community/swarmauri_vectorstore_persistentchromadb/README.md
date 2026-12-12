@@ -95,7 +95,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 ```python
 import os
 
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 from swarmauri_vectorstore_persistentchromadb import (
     PersistentChromaDBVectorStore,
 )
@@ -139,7 +139,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 ```python
 import os
 
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 from swarmauri_vectorstore_persistentchromadb import (
     PersistentChromaDBVectorStore,
 )

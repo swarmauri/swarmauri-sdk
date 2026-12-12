@@ -26,7 +26,7 @@ from swarmauri_standard.schema_converters.AnthropicSchemaConverter import (
     AnthropicSchemaConverter,
 )
 from swarmauri_standard.toolkits.Toolkit import Toolkit
-from swarmauri_standard.utils.retry_decorator import retry_on_status_codes
+from swarmauri_retry_http import retry_on_status_codes
 
 warnings.warn(
     "Importing AnthropicToolModel from swarmauri.llms is "
