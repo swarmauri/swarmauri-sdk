@@ -1,7 +1,7 @@
 import copy
 import logging
 import uuid
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, ClassVar, Dict, Literal, Optional
 
@@ -62,7 +62,9 @@ class Program(ProgramBase):
         if "program_version" not in self.metadata:
             self.metadata["program_version"] = self.version
         if "created_at" not in self.metadata:
-            self.metadata["created_at"] = datetime.utcnow().isoformat()
+            self.metadata["created_at"] = (
+                datetime.now(UTC).replace(tzinfo=None).isoformat()
+            )
 
     def diff(self, other: IProgram) -> DiffType:
         """
@@ -160,7 +162,9 @@ class Program(ProgramBase):
             version_parts[-1] = str(int(version_parts[-1]) + 1)
             new_program.version = ".".join(version_parts)
             new_program.metadata["program_version"] = new_program.version
-            new_program.metadata["updated_at"] = datetime.utcnow().isoformat()
+            new_program.metadata["updated_at"] = (
+                datetime.now(UTC).replace(tzinfo=None).isoformat()
+            )
 
         return new_program
 
