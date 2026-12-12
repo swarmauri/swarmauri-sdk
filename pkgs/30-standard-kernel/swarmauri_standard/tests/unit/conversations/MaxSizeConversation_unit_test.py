@@ -6,6 +6,9 @@ from swarmauri_standard.conversations.Conversation import Conversation
 from swarmauri_standard.conversations.MaxSizeConversation import (
     MaxSizeConversation,
 )
+from swarmauri_standard.conversations.MaxSystemContextConversation import (
+    MaxSystemContextConversation,
+)
 from swarmauri_standard.conversations.SessionCacheConversation import (
     SessionCacheConversation,
 )
@@ -207,3 +210,36 @@ def test_empty_batch_preserves_history(
     conversation.add_messages([])
 
     assert conversation.history == [message]
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "factory",
+    [
+        lambda: MaxSizeConversation(max_size=4),
+        lambda: MaxSystemContextConversation(
+            max_size=4, system_context="rules"
+        ),
+        lambda: MaxSystemContextConversation(max_size=4, system_context=None),
+    ],
+    ids=["bounded", "with-context", "without-context"],
+)
+def test_batch_respects_existing_history_and_custom_limit(factory) -> None:
+    batch = factory()
+    sequential = batch.model_copy(deep=True)
+    existing = [HumanMessage(content="old"), AgentMessage(content="reply")]
+    for message in existing:
+        batch.add_message(message)
+        sequential.add_message(message)
+    incoming = [
+        HumanMessage(content="one"),
+        AgentMessage(content="first"),
+        HumanMessage(content="two"),
+        AgentMessage(content="second"),
+    ]
+    batch.add_messages(incoming)
+    for message in incoming:
+        sequential.add_message(message)
+
+    assert batch.messages == incoming
+    assert batch.history == sequential.history
