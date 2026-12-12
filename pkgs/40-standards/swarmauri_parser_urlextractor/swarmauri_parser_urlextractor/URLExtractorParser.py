@@ -7,6 +7,10 @@ from swarmauri_base.parsers.ParserBase import ParserBase
 from swarmauri_document_default import Document
 
 
+_SCHEME = re.compile(r"https?://")
+_CLOSERS = {"(": ")", "[": "]", "{": "}"}
+
+
 @ComponentBase.register_type(ParserBase, "URLExtractorParser")
 class URLExtractorParser(ParserBase):
     """
@@ -36,16 +40,29 @@ class URLExtractorParser(ParserBase):
                 "URLExtractorParser expects input data to be of type str."
             )
 
-        # Regular expression for finding URLs
-        url_regex = r"https?://(?:[-\w.]|(?:%[\da-fA-F]{2}))+"
+        documents = []
+        start = 0
+        while match := _SCHEME.search(data, start):
+            end = match.end()
+            # Stop at the first enclosing delimiter so adjacent Markdown
+            # links remain separate. Each character is scanned only once.
+            expected = []
+            while end < len(data):
+                char = data[end]
+                if char.isspace() or char in "<>\"'`":
+                    break
+                if char in _CLOSERS:
+                    expected.append(_CLOSERS[char])
+                elif char in ")]}":
+                    if not expected or expected.pop() != char:
+                        break
+                end += 1
 
-        # Find all matches in the text
-        urls = re.findall(url_regex, data)
-
-        # Create a document for each extracted URL
-        documents = [
-            Document(content=url, metadata={"source": "URLExtractor"})
-            for i, url in enumerate(urls)
-        ]
+            url = data[match.start() : end].rstrip(".,;:!?")
+            if len(url) > len(match.group()):
+                documents.append(
+                    Document(content=url, metadata={"source": "URLExtractor"})
+                )
+            start = end
 
         return documents
