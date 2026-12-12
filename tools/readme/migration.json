@@ -979,8 +979,8 @@
       "example_origin": "public-module import smoke check; no application behavior is certified"
     },
     {
-      "name": "FastTokenizer",
-      "manifest": "pkgs/70-experimental/FastTokenizer/pyproject.toml",
+      "name": "swarmauri-rust-tokenizer",
+      "manifest": "pkgs/70-experimental/swarmauri_rust_tokenizer/pyproject.toml",
       "before_sha256": "1e34b7cb61b3367b3c9d3cf9cfd5dc11384ba49af89f579dc0011c05316190c1",
       "after_sha256": "627821ecae5f3fc8f5e58a222bdae4c0d0acfc890dcdd2d64646eeff27a8e904",
       "example_origin": "existing README Python example"

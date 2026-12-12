@@ -186,7 +186,7 @@ members = [
     # "70-experimental/swarmauri_canon_http",
     # "70-experimental/catoml",
     # "70-experimental/cayaml",
-    # "70-experimental/FastTokenizer",
+    # "70-experimental/swarmauri_rust_tokenizer",
     # "70-experimental/g9",
     # "70-experimental/jumbl",
     # "70-experimental/jz",
@@ -517,7 +517,7 @@ swarmauri_workflow_documentassistant = { workspace = true }
 # DistanceMetrics = { workspace = true }
 EmbeddedSigner = { workspace = true }
 EmbedXMP = { workspace = true }
-# FastTokenizer = { workspace = true }
+# swarmauri-rust-tokenizer = { workspace = true }
 # g9 = { workspace = true }
 # IndexBuilder = { workspace = true }
 # jumbl = { workspace = true }

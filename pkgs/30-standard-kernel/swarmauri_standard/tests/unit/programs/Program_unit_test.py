@@ -1,3 +1,4 @@
+import warnings
 from datetime import UTC, datetime
 from typing import Any, Dict
 from unittest.mock import MagicMock, patch
@@ -98,6 +99,7 @@ def test_program_init_created_at_uses_timezone_aware_utc_now():
 
         program = Program(id="test-id", version="1.0.0")
 
+    mock_datetime.now.assert_called_once_with(UTC)
     assert program.metadata["created_at"] == "2023-01-02T12:00:00"
 
 
@@ -212,3 +214,36 @@ def test_from_workspace_and_get_source_files(tmp_path):
 
     assert "example.py" in program.content
     assert program.get_source_files()["example.py"] == "print('hello')"
+
+
+@pytest.mark.unit
+def test_created_at_supplied_by_caller_is_preserved():
+    """A caller-supplied created_at is kept as is, also after apply_diff."""
+    program = Program(metadata={"created_at": "2020-02-02T02:02:02"})
+    new_program = program.apply_diff(
+        {"content": {"k": {"old": None, "new": "v"}}}
+    )
+
+    assert program.metadata["created_at"] == "2020-02-02T02:02:02"
+    assert new_program.metadata["created_at"] == "2020-02-02T02:02:02"
+
+
+@pytest.mark.unit
+def test_updated_at_is_utc_without_offset():
+    """updated_at is the current UTC time, without an offset suffix."""
+    program = Program(version="1.0.0")
+    with patch("swarmauri_standard.programs.Program.datetime") as clock:
+        clock.now.return_value = datetime(2024, 5, 6, 7, 8, 9, tzinfo=UTC)
+        updated = program.apply_diff({"content": {}})
+    clock.now.assert_called_with(UTC)
+    assert updated.metadata["updated_at"] == "2024-05-06T07:08:09"
+
+
+@pytest.mark.unit
+def test_metadata_timestamps_emit_no_utcnow_deprecation_warning():
+    """Creating and diffing a program do not call datetime.utcnow()."""
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always", DeprecationWarning)
+        Program().apply_diff({"content": {"k": {"old": None, "new": "v"}}})
+
+    assert not [w for w in caught if "utcnow" in str(w.message)]
