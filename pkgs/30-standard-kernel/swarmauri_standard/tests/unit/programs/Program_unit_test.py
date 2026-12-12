@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Any, Dict
 from unittest.mock import MagicMock, patch
 
@@ -89,6 +89,19 @@ def test_program_init_without_values():
 
 
 @pytest.mark.unit
+def test_program_init_created_at_uses_timezone_aware_utc_now():
+    """created_at is taken from datetime.now(UTC) with no offset suffix."""
+    with patch(
+        "swarmauri_standard.programs.Program.datetime"
+    ) as mock_datetime:
+        mock_datetime.now.return_value = datetime(2023, 1, 2, 12, tzinfo=UTC)
+
+        program = Program(id="test-id", version="1.0.0")
+
+    assert program.metadata["created_at"] == "2023-01-02T12:00:00"
+
+
+@pytest.mark.unit
 def test_program_type():
     """Test that the program type is correctly set."""
     program = Program()
@@ -132,7 +145,7 @@ def test_apply_diff(program):
     with patch(
         "swarmauri_standard.programs.Program.datetime"
     ) as mock_datetime:
-        mock_datetime.utcnow.return_value = datetime(2023, 1, 2)
+        mock_datetime.now.return_value = datetime(2023, 1, 2, tzinfo=UTC)
         mock_datetime.side_effect = lambda *args, **kw: datetime(*args, **kw)
 
         new_program = program.apply_diff(diff)
