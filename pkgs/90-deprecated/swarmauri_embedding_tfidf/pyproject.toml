@@ -23,7 +23,7 @@ dependencies = [
 "scikit-learn>=1.4.2", "swarmauri_core", "swarmauri_base", "swarmauri_standard"]
 
 [tool.uv.sources]
-swarmauri_vector_default = { workspace = true }
+swarmauri_vector_default = { path = "../../30-standard-kernel/swarmauri_vector_default", editable = true }
 swarmauri_core = { path = "../../10-interfaces/swarmauri_core", editable = true }
 swarmauri_base = { path = "../../20-bases/swarmauri_base", editable = true }
 swarmauri_standard = { path = "../../30-standard-kernel/swarmauri_standard", editable = true }

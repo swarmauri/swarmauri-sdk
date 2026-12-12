@@ -31,6 +31,7 @@ dependencies = [
     "gensim",
     "neo4j",
     "numpy",
+    "pandas",
     "openai",
     "pydantic",
     "httpx",

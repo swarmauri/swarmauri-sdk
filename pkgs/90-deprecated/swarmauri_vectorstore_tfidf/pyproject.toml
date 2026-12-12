@@ -29,8 +29,8 @@ dependencies = [
 ]
 
 [tool.uv.sources]
-swarmauri_document_default = { workspace = true }
-swarmauri_vectorstorecomparator_cosine = { workspace = true }
+swarmauri_document_default = { path = "../../30-standard-kernel/swarmauri_document_default", editable = true }
+swarmauri_vectorstorecomparator_cosine = { path = "../../40-standards/swarmauri_vectorstorecomparator_cosine", editable = true }
 swarmauri_core = { path = "../../10-interfaces/swarmauri_core", editable = true }
 swarmauri_base = { path = "../../20-bases/swarmauri_base", editable = true }
 swarmauri_standard = { path = "../../30-standard-kernel/swarmauri_standard", editable = true }
