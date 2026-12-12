@@ -57,6 +57,7 @@ def fake_boto3(monkeypatch):
     )
 
 
+@pytest.mark.unit
 def test_from_env_named_service(fake_boto3, monkeypatch):
     monkeypatch.setenv("STORAGE_BUCKET_FILES", "app-files-dev")
     monkeypatch.setenv("STORAGE_S3_ENDPOINT_FILES", "https://example.test")
@@ -78,6 +79,7 @@ def test_from_env_named_service(fake_boto3, monkeypatch):
     assert adapter.root_uri == "floo://app-files-dev/runs/"
 
 
+@pytest.mark.unit
 def test_upload_download_and_iter_prefix(fake_boto3):
     adapter = FlooStorageAdapter(
         bucket="bucket", access_key="key", secret_key="secret"
@@ -94,6 +96,7 @@ def test_upload_download_and_iter_prefix(fake_boto3):
     assert kwargs["region_name"] == "auto"
 
 
+@pytest.mark.unit
 def test_missing_configuration_names_env_vars(fake_boto3, monkeypatch):
     for name in (
         "STORAGE_BUCKET_FILES",
@@ -106,6 +109,7 @@ def test_missing_configuration_names_env_vars(fake_boto3, monkeypatch):
         FlooStorageAdapter.from_env("files")
 
 
+@pytest.mark.unit
 @pytest.mark.asyncio
 async def test_ensure_bucket_never_creates(fake_boto3):
     adapter = FlooStorageAdapter(
@@ -119,6 +123,7 @@ async def test_ensure_bucket_never_creates(fake_boto3):
     await adapter.ensure_bucket()
 
 
+@pytest.mark.unit
 def test_from_uri(fake_boto3, monkeypatch):
     monkeypatch.setenv("STORAGE_S3_ACCESS_KEY_ID_FILES", "key")
     monkeypatch.setenv("STORAGE_S3_SECRET_ACCESS_KEY_FILES", "secret")
@@ -130,6 +135,7 @@ def test_from_uri(fake_boto3, monkeypatch):
     assert adapter.root_uri == "floo://demo-bucket/models/"
 
 
+@pytest.mark.unit
 def test_storage_entry_points_declared():
     data = tomllib.loads(Path("pyproject.toml").read_text())
 
