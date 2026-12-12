@@ -1,5 +1,6 @@
 import pytest
 import secrets
+from importlib.metadata import distribution
 from swarmauri_core.crypto.types import (
     ExportPolicy,
     KeyRef,
@@ -280,3 +281,12 @@ async def test_error_handling_wrong_algorithm(rust_crypto, symmetric_key):
         await rust_crypto.encrypt(
             symmetric_key, b"test", alg="UNSUPPORTED-ALG"
         )
+
+
+@pytest.mark.unit
+def test_installed_provider_entry_point():
+    entries = distribution("swarmauri-crypto-rust").entry_points.select(
+        group="swarmauri.cryptos", name="RustCrypto"
+    )
+    (entry,) = entries
+    assert entry.load() is RustCrypto
