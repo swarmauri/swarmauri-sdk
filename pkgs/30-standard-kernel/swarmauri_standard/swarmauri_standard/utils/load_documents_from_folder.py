@@ -1,27 +1,31 @@
 import json
 import logging
 import os
+from collections.abc import Collection
 
 from swarmauri_standard.documents.Document import Document
 
 
 def load_documents_from_folder(
     folder_path: str,
-    include_extensions=None,
-    exclude_extensions=None,
-    include_folders=None,
-    exclude_folders=None,
-):
+    include_extensions: Collection[str] | None = None,
+    exclude_extensions: Collection[str] | None = None,
+    include_folders: Collection[str] | None = None,
+    exclude_folders: Collection[str] | None = None,
+) -> list[Document]:
     """
     Recursively walks through a folder and reads documents from files based on
     inclusion and exclusion criteria.
+
+    Empty extension collections act like omitted filters. When both filters
+    are nonempty, only included extensions outside the exclusion list pass.
 
     Args:
         folder_path (str): The path to the folder containing files.
         include_extensions (list or None): A list of file extensions to
         explicitly include (e.g., ["txt", "json"]).
         exclude_extensions (list or None): A list of file extensions to
-        explicitly exclude (e.g., ["log", "tmp"]).
+        explicitly exclude (e.g., ["log", "tmp"]), even if also included.
         include_folders (list or None): A list of folder names to explicitly
         include.
         exclude_folders (list or None): A list of folder names to explicitly
@@ -31,9 +35,6 @@ def load_documents_from_folder(
         list: A list of Document objects with content and metadata.
     """
     documents = []
-    include_all_files = (
-        not include_extensions and not exclude_extensions
-    )  # Include all files if no filters are provided
     include_all_folders = (
         not include_folders and not exclude_folders
     )  # Include all folders if no filters are provided
@@ -62,14 +63,10 @@ def load_documents_from_folder(
 
             # File filtering based on include/exclude file criteria
             if (
-                include_all_files
-                or (
-                    include_extensions and file_extension in include_extensions
-                )
-                or (
-                    exclude_extensions
-                    and file_extension not in exclude_extensions
-                )
+                not include_extensions or file_extension in include_extensions
+            ) and (
+                not exclude_extensions
+                or file_extension not in exclude_extensions
             ):
                 try:
                     with open(file_path, "r", encoding="utf-8") as f:

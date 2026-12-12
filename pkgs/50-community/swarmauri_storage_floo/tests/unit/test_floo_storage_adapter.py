@@ -169,3 +169,46 @@ def test_readme_examples(example, output, fake_boto3, monkeypatch, capsys):
     source = Path(__file__).resolve().parents[2] / "docs" / "readme"
     runpy.run_path(str(source / f"{example}.py"))
     assert capsys.readouterr().out.splitlines() == output
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "options",
+    [
+        {"endpoint_url": "http://storage.example"},
+        {"endpoint_url": "https:///missing-host"},
+        {"endpoint_url": "https://user:password@storage.example"},
+        {"endpoint_url": "https://storage.example:bad"},
+        {"verify": False},
+        {"use_ssl": False},
+    ],
+)
+def test_rejects_unsafe_options_before_connecting(fake_boto3, options):
+    with pytest.raises(ValueError, match="Floo requires") as error:
+        FlooStorageAdapter(
+            bucket="b", access_key="a", secret_key="s", **options
+        )
+    assert "password" not in str(error.value)
+    assert not DummyClient.instances
+
+
+@pytest.mark.unit
+def test_environment_cannot_downgrade_tls(fake_boto3, monkeypatch):
+    monkeypatch.setenv("STORAGE_S3_ENDPOINT_FILES", "http://storage.example")
+    with pytest.raises(ValueError, match="HTTPS"):
+        FlooStorageAdapter(
+            bucket="b", access_key="a", secret_key="s", service_name="files"
+        )
+    assert not DummyClient.instances
+
+
+@pytest.mark.unit
+def test_custom_ca_is_forwarded(fake_boto3):
+    FlooStorageAdapter(
+        bucket="b",
+        access_key="a",
+        secret_key="s",
+        endpoint_url="https://storage.example:8443",
+        verify="/etc/floo-ca.pem",
+    )
+    assert DummyClient.instances[0].kwargs["verify"] == "/etc/floo-ca.pem"
