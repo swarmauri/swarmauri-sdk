@@ -13,6 +13,8 @@ from swarmauri_core.cipher_suites import (
     ParamMapping,
 )
 
+_HYBRID_GROUP = "X25519MLKEM768"
+
 _TLS13 = (
     "TLS_AES_128_GCM_SHA256",
     "TLS_AES_256_GCM_SHA384",
@@ -42,6 +44,7 @@ class Tls13CipherSuite(CipherSuiteBase):
         return {
             "suite": "tls13",
             "version": 1,
+            "hybrid_groups": [_HYBRID_GROUP],
             "dialects": {"tls": list(_TLS13)},
             "ops": {
                 "encrypt": {
@@ -68,11 +71,16 @@ class Tls13CipherSuite(CipherSuiteBase):
             raise ValueError(f"{chosen=} not supported for {op=} in TLS1.3")
 
         resolved = dict(params or {})
+        mapped = {"tls": chosen, "provider": chosen}
+        if "hybrid_group" in resolved:
+            if resolved["hybrid_group"] != _HYBRID_GROUP:
+                raise ValueError("Unsupported hybrid TLS group")
+            mapped["group"] = _HYBRID_GROUP
         return {
             "op": op,
             "alg": chosen,
             "dialect": "tls" if dialect is None else dialect,
-            "mapped": {"tls": chosen, "provider": chosen},
+            "mapped": mapped,
             "params": resolved,
             "constraints": {"record_max": 16384, "tagBits": 128},
             "policy": self.policy(),
