@@ -1,4 +1,5 @@
 import pytest
+from pydantic import ValidationError
 
 from swarmauri_standard.chunkers.SlidingWindowChunker import (
     SlidingWindowChunker,
@@ -15,6 +16,35 @@ def test_ubc_resource():
 def test_ubc_type():
     chunker = SlidingWindowChunker()
     assert chunker.type == "SlidingWindowChunker"
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("field", ["window_size", "step_size"])
+@pytest.mark.parametrize("value", [0, -1, 1.5, True])
+@pytest.mark.parametrize("overlap", [False, True])
+def test_invalid_size_rejected_at_construction(field, value, overlap):
+    with pytest.raises(ValidationError) as error:
+        SlidingWindowChunker(overlap=overlap, **{field: value})
+    assert error.value.errors()[0]["loc"] == (field,)
+
+
+@pytest.mark.unit
+def test_single_word_windows():
+    chunker = SlidingWindowChunker(window_size=1, step_size=1, overlap=True)
+    assert chunker.chunk_text("one two three") == ["one", "two", "three"]
+
+
+@pytest.mark.unit
+def test_step_size_only_advances_overlapping_windows():
+    sizes = {"window_size": 2, "step_size": 1}
+    text = "one two three"
+    assert SlidingWindowChunker(**sizes, overlap=True).chunk_text(text) == [
+        "one two",
+        "two three",
+    ]
+    assert SlidingWindowChunker(**sizes, overlap=False).chunk_text(text) == [
+        "one two"
+    ]
 
 
 @pytest.mark.unit
