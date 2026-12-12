@@ -1771,9 +1771,69 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
-id = "swarmauri-measurement-misc"
-name = "swarmauri_measurement_misc"
-path = "pkgs/40-standards/swarmauri_measurement_misc"
+id = "swarmauri-measurement-sum"
+name = "swarmauri_measurement_sum"
+path = "pkgs/40-standards/swarmauri_measurement_sum"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base"]
+[packages.metadata.swarmauri]
+family = "measurement"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-measurement-minimum"
+name = "swarmauri_measurement_minimum"
+path = "pkgs/40-standards/swarmauri_measurement_minimum"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base"]
+[packages.metadata.swarmauri]
+family = "measurement"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-measurement-maximum"
+name = "swarmauri_measurement_maximum"
+path = "pkgs/40-standards/swarmauri_measurement_maximum"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base"]
+[packages.metadata.swarmauri]
+family = "measurement"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-measurement-minimumlength"
+name = "swarmauri_measurement_minimumlength"
+path = "pkgs/40-standards/swarmauri_measurement_minimumlength"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base"]
+[packages.metadata.swarmauri]
+family = "measurement"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-measurement-maximumlength"
+name = "swarmauri_measurement_maximumlength"
+path = "pkgs/40-standards/swarmauri_measurement_maximumlength"
 ecosystem = "pypi"
 layer = "40-standards"
 order = 0

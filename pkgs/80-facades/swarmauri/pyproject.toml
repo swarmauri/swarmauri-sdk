@@ -120,6 +120,8 @@ llms = [
 ]
 
 [tool.uv.sources]
+swarmauri_chain_callable = { workspace = true }
+swarmauri_document_default = { workspace = true }
 swarmauri_tts_polly = { workspace = true }
 swarmauri_tts_elevenlabs_dialogue = { workspace = true }
 swarmauri_tts_deepinfra_kokoro = { workspace = true }
@@ -245,6 +247,9 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    # Standalone classes imported by the plugin discovery benchmark.
+    "swarmauri_chain_callable",
+    "swarmauri_document_default",
     "swarmauri_llm_openai",
     "swarmauri_tts_deepinfra_kokoro",
     "swarmauri_tts_deepinfra_qwen3",

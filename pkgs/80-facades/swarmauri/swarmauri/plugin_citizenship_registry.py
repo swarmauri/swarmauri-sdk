@@ -565,8 +565,20 @@ class PluginCitizenshipRegistry:
         "swarmauri.measurements.MeanMeasurement": (
             "swarmauri_measurement_mean.MeanMeasurement"
         ),
-        "swarmauri.measurements.MiscMeasurement": (
-            "swarmauri_measurement_misc.MiscMeasurement"
+        "swarmauri.measurements.SumMeasurement": (
+            "swarmauri_measurement_sum.SumMeasurement"
+        ),
+        "swarmauri.measurements.MinimumMeasurement": (
+            "swarmauri_measurement_minimum.MinimumMeasurement"
+        ),
+        "swarmauri.measurements.MaximumMeasurement": (
+            "swarmauri_measurement_maximum.MaximumMeasurement"
+        ),
+        "swarmauri.measurements.MinimumLengthMeasurement": (
+            "swarmauri_measurement_minimumlength.MinimumLengthMeasurement"
+        ),
+        "swarmauri.measurements.MaximumLengthMeasurement": (
+            "swarmauri_measurement_maximumlength.MaximumLengthMeasurement"
         ),
         "swarmauri.measurements.MissingnessMeasurement": (
             "swarmauri_measurement_missingness.MissingnessMeasurement"

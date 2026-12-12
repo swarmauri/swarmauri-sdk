@@ -13,6 +13,18 @@ uv run --package swarmauri_norm_generallp --directory 40-standards/swarmauri_nor
 
 After publication, install the distribution listed below using uv pip install or pip install. Declare it in your own project dependencies.
 
+## Replacing MiscMeasurement
+
+Choose a measurement by the former result key. Call it with a list or pandas Series. Each call returns a scalar and stores it in .value. To rebuild a summary, call each measurement on the same input and assemble the dictionary in the caller. Remove the metric_type argument.
+
+| Former result key | Distribution | Direct import |
+| --- | --- | --- |
+| `sum` | [swarmauri_measurement_sum](../../40-standards/swarmauri_measurement_sum/README.md) | `from swarmauri_measurement_sum import SumMeasurement` |
+| `minimum` | [swarmauri_measurement_minimum](../../40-standards/swarmauri_measurement_minimum/README.md) | `from swarmauri_measurement_minimum import MinimumMeasurement` |
+| `maximum` | [swarmauri_measurement_maximum](../../40-standards/swarmauri_measurement_maximum/README.md) | `from swarmauri_measurement_maximum import MaximumMeasurement` |
+| `min_length` | [swarmauri_measurement_minimumlength](../../40-standards/swarmauri_measurement_minimumlength/README.md) | `from swarmauri_measurement_minimumlength import MinimumLengthMeasurement` |
+| `max_length` | [swarmauri_measurement_maximumlength](../../40-standards/swarmauri_measurement_maximumlength/README.md) | `from swarmauri_measurement_maximumlength import MaximumLengthMeasurement` |
+
 ## Import map
 
 | Former module | Distribution | Direct import |
@@ -75,7 +87,6 @@ After publication, install the distribution listed below using uv pip install or
 | `swarmauri_standard.measurements.DistinctivenessMeasurement` | [swarmauri_measurement_distinctiveness](../../40-standards/swarmauri_measurement_distinctiveness/README.md) | `from swarmauri_measurement_distinctiveness import DistinctivenessMeasurement` |
 | `swarmauri_standard.measurements.FirstImpressionMeasurement` | [swarmauri_measurement_firstimpression](../../40-standards/swarmauri_measurement_firstimpression/README.md) | `from swarmauri_measurement_firstimpression import FirstImpressionMeasurement` |
 | `swarmauri_standard.measurements.MeanMeasurement` | [swarmauri_measurement_mean](../../40-standards/swarmauri_measurement_mean/README.md) | `from swarmauri_measurement_mean import MeanMeasurement` |
-| `swarmauri_standard.measurements.MiscMeasurement` | [swarmauri_measurement_misc](../../40-standards/swarmauri_measurement_misc/README.md) | `from swarmauri_measurement_misc import MiscMeasurement` |
 | `swarmauri_standard.measurements.MissingnessMeasurement` | [swarmauri_measurement_missingness](../../40-standards/swarmauri_measurement_missingness/README.md) | `from swarmauri_measurement_missingness import MissingnessMeasurement` |
 | `swarmauri_standard.measurements.PatternMatchingMeasurement` | [swarmauri_measurement_patternmatching](../../40-standards/swarmauri_measurement_patternmatching/README.md) | `from swarmauri_measurement_patternmatching import PatternMatchingMeasurement` |
 | `swarmauri_standard.measurements.RatioOfSumsMeasurement` | [swarmauri_measurement_ratioofsums](../../40-standards/swarmauri_measurement_ratioofsums/README.md) | `from swarmauri_measurement_ratioofsums import RatioOfSumsMeasurement` |
