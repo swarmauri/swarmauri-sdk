@@ -11,20 +11,11 @@ from unittest.mock import patch
 import pytest
 
 
-@pytest.fixture(autouse=True)
-def _prime_subprocess_tool_cache():
-    """Keep the deprecation warning from leaking across unrelated tests."""
-    module = importlib.import_module("swarmauri_standard.tools.subprocessTool")
-    if "SubprocessTool" not in module.__dict__:
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore", DeprecationWarning)
-            _ = module.SubprocessTool
-    yield module
-
-
 def _legacy_tool():
     module = importlib.import_module("swarmauri_standard.tools.SubprocessTool")
-    return module.SubprocessTool()
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", DeprecationWarning)
+        return module.SubprocessTool()
 
 
 def _echo_command():
@@ -49,7 +40,11 @@ def test_module_import_is_lazy() -> None:
 @pytest.mark.unit
 def test_first_attribute_lookup_warns_and_caches() -> None:
     module = importlib.import_module("swarmauri_standard.tools.subprocessTool")
-    module.__dict__.pop("SubprocessTool", None)
+    spec = importlib.util.spec_from_file_location(
+        "swarmauri_standard.tools._legacy_probe", module.__file__
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
 
     with pytest.warns(
         DeprecationWarning,
