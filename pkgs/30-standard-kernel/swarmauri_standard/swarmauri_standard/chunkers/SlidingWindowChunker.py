@@ -1,5 +1,7 @@
 from typing import List, Literal
 
+from pydantic import Field
+
 from swarmauri_base.chunkers.ChunkerBase import ChunkerBase
 from swarmauri_base.ComponentBase import ComponentBase
 
@@ -11,8 +13,8 @@ class SlidingWindowChunker(ChunkerBase):
     to break the text into chunks.
     """
 
-    window_size: int = 256
-    step_size: int = 256
+    window_size: int = Field(default=256, gt=0, strict=True)
+    step_size: int = Field(default=256, gt=0, strict=True)
     overlap: bool = False
     type: Literal["SlidingWindowChunker"] = "SlidingWindowChunker"
 
@@ -21,8 +23,8 @@ class SlidingWindowChunker(ChunkerBase):
         Splits the input text into chunks based on the sliding window
         technique.
 
-        Both ``window_size`` and ``step_size`` are counted in
-        whitespace-separated words. When ``overlap`` is True, consecutive
+        Both ``window_size`` and ``step_size`` must be positive integers
+        counting whitespace-separated words. When ``overlap`` is True, consecutive
         windows advance by ``step_size`` words; otherwise each window
         advances by ``window_size`` words so consecutive chunks do not
         overlap. Only full windows are emitted: a trailing partial window
