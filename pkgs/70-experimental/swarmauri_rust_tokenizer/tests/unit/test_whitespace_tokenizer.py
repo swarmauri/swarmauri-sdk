@@ -1,6 +1,6 @@
 import logging
 import pytest
-from fasttokenizer import whitespace_tokenizer
+from swarmauri_rust_tokenizer import whitespace_tokenizer
 
 # Setting up logging
 logging.basicConfig(level=logging.DEBUG)
