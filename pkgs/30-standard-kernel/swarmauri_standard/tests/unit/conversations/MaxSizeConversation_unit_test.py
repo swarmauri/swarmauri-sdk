@@ -1,8 +1,13 @@
 import pytest
 from swarmauri_base.ComponentBase import ResourceTypes
+from swarmauri_base.conversations.ConversationBase import ConversationBase
 
+from swarmauri_standard.conversations.Conversation import Conversation
 from swarmauri_standard.conversations.MaxSizeConversation import (
     MaxSizeConversation,
+)
+from swarmauri_standard.conversations.SessionCacheConversation import (
+    SessionCacheConversation,
 )
 from swarmauri_standard.messages.AgentMessage import AgentMessage
 from swarmauri_standard.messages.HumanMessage import HumanMessage
@@ -130,3 +135,75 @@ def test_add_messages():
     assert conv.history[1].content == "agent1"
     assert conv.history[2].content == "human2"
     assert conv.history[3].content == "agent2"
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    ("conversation_class", "expected"),
+    [
+        (MaxSizeConversation, ["human2", "agent2"]),
+        (Conversation, ["human1", "agent1", "human2", "agent2"]),
+    ],
+)
+def test_batch_insertion_matches_sequential_history(
+    conversation_class: type[ConversationBase], expected: list[str]
+) -> None:
+    batch = conversation_class()
+    sequential = conversation_class()
+    messages = [
+        HumanMessage(content="human1"),
+        AgentMessage(content="agent1"),
+        HumanMessage(content="human2"),
+        AgentMessage(content="agent2"),
+    ]
+
+    batch.add_messages(messages)
+    for message in messages:
+        sequential.add_message(message)
+
+    assert [message.content for message in batch.history] == expected
+    assert batch.history == sequential.history
+
+
+@pytest.mark.unit
+def test_batch_insertion_preserves_messages_before_validation_error() -> None:
+    batch = SessionCacheConversation(max_size=10)
+    sequential = SessionCacheConversation(max_size=10)
+    messages = [
+        HumanMessage(content="human1"),
+        AgentMessage(content="agent1"),
+        HumanMessage(content="human2"),
+        HumanMessage(content="invalid"),
+        AgentMessage(content="not reached"),
+    ]
+
+    with pytest.raises(
+        ValueError, match="Cannot have two repeating HumanMessages"
+    ):
+        batch.add_messages(messages)
+    with pytest.raises(
+        ValueError, match="Cannot have two repeating HumanMessages"
+    ):
+        for message in messages:
+            sequential.add_message(message)
+
+    assert batch.history == messages[:3]
+    assert batch.history == sequential.history
+    assert batch.get_last() == messages[2]
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "conversation_class",
+    [Conversation, MaxSizeConversation, SessionCacheConversation],
+)
+def test_empty_batch_preserves_history(
+    conversation_class: type[ConversationBase],
+) -> None:
+    conversation = conversation_class()
+    message = HumanMessage(content="existing")
+    conversation.add_message(message)
+
+    conversation.add_messages([])
+
+    assert conversation.history == [message]

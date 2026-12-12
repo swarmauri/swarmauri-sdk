@@ -56,9 +56,18 @@ class ConversationBase(IConversation, ComponentBase):
         if self.messages and message in self.messages:
             self.messages.remove(message)
 
-    def add_messages(self, messages: list[SubclassUnion[MessageBase]]):
+    def add_messages(self, messages: list[SubclassUnion[MessageBase]]) -> None:
+        """Add messages in order using the conversation's single-message rules.
+
+        Subclass validation and history limits apply to each insertion. If an
+        insertion raises, earlier insertions are retained and later messages
+        are not processed.
+
+        Args:
+            messages: Messages to add in their supplied order.
+        """
         for message in messages:
-            self.messages.append(message)
+            self.add_message(message)
 
     def get_last(self) -> Union[SubclassUnion[MessageBase], None]:
         if self.messages:
