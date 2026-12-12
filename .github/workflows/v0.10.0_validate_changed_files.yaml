@@ -112,7 +112,7 @@ jobs:
     runs-on: >-
       ${{ needs.runner-policy.outputs.trusted == 'true' &&
         fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
-    timeout-minutes: 5
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       max-parallel: 10
@@ -120,6 +120,8 @@ jobs:
         package_tests: ${{ fromJSON(needs.detect-changed-files.outputs.matrix) }}
 
     env: &package-test-env
+      # Keep one matrix job per package so both 256-entry matrices remain usable.
+      PYTHON_VERSIONS: "3.11 3.12 3.13 3.14 3.15"
       UNIQUE_VENV_PATH: "${{ github.workspace }}/.venv_core_${{ github.run_id }}"
       # Meson editable installs refer to the temporary isolated build tools.
       UV_NO_EDITABLE: ${{ (startsWith(matrix.package_tests.package_path, '70-experimental/RapidSimilarity/') || matrix.package_tests.package_path == '70-experimental/swarmauri_crypto_sodium') && 'true' || 'false' }}
@@ -191,7 +193,6 @@ jobs:
           echo "Running pytest in pkgs/$PKG_PATH"
           cd pkgs
           PACKAGE_NAME=$(python -c "import toml, pathlib, sys; print(toml.load(pathlib.Path('$PKG_PATH')/'pyproject.toml')['project']['name'])")
-          export PKG_PATH PACKAGE_NAME
           case "$PKG_PATH" in
             50-community/swarmauri_parser_textblob)
               corpora=(punkt_tab averaged_perceptron_tagger_eng brown wordnet)
@@ -224,38 +225,25 @@ jobs:
           )
           PY
           fi
-          set +e
-          uv run --directory "$PKG_PATH" --package "$PACKAGE_NAME" --isolated --active pytest -vvv | tee pytest.log
-          STATUS=${PIPESTATUS[0]}
-          set -e
-          python - <<'PY'
-          import os, re, pathlib
-          pkg_name = os.environ.get("PACKAGE_NAME", "unknown")
-          pkg_path = os.environ.get("PKG_PATH", "")
-          log = pathlib.Path('pytest.log').read_text().splitlines()[-1]
-          patterns = {
-              'passed': r'(\d+) passed',
-              'failed': r'(\d+) failed',
-              'xfailed': r'(\d+) xfailed',
-              'xpassed': r'(\d+) xpassed',
-              'skipped': r'(\d+) skipped',
-              'warnings': r'(\d+) warnings?',
-              'errors': r'(\d+) errors?'
-          }
-          counts = {k: 0 for k in patterns}
-          for key, pat in patterns.items():
-              m = re.search(pat, log)
-              if m:
-                  counts[key] = int(m.group(1))
-          summary = " ".join(f"{k}={v}" for k, v in counts.items())
-          print(f"::notice title=pytest summary ({pkg_name})::pkg_path={pkg_path} {summary}")
-          PY
-          if [[ "$STATUS" == 5 && ! -d "$PKG_PATH/tests" ]] &&
-             [[ -z "$(find "$PKG_PATH" -type f \( -name 'test_*.py' -o -name '*_test.py' \) -print -quit)" ]]; then
-            echo "::notice::No pytest files in $PKG_PATH. Build and lint passed."
-            exit 0
-          fi
-          exit "$STATUS"
+          result=0
+          for version in $PYTHON_VERSIONS; do
+            echo "::group::$PACKAGE_NAME on Python $version"
+            status=0
+            uv run --directory "$PKG_PATH" --package "$PACKAGE_NAME" \
+              --isolated --python "$version" python -m pytest -vvv \
+              | tee "$RUNNER_TEMP/pytest-$version.log" || status=$?
+            echo "::endgroup::"
+            summary=$(tail -n 1 "$RUNNER_TEMP/pytest-$version.log")
+            echo "::notice title=pytest summary ($PACKAGE_NAME, Python $version)::$summary"
+            if [[ "$status" == 5 && ! -d "$PKG_PATH/tests" ]] &&
+               [[ -z "$(find "$PKG_PATH" -type f \( -name 'test_*.py' -o -name '*_test.py' \) -print -quit)" ]]; then
+              echo "::notice::No pytest files in $PKG_PATH for Python $version."
+            elif [[ "$status" != 0 ]]; then
+              echo "::error::$PACKAGE_NAME failed on Python $version (exit $status)"
+              result=$status
+            fi
+          done
+          exit "$result"
 
   run-tests-overflow:
     needs: [runner-policy, detect-changed-files]
@@ -263,7 +251,7 @@ jobs:
     runs-on: >-
       ${{ needs.runner-policy.outputs.trusted == 'true' &&
         fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
-    timeout-minutes: 5
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:

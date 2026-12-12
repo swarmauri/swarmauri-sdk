@@ -133,7 +133,10 @@ def main():
         )
         installed = json.loads(probe)
         assert installed["version"] == package["version"]
-        for supported in ("3.10", "3.11", "3.12", "3.13", "3.14"):
+        # Published artifacts belong to the original release campaign.
+        versions = range(10, 15) if args.published else range(11, 16)
+        for minor in versions:
+            supported = f"3.{minor}"
             assert SpecifierSet(installed["requires_python"]).contains(supported + ".0")
             assert (
                 f"Programming Language :: Python :: {supported}"

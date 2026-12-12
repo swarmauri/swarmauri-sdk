@@ -1,6 +1,6 @@
 # /// script
-# requires-python = ">=3.10"
-# dependencies = ["packaging>=24.2", "tomli>=2; python_version < '3.11'"]
+# requires-python = ">=3.11"
+# dependencies = ["packaging>=24.2"]
 # ///
 """Run isolated, resumable package checks across Python versions using uv."""
 
@@ -20,15 +20,11 @@ import subprocess
 import sys
 import time
 import threading
+import tomllib
 import xml.etree.ElementTree as ET
 import zipfile
 from packaging.requirements import Requirement
 from packaging.markers import default_environment
-
-try:
-    import tomllib
-except ImportError:
-    import tomli as tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 WHEEL_LOCKS: dict[tuple, threading.Lock] = {}
@@ -386,7 +382,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("filter", nargs="?", default="*")
     parser.add_argument(
-        "--python", nargs="+", default=[f"3.{n}" for n in range(10, 15)]
+        "--python", nargs="+", default=[f"3.{n}" for n in range(11, 16)]
     )
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--timeout", type=int, default=600)
@@ -416,7 +412,7 @@ def main():
     )
     args = parser.parse_args()
     if any(not re.fullmatch(r"3\.\d+", version) for version in args.python):
-        parser.error("--python expects version labels such as 3.10 or 3.14")
+        parser.error("--python expects version labels such as 3.11 or 3.15")
     args.output = args.output.resolve()
     args.output.mkdir(parents=True, exist_ok=True)
     context = {

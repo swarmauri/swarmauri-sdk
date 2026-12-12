@@ -4,17 +4,17 @@ version = "0.1.0"
 description = "Pytest plugin for Lean theorem audits and packaged proof sources."
 readme = "README.md"
 license = "Apache-2.0"
-requires-python = ">=3.10,<3.15"
+requires-python = ">=3.11,<3.16"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 keywords = ["swarmauri", "pytest", "lean", "formal verification", "proof packaging"]
 classifiers = [
     "Development Status :: 1 - Planning",
     "Framework :: Pytest",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 dependencies = ["pytest>=8.0"]
 license-files = ["LICENSE", "NOTICE"]

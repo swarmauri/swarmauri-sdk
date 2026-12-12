@@ -7,7 +7,7 @@
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_vectorstore_persistentchromadb/"><img alt="pypi: swarmauri_vectorstore_persistentchromadb" src="https://img.shields.io/pypi/v/swarmauri_vectorstore_persistentchromadb?labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_vectorstore_persistentchromadb/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_vectorstore_persistentchromadb/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_vectorstore_persistentchromadb/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_vectorstore_persistentchromadb/pyproject.toml"><img alt="Layer: community" src="https://img.shields.io/static/v1?label=Layer&amp;message=community&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_vectorstore_persistentchromadb/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_vectorstore_persistentchromadb/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -57,7 +57,7 @@ Choose `swarmauri_vectorstore_persistentchromadb` when your integration needs a 
 
 ### Prerequisites
 
-Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_vectorstore_persistentchromadb/pyproject.toml) declares runtime dependencies including `chromadb`, `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `swarmauri-embedding-doc2vec`. Read the example’s inputs and service requirements before execution.
+Use Python 3.11 through 3.15. On Python 3.15, install the adapter and run a Chroma server separately. Set `CHROMADB_URL` in the example environment to your server's HTTP or HTTPS URL. Python 3.11 through 3.14 also support embedded Chroma.
 
 ### Installation
 
@@ -93,14 +93,18 @@ poetry add swarmauri_vectorstore_persistentchromadb
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_vectorstore_persistentchromadb/docs/readme/quick_start.py).
 
 ```python
-from swarmauri.documents.Document import Document
-from swarmauri.vector_stores.PersistentChromaDBVectorStore import (
+import os
+
+from swarmauri_standard.documents.Document import Document
+from swarmauri_vectorstore_persistentchromadb import (
     PersistentChromaDBVectorStore,
 )
 
 # Initialize the vector store
 vector_store = PersistentChromaDBVectorStore(
-    path="./chromadb_data", collection_name="my_collection", vector_size=100
+    server_url=os.getenv("CHROMADB_URL"),
+    collection_name="my_collection",
+    vector_size=100,
 )
 
 # Connect to the store
@@ -133,14 +137,18 @@ The example demonstrates the documented `swarmauri_vectorstore_persistentchromad
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_vectorstore_persistentchromadb/docs/readme/usage.py).
 
 ```python
-from swarmauri.documents.Document import Document
-from swarmauri.vector_stores.PersistentChromaDBVectorStore import (
+import os
+
+from swarmauri_standard.documents.Document import Document
+from swarmauri_vectorstore_persistentchromadb import (
     PersistentChromaDBVectorStore,
 )
 
 # Initialize the vector store
 vector_store = PersistentChromaDBVectorStore(
-    path="./chromadb_data", collection_name="my_collection", vector_size=100
+    server_url=os.getenv("CHROMADB_URL"),
+    collection_name="my_collection",
+    vector_size=100,
 )
 
 # Connect to the store
@@ -161,7 +169,7 @@ results = vector_store.retrieve(query="document", top_k=2)
 
 ### Configuration
 
-Configure `swarmauri_vectorstore_persistentchromadb` through the APIs in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_vectorstore_persistentchromadb/swarmauri_vectorstore_persistentchromadb/__init__.py); its [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_vectorstore_persistentchromadb/pyproject.toml) describes installation requirements, not an implicit service configuration. No additional package-global configuration contract is inferred from dependencies.
+Pass `server_url` explicitly to connect to Chroma over HTTP or HTTPS. The examples read this value from `CHROMADB_URL`. Omitting it selects the embedded client on Python 3.11 through 3.14. A filesystem path never selects a remote server.
 
 ### Error Handling
 
@@ -223,7 +231,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 ### Compatibility
 
-This source version of `swarmauri_vectorstore_persistentchromadb` declares Python `>=3.10,<3.15`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+Python 3.15 uses `chromadb-client` because embedded Chroma depends on ONNX Runtime, which lacks a CPython 3.15 wheel. Calling `connect()` without a server URL raises `ValueError` on 3.15. The adapter computes Doc2Vec embeddings locally and sends them to the selected collection.
 
 ---
 

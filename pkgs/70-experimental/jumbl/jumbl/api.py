@@ -184,7 +184,7 @@ def round_trip_loads(s: str) -> Config:
 
 def round_trip_load(fp: IO[str]) -> Config:
     """
-    Parse Jumbl content from a file-like object into a Config object, preserving
+    Parse Jumbl from a file-like object into a Config object, preserving
     round-trip data.
 
     :param fp: File-like object to read from.
