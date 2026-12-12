@@ -24,7 +24,7 @@ class SlidingWindowChunker(ChunkerBase):
         technique.
 
         Both ``window_size`` and ``step_size`` must be positive integers
-        counting whitespace-separated words. When ``overlap`` is True, consecutive
+        counting whitespace-separated words. With overlap, consecutive
         windows advance by ``step_size`` words; otherwise each window
         advances by ``window_size`` words so consecutive chunks do not
         overlap. Only full windows are emitted: a trailing partial window

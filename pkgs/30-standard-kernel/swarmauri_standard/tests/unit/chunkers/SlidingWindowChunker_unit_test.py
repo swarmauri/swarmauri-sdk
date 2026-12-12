@@ -20,7 +20,7 @@ def test_ubc_type():
 
 @pytest.mark.unit
 @pytest.mark.parametrize("field", ["window_size", "step_size"])
-@pytest.mark.parametrize("value", [0, -1, 1.5, True])
+@pytest.mark.parametrize("value", [0, -1, 1.5, 1.0, "1", True])
 @pytest.mark.parametrize("overlap", [False, True])
 def test_invalid_size_rejected_at_construction(field, value, overlap):
     with pytest.raises(ValidationError) as error:
