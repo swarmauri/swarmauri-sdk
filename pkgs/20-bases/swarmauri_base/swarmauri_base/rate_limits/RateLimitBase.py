@@ -36,8 +36,16 @@ class RateLimitBase(IRateLimit, ComponentBase):
     def allow(self, tokens: int = 1) -> bool:
         """
         Attempt to consume tokens and return whether the request is allowed.
+
+        Negative token counts are invalid and raise ``ValueError`` before the
+        balance is changed. Requesting zero tokens is a no-op that neither
+        consumes nor credits tokens and always returns ``True``.
         """
+        if tokens < 0:
+            raise ValueError("tokens must be a non-negative integer")
         self.refill()
+        if tokens == 0:
+            return True
         if self._tokens >= tokens:
             self._tokens -= tokens
             return True
