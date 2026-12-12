@@ -1,4 +1,5 @@
 import time
+from unittest.mock import patch
 
 import pytest
 from swarmauri_base.ComponentBase import ResourceTypes
@@ -87,3 +88,20 @@ def test_zero_tokens_does_not_consume_or_credit():
     assert bucket.available_tokens() == 0
     assert bucket.allow(0)
     assert bucket.available_tokens() == 0
+
+
+@pytest.mark.unit
+def test_zero_and_negative_requests_leave_refill_pending(monkeypatch):
+    bucket = TokenBucketRateLimit(capacity=2, refill_rate=1)
+    now = time.time()
+    monkeypatch.setattr(time, "time", lambda: now)
+    assert bucket.allow(2)
+    now += 1
+    with patch.object(TokenBucketRateLimit, "refill", autospec=True) as refill:
+        assert bucket.allow(0)
+        with pytest.raises(ValueError, match="non-negative"):
+            bucket.allow(-1)
+        refill.assert_not_called()
+    assert bucket.available_tokens() == 1
+    assert bucket.allow(1)
+    assert not bucket.allow(1)

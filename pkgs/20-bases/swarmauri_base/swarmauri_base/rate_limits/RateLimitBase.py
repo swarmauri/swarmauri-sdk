@@ -43,9 +43,9 @@ class RateLimitBase(IRateLimit, ComponentBase):
         """
         if tokens < 0:
             raise ValueError("tokens must be a non-negative integer")
-        self.refill()
         if tokens == 0:
             return True
+        self.refill()
         if self._tokens >= tokens:
             self._tokens -= tokens
             return True
