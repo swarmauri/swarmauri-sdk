@@ -4692,6 +4692,21 @@ maturity = "community"
 workspace = true
 
 [[packages]]
+id = "swarmauri-storage-floo"
+name = "swarmauri_storage_floo"
+path = "pkgs/50-community/swarmauri_storage_floo"
+ecosystem = "pypi"
+layer = "50-community"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-storage-s3"]
+[packages.metadata.swarmauri]
+family = "storage"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
 id = "swarmauri-tests-griffe"
 name = "swarmauri_tests_griffe"
 path = "pkgs/50-community/swarmauri_tests_griffe"
