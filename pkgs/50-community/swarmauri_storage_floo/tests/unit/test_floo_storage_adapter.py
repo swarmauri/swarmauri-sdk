@@ -1,4 +1,5 @@
 import io
+import runpy
 from pathlib import Path
 
 try:
@@ -151,3 +152,20 @@ def test_storage_entry_points_declared():
         ]
         == "swarmauri_storage_floo.floo_storage_adapter:FlooStorageAdapter"
     )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    ("example", "output"),
+    [
+        ("quick_start", ["floo://demo/"]),
+        ("usage", ["floo://demo/runs/latest/result.json", '{"status":"ok"}']),
+    ],
+)
+def test_readme_examples(example, output, fake_boto3, monkeypatch, capsys):
+    monkeypatch.setenv("STORAGE_BUCKET_FILES", "demo")
+    monkeypatch.setenv("STORAGE_S3_ACCESS_KEY_ID_FILES", "key")
+    monkeypatch.setenv("STORAGE_S3_SECRET_ACCESS_KEY_FILES", "secret")
+    source = Path(__file__).resolve().parents[2] / "docs" / "readme"
+    runpy.run_path(str(source / f"{example}.py"))
+    assert capsys.readouterr().out.splitlines() == output

@@ -74,7 +74,7 @@ class FlooStorageAdapter(S3StorageAdapter):
                 "Floo storage is not configured: missing "
                 + ", ".join(missing)
                 + ". Declare a storage service in floo.app.toml "
-                "([managed.files] with type = \"storage\") and deploy, or "
+                '([managed.files] with type = "storage") and deploy, or '
                 "pass bucket/access_key/secret_key explicitly."
             )
 
