@@ -121,6 +121,8 @@ The example demonstrates the documented `swarmauri_cipher_suite_tls13` source bo
 
 ### Common Workflows
 
+Pass `params={"hybrid_group": "X25519MLKEM768"}` to `normalize` to annotate a record cipher suite with the requested TLS group. The caller must configure and verify group negotiation in the TLS implementation.
+
 <!-- readme-standards:begin example.usage -->
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_cipher_suite_tls13/docs/readme/usage.py).
 

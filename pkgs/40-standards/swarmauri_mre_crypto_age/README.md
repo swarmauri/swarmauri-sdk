@@ -112,6 +112,8 @@ This quick start is explicitly an import smoke check for `swarmauri_mre_crypto_a
 
 ### Common Workflows
 
+For the experimental SDK envelope, set `recipient_alg="X25519MLKEM768-SEAL"` and use `kind="hybrid_x25519_mlkem768"` with an X25519 reference and raw `mlkem_pk`. Opening also requires the ML-KEM seed in `mlkem_sk`. Supply matching associated data in `opts["aad"]` when adding recipients. This format is specific to Swarmauri.
+
 <!-- readme-standards:begin example.usage -->
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_mre_crypto_age/docs/readme/usage.py).
 

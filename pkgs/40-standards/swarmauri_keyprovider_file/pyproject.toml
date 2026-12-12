@@ -21,9 +21,10 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
+    "swarmauri_crypto_mlkem",
     "swarmauri_core",
     "swarmauri_base",
-    "cryptography",
+    "cryptography>=49",
 ]
 keywords = [
     'swarmauri',
@@ -40,6 +41,7 @@ cbor = ["cbor2"]
 jwks = ["jwcrypto"]
 
 [tool.uv.sources]
+swarmauri_crypto_mlkem = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 

@@ -810,6 +810,21 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-crypto-mlkem"
+name = "swarmauri_crypto_mlkem"
+path = "pkgs/40-standards/swarmauri_crypto_mlkem"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "crypto"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-crypto-nacl-pkcs11"
 name = "swarmauri_crypto_nacl_pkcs11"
 path = "pkgs/40-standards/swarmauri_crypto_nacl_pkcs11"
@@ -1279,12 +1294,12 @@ name = "swarmauri_keyprovider_file"
 path = "pkgs/40-standards/swarmauri_keyprovider_file"
 ecosystem = "pypi"
 layer = "40-standards"
-order = 0
-order_reason = "single-capability package by default"
-dependencies = ["swarmauri-base", "swarmauri-core"]
+order = 1
+order_reason = "raised to order 1 because it depends on same-layer package swarmauri_crypto_mlkem at 40.0"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-crypto-mlkem"]
 [packages.metadata.swarmauri]
 family = "keyprovider"
-role = "atomic-concrete"
+role = "composite-concrete"
 maturity = "standard"
 workspace = true
 
@@ -1309,12 +1324,12 @@ name = "swarmauri_keyprovider_local"
 path = "pkgs/40-standards/swarmauri_keyprovider_local"
 ecosystem = "pypi"
 layer = "40-standards"
-order = 0
-order_reason = "single-capability package by default"
-dependencies = ["swarmauri-base", "swarmauri-core"]
+order = 1
+order_reason = "raised to order 1 because it depends on same-layer package swarmauri_crypto_mlkem at 40.0"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-crypto-mlkem"]
 [packages.metadata.swarmauri]
 family = "keyprovider"
-role = "atomic-concrete"
+role = "composite-concrete"
 maturity = "standard"
 workspace = true
 
@@ -3384,8 +3399,8 @@ name = "swarmauri_certs_x509"
 path = "pkgs/40-standards/swarmauri_certs_x509"
 ecosystem = "pypi"
 layer = "40-standards"
-order = 1
-order_reason = "depends on 2 internal concrete packages"
+order = 2
+order_reason = "raised to order 2 because it depends on same-layer package swarmauri_keyprovider_local at 40.1"
 dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-keyprovider-inmemory", "swarmauri-keyprovider-local"]
 [packages.metadata.swarmauri]
 family = "certs"
@@ -3431,8 +3446,8 @@ name = "swarmauri_keyprovider_hierarchical"
 path = "pkgs/40-standards/swarmauri_keyprovider_hierarchical"
 ecosystem = "pypi"
 layer = "40-standards"
-order = 1
-order_reason = "raised to order 1 because it depends on same-layer package swarmauri_keyprovider_local at 40.0"
+order = 2
+order_reason = "raised to order 2 because it depends on same-layer package swarmauri_keyprovider_local at 40.1"
 dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-keyprovider-local"]
 [packages.metadata.swarmauri]
 family = "keyprovider"
@@ -3447,8 +3462,8 @@ name = "swarmauri_keyprovider_remote_jwks"
 path = "pkgs/40-standards/swarmauri_keyprovider_remote_jwks"
 ecosystem = "pypi"
 layer = "40-standards"
-order = 1
-order_reason = "raised to order 1 because it depends on same-layer package swarmauri_keyprovider_local at 40.0"
+order = 2
+order_reason = "raised to order 2 because it depends on same-layer package swarmauri_keyprovider_local at 40.1"
 dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-keyprovider-local"]
 [packages.metadata.swarmauri]
 family = "keyprovider"
@@ -3463,8 +3478,8 @@ name = "swarmauri_keyproviders_mirrored"
 path = "pkgs/40-standards/swarmauri_keyproviders_mirrored"
 ecosystem = "pypi"
 layer = "40-standards"
-order = 1
-order_reason = "raised to order 1 because it depends on same-layer package swarmauri_keyprovider_local at 40.0"
+order = 2
+order_reason = "raised to order 2 because it depends on same-layer package swarmauri_keyprovider_local at 40.1"
 dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-keyprovider-local"]
 [packages.metadata.swarmauri]
 family = "keyproviders"

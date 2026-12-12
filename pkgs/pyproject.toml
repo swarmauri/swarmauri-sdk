@@ -311,6 +311,7 @@ members = [
     "40-standards/swarmauri_crypto_composite",
     "40-standards/swarmauri_crypto_ecdh_es_a128kw",
     "40-standards/swarmauri_crypto_jwe",
+    "40-standards/swarmauri_crypto_mlkem",
     "40-standards/swarmauri_crypto_nacl_pkcs11",
     "40-standards/swarmauri_crypto_paramiko",
     "40-standards/swarmauri_crypto_pgp",
@@ -644,6 +645,7 @@ swarmauri_cipher_suite_yubikey_fips = { workspace = true }
 swarmauri_crypto_composite = { workspace = true }
 swarmauri_crypto_ecdh_es_a128kw = { workspace = true }
 swarmauri_crypto_jwe = { workspace = true }
+swarmauri_crypto_mlkem = { workspace = true }
 swarmauri_crypto_nacl_pkcs11 = { workspace = true }
 swarmauri_crypto_paramiko = { workspace = true }
 swarmauri_crypto_pgp = { workspace = true }
