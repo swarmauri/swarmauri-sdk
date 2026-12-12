@@ -22,7 +22,8 @@ from swarmauri_core.key_providers.types import (
     ExportPolicy,
     KeyUse,
 )
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_core.crypto.types import KeyRef, KeyType
+from swarmauri_crypto_mlkem.hybrid import generate_hybrid, import_hybrid
 
 
 def _b64u(b: bytes) -> str:
@@ -106,6 +107,7 @@ class FileKeyProvider(KeyProviderBase):
                 KeyAlg.AES256_GCM,
                 KeyAlg.ED25519,
                 KeyAlg.X25519,
+                KeyAlg.X25519MLKEM768,
                 KeyAlg.RSA_OAEP_SHA256,
                 KeyAlg.RSA_PSS_SHA256,
                 KeyAlg.ECDSA_P256_SHA256,
@@ -188,7 +190,16 @@ class FileKeyProvider(KeyProviderBase):
             public: Optional[bytes] = None
             material: Optional[bytes] = None
 
-            if spec.klass == KeyClass.symmetric:
+            if spec.alg == KeyAlg.X25519MLKEM768:
+                if spec.klass != KeyClass.asymmetric:
+                    raise ValueError("Hybrid keys must be asymmetric")
+                public, material = generate_hybrid()
+                (vdir / "public.pem").write_bytes(public)
+                if spec.export_policy == ExportPolicy.SECRET_WHEN_ALLOWED:
+                    (vdir / "private.pem").write_bytes(material)
+                else:
+                    material = None
+            elif spec.klass == KeyClass.symmetric:
                 if spec.alg != KeyAlg.AES256_GCM:
                     raise ValueError(f"Unsupported symmetric alg: {spec.alg}")
                 raw = secrets.token_bytes(32)
@@ -236,7 +247,9 @@ class FileKeyProvider(KeyProviderBase):
             return KeyRef(
                 kid=kid,
                 version=version,
-                type="OPAQUE",
+                type=KeyType.X25519_MLKEM768
+                if spec.alg == KeyAlg.X25519MLKEM768
+                else "OPAQUE",
                 uses=spec.uses,
                 export_policy=spec.export_policy,
                 public=public,
@@ -260,7 +273,16 @@ class FileKeyProvider(KeyProviderBase):
             vdir = self._ver_dir(kid, version)
             _ensure_dir(vdir)
 
-            if spec.klass == KeyClass.symmetric:
+            if spec.alg == KeyAlg.X25519MLKEM768:
+                if spec.klass != KeyClass.asymmetric:
+                    raise ValueError("Hybrid keys must be asymmetric")
+                pub_out, mat_out = import_hybrid(material, public)
+                (vdir / "public.pem").write_bytes(pub_out)
+                if spec.export_policy == ExportPolicy.SECRET_WHEN_ALLOWED:
+                    (vdir / "private.pem").write_bytes(mat_out)
+                else:
+                    mat_out = None
+            elif spec.klass == KeyClass.symmetric:
                 if spec.export_policy == ExportPolicy.PUBLIC_ONLY:
                     (vdir / "private.pem").write_text(
                         json.dumps({"kty": "oct", "k": None})
@@ -310,7 +332,9 @@ class FileKeyProvider(KeyProviderBase):
             return KeyRef(
                 kid=kid,
                 version=version,
-                type="OPAQUE",
+                type=KeyType.X25519_MLKEM768
+                if spec.alg == KeyAlg.X25519MLKEM768
+                else "OPAQUE",
                 uses=spec.uses,
                 export_policy=spec.export_policy,
                 public=pub_out,
@@ -347,7 +371,16 @@ class FileKeyProvider(KeyProviderBase):
             material: Optional[bytes] = None
             public: Optional[bytes] = None
 
-            if klass == KeyClass.symmetric:
+            if alg == KeyAlg.X25519MLKEM768:
+                if klass != KeyClass.asymmetric:
+                    raise ValueError("Hybrid keys must be asymmetric")
+                public, material = generate_hybrid()
+                (vdir / "public.pem").write_bytes(public)
+                if export_policy == ExportPolicy.SECRET_WHEN_ALLOWED:
+                    (vdir / "private.pem").write_bytes(material)
+                else:
+                    material = None
+            elif klass == KeyClass.symmetric:
                 raw = secrets.token_bytes(32)
                 if export_policy != ExportPolicy.PUBLIC_ONLY:
                     material = raw
@@ -396,7 +429,9 @@ class FileKeyProvider(KeyProviderBase):
             return KeyRef(
                 kid=kid,
                 version=next_v,
-                type="OPAQUE",
+                type=KeyType.X25519_MLKEM768
+                if alg == KeyAlg.X25519MLKEM768
+                else "OPAQUE",
                 uses=uses,
                 export_policy=export_policy,
                 public=public,
@@ -478,7 +513,9 @@ class FileKeyProvider(KeyProviderBase):
             return KeyRef(
                 kid=kid,
                 version=v,
-                type="OPAQUE",
+                type=KeyType.X25519_MLKEM768
+                if alg == KeyAlg.X25519MLKEM768
+                else "OPAQUE",
                 uses=uses,
                 export_policy=export_policy,
                 public=public,
@@ -515,6 +552,8 @@ class FileKeyProvider(KeyProviderBase):
     ) -> dict:
         ref = await self.get_key(kid, version, include_secret=False)
         alg = KeyAlg(ref.tags["alg"])
+        if alg == KeyAlg.X25519MLKEM768:
+            return {**json.loads(ref.public), "kid": ref.kid}
 
         if alg == KeyAlg.AES256_GCM:
             return {
