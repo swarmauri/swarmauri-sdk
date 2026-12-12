@@ -157,7 +157,7 @@ jobs:
           MEMBER="${{ github.event.inputs.member }}"
           PACKAGE_NAME="${{ needs.package-info.outputs.package_name }}"
           echo "::notice::Running pytest for package: $PACKAGE_NAME"
-          uv run --directory "$MEMBER" --package "$PACKAGE_NAME" --isolated --active pytest -vvv
+          uv run --directory "$MEMBER" --package "$PACKAGE_NAME" --isolated --active --no-editable pytest -vvv
 
       - name: Create patch for changes
         if: always()
@@ -287,7 +287,15 @@ jobs:
           echo "::notice::Building: $PACKAGE_NAME ($MEMBER)"
           uv build --directory "$MEMBER" --package "$PACKAGE_NAME" -o distout
           mkdir -p "$MEMBER/distout/publish"
-          cp "$MEMBER"/distout/*.whl "$MEMBER"/distout/*.tar.gz "$MEMBER/distout/publish/"
+          cp "$MEMBER"/distout/*.tar.gz "$MEMBER/distout/publish/"
+          for wheel in "$MEMBER"/distout/*.whl; do
+            case "$wheel" in
+              *-linux_*.whl)
+                uvx --with patchelf auditwheel repair "$wheel" -w "$MEMBER/distout/publish/"
+                ;;
+              *) cp "$wheel" "$MEMBER/distout/publish/" ;;
+            esac
+          done
 
       - name: Resolve PyPI authentication mode
         id: pypi_auth
