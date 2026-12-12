@@ -1,3 +1,4 @@
+import json
 import logging
 from typing import Tuple
 
@@ -308,6 +309,31 @@ def test_serialization():
     )
     assert inner_product.type == deserialized.type
     assert inner_product.resource == deserialized.resource
+
+
+@pytest.mark.unit
+def test_weight_matrix_serialization_non_identity():
+    """JSON output uses nested lists; Python-mode dumps keep the array."""
+    # The deprecated json_encoders config must be gone, and the NumPy
+    # conversion must be a JSON-only field serializer on weight_matrix.
+    assert "json_encoders" not in TraceFormWeightedInnerProduct.model_config
+    serializers = (
+        TraceFormWeightedInnerProduct.__pydantic_decorators__.field_serializers
+    )
+    assert any(
+        "weight_matrix" in dec.info.fields and dec.info.when_used == "json"
+        for dec in serializers.values()
+    )
+
+    weight_matrix = np.array([[2.0, 0.5], [0.25, 3.0]])
+    inner_product = TraceFormWeightedInnerProduct(weight_matrix)
+
+    data = json.loads(inner_product.model_dump_json())
+    assert data["weight_matrix"] == [[2.0, 0.5], [0.25, 3.0]]
+
+    python_dump = inner_product.model_dump()
+    assert isinstance(python_dump["weight_matrix"], np.ndarray)
+    assert np.array_equal(python_dump["weight_matrix"], weight_matrix)
 
 
 @pytest.mark.unit
