@@ -128,7 +128,16 @@ def test_legacy_case_spellings_share_the_same_module() -> None:
     upper = importlib.import_module("swarmauri_standard.tools.SubprocessTool")
     lower = importlib.import_module("swarmauri_standard.tools.subprocessTool")
     assert lower is upper
-    assert lower.SubprocessTool is upper.SubprocessTool
+    if "SubprocessTool" in lower.__dict__:
+        assert lower.SubprocessTool is upper.SubprocessTool
+    else:
+        with pytest.warns(
+            DeprecationWarning,
+            match=r"swarmauri_standard\.tools\.SubprocessTool is deprecated; "
+            r"use swarmauri_tool_subprocess for typed execution results\.",
+        ):
+            first = lower.SubprocessTool
+        assert first is upper.SubprocessTool
 
 
 @pytest.mark.unit
