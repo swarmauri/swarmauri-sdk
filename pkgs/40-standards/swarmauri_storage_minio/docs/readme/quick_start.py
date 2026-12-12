@@ -5,7 +5,7 @@ adapter = MinioStorageAdapter(
     endpoint="localhost:9000",
     access_key="minio",
     secret_key="minio123",
-    bucket="peagen",
+    bucket="artifacts",
     secure=False,
     prefix="examples/",
 )

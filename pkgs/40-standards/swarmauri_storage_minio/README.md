@@ -33,7 +33,7 @@
 
 ### Summary
 
-Peagen storage adapter that saves artifacts to a MinIO or any S3-compatible bucket using the official `minio` Python client.
+Storage adapter that saves artifacts to a MinIO or any S3-compatible bucket using the official `minio` Python client.
 
 ### Why This Package
 
@@ -112,7 +112,7 @@ adapter = MinioStorageAdapter(
     endpoint="localhost:9000",
     access_key="minio",
     secret_key="minio123",
-    bucket="peagen",
+    bucket="artifacts",
     secure=False,
     prefix="examples/",
 )
@@ -145,7 +145,7 @@ adapter = MinioStorageAdapter(
     endpoint="localhost:9000",
     access_key="minio",
     secret_key="minio123",
-    bucket="peagen",
+    bucket="artifacts",
     secure=False,
     prefix="examples/",
 )
@@ -169,7 +169,7 @@ The adapter can also be created from a URI. Credentials are loaded from environm
 ```python
 from swarmauri_storage_minio import MinioStorageAdapter
 
-adapter = MinioStorageAdapter.from_uri("minio://localhost:9000/peagen/examples/")
+adapter = MinioStorageAdapter.from_uri("minio://localhost:9000/artifacts/examples/")
 print(adapter.root_uri)
 ```
 
