@@ -21,7 +21,7 @@ class SessionCacheConversation(
 ):
     max_size: int = Field(default=2, gt=1)
     system_context: Optional[SystemMessage] = None
-    session_max_size: int = Field(default=-1)
+    session_max_size: int = Field(default=-1, ge=-1)
     model_config = ConfigDict(extra="forbid", arbitrary_types_allowed=True)
     type: Literal["SessionCacheConversation"] = "SessionCacheConversation"
 
@@ -67,6 +67,19 @@ class SessionCacheConversation(
 
     @property
     def session(self) -> List[IMessage]:
+        """
+        Returns the most recent stored messages, limited by ``session_max_size``.
+
+        Boundary behaviour:
+        - ``-1`` (default) inherits ``max_size`` at construction.
+        - ``0`` returns an empty list; stored history is not cleared.
+        - ``1`` to ``len(history)`` returns that many latest messages in order.
+        - Sizes larger than the history return the full history.
+        - Values below ``-1`` are rejected when the conversation is constructed.
+        """
+        # A size of 0 means an empty session; ``[-0:]`` would return everything.
+        if self.session_max_size == 0:
+            return []
         return self._history[-self.session_max_size :]
 
     @property
