@@ -11,7 +11,7 @@
     <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/README.md">
         <img alt="Repository README hits" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/README.md.svg?label=README%20hits"/></a>
     <a href="https://pypi.org/project/swarmauri/">
-        <img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue" alt="PyPI - Python Version"/></a>
+        <img src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14%20%7C%203.15-blue" alt="PyPI - Python Version"/></a>
     <a href="https://pypi.org/project/swarmauri/">
         <img src="https://img.shields.io/pypi/l/swarmauri" alt="PyPI - License"/></a>
     <a href="https://pypi.org/project/swarmauri/">
@@ -47,7 +47,7 @@ Use the namespace package when composing installed components through stable pub
 - First-party standard components through `swarmauri_standard`.
 - Independently installable community, plugin, experimental, and standards packages.
 - Component families for agents, chains, conversations, documents, embeddings, LLMs, parsers, prompts, schema converters, tools, toolkits, vector stores, signing, crypto, key providers, transports, middleware, storage, XMP, billing, and more.
-- Python 3.10, 3.11, 3.12, 3.13, and 3.14 support.
+- Python 3.11, 3.12, 3.13, 3.14, and 3.15 support.
 
 ### Non-Goals
 
@@ -59,7 +59,7 @@ Application code owns provider selection, credentials, and deployment. The SDK s
 
 ### Prerequisites
 
-Use Python 3.10 through 3.14 for the workflows below. Check each implementation package for its own Python requirements and any provider credentials or services it needs.
+Use Python 3.11 through 3.15 for the workflows below. Check each implementation package for its own Python requirements and any provider credentials or services it needs.
 
 ### Installation
 
@@ -307,7 +307,7 @@ Keep provider secrets in the application’s configuration and review each compo
 
 ### Compatibility
 
-The namespace package documents Python 3.10, 3.11, 3.12, 3.13, and 3.14 support. Consult the individual distribution’s metadata for its Python and dependency constraints.
+The namespace package documents Python 3.11, 3.12, 3.13, 3.14, and 3.15 support. Consult the individual distribution’s metadata for its Python and dependency constraints.
 
 ---
 
@@ -345,7 +345,7 @@ Use the package test suite to verify behavior in a source checkout. Distribution
 
 **When should I install a component package?** Use `swarmauri_standard` for ready-to-use first-party components, or choose a focused community, plugin, or standards package for a specific provider or component kind. [Standard components on PyPI](https://pypi.org/project/swarmauri_standard/)
 
-**Which Python versions can I use?** The documented range for the SDK workflows above is Python 3.10 through 3.14. See [Compatibility](#compatibility) for package-level constraints.
+**Which Python versions can I use?** The documented range for the SDK workflows above is Python 3.11 through 3.15. See [Compatibility](#compatibility) for package-level constraints.
 
 ---
 

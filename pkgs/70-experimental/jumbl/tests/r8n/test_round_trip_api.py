@@ -56,7 +56,7 @@ def test_round_trip_loads():
 
 def test_round_trip_load(tmp_path):
     """
-    Test that round_trip_load() correctly reads a robust Jumbl file into an AST,
+    Test that round_trip_load() reads a robust Jumbl file into an AST,
     and that its round-trip dump produces a Jumbl string that re-parses to the
     expected data.
     """

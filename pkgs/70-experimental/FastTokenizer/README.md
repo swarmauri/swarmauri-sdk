@@ -7,7 +7,7 @@
 <p align="center">
 <a href="https://pypi.org/project/FastTokenizer/"><img alt="pypi: FastTokenizer unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=FastTokenizer%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/FastTokenizer/pyproject.toml"><img alt="Source version: 0.1.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/FastTokenizer/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/FastTokenizer/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/FastTokenizer/pyproject.toml"><img alt="Layer: experimental" src="https://img.shields.io/static/v1?label=Layer&amp;message=experimental&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/FastTokenizer/README.md#lifecycle-and-migration"><img alt="Lifecycle: experimental" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=experimental&amp;labelColor=292421&amp;color=67437E"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/FastTokenizer/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -61,7 +61,7 @@ Choose `FastTokenizer` when your integration needs a fast tokenizer implemented 
 
 Building this package from source also requires Rust and Cargo through its declared Maturin backend. A compatible prebuilt wheel avoids the local Rust compilation step.
 
-Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/FastTokenizer/pyproject.toml) declares runtime dependencies including `regex`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/FastTokenizer/pyproject.toml) declares runtime dependencies including `regex`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -405,20 +405,18 @@ version = "0.1.0"
 description = "A fast tokenizer implemented in Rust"
 readme = "README.md"
 license = { file = "LICENSE" }
-requires-python = ">=3.8"
+requires-python = ">=3.11,<3.16"
 authors = [
     { name = "Your Name", email = "your.email@example.com" }
 ]
 classifiers = [
     "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Programming Language :: Rust"
 ]
 keywords = ["tokenizer", "nlp", "rust", "fast", "text processing"]
@@ -511,7 +509,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 ### Compatibility
 
-This source version of `FastTokenizer` declares Python `>=3.10,<3.15`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+This source version of `FastTokenizer` declares Python `>=3.11,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
 
 ---
 

@@ -1,11 +1,15 @@
-from swarmauri.documents.Document import Document
-from swarmauri.vector_stores.PersistentChromaDBVectorStore import (
+import os
+
+from swarmauri_standard.documents.Document import Document
+from swarmauri_vectorstore_persistentchromadb import (
     PersistentChromaDBVectorStore,
 )
 
 # Initialize the vector store
 vector_store = PersistentChromaDBVectorStore(
-    path="./chromadb_data", collection_name="my_collection", vector_size=100
+    server_url=os.getenv("CHROMADB_URL"),
+    collection_name="my_collection",
+    vector_size=100,
 )
 
 # Connect to the store

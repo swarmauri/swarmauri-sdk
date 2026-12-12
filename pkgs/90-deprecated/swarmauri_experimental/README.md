@@ -6,7 +6,7 @@
     <a href="https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/90-deprecated/swarmauri_experimental/">
         <img alt="Hits" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/90-deprecated/swarmauri_experimental.svg"/></a>
     <a href="https://pypi.org/project/swarmauri_experimental/">
-        <img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14%20%7C%203.15-blue" alt="PyPI - Python Version"/></a>
+        <img src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14%20%7C%203.15-blue" alt="PyPI - Python Version"/></a>
     <a href="https://pypi.org/project/swarmauri_experimental/">
         <img src="https://img.shields.io/pypi/l/swarmauri_experimental" alt="PyPI - License"/></a>
     <a href="https://pypi.org/project/swarmauri_experimental/">
@@ -45,7 +45,7 @@ uv pip install swarmauri_experimental
 pip install swarmauri_experimental
 ```
 
-Python 3.10–3.15 metadata describes the default package. Optional `vision` and
+Python 3.11 through 3.15 metadata describes the default package. Optional `vision` and
 `manifold` extras depend on separately supported backends. TensorFlow currently
 prevents the vision extra from installing on Python 3.14 and 3.15; those optional
 workflows are not certified by the default unit tests.

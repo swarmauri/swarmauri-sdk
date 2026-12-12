@@ -68,7 +68,7 @@ Yes. The adapter includes methods to get cloned voices, clone a voice from a fil
 - Cloned voice management helpers for create, list, and delete operations.
 - A `swarmauri-playht` CLI for positional, piped, file-based, and interactive
   prompts through the stateless `TextToSpeechAgent`.
-- Compatibility with Python 3.10, 3.11, 3.12, 3.13, and 3.14.
+- Compatibility with Python 3.11, 3.12, 3.13, 3.14, and 3.15.
 
 ## Installation
 

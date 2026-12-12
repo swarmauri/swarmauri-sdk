@@ -75,7 +75,7 @@ def test_dumps():
 
 def test_dump(tmp_path):
     """
-    Test that dump() writes a plain Python dictionary to a file in Jumbl format,
+    Test that dump() writes a Python dictionary to a file in Jumbl format,
     and that reading the file returns the expected dictionary.
     """
     file_path = tmp_path / "output.jml"

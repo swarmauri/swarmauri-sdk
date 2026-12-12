@@ -7,7 +7,7 @@
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_tests_lean_proof/"><img alt="pypi: swarmauri_tests_lean_proof unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=swarmauri_tests_lean_proof%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/95-tests/swarmauri_tests_lean_proof/pyproject.toml"><img alt="Source version: 0.1.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/95-tests/swarmauri_tests_lean_proof/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/95-tests/swarmauri_tests_lean_proof/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/95-tests/swarmauri_tests_lean_proof/pyproject.toml"><img alt="Layer: tests" src="https://img.shields.io/static/v1?label=Layer&amp;message=tests&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/95-tests/swarmauri_tests_lean_proof/README.md#lifecycle-and-migration"><img alt="Lifecycle: experimental" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=experimental&amp;labelColor=292421&amp;color=67437E"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/95-tests/swarmauri_tests_lean_proof/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -59,7 +59,7 @@ Runtime numeric behavior is covered by the package's Python tests.
 
 ### Prerequisites
 
-Use Python 3.10 through 3.14. Proof checks use Lake and the proof project's pinned Lean toolchain. Artifact checks use uv.
+Use Python 3.11 through 3.15. Proof checks use Lake and the proof project's pinned Lean toolchain. Artifact checks use uv.
 
 ### Installation
 
@@ -209,7 +209,7 @@ Run Lean projects and package builds from sources you trust. Both tools execute 
 
 ### Compatibility
 
-Version 0.1.0 declares Python 3.10 through 3.14.
+Version 0.1.0 declares Python 3.11 through 3.15.
 
 ---
 
