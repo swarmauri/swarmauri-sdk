@@ -50,3 +50,15 @@ def test_csv_without_rows(data: str) -> None:
 def test_csv_rejects_non_string_input() -> None:
     with pytest.raises(ValueError, match="valid CSV string"):
         CSVParser().parse(b"id,content\n1,hello")
+
+
+@pytest.mark.unit
+def test_empty_and_omitted_ids_preserve_original_metadata() -> None:
+    empty, omitted, supplied = CSVParser().parse(
+        "content,id\nfirst,\nsecond\nthird,abc-123\n"
+    )
+    assert empty.id and omitted.id and empty.id != omitted.id
+    assert supplied.id == "abc-123"
+    assert empty.metadata == {"content": "first", "id": ""}
+    assert omitted.metadata == {"content": "second", "id": None}
+    assert supplied.metadata == {"content": "third", "id": "abc-123"}
