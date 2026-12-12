@@ -30,7 +30,9 @@ class MaxSystemContextConversation(
     )
 
     @field_validator("system_context", mode="before")
-    def set_system_context(cls, value: str | SystemMessage) -> SystemMessage:
+    def set_system_context(
+        cls, value: str | SystemMessage | None
+    ) -> SystemMessage | None:
         if isinstance(value, str):
             return SystemMessage(content=value)
         return value
@@ -53,11 +55,12 @@ class MaxSystemContextConversation(
 
         # If no 'user' message is found, just return the system context.
         if user_start_index == -1:
-            return [self.system_context]
+            return [] if self.system_context is None else [self.system_context]
 
         # Build history from the first 'user' message ensuring alternating
         # roles.
-        res.append(self.system_context)
+        if self.system_context is not None:
+            res.append(self.system_context)
         alternating = True
         count = 0
         for message in self._history[user_start_index:]:
