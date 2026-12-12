@@ -111,6 +111,7 @@ jobs:
     if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && (github.event_name != 'pull_request' || inputs.verify_runner) && needs.detect-changed-files.outputs.matrix != '[]' }}
     runs-on: >-
       ${{ needs.runner-policy.outputs.trusted == 'true' &&
+        matrix.package_tests.package_path != '70-experimental/swarmauri_rust_tokenizer' &&
         fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
     timeout-minutes: 25
     strategy:
@@ -258,6 +259,7 @@ jobs:
     if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && (github.event_name != 'pull_request' || inputs.verify_runner) && needs.detect-changed-files.outputs.overflow_matrix != '[]' }}
     runs-on: >-
       ${{ needs.runner-policy.outputs.trusted == 'true' &&
+        matrix.package_tests.package_path != '70-experimental/swarmauri_rust_tokenizer' &&
         fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
     timeout-minutes: 25
     strategy:

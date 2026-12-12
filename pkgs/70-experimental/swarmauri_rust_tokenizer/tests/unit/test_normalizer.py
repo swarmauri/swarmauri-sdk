@@ -1,6 +1,6 @@
 import pytest
 
-from fasttokenizer import (
+from swarmauri_rust_tokenizer import (
     Normalizer,
     lowercase,
     normalize_unicode,
