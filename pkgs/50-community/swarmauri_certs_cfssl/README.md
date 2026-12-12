@@ -7,7 +7,7 @@
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_certs_cfssl/"><img alt="pypi: swarmauri_certs_cfssl" src="https://img.shields.io/pypi/v/swarmauri_certs_cfssl?labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_certs_cfssl/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_certs_cfssl/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_certs_cfssl/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_certs_cfssl/pyproject.toml"><img alt="Layer: community" src="https://img.shields.io/static/v1?label=Layer&amp;message=community&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_certs_cfssl/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_certs_cfssl/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -51,7 +51,7 @@ Choose `swarmauri_certs_cfssl` when your integration needs cFSSL REST backed Swa
 - Detailed parsing utilities that expose SANs, key usage, EKU, Subject/Authority Key Identifiers, and more.
 - Bearer-token, custom auth-header, and custom-header support for protected CFSSL endpoints.
 - Async connection reuse with explicit `aclose()` cleanup.
-- Python 3.10, 3.11, 3.12, 3.13, and 3.14 support.
+- Python 3.11, 3.12, 3.13, 3.14, and 3.15 support.
 
 ### Non-Goals
 
@@ -63,7 +63,7 @@ Choose `swarmauri_certs_cfssl` when your integration needs cFSSL REST backed Swa
 
 ### Prerequisites
 
-- Python 3.10 or newer.
+- Python 3.11 through 3.15.
 - A reachable CFSSL instance (standalone binary, Kubernetes deployment, or the Cloudflare Docker image).
 - Valid CFSSL signing profile(s) configured for your use case (e.g., `www`, `client`, `code_signing`).
 - If your CFSSL endpoint is protected, API credentials or access tokens for the headers you plan to use.
@@ -197,7 +197,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 ### Compatibility
 
-This source version of `swarmauri_certs_cfssl` declares Python `>=3.10,<3.15`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+This source version of `swarmauri_certs_cfssl` declares Python `>=3.11,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
 
 ---
 

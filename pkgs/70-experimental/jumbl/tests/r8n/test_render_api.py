@@ -10,7 +10,7 @@ def test_render_logical_expression(tmp_path):
 result: int = ~(1 + 2)
     """
 
-    # Render the Jumbl file with an empty context to trigger logical evaluation.
+    # Render with an empty context to trigger logical evaluation.
     rendered_output = render(jml_content)
 
     # The logical expression ~(1 + 2) should evaluate to 3.
