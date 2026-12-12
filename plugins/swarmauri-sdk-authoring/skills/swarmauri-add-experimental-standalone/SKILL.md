@@ -9,7 +9,7 @@ description: Add an experimental standalone Swarmauri package under pkgs/experim
 
 1. Choose `pkgs/70-experimental/<package_name>` and inspect nearby experimental packages before scaffolding.
 2. Create package source, README, `pyproject.toml`, tests, and exports using the closest matching package family.
-3. Add metadata: Planning development status, Python 3.10-3.14 classifiers, Apache-2.0, Jacob Stewart as the author, descriptive summary, and experimental keywords.
+3. Add metadata: Planning development status, Python 3.11 through 3.15 classifiers, Apache-2.0, Jacob Stewart as the author, descriptive summary, and experimental keywords.
 4. Add workspace membership only when the package should be installed and tested with the workspace; leave it out when the surrounding experimental pattern excludes similar packages.
 5. Add entry points only for components intended to be discovered at install time.
 6. Add citizenship registry rows only when the resource is meant to appear through the Swarmauri facade; use third-class for generic `swarmauri.plugins` resources.

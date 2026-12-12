@@ -91,6 +91,11 @@ Pull requests that fail any of the above will not be merged.
 
 Swarmauri follows a plugin-based architecture where components can be added via Python's entry point system. Understanding this system is essential for developing new packages.
 
+#### Python support
+
+Set `requires-python = ">=3.11,<3.16"` in `[project]`. Include a classifier for
+each Python release from 3.11 through 3.15 and document the same range in the README.
+
 #### Package README requirements
 
 Every active Python package, including standalone plugins outside the workspace,
@@ -99,8 +104,7 @@ package, verify both parts in its own `pyproject.toml`.
 
 1. Add `"readme-standards==0.1.6; python_version >= '3.11'"` to the existing
    `dev` list under `[dependency-groups]`. Match the pin in [pkgs/pyproject.toml](pkgs/pyproject.toml).
-   The Python marker applies only to the documentation tool. Keep runtime support
-   for Python 3.10 through 3.14.
+   The Python marker applies only to the documentation tool.
 2. Set `policy = "package-guide-v1"` in `[tool.readme_standards]`. Use the
    [S3 adapter manifest](pkgs/40-standards/swarmauri_storage_s3/pyproject.toml)
    as a complete example. Adapt the package path, layer, brand catalog, license,

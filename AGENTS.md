@@ -29,8 +29,8 @@ avoid using the ``PluginManager`` unless explicitly directed otherwise.
   development-stage classifier, a descriptive summary, detailed keywords, and
   list Jacob Stewart `<jacob@swarmauri.com>` as an author (do not add the
   Swarmauri organization as a separate author entry).
-- Package metadata and documentation must communicate support for Python 3.10
-  through 3.14, and classifiers should be added accordingly.
+- Set `requires-python = ">=3.11,<3.16"` and include a classifier for each
+  Python version from 3.11 through 3.15. Document the same supported range.
 - When working on Tigrbl packages the same rules apply, but swap the branding
   image with the Tigrbl SVG theme.
 - Branding asset locations:
