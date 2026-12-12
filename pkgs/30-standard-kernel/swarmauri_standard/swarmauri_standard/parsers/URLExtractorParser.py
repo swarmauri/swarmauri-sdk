@@ -36,11 +36,13 @@ class URLExtractorParser(ParserBase):
                 "URLExtractorParser expects input data to be of type str."
             )
 
-        # Regular expression for finding URLs
-        url_regex = r"https?://(?:[-\w.]|(?:%[\da-fA-F]{2}))+"
+        # Match the complete URL (scheme, host, port, path, query, fragment),
+        # stopping at whitespace or quoting/bracket characters.
+        url_regex = r"https?://[^\s<>\"']+"
 
-        # Find all matches in the text
-        urls = re.findall(url_regex, data)
+        # Find all matches in the text, dropping trailing sentence punctuation
+        # and closing brackets that have no matching opener in the URL.
+        urls = [self._trim_url(url) for url in re.findall(url_regex, data)]
 
         # Create a document for each extracted URL
         documents = [
@@ -49,3 +51,19 @@ class URLExtractorParser(ParserBase):
         ]
 
         return documents
+
+    @staticmethod
+    def _trim_url(url: str) -> str:
+        """
+        Remove trailing sentence punctuation and unbalanced closing brackets
+        from a matched URL. Balanced brackets (e.g. ``.../Foo_(bar)``) are kept.
+        """
+        openers = {")": "(", "]": "[", "}": "{"}
+        url = url.rstrip(".,;:!?")
+        while url and url[-1] in openers:
+            closer = url[-1]
+            if url.count(closer) > url.count(openers[closer]):
+                url = url[:-1].rstrip(".,;:!?")
+            else:
+                break
+        return url
