@@ -46,7 +46,12 @@ requires = ["poetry-core>=1.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
-dev = ["pytest>=8.0", "ruff>=0.9.9", "swarmauri_standard; python_version >= '3.11'"]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.9.9",
+    "swarmauri_standard; python_version >= '3.11'",
+    "readme-standards==0.1.6; python_version >= '3.11'",
+]
 
 [tool.readme_standards]
 policy = "package-guide-v1"

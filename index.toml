@@ -872,16 +872,16 @@ workspace = true
 [[packages]]
 id = "swarmauri-crypto-rust"
 name = "swarmauri_crypto_rust"
-path = "pkgs/40-standards/swarmauri_crypto_rust"
+path = "pkgs/50-community/swarmauri_crypto_rust"
 ecosystem = "pypi"
-layer = "40-standards"
+layer = "50-community"
 order = 0
 order_reason = "single-capability package by default"
 dependencies = ["swarmauri-base", "swarmauri-core"]
 [packages.metadata.swarmauri]
 family = "crypto"
 role = "atomic-concrete"
-maturity = "standard"
+maturity = "community"
 workspace = true
 
 [[packages]]

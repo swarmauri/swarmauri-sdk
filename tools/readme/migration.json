@@ -1596,7 +1596,7 @@
     },
     {
       "name": "swarmauri_crypto_rust",
-      "manifest": "pkgs/40-standards/swarmauri_crypto_rust/pyproject.toml",
+      "manifest": "pkgs/50-community/swarmauri_crypto_rust/pyproject.toml",
       "before_sha256": "db37555b894997fe5abcb160fe121a9d885d186e2cf4f3204b74ecaf5cd053da",
       "after_sha256": "92ef8a1fbf5e739913a62c4a914d89d477c98eb5c0652f9d1ef45bb65ca88746",
       "example_origin": "existing README Python example"
