@@ -7,7 +7,7 @@ from torch.optim import AdamW
 from transformers import AutoModelForMaskedLM, AutoTokenizer
 
 from swarmauri_base.embeddings.EmbeddingBase import EmbeddingBase
-from swarmauri_standard.vectors.Vector import Vector
+from swarmauri_vector_default import Vector
 from swarmauri_base.ComponentBase import ComponentBase
 
 

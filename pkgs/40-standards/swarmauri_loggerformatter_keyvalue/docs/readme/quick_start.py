@@ -1,0 +1,3 @@
+from swarmauri_loggerformatter_keyvalue import KeyValueFormatter
+
+print(KeyValueFormatter.__name__)

@@ -1,0 +1,3 @@
+from swarmauri_loggerhandler_email import EmailLoggingHandler
+
+print(EmailLoggingHandler.__name__)

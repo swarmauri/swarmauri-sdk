@@ -1,0 +1,5 @@
+from inspect import signature
+
+from swarmauri_vectorstorecomparator_cosine import CosineSimilarityComparator
+
+print(signature(CosineSimilarityComparator))

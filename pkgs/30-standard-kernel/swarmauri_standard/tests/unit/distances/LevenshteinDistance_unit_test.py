@@ -3,7 +3,7 @@ import pytest
 from swarmauri_standard.distances.LevenshteinDistance import (
     LevenshteinDistance,
 )
-from swarmauri_standard.vectors.Vector import Vector
+from swarmauri_vector_default import Vector
 
 
 @pytest.mark.unit

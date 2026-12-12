@@ -24,7 +24,7 @@ from swarmauri_standard.messages.AgentMessage import AgentMessage
 from swarmauri_standard.schema_converters.MistralSchemaConverter import (
     MistralSchemaConverter,
 )
-from swarmauri_standard.utils.retry_decorator import retry_on_status_codes
+from swarmauri_retry_http import retry_on_status_codes
 
 warnings.warn(
     "Importing MistralToolModel from swarmauri.llms is deprecated and will be "

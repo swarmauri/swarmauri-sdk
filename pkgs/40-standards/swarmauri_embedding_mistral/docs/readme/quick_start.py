@@ -1,0 +1,3 @@
+from swarmauri_embedding_mistral import MistralEmbedding
+
+print(MistralEmbedding.__name__)

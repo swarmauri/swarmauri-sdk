@@ -15,7 +15,7 @@ from swarmauri_base.ComponentBase import (
     ResourceTypes,
     SubclassUnion,
 )
-from swarmauri_base.prompts.PromptMatrixBaseBase import PromptMatrixBase
+from swarmauri_base.prompts.PromptMatrixBase import PromptMatrixBase
 
 
 @ComponentBase.register_model()

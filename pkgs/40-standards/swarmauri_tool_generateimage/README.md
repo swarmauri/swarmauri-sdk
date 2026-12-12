@@ -107,7 +107,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 ```python
 import os
 
-from swarmauri_standard.image_gens.DeepInfraImgGenModel import (
+from swarmauri_imagegen_deepinfra import (
     DeepInfraImgGenModel,
 )
 from swarmauri_storage_file import FileStorageAdapter

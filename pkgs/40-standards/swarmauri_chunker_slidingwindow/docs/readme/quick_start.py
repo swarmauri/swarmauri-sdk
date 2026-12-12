@@ -1,0 +1,3 @@
+from swarmauri_chunker_slidingwindow import SlidingWindowChunker
+
+print(SlidingWindowChunker.__name__)

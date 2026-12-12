@@ -11,7 +11,7 @@ from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
     VectorStoreRetrieveMixin,
 )
 from swarmauri_base.vectors.VectorBase import VectorBase
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 
 from .BM25FScorer import BM25FScorer
 

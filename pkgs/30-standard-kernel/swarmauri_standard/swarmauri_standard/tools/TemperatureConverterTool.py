@@ -49,36 +49,26 @@ class TemperatureConverterTool(ToolBase):
 
     def __call__(
         self, from_unit: str, to_unit: str, value: float
-    ) -> Dict[str, str]:
-        result = None
-        try:
-            if from_unit == to_unit:
-                return {f"temperature_in_{to_unit}": str(value)}
+    ) -> Dict[str, str] | str:
+        supported_units = ("celsius", "fahrenheit", "kelvin")
+        if from_unit not in supported_units or to_unit not in supported_units:
+            return "Error: Unknown temperature unit."
 
-            if from_unit == "celsius":
-                if to_unit == "fahrenheit":
-                    result = (value * 9 / 5) + 32
-                elif to_unit == "kelvin":
-                    result = value + 273.15
-                else:
-                    return "Error: Unknown temperature unit."
-            elif from_unit == "fahrenheit":
-                if to_unit == "celsius":
-                    result = (value - 32) * 5 / 9
-                elif to_unit == "kelvin":
-                    result = (value - 32) * 5 / 9 + 273.15
-                else:
-                    return "Error: Unknown temperature unit."
-            elif from_unit == "kelvin":
-                if to_unit == "celsius":
-                    result = value - 273.15
-                elif to_unit == "fahrenheit":
-                    result = (value - 273.15) * 9 / 5 + 32
-                else:
-                    return "Error: Unknown temperature unit."
-            else:
-                return "Error: Unknown temperature unit."
+        if from_unit == to_unit:
+            return {f"temperature_in_{to_unit}": str(value)}
 
-            return {f"temperature_in_{to_unit}": str(result)}
-        except Exception as e:
-            raise f"An error occurred: {e!s}"
+        pair = (from_unit, to_unit)
+        if pair == ("celsius", "fahrenheit"):
+            result = (value * 9 / 5) + 32
+        elif pair == ("celsius", "kelvin"):
+            result = value + 273.15
+        elif pair == ("fahrenheit", "celsius"):
+            result = (value - 32) * 5 / 9
+        elif pair == ("fahrenheit", "kelvin"):
+            result = (value - 32) * 5 / 9 + 273.15
+        elif pair == ("kelvin", "celsius"):
+            result = value - 273.15
+        else:
+            result = (value - 273.15) * 9 / 5 + 32
+
+        return {f"temperature_in_{to_unit}": str(result)}

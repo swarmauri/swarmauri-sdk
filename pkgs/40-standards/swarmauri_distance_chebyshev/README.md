@@ -275,10 +275,10 @@ Changes to `swarmauri_distance_chebyshev` follow the maintainer review process o
 ### Lifecycle and Migration
 
 - Preferred package: [swarmauri_standard](https://pypi.org/project/swarmauri_standard/)
-- Preferred import: `swarmauri_standard.metrics.SupremumMetric.SupremumMetric`
+- Preferred import: `swarmauri_metric_supremum.SupremumMetric.SupremumMetric`
 
 ```python
-from swarmauri_standard.metrics.SupremumMetric import SupremumMetric
+from swarmauri_metric_supremum import SupremumMetric
 
 metric = SupremumMetric()
 distance = metric.distance([0.0, 1.0], [2.0, 3.0])

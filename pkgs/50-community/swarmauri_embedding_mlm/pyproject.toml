@@ -26,6 +26,8 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
+    "swarmauri_vector_default>=0.1.0,<0.2",
+
     "swarmauri_core",
     "swarmauri_base",
     "swarmauri_standard",
@@ -52,6 +54,7 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_vector_default = { workspace = true }
 torch = { index = "pytorch-cpu", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }
 swarmauri_tests_pylicense = { workspace = true }
 swarmauri_core = { workspace = true }

@@ -1,0 +1,3 @@
+from swarmauri_innerproduct_hermitian import HermitianInnerProduct
+
+print(HermitianInnerProduct.__name__)

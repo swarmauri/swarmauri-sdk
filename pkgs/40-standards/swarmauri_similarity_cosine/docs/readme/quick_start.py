@@ -1,0 +1,3 @@
+from swarmauri_similarity_cosine import CosineSimilarity
+
+print(CosineSimilarity.__name__)

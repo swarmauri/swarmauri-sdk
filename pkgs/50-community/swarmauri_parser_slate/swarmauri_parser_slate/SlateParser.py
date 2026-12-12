@@ -1,7 +1,7 @@
 from typing import List, Literal
 
 import slate3k as slate
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 from swarmauri_base.parsers.ParserBase import ParserBase
 from swarmauri_base.ComponentBase import ComponentBase
 

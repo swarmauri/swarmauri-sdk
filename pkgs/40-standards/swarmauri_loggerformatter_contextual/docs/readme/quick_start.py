@@ -1,0 +1,3 @@
+from swarmauri_loggerformatter_contextual import ContextualFormatter
+
+print(ContextualFormatter.__name__)

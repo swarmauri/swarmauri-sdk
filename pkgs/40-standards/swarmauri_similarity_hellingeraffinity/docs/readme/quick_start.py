@@ -1,0 +1,3 @@
+from swarmauri_similarity_hellingeraffinity import HellingerAffinitySimilarity
+
+print(HellingerAffinitySimilarity.__name__)

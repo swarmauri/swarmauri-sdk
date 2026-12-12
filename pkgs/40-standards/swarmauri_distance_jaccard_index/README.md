@@ -275,10 +275,10 @@ Changes to `swarmauri_distance_jaccard_index` follow the maintainer review proce
 ### Lifecycle and Migration
 
 - Preferred package: [swarmauri_standard](https://pypi.org/project/swarmauri_standard/)
-- Preferred import: `swarmauri_standard.similarities.JaccardIndexSimilarity.JaccardIndexSimilarity`
+- Preferred import: `swarmauri_similarity_jaccardindex.JaccardIndexSimilarity.JaccardIndexSimilarity`
 
 ```python
-from swarmauri_standard.similarities.JaccardIndexSimilarity import (
+from swarmauri_similarity_jaccardindex import (
     JaccardIndexSimilarity,
 )
 

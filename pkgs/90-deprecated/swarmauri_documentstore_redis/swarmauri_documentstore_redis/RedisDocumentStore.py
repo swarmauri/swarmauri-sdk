@@ -1,6 +1,6 @@
 from typing import List, Optional
 from swarmauri_base.document_stores.DocumentStoreBase import DocumentStoreBase
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 import redis
 import json
 

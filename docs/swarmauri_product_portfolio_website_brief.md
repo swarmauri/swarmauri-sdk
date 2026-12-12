@@ -757,7 +757,7 @@ uv add swarmauri_storage_s3
 ### Direct Standard Component
 
 ```python
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 
 doc = Document(content="Composable intelligence infrastructure")
 payload = doc.model_dump_json()

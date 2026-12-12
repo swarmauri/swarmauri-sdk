@@ -1,6 +1,6 @@
 from typing import List, Any, Literal
 from gensim.models.doc2vec import Doc2Vec, TaggedDocument
-from swarmauri_standard.vectors.Vector import Vector
+from swarmauri_vector_default import Vector
 from swarmauri_base.embeddings.EmbeddingBase import EmbeddingBase
 from swarmauri_base.ComponentBase import ComponentBase
 

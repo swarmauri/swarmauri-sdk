@@ -1,0 +1,3 @@
+from swarmauri_parser_openapispec import OpenAPISpecParser
+
+print(OpenAPISpecParser.__name__)
