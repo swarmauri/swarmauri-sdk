@@ -11,7 +11,7 @@ from swarmauri.chunkers.MdSnippetChunker import MdSnippetChunker
 from swarmauri_base.vector_stores.VectorStoreComparator import (
     MetricVectorStoreComparator,
 )
-from swarmauri_standard.metrics.EuclideanMetric import EuclideanMetric
+from swarmauri_metric_euclidean import EuclideanMetric
 
 from swarmauri.messages.HumanMessage import HumanMessage
 from swarmauri.conversations.MaxSystemContextConversation import (

@@ -19,6 +19,8 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
+    "swarmauri_vector_default>=0.1.0,<0.2",
+
     "scipy>=1.10,<2",
     "swarmauri_core>=0.11.0.dev5,<0.12",
     "swarmauri_base>=0.11.0.dev5,<0.12",
@@ -34,6 +36,8 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_metric_lp = { workspace = true }
+swarmauri_vector_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_standard = { workspace = true }
@@ -117,6 +121,8 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "swarmauri_metric_lp>=0.1.0,<0.2",
+
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "pytest-xdist>=3.6.1",

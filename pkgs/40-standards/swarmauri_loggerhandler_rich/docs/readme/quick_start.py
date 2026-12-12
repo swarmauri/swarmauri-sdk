@@ -1,0 +1,3 @@
+from swarmauri_loggerhandler_rich import RichLoggingHandler
+
+print(RichLoggingHandler.__name__)

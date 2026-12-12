@@ -1,7 +1,7 @@
 import json as _json
 from os import PathLike
 
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 
 
 def load_documents_from_json_file(

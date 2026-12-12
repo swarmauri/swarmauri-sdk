@@ -1,7 +1,7 @@
 [project]
 name = "swarmauri_standard"
 version = "0.11.0"
-description = "First-party Swarmauri standard components for agents, tools, parsers, vectors, model adapters, and composable intelligence workflows."
+description = "First-party Swarmauri kernel for agents, conversations, tools, model adapters and tracing."
 keywords = [
     "swarmauri",
     "standard-components",
@@ -9,8 +9,6 @@ keywords = [
     "agents",
     "tools",
     "toolkits",
-    "parsers",
-    "vector-stores",
     "llms",
     "embeddings",
     "schema-converters",
@@ -49,16 +47,17 @@ classifiers = [
 ]
 requires-python = ">=3.11,<3.16"
 dependencies = [
+    "swarmauri_document_default>=0.1.0,<0.2",
+    "swarmauri_retry_http>=0.1.0,<0.2",
+    "swarmauri_vector_default>=0.1.0,<0.2",
+
 "toml>=0.10.2",
 "pydantic>=2.9.2",
 "h11>=0.16.0",
 "httpx>=0.27,<0.29",
 "numpy",
-"pandas",
-"joblib>=1.4.0",
 "pillow>=13.0.0",
 "aiofiles",
-"rich",
 "typing_extensions",
 "swarmauri_core>=0.11.0,<0.12",
 "swarmauri_base>=0.11.0,<0.12",
@@ -67,6 +66,11 @@ license-files = ["LICENSE", "NOTICE"]
 
 
 [tool.uv.sources]
+swarmauri_document_default = { workspace = true }
+swarmauri_parser_htmltagstrip = { workspace = true }
+swarmauri_retry_http = { workspace = true }
+swarmauri_vector_default = { workspace = true }
+swarmauri_vectorstore_local_tfidf = { workspace = true }
 swarmauri_agent_texttospeech = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
@@ -122,6 +126,9 @@ label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
 dev = [
+    "swarmauri_parser_htmltagstrip>=0.1.0,<0.2",
+    "swarmauri_vectorstore_local_tfidf>=0.1.0,<0.2",
+
 'swarmauri_agent_texttospeech; python_version < "3.13"',
 "flake8>=7.0",
 "pytest>=8.0",

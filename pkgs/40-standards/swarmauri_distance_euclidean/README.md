@@ -275,11 +275,11 @@ Changes to `swarmauri_distance_euclidean` follow the maintainer review process o
 ### Lifecycle and Migration
 
 - Preferred package: [swarmauri_standard](https://pypi.org/project/swarmauri_standard/)
-- Preferred import: `swarmauri_standard.metrics.EuclideanMetric.EuclideanMetric`
+- Preferred import: `swarmauri_metric_euclidean.EuclideanMetric.EuclideanMetric`
 - Vector-store replacement: `swarmauri_base.vector_stores.VectorStoreComparator.MetricVectorStoreComparator`
 
 ```python
-from swarmauri_standard.metrics.EuclideanMetric import EuclideanMetric
+from swarmauri_metric_euclidean import EuclideanMetric
 
 metric = EuclideanMetric()
 distance = metric.distance([0.0, 0.0], [1.0, 1.0])

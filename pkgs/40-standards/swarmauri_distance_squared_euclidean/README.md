@@ -275,12 +275,12 @@ Changes to `swarmauri_distance_squared_euclidean` follow the maintainer review p
 ### Lifecycle and Migration
 
 - Preferred package: [swarmauri_standard](https://pypi.org/project/swarmauri_standard/)
-- Metric-oriented replacement: `swarmauri_standard.metrics.EuclideanMetric.EuclideanMetric`
-- Similarity-oriented replacement: `swarmauri_standard.similarities.GaussianRBFSimilarity.GaussianRBFSimilarity`
+- Metric-oriented replacement: `swarmauri_metric_euclidean.EuclideanMetric.EuclideanMetric`
+- Similarity-oriented replacement: `swarmauri_similarity_gaussianrbf.GaussianRBFSimilarity.GaussianRBFSimilarity`
 - Migration note: there is no active squared-Euclidean drop-in package in the workspace.
 
 ```python
-from swarmauri_standard.metrics.EuclideanMetric import EuclideanMetric
+from swarmauri_metric_euclidean import EuclideanMetric
 
 metric = EuclideanMetric()
 distance = metric.distance([0.0, 0.0], [1.0, 1.0])

@@ -1,5 +1,5 @@
 from typing import List, Union, Literal
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 from swarmauri_embedding_mlm.MlmEmbedding import MlmEmbedding
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
@@ -9,7 +9,7 @@ from swarmauri_base.vector_stores.VectorStoreSaveLoadMixin import (
     VectorStoreSaveLoadMixin,
 )
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_standard.vector_stores.CosineSimilarityComparator import (
+from swarmauri_vectorstorecomparator_cosine import (
     CosineSimilarityComparator,
 )
 

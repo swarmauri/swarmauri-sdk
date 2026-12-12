@@ -32,6 +32,7 @@ license-files = ["LICENSE", "NOTICE"]
 StateDrivenExecutionDriver = "swarmauri_workflow_statedriven:StateDrivenExecutionDriver"
 
 [tool.uv.sources]
+swarmauri_vectorstore_local_tfidf = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_standard = { workspace = true }
@@ -116,6 +117,8 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "swarmauri_vectorstore_local_tfidf>=0.1.0,<0.2",
+
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "pytest-xdist>=3.6.1",

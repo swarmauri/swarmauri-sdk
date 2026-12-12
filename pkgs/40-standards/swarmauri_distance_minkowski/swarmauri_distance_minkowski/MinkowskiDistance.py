@@ -1,6 +1,6 @@
 from typing import List, Literal
 from scipy.spatial.distance import minkowski
-from swarmauri_standard.vectors.Vector import Vector
+from swarmauri_vector_default import Vector
 from swarmauri_base.distances.DistanceBase import DistanceBase
 from swarmauri_base.ComponentBase import ComponentBase
 import warnings

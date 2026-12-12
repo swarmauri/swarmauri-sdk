@@ -1,0 +1,3 @@
+from swarmauri_similarity_gaussianrbf import GaussianRBFSimilarity
+
+print(GaussianRBFSimilarity.__name__)

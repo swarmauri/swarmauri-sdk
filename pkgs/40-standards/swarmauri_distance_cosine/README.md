@@ -275,11 +275,11 @@ Changes to `swarmauri_distance_cosine` follow the maintainer review process of [
 ### Lifecycle and Migration
 
 - Preferred package: [swarmauri_standard](https://pypi.org/project/swarmauri_standard/)
-- Preferred import: `swarmauri_standard.similarities.CosineSimilarity.CosineSimilarity`
-- Vector-store replacement: `swarmauri_standard.vector_stores.CosineSimilarityComparator.CosineSimilarityComparator`
+- Preferred import: `swarmauri_similarity_cosine.CosineSimilarity.CosineSimilarity`
+- Vector-store replacement: `swarmauri_vectorstorecomparator_cosine.CosineSimilarityComparator.CosineSimilarityComparator`
 
 ```python
-from swarmauri_standard.similarities.CosineSimilarity import CosineSimilarity
+from swarmauri_similarity_cosine import CosineSimilarity
 
 similarity = CosineSimilarity()
 score = similarity.similarity([1.0, 0.0], [1.0, 0.0])

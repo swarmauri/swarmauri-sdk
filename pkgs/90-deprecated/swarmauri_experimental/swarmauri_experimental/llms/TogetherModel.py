@@ -4,7 +4,7 @@ import asyncio
 from typing import List, Dict, Literal, AsyncIterator, Iterator
 from pydantic import PrivateAttr
 
-from swarmauri_standard.utils.retry_decorator import retry_on_status_codes
+from swarmauri_retry_http import retry_on_status_codes
 from swarmauri_standard.messages.AgentMessage import AgentMessage
 from swarmauri_base.messages.MessageBase import MessageBase
 from swarmauri_base.llms.LLMBase import LLMBase

@@ -275,10 +275,10 @@ Changes to `swarmauri_distance_levenshtein` follow the maintainer review process
 ### Lifecycle and Migration
 
 - Preferred package: [swarmauri_standard](https://pypi.org/project/swarmauri_standard/)
-- Preferred import: `swarmauri_standard.metrics.LevenshteinMetric.LevenshteinMetric`
+- Preferred import: `swarmauri_metric_levenshtein.LevenshteinMetric.LevenshteinMetric`
 
 ```python
-from swarmauri_standard.metrics.LevenshteinMetric import LevenshteinMetric
+from swarmauri_metric_levenshtein import LevenshteinMetric
 
 metric = LevenshteinMetric()
 distance = metric.distance("kitten", "sitting")

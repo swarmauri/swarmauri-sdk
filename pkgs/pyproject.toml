@@ -41,6 +41,131 @@ package = false
 
 [tool.uv.workspace]
 members = [
+    "40-standards/swarmauri_chain_callable",
+    "40-standards/swarmauri_chain_chainstep",
+    "40-standards/swarmauri_chain_context",
+    "40-standards/swarmauri_chain_promptcontext",
+    "40-standards/swarmauri_chunker_delimiterbased",
+    "40-standards/swarmauri_chunker_fixedlength",
+    "40-standards/swarmauri_chunker_mdsnippet",
+    "40-standards/swarmauri_chunker_sentence",
+    "40-standards/swarmauri_chunker_slidingwindow",
+    "40-standards/swarmauri_dataconnector_googledrive",
+    "30-standard-kernel/swarmauri_document_default",
+    "40-standards/swarmauri_embedding_cohere",
+    "40-standards/swarmauri_embedding_gemini",
+    "40-standards/swarmauri_embedding_local_tfidf",
+    "40-standards/swarmauri_embedding_mistral",
+    "40-standards/swarmauri_embedding_openai",
+    "40-standards/swarmauri_embedding_voyage",
+    "40-standards/swarmauri_evaluatorpool_default",
+    "40-standards/swarmauri_evaluatorresult_evalresult",
+    "40-standards/swarmauri_imagegen_blackforest",
+    "40-standards/swarmauri_imagegen_deepinfra",
+    "40-standards/swarmauri_imagegen_falai",
+    "40-standards/swarmauri_imagegen_hyperbolic",
+    "40-standards/swarmauri_imagegen_openai",
+    "40-standards/swarmauri_innerproduct_euclidean",
+    "40-standards/swarmauri_innerproduct_frobeniuscomplex",
+    "40-standards/swarmauri_innerproduct_frobeniusreal",
+    "40-standards/swarmauri_innerproduct_hermitian",
+    "40-standards/swarmauri_innerproduct_rkhs",
+    "40-standards/swarmauri_innerproduct_sobolevh1",
+    "40-standards/swarmauri_innerproduct_traceformweighted",
+    "40-standards/swarmauri_innerproduct_weightedl2",
+    "40-standards/swarmauri_logger_default",
+    "40-standards/swarmauri_loggerformatter_border",
+    "40-standards/swarmauri_loggerformatter_color",
+    "40-standards/swarmauri_loggerformatter_contextual",
+    "40-standards/swarmauri_loggerformatter_html",
+    "40-standards/swarmauri_loggerformatter_indented",
+    "40-standards/swarmauri_loggerformatter_json",
+    "40-standards/swarmauri_loggerformatter_keyvalue",
+    "40-standards/swarmauri_loggerformatter_logger",
+    "40-standards/swarmauri_loggerformatter_multiline",
+    "40-standards/swarmauri_loggerhandler_email",
+    "40-standards/swarmauri_loggerhandler_file",
+    "40-standards/swarmauri_loggerhandler_http",
+    "40-standards/swarmauri_loggerhandler_https",
+    "40-standards/swarmauri_loggerhandler_memory",
+    "40-standards/swarmauri_loggerhandler_null",
+    "40-standards/swarmauri_loggerhandler_queue",
+    "40-standards/swarmauri_loggerhandler_rich",
+    "40-standards/swarmauri_loggerhandler_rotatingfile",
+    "40-standards/swarmauri_loggerhandler_stream",
+    "40-standards/swarmauri_loggerhandler_syslog",
+    "40-standards/swarmauri_loggerhandler_timedrotatingfile",
+    "40-standards/swarmauri_measurement_completeness",
+    "40-standards/swarmauri_measurement_distinctiveness",
+    "40-standards/swarmauri_measurement_firstimpression",
+    "40-standards/swarmauri_measurement_mean",
+    "40-standards/swarmauri_measurement_misc",
+    "40-standards/swarmauri_measurement_missingness",
+    "40-standards/swarmauri_measurement_patternmatching",
+    "40-standards/swarmauri_measurement_ratioofsums",
+    "40-standards/swarmauri_measurement_static",
+    "40-standards/swarmauri_measurement_uniqueness",
+    "40-standards/swarmauri_measurement_zero",
+    "40-standards/swarmauri_metric_absolutevalue",
+    "40-standards/swarmauri_metric_discrete",
+    "40-standards/swarmauri_metric_euclidean",
+    "40-standards/swarmauri_metric_frobenius",
+    "40-standards/swarmauri_metric_levenshtein",
+    "40-standards/swarmauri_metric_lp",
+    "40-standards/swarmauri_metric_sobolev",
+    "40-standards/swarmauri_metric_supremum",
+    "40-standards/swarmauri_norm_generallp",
+    "40-standards/swarmauri_norm_l1manhattan",
+    "40-standards/swarmauri_norm_l2euclidean",
+    "40-standards/swarmauri_norm_linf",
+    "40-standards/swarmauri_norm_sobolev",
+    "40-standards/swarmauri_norm_supremumcomplex",
+    "40-standards/swarmauri_parser_csv",
+    "40-standards/swarmauri_parser_htmltagstrip",
+    "40-standards/swarmauri_parser_md2html",
+    "40-standards/swarmauri_parser_openapispec",
+    "40-standards/swarmauri_parser_phonenumberextractor",
+    "40-standards/swarmauri_parser_python",
+    "40-standards/swarmauri_parser_regex",
+    "40-standards/swarmauri_parser_urlextractor",
+    "40-standards/swarmauri_parser_xml",
+    "40-standards/swarmauri_pipeline_default",
+    "40-standards/swarmauri_program_default",
+    "40-standards/swarmauri_prompt_default",
+    "40-standards/swarmauri_prompt_promptgenerator",
+    "40-standards/swarmauri_prompt_promptmatrix",
+    "40-standards/swarmauri_prompttemplate_default",
+    "40-standards/swarmauri_pseudometric_equivalencerelation",
+    "40-standards/swarmauri_pseudometric_functiondifference",
+    "40-standards/swarmauri_pseudometric_lp",
+    "40-standards/swarmauri_pseudometric_projectionpseudometricr2",
+    "40-standards/swarmauri_pseudometric_zero",
+    "40-standards/swarmauri_ratelimit_tokenbucket",
+    "30-standard-kernel/swarmauri_retry_http",
+    "40-standards/swarmauri_seminorm_coordinateprojection",
+    "40-standards/swarmauri_seminorm_lp",
+    "40-standards/swarmauri_seminorm_partialsum",
+    "40-standards/swarmauri_seminorm_pointevaluation",
+    "40-standards/swarmauri_seminorm_trace",
+    "40-standards/swarmauri_seminorm_zero",
+    "40-standards/swarmauri_serviceregistry_default",
+    "40-standards/swarmauri_similarity_bhattacharyyacoefficient",
+    "40-standards/swarmauri_similarity_braycurtis",
+    "40-standards/swarmauri_similarity_cosine",
+    "40-standards/swarmauri_similarity_dice",
+    "40-standards/swarmauri_similarity_gaussianrbf",
+    "40-standards/swarmauri_similarity_hellingeraffinity",
+    "40-standards/swarmauri_similarity_jaccardindex",
+    "40-standards/swarmauri_similarity_overlapcoefficient",
+    "40-standards/swarmauri_similarity_tanimoto",
+    "40-standards/swarmauri_similarity_trianglecosine",
+    "40-standards/swarmauri_state_dict",
+    "40-standards/swarmauri_swarm_default",
+    "40-standards/swarmauri_taskstrategy_roundrobin",
+    "40-standards/swarmauri_transport_pubsub",
+    "30-standard-kernel/swarmauri_vector_default",
+    "40-standards/swarmauri_vectorstore_local_tfidf",
+    "40-standards/swarmauri_vectorstorecomparator_cosine",
     "20-bases/swarmauri_base",
     "50-community/swarmauri_billing_adyen",
     "50-community/swarmauri_billing_authorize_net",
@@ -485,6 +610,131 @@ members = [
 ]
 
 [tool.uv.sources]
+swarmauri_chain_callable = { workspace = true }
+swarmauri_chain_chainstep = { workspace = true }
+swarmauri_chain_context = { workspace = true }
+swarmauri_chain_promptcontext = { workspace = true }
+swarmauri_chunker_delimiterbased = { workspace = true }
+swarmauri_chunker_fixedlength = { workspace = true }
+swarmauri_chunker_mdsnippet = { workspace = true }
+swarmauri_chunker_sentence = { workspace = true }
+swarmauri_chunker_slidingwindow = { workspace = true }
+swarmauri_dataconnector_googledrive = { workspace = true }
+swarmauri_document_default = { workspace = true }
+swarmauri_embedding_cohere = { workspace = true }
+swarmauri_embedding_gemini = { workspace = true }
+swarmauri_embedding_local_tfidf = { workspace = true }
+swarmauri_embedding_mistral = { workspace = true }
+swarmauri_embedding_openai = { workspace = true }
+swarmauri_embedding_voyage = { workspace = true }
+swarmauri_evaluatorpool_default = { workspace = true }
+swarmauri_evaluatorresult_evalresult = { workspace = true }
+swarmauri_imagegen_blackforest = { workspace = true }
+swarmauri_imagegen_deepinfra = { workspace = true }
+swarmauri_imagegen_falai = { workspace = true }
+swarmauri_imagegen_hyperbolic = { workspace = true }
+swarmauri_imagegen_openai = { workspace = true }
+swarmauri_innerproduct_euclidean = { workspace = true }
+swarmauri_innerproduct_frobeniuscomplex = { workspace = true }
+swarmauri_innerproduct_frobeniusreal = { workspace = true }
+swarmauri_innerproduct_hermitian = { workspace = true }
+swarmauri_innerproduct_rkhs = { workspace = true }
+swarmauri_innerproduct_sobolevh1 = { workspace = true }
+swarmauri_innerproduct_traceformweighted = { workspace = true }
+swarmauri_innerproduct_weightedl2 = { workspace = true }
+swarmauri_logger_default = { workspace = true }
+swarmauri_loggerformatter_border = { workspace = true }
+swarmauri_loggerformatter_color = { workspace = true }
+swarmauri_loggerformatter_contextual = { workspace = true }
+swarmauri_loggerformatter_html = { workspace = true }
+swarmauri_loggerformatter_indented = { workspace = true }
+swarmauri_loggerformatter_json = { workspace = true }
+swarmauri_loggerformatter_keyvalue = { workspace = true }
+swarmauri_loggerformatter_logger = { workspace = true }
+swarmauri_loggerformatter_multiline = { workspace = true }
+swarmauri_loggerhandler_email = { workspace = true }
+swarmauri_loggerhandler_file = { workspace = true }
+swarmauri_loggerhandler_http = { workspace = true }
+swarmauri_loggerhandler_https = { workspace = true }
+swarmauri_loggerhandler_memory = { workspace = true }
+swarmauri_loggerhandler_null = { workspace = true }
+swarmauri_loggerhandler_queue = { workspace = true }
+swarmauri_loggerhandler_rich = { workspace = true }
+swarmauri_loggerhandler_rotatingfile = { workspace = true }
+swarmauri_loggerhandler_stream = { workspace = true }
+swarmauri_loggerhandler_syslog = { workspace = true }
+swarmauri_loggerhandler_timedrotatingfile = { workspace = true }
+swarmauri_measurement_completeness = { workspace = true }
+swarmauri_measurement_distinctiveness = { workspace = true }
+swarmauri_measurement_firstimpression = { workspace = true }
+swarmauri_measurement_mean = { workspace = true }
+swarmauri_measurement_misc = { workspace = true }
+swarmauri_measurement_missingness = { workspace = true }
+swarmauri_measurement_patternmatching = { workspace = true }
+swarmauri_measurement_ratioofsums = { workspace = true }
+swarmauri_measurement_static = { workspace = true }
+swarmauri_measurement_uniqueness = { workspace = true }
+swarmauri_measurement_zero = { workspace = true }
+swarmauri_metric_absolutevalue = { workspace = true }
+swarmauri_metric_discrete = { workspace = true }
+swarmauri_metric_euclidean = { workspace = true }
+swarmauri_metric_frobenius = { workspace = true }
+swarmauri_metric_levenshtein = { workspace = true }
+swarmauri_metric_lp = { workspace = true }
+swarmauri_metric_sobolev = { workspace = true }
+swarmauri_metric_supremum = { workspace = true }
+swarmauri_norm_generallp = { workspace = true }
+swarmauri_norm_l1manhattan = { workspace = true }
+swarmauri_norm_l2euclidean = { workspace = true }
+swarmauri_norm_linf = { workspace = true }
+swarmauri_norm_sobolev = { workspace = true }
+swarmauri_norm_supremumcomplex = { workspace = true }
+swarmauri_parser_csv = { workspace = true }
+swarmauri_parser_htmltagstrip = { workspace = true }
+swarmauri_parser_md2html = { workspace = true }
+swarmauri_parser_openapispec = { workspace = true }
+swarmauri_parser_phonenumberextractor = { workspace = true }
+swarmauri_parser_python = { workspace = true }
+swarmauri_parser_regex = { workspace = true }
+swarmauri_parser_urlextractor = { workspace = true }
+swarmauri_parser_xml = { workspace = true }
+swarmauri_pipeline_default = { workspace = true }
+swarmauri_program_default = { workspace = true }
+swarmauri_prompt_default = { workspace = true }
+swarmauri_prompt_promptgenerator = { workspace = true }
+swarmauri_prompt_promptmatrix = { workspace = true }
+swarmauri_prompttemplate_default = { workspace = true }
+swarmauri_pseudometric_equivalencerelation = { workspace = true }
+swarmauri_pseudometric_functiondifference = { workspace = true }
+swarmauri_pseudometric_lp = { workspace = true }
+swarmauri_pseudometric_projectionpseudometricr2 = { workspace = true }
+swarmauri_pseudometric_zero = { workspace = true }
+swarmauri_ratelimit_tokenbucket = { workspace = true }
+swarmauri_retry_http = { workspace = true }
+swarmauri_seminorm_coordinateprojection = { workspace = true }
+swarmauri_seminorm_lp = { workspace = true }
+swarmauri_seminorm_partialsum = { workspace = true }
+swarmauri_seminorm_pointevaluation = { workspace = true }
+swarmauri_seminorm_trace = { workspace = true }
+swarmauri_seminorm_zero = { workspace = true }
+swarmauri_serviceregistry_default = { workspace = true }
+swarmauri_similarity_bhattacharyyacoefficient = { workspace = true }
+swarmauri_similarity_braycurtis = { workspace = true }
+swarmauri_similarity_cosine = { workspace = true }
+swarmauri_similarity_dice = { workspace = true }
+swarmauri_similarity_gaussianrbf = { workspace = true }
+swarmauri_similarity_hellingeraffinity = { workspace = true }
+swarmauri_similarity_jaccardindex = { workspace = true }
+swarmauri_similarity_overlapcoefficient = { workspace = true }
+swarmauri_similarity_tanimoto = { workspace = true }
+swarmauri_similarity_trianglecosine = { workspace = true }
+swarmauri_state_dict = { workspace = true }
+swarmauri_swarm_default = { workspace = true }
+swarmauri_taskstrategy_roundrobin = { workspace = true }
+swarmauri_transport_pubsub = { workspace = true }
+swarmauri_vector_default = { workspace = true }
+swarmauri_vectorstore_local_tfidf = { workspace = true }
+swarmauri_vectorstorecomparator_cosine = { workspace = true }
 swarmauri_vectorstore_workspace = { workspace = true }
 swarmauri_embedding_workspace = { workspace = true }
 swarmauri_geostore_postgis = { workspace = true }

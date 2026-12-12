@@ -6,7 +6,7 @@ from swarmauri_base.document_stores.DocumentStoreRetrieveBase import (
     DocumentStoreRetrieveBase,
 )
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 
 
 @ComponentBase.register_type(

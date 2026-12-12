@@ -35,7 +35,7 @@
 
 `KeywordExtractorParser` wraps the [YAKE](https://github.com/LIAAD/yake) keyword
 extraction library to turn arbitrary text into a ranked list of
-`swarmauri_standard.documents.Document` instances. Each returned document stores
+`swarmauri_document_default.Document` instances. Each returned document stores
 the detected keyword in `content` and the YAKE importance score in
 `metadata["score"]`.
 

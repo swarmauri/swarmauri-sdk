@@ -3,7 +3,7 @@ from pydantic import PrivateAttr
 from neo4j import GraphDatabase
 import json
 
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
     VectorStoreRetrieveMixin,

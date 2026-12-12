@@ -13,10 +13,10 @@ from swarmauri_base.vector_stores.VectorStoreSaveLoadMixin import (
     VectorStoreSaveLoadMixin,
 )
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_standard.embeddings.TfidfEmbedding import TfidfEmbedding
-from swarmauri_standard.documents.Document import Document
-from swarmauri_standard.vectors.Vector import Vector
-from swarmauri_standard.vector_stores.CosineSimilarityComparator import (
+from swarmauri_embedding_local_tfidf import TfidfEmbedding
+from swarmauri_document_default import Document
+from swarmauri_vector_default import Vector
+from swarmauri_vectorstorecomparator_cosine import (
     CosineSimilarityComparator,
 )
 

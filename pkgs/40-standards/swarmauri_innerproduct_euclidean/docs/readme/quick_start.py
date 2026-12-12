@@ -1,0 +1,3 @@
+from swarmauri_innerproduct_euclidean import EuclideanInnerProduct
+
+print(EuclideanInnerProduct.__name__)

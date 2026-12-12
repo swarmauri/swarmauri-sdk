@@ -7,7 +7,7 @@ pytest.skip("Requires full Swarmauri environment", allow_module_level=True)
 def test_usage():
     # File: example_workflow.py
 
-    from swarmauri_standard.vector_stores.TfidfVectorStore import (
+    from swarmauri_vectorstore_local_tfidf import (
         TfidfVectorStore,
     )
     from swarmauri_standard.llms.OpenAIModel import OpenAIModel

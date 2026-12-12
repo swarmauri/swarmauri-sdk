@@ -1,0 +1,3 @@
+from swarmauri_vectorstore_local_tfidf import TfidfVectorStore
+
+print(TfidfVectorStore.__name__)

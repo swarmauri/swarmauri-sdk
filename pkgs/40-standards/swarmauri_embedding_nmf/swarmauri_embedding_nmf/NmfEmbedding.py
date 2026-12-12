@@ -4,7 +4,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 
 from typing import List, Any, Literal
 from pydantic import PrivateAttr
-from swarmauri_standard.vectors.Vector import Vector
+from swarmauri_vector_default import Vector
 from swarmauri_base.embeddings.EmbeddingBase import EmbeddingBase
 from swarmauri_base.ComponentBase import ComponentBase
 

@@ -6,7 +6,7 @@ from pydantic import ConfigDict, Field
 
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 from swarmauri_standard.tools.Parameter import Parameter
 
 

@@ -21,6 +21,12 @@ classifiers = [
 requires-python = ">=3.11,<3.16"
 
 dependencies = [
+    "swarmauri_document_default>=0.1.0,<0.2",
+    "swarmauri_metric_euclidean>=0.1.0,<0.2",
+    "swarmauri_retry_http>=0.1.0,<0.2",
+    "swarmauri_similarity_cosine>=0.1.0,<0.2",
+    "swarmauri_vector_default>=0.1.0,<0.2",
+
     "swarmauri",
     "gensim",
     "neo4j",
@@ -51,6 +57,11 @@ dev = [
 
 
 [tool.uv.sources]
+swarmauri_document_default = { workspace = true }
+swarmauri_metric_euclidean = { workspace = true }
+swarmauri_retry_http = { workspace = true }
+swarmauri_similarity_cosine = { workspace = true }
+swarmauri_vector_default = { workspace = true }
 swarmauri =  { workspace = true }
 
 [tool.pytest.ini_options]

@@ -1,0 +1,3 @@
+from swarmauri_innerproduct_sobolevh1 import SobolevH1InnerProduct
+
+print(SobolevH1InnerProduct.__name__)

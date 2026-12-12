@@ -40,6 +40,8 @@ keywords = [
     "evaluation"
 ]
 dependencies = [
+    "swarmauri_program_default>=0.1.0,<0.2",
+
     "swarmauri_core",
     "swarmauri_base",
     "swarmauri_standard",
@@ -51,6 +53,7 @@ dependencies = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_program_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_standard = { workspace = true }

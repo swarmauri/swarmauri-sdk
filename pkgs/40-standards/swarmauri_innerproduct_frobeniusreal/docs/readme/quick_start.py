@@ -1,0 +1,3 @@
+from swarmauri_innerproduct_frobeniusreal import FrobeniusRealInnerProduct
+
+print(FrobeniusRealInnerProduct.__name__)

@@ -1,0 +1,3 @@
+from swarmauri_loggerhandler_queue import QueueLoggingHandler
+
+print(QueueLoggingHandler.__name__)

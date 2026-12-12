@@ -35,7 +35,7 @@
 
 A [Gensim](https://radimrehurek.com/gensim/)-powered Doc2Vec implementation for document
 embeddings in the Swarmauri ecosystem. The component registers as
-`Doc2VecEmbedding` and returns vectors as `swarmauri_standard.vectors.Vector`
+`Doc2VecEmbedding` and returns vectors as `swarmauri_vector_default.Vector`
 instances.
 
 ### Why This Package
