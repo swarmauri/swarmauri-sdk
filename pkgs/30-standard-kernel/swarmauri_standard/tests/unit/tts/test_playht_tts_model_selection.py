@@ -10,6 +10,28 @@ pytestmark = pytest.mark.unit
 MODULE = "swarmauri_standard.llms.PlayHTModel"
 
 
+@pytest.fixture(autouse=True)
+def _restore_legacy_module():
+    """Restore both import caches after testing a fresh import."""
+    name = MODULE
+    parent, _, attribute = name.rpartition(".")
+    namespace = vars(importlib.import_module(parent))
+    missing = object()
+    old_module = sys.modules.get(name, missing)
+    old_attribute = namespace.get(attribute, missing)
+    try:
+        yield
+    finally:
+        for cache, key, old in (
+            (sys.modules, name, old_module),
+            (namespace, attribute, old_attribute),
+        ):
+            if old is missing:
+                cache.pop(key, None)
+            else:
+                cache[key] = old
+
+
 def _fresh_import():
     sys.modules.pop(MODULE, None)
     return importlib.import_module(MODULE)
