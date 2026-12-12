@@ -89,7 +89,7 @@ def test_readme_usage_example(monkeypatch, tmp_path):
         _DummyMinio,
     )
     monkeypatch.setattr(
-        "swarmauri_gitfilter_minio.minio_filter.load_peagen_toml",
+        "swarmauri_gitfilter_minio.minio_filter.load_filter_config",
         lambda: {
             "storage": {
                 "filters": {

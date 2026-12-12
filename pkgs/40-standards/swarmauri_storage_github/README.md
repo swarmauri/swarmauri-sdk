@@ -3,7 +3,7 @@
 <!-- readme-standards:begin branding -->
 <p align="center"><a href="https://github.com/swarmauri/swarmauri-sdk"><img src="https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri.brand.theme.svg" alt="Swarmauri SDK" width="300"></a></p>
 <p align="center"><strong>swarmauri_storage_github</strong></p>
-<p align="center">GitHub storage adapter stub for Peagen</p>
+<p align="center">GitHub storage adapter stub</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_storage_github/"><img alt="pypi: swarmauri_storage_github" src="https://img.shields.io/pypi/v/swarmauri_storage_github?labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_storage_github/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -33,18 +33,18 @@
 
 ### Summary
 
-`GithubStorageAdapter` is a lightweight placeholder storage adapter for Peagen.
+`GithubStorageAdapter` is a lightweight placeholder storage adapter.
 It returns deterministic `github://` URIs for uploaded objects without making
 any network calls to GitHub. The class is useful for demos, tests, and for
 validating code paths that rely on the storage adapter interface.
 
 ### Why This Package
 
-`swarmauri_storage_github` isolates this responsibility: GitHub storage adapter stub for Peagen. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_storage_github/swarmauri_storage_github/__init__.py) exposes `GithubStorageAdapter`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
+`swarmauri_storage_github` isolates this responsibility: GitHub storage adapter stub. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_storage_github/swarmauri_storage_github/__init__.py) exposes `GithubStorageAdapter`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
 
 ### When to Use
 
-Choose `swarmauri_storage_github` when your integration needs gitHub storage adapter stub for Peagen. Match the imports below to your application boundary and install its declared dependencies before using the example.
+Choose `swarmauri_storage_github` when your integration needs gitHub storage adapter stub. Match the imports below to your application boundary and install its declared dependencies before using the example.
 
 ### Features
 
@@ -52,7 +52,7 @@ Choose `swarmauri_storage_github` when your integration needs gitHub storage ada
 
 ### Non-Goals
 
-`swarmauri_storage_github` owns gitHub storage adapter stub for Peagen. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
+`swarmauri_storage_github` owns gitHub storage adapter stub. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
 
 ---
 
@@ -176,7 +176,7 @@ Use the explicit `swarmauri_storage_github` imports documented below and keep co
 
 ### What It Owns
 
-`swarmauri_storage_github` is located in `standards` and owns gitHub storage adapter stub for Peagen. Source-declared APIs include `GithubStorageAdapter`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_storage_github/pyproject.toml) records its direct dependency boundary.
+`swarmauri_storage_github` is located in `standards` and owns gitHub storage adapter stub. Source-declared APIs include `GithubStorageAdapter`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_storage_github/pyproject.toml) records its direct dependency boundary.
 
 ### Public API and Import Surfaces
 
@@ -253,7 +253,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 ### Why
 
-**Why select this package?** `swarmauri_storage_github` provides gitHub storage adapter stub for Peagen; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
+**Why select this package?** `swarmauri_storage_github` provides gitHub storage adapter stub; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
 
 ### How
 

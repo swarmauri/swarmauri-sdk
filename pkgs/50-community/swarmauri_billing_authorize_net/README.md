@@ -53,7 +53,7 @@ Choose `swarmauri_billing_authorize_net` when your integration needs authorize.N
 - HMAC-SHA512 webhook signature validation using `X-ANET-Signature`.
 - Webhook JSON event parsing.
 - Uses Swarmauri billing specs and refs from `swarmauri_base.billing`.
-- Advertises an explicit subset of `swarmauri_core.billing.Capability`.
+- Advertises a subset of the supported billing capability strings.
 - Python 3.11, 3.12, 3.13, 3.14, and 3.15 support.
 
 ### Non-Goals

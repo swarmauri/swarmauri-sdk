@@ -294,7 +294,7 @@ Work from the `pkgs/40-standards/swarmauri_billing_mock` checkout. Synchronize i
 
 **Capability Mapping**
 
-The mock provider advertises every `Capability` and therefore maps to the entire set of `tigrbl_billing` capabilities when using `capabilities_to_tigrbl`.
+The mock provider advertises all capability strings in `swarmauri_core.billing.ALL_CAPABILITIES`.
 
 ---
 

@@ -3,7 +3,7 @@
 <!-- readme-standards:begin branding -->
 <p align="center"><a href="https://github.com/swarmauri/swarmauri-sdk"><img src="https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri.brand.theme.svg" alt="Swarmauri SDK" width="300"></a></p>
 <p align="center"><strong>swarmauri_gitfilter_file</strong></p>
-<p align="center">Filesystem git filter for Peagen</p>
+<p align="center">Filesystem git filter</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_gitfilter_file/"><img alt="pypi: swarmauri_gitfilter_file" src="https://img.shields.io/pypi/v/swarmauri_gitfilter_file?labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_file/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -33,7 +33,7 @@
 
 ### Summary
 
-Filesystem backed git filter for Peagen.
+Filesystem backed git filter.
 
 `FileFilter` combines the `FileStorageAdapter` storage backend with the
 `GitFilterBase` helpers from `swarmauri_base`. The filter stores git-cleaned
@@ -42,11 +42,11 @@ digest and retrieving the bytes on smudge.
 
 ### Why This Package
 
-`swarmauri_gitfilter_file` isolates this responsibility: Filesystem git filter for Peagen. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_file/swarmauri_gitfilter_file/__init__.py) exposes `FileFilter`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
+`swarmauri_gitfilter_file` isolates this responsibility: Filesystem git filter. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_file/swarmauri_gitfilter_file/__init__.py) exposes `FileFilter`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
 
 ### When to Use
 
-Choose `swarmauri_gitfilter_file` when your integration needs filesystem git filter for Peagen. Match the imports below to your application boundary and install its declared dependencies before using the example.
+Choose `swarmauri_gitfilter_file` when your integration needs filesystem git filter. Match the imports below to your application boundary and install its declared dependencies before using the example.
 
 ### Features
 
@@ -54,7 +54,7 @@ Choose `swarmauri_gitfilter_file` when your integration needs filesystem git fil
 
 ### Non-Goals
 
-`swarmauri_gitfilter_file` owns filesystem git filter for Peagen. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
+`swarmauri_gitfilter_file` owns filesystem git filter. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
 
 ---
 
@@ -171,7 +171,7 @@ Use the explicit `swarmauri_gitfilter_file` imports documented below and keep co
 
 ### What It Owns
 
-`swarmauri_gitfilter_file` is located in `standards` and owns filesystem git filter for Peagen. Source-declared APIs include `FileFilter`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_file/pyproject.toml) records its direct dependency boundary.
+`swarmauri_gitfilter_file` is located in `standards` and owns filesystem git filter. Source-declared APIs include `FileFilter`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_file/pyproject.toml) records its direct dependency boundary.
 
 ### Public API and Import Surfaces
 
@@ -248,7 +248,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 ### Why
 
-**Why select this package?** `swarmauri_gitfilter_file` provides filesystem git filter for Peagen; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
+**Why select this package?** `swarmauri_gitfilter_file` provides filesystem git filter; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
 
 ### How
 
@@ -270,7 +270,7 @@ The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/b
 
 - [swarmauri_base](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/README.md): Reusable Swarmauri base classes, mixins, and dynamic Pydantic component models for composable intelligence infrastructure.
 - [swarmauri_core](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/README.md): Core interface contracts and shared types for Swarmauri composable intelligence infrastructure components.
-- [swarmauri_storage_file](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_storage_file/README.md): Filesystem storage adapter for Peagen
+- [swarmauri_storage_file](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_storage_file/README.md): Filesystem storage adapter
 - [swarmauri_standard](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/README.md): First-party Swarmauri standard components for agents, tools, parsers, vectors, model adapters, and composable intelligence workflows.
 
 ### Project Links

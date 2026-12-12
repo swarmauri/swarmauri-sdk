@@ -2,7 +2,7 @@
 name = "swarmauri_storage_github_release"
 version = "0.11.0"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
-description = "GitHub Release storage adapter for Peagen"
+description = "GitHub Release storage adapter"
 readme = "README.md"
 license = "Apache-2.0"
 repository = "http://github.com/swarmauri/swarmauri-sdk"
