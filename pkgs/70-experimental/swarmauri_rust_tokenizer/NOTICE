@@ -1,6 +1,6 @@
-FastTokenizer
+swarmauri-rust-tokenizer
 
-Distribution: FastTokenizer
+Distribution: swarmauri-rust-tokenizer
 Repository: https://github.com/swarmauri/swarmauri-sdk
 
 Author attribution: Jacob Stewart.

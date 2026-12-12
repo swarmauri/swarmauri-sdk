@@ -1,9 +1,11 @@
 """Regression proofs for the original case-sensitive import and results."""
 
 import importlib
+import importlib.util
 import shlex
 import subprocess
 import sys
+import warnings
 from unittest.mock import patch
 
 import pytest
@@ -11,7 +13,9 @@ import pytest
 
 def _legacy_tool():
     module = importlib.import_module("swarmauri_standard.tools.SubprocessTool")
-    return module.SubprocessTool()
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", DeprecationWarning)
+        return module.SubprocessTool()
 
 
 def _echo_command():
@@ -31,6 +35,39 @@ def test_module_import_is_lazy() -> None:
     with patch.dict(sys.modules, {"swarmauri_tool_subprocess": None}):
         spec.loader.exec_module(fresh)
     assert "SubprocessTool" not in vars(fresh)
+
+
+@pytest.mark.unit
+def test_first_attribute_lookup_warns_and_caches() -> None:
+    module = importlib.import_module("swarmauri_standard.tools.subprocessTool")
+    spec = importlib.util.spec_from_file_location(
+        "swarmauri_standard.tools._legacy_probe", module.__file__
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    with pytest.warns(
+        DeprecationWarning,
+        match=r"swarmauri_standard\.tools\.SubprocessTool is deprecated; "
+        r"use swarmauri_tool_subprocess for typed execution results\.",
+    ) as recorded:
+        first = module.SubprocessTool
+
+    assert len(recorded) == 1
+    assert "SubprocessTool" in module.__dict__
+
+    with warnings.catch_warnings(record=True) as after:
+        warnings.simplefilter("always")
+        second = module.SubprocessTool
+
+    assert second is first
+    assert not [
+        w
+        for w in after
+        if issubclass(w.category, DeprecationWarning)
+        and "swarmauri_standard.tools.SubprocessTool is deprecated"
+        in str(w.message)
+    ]
 
 
 @pytest.mark.unit
@@ -91,7 +128,16 @@ def test_legacy_case_spellings_share_the_same_module() -> None:
     upper = importlib.import_module("swarmauri_standard.tools.SubprocessTool")
     lower = importlib.import_module("swarmauri_standard.tools.subprocessTool")
     assert lower is upper
-    assert lower.SubprocessTool is upper.SubprocessTool
+    if "SubprocessTool" in lower.__dict__:
+        assert lower.SubprocessTool is upper.SubprocessTool
+    else:
+        with pytest.warns(
+            DeprecationWarning,
+            match=r"swarmauri_standard\.tools\.SubprocessTool is deprecated; "
+            r"use swarmauri_tool_subprocess for typed execution results\.",
+        ):
+            first = lower.SubprocessTool
+        assert first is upper.SubprocessTool
 
 
 @pytest.mark.unit
