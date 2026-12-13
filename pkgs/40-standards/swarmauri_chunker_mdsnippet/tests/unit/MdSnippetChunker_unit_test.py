@@ -70,14 +70,25 @@ Here we have some text:
 """
     chunks = [
         ("", "python", "print('hello world')"),
-        ("", "bash", "echo 'test'"),
+        ("Above is an example of some code.", "bash", "echo 'test'"),
         (
-            "Above is an example of some code.",
+            "Here we have some text:",
             "md",
             "# Hello\n- list item\n- list item",
         ),
     ]
     assert MdSnippetChunker().chunk_text(unchunked_text) == chunks
+
+
+@pytest.mark.unit
+def test_chunk_text_pairs_preceding_comment_when_text_starts_with_fence():
+    unchunked_text = (
+        "```python\nprint(1)\n```\nSecond comment\n```bash\necho 2\n```"
+    )
+    assert MdSnippetChunker().chunk_text(unchunked_text) == [
+        ("", "python", "print(1)"),
+        ("Second comment", "bash", "echo 2"),
+    ]
 
 
 @pytest.mark.unit

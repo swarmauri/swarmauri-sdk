@@ -40,11 +40,6 @@ class MdSnippetChunker(ChunkerBase):
 
         comments = [comment.strip() for comment in comments_temp]
 
-        if text.strip().startswith("```"):
-            comments = [""] + comments
-        if text.strip().endswith("```"):
-            comments.append("")
-
         return [
             (comments[i], languages[i], script.strip())
             for i, script in enumerate(scripts)
