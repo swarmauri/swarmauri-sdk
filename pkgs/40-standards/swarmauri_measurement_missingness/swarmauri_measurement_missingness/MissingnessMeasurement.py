@@ -8,6 +8,11 @@ from swarmauri_base.measurements.MeasurementCalculateMixin import (
 )
 
 
+def _is_missing(value: object) -> bool:
+    """Treat None and scalar NaN values as missing, like DataFrame.isna."""
+    return pd.api.types.is_scalar(value) and bool(pd.isna(value))
+
+
 @ComponentBase.register_type(MeasurementBase, "MissingnessMeasurement")
 class MissingnessMeasurement(MeasurementCalculateMixin, MeasurementBase):
     """
@@ -48,10 +53,10 @@ class MissingnessMeasurement(MeasurementCalculateMixin, MeasurementBase):
             missing_values = data.isna().sum().sum()
         elif isinstance(data, list):
             total_values = len(data)
-            missing_values = sum(1 for x in data if x is None)
+            missing_values = sum(1 for x in data if _is_missing(x))
         elif isinstance(data, dict):
             total_values = len(data)
-            missing_values = sum(1 for v in data.values() if v is None)
+            missing_values = sum(1 for v in data.values() if _is_missing(v))
         else:
             raise ValueError(
                 "Unsupported data type. Please provide DataFrame, List, or "
@@ -111,7 +116,7 @@ class MissingnessMeasurement(MeasurementCalculateMixin, MeasurementBase):
             return 0.0
 
         total_values = len(self.measurements)
-        missing_values = sum(1 for x in self.measurements if x is None)
+        missing_values = sum(1 for x in self.measurements if _is_missing(x))
 
         missingness = (missing_values / total_values) * 100
         self.update(missingness)
