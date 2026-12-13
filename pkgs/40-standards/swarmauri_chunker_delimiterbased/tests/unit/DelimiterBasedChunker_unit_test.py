@@ -67,3 +67,13 @@ def test_reject_empty_delimiters(delimiters):
 def test_literal_delimiters():
     chunker = DelimiterBasedChunker(delimiters=["||", "*", " "])
     assert chunker.chunk_text("a||b*c d") == ["a||", "b*", "c", "d"]
+
+
+@pytest.mark.unit
+def test_longer_delimiter_sharing_a_prefix_is_matched_whole():
+    chunker = DelimiterBasedChunker(delimiters=[".", "..."])
+    assert chunker.chunk_text("Wait... what. Okay") == [
+        "Wait...",
+        "what.",
+        "Okay",
+    ]
