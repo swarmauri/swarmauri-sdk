@@ -117,6 +117,8 @@ The assertion checks a single selection locally. No model or credentials are req
 
 ### Common Workflows
 
+Serialization stores the seed and candidates. Restoring a seeded sampler restarts its sequence from the beginning.
+
 Use sample_many for a batch. By default each position can appear only once per call.
 
 <!-- readme-standards:begin example.usage -->

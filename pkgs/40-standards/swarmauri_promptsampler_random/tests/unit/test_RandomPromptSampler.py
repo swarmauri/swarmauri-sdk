@@ -24,3 +24,13 @@ def test_reproducible_draws():
     assert a.sample_many(3, ["a"], replace=True) == ["a"] * 3
     with pytest.raises(ValueError):
         a.sample_many(7)
+
+
+def test_serialization_restarts_seeded_sequence():
+    sampler = RandomPromptSampler(prompts=list("abcdef"), seed=42)
+    first = sampler.sample_many(6)
+    restored = RandomPromptSampler.model_validate_json(
+        sampler.model_dump_json()
+    )
+    assert restored.seed == 42
+    assert restored.sample_many(6) == first
