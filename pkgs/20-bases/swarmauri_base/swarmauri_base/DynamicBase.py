@@ -755,7 +755,7 @@ class DynamicBase(BaseModel):
 # Registry-backed annotations
 ###########################################
 def _registered_subtypes():
-    """Yield candidates across namespaces, including explicitly registered types."""
+    """Yield registered subtypes across all namespaces."""
     for entry in DynamicBase._registry.values():
         yield from entry["subtypes"].values()
 
