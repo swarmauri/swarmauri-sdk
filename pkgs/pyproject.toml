@@ -138,6 +138,9 @@ members = [
     "40-standards/swarmauri_prompt_default",
     "40-standards/swarmauri_prompt_promptgenerator",
     "40-standards/swarmauri_prompt_promptmatrix",
+    "40-standards/swarmauri_promptsampler_default",
+    "40-standards/swarmauri_promptsampler_random",
+    "40-standards/swarmauri_promptsampler_template",
     "40-standards/swarmauri_prompttemplate_default",
     "40-standards/swarmauri_pseudometric_equivalencerelation",
     "40-standards/swarmauri_pseudometric_functiondifference",
@@ -711,6 +714,9 @@ swarmauri_program_default = { workspace = true }
 swarmauri_prompt_default = { workspace = true }
 swarmauri_prompt_promptgenerator = { workspace = true }
 swarmauri_prompt_promptmatrix = { workspace = true }
+swarmauri_promptsampler_default = { workspace = true }
+swarmauri_promptsampler_random = { workspace = true }
+swarmauri_promptsampler_template = { workspace = true }
 swarmauri_prompttemplate_default = { workspace = true }
 swarmauri_pseudometric_equivalencerelation = { workspace = true }
 swarmauri_pseudometric_functiondifference = { workspace = true }

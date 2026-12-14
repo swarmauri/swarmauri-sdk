@@ -2356,6 +2356,51 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-promptsampler-default"
+name = "swarmauri_promptsampler_default"
+path = "pkgs/40-standards/swarmauri_promptsampler_default"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base"]
+[packages.metadata.swarmauri]
+family = "promptsampler"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-promptsampler-random"
+name = "swarmauri_promptsampler_random"
+path = "pkgs/40-standards/swarmauri_promptsampler_random"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base"]
+[packages.metadata.swarmauri]
+family = "promptsampler"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-promptsampler-template"
+name = "swarmauri_promptsampler_template"
+path = "pkgs/40-standards/swarmauri_promptsampler_template"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 1
+order_reason = "renders templates selected by the random prompt sampler"
+dependencies = ["swarmauri-base", "swarmauri-promptsampler-random"]
+[packages.metadata.swarmauri]
+family = "promptsampler"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-prompttemplate-default"
 name = "swarmauri_prompttemplate_default"
 path = "pkgs/40-standards/swarmauri_prompttemplate_default"
