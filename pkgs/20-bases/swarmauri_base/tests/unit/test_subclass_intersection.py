@@ -1,9 +1,17 @@
 """Registration and validation across inherited capabilities."""
 
+from typing import Annotated
+
 import pytest
 from pydantic import ValidationError
 
-from swarmauri_base import SubclassIntersection, register_model, register_type
+from swarmauri_base import (
+    FullUnion,
+    SubclassIntersection,
+    SubclassUnion,
+    register_model,
+    register_type,
+)
 from swarmauri_base.DynamicBase import DynamicBase
 
 
@@ -88,3 +96,87 @@ def test_plain_base_and_explicit_mixin():
     assert DynamicBase._subclass_union_getter(Resource) == [Concrete]
     assert DynamicBase._subclass_union_getter(Capability) == []
     assert "DynamicBase" not in DynamicBase._registry
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("factory", [SubclassUnion, FullUnion])
+def test_mixed_annotations_survive_registration(factory):
+    @register_model()
+    class Model(DynamicBase): ...
+
+    @register_model(mixin=True)
+    class Vision: ...
+
+    @register_type()
+    class Text(Model): ...
+
+    @register_model()
+    class Source(DynamicBase): ...
+
+    @register_model()
+    class Request(DynamicBase):
+        pair: tuple[factory[Model], SubclassIntersection[Model, Vision]]
+        labels: tuple[
+            factory[Model], SubclassUnion[Source], Annotated[str, "label"]
+        ]
+
+    @register_type()
+    class Camera(Model, Vision): ...
+
+    @register_type()
+    class File(Source): ...
+
+    request = Request(
+        pair=({"type": "Text"}, {"type": "Camera"}),
+        labels=({"type": "Camera"}, {"type": "File"}, "front"),
+    )
+    assert isinstance(request.pair[0], Text)
+    assert isinstance(request.pair[1], Camera)
+    assert isinstance(request.labels[0], Camera)
+    assert isinstance(request.labels[1], File)
+    assert Request.model_validate_json(request.model_dump_json()) == request
+    with pytest.raises(ValidationError):
+        Request(pair=(Camera(), Text()), labels=request.labels)
+    if factory is FullUnion:
+        assert isinstance(
+            Request(pair=(Model(), Camera()), labels=request.labels).pair[0],
+            Model,
+        )
+
+
+@pytest.mark.unit
+def test_failed_rebuild_rolls_back_registrations(monkeypatch):
+    @register_model()
+    class Parent(DynamicBase): ...
+
+    @register_type()
+    class Existing(Parent): ...
+
+    @register_model()
+    class Consumer(DynamicBase):
+        item: SubclassUnion[Parent]
+
+    class Other(DynamicBase): ...
+
+    class Candidate(Parent, Other): ...
+
+    def fail(**kwargs):
+        raise RuntimeError("failed rebuild")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Other, "model_rebuild", staticmethod(fail))
+        with pytest.raises(RuntimeError, match="failed rebuild"):
+            register_model()(Other)
+        assert "Other" not in DynamicBase._registry
+        with pytest.raises(RuntimeError, match="failed rebuild"):
+            register_type()(Candidate)
+        assert "Other" not in DynamicBase._registry
+        assert DynamicBase._subclass_union_getter(Parent) == [Existing]
+        assert isinstance(Consumer(item={"type": "Existing"}).item, Existing)
+        with pytest.raises(ValidationError):
+            Consumer(item={"type": "Candidate"})
+
+    register_type()(Candidate)
+    assert isinstance(Consumer(item={"type": "Candidate"}).item, Candidate)
+    assert DynamicBase._subclass_union_getter(Parent) == [Existing, Candidate]
+    assert DynamicBase._subclass_union_getter(Other) == [Candidate]
