@@ -475,6 +475,9 @@ members = [
     "40-standards/swarmauri_gitfilter_minio",
     "40-standards/swarmauri_gitfilter_s3fs",
     "40-standards/swarmauri_grantstore_sqlite",
+    "40-standards/swarmauri_guardrail_default",
+    "40-standards/swarmauri_guardrail_cost",
+    "40-standards/swarmauri_guardrail_composite",
     "40-standards/swarmauri_invoker_default",
     "40-standards/swarmauri_keyprovider_file",
     "40-standards/swarmauri_keyprovider_hierarchical",
@@ -764,6 +767,9 @@ swarmauri_metric_haversine = { workspace = true }
 swarmauri_delegation_attenuating = { workspace = true }
 swarmauri_execution_default = { workspace = true }
 swarmauri_grantstore_sqlite = { workspace = true }
+swarmauri_guardrail_default = { workspace = true }
+swarmauri_guardrail_cost = { workspace = true }
+swarmauri_guardrail_composite = { workspace = true }
 swarmauri_invoker_default = { workspace = true }
 swarmauri_permission_explicit = { workspace = true }
 swarmauri_taskmanager_default = { workspace = true }
