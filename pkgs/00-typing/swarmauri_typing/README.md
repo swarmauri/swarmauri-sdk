@@ -6,7 +6,7 @@
 <p align="center">Dynamic typing utilities for Swarmauri annotated unions, intersection metadata, and registry-driven component models.</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_typing/"><img alt="pypi: swarmauri_typing" src="https://img.shields.io/pypi/v/swarmauri_typing?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/00-typing/swarmauri_typing/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/00-typing/swarmauri_typing/pyproject.toml"><img alt="Source version: 0.11.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.1&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/00-typing/swarmauri_typing/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/00-typing/swarmauri_typing/pyproject.toml"><img alt="Layer: typing" src="https://img.shields.io/static/v1?label=Layer&amp;message=typing&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/00-typing/swarmauri_typing/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
@@ -200,6 +200,14 @@ assert any(
     for item in getattr(StoreUnion, "__metadata__", ())
 )
 ```
+
+**Select common descendants**
+
+Pass a callable that returns candidate classes to `IntersectionFactory`.
+For example, `factory = IntersectionFactory(lambda: [int, str, bool])`
+makes `factory[int, bool]` select only `bool`. Every constraint must hold.
+An empty result produces an annotated `Never`. The existing `Intersection`
+helper continues to find common ancestors.
 
 ### Configuration
 
