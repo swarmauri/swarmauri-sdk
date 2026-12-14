@@ -16,11 +16,9 @@ from swarmauri_base.YamlMixin import YamlMixin
 T = TypeVar("T", bound="ObserveBase")
 
 
-@DynamicBase.register_type()
+@DynamicBase.register_model()
 class ObserveBase(YamlMixin, TomlMixin, ServiceMixin, DynamicBase):
-    """
-    Base class for all components.
-    """
+    """Provide metadata and serialization for logging components."""
 
     _type: ClassVar[str] = "ObserveBase"
 
