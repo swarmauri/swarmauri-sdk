@@ -92,6 +92,7 @@ class ResourceTypes(Enum):
     MEASUREMENT = "Measurement"
     PARSER = "Parser"
     PROMPT = "Prompt"
+    PROMPT_SAMPLER = "PromptSampler"
     STATE = "State"
     CHAINSTEP = "ChainStep"
     SCHEMA_CONVERTER = "SchemaConverter"
