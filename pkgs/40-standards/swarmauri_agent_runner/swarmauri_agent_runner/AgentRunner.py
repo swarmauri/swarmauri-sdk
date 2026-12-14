@@ -1,11 +1,14 @@
 import hashlib
 import json
+import time
 from collections.abc import Callable, Mapping
 from dataclasses import asdict
 from typing import Any
 from uuid import uuid4
 
+from swarmauri_base.guardrails import enforce
 from swarmauri_base.tools.ToolBase import ToolBase
+from swarmauri_core.guardrails import GuardrailContext, IGuardrail
 from swarmauri_core.run_stores import IRunStore
 from swarmauri_core.tool_llms import (
     IToolStepModel,
@@ -44,6 +47,10 @@ class AgentRunner:
         approval_scope: str = "",
         dynamic_tools: Callable[[], Mapping[str, ToolBase]] | None = None,
         max_steps: int = 32,
+        guardrail: IGuardrail | None = None,
+        model_guardrail: IGuardrail | None = None,
+        guardrail_metadata: Callable[[RunState], Mapping[str, Any]]
+        | None = None,
     ):
         self.model = model
         self.step_model = model if isinstance(model, IToolStepModel) else None
@@ -55,6 +62,9 @@ class AgentRunner:
             raise ValueError("AskUserTool is managed by the runner")
         self.tools[ask_user.name] = ask_user
         self.max_steps = max_steps
+        self.guardrail = guardrail
+        self.model_guardrail = model_guardrail
+        self.guardrail_metadata = guardrail_metadata
         self.dynamic_tools = dynamic_tools
         if approval_policy is not None and not approval_scope:
             raise ValueError("An approval policy requires a configured scope")
@@ -156,7 +166,33 @@ class AgentRunner:
         return state
 
     def _propose(self, state: RunState) -> str | None:
+        if self.guardrail is not None or self.model_guardrail is not None:
+            metadata = dict(
+                self.guardrail_metadata(state)
+                if self.guardrail_metadata
+                else {}
+            )
+            metadata.update(
+                run_id=state.run_id,
+                iteration=state.iterations + 1,
+                elapsed_seconds=time.time() - state.started_at,
+            )
+            if self.guardrail is not None:
+                enforce(
+                    self.guardrail,
+                    GuardrailContext(
+                        "agent.step", input=state.messages, metadata=metadata
+                    ),
+                )
+            if self.model_guardrail is not None:
+                enforce(
+                    self.model_guardrail,
+                    GuardrailContext(
+                        "predict", input=state.messages, metadata=metadata
+                    ),
+                )
         tools = self._available_tools()
+        state.iterations += 1
         if self.step_model is None:
             message = self.model(list(state.messages), tools)
             calls = message.get("tool_calls") or []

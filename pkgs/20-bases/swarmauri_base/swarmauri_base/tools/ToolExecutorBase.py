@@ -8,9 +8,11 @@ from concurrent.futures import Future, ThreadPoolExecutor, TimeoutError
 from typing import Any
 
 from pydantic import ConfigDict, Field, PrivateAttr
+from swarmauri_core.guardrails import GuardrailContext
 from swarmauri_core.tools.IToolExecutor import IToolExecutor
 
 from swarmauri_base.ComponentBase import ComponentBase
+from swarmauri_base.guardrails import GuardrailDenied, enforce
 
 from .ToolExecutionError import (
     DuplicateToolCallError,
@@ -127,6 +129,36 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
             error=str(error),
         )
 
+    def _guard(
+        self, request: ToolExecutionRequest, context: Mapping[str, Any] | None
+    ) -> ToolExecutionResult | None:
+        policy = self.policy.guardrail
+        if policy is None:
+            return None
+        try:
+            enforce(
+                policy,
+                GuardrailContext(
+                    "tool.execute",
+                    input=request.arguments,
+                    metadata={
+                        **(context or {}),
+                        "tool_name": request.tool_name,
+                        "call_id": request.call_id,
+                    },
+                ),
+            )
+        except Exception as exc:
+            return ToolExecutionResult(
+                call_id=request.call_id,
+                tool_name=request.tool_name,
+                status="denied"
+                if isinstance(exc, GuardrailDenied)
+                else "failed",
+                error=str(exc),
+            )
+        return None
+
     def execute(
         self,
         tool: Any,
@@ -148,6 +180,11 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
             )
         if not approved:
             return self._denied(request, self.policy.approval_callback is None)
+        denial = self._guard(request, context)
+        if denial is not None:
+            return denial
+        if self.policy.guardrail is not None:
+            arguments = request.arguments
 
         def invoke() -> Any:
             result = self._target(tool)(**dict(arguments))
@@ -217,6 +254,11 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
             )
         if not approved:
             return self._denied(request, self.policy.approval_callback is None)
+        denial = self._guard(request, context)
+        if denial is not None:
+            return denial
+        if self.policy.guardrail is not None:
+            arguments = request.arguments
 
         async def invoke() -> Any:
             target = self._target(tool)
