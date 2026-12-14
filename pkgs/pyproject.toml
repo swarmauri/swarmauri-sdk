@@ -41,6 +41,9 @@ package = false
 
 [tool.uv.workspace]
 members = [
+    "997_deprecated_pending_migration/swarmauri_embedding_tfidf",
+    "997_deprecated_pending_migration/swarmauri_vectorstore_tfidf",
+    "997_deprecated_pending_migration/swarmauri_vectorstorecomparator_cosine",
     "40-standards/swarmauri_chain_callable",
     "40-standards/swarmauri_chain_chainstep",
     "40-standards/swarmauri_chain_context",
@@ -172,7 +175,6 @@ members = [
     "40-standards/swarmauri_transport_pubsub",
     "30-standard-kernel/swarmauri_vector_default",
     "40-standards/swarmauri_vectorstore_local_tfidf",
-    "40-standards/swarmauri_vectorstorecomparator_cosine",
     "20-bases/swarmauri_base",
     "50-community/swarmauri_billing_adyen",
     "50-community/swarmauri_billing_authorize_net",
@@ -227,7 +229,6 @@ members = [
     "50-community/swarmauri_llm_openai",
     "50-community/swarmauri_llm_openrouter",
     "50-community/swarmauri_llm_perplexity",
-    "90-deprecated/swarmauri_llm_playht",
     "50-community/swarmauri_llm_whisper",
     "50-community/swarmauri_llm_xai",
     "50-community/swarmauri_matrix_hamming74",
@@ -336,7 +337,6 @@ members = [
     "70-experimental/swarmauri_parser_asn1",
     "70-experimental/swarmauri_certs_pkcs11",
     "70-experimental/swarmauri_crypto_sodium",
-    "90-deprecated/swarmauri_experimental",
     "70-experimental/swarmauri_keyprovider_pkcs11",
     "70-experimental/swarmauri_tests_component",
     "70-experimental/swarmauri_tests_loc_tersity",
@@ -586,7 +586,6 @@ members = [
     "40-standards/swarmauri_transport_udp",
     "40-standards/swarmauri_transport_uds_unicast",
     "40-standards/swarmauri_transport_wsjsonrpcmux",
-    "90-deprecated/swarmauri_tts_playht",
     "40-standards/swarmauri_tts_azure",
     "40-standards/swarmauri_tts_cartesia",
     "40-standards/swarmauri_tts_deepgram",
@@ -620,6 +619,9 @@ members = [
 ]
 
 [tool.uv.sources]
+swarmauri_embedding_tfidf = { workspace = true }
+swarmauri_vectorstore_tfidf = { workspace = true }
+swarmauri_vectorstorecomparator_cosine = { workspace = true }
 swarmauri_chain_callable = { workspace = true }
 swarmauri_chain_chainstep = { workspace = true }
 swarmauri_chain_context = { workspace = true }
@@ -751,7 +753,6 @@ swarmauri_taskstrategy_roundrobin = { workspace = true }
 swarmauri_transport_pubsub = { workspace = true }
 swarmauri_vector_default = { workspace = true }
 swarmauri_vectorstore_local_tfidf = { workspace = true }
-swarmauri_vectorstorecomparator_cosine = { workspace = true }
 swarmauri_vectorstore_workspace = { workspace = true }
 swarmauri_embedding_workspace = { workspace = true }
 swarmauri_geostore_postgis = { workspace = true }
@@ -933,7 +934,6 @@ swarmauri_distance_manhattan = { workspace = true }
 swarmauri_distance_minkowski = { workspace = true }
 swarmauri_distance_sorensen_dice = { workspace = true }
 swarmauri_distance_squared_euclidean = { workspace = true }
-swarmauri_experimental = { workspace = true }
 swamauri_metric_wasserstein = { workspace = true }
 swarmauri_embedding_doc2vec = { workspace = true }
 swarmauri_embedding_mlm = { workspace = true }
@@ -989,7 +989,6 @@ swarmauri_llm_nvidia_nim = { workspace = true }
 swarmauri_llm_openai = { workspace = true }
 swarmauri_llm_openrouter = { workspace = true }
 swarmauri_llm_perplexity = { workspace = true }
-swarmauri_llm_playht = { workspace = true }
 swarmauri_llm_whisper = { workspace = true }
 swarmauri_llm_xai = { workspace = true }
 swarmauri_matrix_hamming74 = { workspace = true }
@@ -1154,7 +1153,6 @@ swarmauri_transport_stdio = { workspace = true }
 swarmauri_transport_tcpunicast = { workspace = true }
 swarmauri_transport_tls_unicast = { workspace = true }
 swarmauri_transport_wsjsonrpcmux = { workspace = true }
-swarmauri_tts_playht = { workspace = true }
 swarmauri_typing = { workspace = true }
 swarmauri_vectorstore_annoy = { workspace = true }
 swarmauri_vectorstore_cloudweaviate = { workspace = true }
@@ -1188,12 +1186,10 @@ tigr = { workspace = true }
 
 [tool.pytest.ini_options]
 norecursedirs = [
-    "deprecated",
-    "experimental", 
-    #"community",
-    "swarmauri_embedding_tfidf",
-    "swarmauri_vectorstore_tfidf"
-    ]
+    "990_deprecated_unpublished",
+    "999_deprecated_dead",
+    "experimental",
+]
 
 markers = [
     "test: standard test",
@@ -1220,7 +1216,7 @@ asyncio_default_fixture_loop_scope = "function"
 [tool.ruff]
 required-version = "==0.15.21"
 line-length = 79
-exclude = ["70-experimental", ".config", "**/*.bak.py"]
+exclude = ["70-experimental", "990_deprecated_unpublished", "999_deprecated_dead", ".config", "**/*.bak.py"]
 
 [tool.ruff.lint]
 extend-select = ["E501"]

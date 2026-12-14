@@ -9,9 +9,8 @@ from swarmauri_base.vector_stores.VectorStoreSaveLoadMixin import (
     VectorStoreSaveLoadMixin,
 )
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_vectorstorecomparator_cosine import (
-    CosineSimilarityComparator,
-)
+from swarmauri_base.vector_stores import SimilarityVectorStoreComparator
+from swarmauri_similarity_cosine import CosineSimilarity
 
 
 @ComponentBase.register_type(VectorStoreBase, "MlmVectorStore")
@@ -23,7 +22,7 @@ class MlmVectorStore(
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self._embedder = MlmEmbedding()
-        self._comparator = CosineSimilarityComparator()
+        self._comparator = SimilarityVectorStoreComparator(CosineSimilarity())
         self.documents: List[Document] = []
 
     def add_document(self, document: Document) -> None:

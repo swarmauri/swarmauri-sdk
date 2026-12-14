@@ -100,9 +100,6 @@ def test_distance_workspace_members_have_root_sources():
     for package_name in DISTANCE_WORKSPACE_PACKAGES:
         assert f"{package_name} = {{ workspace = true }}" in root_pyproject
 
-    assert '"90-deprecated/swarmauri_experimental"' in root_pyproject
-    assert "swarmauri_experimental = { workspace = true }" in root_pyproject
-
 
 @pytest.mark.unit
 def test_wasserstein_metric_uses_metric_entry_point_namespace():
@@ -154,4 +151,4 @@ def test_distance_packages_removed_by_v0120():
     for package_name in DISTANCE_PACKAGES:
         assert f"40-standards/{package_name}" not in workspace
         assert not (root / "pkgs" / "40-standards" / package_name).exists()
-        assert (root / "pkgs" / "90-deprecated" / package_name).exists()
+        assert (root / "pkgs" / "999_deprecated_dead" / package_name).exists()

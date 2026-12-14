@@ -12,9 +12,8 @@ from swarmauri_embedding_doc2vec.Doc2VecEmbedding import (
     Doc2VecEmbedding,
 )
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_vectorstorecomparator_cosine import (
-    CosineSimilarityComparator,
-)
+from swarmauri_base.vector_stores import SimilarityVectorStoreComparator
+from swarmauri_similarity_cosine import CosineSimilarity
 
 
 @ComponentBase.register_type(VectorStoreBase, "Doc2VecVectorStore")
@@ -26,7 +25,7 @@ class Doc2VecVectorStore(
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self._embedder = Doc2VecEmbedding()
-        self._comparator = CosineSimilarityComparator()
+        self._comparator = SimilarityVectorStoreComparator(CosineSimilarity())
 
     def add_document(self, document: Document) -> None:
         self._embedder.fit([document.content])

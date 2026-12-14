@@ -276,13 +276,14 @@ Changes to `swarmauri_distance_cosine` follow the maintainer review process of [
 
 - Preferred package: [swarmauri_standard](https://pypi.org/project/swarmauri_standard/)
 - Preferred import: `swarmauri_similarity_cosine.CosineSimilarity.CosineSimilarity`
-- Vector-store replacement: `swarmauri_vectorstorecomparator_cosine.CosineSimilarityComparator.CosineSimilarityComparator`
+- For vector stores, use the generic similarity adapter as shown below.
 
 ```python
+from swarmauri_base.vector_stores import SimilarityVectorStoreComparator
 from swarmauri_similarity_cosine import CosineSimilarity
 
-similarity = CosineSimilarity()
-score = similarity.similarity([1.0, 0.0], [1.0, 0.0])
+comparator = SimilarityVectorStoreComparator(CosineSimilarity())
+score = comparator.score([1.0, 0.0], [1.0, 0.0])
 ```
 
 ```bash

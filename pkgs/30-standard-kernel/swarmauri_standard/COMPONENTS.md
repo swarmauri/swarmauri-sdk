@@ -150,6 +150,5 @@ Choose a measurement by the former result key. Call it with a list or pandas Ser
 | `swarmauri_standard.task_mgmt_strategies.RoundRobinStrategy` | [swarmauri_taskstrategy_roundrobin](../../40-standards/swarmauri_taskstrategy_roundrobin/README.md) | `from swarmauri_taskstrategy_roundrobin import RoundRobinStrategy` |
 | `swarmauri_standard.transports.PubSubTransport` | [swarmauri_transport_pubsub](../../40-standards/swarmauri_transport_pubsub/README.md) | `from swarmauri_transport_pubsub import PubSubTransport` |
 | `swarmauri_standard.utils.retry_decorator` | [swarmauri_retry_http](../../30-standard-kernel/swarmauri_retry_http/README.md) | `from swarmauri_retry_http import retry_on_status_codes` |
-| `swarmauri_standard.vector_stores.CosineSimilarityComparator` | [swarmauri_vectorstorecomparator_cosine](../../40-standards/swarmauri_vectorstorecomparator_cosine/README.md) | `from swarmauri_vectorstorecomparator_cosine import CosineSimilarityComparator` |
 | `swarmauri_standard.vector_stores.TfidfVectorStore` | [swarmauri_vectorstore_local_tfidf](../../40-standards/swarmauri_vectorstore_local_tfidf/README.md) | `from swarmauri_vectorstore_local_tfidf import TfidfVectorStore` |
 | `swarmauri_standard.vectors.Vector` | [swarmauri_vector_default](../../30-standard-kernel/swarmauri_vector_default/README.md) | `from swarmauri_vector_default import Vector` |

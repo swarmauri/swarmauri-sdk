@@ -6,9 +6,8 @@ from pinecone import ServerlessSpec
 
 from swarmauri_document_default import Document
 from swarmauri_embedding_doc2vec.Doc2VecEmbedding import Doc2VecEmbedding
-from swarmauri_vectorstorecomparator_cosine import (
-    CosineSimilarityComparator,
-)
+from swarmauri_base.vector_stores import SimilarityVectorStoreComparator
+from swarmauri_similarity_cosine import CosineSimilarity
 
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
@@ -48,7 +47,7 @@ class PineconeVectorStore(
         """
         super().__init__(**kwargs)
         self._embedder = Doc2VecEmbedding(vector_size=self.vector_size)
-        self._comparator = CosineSimilarityComparator()
+        self._comparator = SimilarityVectorStoreComparator(CosineSimilarity())
 
     def delete(self):
         """

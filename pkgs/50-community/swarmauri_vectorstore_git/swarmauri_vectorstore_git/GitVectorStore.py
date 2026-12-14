@@ -11,9 +11,8 @@ from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
 )
 from swarmauri_document_default import Document
 from swarmauri_embedding_local_tfidf import TfidfEmbedding
-from swarmauri_vectorstorecomparator_cosine import (
-    CosineSimilarityComparator,
-)
+from swarmauri_base.vector_stores import SimilarityVectorStoreComparator
+from swarmauri_similarity_cosine import CosineSimilarity
 
 
 ScopeLiteral = Literal["head", "ref", "all_refs"]
@@ -37,7 +36,7 @@ class GitVectorStore(VectorStoreRetrieveMixin, VectorStoreBase):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self._comparator = CosineSimilarityComparator()
+        self._comparator = SimilarityVectorStoreComparator(CosineSimilarity())
         self._embedder = TfidfEmbedding()
         self._document_map: Dict[str, Document] = {}
         self.documents = []
