@@ -3,13 +3,11 @@
 from typing import Literal
 
 from pydantic import ConfigDict, Field, SecretStr
-from swarmauri_core.guardrails import IGuardrail
 from swarmauri_core.models.IModel import IModel
 
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 from swarmauri_base.model_providers.ModelProviderBase import ModelProviderBase
 
-from .GuardedModel import GuardedModel
 from .ModelCapabilitiesBase import ModelCapabilitiesBase
 
 
@@ -27,12 +25,3 @@ class ModelBase(IModel, ComponentBase):
     resource: str = Field(default=ResourceTypes.MODEL.value, frozen=True)
     type: Literal["ModelBase"] = "ModelBase"
     model_config = ConfigDict(extra="allow", arbitrary_types_allowed=True)
-
-    def with_guardrail(
-        self,
-        guardrail: IGuardrail,
-        *,
-        output_guardrail: IGuardrail | None = None,
-    ) -> GuardedModel:
-        """Return a guarded adapter without changing this provider instance."""
-        return GuardedModel(self, guardrail, output_guardrail=output_guardrail)

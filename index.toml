@@ -2491,6 +2491,21 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-guardedmodel-default"
+name = "swarmauri_guardedmodel_default"
+path = "pkgs/40-standards/swarmauri_guardedmodel_default"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardedmodel"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-guardrail-default"
 name = "swarmauri_guardrail_default"
 path = "pkgs/40-standards/swarmauri_guardrail_default"

@@ -17,22 +17,8 @@ def test_round_trip_and_boundary():
     )
 
 
-def test_nested_stream_output():
-    from swarmauri_base.guardrails import GuardrailDenied
-    from swarmauri_base.models.GuardedModel import GuardedModel
-
-    class Provider:
-        def stream(self, prompt):
-            yield "priv"
-            yield "ate"
-
+def test_nested_content():
     guard = ContentGuardrail(blocked_terms=["private"])
     assert not guard.evaluate(
         GuardrailContext("predict", input=[{"content": "Private"}])
     )
-    stream = GuardedModel(Provider(), guard, output_guardrail=guard).stream(
-        "ok"
-    )
-    assert next(stream) == "priv"
-    with pytest.raises(GuardrailDenied):
-        next(stream)
