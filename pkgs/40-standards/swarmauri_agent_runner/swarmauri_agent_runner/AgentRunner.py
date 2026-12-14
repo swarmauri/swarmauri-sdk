@@ -6,9 +6,15 @@ from dataclasses import asdict
 from typing import Any
 from uuid import uuid4
 
-from swarmauri_base.guardrails import enforce
+from swarmauri_base.guardrails.enforcement import enforce_all
+from swarmauri_base.guardrails.GuardrailMixin import GuardrailMixin
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_core.guardrails import GuardrailContext, IGuardrail
+from swarmauri_core.guardrails import (
+    AgentGuardrailContext,
+    IGuardrail,
+    ModelGuardrailContext,
+)
+from swarmauri_core.guards import IGuard
 from swarmauri_core.run_stores import IRunStore
 from swarmauri_core.tool_llms import (
     IToolStepModel,
@@ -32,7 +38,7 @@ ModelStep = Callable[
 ]
 
 
-class AgentRunner:
+class AgentRunner(GuardrailMixin):
     """Dispatch tool calls and resume a checkpointed conversation."""
 
     def __init__(
@@ -47,8 +53,10 @@ class AgentRunner:
         approval_scope: str = "",
         dynamic_tools: Callable[[], Mapping[str, ToolBase]] | None = None,
         max_steps: int = 32,
-        guardrail: IGuardrail | None = None,
-        model_guardrail: IGuardrail | None = None,
+        guard: IGuard | None = None,
+        guardrails: tuple[IGuardrail, ...] = (),
+        model_guard: IGuard | None = None,
+        model_guardrails: tuple[IGuardrail, ...] = (),
         guardrail_metadata: Callable[[RunState], Mapping[str, Any]]
         | None = None,
     ):
@@ -62,8 +70,16 @@ class AgentRunner:
             raise ValueError("AskUserTool is managed by the runner")
         self.tools[ask_user.name] = ask_user
         self.max_steps = max_steps
-        self.guardrail = guardrail
-        self.model_guardrail = model_guardrail
+        self.guard = guard
+        self.guardrails = tuple(guardrails)
+        self.output_guardrails = ()
+        self._validate_policy()
+        self.model_guard = model_guard
+        self.model_guardrails = tuple(model_guardrails)
+        if model_guard is not None and model_guardrails:
+            raise ValueError(
+                "Configure either model_guard or model_guardrails"
+            )
         self.guardrail_metadata = guardrail_metadata
         self.dynamic_tools = dynamic_tools
         if approval_policy is not None and not approval_scope:
@@ -166,7 +182,12 @@ class AgentRunner:
         return state
 
     def _propose(self, state: RunState) -> str | None:
-        if self.guardrail is not None or self.model_guardrail is not None:
+        if (
+            self.guard is not None
+            or self.guardrails
+            or self.model_guard is not None
+            or self.model_guardrails
+        ):
             metadata = dict(
                 self.guardrail_metadata(state)
                 if self.guardrail_metadata
@@ -177,20 +198,26 @@ class AgentRunner:
                 iteration=state.iterations + 1,
                 elapsed_seconds=time.time() - state.started_at,
             )
-            if self.guardrail is not None:
-                enforce(
-                    self.guardrail,
-                    GuardrailContext(
-                        "agent.step", input=state.messages, metadata=metadata
-                    ),
+            self.enforce_guardrails(
+                AgentGuardrailContext(
+                    "agent.step",
+                    input=state.messages,
+                    metadata=metadata,
+                    run_id=state.run_id,
+                    iteration=state.iterations + 1,
+                    elapsed_seconds=metadata["elapsed_seconds"],
                 )
-            if self.model_guardrail is not None:
-                enforce(
-                    self.model_guardrail,
-                    GuardrailContext(
-                        "predict", input=state.messages, metadata=metadata
-                    ),
-                )
+            )
+            model_context = ModelGuardrailContext(
+                "predict",
+                input=state.messages,
+                metadata=metadata,
+                model_name=getattr(self.model, "name", None),
+            )
+            if self.model_guard is not None:
+                self.model_guard.enforce(model_context)
+            elif self.model_guardrails:
+                enforce_all(self.model_guardrails, model_context)
         tools = self._available_tools()
         state.iterations += 1
         if self.step_model is None:

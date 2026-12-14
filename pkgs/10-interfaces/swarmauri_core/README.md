@@ -45,7 +45,7 @@ Use `swarmauri_core` when you are designing or implementing a Swarmauri-compatib
 
 ### Features
 
-- IGuardedModel combines model identity, prediction methods and input and output policies.
+- IGuard separates advisory evaluation from admission. Agent, tool, model and provider contexts carry typed operation details.
 - IGuardrail evaluates a GuardrailContext and reports a GuardrailResult.
 - IPromptSampler defines single and batch selection from stored or per-call candidates.
 The package is intentionally implementation-light. It defines contracts, protocol shapes, enums, and shared types so implementation packages can interoperate without depending on each other directly.

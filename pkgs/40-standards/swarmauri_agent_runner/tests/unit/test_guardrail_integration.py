@@ -17,7 +17,7 @@ class Check(IGuardrail):
 
 
 @pytest.mark.parametrize(
-    "key,op", [("guardrail", "agent.step"), ("model_guardrail", "predict")]
+    "key,op", [("guardrails", "agent.step"), ("model_guardrails", "predict")]
 )
 def test_checkpoint_preserves_limit(tmp_path, key, op):
     calls = []
@@ -39,7 +39,7 @@ def test_checkpoint_preserves_limit(tmp_path, key, op):
             model,
             SqliteRunStore(tmp_path / "run.db"),
             max_steps=1,
-            **{key: Check(op)},
+            **{key: [Check(op)]},
         )
 
     first = create().start("hello")

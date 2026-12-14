@@ -1,12 +1,12 @@
 [project]
-name = "swarmauri_guardedmodel_default"
+name = "swarmauri_guard_default"
 version = "0.1.0"
-description = "Apply request and response policies to an existing model during prediction, batching and streaming."
+description = "Apply a fixed sequence of guardrails to every operation."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11,<3.16"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
-keywords = ["swarmauri", "guardrails", "model-inference", "streaming", "prediction", "python-sdk"]
+keywords = ["swarmauri", "guards", "guardrails", "execution-policy", "default", "python-sdk"]
 classifiers = [
     "Development Status :: 1 - Planning",
     "Programming Language :: Python :: 3.11",
@@ -21,11 +21,10 @@ license-files = ["LICENSE", "NOTICE"]
 [project.urls]
 Repository = "https://github.com/swarmauri/swarmauri-sdk"
 
-[project.entry-points."swarmauri.guarded_models"]
-GuardedModel = "swarmauri_guardedmodel_default:GuardedModel"
+[project.entry-points."swarmauri.guards"]
+Guard = "swarmauri_guard_default:Guard"
 
 [tool.uv.sources]
-swarmauri_guardrail_content = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 
@@ -36,14 +35,14 @@ brand = "swarmauri"
 brand_catalog = "../../../tools/readme/brands.toml"
 repository = "https://github.com/swarmauri/swarmauri-sdk"
 ref = "master"
-package_path = "pkgs/40-standards/swarmauri_guardedmodel_default"
+package_path = "pkgs/40-standards/swarmauri_guard_default"
 layer = "standards"
 lifecycle = "active"
 license_file = "LICENSE"
 notice_file = "NOTICE"
 
 [tool.readme_standards.distributions.pypi]
-name = "swarmauri_guardedmodel_default"
+name = "swarmauri_guard_default"
 published = false
 
 [tool.readme_standards.examples.quick_start]
@@ -64,11 +63,11 @@ url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-stand
 
 [tool.readme_standards.statuses.tests]
 label = "example source"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardedmodel_default/tests/unit/test_readme_sources.py"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guard_default/tests/unit/test_readme_sources.py"
 
 [tool.readme_standards.statuses.certification]
 label = "not certified"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardedmodel_default/README.md#certification-status"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guard_default/README.md#certification-status"
 
 [tool.readme_standards.statuses.governance]
 label = "repository policy"
@@ -84,7 +83,6 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
-    "swarmauri_guardrail_content",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "pytest-timeout>=2.3.1",

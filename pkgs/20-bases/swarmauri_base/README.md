@@ -45,8 +45,9 @@ Use `swarmauri_base` when implementing a Swarmauri component that needs serializ
 
 ### Features
 
-- Subclass `GuardedModelBase` to implement guarded prediction, batch and streaming methods. Install `swarmauri_guardedmodel_default` for the standard implementation. Pass trusted counts via `guardrail_metadata`. The adapter removes that keyword before calling the provider. Calling the original model bypasses the adapter. Streaming checks cumulative text or individual structured chunks before yielding. Earlier chunks may already be visible.
-- Configure `ToolExecutionPolicy(guardrail=policy)` to check `tool.execute` after approval. A denial returns a denied result. Policy errors return a failed result. Both prevent invocation. The actual tool name overrides context metadata.
+- Use `guard=...` or `guardrails=[...]` on agents, models, tools and providers. GuardrailMixin runs checks on agent exec and batch methods, model prediction, batching and streaming, tool calls and provider prepare_connection. Live policies are excluded from serialization. Reattach them when loading resources.
+- Use `output_guardrails` to check results. Streaming checks accumulated text or individual structured chunks. Earlier chunks may already be visible. Pass trusted counts via `guardrail_metadata` to guarded agent and model calls.
+- Configure `ToolExecutionPolicy(guard=policy)` to check `tool.execute` after approval. A denial returns a denied result. Policy errors return a failed result. Both prevent invocation. The actual tool name overrides context metadata.
 - Direct enforcement raises `GuardrailDenied` on rejection. Cost evaluation remains advisory. Reserve and settle charges separately.
 
 - GuardrailBase provides a common resource identity for execution policies.

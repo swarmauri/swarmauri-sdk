@@ -26,7 +26,9 @@ def test_executor_cannot_override_actual_tool():
     policy = ToolPermissionGuardrail(
         allowed_tools=["read", "delete"], denied_tools=["delete"]
     )
-    executor = ToolExecutorBase(policy=ToolExecutionPolicy(guardrail=policy))
+    executor = ToolExecutorBase(
+        policy=ToolExecutionPolicy(guardrails=[policy])
+    )
 
     def delete():
         pytest.fail("denied tool ran")

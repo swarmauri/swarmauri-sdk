@@ -1,10 +1,8 @@
 import pytest
+from swarmauri_core.guardrails import GuardrailResult, IGuardrail
+
 from swarmauri_base.guardrails import GuardrailDenied
 from swarmauri_base.models.ModelBase import ModelBase
-from swarmauri_core.guarded_models import IGuardedModel
-from swarmauri_core.guardrails import GuardrailResult, IGuardrail
-from swarmauri_guardedmodel_default import GuardedModel
-from swarmauri_guardrail_content import ContentGuardrail
 
 pytestmark = pytest.mark.unit
 
@@ -38,9 +36,7 @@ class Model(ModelBase):
 
 @pytest.mark.asyncio
 async def test_model_admission():
-    adapter = GuardedModel(
-        model=Model(), guardrail=Policy(), output_guardrail=Policy()
-    )
+    adapter = Model(guardrails=[Policy()], output_guardrails=[Policy()])
     assert (
         adapter.predict("ok", guardrail_metadata={"input_tokens": 1}) == "ok"
     )
@@ -54,26 +50,3 @@ async def test_model_admission():
         await adapter.apredict("blocked")
     with pytest.raises(GuardrailDenied):
         await anext(adapter.astream("blocked"))
-
-
-def test_identity_and_stream_denial():
-    class Provider(Model):
-        def stream(self, prompt):
-            yield "priv"
-            yield "ate"
-
-    model = Provider(name="example", api_key="secret")
-    guard = ContentGuardrail(blocked_terms=["private"])
-    wrapped = GuardedModel(
-        model=model, guardrail=guard, output_guardrail=guard
-    )
-    assert isinstance(wrapped, IGuardedModel)
-    assert wrapped.name == model.name
-    assert wrapped.capabilities is model.capabilities
-    assert wrapped.provider is model.provider
-    assert wrapped.resource == "GuardedModel"
-    assert "model" not in wrapped.model_dump()
-    stream = wrapped.stream("ok")
-    assert next(stream) == "priv"
-    with pytest.raises(GuardrailDenied):
-        next(stream)

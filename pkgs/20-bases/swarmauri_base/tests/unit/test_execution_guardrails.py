@@ -18,7 +18,9 @@ class Policy(IGuardrail):
 
 @pytest.mark.asyncio
 async def test_both_tool_paths():
-    executor = ToolExecutorBase(policy=ToolExecutionPolicy(guardrail=Policy()))
+    executor = ToolExecutorBase(
+        policy=ToolExecutionPolicy(guardrails=[Policy()])
+    )
 
     def forbidden():
         pytest.fail("guardrail bypass")

@@ -22,3 +22,19 @@ def test_nested_content():
     assert not guard.evaluate(
         GuardrailContext("predict", input=[{"content": "Private"}])
     )
+
+
+def test_stream_output():
+    from swarmauri_base.guardrails import GuardrailDenied
+    from swarmauri_base.models.ModelBase import ModelBase
+
+    class Provider(ModelBase):
+        def stream(self, prompt):
+            yield "priv"
+            yield "ate"
+
+    guard = ContentGuardrail(blocked_terms=["private"])
+    stream = Provider(output_guardrails=[guard]).stream("ok")
+    assert next(stream) == "priv"
+    with pytest.raises(GuardrailDenied):
+        next(stream)

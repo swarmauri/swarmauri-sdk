@@ -45,7 +45,7 @@ Choose `swarmauri_agent_runner` when your integration needs run model tool calls
 
 ### Features
 
-- Set `guardrail` for agent steps and `model_guardrail` for model proposals. The operation names are `agent.step` and `predict`. Each check receives the transcript, run ID, elapsed seconds and one-based model iteration. An optional `guardrail_metadata(state)` callback supplies trusted token or cost estimates.
+- Set `guard` or `guardrails` for agent steps and `model_guard` or `model_guardrails` for model proposals. The operation names are `agent.step` and `predict`. Each check receives the transcript, run ID, elapsed seconds and one-based model iteration. An optional `guardrail_metadata(state)` callback supplies trusted token or cost estimates.
 - Denial raises `GuardrailDenied` before a proposal. Saved runs retain iteration count and start time, including time spent waiting for input. Older checkpoints start accounting on first load. Configure the executor policy separately for tools.
 
 - Run model tool calls and resume checkpointed human interactions.
