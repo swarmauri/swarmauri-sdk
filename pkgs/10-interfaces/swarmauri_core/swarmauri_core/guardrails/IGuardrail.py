@@ -22,7 +22,7 @@ class GuardrailContext:
 
 @dataclass(frozen=True)
 class GuardrailResult:
-    """A decision and optional diagnostic information. Inspect allowed explicitly."""
+    """A policy decision with optional diagnostic information."""
 
     allowed: bool
     reason: str | None = None
