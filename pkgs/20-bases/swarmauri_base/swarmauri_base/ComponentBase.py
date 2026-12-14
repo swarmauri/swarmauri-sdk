@@ -92,6 +92,7 @@ class ResourceTypes(Enum):
     MESSAGE = "Message"
     MEASUREMENT = "Measurement"
     PARSER = "Parser"
+    GUARDRAIL = "Guardrail"
     PROMPT = "Prompt"
     PROMPT_SAMPLER = "PromptSampler"
     STATE = "State"

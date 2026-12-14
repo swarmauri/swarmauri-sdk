@@ -2356,6 +2356,51 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-guardrail-composite"
+name = "swarmauri_guardrail_composite"
+path = "pkgs/40-standards/swarmauri_guardrail_composite"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-cost"
+name = "swarmauri_guardrail_cost"
+path = "pkgs/40-standards/swarmauri_guardrail_cost"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-default"
+name = "swarmauri_guardrail_default"
+path = "pkgs/40-standards/swarmauri_guardrail_default"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-promptsampler-default"
 name = "swarmauri_promptsampler_default"
 path = "pkgs/40-standards/swarmauri_promptsampler_default"
