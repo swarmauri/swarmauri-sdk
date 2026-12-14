@@ -208,6 +208,46 @@ and headers while ASGI sends the body incrementally. Return the response from
 default `await call_next(request)`. Middleware can also return its own ASGI
 response, including `Response` or `JSONResponse` from the same module.
 
+**Require multiple capabilities**
+
+Use `SubclassIntersection[Model, Vision]` for a field that accepts registered
+implementations of both classes. Mark a capability with
+`@register_model(mixin=True)` to keep it out of the subtype namespaces.
+
+```python
+from swarmauri_base import SubclassIntersection, register_model, register_type
+from swarmauri_base.DynamicBase import DynamicBase
+
+
+@register_model()
+class Model(DynamicBase):
+    pass
+
+
+@register_model(mixin=True)
+class Vision:
+    pass
+
+
+@register_model()
+class Request(DynamicBase):
+    model: SubclassIntersection[Model, Vision]
+
+
+@register_type()
+class Camera(Model, Vision):
+    pass
+
+
+request = Request.model_validate({"model": {"type": "Camera"}})
+assert isinstance(request.model, Camera)
+```
+
+Registration rebuilds registered consumers such as `Request`. Until a match
+exists, validation rejects every value. Registering a type without an explicit
+resource includes its direct bases and registered ancestors, skipping mixins.
+An explicit resource list limits which namespaces receive the type.
+
 ### Configuration
 
 The [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/swarmauri_base/__init__.py) references configuration keys `PATH`, `SWARMAURI_CONFIG`. Consult the constructor or function signature before supplying them; a referenced key is not necessarily a global environment variable.

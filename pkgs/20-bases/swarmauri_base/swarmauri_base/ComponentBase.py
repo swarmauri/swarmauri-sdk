@@ -16,6 +16,7 @@ from swarmauri_base.DynamicBase import DynamicBase
 # Export Subclass Union for Legacy Support
 ###########################################
 from swarmauri_base.DynamicBase import (
+    SubclassIntersection as SubclassIntersection,
     SubclassUnion as SubclassUnion,  # noqa: PLC0414
 )
 from swarmauri_base.LoggerMixin import LoggerMixin
@@ -30,7 +31,7 @@ from swarmauri_base.YamlMixin import YamlMixin
 T = TypeVar("T", bound="ComponentBase")
 
 
-@DynamicBase.register_type()
+@DynamicBase.register_model()
 class ComponentBase(
     LoggerMixin, YamlMixin, TomlMixin, ServiceMixin, DynamicBase
 ):

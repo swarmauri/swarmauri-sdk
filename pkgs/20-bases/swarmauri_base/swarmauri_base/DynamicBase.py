@@ -29,11 +29,18 @@ from typing import (
 )
 
 from pydantic import BaseModel, ConfigDict, Field
-from swarmauri_typing import UnionFactory, UnionFactoryMetadata
+from swarmauri_typing import (
+    IntersectionFactory,
+    IntersectionFactoryMetadata,
+    UnionFactory,
+    UnionFactoryMetadata,
+)
+from pydantic_core import core_schema
 
 from swarmauri_base.glogging import glogger
 
 T = TypeVar("T", bound="DynamicBase")
+M = TypeVar("M")
 
 
 class DynamicBase(BaseModel):
@@ -503,8 +510,12 @@ class DynamicBase(BaseModel):
         # Process each base model in the registry.
         for model_name, entry in cls._registry.items():
             base_model = entry["model_cls"]
-            models_with_fields.setdefault(base_model, {})
-            for field_name, field_info in base_model.model_fields.items():
+            if entry.get("mixin"):
+                continue
+            # Plain Python bases can own a namespace without a Pydantic schema.
+            if issubclass(base_model, BaseModel):
+                models_with_fields.setdefault(base_model, {})
+            for field_name in getattr(base_model, "model_fields", {}):
                 field_annotation = base_model.__annotations__.get(field_name)
                 if not field_annotation:
                     continue
@@ -615,15 +626,17 @@ class DynamicBase(BaseModel):
     @classmethod
     def register_model(
         cls,
-    ) -> Callable[[builtins.type[BaseModel]], builtins.type[BaseModel]]:
+        *,
+        mixin: bool = False,
+    ) -> Callable[[builtins.type[M]], builtins.type[M]]:
         """
-        Decorator to register a base model in the unified registry.
+        Register a model, or a constraint-only mixin with no subtype namespace.
 
         Returns:
             Callable: A decorator function that registers the model class.
         """
 
-        def decorator(model_cls: type[BaseModel]):
+        def decorator(model_cls: builtins.type[M]) -> builtins.type[M]:
             """Register ``model_cls`` as a base model."""
             model_name = model_cls.__name__
             if model_name in cls._registry:
@@ -635,6 +648,7 @@ class DynamicBase(BaseModel):
 
             cls._registry[model_name] = {
                 "model_cls": model_cls,
+                "mixin": mixin,
                 "subtypes": {},
             }
             glogger.debug("Registered base model '%s'.", model_name)
@@ -659,8 +673,8 @@ class DynamicBase(BaseModel):
         Parameters:
             resource_type (Optional[Union[Type[T], List[Type[T]]]]):
                 The base model(s) under which to register the subtype. If None,
-                all direct base classes (except DynamicBase)
-                are used.
+                direct bases and registered ancestors are used. Mixins
+                participate in constraints but never own subtype entries.
             type_name (Optional[str]): An optional custom type name for the
             subtype.
 
@@ -672,7 +686,16 @@ class DynamicBase(BaseModel):
             """Register ``subclass`` as a subtype."""
             if resource_type is None:
                 resource_types = [
-                    base for base in subclass.__bases__ if base is not cls
+                    base
+                    for base in subclass.__mro__[1:]
+                    if base not in (DynamicBase, BaseModel, object)
+                    and (
+                        base in subclass.__bases__
+                        or cls._registry.get(base.__name__, {}).get(
+                            "model_cls"
+                        )
+                        is base
+                    )
                 ]
             elif not isinstance(resource_type, list):
                 resource_types = [resource_type]
@@ -685,6 +708,8 @@ class DynamicBase(BaseModel):
                         f"'{subclass.__name__}' must be a subclass of "
                         f"'{rt.__name__}'."
                     )
+                if cls._registry.get(rt.__name__, {}).get("mixin"):
+                    continue
                 final_type_name = type_name or getattr(
                     subclass, "_type", subclass.__name__
                 )
@@ -727,8 +752,41 @@ class DynamicBase(BaseModel):
 
 
 ###########################################
-# Exports: Subclass Union
+# Registry-backed annotations
 ###########################################
+def _registered_subtypes():
+    """Yield candidates across namespaces, including explicitly registered types."""
+    for entry in DynamicBase._registry.values():
+        yield from entry["subtypes"].values()
+
+
+class _SubclassConstraints(IntersectionFactoryMetadata):
+    """Resolve the intersection again whenever Pydantic rebuilds a model."""
+
+    def __get_pydantic_core_schema__(self, source, handler):
+        matches = self.matches(_registered_subtypes())
+        if not matches:
+            return core_schema.no_info_plain_validator_function(
+                self._reject,
+            )
+        return handler.generate_schema(
+            Annotated[Union[matches], Field(discriminator="type")]
+        )
+
+    def __get_pydantic_json_schema__(self, schema, handler):
+        if schema["type"] == "function-plain":
+            # No JSON value can satisfy an empty intersection.
+            return {"not": {}}
+        return handler(schema)
+
+    def _reject(self, value):
+        names = ", ".join(base.__name__ for base in self.classes)
+        raise ValueError(f"No registered subtype satisfies {names}")
+
+
+SubclassIntersection = IntersectionFactory(
+    _registered_subtypes, _SubclassConstraints
+)
 DynamicBase._set_subclass_union_factory()
 DynamicBase._set_full_union_factory()
 SubclassUnion = DynamicBase._get_subclass_union_factory()
