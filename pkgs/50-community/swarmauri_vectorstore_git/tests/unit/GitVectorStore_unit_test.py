@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+from swarmauri_similarity_cosine import CosineSimilarity
 from swarmauri_vectorstore_git import GitVectorStore
 
 
@@ -106,6 +107,7 @@ def test_retrieve_returns_relevant_git_documents(sample_repo: Path):
     )
     store.build_index()
 
+    assert isinstance(store.comparator.similarity, CosineSimilarity)
     results = store.retrieve("auth token bug", top_k=2)
 
     assert results

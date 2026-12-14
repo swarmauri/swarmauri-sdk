@@ -3,7 +3,6 @@ import os
 import json
 import duckdb
 from pydantic import Field, PrivateAttr
-import numpy as np
 
 from swarmauri_vector_default import Vector
 from swarmauri_document_default import Document
@@ -71,13 +70,6 @@ class DuckDBVectorStore(
         conn.load_extension("json")
         conn.install_extension("fts")
         conn.load_extension("fts")
-
-    @staticmethod
-    def _cosine_similarity(vec1, vec2):
-        dot_product = np.dot(vec1, vec2)
-        norm_vec1 = np.linalg.norm(vec1)
-        norm_vec2 = np.linalg.norm(vec2)
-        return dot_product / (norm_vec1 * norm_vec2)
 
     def connect(self) -> None:
         """Connect to the DuckDB database and initialize if necessary."""
@@ -218,22 +210,12 @@ class DuckDBVectorStore(
             with duckdb.connect(self._database_path) as conn:
                 results = conn.execute(select_query).fetchall()
 
-        # Calculate cosine similarities
-        similarities = [
-            (
-                row[0],
-                row[1],
-                row[2],
-                row[3],
-                self._cosine_similarity(query_embedding, row[3]),
-            )
-            for row in results
-        ]
-
-        # Get top-k results sorted by similarity
-        top_results = sorted(similarities, key=lambda x: x[4], reverse=True)[
-            :top_k
-        ]
+        if not results:
+            return []
+        indices = self._comparator.top_k_indices(
+            query_embedding, [row[3] for row in results], top_k
+        )
+        top_results = [results[index] for index in indices]
 
         return [
             Document(

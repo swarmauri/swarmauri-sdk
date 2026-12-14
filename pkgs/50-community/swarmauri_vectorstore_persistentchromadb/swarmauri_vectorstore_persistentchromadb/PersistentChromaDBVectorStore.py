@@ -20,8 +20,6 @@ from swarmauri_base.vector_stores.VectorStorePersistentMixin import (
     VectorStorePersistentMixin,
 )
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.vector_stores import SimilarityVectorStoreComparator
-from swarmauri_similarity_cosine import CosineSimilarity
 
 
 @ComponentBase.register_type(VectorStoreBase, "PersistentChromaDBVectorStore")
@@ -48,7 +46,6 @@ class PersistentChromaDBVectorStore(
         super().__init__(**kwargs)
 
         self._embedder = Doc2VecEmbedding(vector_size=self.vector_size)
-        self._comparator = SimilarityVectorStoreComparator(CosineSimilarity())
 
     def connect(self) -> None:
         """

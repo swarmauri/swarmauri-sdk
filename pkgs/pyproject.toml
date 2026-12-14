@@ -41,6 +41,7 @@ package = false
 
 [tool.uv.workspace]
 members = [
+    "997_deprecated_pending_migration/swarmauri_distance_cosine",
     "997_deprecated_pending_migration/swarmauri_embedding_tfidf",
     "997_deprecated_pending_migration/swarmauri_vectorstore_tfidf",
     "997_deprecated_pending_migration/swarmauri_vectorstorecomparator_cosine",
@@ -452,7 +453,6 @@ members = [
     "40-standards/swarmauri_distance_canberra",
     "40-standards/swarmauri_distance_chebyshev",
     "40-standards/swarmauri_distance_chi_squared",
-    "40-standards/swarmauri_distance_cosine",
     "40-standards/swarmauri_distance_euclidean",
     "40-standards/swarmauri_distance_haversine",
     "40-standards/swarmauri_distance_jaccard_index",

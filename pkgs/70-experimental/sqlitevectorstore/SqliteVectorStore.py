@@ -16,8 +16,6 @@ from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_embedding_local_tfidf import TfidfEmbedding
 from swarmauri_document_default import Document
 from swarmauri_vector_default import Vector
-from swarmauri_base.vector_stores import SimilarityVectorStoreComparator
-from swarmauri_similarity_cosine import CosineSimilarity
 
 
 @ComponentBase.register_type(VectorStoreBase, "SqliteVectorStore")
@@ -29,7 +27,6 @@ class SqliteVectorStore(
 
     def __init__(self, db_path: Optional[str] = None, **kwargs):
         super().__init__(**kwargs)
-        self._comparator = SimilarityVectorStoreComparator(CosineSimilarity())
         self._embedder = TfidfEmbedding()
         self.documents: List[Document] = []
         if db_path is not None:

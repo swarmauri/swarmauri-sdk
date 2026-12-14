@@ -16,8 +16,6 @@ from swarmauri_base.vector_stores.VectorStoreSaveLoadMixin import (
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_embedding_doc2vec.Doc2VecEmbedding import Doc2VecEmbedding
 from swarmauri_document_default import Document
-from swarmauri_base.vector_stores import SimilarityVectorStoreComparator
-from swarmauri_similarity_cosine import CosineSimilarity
 
 
 @ComponentBase.register_type(VectorStoreBase, "AnnoyVectorStore")
@@ -46,7 +44,6 @@ class AnnoyVectorStore(
 
         super().__init__(**kwargs)
         self._embedder = Doc2VecEmbedding(vector_size=self.vector_size)
-        self._comparator = SimilarityVectorStoreComparator(CosineSimilarity())
         self.client = None
         # Store documents in memory since Annoy only stores vectors
         self._documents = {}
