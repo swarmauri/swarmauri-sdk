@@ -2,7 +2,7 @@ import json
 import os
 import sqlite3
 import tempfile
-from typing import Dict, List, Literal, Optional
+from typing import List, Literal, Optional
 
 import numpy as np
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
@@ -63,14 +63,13 @@ class SqliteVectorStore(
         metadata_json = json.dumps(document.metadata)
 
         # Serialize embedding (specifically the value of the Vector)
-        embedding_data = {
-            "value": document.embedding.value  # Assuming embedding is of type Vector and has a 'value' attribute
-        }
+        embedding_data = {"value": document.embedding.value}
         embedding_json = json.dumps(embedding_data)
 
         # Insert the document into the documents table
         c.execute(
-            "INSERT INTO documents (id, content, metadata, embedding) VALUES (?, ?, ?, ?)",
+            "INSERT INTO documents (id, content, metadata, embedding) "
+            "VALUES (?, ?, ?, ?)",
             (document.id, document.content, metadata_json, embedding_json),
         )
         conn.commit()
@@ -86,7 +85,8 @@ class SqliteVectorStore(
         c = conn.cursor()
 
         c.execute(
-            "SELECT id, content, metadata, embedding FROM documents WHERE id = ?",
+            "SELECT id, content, metadata, embedding FROM documents "
+            "WHERE id = ?",
             (document_id,),
         )
         row = c.fetchone()
@@ -102,7 +102,10 @@ class SqliteVectorStore(
             )  # Reconstruct the Vector object
 
             return Document(
-                id=document_id, content=content, metadata=metadata, embedding=embedding
+                id=document_id,
+                content=content,
+                metadata=metadata,
+                embedding=embedding,
             )
         return None
 
@@ -116,7 +119,9 @@ class SqliteVectorStore(
         conn.close()
 
         return [
-            Document(id=row[0], content=row[1], metadata=row[2], embedding=row[3])
+            Document(
+                id=row[0], content=row[1], metadata=row[2], embedding=row[3]
+            )
             for row in rows
         ]
 
@@ -137,13 +142,18 @@ class SqliteVectorStore(
             """UPDATE documents 
                SET content = ?, metadata = ?, embedding = ? 
                WHERE id = ?""",
-            (document.content, document.metadata, document.embedding, document.id),
+            (
+                document.content,
+                document.metadata,
+                document.embedding,
+                document.id,
+            ),
         )
 
         conn.commit()
         conn.close()
 
-    def retrieve(self, query_vector: List[float], top_k: int = 5) -> List[Dict]:
+    def retrieve(self, query_vector: List[float], top_k: int = 5) -> List[str]:
         conn = sqlite3.connect(self.db_path)
         c = conn.cursor()
         c.execute("SELECT id, embedding FROM documents")
@@ -153,22 +163,14 @@ class SqliteVectorStore(
         # Convert query vector to numpy array
         query_vector = np.array(query_vector, dtype=np.float32)
 
-        results = []
-        for row in rows:
-            doc_id, embedding_json = row
+        distances = []
+        for _, embedding_json in rows:
             embedding = json.loads(embedding_json)
             vector = np.array(embedding["value"], dtype=np.float32)
+            distances.append(float(np.linalg.norm(query_vector - vector)))
 
-            # Compute similarity (e.g., Euclidean distance)
-            distance = np.linalg.norm(query_vector - vector)
-            results.append((doc_id, distance))
-
-        # Sort results by distance
-        results.sort(key=lambda x: x[1])
-
-        # Get top_k results
-        top_results = [doc_id for doc_id, _ in results[:top_k]]
-        return top_results
+        indices = self.top_k_indices(distances, top_k, descending=False)
+        return [rows[i][0] for i in indices]
 
     def close(self):
         # Clean up the database file

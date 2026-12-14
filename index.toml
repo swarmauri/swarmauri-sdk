@@ -7553,7 +7553,7 @@ ecosystem = "pypi"
 layer = "50-community"
 order = 0
 order_reason = "single-capability package by default"
-dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-embedding-doc2vec", "swarmauri-standard", "swarmauri-vector-default"]
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-embedding-doc2vec", "swarmauri-similarity-cosine", "swarmauri-standard", "swarmauri-vector-default"]
 [packages.metadata.swarmauri]
 family = "vectorstore"
 role = "atomic-concrete"

@@ -59,7 +59,7 @@ This package does not store vectors or select the top matches.
 
 ### Prerequisites
 
-Use Python 3.11 through 3.15. To run the migration examples, install the replacement packages with `uv add swarmauri_similarity_cosine swarmauri_base` or `python -m pip install swarmauri_similarity_cosine swarmauri_base`.
+Use Python 3.11 through 3.15. Run the migration examples in the SDK workspace until `swarmauri_base>=0.11.3` is available on PyPI. The scoring example uses `swarmauri_similarity_cosine`. The ranking example also requires the updated base package.
 
 The installation commands below are for maintaining the **legacy wrapper**.
 
@@ -120,19 +120,20 @@ The two vectors point in the same direction. Their similarity is `1.0` and their
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/997_deprecated_pending_migration/swarmauri_distance_cosine/docs/readme/usage.py).
 
 ```python
-from swarmauri_base.vector_stores import SimilarityVectorStoreComparator
+from swarmauri_base.vector_stores import VectorStoreRetrieveMixin
 from swarmauri_similarity_cosine import CosineSimilarity
 
-comparator = SimilarityVectorStoreComparator(CosineSimilarity())
 query = [1.0, 0.0]
 candidates = [[0.0, 1.0], [2.0, 0.0], [-1.0, 0.0]]
-assert comparator.top_k_indices(query, candidates, top_k=2) == [1, 0]
+scores = CosineSimilarity().similarities(query, candidates)
+indices = VectorStoreRetrieveMixin.top_k_indices(scores, 2, descending=True)
+assert indices == [1, 0]
 ```
 <!-- readme-standards:end example.usage -->
 
 ### Configuration
 
-For retrieval, the adapter ranks higher similarities first. Candidate 1 points along the query, candidate 0 is perpendicular, and candidate 2 points in the opposite direction. The top two indices are `[1, 0]`.
+For retrieval, the retrieval mixin ranks higher similarities first. Candidate 1 points along the query, candidate 0 is perpendicular, and candidate 2 points in the opposite direction. The top two indices are `[1, 0]`.
 
 ### Error Handling
 
@@ -170,7 +171,7 @@ Callers using the legacy `Distance` interface can migrate individual score calcu
 
 ### Extensions
 
-Use `SimilarityVectorStoreComparator` to adapt a similarity implementation to vector retrieval.
+Pass similarity scores to `VectorStoreRetrieveMixin.top_k_indices` with `descending=True`. Pass distances with `descending=False`.
 
 ---
 
@@ -235,7 +236,7 @@ The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/b
 ### Related Packages
 
 - [swarmauri_similarity_cosine](https://pypi.org/project/swarmauri_similarity_cosine/) computes cosine similarity.
-- [swarmauri_base](https://pypi.org/project/swarmauri_base/) provides the generic ranking adapter.
+- [swarmauri_base](https://pypi.org/project/swarmauri_base/) provides the ranking helper on `VectorStoreRetrieveMixin`.
 
 ### Project Links
 

@@ -107,7 +107,7 @@ def test_retrieve_returns_relevant_git_documents(sample_repo: Path):
     )
     store.build_index()
 
-    assert isinstance(store.comparator.similarity, CosineSimilarity)
+    assert isinstance(store._similarity, CosineSimilarity)
     results = store.retrieve("auth token bug", top_k=2)
 
     assert results

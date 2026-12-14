@@ -276,7 +276,7 @@ Changes to `swarmauri_distance_canberra` follow the maintainer review process of
 
 - Preferred package: [swarmauri_standard](https://pypi.org/project/swarmauri_standard/)
 - Current state: no active drop-in Canberra metric package exists in the workspace.
-- Migration path: use an active metric or similarity from `swarmauri_standard`, or adapt a project-specific implementation through `swarmauri_base.vector_stores.VectorStoreComparator`.
+- For retrieval, call `VectorStoreRetrieveMixin.top_k_indices(scores, top_k, descending=False)` for distances or use `descending=True` for similarities.
 
 ```bash
 uv pip install swarmauri_distance_canberra

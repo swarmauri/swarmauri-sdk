@@ -24,7 +24,7 @@ class DistanceBase(IDistanceSimilarity, ComponentBase):
     Deprecated compatibility base for bundled distance/similarity components.
 
     New code should model precise mathematical families directly and use
-    vector-store comparators for retrieval ranking.
+    VectorStoreRetrieveMixin for retrieval ranking.
     """
 
     resource: str | None = Field(

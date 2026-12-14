@@ -3,7 +3,7 @@
 <!-- readme-standards:begin branding -->
 <p align="center"><a href="https://github.com/swarmauri/swarmauri-sdk"><img src="https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri.brand.theme.svg" alt="Swarmauri SDK" width="300"></a></p>
 <p align="center"><strong>swarmauri_vectorstorecomparator_cosine</strong></p>
-<p align="center">Deprecated cosine comparator. Use SimilarityVectorStoreComparator with CosineSimilarity.</p>
+<p align="center">Deprecated cosine comparator. Use CosineSimilarity and VectorStoreRetrieveMixin.</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_vectorstorecomparator_cosine/"><img alt="pypi: swarmauri_vectorstorecomparator_cosine" src="https://img.shields.io/pypi/v/swarmauri_vectorstorecomparator_cosine?labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/997_deprecated_pending_migration/swarmauri_vectorstorecomparator_cosine/pyproject.toml"><img alt="Source version: 0.1.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -33,9 +33,7 @@
 
 ### Summary
 
-> **Deprecated.** Use `SimilarityVectorStoreComparator(CosineSimilarity())` with
-> `SimilarityVectorStoreComparator` from `swarmauri_base.vector_stores` and
-> `CosineSimilarity` from `swarmauri_similarity_cosine`. Existing callers can migrate without changing score order.
+> **Deprecated.** Score vectors with `CosineSimilarity` and select the best scores with `VectorStoreRetrieveMixin.top_k_indices`.
 
 Compatibility wrapper for cosine ranking.
 
@@ -45,7 +43,7 @@ Compatibility wrapper for cosine ranking.
 
 ### When to Use
 
-Keep this package only until existing callers switch to the generic similarity adapter.
+Keep this package only until existing callers switch to direct cosine scoring.
 
 ### Features
 
@@ -114,17 +112,20 @@ The example prints CosineSimilarityComparator after importing the installed clas
 
 ### Common Workflows
 
-Compose the generic adapter with cosine similarity to rank the closest vector first.
+Compute cosine scores and select the two highest in descending order.
 
 <!-- readme-standards:begin example.usage -->
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/997_deprecated_pending_migration/swarmauri_vectorstorecomparator_cosine/docs/readme/usage.py).
 
 ```python
-from swarmauri_base.vector_stores import SimilarityVectorStoreComparator
+from swarmauri_base.vector_stores import VectorStoreRetrieveMixin
 from swarmauri_similarity_cosine import CosineSimilarity
 
-comparator = SimilarityVectorStoreComparator(CosineSimilarity())
-assert comparator.top_k_indices([1, 0], [[0, 1], [2, 0]], 1) == [1]
+query = [1.0, 0.0]
+candidates = [[0.0, 1.0], [2.0, 0.0], [-1.0, 0.0]]
+scores = CosineSimilarity().similarities(query, candidates)
+indices = VectorStoreRetrieveMixin.top_k_indices(scores, 2, descending=True)
+assert indices == [1, 0]
 ```
 <!-- readme-standards:end example.usage -->
 
@@ -157,7 +158,7 @@ Import `CosineSimilarityComparator` from `swarmauri_vectorstorecomparator_cosine
 ### Entry Points
 
 <!-- readme-standards:begin entry-points -->
-- `swarmauri.vector_stores` → `CosineSimilarityComparator` → `swarmauri_vectorstorecomparator_cosine:CosineSimilarityComparator`
+This package declares no command-line, GUI, or plugin entry points in its manifest.
 <!-- readme-standards:end entry-points -->
 
 ### Injected Dependencies
@@ -214,7 +215,7 @@ The source examples and package tests document the supported behavior.
 
 ### Why
 
-Install swarmauri_vectorstorecomparator_cosine to use this component independently of the standard bundle.
+Keep this package only while migrating existing imports.
 
 ### How
 
@@ -273,7 +274,7 @@ See the [README policy](https://github.com/swarmauri/swarmauri-sdk/blob/master/t
 
 ### Lifecycle and Migration
 
-Install `swarmauri_base` and `swarmauri_similarity_cosine` directly. Replace `CosineSimilarityComparator()` with the composition in the usage example, then remove the wrapper dependency.
+Use the SDK workspace until `swarmauri_base>=0.11.3` is available on PyPI. Then install it alongside `swarmauri_similarity_cosine`. Replace `CosineSimilarityComparator()` with the scoring and ranking calls in the usage example, then remove the wrapper dependency.
 
 ---
 

@@ -14,7 +14,6 @@ def test_tfidf_vector_store_uses_descending_cosine_similarity():
         ]
     )
 
-    results = store.retrieve("apple", top_k=2)
+    results = store.retrieve("carrot", top_k=2)
 
-    assert [document.id for document in results] == ["alpha", "beta"]
-    assert store.comparator.ranking_direction == "descending"
+    assert [document.id for document in results] == ["beta", "alpha"]

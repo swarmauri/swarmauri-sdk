@@ -1,4 +1,5 @@
 from typing import List, Union, Literal
+from pydantic import PrivateAttr
 from swarmauri_document_default import Document
 from swarmauri_embedding_mlm.MlmEmbedding import MlmEmbedding
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
@@ -9,7 +10,6 @@ from swarmauri_base.vector_stores.VectorStoreSaveLoadMixin import (
     VectorStoreSaveLoadMixin,
 )
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.vector_stores import SimilarityVectorStoreComparator
 from swarmauri_similarity_cosine import CosineSimilarity
 
 
@@ -19,10 +19,13 @@ class MlmVectorStore(
 ):
     type: Literal["MlmVectorStore"] = "MlmVectorStore"
 
+    _similarity: CosineSimilarity = PrivateAttr(
+        default_factory=CosineSimilarity
+    )
+
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self._embedder = MlmEmbedding()
-        self._comparator = SimilarityVectorStoreComparator(CosineSimilarity())
         self.documents: List[Document] = []
 
     def add_document(self, document: Document) -> None:
@@ -80,11 +83,11 @@ class MlmVectorStore(
 
     def retrieve(self, query: str, top_k: int = 5) -> List[Document]:
         query_vector = self._embedder.infer_vector(query)
-        document_vectors = [
-            _d.embedding for _d in self.documents if _d.content
-        ]
-        top_k_indices = self._comparator.top_k_indices(
-            query_vector, document_vectors, top_k
+        candidates = [doc for doc in self.documents if doc.content]
+        document_vectors = [doc.embedding for doc in candidates]
+        scores = self.similarity_scores(
+            self._similarity, query_vector, document_vectors
         )
+        top_k_indices = self.top_k_indices(scores, top_k, descending=True)
 
-        return [self.documents[i] for i in top_k_indices]
+        return [candidates[i] for i in top_k_indices]

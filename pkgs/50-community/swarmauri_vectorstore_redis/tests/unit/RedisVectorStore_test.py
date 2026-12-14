@@ -1,3 +1,5 @@
+from unittest.mock import Mock
+from swarmauri_vector_default import Vector
 import pytest
 from swarmauri_document_default import Document
 from swarmauri_vectorstore_redis.RedisVectorStore import RedisVectorStore
@@ -100,3 +102,20 @@ def test_retrieve_similar_documents(vector_store):
     assert len(similar_docs) == 2
     assert similar_docs[0].id == "doc1" or similar_docs[0].id == "doc2"
     assert similar_docs[1].id == "doc1" or similar_docs[1].id == "doc2"
+
+
+@pytest.mark.unit
+def test_local_ranking_preserves_neutral_zero_score(monkeypatch):
+    store = RedisVectorStore.model_construct()
+    store._embedder = Mock()
+    store._embedder.infer_vector.return_value = Vector(value=[1, 0])
+    docs = [
+        Document(id="opposite", content="a", embedding=Vector(value=[-1, 0])),
+        Document(id="empty", content="b", embedding=Vector(value=[0, 0])),
+        Document(id="match", content="c", embedding=Vector(value=[2, 0])),
+    ]
+    monkeypatch.setattr(
+        RedisVectorStore, "get_all_documents", lambda self: docs
+    )
+    results = store.retrieve("query", top_k=2)
+    assert [doc.id for doc in results] == ["match", "empty"]

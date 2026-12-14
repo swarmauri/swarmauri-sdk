@@ -28,7 +28,7 @@ dependencies = [
 
     "duckdb>=1.1.1",
     "swarmauri_core",
-    "swarmauri_base",
+    "swarmauri_base>=0.11.3,<0.12",
     "swarmauri_standard",
     "swarmauri_embedding_doc2vec",
 ]

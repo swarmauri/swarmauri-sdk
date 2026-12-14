@@ -276,7 +276,7 @@ Changes to `swarmauri_distance_euclidean` follow the maintainer review process o
 
 - Preferred package: [swarmauri_standard](https://pypi.org/project/swarmauri_standard/)
 - Preferred import: `swarmauri_metric_euclidean.EuclideanMetric.EuclideanMetric`
-- Vector-store replacement: `swarmauri_base.vector_stores.VectorStoreComparator.MetricVectorStoreComparator`
+- For retrieval, call `VectorStoreRetrieveMixin.top_k_indices(scores, top_k, descending=False)` for distances or use `descending=True` for similarities.
 
 ```python
 from swarmauri_metric_euclidean import EuclideanMetric

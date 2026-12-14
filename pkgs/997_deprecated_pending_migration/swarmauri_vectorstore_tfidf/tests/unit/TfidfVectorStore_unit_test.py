@@ -35,4 +35,6 @@ def test_top_k():
     ]
 
     vs.add_documents(documents)
-    assert len(vs.retrieve(query="test", top_k=2)) == 2
+    results = vs.retrieve(query="test2", top_k=2)
+    assert len(results) == 2
+    assert results[0].content == "test2"

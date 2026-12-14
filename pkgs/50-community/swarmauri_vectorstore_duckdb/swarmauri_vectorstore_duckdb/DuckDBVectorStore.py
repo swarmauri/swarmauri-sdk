@@ -7,7 +7,6 @@ from pydantic import Field, PrivateAttr
 from swarmauri_vector_default import Vector
 from swarmauri_document_default import Document
 from swarmauri_embedding_doc2vec.Doc2VecEmbedding import Doc2VecEmbedding
-from swarmauri_base.vector_stores import SimilarityVectorStoreComparator
 from swarmauri_similarity_cosine import CosineSimilarity
 
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
@@ -44,10 +43,13 @@ class DuckDBVectorStore(
     _is_initialized: bool = PrivateAttr(default=False)
     _database_path: Optional[str] = PrivateAttr(default=None)
 
+    _similarity: CosineSimilarity = PrivateAttr(
+        default_factory=CosineSimilarity
+    )
+
     def __init__(self, **data):
         super().__init__(**data)
         self._embedder = Doc2VecEmbedding()
-        self._comparator = SimilarityVectorStoreComparator(CosineSimilarity())
 
         if not os.path.exists(self.persist_dir):
             os.makedirs(self.persist_dir)
@@ -212,9 +214,10 @@ class DuckDBVectorStore(
 
         if not results:
             return []
-        indices = self._comparator.top_k_indices(
-            query_embedding, [row[3] for row in results], top_k
+        scores = self.similarity_scores(
+            self._similarity, query_embedding, [row[3] for row in results]
         )
+        indices = self.top_k_indices(scores, top_k, descending=True)
         top_results = [results[index] for index in indices]
 
         return [

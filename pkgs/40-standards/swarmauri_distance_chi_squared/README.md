@@ -276,7 +276,7 @@ Changes to `swarmauri_distance_chi_squared` follow the maintainer review process
 
 - Preferred package: [swarmauri_standard](https://pypi.org/project/swarmauri_standard/)
 - Current state: no active drop-in chi-squared metric package exists in the workspace.
-- Migration path: use an active similarity from `swarmauri_standard`, or adapt a project-specific implementation through `swarmauri_base.vector_stores.VectorStoreComparator`.
+- For retrieval, call `VectorStoreRetrieveMixin.top_k_indices(scores, top_k, descending=False)` for distances or use `descending=True` for similarities.
 
 ```bash
 uv pip install swarmauri_distance_chi_squared
