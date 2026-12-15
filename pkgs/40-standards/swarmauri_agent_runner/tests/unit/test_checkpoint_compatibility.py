@@ -92,3 +92,5 @@ def test_old_database_resumes_and_concurrent_decisions_dispatch_once(tmp_path):
     assert state.approval_decisions[decision.approval_id] == decision
     assert state.approval_requests[decision.approval_id] == pending.approval
     assert json.loads(state.messages[-2]["content"]) == 2
+    assert state.tool_call_count == 1
+    assert state.completed_tools == ["Review"]

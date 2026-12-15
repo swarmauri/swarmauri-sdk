@@ -2578,6 +2578,96 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-guard-agent"
+name = "swarmauri_guard_agent"
+path = "pkgs/40-standards/swarmauri_guard_agent"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guard"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guard-model"
+name = "swarmauri_guard_model"
+path = "pkgs/40-standards/swarmauri_guard_model"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guard"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guard-modelprovider"
+name = "swarmauri_guard_modelprovider"
+path = "pkgs/40-standards/swarmauri_guard_modelprovider"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guard"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guard-pipeline"
+name = "swarmauri_guard_pipeline"
+path = "pkgs/40-standards/swarmauri_guard_pipeline"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guard"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guard-tool"
+name = "swarmauri_guard_tool"
+path = "pkgs/40-standards/swarmauri_guard_tool"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guard"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guard-workflow"
+name = "swarmauri_guard_workflow"
+path = "pkgs/40-standards/swarmauri_guard_workflow"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guard"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-guard-default"
 name = "swarmauri_guard_default"
 path = "pkgs/40-standards/swarmauri_guard_default"
@@ -2603,6 +2693,336 @@ order_reason = "single-capability package by default"
 dependencies = ["swarmauri-base", "swarmauri-core"]
 [packages.metadata.swarmauri]
 family = "guard"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-any"
+name = "swarmauri_guardrail_any"
+path = "pkgs/40-standards/swarmauri_guardrail_any"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-conditional"
+name = "swarmauri_guardrail_conditional"
+path = "pkgs/40-standards/swarmauri_guardrail_conditional"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-conversationsize"
+name = "swarmauri_guardrail_conversationsize"
+path = "pkgs/40-standards/swarmauri_guardrail_conversationsize"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-dataclassification"
+name = "swarmauri_guardrail_dataclassification"
+path = "pkgs/40-standards/swarmauri_guardrail_dataclassification"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-delegation"
+name = "swarmauri_guardrail_delegation"
+path = "pkgs/40-standards/swarmauri_guardrail_delegation"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-domain"
+name = "swarmauri_guardrail_domain"
+path = "pkgs/40-standards/swarmauri_guardrail_domain"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-goaladherence"
+name = "swarmauri_guardrail_goaladherence"
+path = "pkgs/40-standards/swarmauri_guardrail_goaladherence"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-humanapproval"
+name = "swarmauri_guardrail_humanapproval"
+path = "pkgs/40-standards/swarmauri_guardrail_humanapproval"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-loopdetection"
+name = "swarmauri_guardrail_loopdetection"
+path = "pkgs/40-standards/swarmauri_guardrail_loopdetection"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-not"
+name = "swarmauri_guardrail_not"
+path = "pkgs/40-standards/swarmauri_guardrail_not"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-outputsize"
+name = "swarmauri_guardrail_outputsize"
+path = "pkgs/40-standards/swarmauri_guardrail_outputsize"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-path"
+name = "swarmauri_guardrail_path"
+path = "pkgs/40-standards/swarmauri_guardrail_path"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-pii"
+name = "swarmauri_guardrail_pii"
+path = "pkgs/40-standards/swarmauri_guardrail_pii"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-progress"
+name = "swarmauri_guardrail_progress"
+path = "pkgs/40-standards/swarmauri_guardrail_progress"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-recursion"
+name = "swarmauri_guardrail_recursion"
+path = "pkgs/40-standards/swarmauri_guardrail_recursion"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-semanticcontent"
+name = "swarmauri_guardrail_semanticcontent"
+path = "pkgs/40-standards/swarmauri_guardrail_semanticcontent"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-sideeffect"
+name = "swarmauri_guardrail_sideeffect"
+path = "pkgs/40-standards/swarmauri_guardrail_sideeffect"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-toolargument"
+name = "swarmauri_guardrail_toolargument"
+path = "pkgs/40-standards/swarmauri_guardrail_toolargument"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-toolcallcount"
+name = "swarmauri_guardrail_toolcallcount"
+path = "pkgs/40-standards/swarmauri_guardrail_toolcallcount"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-toolconcurrency"
+name = "swarmauri_guardrail_toolconcurrency"
+path = "pkgs/40-standards/swarmauri_guardrail_toolconcurrency"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-tooldependency"
+name = "swarmauri_guardrail_tooldependency"
+path = "pkgs/40-standards/swarmauri_guardrail_tooldependency"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrail-toolsequence"
+name = "swarmauri_guardrail_toolsequence"
+path = "pkgs/40-standards/swarmauri_guardrail_toolsequence"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "guardrail"
 role = "atomic-concrete"
 maturity = "standard"
 workspace = true

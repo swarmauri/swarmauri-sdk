@@ -1,6 +1,7 @@
 """Opt-in checks for concrete resource methods, including overrides."""
 
 import inspect
+from contextlib import nullcontext
 from dataclasses import replace
 from functools import wraps
 from typing import ClassVar
@@ -14,11 +15,13 @@ from swarmauri_core.guardrails import (
     IGuardrail,
     ModelGuardrailContext,
     ModelProviderGuardrailContext,
+    PipelineGuardrailContext,
     ToolGuardrailContext,
+    WorkflowGuardrailContext,
 )
 from swarmauri_core.guards import IGuard
 
-from .enforcement import enforce_all, evaluate_all
+from .enforcement import enforce_all, evaluate_all, tool_scope
 
 
 class GuardrailMixin:
@@ -80,6 +83,26 @@ class GuardrailMixin:
 
 
 def _context(resource, operation, method, args, kwargs):
+    if operation == "pipeline.execute":
+        return PipelineGuardrailContext(
+            operation,
+            pipeline_id=str(resource.id),
+            task_count=len(resource.tasks),
+            parallel=resource.parallel,
+            input=[
+                {"args": item["args"], "kwargs": item["kwargs"]}
+                for item in resource.tasks
+            ],
+        )
+    if operation == "workflow.step":
+        snapshot = args[0] if args else kwargs["snapshot"]
+        return WorkflowGuardrailContext(
+            operation,
+            execution_id=snapshot.execution_id,
+            driver=snapshot.driver,
+            revision=snapshot.revision,
+            input=snapshot.state,
+        )
     if operation == "tool.execute":
         bound = inspect.signature(method).bind(resource, *args, **kwargs)
         arguments = dict(bound.arguments)
@@ -188,17 +211,23 @@ def _guard_method(name, operation, method):
 
         @wraps(method)
         async def wrapped(self, *args, **kwargs):
-            ctx = prepare(self, args, kwargs)
-            if ctx is not None:
-                await self.aenforce_guardrails(ctx)
-            return finish(self, ctx, await method(self, *args, **kwargs))
+            with (
+                tool_scope() if operation == "tool.execute" else nullcontext()
+            ):
+                ctx = prepare(self, args, kwargs)
+                if ctx is not None:
+                    await self.aenforce_guardrails(ctx)
+                return finish(self, ctx, await method(self, *args, **kwargs))
     else:
 
         @wraps(method)
         def wrapped(self, *args, **kwargs):
-            ctx = prepare(self, args, kwargs)
-            if ctx is not None:
-                self.enforce_guardrails(ctx)
-            return finish(self, ctx, method(self, *args, **kwargs))
+            with (
+                tool_scope() if operation == "tool.execute" else nullcontext()
+            ):
+                ctx = prepare(self, args, kwargs)
+                if ctx is not None:
+                    self.enforce_guardrails(ctx)
+                return finish(self, ctx, method(self, *args, **kwargs))
 
     return wrapped
