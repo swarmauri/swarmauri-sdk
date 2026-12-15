@@ -98,9 +98,7 @@ class HermitianInnerProduct(InnerProductBase):
                 raise ValueError(error_msg)
 
             # Compute Hermitian inner product: a† * b
-            result = np.vdot(a_array, b_array)
-            logger.debug(f"Computed vector inner product: {result}")
-            return result
+            return self.compute(a_array, b_array)
 
         # Handle numpy arrays directly (including matrices)
         elif isinstance(a, np.ndarray) and isinstance(b, np.ndarray):
@@ -111,6 +109,10 @@ class HermitianInnerProduct(InnerProductBase):
                 )
                 logger.error(error_msg)
                 raise ValueError(error_msg)
+
+            # Accumulate integer products without fixed-width overflow.
+            if a.dtype.kind in "iu" and b.dtype.kind in "iu":
+                a, b = a.astype(object), b.astype(object)
 
             if len(a.shape) == 1:  # Vector case
                 # Compute Hermitian inner product: a† * b
