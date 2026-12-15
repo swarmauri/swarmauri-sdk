@@ -4008,8 +4008,8 @@ name = "swarmauri_pseudometric_wasserstein"
 path = "pkgs/40-standards/swarmauri_pseudometric_wasserstein"
 ecosystem = "pypi"
 layer = "40-standards"
-order = 0
-order_reason = "single-capability package by default"
+order = 1
+order_reason = "build after same-layer component dependencies"
 dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-metric-wasserstein"]
 [packages.metadata.swarmauri]
 family = "pseudometric"
