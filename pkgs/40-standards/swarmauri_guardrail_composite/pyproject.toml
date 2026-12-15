@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_guardrail_composite"
-version = "0.1.1"
+version = "0.1.2"
 description = "Require every child guardrail to allow an operation. Evaluation stops at the first denial."
 readme = "README.md"
 license = "Apache-2.0"
@@ -15,7 +15,7 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["swarmauri_base>=0.11.4,<0.12", "swarmauri_core>=0.11.4,<0.12", "pydantic>=2,<3"]
+dependencies = ["swarmauri_base>=0.11.5,<0.12", "swarmauri_core>=0.11.4,<0.12", "pydantic>=2,<3"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
@@ -25,6 +25,8 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 CompositeGuardrail = "swarmauri_guardrail_composite:CompositeGuardrail"
 
 [tool.uv.sources]
+swarmauri_guardrail_conditional = { workspace = true }
+swarmauri_guardrail_any = { workspace = true }
 swarmauri_guardrail_ratelimit = { workspace = true }
 swarmauri_guardrail_cost = { workspace = true }
 swarmauri_guardrail_default = { workspace = true }
@@ -86,6 +88,8 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "swarmauri_guardrail_conditional",
+    "swarmauri_guardrail_any",
     "swarmauri_guardrail_ratelimit",
     "swarmauri_guardrail_cost",
     "swarmauri_guardrail_default",

@@ -1,0 +1,17 @@
+from swarmauri_core.guardrails import (
+    GuardrailResult,
+    IGuardrail,
+    ToolGuardrailContext,
+)
+from swarmauri_guard_tool import ToolGuard
+
+
+class Check(IGuardrail):
+    def evaluate(self, context):
+        return GuardrailResult(context.operation == "tool.execute")
+
+
+policy = ToolGuard(tool_names=["lookup"], guardrails=[Check()])
+
+context = ToolGuardrailContext("tool.execute", tool_name="lookup")
+assert policy.evaluate(context).allowed

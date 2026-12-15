@@ -17,6 +17,8 @@ class RunState(BaseModel):
 
     run_id: str
     revision: int = 0
+    tool_call_count: int = Field(default=0, ge=0)
+    completed_tools: list[str] = Field(default_factory=list)
     iterations: int = Field(default=0, ge=0)
     started_at: float = Field(default_factory=time.time, allow_inf_nan=False)
     status: Literal[
