@@ -1,0 +1,3 @@
+from swarmauri_semimetric_jensen_shannon import JensenShannonSemimetric
+
+print(JensenShannonSemimetric.__name__)

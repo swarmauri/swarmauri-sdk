@@ -49,11 +49,13 @@ def test_distance_rejects_empty_vectors():
         WassersteinMetric().distance(Vector(value=[]), Vector(value=[1.0]))
 
 
+# Bypass Vector validation only for malformed inputs to reach the metric.
 @pytest.mark.unit
 def test_distance_rejects_nan_values():
     with pytest.raises(ValueError, match="does not accept NaN"):
         WassersteinMetric().distance(
-            Vector(value=[1.0, float("nan")]), Vector(value=[1.0])
+            Vector.model_construct(value=[1.0, float("nan")]),
+            Vector(value=[1.0]),
         )
 
 
@@ -61,7 +63,8 @@ def test_distance_rejects_nan_values():
 def test_distance_rejects_infinite_values():
     with pytest.raises(ValueError, match="finite values"):
         WassersteinMetric().distance(
-            Vector(value=[1.0, float("inf")]), Vector(value=[1.0])
+            Vector.model_construct(value=[1.0, float("inf")]),
+            Vector(value=[1.0]),
         )
 
 
@@ -69,5 +72,14 @@ def test_distance_rejects_infinite_values():
 def test_distance_rejects_nan_values_in_second_vector():
     with pytest.raises(ValueError, match="does not accept NaN"):
         WassersteinMetric().distance(
-            Vector(value=[1.0]), Vector(value=[1.0, float("nan")])
+            Vector(value=[1.0]),
+            Vector.model_construct(value=[1.0, float("nan")]),
         )
+
+
+@pytest.mark.unit
+def test_pairwise_batch_preserves_legacy_row():
+    op = WassersteinMetric()
+    x, y = Vector(value=[1]), Vector(value=[3])
+    assert op.distances(x, [x, y]) == [0, 2]
+    assert op.evaluate_many([x, y], [x, y]) == [[0, 2], [2, 0]]

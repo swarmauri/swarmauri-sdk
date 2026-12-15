@@ -1,0 +1,3 @@
+from swarmauri_pseudometric_projection import ProjectionPseudometric
+
+print(ProjectionPseudometric.__name__)

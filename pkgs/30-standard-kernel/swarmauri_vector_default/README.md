@@ -129,8 +129,13 @@ assert list(vector.value) == [3, 4]
 ```
 <!-- readme-standards:end example.usage -->
 
-Pass the store to `AgentRunner` to persist a conversation. Use `runner.load(run_id)`
-to read the typed run state.
+Coordinates can be integers or finite floats. Construction, JSON validation and
+replacement of `vector.value` reject NaN and infinities. Assign a new list to
+validate changes because editing individual list items bypasses assignment validation.
+
+`to_numpy()` uses a numeric dtype when possible. For mixed values such as
+`[2**53 + 1, 0.5]`, it returns an object array to preserve the integer.
+Converting that array to float64 explicitly will round the first coordinate.
 
 ### Configuration
 

@@ -1,0 +1,3 @@
+from swarmauri_divergence_itakura_saito import ItakuraSaitoDivergence
+
+print(ItakuraSaitoDivergence.__name__)

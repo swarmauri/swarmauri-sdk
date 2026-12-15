@@ -95,6 +95,9 @@ class TraceSeminorm(SeminormBase):
         elif isinstance(x, IVector):
             try:
                 vector_data = x.to_numpy()
+                if vector_data.dtype.kind == "O":
+                    # SVD requires a numeric array at this boundary.
+                    vector_data = vector_data.astype(float)
                 # Reshape to column matrix
                 matrix_data = vector_data.reshape(-1, 1)
                 singular_values = np.linalg.svd(matrix_data, compute_uv=False)

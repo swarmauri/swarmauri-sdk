@@ -196,6 +196,8 @@ class SobolevH1InnerProduct(InnerProductBase):
             logger.error(error_msg)
             raise ValueError(error_msg)
 
+        a = a.astype(np.result_type(a.dtype, float), copy=False)
+        b = b.astype(np.result_type(b.dtype, float), copy=False)
         # Compute L2 part
         l2_part = np.sum(a * b) / len(a)
 
@@ -246,8 +248,8 @@ class SobolevH1InnerProduct(InnerProductBase):
             The H1 inner product value
         """
         # Get function values using to_numpy()
-        a_values = a.to_numpy()
-        b_values = b.to_numpy()
+        a_values = a.to_numpy().astype(float, copy=False)
+        b_values = b.to_numpy().astype(float, copy=False)
 
         # Compute derivatives using finite differences (same as in
         # _compute_for_arrays)

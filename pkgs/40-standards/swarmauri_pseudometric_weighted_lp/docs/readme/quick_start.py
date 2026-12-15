@@ -1,0 +1,3 @@
+from swarmauri_pseudometric_weighted_lp import WeightedLpPseudometric
+
+print(WeightedLpPseudometric.__name__)

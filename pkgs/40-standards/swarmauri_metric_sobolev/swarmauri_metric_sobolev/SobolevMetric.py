@@ -141,6 +141,10 @@ class SobolevMetric(MetricBase):
 
             # For vector-like objects
             elif isinstance(x, IVector) and isinstance(y, IVector):
+                from swarmauri_base.measurements.pairwise import (
+                    coordinate_delta,
+                    coordinates,
+                )
                 from swarmauri_vector_default import Vector
 
                 x_array = x.to_numpy()
@@ -148,7 +152,8 @@ class SobolevMetric(MetricBase):
                 if x_array.shape != y_array.shape:
                     raise ValueError("Vector shapes must agree")
                 diff_values = [
-                    x_array[i] - y_array[i] for i in range(len(x_array))
+                    coordinate_delta(a, b)
+                    for a, b in coordinates(x_array, y_array)
                 ]
                 diff_vector = Vector(value=diff_values)
                 return self.norm.compute(diff_vector)

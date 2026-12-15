@@ -12,6 +12,15 @@ from swarmauri_vector_default import Vector
 logger = logging.getLogger(__name__)
 
 
+@pytest.mark.unit
+def test_integer_precision(lp_metric_2):
+    n = 2**53
+    assert lp_metric_2.distance(n, n + 1) == 1
+    assert lp_metric_2.distance([n, 0.0], [n + 1, 0.0]) == 1
+    assert lp_metric_2.distance([np.uint64(n)], [np.uint64(n + 1)]) == 1
+    assert lp_metric_2.check_identity_of_indiscernibles([n], [n + 1])
+
+
 @pytest.fixture
 def vectors():
     """
