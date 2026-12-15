@@ -1,5 +1,8 @@
 """Policy admission shared by agents, model adapters and tool executors."""
 
+from contextlib import ExitStack, contextmanager
+from contextvars import ContextVar
+
 from swarmauri_core.guardrails import (
     GuardrailContext,
     GuardrailResult,
@@ -28,20 +31,55 @@ def evaluate_all(
     return GuardrailResult(True)
 
 
+def prepare_policy(policy: IGuardrail, context: GuardrailContext):
+    """Resolve a single branch without spending quota."""
+    from .GuardrailBase import GuardrailBase
+
+    if isinstance(policy, GuardrailBase):
+        return policy.prepare(context)
+    return policy.evaluate(context), ()
+
+
 def enforce_all(
     policies: tuple[IGuardrail, ...], context: GuardrailContext
 ) -> None:
-    """Complete every check before claiming any quota."""
-    from .GuardrailBase import GuardrailBase
-
-    result = evaluate_all(policies, context)
-    if not result.allowed:
-        raise GuardrailDenied(result)
+    """Claim approved branches only after the entire set has passed."""
+    if not policies:
+        raise GuardrailDenied(
+            GuardrailResult(False, "No policies configured for operation")
+        )
+    claims = []
     for policy in policies:
-        if isinstance(policy, GuardrailBase):
-            policy.claim(context)
+        result, selected = prepare_policy(policy, context)
+        if not result.allowed:
+            raise GuardrailDenied(result)
+        claims.extend(selected)
+    for policy in claims:
+        policy.claim(context)
 
 
 def enforce(policy: IGuardrail, context: GuardrailContext) -> None:
     """Evaluate and claim a standalone guardrail."""
     enforce_all((policy,), context)
+
+
+# Identity token supplied only after the runner validates an approval.
+RUNNER_APPROVAL = object()
+_tool_stack: ContextVar[ExitStack | None] = ContextVar(
+    "tool_stack", default=None
+)
+
+
+@contextmanager
+def tool_scope():
+    """Release temporary claims on exit, including partial admission."""
+    with ExitStack() as stack:
+        token = _tool_stack.set(stack)
+        try:
+            yield stack
+        finally:
+            _tool_stack.reset(token)
+
+
+def tool_cleanup() -> ExitStack | None:
+    return _tool_stack.get()

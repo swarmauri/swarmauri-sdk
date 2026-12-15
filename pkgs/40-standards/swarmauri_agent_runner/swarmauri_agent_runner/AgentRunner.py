@@ -362,12 +362,24 @@ class AgentRunner(GuardrailMixin):
         if policy not in ("allow", "ask"):
             self._record_result(state, {"status": "denied"})
             return self._save(state)
+        from swarmauri_base.guardrails.enforcement import RUNNER_APPROVAL
+
+        context: dict[str, Any] = {
+            "session_id": state.run_id,
+            "tool_call_count": state.tool_call_count,
+            "completed_tools": tuple(state.completed_tools),
+        }
+        if approved_tool is not None:
+            context["_runner_approval"] = RUNNER_APPROVAL
+        state.tool_call_count += 1
         result = self.executor.execute(
             tool,
             arguments,
             call_id=call["id"],
-            context={"session_id": state.run_id},
+            context=context,
         )
+        if result.status == "completed":
+            state.completed_tools.append(name)
         if result.status == "completed" and isinstance(
             result.value, QuestionMessage
         ):

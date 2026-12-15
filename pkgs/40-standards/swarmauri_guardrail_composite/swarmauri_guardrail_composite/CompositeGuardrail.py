@@ -3,6 +3,7 @@ from typing import Literal
 from pydantic import Field, SerializeAsAny, field_validator
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails import GuardrailBase
+from swarmauri_base.guardrails.enforcement import prepare_policy
 from swarmauri_core.guardrails import (
     GuardrailContext,
     GuardrailResult,
@@ -37,9 +38,13 @@ class CompositeGuardrail(GuardrailBase):
         return children
 
     def evaluate(self, context: GuardrailContext) -> GuardrailResult:
-        """Return the first denial, identifying the child that reported it."""
+        return self.prepare(context)[0]
+
+    def prepare(self, context: GuardrailContext):
+        """Keep a single decision per child, including nested alternatives."""
+        claims = []
         for index, child in enumerate(self.guardrails):
-            result = child.evaluate(context)
+            result, selected = prepare_policy(child, context)
             if not result.allowed:
                 return GuardrailResult(
                     False,
@@ -49,11 +54,12 @@ class CompositeGuardrail(GuardrailBase):
                         "guardrail": type(child).__name__,
                         "details": result.metadata,
                     },
-                )
-        return GuardrailResult(True)
+                ), ()
+            claims.extend(selected)
+        return GuardrailResult(True), tuple(claims)
 
     def claim(self, context: GuardrailContext) -> None:
-        """Claim quotas in order after all children have approved."""
-        for child in self.guardrails:
-            if isinstance(child, GuardrailBase):
-                child.claim(context)
+        """Admit an explicit standalone claim through the same checks."""
+        from swarmauri_base.guardrails.enforcement import enforce_all
+
+        enforce_all(self.guardrails, context)
