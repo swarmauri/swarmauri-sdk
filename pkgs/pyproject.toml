@@ -633,6 +633,9 @@ members = [
 ]
 
 [tool.uv.sources]
+# The 4.4.0 sdist bundles C incompatible with CPython 3.14+.
+# Build the same release from its .pyx sources with current Cython.
+gensim = { git = "https://github.com/piskvorky/gensim.git", rev = "ee2642b4fa26e689ba4595067504668bc7a89016", marker = "python_version >= '3.14'" }
 swarmauri_embedding_tfidf = { workspace = true }
 swarmauri_vectorstore_tfidf = { workspace = true }
 swarmauri_vectorstorecomparator_cosine = { workspace = true }
