@@ -6,6 +6,10 @@ import yaml
 from pydantic import BaseModel, ValidationError
 
 
+from swarmauri_base.DynamicBase import DynamicBase
+
+
+@DynamicBase.register_model(mixin=True)
 class YamlMixin(BaseModel):
     """Provide YAML-based validation and serialization helpers."""
 

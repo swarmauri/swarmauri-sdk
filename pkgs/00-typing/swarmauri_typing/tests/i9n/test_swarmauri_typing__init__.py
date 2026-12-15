@@ -6,6 +6,8 @@ def test_all_members():
     expected = {
         "UnionFactory",
         "UnionFactoryMetadata",
+        "IntersectionFactory",
+        "IntersectionFactoryMetadata",
         "Intersection",
         "IntersectionMetadata",
     }
