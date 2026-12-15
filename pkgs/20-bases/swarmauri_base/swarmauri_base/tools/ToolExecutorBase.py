@@ -5,6 +5,7 @@ import inspect
 import threading
 from collections.abc import Mapping
 from concurrent.futures import Future, ThreadPoolExecutor, TimeoutError
+from contextvars import copy_context
 from dataclasses import replace
 from typing import Any
 
@@ -14,7 +15,11 @@ from swarmauri_core.tools.IToolExecutor import IToolExecutor
 
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails import GuardrailDenied
-from swarmauri_base.guardrails.enforcement import enforce_all
+from swarmauri_base.guardrails.enforcement import (
+    RUNNER_APPROVAL,
+    enforce_all,
+    tool_scope,
+)
 
 from .ToolExecutionError import (
     DuplicateToolCallError,
@@ -131,14 +136,20 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
             error=str(error),
         )
 
-    @staticmethod
-    def _guard_context(request, context):
+    def _guard_context(self, request, context):
+        metadata = dict(context or {})
+        metadata["human_approved"] = metadata.pop(
+            "_runner_approval", None
+        ) is RUNNER_APPROVAL or (
+            self.policy.require_approval
+            and self.policy.approval_callback is not None
+        )
         return ToolGuardrailContext(
             "tool.execute",
             input=request.arguments,
             tool_name=request.tool_name,
             call_id=request.call_id,
-            metadata=context or {},
+            metadata=metadata,
         )
 
     @staticmethod
@@ -171,24 +182,18 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
             )
         if not approved:
             return self._denied(request, self.policy.approval_callback is None)
-        if (
-            self.policy.guard is not None
-            or self.policy.guardrails
-            or self.policy.output_guardrails
-        ):
-            try:
+
+        def invoke() -> Any:
+            with tool_scope():
                 self.policy.enforce_guardrails(
                     self._guard_context(request, context)
                 )
-            except Exception as exc:
-                return self._guard_error(request, exc)
-            arguments = request.arguments
-
-        def invoke() -> Any:
-            result = self._target(tool)(**dict(arguments))
-            return (
-                asyncio.run(result) if inspect.isawaitable(result) else result
-            )
+                result = self._target(tool)(**request.arguments)
+                return (
+                    asyncio.run(result)
+                    if inspect.isawaitable(result)
+                    else result
+                )
 
         try:
             with self._running_lock:
@@ -261,25 +266,26 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
             )
         if not approved:
             return self._denied(request, self.policy.approval_callback is None)
-        if (
-            self.policy.guard is not None
-            or self.policy.guardrails
-            or self.policy.output_guardrails
-        ):
-            try:
+
+        async def invoke() -> Any:
+            with tool_scope() as cleanup:
                 await self.policy.aenforce_guardrails(
                     self._guard_context(request, context)
                 )
-            except Exception as exc:
-                return self._guard_error(request, exc)
-            arguments = request.arguments
-
-        async def invoke() -> Any:
-            target = self._target(tool)
-            if inspect.iscoroutinefunction(target):
-                return await target(**dict(arguments))
-            result = await asyncio.to_thread(target, **dict(arguments))
-            return await result if inspect.isawaitable(result) else result
+                target = self._target(tool)
+                if inspect.iscoroutinefunction(target):
+                    return await target(**request.arguments)
+                worker = self._thread_pool.submit(
+                    copy_context().run, target, **request.arguments
+                )
+                try:
+                    result = await asyncio.wrap_future(worker)
+                except asyncio.CancelledError:
+                    # A running thread can outlive its awaiting task.
+                    lease = cleanup.pop_all()
+                    worker.add_done_callback(lambda _: lease.close())
+                    raise
+                return await result if inspect.isawaitable(result) else result
 
         try:
             with self._running_lock:
