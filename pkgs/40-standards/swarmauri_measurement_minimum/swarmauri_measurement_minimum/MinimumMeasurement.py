@@ -27,3 +27,6 @@ class MinimumMeasurement(MeasurementBase):
                 result = result.item()
         self.value = result
         return result
+
+    def evaluate(self, value):
+        return self(value)

@@ -54,6 +54,14 @@ class SobolevMetric(MetricBase):
             May include 'order' and 'weights' to customize the metric.
         """
         super().__init__(**kwargs)
+        from math import isfinite
+
+        if (
+            self.order < 0
+            or self.weights.get(0, 1) <= 0
+            or any(not isfinite(w) or w < 0 for w in self.weights.values())
+        ):
+            raise ValueError("Invalid Sobolev weights or order")
         # Create a SobolevNorm instance to handle the norm calculations
         self.norm = SobolevNorm(order=self.order, weights=self.weights)
         logger.debug(
@@ -110,6 +118,12 @@ class SobolevMetric(MetricBase):
                 def diff_func(t):
                     return x(t) - y(t)
 
+                if self.order and hasattr(x, "derivative") != hasattr(
+                    y, "derivative"
+                ):
+                    raise ValueError(
+                        "Both inputs need matching derivative representations"
+                    )
                 # For functions with derivatives
                 if hasattr(x, "derivative") and hasattr(y, "derivative"):
                     # Add derivative method to diff_func
@@ -131,6 +145,8 @@ class SobolevMetric(MetricBase):
 
                 x_array = x.to_numpy()
                 y_array = y.to_numpy()
+                if x_array.shape != y_array.shape:
+                    raise ValueError("Vector shapes must agree")
                 diff_values = [
                     x_array[i] - y_array[i] for i in range(len(x_array))
                 ]

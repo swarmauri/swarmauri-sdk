@@ -1,0 +1,57 @@
+project = "swarmauri-similarity-braycurtis"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "unit_range"
+Domain = "Nonnegative equal shape arrays including zero"
+ProposedTheorem = "swarmauri_similarity_braycurtis.similarity_S_unit_range"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "unit_diagonal"
+Domain = "Nonnegative equal shape arrays including zero"
+ProposedTheorem = "swarmauri_similarity_braycurtis.similarity_S_unit_diagonal"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "unit_separation"
+Domain = "Nonnegative equal shape arrays including zero"
+ProposedTheorem = "swarmauri_similarity_braycurtis.similarity_S_unit_separation"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "symmetry"
+Domain = "Nonnegative equal shape arrays including zero"
+ProposedTheorem = "swarmauri_similarity_braycurtis.similarity_S_symmetry"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "D"
+Property = "nonnegative"
+Domain = "Nonnegative equal shape arrays including zero"
+ProposedTheorem = "swarmauri_similarity_braycurtis.dissimilarity_D_nonnegative"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "D"
+Property = "zero_diagonal"
+Domain = "Nonnegative equal shape arrays including zero"
+ProposedTheorem = "swarmauri_similarity_braycurtis.dissimilarity_D_zero_diagonal"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "D"
+Property = "separation"
+Domain = "Nonnegative equal shape arrays including zero"
+ProposedTheorem = "swarmauri_similarity_braycurtis.dissimilarity_D_separation"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "D"
+Property = "symmetry"
+Domain = "Nonnegative equal shape arrays including zero"
+ProposedTheorem = "swarmauri_similarity_braycurtis.dissimilarity_D_symmetry"

@@ -41,3 +41,20 @@ end Angular
 #print axioms angular_axioms
 
 end SwarmauriProofs
+
+-- Per-property exports
+namespace swarmauri_metric_angular
+open SwarmauriProofs
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+variable (x y z : UnitVector V)
+theorem distance_M_nonnegative : 0 ≤ angular x y := angular_axioms.nonnegative x y
+theorem distance_M_zero_diagonal : angular x x = 0 := (angular_axioms.separates x x).mpr rfl
+theorem distance_M_separation : angular x y = 0 → x = y := (angular_axioms.separates x y).mp
+theorem distance_M_symmetry : angular x y = angular y x := angular_axioms.symmetric x y
+theorem distance_M_triangle : angular x z ≤ angular x y + angular y z := angular_axioms.triangle x y z
+#print axioms distance_M_nonnegative
+#print axioms distance_M_zero_diagonal
+#print axioms distance_M_separation
+#print axioms distance_M_symmetry
+#print axioms distance_M_triangle
+end swarmauri_metric_angular

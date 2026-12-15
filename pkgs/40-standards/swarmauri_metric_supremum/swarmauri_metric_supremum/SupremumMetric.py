@@ -126,13 +126,9 @@ class SupremumMetric(MetricBase):
         float
             The maximum absolute difference between corresponding elements
         """
-        # Calculate absolute differences between corresponding elements
-        differences = [abs(float(x_i) - float(y_i)) for x_i, y_i in zip(x, y)]
+        from swarmauri_base.measurements.pairwise import supremum
 
-        # Return the maximum difference
-        if not differences:
-            return 0.0
-        return max(differences)
+        return supremum(x, y)
 
     def distances(
         self,

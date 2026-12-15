@@ -149,7 +149,7 @@ For a distance cutoff of `d`, accept similarity scores greater than or equal to 
 
 ### What It Owns
 
-The package subclasses the 0.11 implementation in `swarmauri_standard.distances` to warn legacy callers.
+Use `CosineSimilarity` from `swarmauri_similarity_cosine` for new code.
 
 ### Public API and Import Surfaces
 
@@ -158,12 +158,12 @@ Import `CosineDistance` from `swarmauri_distance_cosine`. Its legacy methods tak
 ### Entry Points
 
 <!-- readme-standards:begin entry-points -->
-- `swarmauri.distances` → `CosineDistance` → `swarmauri_distance_cosine:CosineDistance`
+This package declares no command-line, GUI, or plugin entry points in its manifest.
 <!-- readme-standards:end entry-points -->
 
 ### Injected Dependencies
 
-The wrapper uses the distance implementation from `swarmauri_standard` and requires no injected services.
+Use `CosineSimilarity` from `swarmauri_similarity_cosine` for new code.
 
 ### Protocol Consumers
 

@@ -285,3 +285,7 @@ class SimilarityBase(ISimilarity, ComponentBase):
         except Exception as e:
             logger.error(f"Error checking identity of discernibles: {e!s}")
             raise
+
+    def evaluate(self, left, right) -> float:
+        """Evaluate one pair with the primary operation."""
+        return self.similarity(left, right)

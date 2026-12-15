@@ -126,3 +126,6 @@ class MissingnessMeasurement(MeasurementCalculateMixin, MeasurementBase):
             added to the list of measurements.
         """
         self.measurements.append(measurement)
+
+    def evaluate(self, value):
+        return self(value)

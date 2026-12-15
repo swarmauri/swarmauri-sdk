@@ -1,0 +1,64 @@
+project = "swarmauri-pseudometric-lp"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "nonnegative"
+Domain = "fixed projection or sampled functions"
+ProposedTheorem = "swarmauri_pseudometric_lp.distance_P_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "zero_diagonal"
+Domain = "fixed projection or sampled functions"
+ProposedTheorem = "swarmauri_pseudometric_lp.distance_P_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "symmetry"
+Domain = "fixed projection or sampled functions"
+ProposedTheorem = "swarmauri_pseudometric_lp.distance_P_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "triangle"
+Domain = "fixed projection or sampled functions"
+ProposedTheorem = "swarmauri_pseudometric_lp.distance_P_triangle"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "nonnegative"
+Domain = "injective representation, fixed dimension"
+ProposedTheorem = "swarmauri_pseudometric_lp.distance_M_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "zero_diagonal"
+Domain = "injective representation, fixed dimension"
+ProposedTheorem = "swarmauri_pseudometric_lp.distance_M_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "separation"
+Domain = "injective representation, fixed dimension"
+ProposedTheorem = "swarmauri_pseudometric_lp.distance_M_separation"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "symmetry"
+Domain = "injective representation, fixed dimension"
+ProposedTheorem = "swarmauri_pseudometric_lp.distance_M_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "triangle"
+Domain = "injective representation, fixed dimension"
+ProposedTheorem = "swarmauri_pseudometric_lp.distance_M_triangle"
