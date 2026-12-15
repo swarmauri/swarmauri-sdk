@@ -1,5 +1,5 @@
 import inspect
-from typing import Any, List, get_type_hints
+from typing import Any, List, Literal, get_type_hints
 
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
@@ -41,7 +41,7 @@ def tool(func):
         parameters_list.append(
             Parameter(
                 name=param_name,
-                type=annotated_type.__name__,
+                input_type=annotated_type.__name__,
                 description=f"Parameter for {param_name}",
                 required=required,
             )
@@ -57,7 +57,7 @@ def tool(func):
         name: str = func_name
         description: str = docstring
         # The tool type is set to be the same as the function name
-        type: str = func_name
+        type: Literal[func_name] = func_name
 
         def __call__(self, *args, **kwargs) -> Any:
             """
@@ -65,5 +65,7 @@ def tool(func):
             """
             return func(*args, **kwargs)
 
-    # Return an *instance* of this generated class (or the class itself)
-    return FunctionTool()
+    tool_instance = FunctionTool()
+    # ToolBase defaults to the class name, but registration uses the function.
+    tool_instance.type = func_name
+    return tool_instance
