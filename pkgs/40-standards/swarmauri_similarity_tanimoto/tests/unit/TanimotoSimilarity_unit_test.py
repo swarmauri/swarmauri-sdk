@@ -95,7 +95,7 @@ class TestSimilarity:
             ([1, 1, 1], [1, 1, 1], 1.0),  # Identical vectors
             ([1, 0, 0], [0, 1, 0], 0.0),  # Orthogonal vectors
             ([1, 1, 0], [1, 1, 1], 2 / 3),  # Partial overlap
-            ([1, 2, 3], [2, 4, 6], 1.0),  # Proportional vectors
+            ([1, 2, 3], [2, 4, 6], 2 / 3),  # Proportional vectors
             (
                 [0.5, 0.5],
                 [0.25, 0.75],
@@ -224,9 +224,12 @@ class TestProperties:
 
     @pytest.mark.unit
     def test_identity_of_discernibles_proportional(self, tanimoto_similarity):
-        """Test that proportional vectors have similarity 1."""
+        """Check the identity law for proportional inputs."""
         x = [1, 2, 3]
         y = [2, 4, 6]  # y = 2*x
         similarity = tanimoto_similarity.similarity(x, y)
-        assert abs(similarity - 1.0) < 1e-10
+        assert similarity == pytest.approx(2 / 3)
+        assert tanimoto_similarity.similarities(x, [y]) == pytest.approx(
+            [2 / 3]
+        )
         assert tanimoto_similarity.check_identity_of_discernibles(x, y) is True

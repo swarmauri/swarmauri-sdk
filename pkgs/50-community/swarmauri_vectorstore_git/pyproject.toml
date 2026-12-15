@@ -24,11 +24,11 @@ authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
     "swarmauri_document_default>=0.1.0,<0.2",
     "swarmauri_embedding_local_tfidf>=0.1.0,<0.2",
-    "swarmauri_vectorstorecomparator_cosine>=0.1.0,<0.2",
+    "swarmauri_similarity_cosine>=0.1.0,<0.2",
 
     "rich>=13.9.4",
     "swarmauri_core",
-    "swarmauri_base",
+    "swarmauri_base>=0.11.3,<0.12",
     "swarmauri_standard",
 ]
 keywords = [
@@ -43,7 +43,7 @@ license-files = ["LICENSE", "NOTICE"]
 [tool.uv.sources]
 swarmauri_document_default = { workspace = true }
 swarmauri_embedding_local_tfidf = { workspace = true }
-swarmauri_vectorstorecomparator_cosine = { workspace = true }
+swarmauri_similarity_cosine = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_standard = { workspace = true }

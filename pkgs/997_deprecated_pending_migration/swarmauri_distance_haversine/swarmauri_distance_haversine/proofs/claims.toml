@@ -1,0 +1,64 @@
+project = "swarmauri-distance-haversine"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "nonnegative"
+Domain = "canonical points"
+ProposedTheorem = "swarmauri_distance_haversine.distance_M_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "zero_diagonal"
+Domain = "canonical points"
+ProposedTheorem = "swarmauri_distance_haversine.distance_M_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "separation"
+Domain = "canonical points"
+ProposedTheorem = "swarmauri_distance_haversine.distance_M_separation"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "symmetry"
+Domain = "canonical points"
+ProposedTheorem = "swarmauri_distance_haversine.distance_M_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "triangle"
+Domain = "canonical points"
+ProposedTheorem = "swarmauri_distance_haversine.distance_M_triangle"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "nonnegative"
+Domain = "valid raw coordinate aliases"
+ProposedTheorem = "swarmauri_distance_haversine.distance_P_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "zero_diagonal"
+Domain = "valid raw coordinate aliases"
+ProposedTheorem = "swarmauri_distance_haversine.distance_P_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "symmetry"
+Domain = "valid raw coordinate aliases"
+ProposedTheorem = "swarmauri_distance_haversine.distance_P_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "triangle"
+Domain = "valid raw coordinate aliases"
+ProposedTheorem = "swarmauri_distance_haversine.distance_P_triangle"

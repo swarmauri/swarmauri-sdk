@@ -57,15 +57,27 @@ description = "aggregate user-facing facade packages"
 same_layer_dependencies = "ordered"
 
 [[layers]]
-id = "90-deprecated"
-order = 90
-description = "deprecated compatibility packages"
-same_layer_dependencies = "ordered"
-
-[[layers]]
 id = "95-tests"
 order = 95
 description = "development-only test tooling and reusable pytest plugins"
+same_layer_dependencies = "ordered"
+
+[[layers]]
+id = "990_deprecated_unpublished"
+order = 990
+description = "Retired before first publication. Never publish."
+same_layer_dependencies = "ordered"
+
+[[layers]]
+id = "997_deprecated_pending_migration"
+order = 997
+description = "Published packages awaiting their final migration release."
+same_layer_dependencies = "ordered"
+
+[[layers]]
+id = "999_deprecated_dead"
+order = 999
+description = "Retired after publication of migration guidance. Retained for reference."
 same_layer_dependencies = "ordered"
 
 [[packages]]
@@ -1951,6 +1963,81 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-semimetric-squared-euclidean"
+name = "swarmauri_semimetric_squared_euclidean"
+path = "pkgs/40-standards/swarmauri_semimetric_squared_euclidean"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "semimetric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-semimetric-sorensen-dice"
+name = "swarmauri_semimetric_sorensen_dice"
+path = "pkgs/40-standards/swarmauri_semimetric_sorensen_dice"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "semimetric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-semimetric-chi-squared"
+name = "swarmauri_semimetric_chi_squared"
+path = "pkgs/40-standards/swarmauri_semimetric_chi_squared"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "semimetric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-metric-jaccard"
+name = "swarmauri_metric_jaccard"
+path = "pkgs/40-standards/swarmauri_metric_jaccard"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "metric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-metric-canberra"
+name = "swarmauri_metric_canberra"
+path = "pkgs/40-standards/swarmauri_metric_canberra"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "metric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-metric-discrete"
 name = "swarmauri_metric_discrete"
 path = "pkgs/40-standards/swarmauri_metric_discrete"
@@ -3426,26 +3513,11 @@ name = "swarmauri_vectorstore_local_tfidf"
 path = "pkgs/40-standards/swarmauri_vectorstore_local_tfidf"
 ecosystem = "pypi"
 layer = "40-standards"
-order = 2
-order_reason = "build after same-layer component dependencies"
-dependencies = ["swarmauri-base", "swarmauri-document-default", "swarmauri-embedding-local-tfidf", "swarmauri-vectorstorecomparator-cosine"]
-[packages.metadata.swarmauri]
-family = "vectorstore"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-vectorstorecomparator-cosine"
-name = "swarmauri_vectorstorecomparator_cosine"
-path = "pkgs/40-standards/swarmauri_vectorstorecomparator_cosine"
-ecosystem = "pypi"
-layer = "40-standards"
 order = 1
 order_reason = "build after same-layer component dependencies"
-dependencies = ["swarmauri-base", "swarmauri-similarity-cosine"]
+dependencies = ["swarmauri-base", "swarmauri-document-default", "swarmauri-embedding-local-tfidf", "swarmauri-similarity-cosine"]
 [packages.metadata.swarmauri]
-family = "vectorstorecomparator"
+family = "vectorstore"
 role = "atomic-concrete"
 maturity = "standard"
 workspace = true
@@ -3482,170 +3554,155 @@ workspace = true
 [[packages]]
 id = "swarmauri-distance-canberra"
 name = "swarmauri_distance_canberra"
-path = "pkgs/40-standards/swarmauri_distance_canberra"
+path = "pkgs/997_deprecated_pending_migration/swarmauri_distance_canberra"
 ecosystem = "pypi"
-layer = "40-standards"
+layer = "997_deprecated_pending_migration"
 order = 0
-order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-metric-canberra", "swarmauri-vector-default"]
 [packages.metadata.swarmauri]
 family = "distance"
-role = "atomic-concrete"
-maturity = "standard"
+role = "compat"
+maturity = "deprecated"
 workspace = true
 
 [[packages]]
 id = "swarmauri-distance-chebyshev"
 name = "swarmauri_distance_chebyshev"
-path = "pkgs/40-standards/swarmauri_distance_chebyshev"
+path = "pkgs/997_deprecated_pending_migration/swarmauri_distance_chebyshev"
 ecosystem = "pypi"
-layer = "40-standards"
+layer = "997_deprecated_pending_migration"
 order = 0
-order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-metric-supremum", "swarmauri-vector-default"]
 [packages.metadata.swarmauri]
 family = "distance"
-role = "atomic-concrete"
-maturity = "standard"
+role = "compat"
+maturity = "deprecated"
 workspace = true
 
 [[packages]]
 id = "swarmauri-distance-chi-squared"
 name = "swarmauri_distance_chi_squared"
-path = "pkgs/40-standards/swarmauri_distance_chi_squared"
+path = "pkgs/997_deprecated_pending_migration/swarmauri_distance_chi_squared"
 ecosystem = "pypi"
-layer = "40-standards"
+layer = "997_deprecated_pending_migration"
 order = 0
-order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-semimetric-chi-squared", "swarmauri-vector-default"]
 [packages.metadata.swarmauri]
 family = "distance"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-distance-cosine"
-name = "swarmauri_distance_cosine"
-path = "pkgs/40-standards/swarmauri_distance_cosine"
-ecosystem = "pypi"
-layer = "40-standards"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "distance"
-role = "atomic-concrete"
-maturity = "standard"
+role = "compat"
+maturity = "deprecated"
 workspace = true
 
 [[packages]]
 id = "swarmauri-distance-euclidean"
 name = "swarmauri_distance_euclidean"
-path = "pkgs/40-standards/swarmauri_distance_euclidean"
+path = "pkgs/997_deprecated_pending_migration/swarmauri_distance_euclidean"
 ecosystem = "pypi"
-layer = "40-standards"
+layer = "997_deprecated_pending_migration"
 order = 0
-order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-metric-euclidean", "swarmauri-vector-default"]
 [packages.metadata.swarmauri]
 family = "distance"
-role = "atomic-concrete"
-maturity = "standard"
+role = "compat"
+maturity = "deprecated"
 workspace = true
 
 [[packages]]
 id = "swarmauri-distance-haversine"
 name = "swarmauri_distance_haversine"
-path = "pkgs/40-standards/swarmauri_distance_haversine"
+path = "pkgs/997_deprecated_pending_migration/swarmauri_distance_haversine"
 ecosystem = "pypi"
-layer = "40-standards"
+layer = "997_deprecated_pending_migration"
 order = 0
-order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-metric-haversine", "swarmauri-vector-default"]
 [packages.metadata.swarmauri]
 family = "distance"
-role = "atomic-concrete"
-maturity = "standard"
+role = "compat"
+maturity = "deprecated"
 workspace = true
 
 [[packages]]
 id = "swarmauri-distance-jaccard-index"
 name = "swarmauri_distance_jaccard_index"
-path = "pkgs/40-standards/swarmauri_distance_jaccard_index"
+path = "pkgs/997_deprecated_pending_migration/swarmauri_distance_jaccard_index"
 ecosystem = "pypi"
-layer = "40-standards"
+layer = "997_deprecated_pending_migration"
 order = 0
-order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-metric-jaccard", "swarmauri-vector-default"]
 [packages.metadata.swarmauri]
 family = "distance"
-role = "atomic-concrete"
-maturity = "standard"
+role = "compat"
+maturity = "deprecated"
 workspace = true
 
 [[packages]]
 id = "swarmauri-distance-levenshtein"
 name = "swarmauri_distance_levenshtein"
-path = "pkgs/40-standards/swarmauri_distance_levenshtein"
+path = "pkgs/997_deprecated_pending_migration/swarmauri_distance_levenshtein"
 ecosystem = "pypi"
-layer = "40-standards"
+layer = "997_deprecated_pending_migration"
 order = 0
-order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-metric-levenshtein", "swarmauri-vector-default"]
 [packages.metadata.swarmauri]
 family = "distance"
-role = "atomic-concrete"
-maturity = "standard"
+role = "compat"
+maturity = "deprecated"
 workspace = true
 
 [[packages]]
 id = "swarmauri-distance-manhattan"
 name = "swarmauri_distance_manhattan"
-path = "pkgs/40-standards/swarmauri_distance_manhattan"
+path = "pkgs/997_deprecated_pending_migration/swarmauri_distance_manhattan"
 ecosystem = "pypi"
-layer = "40-standards"
+layer = "997_deprecated_pending_migration"
 order = 0
-order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-metric-lp", "swarmauri-vector-default"]
 [packages.metadata.swarmauri]
 family = "distance"
-role = "atomic-concrete"
-maturity = "standard"
+role = "compat"
+maturity = "deprecated"
 workspace = true
 
 [[packages]]
 id = "swarmauri-distance-minkowski"
 name = "swarmauri_distance_minkowski"
-path = "pkgs/40-standards/swarmauri_distance_minkowski"
+path = "pkgs/997_deprecated_pending_migration/swarmauri_distance_minkowski"
 ecosystem = "pypi"
-layer = "40-standards"
+layer = "997_deprecated_pending_migration"
 order = 0
-order_reason = "single-capability package by default"
-dependencies = ["swarmauri-vector-default"]
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-metric-lp", "swarmauri-vector-default"]
 [packages.metadata.swarmauri]
 family = "distance"
-role = "atomic-concrete"
-maturity = "standard"
+role = "compat"
+maturity = "deprecated"
 workspace = true
 
 [[packages]]
 id = "swarmauri-distance-sorensen-dice"
 name = "swarmauri_distance_sorensen_dice"
-path = "pkgs/40-standards/swarmauri_distance_sorensen_dice"
+path = "pkgs/997_deprecated_pending_migration/swarmauri_distance_sorensen_dice"
 ecosystem = "pypi"
-layer = "40-standards"
+layer = "997_deprecated_pending_migration"
 order = 0
-order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-semimetric-sorensen-dice", "swarmauri-vector-default"]
 [packages.metadata.swarmauri]
 family = "distance"
-role = "atomic-concrete"
-maturity = "standard"
+role = "compat"
+maturity = "deprecated"
 workspace = true
 
 [[packages]]
 id = "swarmauri-distance-squared-euclidean"
 name = "swarmauri_distance_squared_euclidean"
-path = "pkgs/40-standards/swarmauri_distance_squared_euclidean"
+path = "pkgs/997_deprecated_pending_migration/swarmauri_distance_squared_euclidean"
 ecosystem = "pypi"
-layer = "40-standards"
+layer = "997_deprecated_pending_migration"
 order = 0
-order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-semimetric-squared-euclidean", "swarmauri-vector-default"]
 [packages.metadata.swarmauri]
 family = "distance"
-role = "atomic-concrete"
-maturity = "standard"
+role = "compat"
+maturity = "deprecated"
 workspace = true
 
 [[packages]]
@@ -6140,9 +6197,9 @@ name = "swarmauri_vectorstore_doc2vec"
 path = "pkgs/40-standards/swarmauri_vectorstore_doc2vec"
 ecosystem = "pypi"
 layer = "40-standards"
-order = 2
+order = 1
 order_reason = "build after same-layer component dependencies"
-dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-embedding-doc2vec", "swarmauri-standard", "swarmauri-vectorstorecomparator-cosine"]
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-embedding-doc2vec", "swarmauri-similarity-cosine", "swarmauri-standard"]
 [packages.metadata.swarmauri]
 family = "vectorstore"
 role = "composite-concrete"
@@ -7984,7 +8041,7 @@ ecosystem = "pypi"
 layer = "50-community"
 order = 0
 order_reason = "single-capability package by default"
-dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-embedding-doc2vec", "swarmauri-standard", "swarmauri-vectorstorecomparator-cosine"]
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-embedding-doc2vec", "swarmauri-standard"]
 [packages.metadata.swarmauri]
 family = "vectorstore"
 role = "atomic-concrete"
@@ -8016,7 +8073,7 @@ ecosystem = "pypi"
 layer = "50-community"
 order = 0
 order_reason = "single-capability package by default"
-dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-embedding-doc2vec", "swarmauri-standard", "swarmauri-vector-default", "swarmauri-vectorstorecomparator-cosine"]
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-embedding-doc2vec", "swarmauri-similarity-cosine", "swarmauri-standard", "swarmauri-vector-default"]
 [packages.metadata.swarmauri]
 family = "vectorstore"
 role = "atomic-concrete"
@@ -8047,7 +8104,7 @@ ecosystem = "pypi"
 layer = "50-community"
 order = 0
 order_reason = "single-capability package by default"
-dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-embedding-local-tfidf", "swarmauri-standard", "swarmauri-vectorstorecomparator-cosine"]
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-embedding-local-tfidf", "swarmauri-similarity-cosine", "swarmauri-standard"]
 [packages.metadata.swarmauri]
 family = "vectorstore"
 role = "atomic-concrete"
@@ -8077,7 +8134,7 @@ ecosystem = "pypi"
 layer = "50-community"
 order = 0
 order_reason = "single-capability package by default"
-dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-embedding-doc2vec", "swarmauri-standard", "swarmauri-vectorstorecomparator-cosine"]
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-embedding-doc2vec", "swarmauri-standard"]
 [packages.metadata.swarmauri]
 family = "vectorstore"
 role = "atomic-concrete"
@@ -8093,7 +8150,7 @@ ecosystem = "pypi"
 layer = "50-community"
 order = 0
 order_reason = "single-capability package by default"
-dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-embedding-doc2vec", "swarmauri-standard", "swarmauri-vectorstorecomparator-cosine"]
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-embedding-doc2vec", "swarmauri-standard"]
 [packages.metadata.swarmauri]
 family = "vectorstore"
 role = "atomic-concrete"
@@ -8109,7 +8166,7 @@ ecosystem = "pypi"
 layer = "50-community"
 order = 0
 order_reason = "single-capability package by default"
-dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-embedding-doc2vec", "swarmauri-standard", "swarmauri-vectorstorecomparator-cosine"]
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-embedding-doc2vec", "swarmauri-standard"]
 [packages.metadata.swarmauri]
 family = "vectorstore"
 role = "atomic-concrete"
@@ -8125,7 +8182,7 @@ ecosystem = "pypi"
 layer = "50-community"
 order = 0
 order_reason = "single-capability package by default"
-dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-embedding-doc2vec", "swarmauri-standard", "swarmauri-vector-default"]
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-embedding-doc2vec", "swarmauri-similarity-cosine", "swarmauri-standard", "swarmauri-vector-default"]
 [packages.metadata.swarmauri]
 family = "vectorstore"
 role = "atomic-concrete"
@@ -8187,7 +8244,7 @@ ecosystem = "pypi"
 layer = "50-community"
 order = 1
 order_reason = "raised to order 1 because it depends on same-layer package swarmauri_embedding_mlm at 50.0"
-dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-embedding-mlm", "swarmauri-standard", "swarmauri-vectorstorecomparator-cosine"]
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-embedding-mlm", "swarmauri-similarity-cosine", "swarmauri-standard"]
 [packages.metadata.swarmauri]
 family = "vectorstore"
 role = "composite-concrete"
@@ -9024,95 +9081,6 @@ maturity = "facade"
 workspace = true
 
 [[packages]]
-id = "swarmauri-documentstore-redis"
-name = "swarmauri_documentstore_redis"
-path = "pkgs/90-deprecated/swarmauri_documentstore_redis"
-ecosystem = "pypi"
-layer = "90-deprecated"
-order = 0
-order_reason = "single-capability package by default"
-dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-standard"]
-[packages.metadata.swarmauri]
-family = "documentstore"
-role = "compat"
-maturity = "deprecated"
-workspace = false
-
-[[packages]]
-id = "swarmauri-embedding-tfidf"
-name = "swarmauri_embedding_tfidf"
-path = "pkgs/90-deprecated/swarmauri_embedding_tfidf"
-ecosystem = "pypi"
-layer = "90-deprecated"
-order = 0
-order_reason = "single-capability package by default"
-dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-standard", "swarmauri-vector-default"]
-[packages.metadata.swarmauri]
-family = "embedding"
-role = "compat"
-maturity = "deprecated"
-workspace = false
-
-[[packages]]
-id = "swarmauri-experimental"
-name = "swarmauri_experimental"
-path = "pkgs/90-deprecated/swarmauri_experimental"
-ecosystem = "pypi"
-layer = "90-deprecated"
-order = 0
-order_reason = "single-capability package by default"
-dependencies = ["swarmauri", "swarmauri-document-default", "swarmauri-metric-euclidean", "swarmauri-retry-http", "swarmauri-similarity-cosine", "swarmauri-vector-default"]
-[packages.metadata.swarmauri]
-family = "experimental"
-role = "compat"
-maturity = "deprecated"
-workspace = true
-
-[[packages]]
-id = "swarmauri-llm-playht"
-name = "swarmauri_llm_playht"
-path = "pkgs/90-deprecated/swarmauri_llm_playht"
-ecosystem = "pypi"
-layer = "90-deprecated"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "llm"
-role = "compat"
-maturity = "deprecated"
-workspace = true
-
-[[packages]]
-id = "swarmauri-tts-playht"
-name = "swarmauri_tts_playht"
-path = "pkgs/90-deprecated/swarmauri_tts_playht"
-ecosystem = "pypi"
-layer = "90-deprecated"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "tts"
-role = "compat"
-maturity = "deprecated"
-workspace = true
-
-[[packages]]
-id = "swarmauri-vectorstore-tfidf"
-name = "swarmauri_vectorstore_tfidf"
-path = "pkgs/90-deprecated/swarmauri_vectorstore_tfidf"
-ecosystem = "pypi"
-layer = "90-deprecated"
-order = 1
-order_reason = "raised to order 1 because it depends on same-layer package swarmauri_embedding_tfidf at 90.0"
-dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-embedding-tfidf", "swarmauri-standard", "swarmauri-vectorstorecomparator-cosine"]
-[packages.metadata.swarmauri]
-family = "vectorstore"
-role = "compat-composite"
-maturity = "deprecated"
-workspace = false
-composes = ["swarmauri_embedding_tfidf"]
-
-[[packages]]
 id = "swarmauri-metric-haversine"
 name = "swarmauri_metric_haversine"
 path = "pkgs/40-standards/swarmauri_metric_haversine"
@@ -9293,3 +9261,120 @@ family = "tests"
 role = "pytest-plugin"
 maturity = "experimental"
 workspace = true
+
+[[packages]]
+id = "swarmauri-documentstore-redis"
+name = "swarmauri_documentstore_redis"
+path = "pkgs/990_deprecated_unpublished/swarmauri_documentstore_redis"
+ecosystem = "pypi"
+layer = "990_deprecated_unpublished"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-standard"]
+[packages.metadata.swarmauri]
+family = "documentstore"
+role = "compat"
+maturity = "deprecated"
+workspace = false
+
+[[packages]]
+id = "swarmauri-distance-cosine"
+name = "swarmauri_distance_cosine"
+path = "pkgs/997_deprecated_pending_migration/swarmauri_distance_cosine"
+ecosystem = "pypi"
+layer = "997_deprecated_pending_migration"
+order = 0
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-similarity-cosine", "swarmauri-vector-default"]
+[packages.metadata.swarmauri]
+family = "distance"
+role = "compat"
+maturity = "deprecated"
+workspace = true
+
+[[packages]]
+id = "swarmauri-embedding-tfidf"
+name = "swarmauri_embedding_tfidf"
+path = "pkgs/997_deprecated_pending_migration/swarmauri_embedding_tfidf"
+ecosystem = "pypi"
+layer = "997_deprecated_pending_migration"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-standard", "swarmauri-vector-default"]
+[packages.metadata.swarmauri]
+family = "embedding"
+role = "compat"
+maturity = "deprecated"
+workspace = true
+
+[[packages]]
+id = "swarmauri-vectorstore-tfidf"
+name = "swarmauri_vectorstore_tfidf"
+path = "pkgs/997_deprecated_pending_migration/swarmauri_vectorstore_tfidf"
+ecosystem = "pypi"
+layer = "997_deprecated_pending_migration"
+order = 1
+order_reason = "raised to order 1 because it depends on same-layer package swarmauri_embedding_tfidf at 997.0"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-embedding-tfidf", "swarmauri-similarity-cosine", "swarmauri-standard"]
+[packages.metadata.swarmauri]
+family = "vectorstore"
+role = "compat-composite"
+maturity = "deprecated"
+workspace = true
+composes = ["swarmauri_embedding_tfidf"]
+
+[[packages]]
+id = "swarmauri-vectorstorecomparator-cosine"
+name = "swarmauri_vectorstorecomparator_cosine"
+path = "pkgs/997_deprecated_pending_migration/swarmauri_vectorstorecomparator_cosine"
+ecosystem = "pypi"
+layer = "997_deprecated_pending_migration"
+order = 0
+dependencies = ["swarmauri-base", "swarmauri-similarity-cosine"]
+[packages.metadata.swarmauri]
+family = "vectorstorecomparator"
+role = "compat"
+maturity = "deprecated"
+workspace = true
+
+[[packages]]
+id = "swarmauri-experimental"
+name = "swarmauri_experimental"
+path = "pkgs/999_deprecated_dead/swarmauri_experimental"
+ecosystem = "pypi"
+layer = "999_deprecated_dead"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri", "swarmauri-document-default", "swarmauri-metric-euclidean", "swarmauri-retry-http", "swarmauri-similarity-cosine", "swarmauri-vector-default"]
+[packages.metadata.swarmauri]
+family = "experimental"
+role = "compat"
+maturity = "deprecated"
+workspace = false
+
+[[packages]]
+id = "swarmauri-llm-playht"
+name = "swarmauri_llm_playht"
+path = "pkgs/999_deprecated_dead/swarmauri_llm_playht"
+ecosystem = "pypi"
+layer = "999_deprecated_dead"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "llm"
+role = "compat"
+maturity = "deprecated"
+workspace = false
+
+[[packages]]
+id = "swarmauri-tts-playht"
+name = "swarmauri_tts_playht"
+path = "pkgs/999_deprecated_dead/swarmauri_tts_playht"
+ecosystem = "pypi"
+layer = "999_deprecated_dead"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "tts"
+role = "compat"
+maturity = "deprecated"
+workspace = false

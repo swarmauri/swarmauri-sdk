@@ -1,0 +1,29 @@
+project = "swarmauri-pseudometric-projectionpseudometricr2"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "nonnegative"
+Domain = "Real plane with one fixed axis"
+ProposedTheorem = "swarmauri_pseudometric_projectionpseudometricr2.distance_P_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "zero_diagonal"
+Domain = "Real plane with one fixed axis"
+ProposedTheorem = "swarmauri_pseudometric_projectionpseudometricr2.distance_P_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "symmetry"
+Domain = "Real plane with one fixed axis"
+ProposedTheorem = "swarmauri_pseudometric_projectionpseudometricr2.distance_P_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "triangle"
+Domain = "Real plane with one fixed axis"
+ProposedTheorem = "swarmauri_pseudometric_projectionpseudometricr2.distance_P_triangle"

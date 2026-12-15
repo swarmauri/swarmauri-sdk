@@ -1,4 +1,5 @@
 import logging
+from swarmauri_base.measurements.pairwise import probability_affinity
 from typing import List, Literal, Sequence
 
 import numpy as np
@@ -100,7 +101,7 @@ class BhattacharyyaCoefficientSimilarity(SimilarityBase):
 
             # Calculate Bhattacharyya coefficient
             # BC(p,q) = ∑ √(p_i * q_i)
-            bc = np.sum(np.sqrt(p * q))
+            bc = probability_affinity(p, q)
 
             return float(bc)
 
@@ -181,7 +182,7 @@ class BhattacharyyaCoefficientSimilarity(SimilarityBase):
                             )
 
                         # Calculate Bhattacharyya coefficient
-                        sim = float(np.sum(np.sqrt(p_array * q)))
+                        sim = float(probability_affinity(p_array, q))
                     else:
                         # Fall back to standard method
                         sim = self.similarity(x, y)

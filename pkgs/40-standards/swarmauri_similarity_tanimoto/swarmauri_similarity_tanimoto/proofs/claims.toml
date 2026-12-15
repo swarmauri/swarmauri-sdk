@@ -1,0 +1,57 @@
+project = "swarmauri-similarity-tanimoto"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "unit_range"
+Domain = "Nonzero nonnegative real vectors, proposed domain"
+ProposedTheorem = "swarmauri_similarity_tanimoto.similarity_S_unit_range"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "unit_diagonal"
+Domain = "Nonzero nonnegative real vectors, proposed domain"
+ProposedTheorem = "swarmauri_similarity_tanimoto.similarity_S_unit_diagonal"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "unit_separation"
+Domain = "Nonzero nonnegative real vectors, proposed domain"
+ProposedTheorem = "swarmauri_similarity_tanimoto.similarity_S_unit_separation"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "symmetry"
+Domain = "Nonzero nonnegative real vectors, proposed domain"
+ProposedTheorem = "swarmauri_similarity_tanimoto.similarity_S_symmetry"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "D"
+Property = "nonnegative"
+Domain = "Nonzero nonnegative real vectors, proposed domain"
+ProposedTheorem = "swarmauri_similarity_tanimoto.dissimilarity_D_nonnegative"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "D"
+Property = "zero_diagonal"
+Domain = "Nonzero nonnegative real vectors, proposed domain"
+ProposedTheorem = "swarmauri_similarity_tanimoto.dissimilarity_D_zero_diagonal"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "D"
+Property = "separation"
+Domain = "Nonzero nonnegative real vectors, proposed domain"
+ProposedTheorem = "swarmauri_similarity_tanimoto.dissimilarity_D_separation"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "D"
+Property = "symmetry"
+Domain = "Nonzero nonnegative real vectors, proposed domain"
+ProposedTheorem = "swarmauri_similarity_tanimoto.dissimilarity_D_symmetry"

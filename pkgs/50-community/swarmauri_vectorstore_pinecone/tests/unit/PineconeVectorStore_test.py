@@ -1,4 +1,5 @@
 import os
+from unittest.mock import Mock
 import pytest
 from swarmauri_document_default import Document
 from swarmauri_vectorstore_pinecone.PineconeVectorStore import (
@@ -9,6 +10,27 @@ from dotenv import load_dotenv
 load_dotenv()
 
 API_KEY = os.getenv("PINECONE_API_KEY")
+
+
+@pytest.mark.unit
+def test_retrieve_preserves_index_ranking():
+    store = PineconeVectorStore(collection_name="example", vector_size=2)
+    store._embedder = Mock()
+    store._embedder.infer_vector.return_value.value = [1.0, 0.0]
+    store.client = Mock()
+    store.client.query.return_value = {
+        "matches": [
+            {"id": "b", "metadata": {"content": "first"}},
+            {"id": "a", "metadata": {"content": "second"}},
+        ]
+    }
+
+    results = store.retrieve("query", top_k=2, namespace="docs")
+
+    assert [doc.id for doc in results] == ["b", "a"]
+    store.client.query.assert_called_once_with(
+        vector=[1.0, 0.0], top_k=2, namespace="docs", include_metadata=True
+    )
 
 
 # Fixture for creating a PineconeVectorStore instance

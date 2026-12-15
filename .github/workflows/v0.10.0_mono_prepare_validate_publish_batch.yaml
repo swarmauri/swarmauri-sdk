@@ -62,20 +62,16 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install dependencies for matrix generation
-        run: pip install toml
-
       - name: Get workspace members
         id: get-matrix
         env:
           MEMBERS_JSON: ${{ github.event.inputs.members_json }}
           PUBLISH_MODE: ${{ github.event.inputs.publish_mode }}
         run: |
-          cd pkgs
           python - <<'PY'
           import json
           import os
-          import toml
+          from scripts.pypi_environment import package_name as release_name
           import urllib.error
           import urllib.request
 
@@ -88,12 +84,7 @@ jobs:
           approval_entries = []
 
           for member in members:
-              project_path = os.path.join(member, "pyproject.toml")
-              with open(project_path, "r") as member_file:
-                  member_config = toml.load(member_file)
-              package_name = member_config.get("project", {}).get("name")
-              if not package_name:
-                  raise RuntimeError(f"Unable to determine package name for member '{member}'.")
+              package_name = release_name(member, batch=True)
               requires_approval = True
               try:
                   with urllib.request.urlopen(f"https://pypi.org/pypi/{package_name}/json") as response:

@@ -42,3 +42,14 @@ class RatioOfSumsMeasurement(MeasurementBase, MeasurementCalculateMixin):
             )
 
         return sum_a / sum_b
+
+    def evaluate(self, numerator, denominator) -> float:
+        import pandas as pd
+
+        return self.calculate(
+            pd.DataFrame(
+                {"a": pd.Series(numerator), "b": pd.Series(denominator)}
+            ),
+            "a",
+            "b",
+        )

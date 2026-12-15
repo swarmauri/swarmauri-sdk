@@ -1,0 +1,29 @@
+project = "swarmauri-distance-squared-euclidean"
+
+[[claim]]
+Operation = "distance"
+Contract = "D"
+Property = "nonnegative"
+Domain = "Fixed dimension real vectors"
+ProposedTheorem = "swarmauri_distance_squared_euclidean.distance_D_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "D"
+Property = "zero_diagonal"
+Domain = "Fixed dimension real vectors"
+ProposedTheorem = "swarmauri_distance_squared_euclidean.distance_D_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "D"
+Property = "separation"
+Domain = "Fixed dimension real vectors"
+ProposedTheorem = "swarmauri_distance_squared_euclidean.distance_D_separation"
+
+[[claim]]
+Operation = "distance"
+Contract = "D"
+Property = "symmetry"
+Domain = "Fixed dimension real vectors"
+ProposedTheorem = "swarmauri_distance_squared_euclidean.distance_D_symmetry"

@@ -88,3 +88,6 @@ class CompletenessMeasurement(MeasurementBase):
             column: (df[column].notna().sum() / len(df) * 100)
             for column in df.columns
         }
+
+    def evaluate(self, value):
+        return self(value)

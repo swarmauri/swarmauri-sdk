@@ -1,0 +1,36 @@
+project = "swarmauri-metric-euclidean"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "nonnegative"
+Domain = "Fixed dimension real vectors"
+ProposedTheorem = "swarmauri_metric_euclidean.distance_M_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "zero_diagonal"
+Domain = "Fixed dimension real vectors"
+ProposedTheorem = "swarmauri_metric_euclidean.distance_M_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "separation"
+Domain = "Fixed dimension real vectors"
+ProposedTheorem = "swarmauri_metric_euclidean.distance_M_separation"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "symmetry"
+Domain = "Fixed dimension real vectors"
+ProposedTheorem = "swarmauri_metric_euclidean.distance_M_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "triangle"
+Domain = "Fixed dimension real vectors"
+ProposedTheorem = "swarmauri_metric_euclidean.distance_M_triangle"

@@ -1,0 +1,23 @@
+import pytest
+
+from swarmauri_distance_manhattan import ManhattanDistance
+from swarmauri_vector_default import Vector
+
+
+@pytest.mark.unit
+def test_compatibility_serialization():
+    distance = ManhattanDistance()
+    assert (
+        distance.id
+        == ManhattanDistance.model_validate_json(distance.model_dump_json()).id
+    )
+
+
+@pytest.mark.unit
+def test_compatibility_distance():
+    assert (
+        ManhattanDistance().distance(
+            Vector(value=[1, 2]), Vector(value=[1, 2])
+        )
+        == 0.0
+    )

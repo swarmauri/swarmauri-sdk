@@ -1,0 +1,64 @@
+project = "swarmauri-metric-hamming"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "nonnegative"
+Domain = "fixed-length normalized sequences"
+ProposedTheorem = "swarmauri_metric_hamming.distance_M_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "zero_diagonal"
+Domain = "fixed-length normalized sequences"
+ProposedTheorem = "swarmauri_metric_hamming.distance_M_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "separation"
+Domain = "fixed-length normalized sequences"
+ProposedTheorem = "swarmauri_metric_hamming.distance_M_separation"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "symmetry"
+Domain = "fixed-length normalized sequences"
+ProposedTheorem = "swarmauri_metric_hamming.distance_M_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "triangle"
+Domain = "fixed-length normalized sequences"
+ProposedTheorem = "swarmauri_metric_hamming.distance_M_triangle"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "nonnegative"
+Domain = "raw inputs mapped to one fixed length"
+ProposedTheorem = "swarmauri_metric_hamming.distance_P_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "zero_diagonal"
+Domain = "raw inputs mapped to one fixed length"
+ProposedTheorem = "swarmauri_metric_hamming.distance_P_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "symmetry"
+Domain = "raw inputs mapped to one fixed length"
+ProposedTheorem = "swarmauri_metric_hamming.distance_P_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "triangle"
+Domain = "raw inputs mapped to one fixed length"
+ProposedTheorem = "swarmauri_metric_hamming.distance_P_triangle"

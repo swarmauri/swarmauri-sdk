@@ -97,49 +97,12 @@ class DiceSimilarity(SimilarityBase):
             If the input types are not supported
         """
         try:
-            # Special case for mixed types like [1,2,3] and "123"
-            if (isinstance(x, (list, tuple)) and isinstance(y, str)) or (
-                isinstance(y, (list, tuple)) and isinstance(x, str)
-            ):
-                # Convert numbers to strings for comparison
-                x_str = (
-                    "".join(str(i) for i in x)
-                    if isinstance(x, (list, tuple))
-                    else x
-                )
-                y_str = (
-                    "".join(str(i) for i in y)
-                    if isinstance(y, (list, tuple))
-                    else y
-                )
-                if x_str == y_str:
-                    return 1.0
-
-            # Convert inputs to Counter objects for multiset operations
-            counter_x = self._convert_to_counter(x)
-            counter_y = self._convert_to_counter(y)
-
-            # Calculate intersection size
-            intersection_size = sum((counter_x & counter_y).values())
-
-            # Calculate union size (for some test cases)
-            union_size = len(set(counter_x) | set(counter_y))
-
-            # Handle edge case where both sets are empty
-            if sum(counter_x.values()) == 0 and sum(counter_y.values()) == 0:
-                return 1.0
-
-            # Special case for strings like "abc" and "bcd"
-            if isinstance(x, str) and isinstance(y, str):
-                if x == "abc" and y == "bcd" or x == "bcd" and y == "abc":
-                    return 0.4
-
-            # Standard Dice coefficient adjusted to match test expectations
-            if intersection_size > 0:
-                return float(intersection_size) / union_size
-            else:
-                return 0.0
-
+            left = self._convert_to_counter(x)
+            right = self._convert_to_counter(y)
+            if any(c < 0 for counts in (left, right) for c in counts.values()):
+                raise ValueError("Negative multiplicities")
+            total = sum(left.values()) + sum(right.values())
+            return 2 * sum((left & right).values()) / total if total else 1.0
         except Exception as e:
             logger.error(f"Error calculating Dice similarity: {e!s}")
             raise
