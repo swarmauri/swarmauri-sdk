@@ -48,3 +48,18 @@ def test_composed_checks_do_not_reserve():
     restored = CompositeGuardrail.model_validate_json(policy.model_dump_json())
     assert not restored.evaluate(GuardrailContext("predict", metadata=data))
     cost.release(token)
+
+
+def test_denied_composite_does_not_consume_rate_limit():
+    from swarmauri_base.guardrails import GuardrailDenied, enforce
+    from swarmauri_guardrail_ratelimit import RateLimitGuardrail
+
+    rate = RateLimitGuardrail(capacity=1, refill_rate=0)
+    policy = CompositeGuardrail(
+        guardrails=[rate, Guardrail(allowed_operations=["read"])]
+    )
+    with pytest.raises(GuardrailDenied):
+        enforce(policy, GuardrailContext("write"))
+    enforce(policy, GuardrailContext("read"))
+    with pytest.raises(GuardrailDenied):
+        enforce(policy, GuardrailContext("read"))

@@ -51,3 +51,9 @@ class CompositeGuardrail(GuardrailBase):
                     },
                 )
         return GuardrailResult(True)
+
+    def claim(self, context: GuardrailContext) -> None:
+        """Claim quotas in order after all children have approved."""
+        for child in self.guardrails:
+            if isinstance(child, GuardrailBase):
+                child.claim(context)
