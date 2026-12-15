@@ -480,8 +480,36 @@ members = [
     "40-standards/swarmauri_gitfilter_minio",
     "40-standards/swarmauri_gitfilter_s3fs",
     "40-standards/swarmauri_grantstore_sqlite",
+    "40-standards/swarmauri_guard_agent",
+    "40-standards/swarmauri_guard_model",
+    "40-standards/swarmauri_guard_modelprovider",
+    "40-standards/swarmauri_guard_pipeline",
+    "40-standards/swarmauri_guard_tool",
+    "40-standards/swarmauri_guard_workflow",
     "40-standards/swarmauri_guard_default",
     "40-standards/swarmauri_guard_operation",
+    "40-standards/swarmauri_guardrail_any",
+    "40-standards/swarmauri_guardrail_conditional",
+    "40-standards/swarmauri_guardrail_conversationsize",
+    "40-standards/swarmauri_guardrail_dataclassification",
+    "40-standards/swarmauri_guardrail_delegation",
+    "40-standards/swarmauri_guardrail_domain",
+    "40-standards/swarmauri_guardrail_goaladherence",
+    "40-standards/swarmauri_guardrail_humanapproval",
+    "40-standards/swarmauri_guardrail_loopdetection",
+    "40-standards/swarmauri_guardrail_not",
+    "40-standards/swarmauri_guardrail_outputsize",
+    "40-standards/swarmauri_guardrail_path",
+    "40-standards/swarmauri_guardrail_pii",
+    "40-standards/swarmauri_guardrail_progress",
+    "40-standards/swarmauri_guardrail_recursion",
+    "40-standards/swarmauri_guardrail_semanticcontent",
+    "40-standards/swarmauri_guardrail_sideeffect",
+    "40-standards/swarmauri_guardrail_toolargument",
+    "40-standards/swarmauri_guardrail_toolcallcount",
+    "40-standards/swarmauri_guardrail_toolconcurrency",
+    "40-standards/swarmauri_guardrail_tooldependency",
+    "40-standards/swarmauri_guardrail_toolsequence",
     "40-standards/swarmauri_guardrail_default",
     "40-standards/swarmauri_guardrail_toolpermission",
     "40-standards/swarmauri_guardrail_token",
@@ -790,8 +818,36 @@ swarmauri_metric_haversine = { workspace = true }
 swarmauri_delegation_attenuating = { workspace = true }
 swarmauri_execution_default = { workspace = true }
 swarmauri_grantstore_sqlite = { workspace = true }
+swarmauri_guard_agent = { workspace = true }
+swarmauri_guard_model = { workspace = true }
+swarmauri_guard_modelprovider = { workspace = true }
+swarmauri_guard_pipeline = { workspace = true }
+swarmauri_guard_tool = { workspace = true }
+swarmauri_guard_workflow = { workspace = true }
 swarmauri_guard_default = { workspace = true }
 swarmauri_guard_operation = { workspace = true }
+swarmauri_guardrail_any = { workspace = true }
+swarmauri_guardrail_conditional = { workspace = true }
+swarmauri_guardrail_conversationsize = { workspace = true }
+swarmauri_guardrail_dataclassification = { workspace = true }
+swarmauri_guardrail_delegation = { workspace = true }
+swarmauri_guardrail_domain = { workspace = true }
+swarmauri_guardrail_goaladherence = { workspace = true }
+swarmauri_guardrail_humanapproval = { workspace = true }
+swarmauri_guardrail_loopdetection = { workspace = true }
+swarmauri_guardrail_not = { workspace = true }
+swarmauri_guardrail_outputsize = { workspace = true }
+swarmauri_guardrail_path = { workspace = true }
+swarmauri_guardrail_pii = { workspace = true }
+swarmauri_guardrail_progress = { workspace = true }
+swarmauri_guardrail_recursion = { workspace = true }
+swarmauri_guardrail_semanticcontent = { workspace = true }
+swarmauri_guardrail_sideeffect = { workspace = true }
+swarmauri_guardrail_toolargument = { workspace = true }
+swarmauri_guardrail_toolcallcount = { workspace = true }
+swarmauri_guardrail_toolconcurrency = { workspace = true }
+swarmauri_guardrail_tooldependency = { workspace = true }
+swarmauri_guardrail_toolsequence = { workspace = true }
 swarmauri_guardrail_default = { workspace = true }
 swarmauri_guardrail_toolpermission = { workspace = true }
 swarmauri_guardrail_token = { workspace = true }
