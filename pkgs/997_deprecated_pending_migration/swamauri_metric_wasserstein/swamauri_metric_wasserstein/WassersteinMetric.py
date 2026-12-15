@@ -37,8 +37,8 @@ class WassersteinMetric(MetricBase):
 
     def distance(self, vector_a: Vector, vector_b: Vector) -> float:
         """Compute the 1D Wasserstein distance between two vectors."""
-        values_a = [float(value) for value in vector_a.value]
-        values_b = [float(value) for value in vector_b.value]
+        values_a = vector_a.value
+        values_b = vector_b.value
         self._validate_values(values_a, values_b)
 
         return WassersteinPseudometric().distance(values_a, values_b)

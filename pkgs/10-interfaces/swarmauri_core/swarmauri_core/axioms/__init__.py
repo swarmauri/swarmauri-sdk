@@ -1,5 +1,6 @@
 """Declarative obligations. Membership never implies verification."""
 
+from abc import ABC, abstractmethod
 from enum import Enum
 from typing import Protocol, TypeVar
 
@@ -64,11 +65,23 @@ def supported_contracts(properties: frozenset[Property]) -> frozenset[str]:
 P = Property
 
 
-class IDissimilarity:
+class IDissimilarity(ABC):
+    """Nonnegative pairwise measurements with a zero diagonal."""
+
     required = frozenset({P.NONNEGATIVE, P.ZERO_DIAGONAL})
+
+    @abstractmethod
+    def evaluate(self, x, y) -> float:
+        """Compare the supplied pair in order."""
+
+    @abstractmethod
+    def evaluate_many(self, xs, ys) -> list[list[float]]:
+        """Evaluate the Cartesian product in input order."""
 
 
 class IDivergence(IDissimilarity):
+    """A dissimilarity where zero implies equality."""
+
     required = IDissimilarity.required | {P.SEPARATION}
 
 
@@ -76,12 +89,21 @@ class IPseudosemimetric(IDissimilarity):
     required = IDissimilarity.required | {P.SYMMETRY}
 
 
-class ISemimetric(IDivergence):
+class ISemimetric(IDivergence, IPseudosemimetric):
     required = IDivergence.required | {P.SYMMETRY}
 
 
 bounded = frozenset({P.UNIT_RANGE, P.UNIT_DIAGONAL, P.SYMMETRY})
+
+
+class IQuasipseudometric(IDissimilarity):
+    required = IDissimilarity.required | {P.TRIANGLE}
+
+
 CONTRACTS = {
+    "divergence": IDivergence.required,
+    "quasipseudometric": IQuasipseudometric.required,
+    "dissimilarity": IDissimilarity.required,
     "M": ISemimetric.required | {P.TRIANGLE},
     "P": IPseudosemimetric.required | {P.TRIANGLE},
     "Q": IDivergence.required | {P.TRIANGLE},

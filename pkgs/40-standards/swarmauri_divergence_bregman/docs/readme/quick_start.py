@@ -1,0 +1,3 @@
+from swarmauri_divergence_bregman import BregmanDivergence
+
+print(BregmanDivergence.__name__)

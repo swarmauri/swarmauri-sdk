@@ -115,6 +115,28 @@ members = [
     "40-standards/swarmauri_measurement_uniqueness",
     "40-standards/swarmauri_measurement_zero",
     "40-standards/swarmauri_metric_absolutevalue",
+    "40-standards/swarmauri_pseudometric_pullback",
+    "40-standards/swarmauri_pseudometric_weighted_lp",
+    "40-standards/swarmauri_pseudometric_projection",
+    "40-standards/swarmauri_pseudometric_mahalanobis",
+    "40-standards/swarmauri_pseudometric_kernel",
+    "40-standards/swarmauri_quasimetric_asymmetric_l1",
+    "40-standards/swarmauri_quasimetric_weighted_set_difference",
+    "40-standards/swarmauri_quasimetric_asymmetric_hamming",
+    "40-standards/swarmauri_quasimetric_asymmetric_edit",
+    "40-standards/swarmauri_quasimetric_directed_graph",
+    "40-standards/swarmauri_semimetric_bray_curtis",
+    "40-standards/swarmauri_semimetric_fractional_lp",
+    "40-standards/swarmauri_semimetric_power",
+    "40-standards/swarmauri_semimetric_symmetrized",
+    "40-standards/swarmauri_semimetric_jensen_shannon",
+    "40-standards/swarmauri_semimetric_squared_hellinger",
+    "40-standards/swarmauri_divergence_kl",
+    "40-standards/swarmauri_divergence_reverse",
+    "40-standards/swarmauri_divergence_pearson_chi_squared",
+    "40-standards/swarmauri_divergence_renyi",
+    "40-standards/swarmauri_divergence_bregman",
+    "40-standards/swarmauri_divergence_itakura_saito",
     "40-standards/swarmauri_semimetric_squared_euclidean",
     "40-standards/swarmauri_semimetric_sorensen_dice",
     "40-standards/swarmauri_semimetric_chi_squared",
@@ -739,6 +761,28 @@ swarmauri_measurement_static = { workspace = true }
 swarmauri_measurement_uniqueness = { workspace = true }
 swarmauri_measurement_zero = { workspace = true }
 swarmauri_metric_absolutevalue = { workspace = true }
+swarmauri_pseudometric_pullback = { workspace = true }
+swarmauri_pseudometric_weighted_lp = { workspace = true }
+swarmauri_pseudometric_projection = { workspace = true }
+swarmauri_pseudometric_mahalanobis = { workspace = true }
+swarmauri_pseudometric_kernel = { workspace = true }
+swarmauri_quasimetric_asymmetric_l1 = { workspace = true }
+swarmauri_quasimetric_weighted_set_difference = { workspace = true }
+swarmauri_quasimetric_asymmetric_hamming = { workspace = true }
+swarmauri_quasimetric_asymmetric_edit = { workspace = true }
+swarmauri_quasimetric_directed_graph = { workspace = true }
+swarmauri_semimetric_bray_curtis = { workspace = true }
+swarmauri_semimetric_fractional_lp = { workspace = true }
+swarmauri_semimetric_power = { workspace = true }
+swarmauri_semimetric_symmetrized = { workspace = true }
+swarmauri_semimetric_jensen_shannon = { workspace = true }
+swarmauri_semimetric_squared_hellinger = { workspace = true }
+swarmauri_divergence_kl = { workspace = true }
+swarmauri_divergence_reverse = { workspace = true }
+swarmauri_divergence_pearson_chi_squared = { workspace = true }
+swarmauri_divergence_renyi = { workspace = true }
+swarmauri_divergence_bregman = { workspace = true }
+swarmauri_divergence_itakura_saito = { workspace = true }
 swarmauri_semimetric_squared_euclidean = { workspace = true }
 swarmauri_semimetric_sorensen_dice = { workspace = true }
 swarmauri_semimetric_chi_squared = { workspace = true }

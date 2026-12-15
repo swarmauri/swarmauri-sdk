@@ -189,3 +189,61 @@ def test_invalid_domains():
         ChebyshevDistance().distance(Vector(value=[1]), Vector(value=[1, 2]))
     with pytest.raises(ValueError):
         ChiSquaredDistance().distance(Vector(value=[-1]), Vector(value=[1]))
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "module,symbol,owner,provider,expected",
+    [
+        (
+            "euclidean",
+            "EuclideanDistance",
+            "metric_euclidean",
+            "EuclideanMetric",
+            1,
+        ),
+        ("manhattan", "ManhattanDistance", "metric_lp", "LpMetric", 1),
+        ("minkowski", "MinkowskiDistance", "metric_lp", "LpMetric", 1),
+        (
+            "chebyshev",
+            "ChebyshevDistance",
+            "metric_supremum",
+            "SupremumMetric",
+            1,
+        ),
+        (
+            "squared_euclidean",
+            "SquaredEuclideanDistance",
+            "semimetric_squared_euclidean",
+            "SquaredEuclideanSemimetric",
+            1,
+        ),
+        (
+            "canberra",
+            "CanberraDistance",
+            "metric_canberra",
+            "CanberraMetric",
+            1 / (2**54 + 1),
+        ),
+        (
+            "chi_squared",
+            "ChiSquaredDistance",
+            "semimetric_chi_squared",
+            "ChiSquaredSemimetric",
+            1 / (2 * (2**54 + 1)),
+        ),
+    ],
+)
+def test_adjacent_integer_coordinates(module, symbol, owner, provider, expected):
+    from swarmauri_vector_default import Vector
+
+    adapter = getattr(import_module("swarmauri_distance_" + module), symbol)()
+    cls = getattr(import_module("swarmauri_" + owner), provider)
+    metric = cls(p=1 if module == "manhattan" else 2) if owner == "metric_lp" else cls()
+    a, b = [2**53, 0.0], [2**53 + 1, 0.0]
+    for x, y in ((a, b), (b, a)):
+        assert metric.distance(x, y) == pytest.approx(expected, abs=0)
+        left, right = Vector(value=x), Vector(value=y)
+        if owner in {"metric_euclidean", "metric_lp"}:
+            assert metric.distance(left, right) == expected
+        assert adapter.distance(left, right) == pytest.approx(expected, abs=0)

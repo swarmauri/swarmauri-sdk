@@ -1,16 +1,39 @@
 """Shared operations for providers and compatibility adapters."""
 
-from math import fsum, isfinite
 from collections.abc import Set
+from fractions import Fraction
+from math import fsum, isfinite
+from numbers import Integral
+
+from .PairwiseMeasurementBase import PairwiseMeasurementBase
+
+
+def _coordinate(value):
+    # Widen signed and unsigned integers before subtracting.
+    if isinstance(value, Integral):
+        return int(value)
+    if not isfinite(value):
+        raise ValueError("Expected finite coordinates")
+    return float(value)
 
 
 def coordinates(left, right):
     if len(left) != len(right):
         raise ValueError("Vectors must have the same dimensionality.")
     for a, b in zip(left, right):
-        if not isfinite(a) or not isfinite(b):
-            raise ValueError("Expected finite coordinates")
-        yield float(a), float(b)
+        yield _coordinate(a), _coordinate(b)
+
+
+def coordinate_delta(a, b):
+    """Subtract normalized coordinates without rounding integer operands."""
+    # Mixed subtraction implicitly rounds the integer to binary64 too.
+    if type(a) is not type(b) and max(abs(a), abs(b)) >= 2**53:
+        return float(Fraction(a) - Fraction(b))
+    return a - b
+
+
+def _difference(a, b):
+    return float(abs(coordinate_delta(a, b)))
 
 
 def canberra(left, right):
@@ -18,8 +41,9 @@ def canberra(left, right):
         scale = max(abs(a), abs(b))
         if not scale:
             return 0.0
-        x, y = a / scale, b / scale
-        return abs(x - y) / (abs(x) + abs(y))
+        if (a < 0) != (b < 0):
+            return 1.0
+        return (_difference(a, b) / scale) / (abs(a) / scale + abs(b) / scale)
 
     return fsum(term(a, b) for a, b in coordinates(left, right))
 
@@ -31,14 +55,14 @@ def chi_squared(left, right):
         scale = max(a, b)
         if not scale:
             return 0.0
-        x, y = a / scale, b / scale
-        return (0.5 * scale) * ((x - y) ** 2 / (x + y))
+        delta = _difference(a, b)
+        return (0.5 * delta) * (delta / scale) / (a / scale + b / scale)
 
     return fsum(term(a, b) for a, b in coordinates(left, right))
 
 
 def squared_euclidean(left, right):
-    return fsum((a - b) ** 2 for a, b in coordinates(left, right))
+    return fsum(_difference(a, b) ** 2 for a, b in coordinates(left, right))
 
 
 def _sets(left, right):
@@ -58,24 +82,25 @@ def sorensen_dice(left, right):
     return len(left ^ right) / size if size else 0.0
 
 
-class PairwiseOperations:
-    """Cartesian batches and pointwise checks, not universal proofs."""
+class DistanceCompatibility(PairwiseMeasurementBase):
+    """Compatibility for distance-based providers and their callers."""
 
-    def evaluate(self, left, right):
-        return self.distance(left, right)
+    def __init_subclass__(cls, **kwargs):
+        # Existing providers implement distance, sometimes with a custom
+        # batch shape. Only adapt the scalar operation to the new contract.
+        if "distance" in vars(cls) and "evaluate" not in vars(cls):
+            cls.evaluate = cls.distance
+        super().__init_subclass__(**kwargs)
+
+    def distance(self, x, y):
+        return self.evaluate(x, y)
 
     def distances(self, x, y):
-        columns = tuple(y)
-        return [[self.distance(a, b) for b in columns] for a in x]
+        return self.evaluate_many(x, y)
 
-    def check_non_negativity(self, x, y):
-        return self.distance(x, y) >= 0
 
-    def check_identity_of_indiscernibles(self, x, y):
-        return (self.distance(x, y) == 0) == (x == y)
-
-    def check_symmetry(self, x, y):
-        return self.distance(x, y) == self.distance(y, x)
+class PairwiseOperations(DistanceCompatibility):
+    """Compatibility name for providers using this mixin with MetricBase."""
 
 
 def levenshtein(x, y):
@@ -98,7 +123,7 @@ def levenshtein(x, y):
 def lp(x, y, p):
     if not isfinite(p) or p < 1:
         raise ValueError("Expected finite p >= 1")
-    differences = [abs(a - b) for a, b in coordinates(x, y)]
+    differences = [_difference(a, b) for a, b in coordinates(x, y)]
     scale = max(differences, default=0.0)
     if not isfinite(scale):
         raise OverflowError("Difference exceeds floating point range")
@@ -110,7 +135,7 @@ def lp(x, y, p):
 
 
 def supremum(x, y):
-    return max((abs(a - b) for a, b in coordinates(x, y)), default=0.0)
+    return max((_difference(a, b) for a, b in coordinates(x, y)), default=0.0)
 
 
 def cosine(x, y):

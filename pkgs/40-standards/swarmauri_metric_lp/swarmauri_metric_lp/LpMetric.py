@@ -92,11 +92,12 @@ class LpMetric(MetricBase):
         elif isinstance(x, IMatrix):
             return x.to_array().flatten()
         elif isinstance(x, Sequence) and not isinstance(x, str):
-            return np.array(x, dtype=float)
+            # Mixed sequences must retain integer entries until subtraction.
+            return np.array(x, dtype=object)
         elif isinstance(x, str):
             return np.array([ord(c) for c in x], dtype=float)
         elif isinstance(x, (int, float)):
-            return np.array([x], dtype=float)
+            return np.array([x], dtype=object)
         else:
             raise TypeError(f"Unsupported input type: {type(x)}")
 

@@ -264,3 +264,13 @@ def test_compute_dispatch(
         f, g
     )
     assert result == 44.0
+
+
+@pytest.mark.unit
+def test_integer_samples_keep_fractional_derivatives():
+    product = SobolevH1InnerProduct(alpha=1.0, beta=1.0)
+    vector = Vector(value=[0, 0, 1])
+    samples = np.array([0, 0, 1])
+    # The central derivative is 0.5, so the two sums are 1 and 1.25.
+    assert product.compute(vector, vector) == pytest.approx(0.75)
+    assert product.compute(samples, samples) == pytest.approx(0.75)

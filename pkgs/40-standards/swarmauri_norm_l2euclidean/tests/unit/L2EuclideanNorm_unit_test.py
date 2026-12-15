@@ -226,3 +226,8 @@ def test_serialization(l2_norm):
     # Check that the deserialized object has the same attributes
     assert deserialized_norm.type == l2_norm.type
     assert deserialized_norm.resource == l2_norm.resource
+
+
+@pytest.mark.unit
+def test_integer_square_does_not_wrap(l2_norm):
+    assert l2_norm.compute(Vector(value=[2**32])) == 2**32

@@ -9408,3 +9408,333 @@ family = "tts"
 role = "compat"
 maturity = "deprecated"
 workspace = false
+
+[[packages]]
+id = "swarmauri-pseudometric-pullback"
+name = "swarmauri_pseudometric_pullback"
+path = "pkgs/40-standards/swarmauri_pseudometric_pullback"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "pseudometric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-pseudometric-weighted-lp"
+name = "swarmauri_pseudometric_weighted_lp"
+path = "pkgs/40-standards/swarmauri_pseudometric_weighted_lp"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "pseudometric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-pseudometric-mahalanobis"
+name = "swarmauri_pseudometric_mahalanobis"
+path = "pkgs/40-standards/swarmauri_pseudometric_mahalanobis"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "pseudometric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-pseudometric-kernel"
+name = "swarmauri_pseudometric_kernel"
+path = "pkgs/40-standards/swarmauri_pseudometric_kernel"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "pseudometric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-quasimetric-asymmetric-l1"
+name = "swarmauri_quasimetric_asymmetric_l1"
+path = "pkgs/40-standards/swarmauri_quasimetric_asymmetric_l1"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "quasimetric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-quasimetric-weighted-set-difference"
+name = "swarmauri_quasimetric_weighted_set_difference"
+path = "pkgs/40-standards/swarmauri_quasimetric_weighted_set_difference"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "quasimetric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-quasimetric-asymmetric-hamming"
+name = "swarmauri_quasimetric_asymmetric_hamming"
+path = "pkgs/40-standards/swarmauri_quasimetric_asymmetric_hamming"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "quasimetric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-quasimetric-asymmetric-edit"
+name = "swarmauri_quasimetric_asymmetric_edit"
+path = "pkgs/40-standards/swarmauri_quasimetric_asymmetric_edit"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "quasimetric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-quasimetric-directed-graph"
+name = "swarmauri_quasimetric_directed_graph"
+path = "pkgs/40-standards/swarmauri_quasimetric_directed_graph"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "quasimetric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-semimetric-bray-curtis"
+name = "swarmauri_semimetric_bray_curtis"
+path = "pkgs/40-standards/swarmauri_semimetric_bray_curtis"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "semimetric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-semimetric-fractional-lp"
+name = "swarmauri_semimetric_fractional_lp"
+path = "pkgs/40-standards/swarmauri_semimetric_fractional_lp"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "semimetric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-semimetric-power"
+name = "swarmauri_semimetric_power"
+path = "pkgs/40-standards/swarmauri_semimetric_power"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "semimetric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-semimetric-jensen-shannon"
+name = "swarmauri_semimetric_jensen_shannon"
+path = "pkgs/40-standards/swarmauri_semimetric_jensen_shannon"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "semimetric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-semimetric-squared-hellinger"
+name = "swarmauri_semimetric_squared_hellinger"
+path = "pkgs/40-standards/swarmauri_semimetric_squared_hellinger"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "semimetric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-divergence-kl"
+name = "swarmauri_divergence_kl"
+path = "pkgs/40-standards/swarmauri_divergence_kl"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "divergence"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-divergence-pearson-chi-squared"
+name = "swarmauri_divergence_pearson_chi_squared"
+path = "pkgs/40-standards/swarmauri_divergence_pearson_chi_squared"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "divergence"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-divergence-renyi"
+name = "swarmauri_divergence_renyi"
+path = "pkgs/40-standards/swarmauri_divergence_renyi"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "divergence"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-divergence-bregman"
+name = "swarmauri_divergence_bregman"
+path = "pkgs/40-standards/swarmauri_divergence_bregman"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "divergence"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-divergence-itakura-saito"
+name = "swarmauri_divergence_itakura_saito"
+path = "pkgs/40-standards/swarmauri_divergence_itakura_saito"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "divergence"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-pseudometric-projection"
+name = "swarmauri_pseudometric_projection"
+path = "pkgs/40-standards/swarmauri_pseudometric_projection"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "pseudometric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-divergence-reverse"
+name = "swarmauri_divergence_reverse"
+path = "pkgs/40-standards/swarmauri_divergence_reverse"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "divergence"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-semimetric-symmetrized"
+name = "swarmauri_semimetric_symmetrized"
+path = "pkgs/40-standards/swarmauri_semimetric_symmetrized"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "semimetric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
