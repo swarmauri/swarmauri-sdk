@@ -91,3 +91,28 @@ def test_add_measurement():
     measurement.add_measurement(None)
     assert len(measurement.measurements) == 2
     assert measurement.measurements == [1.0, None]
+
+
+@pytest.mark.unit
+def test_list_and_dict_count_nan_as_missing_like_dataframe():
+    values = [1.0, float("nan"), None, 4.0]
+    measurement = Measurement()
+    expected = measurement.calculate_missingness(pd.DataFrame({"A": values}))
+    assert expected == 50.0
+    assert measurement.calculate_missingness(values) == expected
+    assert (
+        measurement.calculate_missingness(dict(enumerate(values))) == expected
+    )
+
+
+@pytest.mark.unit
+def test_internal_measurements_count_nan_and_none():
+    measurement = Measurement(measurements=[float("nan"), None, 0.0, 2.0])
+    assert measurement.calculate() == 50.0
+    assert measurement.value == 50.0
+
+
+@pytest.mark.unit
+def test_only_scalar_missing_values_count():
+    values = [pd.NA, pd.NaT, [None], {"field": None}]
+    assert Measurement().calculate_missingness(values) == 50.0
