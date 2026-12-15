@@ -80,23 +80,11 @@ class ISemimetric(IDivergence):
     required = IDivergence.required | {P.SYMMETRY}
 
 
-class IQuasimetric(IDivergence):
-    required = IDivergence.required | {P.TRIANGLE}
-
-
-class PseudometricContract(IPseudosemimetric):
-    required = IPseudosemimetric.required | {P.TRIANGLE}
-
-
-class MetricContract(ISemimetric):
-    required = ISemimetric.required | {P.TRIANGLE}
-
-
 bounded = frozenset({P.UNIT_RANGE, P.UNIT_DIAGONAL, P.SYMMETRY})
 CONTRACTS = {
-    "M": MetricContract.required,
-    "P": PseudometricContract.required,
-    "Q": IQuasimetric.required,
+    "M": ISemimetric.required | {P.TRIANGLE},
+    "P": IPseudosemimetric.required | {P.TRIANGLE},
+    "Q": IDivergence.required | {P.TRIANGLE},
     "U": IPseudosemimetric.required,
     "D": ISemimetric.required,
     "B": bounded,

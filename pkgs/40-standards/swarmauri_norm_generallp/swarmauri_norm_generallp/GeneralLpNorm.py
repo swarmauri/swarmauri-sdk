@@ -27,8 +27,8 @@ class GeneralLpNorm(NormBase):
 
     This class implements the Lp norm for various magnitudes of p on
     real-valued functions.
-    The Lp norm of a vector x is defined as (sum(|x_i|^p))^(1/p) for finite p >
-    1.
+    The Lp norm of a vector x is defined as (sum(|x_i|^p))^(1/p) for finite
+    p >= 1.
 
     Attributes
     ----------

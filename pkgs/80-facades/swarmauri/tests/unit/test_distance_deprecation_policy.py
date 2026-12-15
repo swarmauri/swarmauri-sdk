@@ -27,7 +27,7 @@ DISTANCE_WORKSPACE_PACKAGES = [
 
 
 def _member(package_name: str) -> str:
-    if package_name == "swarmauri_distance_cosine":
+    if package_name.startswith("swarmauri_distance_"):
         return f"997_deprecated_pending_migration/{package_name}"
     return f"40-standards/{package_name}"
 
@@ -54,7 +54,12 @@ def test_distance_packages_are_marked_inactive_and_capped_to_current_release():
         pyproject = root / "pkgs" / _member(package_name) / "pyproject.toml"
         text = pyproject.read_text(encoding="utf-8")
         assert "Development Status :: 7 - Inactive" in text
-        assert ">=0.11.0.dev5,<0.12" in text
+        if package_name in DISTANCE_WORKSPACE_PACKAGES:
+            assert "swarmauri_base>=0.11.3,<0.12" in text
+            assert "swarmauri_standard" not in text
+            assert "swarmauri.distances" not in text
+        else:
+            assert ">=0.11.0.dev5,<0.12" in text
 
 
 @pytest.mark.unit
@@ -72,12 +77,9 @@ def test_distance_package_readmes_include_replacement_guidance():
             )
             assert "1.0 - similarity" in readme
             continue
-        preferred_package = (
-            "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_metric_haversine"
-            if package_name == "swarmauri_distance_haversine"
-            else "https://pypi.org/project/swarmauri_standard/"
-        )
-        assert preferred_package in readme
+        if package_name in DISTANCE_WORKSPACE_PACKAGES:
+            assert "Preferred package: [swarmauri_standard]" not in readme
+            assert "Preferred package: [swarmauri_" in readme
 
 
 @pytest.mark.unit

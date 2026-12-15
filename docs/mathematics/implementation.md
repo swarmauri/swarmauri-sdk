@@ -21,7 +21,7 @@ Local branch `feature/mathematical-contracts` starts at `a688502fb`, the retirem
 | canberra | swarmauri-metric-canberra | Sum coordinate terms, with zero for each shared zero. |
 | chebyshev | swarmauri-metric-supremum | Require matching dimensions. |
 | chi-squared | swarmauri-semimetric-chi-squared | Use nonnegative coordinates and the one-half convention. |
-| cosine | swarmauri-similarity-cosine | Use one minus the score. The old adapter retains its near-zero fallback and rounding. |
+| cosine | swarmauri-similarity-cosine | Use one minus the score. The old adapter retains its near-zero fallback and returns exact zero for equal nonzero vectors above that threshold. |
 | euclidean | swarmauri-metric-euclidean | Use the L2 norm. |
 | haversine | swarmauri-metric-haversine | Supply GeoPoint in latitude, longitude order with a 6,371,000 metre radius. Divide by 1,000 for legacy kilometres. |
 | jaccard-index | swarmauri-metric-jaccard | Project values to sets. Two empty sets have zero distance. |
@@ -42,13 +42,21 @@ Lean checks exact models with their hypotheses. Compilation and the axiom allowl
 - Check formula-specific correspondences for normalized probability vectors, complement scores and compressed byte lengths. No positive-semidefinite kernel certificate is inferred.
 - Expand batch and serialized fixture coverage before removing any adapter. The clean wheel test used locally built SDK dependencies. It does not establish compatibility with every previously released dependency minimum.
 
-## Local validation
+## Initial validation before the 997 migration
 
 - 69 isolated package unit suites on Python 3.12 yielded 1,623 passed, 86 skipped and one expected failure.
 - 48 provider Lean checks and 48 wheel and sdist comparisons passed. The shared Lean library compiled separately. Run provider tests with the pinned toolchain, the Lean pytest plugin and `--require-lean`.
 - 25 index, publication environment and catalog tests passed. README checks passed for all five new providers.
 - A clean virtual environment installed 74 local SDK wheels, loaded all 65 target providers and their declared SDK entry points, and passed twelve adapter comparisons.
 
+## Migration validation
+
+A fresh environment installed 28 local wheels without swarmauri-standard. All twelve standalone compatibility imports loaded with no plugin entry points. Fourteen tests passed for the canonical conversions, serialization, zero cases and invalid inputs. The Lp metric and general Lp norm target 0.1.1 so the adapter can require support for p = 1. The historical baseline retains its original paths.
+
+## Directed measurements
+
+Import IQuasimetric from swarmauri_core.quasimetrics and QuasimetricBase from swarmauri_base.quasimetrics. Each implementation supplies distance(x, y). The base keeps batch order and checks the directed triangle inequality. A directed line with cost max(y − x, 2(x − y)) exercises asymmetric inputs in the base tests. No existing provider was reclassified as a quasimetric. IMetric, IPseudometric and IQuasimetric directly declare their respective obligation sets.
+
 ## Retirement gate
 
-The approved retirement sequence still applies. Cosine is in 997 on the base branch. The eleven remaining published legacy packages must enter 997 after their replacements are publicly verified and consumers have migrated. Before publication, assign release versions, raise the minimums for packages importing the new base and core APIs, rebuild the dependency graph, and verify released minimums. Preserve each historical name through its final migration release. Move to 999 only with public wheel and sdist evidence. Reserve 990 for superseded packages that have never shipped. Keep both Hellinger and the existing Wasserstein spelling until an explicit replacement decision.
+The approved retirement sequence still applies. All twelve published distance distributions now live in 997. Their explicit standalone imports remain available. The standard-kernel distance modules, legacy discovery group and facade aliases have been removed. The branch stages this migration before publication. Verify canonical releases before any final migration release. Before publication, assign release versions, raise the minimums for packages importing the new base and core APIs, rebuild the dependency graph, and verify released minimums. Preserve each historical name through its final migration release. Move to 999 only with public wheel and sdist evidence. Reserve 990 for superseded packages that have never shipped. Keep both Hellinger and the existing Wasserstein spelling until an explicit replacement decision.

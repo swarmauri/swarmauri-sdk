@@ -113,7 +113,7 @@ def supremum(x, y):
     return max((abs(a - b) for a, b in coordinates(x, y)), default=0.0)
 
 
-def cosine(x, y, *, legacy=False):
+def cosine(x, y):
     from math import hypot
 
     pairs = list(coordinates(x, y))
@@ -123,9 +123,6 @@ def cosine(x, y, *, legacy=False):
         raise ValueError("Cosine similarity is undefined for zero vectors")
     if not isfinite(a) or not isfinite(b):
         raise OverflowError("Norm exceeds floating point range")
-    if legacy and 0 < a * b < float("inf"):
-        # Preserve the rounding of dot/(norm*norm) for legacy distance users.
-        return fsum(u * v for u, v in pairs) / (a * b)
     if all(u == v for u, v in pairs):
         return 1.0
     return max(-1.0, min(1.0, fsum((u / a) * (v / b) for u, v in pairs)))

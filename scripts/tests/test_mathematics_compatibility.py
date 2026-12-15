@@ -160,3 +160,32 @@ def test_adapter(module, symbol, owner, provider, a, b, x, y, expected):
     else:
         value = cls().distance(x, y)
     assert value == pytest.approx(expected)
+
+
+@pytest.mark.unit
+def test_zero_contributions():
+    from swarmauri_vector_default import Vector
+    from swarmauri_distance_canberra import CanberraDistance
+    from swarmauri_distance_jaccard_index import JaccardIndexDistance
+    from swarmauri_distance_sorensen_dice import SorensenDiceDistance
+
+    assert CanberraDistance().distance(
+        Vector(value=[0, 1]), Vector(value=[0, 2])
+    ) == pytest.approx(1 / 3)
+    for cls in (JaccardIndexDistance, SorensenDiceDistance):
+        assert cls().distance(Vector(value=[]), Vector(value=[])) == 0
+    assert (
+        SorensenDiceDistance().distance(Vector(value=[0, 1]), Vector(value=[1, 0])) == 1
+    )
+
+
+@pytest.mark.unit
+def test_invalid_domains():
+    from swarmauri_vector_default import Vector
+    from swarmauri_distance_chebyshev import ChebyshevDistance
+    from swarmauri_distance_chi_squared import ChiSquaredDistance
+
+    with pytest.raises(ValueError):
+        ChebyshevDistance().distance(Vector(value=[1]), Vector(value=[1, 2]))
+    with pytest.raises(ValueError):
+        ChiSquaredDistance().distance(Vector(value=[-1]), Vector(value=[1]))

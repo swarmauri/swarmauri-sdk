@@ -1,5 +1,5 @@
 import logging
-from swarmauri_core.axioms import PseudometricContract
+from swarmauri_core.axioms import CONTRACTS
 from abc import ABC, abstractmethod
 from typing import Callable, Literal, Sequence, TypeVar, Union
 
@@ -18,7 +18,7 @@ VectorType = Literal[IVector]
 MatrixType = Literal[IMatrix]
 
 
-class IPseudometric(PseudometricContract, ABC):
+class IPseudometric(ABC):
     """
     Interface for a pseudometric distance function.
 
@@ -31,6 +31,8 @@ class IPseudometric(PseudometricContract, ABC):
     not
     distinguish between distinct points.
     """
+
+    required = CONTRACTS["P"]
 
     @abstractmethod
     def distance(

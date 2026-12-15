@@ -83,8 +83,52 @@ def test_contract_coverage(monkeypatch):
 def test_baseline_entry_points():
     snapshot = json.loads((PLAN / "baseline.json").read_text(encoding="utf8"))
     for name, row in snapshot.items():
+        retired = name.startswith("swarmauri-distance-")
+        path = (
+            Path("pkgs/997_deprecated_pending_migration") / name.replace("-", "_")
+            if retired
+            else Path(row["path"])
+        )
         project = tomllib.loads(
-            (ROOT / row["path"] / "pyproject.toml").read_text(encoding="utf8")
+            (ROOT / path / "pyproject.toml").read_text(encoding="utf8")
         )["project"]
         assert project["name"].replace("_", "-") == name
-        assert project.get("entry-points", {}) == row["plugins"]
+        assert project.get("entry-points", {}) == ({} if retired else row["plugins"])
+
+
+@pytest.mark.unit
+def test_distance_retirement_and_canonical_discovery():
+    with (PLAN / "sdk-43.csv").open(encoding="utf8") as stream:
+        targets = {
+            row["Project"]: row["CanonicalDistribution"]
+            for row in csv.DictReader(stream)
+            if row["Wave"] == "5"
+        }
+    assert len(targets) == 12
+    index = tomllib.loads((ROOT / "index.toml").read_text(encoding="utf8"))
+    by_id = {entry["id"]: entry for entry in index["packages"]}
+    assert {key for key in by_id if key.startswith("swarmauri-distance-")} == set(
+        targets
+    )
+    for legacy, owner in targets.items():
+        adapter = by_id[legacy]
+        assert adapter["layer"] == "997_deprecated_pending_migration"
+        assert owner in adapter["dependencies"]
+        assert "swarmauri-standard" not in adapter["dependencies"]
+        manifest = ROOT / adapter["path"] / "pyproject.toml"
+        project = tomllib.loads(manifest.read_text(encoding="utf8"))["project"]
+        assert not project.get("entry-points")
+        deps = {dep.split(">")[0].replace("_", "-") for dep in project["dependencies"]}
+        assert owner in deps
+        assert "swarmauri-standard" not in deps
+        provider = ROOT / by_id[owner]["path"] / "pyproject.toml"
+        meta = tomllib.loads(provider.read_text(encoding="utf8"))["project"]
+        family = owner.split("-")[1]
+        group = {
+            "metric": "metrics",
+            "semimetric": "semimetrics",
+            "similarity": "similarities",
+        }[family]
+        assert meta["entry-points"]["swarmauri." + group]
+    kernel = ROOT / by_id["swarmauri-standard"]["path"] / "swarmauri_standard"
+    assert not list((kernel / "distances").glob("*.py"))

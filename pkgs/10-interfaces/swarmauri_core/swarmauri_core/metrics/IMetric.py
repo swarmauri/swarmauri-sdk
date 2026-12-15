@@ -1,5 +1,5 @@
 import logging
-from swarmauri_core.axioms import MetricContract
+from swarmauri_core.axioms import CONTRACTS
 from abc import ABC, abstractmethod
 from typing import Sequence, Union
 
@@ -24,7 +24,7 @@ MetricInput = Union[
 MetricInputCollection = Union[list[MetricInput], Sequence[MetricInput]]
 
 
-class IMetric(MetricContract, ABC):
+class IMetric(ABC):
     """
     Interface for proper metric spaces.
 
@@ -39,6 +39,8 @@ class IMetric(MetricContract, ABC):
     matrices,
     sequences, strings, and callables.
     """
+
+    required = CONTRACTS["M"]
 
     @abstractmethod
     def distance(self, x: MetricInput, y: MetricInput) -> float:
