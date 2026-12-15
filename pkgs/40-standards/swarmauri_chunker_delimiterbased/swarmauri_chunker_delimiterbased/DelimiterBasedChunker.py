@@ -35,7 +35,10 @@ class DelimiterBasedChunker(ChunkerBase):
         - List[str]: A list of text chunks split based on the specified
           delimiters.
         """
-        delimiter_pattern = f"({'|'.join(map(re.escape, self.delimiters))})"
+        # Try longer delimiters first so a delimiter that starts with a shorter
+        # one (for example "..." and ".") is matched whole.
+        delimiters = sorted(self.delimiters, key=len, reverse=True)
+        delimiter_pattern = f"({'|'.join(map(re.escape, delimiters))})"
 
         # Split the text based on the delimiter pattern, including the
         # delimiters in the result
