@@ -133,6 +133,19 @@ print(signature(DelimiterBasedChunker.chunk_text))
 Pass the store to `AgentRunner` to persist a conversation. Use `runner.load(run_id)`
 to read the typed run state.
 
+**Keep escaped delimiters inside a chunk.**
+
+Set `skip_escaped_delimiters=True` to avoid splitting on a delimiter that is
+preceded by an odd number of backslashes. An even number of backslashes still
+splits, and the original backslashes are preserved. The default is `False`.
+
+```python
+from swarmauri_chunker_delimiterbased import DelimiterBasedChunker
+
+chunker = DelimiterBasedChunker(delimiters=[","], skip_escaped_delimiters=True)
+print(chunker.chunk_text("a\\,b,c"))  # ['a\\,b,', 'c']
+```
+
 ### Configuration
 
 Configure the component at construction. See [the source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_chunker_delimiterbased/swarmauri_chunker_delimiterbased/DelimiterBasedChunker.py) for supported inputs.
