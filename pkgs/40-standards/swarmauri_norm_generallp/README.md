@@ -3,10 +3,10 @@
 <!-- readme-standards:begin branding -->
 <p align="center"><a href="https://github.com/swarmauri/swarmauri-sdk"><img src="https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri.brand.theme.svg" alt="Swarmauri SDK" width="300"></a></p>
 <p align="center"><strong>swarmauri_norm_generallp</strong></p>
-<p align="center">General Lp norm implementation with parameter p in (1, ∞).</p>
+<p align="center">General Lp norm implementation with parameter p in [1, ∞).</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_norm_generallp/"><img alt="pypi: swarmauri_norm_generallp unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=swarmauri_norm_generallp%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_norm_generallp/pyproject.toml"><img alt="Source version: 0.1.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_norm_generallp/pyproject.toml"><img alt="Source version: 0.1.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.1&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_norm_generallp/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_norm_generallp/pyproject.toml"><img alt="Layer: standards" src="https://img.shields.io/static/v1?label=Layer&amp;message=standards&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_norm_generallp/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
@@ -33,7 +33,7 @@
 
 ### Summary
 
-General Lp norm implementation with parameter p in (1, ∞).
+General Lp norm implementation with parameter p in [1, ∞).
 
 ### Why This Package
 
@@ -45,7 +45,7 @@ Use this package when your application needs `GeneralLpNorm` without installing 
 
 ### Features
 
-- General Lp norm implementation with parameter p in (1, ∞).
+- General Lp norm implementation with parameter p in [1, ∞).
 - Use `GeneralLpNorm` directly from Python.
 
 ### Non-Goals

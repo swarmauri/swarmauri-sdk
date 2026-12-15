@@ -52,6 +52,10 @@ class InterfaceRegistry:
         "swarmauri.run_stores": "swarmauri_base.run_stores.RunStoreBase",
         "swarmauri.geo_stores": "swarmauri_base.geo_stores.GeoStoreBase",
         "swarmauri.image_stores": "swarmauri_base.image_stores.ImageStoreBase",
+        "swarmauri.pseudometrics": (
+            "swarmauri_base.pseudometrics.PseudometricBase"
+        ),
+        "swarmauri.semimetrics": "swarmauri_base.semimetrics.SemimetricBase",
         "swarmauri.metrics": "swarmauri_base.metrics.MetricBase",
         "swarmauri.agents": "swarmauri_base.agents.AgentBase",
         "swarmauri.chains": "swarmauri_base.chains.ChainBase",
@@ -67,7 +71,9 @@ class InterfaceRegistry:
         ),
         "swarmauri.decorators": None,
         # Deprecated compatibility namespace scheduled for removal in v0.12.0.
-        "swarmauri.distances": "swarmauri_base.distances.DistanceBase",
+        "swarmauri.quasimetrics": (
+            "swarmauri_base.quasimetrics.QuasimetricBase"
+        ),
         "swarmauri.documents": "swarmauri_base.documents.DocumentBase",
         "swarmauri.embeddings": "swarmauri_base.embeddings.EmbeddingBase",
         "swarmauri.exceptions": None,

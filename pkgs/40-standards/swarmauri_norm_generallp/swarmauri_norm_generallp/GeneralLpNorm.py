@@ -23,26 +23,26 @@ CallableType = TypeVar("CallableType", bound=Callable)
 @ComponentBase.register_type(NormBase, "GeneralLpNorm")
 class GeneralLpNorm(NormBase):
     """
-    General Lp norm implementation with parameter p in (1, ∞).
+    General Lp norm implementation with parameter p in [1, ∞).
 
     This class implements the Lp norm for various magnitudes of p on
     real-valued functions.
-    The Lp norm of a vector x is defined as (sum(|x_i|^p))^(1/p) for finite p >
-    1.
+    The Lp norm of a vector x is defined as (sum(|x_i|^p))^(1/p) for finite
+    p >= 1.
 
     Attributes
     ----------
     type : Literal["GeneralLpNorm"]
         The type identifier for this norm.
     p : float
-        The parameter p for the Lp norm. Must be finite and greater than 1.
+        The parameter p for the Lp norm. Must be finite and at least 1.
     resource : str, optional
         The resource type, defaults to NORM.
     """
 
     type: Literal["GeneralLpNorm"] = "GeneralLpNorm"
     p: float = Field(
-        ..., description="Parameter p for the Lp norm (must be > 1)"
+        ..., description="Parameter p for the Lp norm (must be >= 1)"
     )
     resource: Optional[str] = Field(default=ResourceTypes.NORM.value)
 
@@ -50,7 +50,7 @@ class GeneralLpNorm(NormBase):
     @classmethod
     def validate_p(cls, v: float) -> float:
         """
-        Validate that p is greater than 1 and finite.
+        Validate that p is at least 1 and finite.
 
         Parameters
         ----------
@@ -65,10 +65,10 @@ class GeneralLpNorm(NormBase):
         Raises
         ------
         ValueError
-            If p is not greater than 1 or is not finite.
+            If p is not at least 1 or is not finite.
         """
-        if v <= 1:
-            raise ValueError(f"Parameter p must be greater than 1, got {v}")
+        if v < 1:
+            raise ValueError(f"Parameter p must be at least 1, got {v}")
         if not np.isfinite(v):
             raise ValueError(f"Parameter p must be finite, got {v}")
         return v

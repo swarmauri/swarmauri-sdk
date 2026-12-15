@@ -82,15 +82,15 @@ def test_serialization(dice_similarity):
     "x, y, expected",
     [
         # Lists
-        ([1, 2, 3], [2, 3, 4], 0.5),
+        ([1, 2, 3], [2, 3, 4], 2 / 3),
         ([1, 2, 3], [1, 2, 3], 1.0),
         ([1, 2, 3], [4, 5, 6], 0.0),
         # Sets
-        ({1, 2, 3}, {2, 3, 4}, 0.5),
+        ({1, 2, 3}, {2, 3, 4}, 2 / 3),
         ({1, 2, 3}, {1, 2, 3}, 1.0),
         ({1, 2, 3}, {4, 5, 6}, 0.0),
         # Strings
-        ("abc", "bcd", 0.4),
+        ("abc", "bcd", 2 / 3),
         ("abc", "abc", 1.0),
         ("abc", "def", 0.0),
         # Empty sets
@@ -98,7 +98,7 @@ def test_serialization(dice_similarity):
         (set(), set(), 1.0),
         ("", "", 1.0),
         # Mixed types
-        ([1, 2, 3], "123", 1.0),
+        ([1, 2, 3], "123", 0.0),
     ],
 )
 def test_similarity(dice_similarity, x, y, expected):
@@ -176,9 +176,9 @@ def test_convert_to_counter_errors(dice_similarity):
     "x, ys, expected",
     [
         # Multiple comparisons with lists
-        ([1, 2, 3], [[2, 3, 4], [1, 2, 3], [4, 5, 6]], [0.5, 1.0, 0.0]),
+        ([1, 2, 3], [[2, 3, 4], [1, 2, 3], [4, 5, 6]], [2 / 3, 1.0, 0.0]),
         # Multiple comparisons with strings
-        ("abc", ["bcd", "abc", "def"], [0.4, 1.0, 0.0]),
+        ("abc", ["bcd", "abc", "def"], [2 / 3, 1.0, 0.0]),
         # Empty sets
         ([], [[], [1, 2], []], [1.0, 0.0, 1.0]),
     ],
@@ -209,7 +209,7 @@ def test_similarities(dice_similarity, x, ys, expected):
     "x, y, expected",
     [
         # Lists
-        ([1, 2, 3], [2, 3, 4], 0.5),
+        ([1, 2, 3], [2, 3, 4], 1 / 3),
         ([1, 2, 3], [1, 2, 3], 0.0),
         ([1, 2, 3], [4, 5, 6], 1.0),
     ],
@@ -289,3 +289,9 @@ def test_symmetry_direct_comparison(dice_similarity):
     similarity_yx = dice_similarity.similarity(y, x)
 
     assert abs(similarity_xy - similarity_yx) < 1e-10
+
+
+@pytest.mark.unit
+def test_repeated_tokens(dice_similarity):
+    assert dice_similarity.similarity("aaa", "aaa") == 1
+    assert dice_similarity.similarity("aa", "a") == pytest.approx(2 / 3)

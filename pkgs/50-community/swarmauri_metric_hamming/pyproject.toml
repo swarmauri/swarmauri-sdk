@@ -45,6 +45,7 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_tests_lean_proof = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 
@@ -125,6 +126,7 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "swarmauri_tests_lean_proof",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "pytest-xdist>=3.6.1",
@@ -137,3 +139,6 @@ dev = [
     "pytest-benchmark>=4.0.0",
     "readme-standards==0.1.6; python_version >= \"3.11\"",
 ]
+
+[tool.poetry]
+include = [{path = "swarmauri_metric_hamming/proofs", format = ["sdist", "wheel"]}]

@@ -22,3 +22,6 @@ class ZeroMeasurement(MeasurementBase):
         Overrides the value property to always return 0.
         """
         return self.value
+
+    def evaluate(self):
+        return self()

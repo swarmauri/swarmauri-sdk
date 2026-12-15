@@ -1,4 +1,5 @@
 import logging
+from swarmauri_core.axioms import CONTRACTS
 from abc import ABC, abstractmethod
 from typing import Callable, Literal, Sequence, TypeVar, Union
 
@@ -30,6 +31,8 @@ class IPseudometric(ABC):
     not
     distinguish between distinct points.
     """
+
+    required = CONTRACTS["P"]
 
     @abstractmethod
     def distance(

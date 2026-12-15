@@ -36,3 +36,6 @@ class TokenCountEstimatorMeasurement(
 
         tokens = encoding.encode(text)
         return len(tokens)
+
+    def evaluate(self, value):
+        return self.calculate(value)

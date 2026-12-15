@@ -1,6 +1,7 @@
 import pytest
 from swarmauri_document_default import Document
-from swarmauri_standard.vector_stores.SqliteVectorStore import SqliteVectorStore
+from swarmauri_vector_default import Vector
+from SqliteVectorStore import SqliteVectorStore
 
 
 @pytest.mark.unit
@@ -19,18 +20,23 @@ def test_ubc_type():
 @pytest.mark.unit
 def test_serialization():
     vs = SqliteVectorStore()
-    assert vs.id == SqliteVectorStore.model_validate_json(vs.model_dump_json()).id
+    assert (
+        vs.id == SqliteVectorStore.model_validate_json(vs.model_dump_json()).id
+    )
 
 
 @pytest.mark.unit
-def test_top_k():
-    vs = SqliteVectorStore()
-    documents = [
-        Document(content="test"),
-        Document(content="test1"),
-        Document(content="test2"),
-        Document(content="test3"),
-    ]
-
-    vs.add_documents(documents)
-    assert len(vs.retrieve(query="test", top_k=2)) == 2
+def test_top_k_orders_by_increasing_distance(tmp_path):
+    store = SqliteVectorStore(db_path=str(tmp_path / "vectors.db"))
+    store.add_documents(
+        [
+            Document(id="far", content="far", embedding=Vector(value=[10, 0])),
+            Document(
+                id="near", content="near", embedding=Vector(value=[1, 1])
+            ),
+            Document(
+                id="exact", content="exact", embedding=Vector(value=[1, 0])
+            ),
+        ]
+    )
+    assert store.retrieve([1, 0], top_k=2) == ["exact", "near"]

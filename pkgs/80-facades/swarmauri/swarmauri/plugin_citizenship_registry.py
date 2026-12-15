@@ -402,42 +402,6 @@ class PluginCitizenshipRegistry:
         "swarmauri.dataconnectors.GoogleDriveDataConnector": (
             "swarmauri_dataconnector_googledrive.GoogleDriveDataConnector"
         ),
-        # Deprecated compatibility aliases scheduled for removal in v0.12.0.
-        "swarmauri.distances.CanberraDistance": (
-            "swarmauri_standard.distances.CanberraDistance"
-        ),
-        "swarmauri.distances.ChebyshevDistance": (
-            "swarmauri_standard.distances.ChebyshevDistance"
-        ),
-        "swarmauri.distances.ChiSquaredDistance": (
-            "swarmauri_standard.distances.ChiSquaredDistance"
-        ),
-        "swarmauri.distances.CosineDistance": (
-            "swarmauri_standard.distances.CosineDistance"
-        ),
-        "swarmauri.distances.EuclideanDistance": (
-            "swarmauri_standard.distances.EuclideanDistance"
-        ),
-        "swarmauri.distances.HaversineDistance": (
-            "swarmauri_standard.distances.HaversineDistance"
-        ),
-        "swarmauri.distances.JaccardIndexDistance": (
-            "swarmauri_standard.distances.JaccardIndexDistance"
-        ),
-        "swarmauri.distances.LevenshteinDistance": (
-            "swarmauri_standard.distances.LevenshteinDistance"
-        ),
-        "swarmauri.distances.ManhattanDistance": (
-            "swarmauri_standard.distances.ManhattanDistance"
-        ),
-        # "swarmauri.distances.MinkowskiDistance":
-        # "swarmauri_standard.distances.MinkowskiDistance",
-        "swarmauri.distances.SorensenDiceDistance": (
-            "swarmauri_standard.distances.SorensenDiceDistance"
-        ),
-        "swarmauri.distances.SquaredEuclideanDistance": (
-            "swarmauri_standard.distances.SquaredEuclideanDistance"
-        ),
         ###
         # decorators
         ###
@@ -878,9 +842,6 @@ class PluginCitizenshipRegistry:
         ),
         "swarmauri.parsers.BeautifulSoupElementParser": (
             "swarmauri_parser_beautifulsoupelement.BeautifulSoupElementParser"
-        ),
-        "swarmauri.distances.MinkowskiDistance": (
-            "swarmauri_distance_minkowski.MinkowskiDistance"
         ),
         "swarmauri.loggers.Logger": "swarmauri_logger_default.Logger",
         "swarmauri.logger_handlers.StreamHandler": (
