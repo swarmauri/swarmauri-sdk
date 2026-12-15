@@ -38,7 +38,7 @@ Here we have some text:
 - list item
 ```
 """
-    chunks = [("", "python", "print('hello world')")]
+    chunks = [("", "python", "\nprint('hello world')\n")]
     assert (
         MdSnippetChunker(language="python").chunk_text(unchunked_text)
         == chunks
@@ -69,7 +69,7 @@ Here we have some text:
 ```
 """
     chunks = [
-        ("", "python", "print('hello world')"),
+        ("", "python", "\nprint('hello world')\n"),
         ("Above is an example of some code.", "bash", "echo 'test'"),
         (
             "Here we have some text:",
@@ -125,3 +125,33 @@ def test_filtered_comments_exclude_skipped_blocks():
         ("Example", "c++", "y")
     ]
     assert MdSnippetChunker(language="py").chunk_text(text) == []
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("marker", ["```", "~~~"])
+def test_escaped_inline_and_indented_markers_are_prose(marker):
+    prose = f"\\{marker}py\ninline {marker}\n    {marker}py"
+    text = f"{prose}\n{marker}py info\nx\n{marker}"
+    assert MdSnippetChunker().chunk_text(text) == [(prose, "py", "x")]
+
+
+@pytest.mark.unit
+def test_only_matching_standalone_fence_closes_block():
+    code = "print('```')\n~~~\n```\n```` trailing text\n\\````"
+    text = f"Example\n````md\n{code}\n`````  \n"
+    assert MdSnippetChunker().chunk_text(text) == [("Example", "md", code)]
+
+
+@pytest.mark.unit
+def test_code_preserves_whitespace_beyond_fence_indent():
+    text = "  ~~~ c++ title\r\n      a  \r\n b\r\n\tend \r\n ~~~"
+    assert MdSnippetChunker(language="c++").chunk_text(text) == [
+        ("", "c++", "    a  \r\nb\r\n\tend ")
+    ]
+    assert MdSnippetChunker(language=".*").chunk_text(text) == []
+
+
+@pytest.mark.unit
+def test_empty_fence_and_incomplete_block():
+    text = "```\n```\nUnfinished\n~~~py\nx"
+    assert MdSnippetChunker().chunk_text(text) == [("", "", "")]
