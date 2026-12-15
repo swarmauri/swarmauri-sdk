@@ -128,9 +128,11 @@ members = [
     "40-standards/swarmauri_semimetric_bray_curtis",
     "40-standards/swarmauri_semimetric_fractional_lp",
     "40-standards/swarmauri_semimetric_power",
+    "40-standards/swarmauri_semimetric_symmetrized",
     "40-standards/swarmauri_semimetric_jensen_shannon",
     "40-standards/swarmauri_semimetric_squared_hellinger",
     "40-standards/swarmauri_divergence_kl",
+    "40-standards/swarmauri_divergence_reverse",
     "40-standards/swarmauri_divergence_pearson_chi_squared",
     "40-standards/swarmauri_divergence_renyi",
     "40-standards/swarmauri_divergence_bregman",
@@ -770,9 +772,11 @@ swarmauri_quasimetric_directed_graph = { workspace = true }
 swarmauri_semimetric_bray_curtis = { workspace = true }
 swarmauri_semimetric_fractional_lp = { workspace = true }
 swarmauri_semimetric_power = { workspace = true }
+swarmauri_semimetric_symmetrized = { workspace = true }
 swarmauri_semimetric_jensen_shannon = { workspace = true }
 swarmauri_semimetric_squared_hellinger = { workspace = true }
 swarmauri_divergence_kl = { workspace = true }
+swarmauri_divergence_reverse = { workspace = true }
 swarmauri_divergence_pearson_chi_squared = { workspace = true }
 swarmauri_divergence_renyi = { workspace = true }
 swarmauri_divergence_bregman = { workspace = true }

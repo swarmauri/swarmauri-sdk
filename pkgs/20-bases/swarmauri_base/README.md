@@ -127,6 +127,8 @@ The example demonstrates the documented `swarmauri_base` source boundary or work
 
 ### Common Workflows
 
+Implement `evaluate(x, y)` on a measurement base. The default `evaluate_many(xs, ys)` returns a Cartesian matrix and preserves operand order. Existing distance providers keep their original `distance` and `distances` methods, including single-row batch formats. For a reverse comparison call `evaluate(y, x)`. Use `ReverseDivergence` or `SymmetrizedSemimetric` to pass a transformed provider to another consumer.
+
 <!-- readme-standards:begin example.usage -->
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/docs/readme/usage.py).
 

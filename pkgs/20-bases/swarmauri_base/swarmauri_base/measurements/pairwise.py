@@ -5,6 +5,8 @@ from fractions import Fraction
 from math import fsum, isfinite
 from numbers import Integral
 
+from .PairwiseMeasurementBase import PairwiseMeasurementBase
+
 
 def _coordinate(value):
     # Widen signed and unsigned integers before subtracting.
@@ -80,24 +82,25 @@ def sorensen_dice(left, right):
     return len(left ^ right) / size if size else 0.0
 
 
-class PairwiseOperations:
-    """Cartesian batches and pointwise checks, not universal proofs."""
+class DistanceCompatibility(PairwiseMeasurementBase):
+    """Compatibility for distance-based providers and their callers."""
 
-    def evaluate(self, left, right):
-        return self.distance(left, right)
+    def __init_subclass__(cls, **kwargs):
+        # Existing providers implement distance, sometimes with a custom
+        # batch shape. Only adapt the scalar operation to the new contract.
+        if "distance" in vars(cls) and "evaluate" not in vars(cls):
+            cls.evaluate = cls.distance
+        super().__init_subclass__(**kwargs)
+
+    def distance(self, x, y):
+        return self.evaluate(x, y)
 
     def distances(self, x, y):
-        columns = tuple(y)
-        return [[self.distance(a, b) for b in columns] for a in x]
+        return self.evaluate_many(x, y)
 
-    def check_non_negativity(self, x, y):
-        return self.distance(x, y) >= 0
 
-    def check_identity_of_indiscernibles(self, x, y):
-        return (self.distance(x, y) == 0) == (x == y)
-
-    def check_symmetry(self, x, y):
-        return self.distance(x, y) == self.distance(y, x)
+class PairwiseOperations(DistanceCompatibility):
+    """Compatibility name for providers using this mixin with MetricBase."""
 
 
 def levenshtein(x, y):

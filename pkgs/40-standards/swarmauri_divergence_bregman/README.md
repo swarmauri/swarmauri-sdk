@@ -133,12 +133,12 @@ x, y = [1, 2], [3, 4]
 
 
 def compare(provider: IDivergence, baseline, observed):
-    return provider.divergence(baseline, observed)
+    return provider.evaluate(baseline, observed)
 
 
 print(compare(measurement, x, y))
-print(measurement.reverse_divergence(x, y))
-print(measurement.divergences([x], [x, y]))
+print(measurement.evaluate(y, x))
+print(measurement.evaluate_many([x], [x, y]))
 ```
 <!-- readme-standards:end example.usage -->
 

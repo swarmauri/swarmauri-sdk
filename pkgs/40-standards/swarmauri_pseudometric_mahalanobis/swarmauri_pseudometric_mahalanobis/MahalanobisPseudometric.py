@@ -1,8 +1,5 @@
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.pseudometrics.PairwisePseudometricBase import (
-    PairwisePseudometricBase,
-)
 import numpy as np
 from pydantic import field_validator
 from swarmauri_base.measurements.pairwise import coordinate_delta, coordinates
@@ -11,7 +8,7 @@ from swarmauri_base.pseudometrics.PseudometricBase import PseudometricBase
 
 
 @ComponentBase.register_type(PseudometricBase, "MahalanobisPseudometric")
-class MahalanobisPseudometric(PairwisePseudometricBase):
+class MahalanobisPseudometric(PseudometricBase):
     """Compare vectors using a symmetric positive semidefinite precision
     matrix."""
 
@@ -35,7 +32,7 @@ class MahalanobisPseudometric(PairwisePseudometricBase):
 
         return value
 
-    def distance(self, x, y):
+    def evaluate(self, x, y):
         delta = np.array(
             [coordinate_delta(a, b) for a, b in coordinates(x, y)], dtype=float
         )

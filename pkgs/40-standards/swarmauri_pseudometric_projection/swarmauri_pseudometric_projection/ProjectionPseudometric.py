@@ -1,8 +1,5 @@
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.pseudometrics.PairwisePseudometricBase import (
-    PairwisePseudometricBase,
-)
 import numpy as np
 from pydantic import field_validator
 from swarmauri_base.measurements.pairwise import coordinate_delta, coordinates
@@ -11,7 +8,7 @@ from swarmauri_base.pseudometrics.PseudometricBase import PseudometricBase
 
 
 @ComponentBase.register_type(PseudometricBase, "ProjectionPseudometric")
-class ProjectionPseudometric(PairwisePseudometricBase):
+class ProjectionPseudometric(PseudometricBase):
     """Compare vectors after a rectangular linear projection."""
 
     type: Literal["ProjectionPseudometric"] = "ProjectionPseudometric"
@@ -27,7 +24,7 @@ class ProjectionPseudometric(PairwisePseudometricBase):
 
         return value
 
-    def distance(self, x, y):
+    def evaluate(self, x, y):
         delta = np.array(
             [coordinate_delta(a, b) for a, b in coordinates(x, y)], dtype=float
         )

@@ -12,6 +12,6 @@ class SquaredHellingerSemimetric(ProbabilityValidationMixin, SemimetricBase):
 
     type: Literal["SquaredHellingerSemimetric"] = "SquaredHellingerSemimetric"
 
-    def distance(self, x, y):
+    def evaluate(self, x, y):
         p, q = self.probabilities(x, y)
         return fsum((sqrt(a) - sqrt(b)) ** 2 for a, b in zip(p, q)) / 2

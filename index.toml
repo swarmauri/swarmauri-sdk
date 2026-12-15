@@ -9678,3 +9678,33 @@ family = "pseudometric"
 role = "atomic-concrete"
 maturity = "standard"
 workspace = true
+
+[[packages]]
+id = "swarmauri-divergence-reverse"
+name = "swarmauri_divergence_reverse"
+path = "pkgs/40-standards/swarmauri_divergence_reverse"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "divergence"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-semimetric-symmetrized"
+name = "swarmauri_semimetric_symmetrized"
+path = "pkgs/40-standards/swarmauri_semimetric_symmetrized"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "semimetric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true

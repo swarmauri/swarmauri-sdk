@@ -41,7 +41,7 @@ class DirectedGraphQuasimetric(QuasimetricBase):
                 raise ValueError("Expected a strongly connected graph")
         return edges
 
-    def distance(self, x, y):
+    def evaluate(self, x, y):
         graph = {}
         for u, v, w in self.edges:
             graph.setdefault(u, []).append((v, w))

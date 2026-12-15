@@ -12,8 +12,8 @@ class KLDivergence(FDivergenceMixin, DivergenceBase):
 
     type: Literal["KLDivergence"] = "KLDivergence"
 
-    def generator(self, ratio):
+    def _generator(self, ratio):
         return ratio * log(ratio) if ratio else 0.0
 
-    def term(self, a, b):
+    def _term(self, a, b):
         return a * (log(a) - log(b)) if a else 0.0

@@ -162,6 +162,8 @@ The example demonstrates the documented `swarmauri_core` source boundary or work
 
 ### Common Workflows
 
+Use `swarmauri_core.measurements.IPairwiseMeasurement[X, float]` for generic comparisons. Its structural contract requires `evaluate(x, y)` and `evaluate_many(xs, ys)`. The matrix entry at row i and column j compares xs[i] with ys[j]. Use `IDivergence` when zero must imply equality and `IMetric` when symmetry and the triangle inequality are also required.
+
 <!-- readme-standards:begin example.usage -->
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/docs/readme/usage.py).
 

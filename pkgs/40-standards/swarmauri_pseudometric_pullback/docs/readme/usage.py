@@ -5,4 +5,4 @@ measurement = PullbackPseudometric(
     metric=lambda a, b: sum(abs(i - j) for i, j in zip(a, b, strict=True)),
 )
 x, y = [1, 2, 3], [1, 2, 9]
-print(measurement.distances([x], [x, y]))
+print(measurement.evaluate_many([x], [x, y]))

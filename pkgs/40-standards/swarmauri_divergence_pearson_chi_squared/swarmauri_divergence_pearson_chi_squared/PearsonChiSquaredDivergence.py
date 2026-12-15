@@ -13,9 +13,9 @@ class PearsonChiSquaredDivergence(FDivergenceMixin, DivergenceBase):
         "PearsonChiSquaredDivergence"
     )
 
-    def generator(self, ratio):
+    def _generator(self, ratio):
         return (ratio - 1) ** 2
 
-    def term(self, a, b):
+    def _term(self, a, b):
         # Avoid squaring a potentially enormous density ratio.
         return (a - b) * ((a - b) / b)

@@ -10,9 +10,9 @@ def test_measurement():
         addition_cost=5, removal_cost=1
     )
     x, y = {"read"}, {"read", "write", "search"}
-    assert measurement.distance(x, x) == pytest.approx(0)
-    assert measurement.distance(x, y) == pytest.approx(10)
-    assert measurement.distances([x], [x, y])[0] == pytest.approx([0, 10])
-    assert measurement.distance(y, x) == pytest.approx(2)
+    assert measurement.evaluate(x, x) == pytest.approx(0)
+    assert measurement.evaluate(x, y) == pytest.approx(10)
+    assert measurement.evaluate_many([x], [x, y])[0] == pytest.approx([0, 10])
+    assert measurement.evaluate(y, x) == pytest.approx(2)
     with pytest.raises(ValueError):
         WeightedSetDifferenceQuasimetric(addition_cost=0, removal_cost=1)

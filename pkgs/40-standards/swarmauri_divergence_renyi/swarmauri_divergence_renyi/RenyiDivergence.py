@@ -15,7 +15,7 @@ class RenyiDivergence(ProbabilityValidationMixin, DivergenceBase):
 
     alpha: float = Field(default=2, gt=0, allow_inf_nan=False)
 
-    def distance(self, x, y):
+    def evaluate(self, x, y):
         p, q = self.probabilities(x, y)
         if p == q:
             return 0.0

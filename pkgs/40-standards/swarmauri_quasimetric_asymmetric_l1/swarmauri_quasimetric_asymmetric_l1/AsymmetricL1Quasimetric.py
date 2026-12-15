@@ -15,7 +15,7 @@ class AsymmetricL1Quasimetric(QuasimetricBase):
     increase_cost: float = Field(gt=0, allow_inf_nan=False)
     decrease_cost: float = Field(gt=0, allow_inf_nan=False)
 
-    def distance(self, x, y):
+    def evaluate(self, x, y):
         return fsum(
             _difference(a, b)
             * (self.increase_cost if b > a else self.decrease_cost)

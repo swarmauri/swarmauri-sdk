@@ -1,8 +1,5 @@
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.pseudometrics.PairwisePseudometricBase import (
-    PairwisePseudometricBase,
-)
 from pydantic import Field
 from typing import Annotated
 from math import fsum
@@ -12,7 +9,7 @@ from swarmauri_base.pseudometrics.PseudometricBase import PseudometricBase
 
 
 @ComponentBase.register_type(PseudometricBase, "WeightedLpPseudometric")
-class WeightedLpPseudometric(PairwisePseudometricBase):
+class WeightedLpPseudometric(PseudometricBase):
     """Select features with finite nonnegative weights and a finite
     exponent of at least one."""
 
@@ -21,7 +18,7 @@ class WeightedLpPseudometric(PairwisePseudometricBase):
     weights: tuple[Annotated[float, Field(ge=0, allow_inf_nan=False)], ...]
     p: float = Field(default=2, ge=1, allow_inf_nan=False)
 
-    def distance(self, x, y):
+    def evaluate(self, x, y):
         # Absorb each weight before scaling so the power sum stays bounded.
         terms = [
             w ** (1 / self.p) * _difference(a, b)

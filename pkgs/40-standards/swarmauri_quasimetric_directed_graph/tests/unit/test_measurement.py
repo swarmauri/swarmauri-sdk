@@ -12,10 +12,10 @@ def test_measurement():
         ]
     )
     x, y = "draft", "live"
-    assert measurement.distance(x, x) == pytest.approx(0)
-    assert measurement.distance(x, y) == pytest.approx(5)
-    assert measurement.distances([x], [x, y])[0] == pytest.approx([0, 5])
-    assert measurement.distance(y, x) == 10
+    assert measurement.evaluate(x, x) == pytest.approx(0)
+    assert measurement.evaluate(x, y) == pytest.approx(5)
+    assert measurement.evaluate_many([x], [x, y])[0] == pytest.approx([0, 5])
+    assert measurement.evaluate(y, x) == 10
     assert measurement.check_triangle_inequality(x, "review", y)
     with pytest.raises(ValueError):
         DirectedGraphQuasimetric(edges=[("a", "b", 1)])

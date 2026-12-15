@@ -8,4 +8,4 @@ measurement = DirectedGraphQuasimetric(
     ]
 )
 x, y = "draft", "live"
-print(measurement.distances([x], [x, y]))
+print(measurement.evaluate_many([x], [x, y]))

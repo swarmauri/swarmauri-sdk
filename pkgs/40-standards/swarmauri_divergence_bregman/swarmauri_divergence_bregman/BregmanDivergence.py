@@ -15,8 +15,8 @@ class BregmanDivergence(BregmanDivergenceMixin, DivergenceBase):
     potential_fn: Callable
     gradient_fn: Callable
 
-    def potential(self, x):
+    def _potential(self, x):
         return self.potential_fn(x)
 
-    def gradient(self, x):
+    def _gradient(self, x):
         return self.gradient_fn(x)

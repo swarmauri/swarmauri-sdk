@@ -15,7 +15,7 @@ class FractionalLpSemimetric(SemimetricBase):
 
     p: float = Field(gt=0, lt=1)
 
-    def distance(self, x, y):
+    def evaluate(self, x, y):
         differences = [_difference(a, b) for a, b in coordinates(x, y)]
         scale = max(differences, default=0)
         return (

@@ -12,7 +12,7 @@ class JensenShannonSemimetric(ProbabilityValidationMixin, SemimetricBase):
 
     type: Literal["JensenShannonSemimetric"] = "JensenShannonSemimetric"
 
-    def distance(self, x, y):
+    def evaluate(self, x, y):
         p, q = self.probabilities(x, y)
         terms = []
         for a, b in zip(p, q):

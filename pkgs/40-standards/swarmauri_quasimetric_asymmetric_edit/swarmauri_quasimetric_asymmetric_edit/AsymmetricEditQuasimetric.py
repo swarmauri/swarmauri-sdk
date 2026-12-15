@@ -14,7 +14,7 @@ class AsymmetricEditQuasimetric(QuasimetricBase):
     insertion_cost: float = Field(gt=0, allow_inf_nan=False)
     deletion_cost: float = Field(gt=0, allow_inf_nan=False)
 
-    def distance(self, x, y):
+    def evaluate(self, x, y):
         if not isinstance(x, str) or not isinstance(y, str):
             raise TypeError("Expected strings")
         prev = [i * self.insertion_cost for i in range(len(y) + 1)]

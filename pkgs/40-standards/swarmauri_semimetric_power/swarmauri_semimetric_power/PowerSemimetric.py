@@ -15,6 +15,8 @@ class PowerSemimetric(SemimetricBase):
     metric: Any
     power: float = Field(default=2, gt=1, allow_inf_nan=False)
 
-    def distance(self, x, y):
-        measure = getattr(self.metric, "distance", self.metric)
+    def evaluate(self, x, y):
+        measure = getattr(self.metric, "evaluate", None) or getattr(
+            self.metric, "distance", self.metric
+        )
         return float(measure(x, y) ** self.power)

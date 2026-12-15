@@ -15,7 +15,7 @@ class AsymmetricHammingQuasimetric(QuasimetricBase):
     set_cost: float = Field(gt=0, allow_inf_nan=False)
     clear_cost: float = Field(gt=0, allow_inf_nan=False)
 
-    def distance(self, x, y):
+    def evaluate(self, x, y):
         cost = 0.0
         for a, b in zip(x, y, strict=True):
             if a not in (0, 1) or b not in (0, 1):

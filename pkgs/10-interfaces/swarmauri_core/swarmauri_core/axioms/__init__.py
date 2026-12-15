@@ -65,19 +65,22 @@ def supported_contracts(properties: frozenset[Property]) -> frozenset[str]:
 P = Property
 
 
-class IDissimilarity:
+class IDissimilarity(ABC):
+    """Nonnegative pairwise measurements with a zero diagonal."""
+
     required = frozenset({P.NONNEGATIVE, P.ZERO_DIAGONAL})
 
-
-class IDivergence(IDissimilarity, ABC):
-    """Directed comparison on a domain where zero implies equality."""
+    @abstractmethod
+    def evaluate(self, x, y) -> float:
+        """Compare the supplied pair in order."""
 
     @abstractmethod
-    def distance(self, x, y) -> float:
-        """Measure the cost of representing x by y."""
+    def evaluate_many(self, xs, ys) -> list[list[float]]:
+        """Evaluate the Cartesian product in input order."""
 
-    def divergence(self, x, y) -> float:
-        return self.distance(x, y)
+
+class IDivergence(IDissimilarity):
+    """A dissimilarity where zero implies equality."""
 
     required = IDissimilarity.required | {P.SEPARATION}
 
@@ -86,7 +89,7 @@ class IPseudosemimetric(IDissimilarity):
     required = IDissimilarity.required | {P.SYMMETRY}
 
 
-class ISemimetric(IDivergence):
+class ISemimetric(IDivergence, IPseudosemimetric):
     required = IDivergence.required | {P.SYMMETRY}
 
 

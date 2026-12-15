@@ -12,7 +12,7 @@ class BrayCurtisSemimetric(SemimetricBase):
 
     type: Literal["BrayCurtisSemimetric"] = "BrayCurtisSemimetric"
 
-    def distance(self, x, y):
+    def evaluate(self, x, y):
         pairs = list(coordinates(x, y))
         if any(min(a, b) < 0 for a, b in pairs):
             raise ValueError("Expected nonnegative abundances")

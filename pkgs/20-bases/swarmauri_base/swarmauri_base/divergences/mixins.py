@@ -1,21 +1,7 @@
 """Reusable transformations and validation for pairwise measurements."""
 
 from math import fsum, isclose, isfinite, inf
-from swarmauri_core.divergences import IBregmanDivergence, IFDivergence
-
-
-class DivergenceMixin:
-    def reverse_divergence(self, x, y):
-        return self.distance(y, x)
-
-    def divergences(self, xs, ys):
-        return self.distances(xs, ys)
-
-
-class SymmetrizationMixin:
-    def symmetric_divergence(self, x, y):
-        """Average both directions without changing the operation."""
-        return self.distance(x, y) / 2 + self.distance(y, x) / 2
+from abc import abstractmethod
 
 
 class ProbabilityValidationMixin:
@@ -35,36 +21,49 @@ class ProbabilityValidationMixin:
         return p, q
 
 
-class FDivergenceMixin(ProbabilityValidationMixin, IFDivergence):
+class FDivergenceMixin(ProbabilityValidationMixin):
     """Sum q_i f(p_i/q_i) for convex f with f(1)=0 and infinite slope
     at infinity.
     """
 
-    def term(self, a, b):
-        return b * self.generator(a / b)
+    @abstractmethod
+    def _generator(self, ratio):
+        """Evaluate the convex generator at a density ratio."""
 
-    def distance(self, x, y):
+    def _term(self, a, b):
+        return b * self._generator(a / b)
+
+    def evaluate(self, x, y):
         p, q = self.probabilities(x, y)
         return max(
             fsum(
-                self.term(a, b) if b else (inf if a else 0.0)
+                self._term(a, b) if b else (inf if a else 0.0)
                 for a, b in zip(p, q)
             ),
             0.0,
         )
 
 
-class BregmanDivergenceMixin(IBregmanDivergence):
+class BregmanDivergenceMixin:
     """Use a differentiable strictly convex potential on a convex domain."""
 
-    def distance(self, x, y):
+    @abstractmethod
+    def _potential(self, x):
+        """Evaluate the strictly convex potential."""
+
+    @abstractmethod
+    def _gradient(self, x):
+        """Evaluate the gradient of the potential."""
+
+    def evaluate(self, x, y):
         x, y = tuple(x), tuple(y)
         if len(x) != len(y) or any(not isfinite(v) for v in (*x, *y)):
             raise ValueError("Expected aligned finite coordinates")
         correction = fsum(
-            g * (a - b) for g, a, b in zip(self.gradient(y), x, y, strict=True)
+            g * (a - b)
+            for g, a, b in zip(self._gradient(y), x, y, strict=True)
         )
-        result = fsum((self.potential(x), -self.potential(y), -correction))
+        result = fsum((self._potential(x), -self._potential(y), -correction))
         if not isfinite(result) or result < -1e-12:
             raise ValueError("Invalid potential or gradient")
         return max(result, 0.0)

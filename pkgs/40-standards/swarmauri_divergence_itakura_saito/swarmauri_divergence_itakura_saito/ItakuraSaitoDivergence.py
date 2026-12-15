@@ -12,7 +12,7 @@ class ItakuraSaitoDivergence(DivergenceBase):
 
     type: Literal["ItakuraSaitoDivergence"] = "ItakuraSaitoDivergence"
 
-    def distance(self, x, y):
+    def evaluate(self, x, y):
         terms = []
         for a, b in coordinates(x, y):
             if min(a, b) <= 0:

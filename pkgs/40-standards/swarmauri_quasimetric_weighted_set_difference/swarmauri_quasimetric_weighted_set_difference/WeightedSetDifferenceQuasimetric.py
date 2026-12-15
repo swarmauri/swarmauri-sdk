@@ -18,7 +18,7 @@ class WeightedSetDifferenceQuasimetric(QuasimetricBase):
     addition_cost: float = Field(gt=0, allow_inf_nan=False)
     removal_cost: float = Field(gt=0, allow_inf_nan=False)
 
-    def distance(self, x, y):
+    def evaluate(self, x, y):
         if not isinstance(x, Set) or not isinstance(y, Set):
             raise TypeError("Expected sets")
         return len(y - x) * self.addition_cost + len(x - y) * self.removal_cost
