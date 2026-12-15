@@ -116,3 +116,12 @@ def test_serialization():
         chunker.id
         == MdSnippetChunker.model_validate_json(chunker.model_dump_json()).id
     )
+
+
+@pytest.mark.unit
+def test_filtered_comments_exclude_skipped_blocks():
+    text = "```python\nx\n```\nExample\n```c++\ny\n```"
+    assert MdSnippetChunker(language="c++").chunk_text(text) == [
+        ("Example", "c++", "y")
+    ]
+    assert MdSnippetChunker(language="py").chunk_text(text) == []

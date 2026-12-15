@@ -12,35 +12,13 @@ class MdSnippetChunker(ChunkerBase):
     type: Literal["MdSnippetChunker"] = "MdSnippetChunker"
 
     def chunk_text(self, text: str | Any, *args, **kwargs) -> List[tuple]:
-        """
-        Extracts paired comments and code blocks from Markdown content based on
-        the
-        specified programming language.
-        """
-        if self.language:
-            pattern = rf"```{self.language}\s*(.*?)```"
-            snippets = []
-            previous_end = 0
-            for match in re.finditer(pattern, text, re.DOTALL):
+        """Pair each selected block with its preceding Markdown text."""
+        snippets = []
+        previous_end = 0
+        for match in re.finditer(r"```([^\s`]+)?\s*(.*?)```", text, re.DOTALL):
+            language = match.group(1) or ""
+            if not self.language or language == self.language:
                 comment = text[previous_end : match.start()].strip()
-                snippets.append(
-                    (comment, self.language, match.group(1).strip())
-                )
-                previous_end = match.end()
-            return snippets
-
-        # Extract blocks and languages dynamically if no specific language
-        # is provided
-        scripts = []
-        languages = []
-        for match in re.finditer(r"```(\w+)?\s*(.*?)```", text, re.DOTALL):
-            languages.append(match.group(1) or "")
-            scripts.append(match.group(2))
-        comments_temp = re.split(r"```.*?```", text, flags=re.DOTALL)
-
-        comments = [comment.strip() for comment in comments_temp]
-
-        return [
-            (comments[i], languages[i], script.strip())
-            for i, script in enumerate(scripts)
-        ]
+                snippets.append((comment, language, match.group(2).strip()))
+            previous_end = match.end()
+        return snippets
