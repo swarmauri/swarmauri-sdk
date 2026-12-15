@@ -48,3 +48,6 @@ class MutualInformationMeasurement(MeasurementBase, MeasurementCalculateMixin):
 
         # Return the average mutual information across all features
         return float(mi.mean())  # Output as a float
+
+    def evaluate(self, features, target) -> float:
+        return float(mutual_info_classif(features, target).mean())

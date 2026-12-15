@@ -20,3 +20,6 @@ class FirstImpressionMeasurement(MeasurementBase):
             The current value of the measurement.
         """
         return self.value
+
+    def evaluate(self):
+        return self()

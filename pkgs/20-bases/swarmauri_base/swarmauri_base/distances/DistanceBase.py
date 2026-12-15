@@ -51,3 +51,7 @@ class DistanceBase(IDistanceSimilarity, ComponentBase):
         self, vector_a: IVector, vectors_b: list[IVector]
     ) -> list[float]:
         pass
+
+    def evaluate(self, left, right) -> float:
+        """Evaluate one pair with the primary operation."""
+        return self.distance(left, right)
