@@ -318,3 +318,9 @@ def test_error_handling(trace_seminorm):
     # Test with scalar input
     with pytest.raises(TypeError):
         trace_seminorm.compute(5.0)
+
+
+@pytest.mark.unit
+def test_mixed_precision_vector():
+    vector = MockVector(np.array([2**53 + 1, 0.5], dtype=object))
+    assert TraceSeminorm().compute(vector) == pytest.approx(2**53)

@@ -71,7 +71,7 @@ class L2EuclideanNorm(NormBase):
             # Use to_numpy() to get numeric values instead of iterating
             # directly
             vector_data = x.to_numpy()
-            return math.sqrt(sum(x_i**2 for x_i in vector_data))
+            return math.hypot(*vector_data)
         elif isinstance(x, IMatrix):
             # For matrix objects - treat as flattened vector
             return math.sqrt(sum(x_ij**2 for row in x for x_ij in row))

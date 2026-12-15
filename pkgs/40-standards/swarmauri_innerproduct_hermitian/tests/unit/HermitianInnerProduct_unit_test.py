@@ -255,3 +255,12 @@ def test_error_handling_compute():
     with pytest.raises(TypeError):
         tensor = np.ones((2, 3, 4))
         inner_product.compute(tensor, tensor)
+
+
+@pytest.mark.unit
+def test_large_integer_products_do_not_wrap():
+    x = 2**32 + 1
+    vector = Vector(value=[x])
+    product = HermitianInnerProduct()
+    assert product.compute(vector, vector) == x * x
+    assert product.compute(vector, np.array([x])) == x * x
