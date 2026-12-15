@@ -12,11 +12,12 @@ from swarmauri_base.ComponentBase import (
     ResourceTypes,
     SubclassUnion,
 )
+from swarmauri_base.guardrails.GuardrailMixin import GuardrailMixin
 from swarmauri_base.llms.LLMBase import LLMBase
 
 
 @ComponentBase.register_model()
-class AgentBase(IAgent, ComponentBase):
+class AgentBase(GuardrailMixin, IAgent, ComponentBase):
     """
     File: AgentBase.py
     Class: AgentBase
@@ -27,6 +28,12 @@ class AgentBase(IAgent, ComponentBase):
 
     llm: SubclassUnion[LLMBase]
     llm_kwargs: dict | None = {}
+    _guard_operations = {
+        "exec": "agent.exec",
+        "aexec": "agent.aexec",
+        "batch": "agent.batch",
+        "abatch": "agent.abatch",
+    }
     resource: ResourceTypes = Field(default=ResourceTypes.AGENT.value)
     model_config = ConfigDict(extra="forbid", arbitrary_types_allowed=True)
     type: Literal["AgentBase"] = "AgentBase"

@@ -55,7 +55,7 @@ class IBounded(Protocol[X]):
 
 
 def supported_contracts(properties: frozenset[Property]) -> frozenset[str]:
-    """Apply only to properties established for the same operation and domain."""
+    """Use only properties proved for this operation and domain."""
     return frozenset(
         code for code, required in CONTRACTS.items() if required <= properties
     )

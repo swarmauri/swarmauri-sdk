@@ -1,4 +1,4 @@
-"""Pure operations shared by providers and lower-layer compatibility adapters."""
+"""Shared operations for providers and compatibility adapters."""
 
 from collections.abc import Set
 from fractions import Fraction
@@ -81,7 +81,7 @@ def sorensen_dice(left, right):
 
 
 class PairwiseOperations:
-    """Cartesian batches and pointwise diagnostics. Samples cannot establish universal laws."""
+    """Cartesian batches and pointwise checks, not universal proofs."""
 
     def evaluate(self, left, right):
         return self.distance(left, right)

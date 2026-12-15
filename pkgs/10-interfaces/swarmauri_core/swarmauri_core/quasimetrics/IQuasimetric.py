@@ -8,7 +8,7 @@ X = TypeVar("X")
 
 
 class IQuasimetric(ABC, Generic[X]):
-    """Nonnegative, zero exactly on the diagonal and triangular. Symmetry is optional."""
+    """Nonnegative and triangular, zero exactly on the diagonal."""
 
     required = CONTRACTS["Q"]
 
