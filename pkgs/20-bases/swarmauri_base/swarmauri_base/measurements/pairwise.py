@@ -1,0 +1,165 @@
+"""Pure operations shared by providers and lower-layer compatibility adapters."""
+
+from math import fsum, isfinite
+from collections.abc import Set
+
+
+def coordinates(left, right):
+    if len(left) != len(right):
+        raise ValueError("Vectors must have the same dimensionality.")
+    for a, b in zip(left, right):
+        if not isfinite(a) or not isfinite(b):
+            raise ValueError("Expected finite coordinates")
+        yield float(a), float(b)
+
+
+def canberra(left, right):
+    def term(a, b):
+        scale = max(abs(a), abs(b))
+        if not scale:
+            return 0.0
+        x, y = a / scale, b / scale
+        return abs(x - y) / (abs(x) + abs(y))
+
+    return fsum(term(a, b) for a, b in coordinates(left, right))
+
+
+def chi_squared(left, right):
+    def term(a, b):
+        if min(a, b) < 0:
+            raise ValueError("Expected finite nonnegative coordinates")
+        scale = max(a, b)
+        if not scale:
+            return 0.0
+        x, y = a / scale, b / scale
+        return (0.5 * scale) * ((x - y) ** 2 / (x + y))
+
+    return fsum(term(a, b) for a, b in coordinates(left, right))
+
+
+def squared_euclidean(left, right):
+    return fsum((a - b) ** 2 for a, b in coordinates(left, right))
+
+
+def _sets(left, right):
+    if not isinstance(left, Set) or not isinstance(right, Set):
+        raise TypeError("Expected finite sets")
+
+
+def jaccard(left, right):
+    _sets(left, right)
+    size = len(left | right)
+    return len(left ^ right) / size if size else 0.0
+
+
+def sorensen_dice(left, right):
+    _sets(left, right)
+    size = len(left) + len(right)
+    return len(left ^ right) / size if size else 0.0
+
+
+class PairwiseOperations:
+    """Cartesian batches and pointwise diagnostics. Samples cannot establish universal laws."""
+
+    def evaluate(self, left, right):
+        return self.distance(left, right)
+
+    def distances(self, x, y):
+        columns = tuple(y)
+        return [[self.distance(a, b) for b in columns] for a in x]
+
+    def check_non_negativity(self, x, y):
+        return self.distance(x, y) >= 0
+
+    def check_identity_of_indiscernibles(self, x, y):
+        return (self.distance(x, y) == 0) == (x == y)
+
+    def check_symmetry(self, x, y):
+        return self.distance(x, y) == self.distance(y, x)
+
+
+def levenshtein(x, y):
+    """Unit-cost edits with one row of working storage per prefix."""
+    if not isinstance(x, str) or not isinstance(y, str):
+        raise TypeError(f"Inputs must be strings, got {type(x)} and {type(y)}")
+    if len(y) > len(x):
+        x, y = y, x
+    row = list(range(len(y) + 1))
+    for i, a in enumerate(x, 1):
+        current = [i]
+        for j, b in enumerate(y, 1):
+            current.append(
+                min(current[-1] + 1, row[j] + 1, row[j - 1] + (a != b))
+            )
+        row = current
+    return row[-1]
+
+
+def lp(x, y, p):
+    if not isfinite(p) or p < 1:
+        raise ValueError("Expected finite p >= 1")
+    differences = [abs(a - b) for a, b in coordinates(x, y)]
+    scale = max(differences, default=0.0)
+    if not isfinite(scale):
+        raise OverflowError("Difference exceeds floating point range")
+    return (
+        scale * fsum((u / scale) ** p for u in differences) ** (1 / p)
+        if scale
+        else 0.0
+    )
+
+
+def supremum(x, y):
+    return max((abs(a - b) for a, b in coordinates(x, y)), default=0.0)
+
+
+def cosine(x, y, *, legacy=False):
+    from math import hypot
+
+    pairs = list(coordinates(x, y))
+    a = hypot(*(u for u, _ in pairs))
+    b = hypot(*(v for _, v in pairs))
+    if a == 0 or b == 0:
+        raise ValueError("Cosine similarity is undefined for zero vectors")
+    if not isfinite(a) or not isfinite(b):
+        raise OverflowError("Norm exceeds floating point range")
+    if legacy and 0 < a * b < float("inf"):
+        # Preserve the rounding of dot/(norm*norm) for legacy distance users.
+        return fsum(u * v for u, v in pairs) / (a * b)
+    if all(u == v for u, v in pairs):
+        return 1.0
+    return max(-1.0, min(1.0, fsum((u / a) * (v / b) for u, v in pairs)))
+
+
+def central_angle(lat1, lon1, lat2, lon2):
+    from math import atan2, cos, radians, sin, sqrt
+
+    delta_lon = abs(lon1 - lon2)
+    if delta_lon > 180:
+        delta_lon = 360 - delta_lon
+    cos_x = 0.0 if abs(lat1) == 90 else cos(radians(lat1))
+    cos_y = 0.0 if abs(lat2) == 90 else cos(radians(lat2))
+    cosine_product = cos_x * cos_y
+    a = sin(radians(lat1 - lat2) / 2) ** 2
+    a += cosine_product * sin(radians(delta_lon) / 2) ** 2
+    if a <= 0.5:
+        complement = 1 - a
+    else:
+        # The haversine to the antipode equals 1 - a without cancellation.
+        complement = sin(radians(lat1 + lat2) / 2) ** 2
+        complement += cosine_product * sin(radians(180 - delta_lon) / 2) ** 2
+
+    return 2 * atan2(sqrt(a), sqrt(complement))
+
+
+def probability_affinity(p, q):
+    """Root-vector inner product after validation by the public adapter."""
+    from math import sqrt
+
+    pairs = list(coordinates(p, q))
+    if any(min(a, b) < 0 for a, b in pairs):
+        raise ValueError("Expected nonnegative probabilities")
+    mass = sqrt(fsum(a for a, b in pairs)) * sqrt(fsum(b for a, b in pairs))
+    if not mass:
+        raise ValueError("Expected positive probability mass")
+    return min(1.0, fsum(sqrt(a) * sqrt(b) for a, b in pairs) / mass)
