@@ -33,6 +33,21 @@ Local branch `feature/mathematical-contracts` starts at `a688502fb`, the retirem
 
 The new providers use version 0.1.0 locally. They accept explicit sets or equal-length vectors and return Cartesian matrices from `distances`. Existing APIs retain their own batch conventions. For the 17 measurement packages, `evaluate` coexists with existing state and calculation methods. Pattern matching takes keyword configuration. Mean evaluation reads the supplied values independently of the stored aggregate.
 
+## Coordinate precision
+
+The [December 15 review](https://github.com/swarmauri/swarmauri-sdk/pull/6455#discussion_r4926353828) identified a loss of separation at `n = 2**53`. Binary64 rounds `n + 1` to `n`. The shared distance operations now widen fixed-width integers to Python integers and subtract before rounding the difference. For mixed integer and float pairs at that boundary or above, subtraction uses the exact value of the supplied float. Lp keeps scalar and sequence integers through array construction.
+
+| Canonical operation | Lean model | Expected distance between [n] and [n + 1] |
+| --- | --- | --- |
+| Euclidean, Lp, supremum | Real PiLp with p = 2, p ≥ 1, or p = ∞ | 1 |
+| Squared Euclidean | Squared real L2 distance, with a triangle counterexample | 1 |
+| Canberra | Sum of absolute differences divided by sums of magnitudes | 1 / (2n + 1) |
+| Chi-squared | Half the sum of squared differences divided by coordinate sums on nonnegative histograms | 1 / (2(2n + 1)) |
+
+The last two operations scale the difference and denominator separately to avoid overflowing coordinate sums. A shared zero contributes zero, matching division by zero in Lean. Python still rounds results. Squaring a difference of `1e-200` can underflow to zero, so the exact separation theorems do not establish separation for every Python input.
+
+The compatibility tests cover these six providers and seven delegates, including both Manhattan and Minkowski. They bypass `Vector` validation for the integer case because its `list[float]` field already rounds the input. Neither adapters nor providers can recover values lost during construction or array conversion. The separate Lp matrix batch path uses NumPy arithmetic. Cosine and the Bhattacharyya and Hellinger affinities consume coordinates without subtracting them. Haversine, Jaccard, Levenshtein and Sørensen–Dice use separate operations.
+
 ## Evidence and open work
 
 Lean checks exact models with their hypotheses. Compilation and the axiom allowlist check named theorems. The table records the corresponding model, without asserting a verified translation of Python. Explicit helper theorems also cover signed Tanimoto and triangle counterexamples. Remaining formal work includes the following.
