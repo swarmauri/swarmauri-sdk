@@ -54,6 +54,16 @@ class SobolevMetric(MetricBase):
             May include 'order' and 'weights' to customize the metric.
         """
         super().__init__(**kwargs)
+        from math import isfinite
+
+        if (
+            self.order < 0
+            or self.weights.get(0, 1) <= 0
+            or any(not isfinite(w) or w < 0 for w in self.weights.values())
+        ):
+            raise ValueError(
+                "Invalid Sobolev weights or order"
+            )
         # Create a SobolevNorm instance to handle the norm calculations
         self.norm = SobolevNorm(order=self.order, weights=self.weights)
         logger.debug(
@@ -131,6 +141,8 @@ class SobolevMetric(MetricBase):
 
                 x_array = x.to_numpy()
                 y_array = y.to_numpy()
+                if x_array.shape != y_array.shape:
+                    raise ValueError("Vector shapes must agree")
                 diff_values = [
                     x_array[i] - y_array[i] for i in range(len(x_array))
                 ]
@@ -441,3 +453,4 @@ class SobolevMetric(MetricBase):
         except Exception as e:
             logger.error(f"Error checking if inputs are equal: {e!s}")
             return False
+
