@@ -1,13 +1,13 @@
 """Directed pairwise measurements satisfying the triangle inequality."""
 
-from abc import ABC, abstractmethod
+from abc import abstractmethod
 from typing import Generic, TypeVar
-from swarmauri_core.axioms import CONTRACTS
+from swarmauri_core.axioms import CONTRACTS, IDivergence
 
 X = TypeVar("X")
 
 
-class IQuasimetric(ABC, Generic[X]):
+class IQuasimetric(IDivergence, Generic[X]):
     """Nonnegative and triangular, zero exactly on the diagonal."""
 
     required = CONTRACTS["Q"]

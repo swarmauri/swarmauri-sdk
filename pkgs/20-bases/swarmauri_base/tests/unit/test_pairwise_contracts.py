@@ -14,9 +14,28 @@ from swarmauri_core.axioms import supported_contracts, CONTRACTS
 
 @pytest.mark.unit
 def test_contract_implications():
-    assert supported_contracts(CONTRACTS["M"]) == {"M", "D", "P", "Q", "U"}
-    assert supported_contracts(CONTRACTS["P"]) == {"P", "U"}
-    assert supported_contracts(CONTRACTS["D"]) == {"D", "U"}
+    assert supported_contracts(CONTRACTS["M"]) == {
+        "M",
+        "D",
+        "P",
+        "Q",
+        "U",
+        "divergence",
+        "quasipseudometric",
+        "dissimilarity",
+    }
+    assert supported_contracts(CONTRACTS["P"]) == {
+        "P",
+        "U",
+        "quasipseudometric",
+        "dissimilarity",
+    }
+    assert supported_contracts(CONTRACTS["D"]) == {
+        "D",
+        "U",
+        "divergence",
+        "dissimilarity",
+    }
 
 
 @pytest.mark.unit

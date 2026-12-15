@@ -5,7 +5,7 @@ from swarmauri_base.measurements.pairwise import PairwiseOperations
 
 
 @ComponentBase.register_model()
-class QuasimetricBase(PairwiseOperations, IQuasimetric, ComponentBase):
+class QuasimetricBase(PairwiseOperations, ComponentBase, IQuasimetric):
     """Evaluate directed costs without interchanging the two operands."""
 
     resource: str | None = ResourceTypes.QUASIMETRIC.value

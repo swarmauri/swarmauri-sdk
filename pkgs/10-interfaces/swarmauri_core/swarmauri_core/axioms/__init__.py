@@ -1,5 +1,6 @@
 """Declarative obligations. Membership never implies verification."""
 
+from abc import ABC, abstractmethod
 from enum import Enum
 from typing import Protocol, TypeVar
 
@@ -68,7 +69,16 @@ class IDissimilarity:
     required = frozenset({P.NONNEGATIVE, P.ZERO_DIAGONAL})
 
 
-class IDivergence(IDissimilarity):
+class IDivergence(IDissimilarity, ABC):
+    """Directed comparison on a domain where zero implies equality."""
+
+    @abstractmethod
+    def distance(self, x, y) -> float:
+        """Measure the cost of representing x by y."""
+
+    def divergence(self, x, y) -> float:
+        return self.distance(x, y)
+
     required = IDissimilarity.required | {P.SEPARATION}
 
 
@@ -81,7 +91,16 @@ class ISemimetric(IDivergence):
 
 
 bounded = frozenset({P.UNIT_RANGE, P.UNIT_DIAGONAL, P.SYMMETRY})
+
+
+class IQuasipseudometric(IDissimilarity):
+    required = IDissimilarity.required | {P.TRIANGLE}
+
+
 CONTRACTS = {
+    "divergence": IDivergence.required,
+    "quasipseudometric": IQuasipseudometric.required,
+    "dissimilarity": IDissimilarity.required,
     "M": ISemimetric.required | {P.TRIANGLE},
     "P": IPseudosemimetric.required | {P.TRIANGLE},
     "Q": IDivergence.required | {P.TRIANGLE},
