@@ -14,3 +14,11 @@ def test_measurement():
     assert measurement.distance(x, [1, 99]) == 0
     with pytest.raises(ValueError):
         ProjectionPseudometric(matrix=[])
+
+
+@pytest.mark.unit
+def test_mixed_coordinate_precision():
+    metric = ProjectionPseudometric(matrix=[[1]])
+    x, y = [2**53 + 1], [float(2**53)]
+    assert metric.distance(x, y) == 1
+    assert metric.distance(y, x) == 1

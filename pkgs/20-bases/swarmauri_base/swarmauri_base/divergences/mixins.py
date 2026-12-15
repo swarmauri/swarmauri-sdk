@@ -14,7 +14,7 @@ class DivergenceMixin:
 
 class SymmetrizationMixin:
     def symmetric_divergence(self, x, y):
-        """Arithmetic mean of both directions, preserving the original operation."""
+        """Average both directions without changing the operation."""
         return self.distance(x, y) / 2 + self.distance(y, x) / 2
 
 
@@ -36,7 +36,9 @@ class ProbabilityValidationMixin:
 
 
 class FDivergenceMixin(ProbabilityValidationMixin, IFDivergence):
-    """Sum q_i f(p_i/q_i) for convex f with f(1)=0 and infinite recession slope."""
+    """Sum q_i f(p_i/q_i) for convex f with f(1)=0 and infinite slope
+    at infinity.
+    """
 
     def term(self, a, b):
         return b * self.generator(a / b)

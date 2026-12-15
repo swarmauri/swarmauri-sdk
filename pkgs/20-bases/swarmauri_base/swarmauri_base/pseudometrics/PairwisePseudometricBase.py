@@ -4,7 +4,7 @@ from .PseudometricBase import PseudometricBase
 
 
 class PairwisePseudometricBase(PairwiseOperations, PseudometricBase):
-    """Supply diagnostics for pseudometrics implemented by a scalar distance."""
+    """Provide pseudometric diagnostics from a scalar distance."""
 
     @abstractmethod
     def distance(self, x, y) -> float:

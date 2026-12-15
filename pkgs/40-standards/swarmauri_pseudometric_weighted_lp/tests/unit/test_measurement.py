@@ -19,3 +19,15 @@ def test_measurement():
 @pytest.mark.unit
 def test_numeric_boundary():
     assert WeightedLpPseudometric(weights=[1]).distance([1e200], [0]) == 1e200
+
+
+@pytest.mark.unit
+def test_large_weights_keep_representable_distance():
+    metric = WeightedLpPseudometric(weights=[1e308, 1e308], p=2)
+    assert metric.distance([0, 0], [1, 1]) == pytest.approx(2**0.5 * 1e154)
+
+
+@pytest.mark.unit
+def test_disparate_weights_and_deltas():
+    metric = WeightedLpPseudometric(weights=[1e308, 1e-308], p=2)
+    assert metric.distance([0, 0], [1e-154, 1e154]) == pytest.approx(2**0.5)

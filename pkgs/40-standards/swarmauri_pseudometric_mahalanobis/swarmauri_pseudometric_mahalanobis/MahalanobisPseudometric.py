@@ -5,7 +5,7 @@ from swarmauri_base.pseudometrics.PairwisePseudometricBase import (
 )
 import numpy as np
 from pydantic import field_validator
-from swarmauri_base.measurements.pairwise import coordinates
+from swarmauri_base.measurements.pairwise import coordinate_delta, coordinates
 
 from swarmauri_base.pseudometrics.PseudometricBase import PseudometricBase
 
@@ -36,6 +36,8 @@ class MahalanobisPseudometric(PairwisePseudometricBase):
         return value
 
     def distance(self, x, y):
-        delta = np.array([a - b for a, b in coordinates(x, y)], dtype=float)
+        delta = np.array(
+            [coordinate_delta(a, b) for a, b in coordinates(x, y)], dtype=float
+        )
         transformed = np.asarray(self.matrix) @ delta
         return float(np.sqrt(max(delta @ transformed, 0)))

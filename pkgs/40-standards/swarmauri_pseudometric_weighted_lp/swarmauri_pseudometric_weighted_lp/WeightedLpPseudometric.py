@@ -22,14 +22,15 @@ class WeightedLpPseudometric(PairwisePseudometricBase):
     p: float = Field(default=2, ge=1, allow_inf_nan=False)
 
     def distance(self, x, y):
+        # Absorb each weight before scaling so the power sum stays bounded.
         terms = [
-            (w, _difference(a, b))
+            w ** (1 / self.p) * _difference(a, b)
             for w, (a, b) in zip(self.weights, coordinates(x, y), strict=True)
             if w
         ]
-        scale = max((d for _, d in terms), default=0)
-        if not scale:
-            return 0.0
-        return scale * fsum(w * (d / scale) ** self.p for w, d in terms) ** (
+        scale = max(terms, default=0)
+        if not scale or scale == float("inf"):
+            return float(scale)
+        return scale * fsum((d / scale) ** self.p for d in terms) ** (
             1 / self.p
         )

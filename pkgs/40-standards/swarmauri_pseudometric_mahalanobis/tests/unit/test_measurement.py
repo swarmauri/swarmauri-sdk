@@ -20,3 +20,11 @@ def test_measurement():
 def test_numeric_boundary():
     op = MahalanobisPseudometric(matrix=[[1] * 3] * 3)
     assert op.distance([1, 0, 0], [0, 1, 0]) == 0
+
+
+@pytest.mark.unit
+def test_mixed_coordinate_precision():
+    metric = MahalanobisPseudometric(matrix=[[1]])
+    x, y = [2**53 + 1], [float(2**53)]
+    assert metric.distance(x, y) == 1
+    assert metric.distance(y, x) == 1
