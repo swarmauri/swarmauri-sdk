@@ -36,6 +36,7 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_tests_lean_proof = { workspace = true }
 swarmauri_metric_lp = { workspace = true }
 swarmauri_vector_default = { workspace = true }
 swarmauri_core = { workspace = true }
@@ -121,6 +122,7 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "swarmauri_tests_lean_proof",
     "swarmauri_metric_lp>=0.1.0,<0.2",
 
     "pytest>=8.0",

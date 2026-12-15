@@ -148,3 +148,22 @@ end CoordinateHaversine
 #print axioms half_angle_arcsin
 
 end SwarmauriProofs
+
+-- Per-property exports
+namespace swarmauri_metric_haversine
+open SwarmauriProofs
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+variable {r : ℝ} (positive : 0 < r)
+include positive
+variable (x y z : UnitVector V)
+theorem distance_M_nonnegative : 0 ≤ sphericalDistance r x y := (sphericalDistance_axioms positive).nonnegative x y
+theorem distance_M_zero_diagonal : sphericalDistance r x x = 0 := ((sphericalDistance_axioms positive).separates x x).mpr rfl
+theorem distance_M_separation : sphericalDistance r x y = 0 → x = y := ((sphericalDistance_axioms positive).separates x y).mp
+theorem distance_M_symmetry : sphericalDistance r x y = sphericalDistance r y x := (sphericalDistance_axioms positive).symmetric x y
+theorem distance_M_triangle : sphericalDistance r x z ≤ sphericalDistance r x y + sphericalDistance r y z := (sphericalDistance_axioms positive).triangle x y z
+#print axioms distance_M_nonnegative
+#print axioms distance_M_zero_diagonal
+#print axioms distance_M_separation
+#print axioms distance_M_symmetry
+#print axioms distance_M_triangle
+end swarmauri_metric_haversine

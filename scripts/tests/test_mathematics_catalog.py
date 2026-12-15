@@ -64,6 +64,19 @@ def test_contract_coverage(monkeypatch):
     for (*_, code), props in groups.items():
         assert props == CONTRACTS[code]
     assert {g[0] for g in groups} == originals | new
+    with (PLAN / "model-evidence.csv").open(encoding="utf8") as stream:
+        evidence = list(csv.DictReader(stream))
+    assert len(evidence) == len(actual)
+    assert {row["Model theorem or related aggregate"] for row in evidence} == set(
+        actual
+    )
+    for row in evidence:
+        theorem = row["Model theorem or related aggregate"]
+        assert row["Distribution"] == actual[theorem]["Project"]
+        for field in ("Operation", "Domain", "Property", "Contract"):
+            assert row[field] == actual[theorem][field]
+        assert (ROOT / row["Lean source"]).is_file()
+        assert (ROOT / row["Provider tests"]).is_file()
 
 
 @pytest.mark.unit

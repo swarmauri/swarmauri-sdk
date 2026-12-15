@@ -312,3 +312,29 @@ end Frechet
 #print axioms quotient_eq_iff_same_reduced
 
 end SwarmauriProofs
+
+-- Per-property exports
+namespace swarmauri_metric_discrete_frechet
+open SwarmauriProofs
+variable {X : Type*} [MetricSpace X]
+variable (x y z : StutterTrace X)
+theorem distance_M_nonnegative : 0 ≤ discreteFrechet x y := discreteFrechet_axioms.nonnegative x y
+theorem distance_M_zero_diagonal : discreteFrechet x x = 0 := (discreteFrechet_axioms.separates x x).mpr rfl
+theorem distance_M_separation : discreteFrechet x y = 0 → x = y := (discreteFrechet_axioms.separates x y).mp
+theorem distance_M_symmetry : discreteFrechet x y = discreteFrechet y x := discreteFrechet_axioms.symmetric x y
+theorem distance_M_triangle : discreteFrechet x z ≤ discreteFrechet x y + discreteFrechet y z := discreteFrechet_axioms.triangle x y z
+variable (u v w : Trace X)
+theorem distance_P_nonnegative : 0 ≤ rawDistance u v := raw_nonnegative u v
+theorem distance_P_zero_diagonal : rawDistance u u = 0 := raw_self u
+theorem distance_P_symmetry : rawDistance u v = rawDistance v u := raw_symmetric u v
+theorem distance_P_triangle : rawDistance u w ≤ rawDistance u v + rawDistance v w := raw_triangle u v w
+#print axioms distance_M_nonnegative
+#print axioms distance_M_zero_diagonal
+#print axioms distance_M_separation
+#print axioms distance_M_symmetry
+#print axioms distance_M_triangle
+#print axioms distance_P_nonnegative
+#print axioms distance_P_zero_diagonal
+#print axioms distance_P_symmetry
+#print axioms distance_P_triangle
+end swarmauri_metric_discrete_frechet

@@ -25,6 +25,7 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 LpMetric = "swarmauri_metric_lp:LpMetric"
 
 [tool.uv.sources]
+swarmauri_tests_lean_proof = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_norm_generallp = { workspace = true }
@@ -85,6 +86,7 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "swarmauri_tests_lean_proof",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "pytest-timeout>=2.3.1",

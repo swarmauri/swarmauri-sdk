@@ -12,4 +12,3 @@ theorem distance_M_triangle (x y z : ℝ) : d x z ≤ d x y + d y z := abs_sub_l
 #print axioms distance_M_symmetry
 #print axioms distance_M_triangle
 end swarmauri_metric_absolutevalue
-
