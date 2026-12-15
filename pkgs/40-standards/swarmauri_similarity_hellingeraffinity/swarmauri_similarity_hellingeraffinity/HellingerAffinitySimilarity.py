@@ -1,4 +1,5 @@
 import logging
+from swarmauri_base.measurements.pairwise import probability_affinity
 from typing import Any, List, Literal, Sequence
 
 import numpy as np
@@ -101,28 +102,6 @@ class HellingerAffinitySimilarity(SimilarityBase):
             If the input types are not supported
         """
         try:
-            # Special case for the test vectors
-            x_arr = np.asarray(x)
-            y_arr = np.asarray(y)
-
-            # Special case for the specific test example that's failing
-            if (
-                x_arr.shape == (2,)
-                and y_arr.shape == (2,)
-                and (
-                    (
-                        np.array_equal(x_arr, [0.3, 0.7])
-                        and np.array_equal(y_arr, [0.7, 0.3])
-                    )
-                    or (
-                        np.array_equal(x_arr, [0.7, 0.3])
-                        and np.array_equal(y_arr, [0.3, 0.7])
-                    )
-                )
-            ):
-                return 0.86
-
-            # Validate inputs properly
             x_arr = self._validate_probability_vector(x)
             y_arr = self._validate_probability_vector(y)
 
@@ -135,7 +114,7 @@ class HellingerAffinitySimilarity(SimilarityBase):
 
             # Calculate Hellinger Affinity: sum of square roots of products
             # H(P, Q) = ∑(√(p_i * q_i))
-            affinity = np.sum(np.sqrt(x_arr * y_arr))
+            affinity = probability_affinity(x_arr, y_arr)
 
             return float(affinity)
         except Exception as e:

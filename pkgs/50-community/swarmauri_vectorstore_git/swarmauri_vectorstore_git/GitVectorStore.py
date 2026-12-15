@@ -11,9 +11,7 @@ from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
 )
 from swarmauri_document_default import Document
 from swarmauri_embedding_local_tfidf import TfidfEmbedding
-from swarmauri_vectorstorecomparator_cosine import (
-    CosineSimilarityComparator,
-)
+from swarmauri_similarity_cosine import CosineSimilarity
 
 
 ScopeLiteral = Literal["head", "ref", "all_refs"]
@@ -31,13 +29,15 @@ class GitVectorStore(VectorStoreRetrieveMixin, VectorStoreBase):
     max_commits: Optional[int] = None
     auto_index: bool = False
 
-    _comparator = PrivateAttr()
     _embedder = PrivateAttr()
     _document_map = PrivateAttr()
 
+    _similarity: CosineSimilarity = PrivateAttr(
+        default_factory=CosineSimilarity
+    )
+
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self._comparator = CosineSimilarityComparator()
         self._embedder = TfidfEmbedding()
         self._document_map: Dict[str, Document] = {}
         self.documents = []
@@ -103,9 +103,10 @@ class GitVectorStore(VectorStoreRetrieveMixin, VectorStoreBase):
 
         query_vector = self._embedder.transform([query])[0]
         document_vectors = [document.embedding for document in self.documents]
-        top_k_indices = self._comparator.top_k_indices(
-            query_vector, document_vectors, top_k
+        scores = self.similarity_scores(
+            self._similarity, query_vector, document_vectors
         )
+        top_k_indices = self.top_k_indices(scores, top_k, descending=True)
         return [self.documents[index] for index in top_k_indices]
 
     def query(self, text: str, top_k: int = 5) -> List[Document]:

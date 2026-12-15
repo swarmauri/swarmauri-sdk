@@ -39,3 +39,6 @@ class PatternMatchingMeasurement(MeasurementBase, MeasurementCalculateMixin):
         # Calculate the proportion of True values (i.e., the percentage of
         # matches)
         return matches.mean() * 100  # Returning percentage as a float
+
+    def evaluate(self, value, *, column: str, pattern: str) -> float:
+        return self.calculate(value, column, pattern)

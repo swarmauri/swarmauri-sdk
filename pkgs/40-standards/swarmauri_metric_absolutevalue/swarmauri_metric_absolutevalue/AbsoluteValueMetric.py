@@ -66,6 +66,10 @@ class AbsoluteValueMetric(MetricBase):
             )
 
         # Calculate absolute difference
+        from math import isfinite
+
+        if not isfinite(x) or not isfinite(y):
+            raise ValueError("Expected finite real scalars")
         return abs(x - y)
 
     def distances(

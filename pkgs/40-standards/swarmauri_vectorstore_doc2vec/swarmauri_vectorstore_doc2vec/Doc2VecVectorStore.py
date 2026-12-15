@@ -1,5 +1,6 @@
 from typing import List, Union, Literal
 
+from pydantic import PrivateAttr
 from swarmauri_document_default import Document
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
@@ -12,9 +13,7 @@ from swarmauri_embedding_doc2vec.Doc2VecEmbedding import (
     Doc2VecEmbedding,
 )
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_vectorstorecomparator_cosine import (
-    CosineSimilarityComparator,
-)
+from swarmauri_similarity_cosine import CosineSimilarity
 
 
 @ComponentBase.register_type(VectorStoreBase, "Doc2VecVectorStore")
@@ -23,10 +22,13 @@ class Doc2VecVectorStore(
 ):
     type: Literal["Doc2VecVectorStore"] = "Doc2VecVectorStore"
 
+    _similarity: CosineSimilarity = PrivateAttr(
+        default_factory=CosineSimilarity
+    )
+
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self._embedder = Doc2VecEmbedding()
-        self._comparator = CosineSimilarityComparator()
 
     def add_document(self, document: Document) -> None:
         self._embedder.fit([document.content])
@@ -50,9 +52,10 @@ class Doc2VecVectorStore(
         )
 
         # Rank documents by descending cosine similarity.
-        top_k_indices = self._comparator.top_k_indices(
-            query_vector, document_vectors, top_k
+        scores = self.similarity_scores(
+            self._similarity, query_vector, document_vectors
         )
+        top_k_indices = self.top_k_indices(scores, top_k, descending=True)
 
         return [self.documents[i] for i in top_k_indices]
 

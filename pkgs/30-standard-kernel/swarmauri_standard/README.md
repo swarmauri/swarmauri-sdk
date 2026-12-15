@@ -345,18 +345,22 @@ The package includes these standard component families:
 
 **Distance Migration**
 
-The `swarmauri_standard.distances` module remains available only as a deprecated compatibility surface. Prefer the active metric and similarity families instead:
+The former `swarmauri_standard.distances` import paths have been removed. Use the following canonical providers. For a temporary compatibility path, install the corresponding standalone `swarmauri-distance-*` distribution and import its class directly.
 
-- `CosineDistance` -> `CosineSimilarity`
-- `EuclideanDistance` -> `EuclideanMetric`
-- `LevenshteinDistance` -> `LevenshteinMetric`
-- `JaccardIndexDistance` -> `JaccardIndexSimilarity`
-- `SorensenDiceDistance` -> `DiceSimilarity`
-- `ChebyshevDistance` -> `SupremumMetric`
-- `ManhattanDistance` -> `LpMetric(p=1)`
-- `MinkowskiDistance` -> `LpMetric(p=<order>)`
-- `SquaredEuclideanDistance` -> `EuclideanMetric` or `GaussianRBFSimilarity`, depending on whether you need metric or similarity semantics
-- `CanberraDistance`, `ChiSquaredDistance`, and `HaversineDistance` do not yet have active drop-in replacements in the workspace
+| Existing distance suffix | Canonical provider | Conversion |
+| --- | --- | --- |
+| canberra | swarmauri-metric-canberra | Sum coordinate terms, with zero for each shared zero. |
+| chebyshev | swarmauri-metric-supremum | Require matching dimensions. |
+| chi-squared | swarmauri-semimetric-chi-squared | Use nonnegative coordinates and the one-half convention. |
+| cosine | swarmauri-similarity-cosine | Use one minus the score. The old adapter retains its near-zero fallback and returns exact zero for equal nonzero vectors above that threshold. |
+| euclidean | swarmauri-metric-euclidean | Use the L2 norm. |
+| haversine | swarmauri-metric-haversine | Supply GeoPoint in latitude, longitude order with a 6,371,000 metre radius. Divide by 1,000 for legacy kilometres. |
+| jaccard-index | swarmauri-metric-jaccard | Project values to sets. Two empty sets have zero distance. |
+| levenshtein | swarmauri-metric-levenshtein | Round coordinates to Unicode code points. Different raw vectors can produce the same string. |
+| manhattan | swarmauri-metric-lp | Choose p = 1. |
+| minkowski | swarmauri-metric-lp | Use the configured positive integer p. |
+| sorensen-dice | swarmauri-semimetric-sorensen-dice | Convert nonzero coordinates to support sets. |
+| squared-euclidean | swarmauri-semimetric-squared-euclidean | Squared L2 fails the triangle inequality on 0, 1, 2. |
 
 **Resumable tool calls**
 

@@ -24,6 +24,37 @@ def test_index_toml_contract():
     load(ROOT / "index.toml")
 
 
+def test_deprecation_layers_and_dependencies():
+    catalog = tomllib.loads((ROOT / "index.toml").read_text(encoding="utf-8"))
+    workspace = tomllib.loads(
+        (ROOT / "pkgs/pyproject.toml").read_text(encoding="utf-8")
+    )
+    uv = workspace["tool"]["uv"]
+    pending = "997_deprecated_pending_migration"
+    retired = {"990_deprecated_unpublished", pending, "999_deprecated_dead"}
+    layers = {layer["id"]: layer["order"] for layer in catalog["layers"]}
+    assert "90-deprecated" not in layers
+    for layer in retired:
+        assert layers[layer] == int(layer[:3])
+
+    packages = catalog["packages"]
+    deprecated = {p["id"] for p in packages if p["layer"] in retired}
+    for package in packages:
+        layer = package["layer"]
+        if layer not in retired:
+            assert not deprecated.intersection(package.get("dependencies", [])), (
+                package["id"]
+            )
+            continue
+        member = Path(package["path"]).relative_to("pkgs")
+        assert member.parts[0] == layer
+        metadata = package["metadata"]["swarmauri"]
+        assert metadata["maturity"] == "deprecated"
+        assert metadata["workspace"] == (layer == pending)
+        assert (member.as_posix() in uv["workspace"]["members"]) == (layer == pending)
+        assert (package["name"] in uv["sources"]) == (layer == pending)
+
+
 def test_index_toml_covers_package_directories():
     with (ROOT / "index.toml").open("rb") as stream:
         indexed = {entry["path"] for entry in tomllib.load(stream)["packages"]}

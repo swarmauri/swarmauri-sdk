@@ -4,6 +4,7 @@ from typing import (
     Annotated,
     Any,
     List,
+    Literal,
     Union,
     get_args,
     get_origin,
@@ -88,7 +89,7 @@ def tool(func):
         )
         name: str = func_name
         description: str = docstring
-        type: str = func_name
+        type: Literal[func_name] = func_name
 
         def __call__(self, *args, **kwargs) -> Any:
             """
@@ -97,8 +98,6 @@ def tool(func):
             return func(*args, **kwargs)
 
     tool_instance = FunctionTool()
-
-    # Explicitly set the type attribute to ensure it matches the function name
+    # ToolBase defaults to the class name, but registration uses the function.
     tool_instance.type = func_name
-
     return tool_instance

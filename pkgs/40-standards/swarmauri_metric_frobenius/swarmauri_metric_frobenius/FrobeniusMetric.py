@@ -86,7 +86,11 @@ class FrobeniusMetric(MetricBase):
 
         # Calculate the Frobenius distance
         # sqrt(sum((x_ij - y_ij)^2))
-        diff = x_array - y_array
+        if np.iscomplexobj(x_array) or np.iscomplexobj(y_array):
+            raise TypeError("Expected real matrices")
+        diff = x_array.astype(float) - y_array.astype(float)
+        if not np.isfinite(diff).all():
+            raise ValueError("Expected finite differences")
         frobenius_distance = np.sqrt(np.sum(diff * diff))
 
         logger.debug(f"Frobenius distance calculated: {frobenius_distance}")

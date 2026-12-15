@@ -19,7 +19,7 @@ class IDistanceSimilarity(ABC):
     similarities.
 
     New code should use mathematically precise families such as metrics and
-    similarities, plus vector-store comparators for ranking behavior.
+    similarities. Vector stores rank their scores during retrieval.
     """
 
     @abstractmethod

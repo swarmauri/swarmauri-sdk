@@ -1,0 +1,36 @@
+project = "swarmauri-metric-absolutevalue"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "nonnegative"
+Domain = "Real scalars"
+ProposedTheorem = "swarmauri_metric_absolutevalue.distance_M_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "zero_diagonal"
+Domain = "Real scalars"
+ProposedTheorem = "swarmauri_metric_absolutevalue.distance_M_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "separation"
+Domain = "Real scalars"
+ProposedTheorem = "swarmauri_metric_absolutevalue.distance_M_separation"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "symmetry"
+Domain = "Real scalars"
+ProposedTheorem = "swarmauri_metric_absolutevalue.distance_M_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "triangle"
+Domain = "Real scalars"
+ProposedTheorem = "swarmauri_metric_absolutevalue.distance_M_triangle"

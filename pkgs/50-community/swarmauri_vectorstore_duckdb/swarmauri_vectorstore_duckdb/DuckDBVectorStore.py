@@ -3,14 +3,11 @@ import os
 import json
 import duckdb
 from pydantic import Field, PrivateAttr
-import numpy as np
 
 from swarmauri_vector_default import Vector
 from swarmauri_document_default import Document
 from swarmauri_embedding_doc2vec.Doc2VecEmbedding import Doc2VecEmbedding
-from swarmauri_vectorstorecomparator_cosine import (
-    CosineSimilarityComparator,
-)
+from swarmauri_similarity_cosine import CosineSimilarity
 
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
@@ -46,10 +43,13 @@ class DuckDBVectorStore(
     _is_initialized: bool = PrivateAttr(default=False)
     _database_path: Optional[str] = PrivateAttr(default=None)
 
+    _similarity: CosineSimilarity = PrivateAttr(
+        default_factory=CosineSimilarity
+    )
+
     def __init__(self, **data):
         super().__init__(**data)
         self._embedder = Doc2VecEmbedding()
-        self._comparator = CosineSimilarityComparator()
 
         if not os.path.exists(self.persist_dir):
             os.makedirs(self.persist_dir)
@@ -72,13 +72,6 @@ class DuckDBVectorStore(
         conn.load_extension("json")
         conn.install_extension("fts")
         conn.load_extension("fts")
-
-    @staticmethod
-    def _cosine_similarity(vec1, vec2):
-        dot_product = np.dot(vec1, vec2)
-        norm_vec1 = np.linalg.norm(vec1)
-        norm_vec2 = np.linalg.norm(vec2)
-        return dot_product / (norm_vec1 * norm_vec2)
 
     def connect(self) -> None:
         """Connect to the DuckDB database and initialize if necessary."""
@@ -219,22 +212,13 @@ class DuckDBVectorStore(
             with duckdb.connect(self._database_path) as conn:
                 results = conn.execute(select_query).fetchall()
 
-        # Calculate cosine similarities
-        similarities = [
-            (
-                row[0],
-                row[1],
-                row[2],
-                row[3],
-                self._cosine_similarity(query_embedding, row[3]),
-            )
-            for row in results
-        ]
-
-        # Get top-k results sorted by similarity
-        top_results = sorted(similarities, key=lambda x: x[4], reverse=True)[
-            :top_k
-        ]
+        if not results:
+            return []
+        scores = self.similarity_scores(
+            self._similarity, query_embedding, [row[3] for row in results]
+        )
+        indices = self.top_k_indices(scores, top_k, descending=True)
+        top_results = [results[index] for index in indices]
 
         return [
             Document(

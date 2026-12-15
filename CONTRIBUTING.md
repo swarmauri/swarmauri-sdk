@@ -201,6 +201,30 @@ Swarmauri has a concept of "citizenship" for plugins, which determines their pri
     - Registered under swarmauri.plugins namespace
     - Not required to implement specific interfaces
 
+### Retiring a package
+
+Check registry history and previous releases before choosing a layer. A missing
+registry page alone cannot establish that a package was never published.
+Keep every package in `index.toml` with its original distribution name and
+`maturity = "deprecated"`. Move its directory and update its catalog path,
+layer, dependencies, workspace membership and migration links together.
+
+| Layer under `pkgs/` | When to use it | Release policy |
+| --- | --- | --- |
+| `990_deprecated_unpublished` | Retired before first publication | Archive the source outside the workspace. Never publish it. |
+| `997_deprecated_pending_migration` | Published and awaiting a final migration release | Keep it in the workspace for compatibility tests. Use the single-package workflow for the final release. |
+| `999_deprecated_dead` | The final release with migration or retirement guidance is on the registry | Keep the source and release evidence outside the workspace. Block further releases. |
+
+For a published package, migrate active callers first. Document the replacement
+or service shutdown, warn existing users, mark the distribution inactive and
+test the compatibility path. After verifying the final release on the registry,
+record its version and move the package from `997` to `999`. Remove its member
+and source entries from `pkgs/pyproject.toml`. Unpublished packages stay in
+`990` and never need a release to complete retirement.
+
+Run `python -m pytest -q scripts/tests/test_index_toml.py scripts/tests/test_pypi_environment.py`
+and the affected package tests before submitting the move.
+
 ### Creating a New Plugin
 1. **Subclass the Appropriate Base Class:**
 ```python

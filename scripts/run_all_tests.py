@@ -42,6 +42,8 @@ def discover(root: Path = ROOT) -> dict:
     ).splitlines()
     packages = {}
     for relative in paths:
+        if relative.startswith(("pkgs/990_deprecated_unpublished/", "pkgs/999_deprecated_dead/")):
+            continue
         path = root / relative
         data = tomllib.loads(path.read_text(encoding="utf-8"))
         project = data.get("project", {})

@@ -51,54 +51,9 @@ class LevenshteinMetric(MetricBase):
         TypeError
             If inputs are not strings
         """
-        if not isinstance(x, str) or not isinstance(y, str):
-            logger.error(
-                f"Inputs must be strings, got {type(x)} and {type(y)}"
-            )
-            raise TypeError(
-                f"Inputs must be strings, got {type(x)} and {type(y)}"
-            )
+        from swarmauri_base.measurements.pairwise import levenshtein
 
-        logger.debug(
-            f"Calculating Levenshtein distance between '{x}' and '{y}'"
-        )
-
-        # If either string is empty, the distance is the length of the other
-        # string
-        if len(x) == 0:
-            return len(y)
-        if len(y) == 0:
-            return len(x)
-
-        # Initialize the matrix
-        # The matrix has len(x)+1 rows and len(y)+1 columns
-        matrix = [[0 for _ in range(len(y) + 1)] for _ in range(len(x) + 1)]
-
-        # Initialize the first row and column
-        for i in range(len(x) + 1):
-            matrix[i][0] = i
-        for j in range(len(y) + 1):
-            matrix[0][j] = j
-
-        # Fill the matrix using dynamic programming
-        for i in range(1, len(x) + 1):
-            for j in range(1, len(y) + 1):
-                # If characters match, no additional cost
-                if x[i - 1] == y[j - 1]:
-                    cost = 0
-                else:
-                    cost = 1
-
-                # Calculate the minimum of the three possible operations:
-                # deletion, insertion, or substitution
-                matrix[i][j] = min(
-                    matrix[i - 1][j] + 1,  # deletion
-                    matrix[i][j - 1] + 1,  # insertion
-                    matrix[i - 1][j - 1] + cost,  # substitution
-                )
-
-        # The bottom-right cell contains the Levenshtein distance
-        return matrix[len(x)][len(y)]
+        return levenshtein(x, y)
 
     def distances(
         self,

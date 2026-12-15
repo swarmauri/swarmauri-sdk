@@ -1,0 +1,50 @@
+project = "swarmauri-distance-sorensen-dice"
+
+[[claim]]
+Operation = "distance"
+Contract = "D"
+Property = "nonnegative"
+Domain = "binary support sets"
+ProposedTheorem = "swarmauri_distance_sorensen_dice.distance_D_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "D"
+Property = "zero_diagonal"
+Domain = "binary support sets"
+ProposedTheorem = "swarmauri_distance_sorensen_dice.distance_D_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "D"
+Property = "separation"
+Domain = "binary support sets"
+ProposedTheorem = "swarmauri_distance_sorensen_dice.distance_D_separation"
+
+[[claim]]
+Operation = "distance"
+Contract = "D"
+Property = "symmetry"
+Domain = "binary support sets"
+ProposedTheorem = "swarmauri_distance_sorensen_dice.distance_D_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "U"
+Property = "nonnegative"
+Domain = "vectors projected to support sets"
+ProposedTheorem = "swarmauri_distance_sorensen_dice.distance_U_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "U"
+Property = "zero_diagonal"
+Domain = "vectors projected to support sets"
+ProposedTheorem = "swarmauri_distance_sorensen_dice.distance_U_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "U"
+Property = "symmetry"
+Domain = "vectors projected to support sets"
+ProposedTheorem = "swarmauri_distance_sorensen_dice.distance_U_symmetry"

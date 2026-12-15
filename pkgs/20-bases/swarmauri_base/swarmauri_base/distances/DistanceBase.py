@@ -24,7 +24,7 @@ class DistanceBase(IDistanceSimilarity, ComponentBase):
     Deprecated compatibility base for bundled distance/similarity components.
 
     New code should model precise mathematical families directly and use
-    vector-store comparators for retrieval ranking.
+    VectorStoreRetrieveMixin for retrieval ranking.
     """
 
     resource: str | None = Field(
@@ -51,3 +51,7 @@ class DistanceBase(IDistanceSimilarity, ComponentBase):
         self, vector_a: IVector, vectors_b: list[IVector]
     ) -> list[float]:
         pass
+
+    def evaluate(self, left, right) -> float:
+        """Evaluate one pair with the primary operation."""
+        return self.distance(left, right)

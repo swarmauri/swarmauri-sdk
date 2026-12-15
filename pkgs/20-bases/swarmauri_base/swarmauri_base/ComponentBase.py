@@ -127,6 +127,8 @@ class ResourceTypes(Enum):
     EVALUATOR_POOL = "EvaluatorPool"
     RATE_LIMIT = "RateLimit"
     INNER_PRODUCT = "InnerProduct"
+    QUASIMETRIC = "Quasimetric"
+    SEMIMETRIC = "Semimetric"
     METRIC = "Metric"
     NORM = "Norm"
     SIMILARITY = "Similarity"
