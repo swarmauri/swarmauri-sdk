@@ -24,28 +24,28 @@ class LpMetric(MetricBase):
     generalization
     of the Euclidean, Manhattan, and Chebyshev distances. The Lp distance
     between
-    two points x and y is defined as (sum(|x_i - y_i|^p))^(1/p) for p > 1.
+    two points x and y is defined as (sum(|x_i - y_i|^p))^(1/p) for p >= 1.
 
     Attributes
     ----------
     type : Literal["LpMetric"]
         The type identifier for this metric.
     p : floats
-        The parameter p for the Lp metric. Must be finite and greater than 1.
+        The parameter p for the Lp metric. Must be finite and at least 1.
     resource : str, optional
         The resource type, defaults to METRIC.
     """
 
     type: Literal["LpMetric"] = "LpMetric"
     p: float = Field(
-        ..., description="Parameter p for the Lp metric (must be > 1)"
+        ..., description="Parameter p for the Lp metric (must be >= 1)"
     )
     resource: Optional[str] = Field(default=ResourceTypes.METRIC.value)
 
     @field_validator("p")
     def validate_p(cls, v):
         """
-        Validate that p is greater than 1 and finite.
+        Validate that p is at least 1 and finite.
 
         Parameters
         ----------
@@ -60,10 +60,10 @@ class LpMetric(MetricBase):
         Raises
         ------
         ValueError
-            If p is not greater than 1 or is not finite.
+            If p is not at least 1 or is not finite.
         """
-        if v <= 1:
-            raise ValueError(f"Parameter p must be greater than 1, got {v}")
+        if v < 1:
+            raise ValueError(f"Parameter p must be at least 1, got {v}")
         if not np.isfinite(v):
             raise ValueError(f"Parameter p must be finite, got {v}")
         return v

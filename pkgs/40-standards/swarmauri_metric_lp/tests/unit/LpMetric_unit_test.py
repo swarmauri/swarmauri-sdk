@@ -87,14 +87,13 @@ def test_lp_metric_initialization():
     assert metric_3_5.p == 3.5
 
     # Invalid p values
-    with pytest.raises(ValueError):
-        LpMetric(p=1)  # p must be > 1
+    assert LpMetric(p=1).p == 1
 
     with pytest.raises(ValueError):
-        LpMetric(p=0)  # p must be > 1
+        LpMetric(p=0)  # p must be >= 1
 
     with pytest.raises(ValueError):
-        LpMetric(p=-2)  # p must be > 1
+        LpMetric(p=-2)  # p must be >= 1
 
     with pytest.raises(ValueError):
         LpMetric(p=float("inf"))  # p must be finite
