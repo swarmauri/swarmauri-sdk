@@ -114,3 +114,8 @@ def test_pypi_errors_do_not_skip_approval(monkeypatch, status, expected):
             policy.is_new("example")
     else:
         assert policy.is_new("example") is expected
+
+
+def test_archived_layers_exclude_pending_migrations():
+    assert policy.ARCHIVED == {"990_deprecated_unpublished", "999_deprecated_dead"}
+    assert "997_deprecated_pending_migration" not in policy.ARCHIVED
