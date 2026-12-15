@@ -11,6 +11,7 @@ from urllib.request import urlopen
 
 GATE = "pypi-new-package-approval"
 SHARED = "pypi-trusted-publishing"
+ARCHIVED = {"990_deprecated_unpublished", "999_deprecated_dead"}
 
 
 def package_name(member: str) -> str:
