@@ -1,4 +1,5 @@
 import logging
+from swarmauri_core.axioms import PseudometricContract
 from abc import ABC, abstractmethod
 from typing import Callable, Literal, Sequence, TypeVar, Union
 
@@ -17,7 +18,7 @@ VectorType = Literal[IVector]
 MatrixType = Literal[IMatrix]
 
 
-class IPseudometric(ABC):
+class IPseudometric(PseudometricContract, ABC):
     """
     Interface for a pseudometric distance function.
 

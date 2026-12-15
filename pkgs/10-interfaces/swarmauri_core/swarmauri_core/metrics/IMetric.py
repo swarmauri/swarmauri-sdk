@@ -1,4 +1,5 @@
 import logging
+from swarmauri_core.axioms import MetricContract
 from abc import ABC, abstractmethod
 from typing import Sequence, Union
 
@@ -23,7 +24,7 @@ MetricInput = Union[
 MetricInputCollection = Union[list[MetricInput], Sequence[MetricInput]]
 
 
-class IMetric(ABC):
+class IMetric(MetricContract, ABC):
     """
     Interface for proper metric spaces.
 
