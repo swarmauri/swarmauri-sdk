@@ -95,3 +95,6 @@ dev = [
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 markers = ["unit: isolated tests", "i9n: integration tests", "r8n: regression tests", "perf: performance tests"]
+
+[tool.poetry]
+include = [{path = "swarmauri_similarity_braycurtis/proofs", format = ["sdist", "wheel"]}]

@@ -1,0 +1,64 @@
+project = "swarmauri-similarity-jaccardindex"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "unit_range"
+Domain = "Finite sets including empty"
+ProposedTheorem = "swarmauri_similarity_jaccardindex.similarity_S_unit_range"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "unit_diagonal"
+Domain = "Finite sets including empty"
+ProposedTheorem = "swarmauri_similarity_jaccardindex.similarity_S_unit_diagonal"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "unit_separation"
+Domain = "Finite sets including empty"
+ProposedTheorem = "swarmauri_similarity_jaccardindex.similarity_S_unit_separation"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "symmetry"
+Domain = "Finite sets including empty"
+ProposedTheorem = "swarmauri_similarity_jaccardindex.similarity_S_symmetry"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "M"
+Property = "nonnegative"
+Domain = "Finite sets including empty"
+ProposedTheorem = "swarmauri_similarity_jaccardindex.dissimilarity_M_nonnegative"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "M"
+Property = "zero_diagonal"
+Domain = "Finite sets including empty"
+ProposedTheorem = "swarmauri_similarity_jaccardindex.dissimilarity_M_zero_diagonal"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "M"
+Property = "separation"
+Domain = "Finite sets including empty"
+ProposedTheorem = "swarmauri_similarity_jaccardindex.dissimilarity_M_separation"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "M"
+Property = "symmetry"
+Domain = "Finite sets including empty"
+ProposedTheorem = "swarmauri_similarity_jaccardindex.dissimilarity_M_symmetry"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "M"
+Property = "triangle"
+Domain = "Finite sets including empty"
+ProposedTheorem = "swarmauri_similarity_jaccardindex.dissimilarity_M_triangle"

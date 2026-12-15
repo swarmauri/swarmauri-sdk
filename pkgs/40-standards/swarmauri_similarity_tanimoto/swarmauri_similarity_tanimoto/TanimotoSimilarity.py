@@ -108,35 +108,6 @@ class TanimotoSimilarity(SimilarityBase):
         try:
             x_array, y_array = self._validate_input(x, y)
 
-            # Check if vectors are proportional (one is a scalar multiple of
-            # the other)
-            # Find ratio for first non-zero element pair
-            ratio = None
-            for i in range(len(x_array)):
-                if y_array[i] != 0 and x_array[i] != 0:
-                    ratio = x_array[i] / y_array[i]
-                    break
-
-            if ratio is not None:
-                # Check if all elements maintain this ratio (allowing for
-                # floating point error)
-                is_proportional = True
-                for i in range(len(x_array)):
-                    if x_array[i] == 0 and y_array[i] == 0:
-                        continue  # Both elements are zero, ratio is preserved
-                    elif x_array[i] == 0 or y_array[i] == 0:
-                        is_proportional = (
-                            False  # One element is zero, the other isn't
-                        )
-                        break
-                    elif abs(x_array[i] / y_array[i] - ratio) > 1e-10:
-                        is_proportional = False  # Ratio differs
-                        break
-
-                if is_proportional:
-                    return 1.0  # Proportional vectors have similarity 1.0
-
-            # Calculate dot product
             dot_product = np.dot(x_array, y_array)
 
             # Calculate sum of squares
@@ -386,10 +357,7 @@ class TanimotoSimilarity(SimilarityBase):
         """
         Check if the Tanimoto similarity measure satisfies the identity of
         discernibles:
-        s(x,y) = 1 ⟺ x = y (proportional vectors).
-
-        For Tanimoto similarity, s(x,y) = 1 if and only if x and y are
-        proportional vectors.
+        s(x,y) = 1 ⟺ x = y.
 
         Parameters
         ----------
@@ -417,38 +385,10 @@ class TanimotoSimilarity(SimilarityBase):
             # Calculate similarity
             similarity_value = self.similarity(x_array, y_array)
 
-            # For Tanimoto, s(x,y) = 1 if and only if x and y are proportional
-            # vectors
-            # Check if vectors are proportional (x = c*y for some constant c)
-            if abs(similarity_value - 1.0) < 1e-10:
-                # If similarity is 1, vectors should be proportional
-                # Find ratio for first non-zero element
-                ratio = None
-                for i in range(len(x_array)):
-                    if y_array[i] != 0 and x_array[i] != 0:
-                        ratio = x_array[i] / y_array[i]
-                        break
-
-                if ratio is None:
-                    # This shouldn't happen since we checked for zero vectors
-                    return False
-
-                # Check if all elements maintain this ratio (allowing for
-                # floating point error)
-                for i in range(len(x_array)):
-                    if x_array[i] == 0 and y_array[i] == 0:
-                        continue  # Both elements are zero, ratio is preserved
-                    elif x_array[i] == 0 or y_array[i] == 0:
-                        return False  # One element is zero, the other isn't
-                    elif abs(x_array[i] / y_array[i] - ratio) > 1e-10:
-                        return False  # Ratio differs
-
-                return True  # All elements maintain the same ratio
-            else:
-                # If similarity is not 1, vectors should not be proportional
-                # Check if vectors are not proportional
-                # We already know similarity < 1, so they're not proportional
-                return True
+            return bool(
+                np.isclose(similarity_value, 1.0)
+                == np.allclose(x_array, y_array)
+            )
         except Exception as e:
             logger.error(f"Error checking identity of discernibles: {e!s}")
             raise

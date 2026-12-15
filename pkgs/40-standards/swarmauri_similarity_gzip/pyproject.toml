@@ -105,3 +105,6 @@ dev = [
     "ruff>=0.9.9",
     "readme-standards==0.1.6; python_version >= \"3.11\"",
 ]
+
+[tool.poetry]
+include = [{path = "swarmauri_similarity_gzip/proofs", format = ["sdist", "wheel"]}]
