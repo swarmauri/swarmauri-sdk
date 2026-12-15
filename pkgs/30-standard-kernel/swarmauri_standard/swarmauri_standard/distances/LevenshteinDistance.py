@@ -90,6 +90,8 @@ class LevenshteinDistance(DistanceBase):
     def similarity(self, vector_a: Vector, vector_b: Vector) -> float:
         string_a = "".join([chr(round(value)) for value in vector_a.value])
         string_b = "".join([chr(round(value)) for value in vector_b.value])
+        if not string_a and not string_b:
+            return 1.0
         return 1 - self.levenshtein(string_a, string_b) / max(
             len(vector_a), len(vector_b)
         )

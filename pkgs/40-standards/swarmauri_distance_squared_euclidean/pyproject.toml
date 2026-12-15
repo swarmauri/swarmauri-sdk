@@ -112,3 +112,6 @@ dev = [
     "pytest-benchmark>=4.0.0",
     "readme-standards==0.1.6; python_version >= \"3.11\"",
 ]
+
+[tool.poetry]
+include = [{path = "swarmauri_distance_squared_euclidean/proofs", format = ["sdist", "wheel"]}]

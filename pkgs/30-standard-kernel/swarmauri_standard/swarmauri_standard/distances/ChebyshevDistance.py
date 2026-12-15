@@ -36,10 +36,12 @@ class ChebyshevDistance(DistanceBase):
             float: The computed Chebyshev distance between vector_a and
             vector_b.
         """
-        max_distance = 0
-        for a, b in zip(vector_a.value, vector_b.value):
-            max_distance = max(max_distance, abs(a - b))
-        return max_distance
+        if len(vector_a.value) != len(vector_b.value):
+            raise ValueError("Expected equal dimensions")
+        return max(
+            (abs(x - y) for x, y in zip(vector_a.value, vector_b.value)),
+            default=0.0,
+        )
 
     def similarity(self, vector_a: Vector, vector_b: Vector) -> float:
         """

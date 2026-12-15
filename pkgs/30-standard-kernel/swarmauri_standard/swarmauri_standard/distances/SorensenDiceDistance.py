@@ -37,24 +37,10 @@ class SorensenDiceDistance(DistanceBase):
             vector_b.
         """
         # Convert vectors to binary sets
-        set_a = {i for i, val in enumerate(vector_a) if val}
-        set_b = {i for i, val in enumerate(vector_b) if val}
-
-        # Calculate the intersection size
-        intersection_size = len(set_a.intersection(set_b))
-
-        # Sorensen-Dice Index calculation
-        try:
-            sorensen_dice_index = (2 * intersection_size) / (
-                len(set_a) + len(set_b)
-            )
-        except ZeroDivisionError:
-            sorensen_dice_index = 0.0
-
-        # Distance is inverse of similarity for Sörensen-Dice
-        distance = 1 - sorensen_dice_index
-
-        return distance
+        left = {i for i, x in enumerate(vector_a.value) if x}
+        right = {i for i, x in enumerate(vector_b.value) if x}
+        mass = len(left) + len(right)
+        return 1 - 2 * len(left & right) / mass if mass else 0.0
 
     def distances(
         self, vector_a: Vector, vectors_b: List[Vector]

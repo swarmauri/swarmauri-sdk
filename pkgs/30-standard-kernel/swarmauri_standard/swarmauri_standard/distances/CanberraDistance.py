@@ -44,13 +44,15 @@ class CanberraDistance(DistanceBase):
             raise ValueError("Vectors must have the same dimensionality.")
 
         # Computing Canberra distance
-        distance = np.sum(
-            np.abs(data_a - data_b) / (np.abs(data_a) + np.abs(data_b))
+        denominator = np.abs(data_a) + np.abs(data_b)
+        return float(
+            np.divide(
+                np.abs(data_a - data_b),
+                denominator,
+                where=denominator != 0,
+                out=np.zeros_like(denominator, dtype=float),
+            ).sum()
         )
-        # Handling the case where both vectors have a zero value for the same
-        # dimension
-        distance = np.nan_to_num(distance)
-        return distance
 
     def similarity(self, vector_a: Vector, vector_b: Vector) -> float:
         """

@@ -44,10 +44,8 @@ class JaccardIndexDistance(DistanceBase):
         intersection = len(set_a.intersection(set_b))
         union = len(set_a.union(set_b))
 
-        # In the special case where the union is zero, return 1.0 which implies
-        # complete dissimilarity.
         if union == 0:
-            return 1.0
+            return 0.0
 
         # Compute Jaccard similarity and then return the distance as 1 -
         # similarity.

@@ -29,12 +29,12 @@ class ChiSquaredDistance(DistanceBase):
         if len(vector_a.value) != len(vector_b.value):
             raise ValueError("Vectors must have the same dimensionality.")
 
-        chi_squared_distance = 0
-        for a, b in zip(vector_a.value, vector_b.value):
-            if (a + b) != 0:
-                chi_squared_distance += (a - b) ** 2 / (a + b)
+        from math import isfinite
 
-        return 0.5 * chi_squared_distance
+        pairs = list(zip(vector_a.value, vector_b.value))
+        if any(not isfinite(x) or x < 0 for pair in pairs for x in pair):
+            raise ValueError("Expected finite nonnegative coordinates")
+        return 0.5 * sum((x - y) ** 2 / (x + y) for x, y in pairs if x + y)
 
     def similarity(self, vector_a: Vector, vector_b: Vector) -> float:
         """
