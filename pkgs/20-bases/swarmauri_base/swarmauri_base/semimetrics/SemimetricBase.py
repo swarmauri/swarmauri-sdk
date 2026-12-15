@@ -7,7 +7,7 @@ from swarmauri_core.axioms import ISemimetric
 
 @ComponentBase.register_model()
 class SemimetricBase(PairwiseOperations, ISemimetric, ComponentBase):
-    """Symmetric dissimilarity separating points without a triangle requirement."""
+    """Symmetric and separating, with no triangle requirement."""
 
     resource: str | None = ResourceTypes.SEMIMETRIC.value
     type: Literal["SemimetricBase"] = "SemimetricBase"

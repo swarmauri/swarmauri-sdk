@@ -71,7 +71,9 @@ class InterfaceRegistry:
         ),
         "swarmauri.decorators": None,
         # Deprecated compatibility namespace scheduled for removal in v0.12.0.
-        "swarmauri.quasimetrics": "swarmauri_base.quasimetrics.QuasimetricBase",
+        "swarmauri.quasimetrics": (
+            "swarmauri_base.quasimetrics.QuasimetricBase"
+        ),
         "swarmauri.documents": "swarmauri_base.documents.DocumentBase",
         "swarmauri.embeddings": "swarmauri_base.embeddings.EmbeddingBase",
         "swarmauri.exceptions": None,
