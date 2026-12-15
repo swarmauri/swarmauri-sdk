@@ -1,4 +1,5 @@
 import logging
+from swarmauri_base.measurements.pairwise import probability_affinity
 from typing import Any, List, Literal, Sequence
 
 import numpy as np
@@ -113,7 +114,7 @@ class HellingerAffinitySimilarity(SimilarityBase):
 
             # Calculate Hellinger Affinity: sum of square roots of products
             # H(P, Q) = ∑(√(p_i * q_i))
-            affinity = np.sum(np.sqrt(x_arr * y_arr))
+            affinity = probability_affinity(x_arr, y_arr)
 
             return float(affinity)
         except Exception as e:

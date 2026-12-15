@@ -71,7 +71,11 @@ class TanimotoSimilarity(SimilarityBase):
                     f"{x_array.shape} != {y_array.shape}"
                 )
 
-            # Check for zero vectors
+            if (
+                not np.isfinite(x_array).all()
+                or not np.isfinite(y_array).all()
+            ):
+                raise ValueError("Expected finite vectors")
             if np.all(x_array == 0) or np.all(y_array == 0):
                 raise ValueError(
                     "Tanimoto similarity is not defined for zero vectors"
@@ -96,7 +100,7 @@ class TanimotoSimilarity(SimilarityBase):
         Returns
         -------
         float
-            Tanimoto similarity score between x and y, in range [0,1]
+            Score in [-1/3, 1], or [0, 1] on nonnegative inputs
 
         Raises
         ------
@@ -108,6 +112,8 @@ class TanimotoSimilarity(SimilarityBase):
         try:
             x_array, y_array = self._validate_input(x, y)
 
+            scale = max(np.abs(x_array).max(), np.abs(y_array).max())
+            x_array, y_array = x_array / scale, y_array / scale
             dot_product = np.dot(x_array, y_array)
 
             # Calculate sum of squares
@@ -168,43 +174,10 @@ class TanimotoSimilarity(SimilarityBase):
                     "Tanimoto similarity is not defined for zero vectors"
                 )
 
-            # Precompute sum of squares for reference vector
-            sum_squares_x = np.sum(x_array**2)
-
             results = []
             for y in ys:
                 try:
-                    y_array = np.array(y, dtype=float)
-
-                    # Check dimensions
-                    if x_array.shape != y_array.shape:
-                        raise ValueError(
-                            f"Input vectors must have the same dimensions: "
-                            f"{x_array.shape} != {y_array.shape}"
-                        )
-
-                    # Check for zero vector
-                    if np.all(y_array == 0):
-                        raise ValueError(
-                            "Tanimoto similarity is not defined for zero "
-                            "vectors"
-                        )
-
-                    # Calculate dot product
-                    dot_product = np.dot(x_array, y_array)
-
-                    # Calculate sum of squares for y
-                    sum_squares_y = np.sum(y_array**2)
-
-                    # Calculate Tanimoto coefficient
-                    denominator = sum_squares_x + sum_squares_y - dot_product
-
-                    # Avoid division by zero
-                    if denominator == 0:
-                        results.append(0.0)
-                    else:
-                        results.append(float(dot_product / denominator))
-
+                    results.append(self.similarity(x, y))
                 except Exception as e:
                     logger.warning(
                         f"Error calculating individual similarity: {e!s}"
@@ -234,7 +207,7 @@ class TanimotoSimilarity(SimilarityBase):
         Returns
         -------
         float
-            Tanimoto dissimilarity score between x and y, in range [0,1]
+            Complement in [0, 4/3], or [0, 1] on nonnegative inputs
 
         Raises
         ------
@@ -254,12 +227,12 @@ class TanimotoSimilarity(SimilarityBase):
         """
         Check if the Tanimoto similarity measure is bounded.
 
-        Tanimoto similarity is bounded in the range [0,1].
+        Signed vectors give scores in [-1/3, 1].
 
         Returns
         -------
         bool
-            True, as Tanimoto similarity is bounded in [0,1]
+            True for the declared domain of finite nonzero vectors
         """
         return True
 

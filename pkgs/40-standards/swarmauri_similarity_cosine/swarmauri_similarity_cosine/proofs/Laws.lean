@@ -29,4 +29,15 @@ theorem dissimilarity_U_symmetry : 1 - s x y = 1 - s y x := by rw [similarity_C_
 #print axioms dissimilarity_U_nonnegative
 #print axioms dissimilarity_U_zero_diagonal
 #print axioms dissimilarity_U_symmetry
+
+-- Unit vectors (1,0), (3/5,4/5), (0,1) in the Euclidean plane.
+theorem triangle_counterexample :
+    let dot := fun (a b : ℝ × ℝ) => a.1*b.1 + a.2*b.2
+    let a : ℝ × ℝ := (1,0)
+    let b : ℝ × ℝ := (3/5,4/5)
+    let c : ℝ × ℝ := (0,1)
+    dot a a = 1 ∧ dot b b = 1 ∧ dot c c = 1 ∧
+      1-dot a c > (1-dot a b) + (1-dot b c) := by norm_num
+
+#print axioms triangle_counterexample
 end swarmauri_similarity_cosine

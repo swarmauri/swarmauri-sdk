@@ -67,30 +67,9 @@ class CosineSimilarity(SimilarityBase):
                     f"{y_array.shape}"
                 )
 
-            # Calculate vector norms
-            x_norm = np.linalg.norm(x_array)
-            y_norm = np.linalg.norm(y_array)
+            from swarmauri_base.measurements.pairwise import cosine
 
-            # Check for zero vectors
-            if x_norm < 1e-10 or y_norm < 1e-10:
-                raise ValueError(
-                    "Cosine similarity is undefined for zero vectors"
-                )
-
-            # Calculate dot product
-            dot_product = np.dot(x_array, y_array)
-
-            # Calculate cosine similarity
-            cosine_sim = dot_product / (x_norm * y_norm)
-
-            # Handle potential numerical errors that might push the value
-            # outside [-1, 1]
-            if cosine_sim > 1.0:
-                cosine_sim = 1.0
-            elif cosine_sim < -1.0:
-                cosine_sim = -1.0
-
-            return float(cosine_sim)
+            return cosine(x_array, y_array)
 
         except Exception as e:
             logger.error(f"Error calculating cosine similarity: {e!s}")
@@ -122,52 +101,7 @@ class CosineSimilarity(SimilarityBase):
         TypeError
             If any input types are not numeric arrays or lists
         """
-        try:
-            # Convert reference vector to numpy array
-            x_array = np.array(x, dtype=float)
-            x_norm = np.linalg.norm(x_array)
-
-            if x_norm < 1e-10:
-                raise ValueError(
-                    "Cosine similarity is undefined for zero vectors"
-                )
-
-            results = []
-            for y in ys:
-                y_array = np.array(y, dtype=float)
-
-                # Check for compatible dimensions
-                if x_array.shape != y_array.shape:
-                    raise ValueError(
-                        f"Incompatible dimensions: {x_array.shape} vs "
-                        f"{y_array.shape}"
-                    )
-
-                y_norm = np.linalg.norm(y_array)
-
-                if y_norm < 1e-10:
-                    raise ValueError(
-                        "Cosine similarity is undefined for zero vectors"
-                    )
-
-                dot_product = np.dot(x_array, y_array)
-                cosine_sim = dot_product / (x_norm * y_norm)
-
-                # Handle potential numerical errors
-                if cosine_sim > 1.0:
-                    cosine_sim = 1.0
-                elif cosine_sim < -1.0:
-                    cosine_sim = -1.0
-
-                results.append(float(cosine_sim))
-
-            return results
-
-        except Exception as e:
-            logger.error(
-                f"Error calculating multiple cosine similarities: {e!s}"
-            )
-            raise
+        return [self.similarity(x, y) for y in ys]
 
     def dissimilarity(self, x: ComparableType, y: ComparableType) -> float:
         """

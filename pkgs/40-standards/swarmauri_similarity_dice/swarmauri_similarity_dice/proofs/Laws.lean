@@ -39,4 +39,14 @@ theorem coordinate_identity (a b : ℝ) :
 #print axioms similarity_S_unit_separation
 #print axioms similarity_S_symmetry
 #print axioms coordinate_identity
+
+-- Explicit two-bin witness for the complement on indicator vectors.
+theorem triangle_counterexample :
+    let cost := fun (a b : ℝ × ℝ) => 1 - (2 * min a.1 b.1 + 2 * min a.2 b.2) / (a.1 + a.2 + b.1 + b.2)
+    let a : ℝ × ℝ := (1,0)
+    let b : ℝ × ℝ := (1,1)
+    let c : ℝ × ℝ := (0,1)
+    cost a c > cost a b + cost b c := by norm_num [min_def]
+
+#print axioms triangle_counterexample
 end swarmauri_similarity_dice

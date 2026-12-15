@@ -28,4 +28,14 @@ theorem dissimilarity_U_symmetry : 1 - s x y = 1 - s y x := by rw [similarity_B_
 #print axioms dissimilarity_U_nonnegative
 #print axioms dissimilarity_U_zero_diagonal
 #print axioms dissimilarity_U_symmetry
+
+-- Explicit two-bin witness for the complement on indicator vectors.
+theorem triangle_counterexample :
+    let cost := fun (a b : ℝ × ℝ) => 1 - (min a.1 b.1 + min a.2 b.2) / (min (a.1+a.2) (b.1+b.2))
+    let a : ℝ × ℝ := (1,0)
+    let b : ℝ × ℝ := (1,1)
+    let c : ℝ × ℝ := (0,1)
+    cost a c > cost a b + cost b c := by norm_num [min_def]
+
+#print axioms triangle_counterexample
 end swarmauri_similarity_overlapcoefficient

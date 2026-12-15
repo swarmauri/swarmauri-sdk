@@ -49,4 +49,16 @@ theorem dissimilarity_D_separation (h : 1 - s x y = 0) : x = y :=
 #print axioms dissimilarity_D_zero_diagonal
 #print axioms dissimilarity_D_symmetry
 #print axioms dissimilarity_D_separation
+
+-- The signed API has a different bound from the nonnegative cone.
+theorem signed_bounds (a b : V) (ha : a ≠ 0) :
+    let v := ⟪a,b⟫ / (‖a‖^2 + ‖b‖^2 - ⟪a,b⟫);
+    -(1/3 : ℝ) ≤ v ∧ v ≤ 1 := by
+  have pd : 0 < ‖a‖^2 + ‖b‖^2 - ⟪a,b⟫ := by
+    nlinarith [norm_sub_sq_real a b, sq_nonneg ‖a-b‖, sq_pos_of_pos (norm_pos_iff.mpr ha),sq_nonneg ‖b‖]
+  refine ⟨(le_div_iff₀ pd).mpr ?_, (div_le_one pd).mpr ?_⟩
+  · nlinarith [norm_add_sq_real a b,sq_nonneg ‖a+b‖]
+  · nlinarith [norm_sub_sq_real a b,sq_nonneg ‖a-b‖]
+
+#print axioms signed_bounds
 end swarmauri_similarity_tanimoto

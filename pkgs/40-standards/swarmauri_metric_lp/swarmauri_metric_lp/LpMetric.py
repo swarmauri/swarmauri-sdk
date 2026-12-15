@@ -137,9 +137,9 @@ class LpMetric(MetricBase):
                 )
 
             # Calculate Lp distance: (sum(|x_i - y_i|^p))^(1/p)
-            distance_value = np.sum(np.abs(x_array - y_array) ** self.p) ** (
-                1 / self.p
-            )
+            from swarmauri_base.measurements.pairwise import lp
+
+            distance_value = lp(x_array.ravel(), y_array.ravel(), self.p)
 
             logger.debug(
                 f"Calculated Lp distance with p={self.p}: {distance_value}"
