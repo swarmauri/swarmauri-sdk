@@ -46,7 +46,7 @@ jobs:
         run: python -m pip install index.toml-contracts==0.3.0 packaging pytest
 
       - name: Validate index.toml
-        run: python -m pytest -q scripts/tests/test_index_toml.py
+        run: python -m pytest -q scripts/tests/test_index_toml.py scripts/tests/test_pypi_environment.py
 
       - name: Validate Python version declarations
         run: python scripts/verify_python_support.py
@@ -78,7 +78,11 @@ jobs:
 
           with open("index.toml", "rb") as index_file:
               index = tomllib.load(index_file)
-          package_roots = {Path(entry["path"]) for entry in index["packages"]}
+          from scripts.pypi_environment import ARCHIVED
+          package_roots = {
+              Path(entry["path"]) for entry in index["packages"]
+              if entry["layer"] not in ARCHIVED
+          }
           selected = set()
           for file in Path("changed_files.bin").read_bytes().split(b"\0"):
               if not file:
