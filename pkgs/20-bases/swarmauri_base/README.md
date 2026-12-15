@@ -6,7 +6,7 @@
 <p align="center">Reusable Swarmauri base classes, mixins, and dynamic Pydantic component models for composable intelligence infrastructure.</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_base/"><img alt="pypi: swarmauri_base" src="https://img.shields.io/pypi/v/swarmauri_base?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/pyproject.toml"><img alt="Source version: 0.11.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.1&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/pyproject.toml"><img alt="Source version: 0.11.4" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.4&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/pyproject.toml"><img alt="Layer: base" src="https://img.shields.io/static/v1?label=Layer&amp;message=base&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
@@ -45,6 +45,13 @@ Use `swarmauri_base` when implementing a Swarmauri component that needs serializ
 
 ### Features
 
+- Use `guard=...` or `guardrails=[...]` on agents, models, tools and providers. GuardrailMixin runs checks on agent exec and batch methods, model prediction, batching and streaming, tool calls and provider prepare_connection. Live policies are excluded from serialization. Reattach them when loading resources.
+- Use `output_guardrails` to check results. Streaming checks accumulated text or individual structured chunks. Earlier chunks may already be visible. Pass trusted counts via `guardrail_metadata` to guarded agent and model calls.
+- Configure `ToolExecutionPolicy(guard=policy)` to check `tool.execute` after approval. A denial returns a denied result. Policy errors return a failed result. Both prevent invocation. The actual tool name overrides context metadata.
+- Direct enforcement raises `GuardrailDenied` on rejection. Cost evaluation remains advisory. Reserve and settle charges separately.
+
+- GuardrailBase provides a common resource identity for execution policies.
+- PromptSamplerBase validates requests and manages the stored prompt collection.
 - `ComponentBase` for Pydantic-backed Swarmauri components with `type`, `resource`, `name`, and `version` fields.
 - `DynamicBase` and `SubclassUnion` for discriminated-union deserialization from concrete `type` values.
 - JSON, YAML, and TOML serialization through Pydantic plus Swarmauri mixins.
@@ -206,6 +213,46 @@ and headers while ASGI sends the body incrementally. Return the response from
 `dispatch` to send it. Middleware that needs the complete body can use the
 default `await call_next(request)`. Middleware can also return its own ASGI
 response, including `Response` or `JSONResponse` from the same module.
+
+**Require multiple capabilities**
+
+Use `SubclassIntersection[Model, Vision]` for a field that accepts registered
+implementations of both classes. Mark a capability with
+`@register_model(mixin=True)` to keep it out of the subtype namespaces.
+
+```python
+from swarmauri_base import SubclassIntersection, register_model, register_type
+from swarmauri_base.DynamicBase import DynamicBase
+
+
+@register_model()
+class Model(DynamicBase):
+    pass
+
+
+@register_model(mixin=True)
+class Vision:
+    pass
+
+
+@register_model()
+class Request(DynamicBase):
+    model: SubclassIntersection[Model, Vision]
+
+
+@register_type()
+class Camera(Model, Vision):
+    pass
+
+
+request = Request.model_validate({"model": {"type": "Camera"}})
+assert isinstance(request.model, Camera)
+```
+
+Registration rebuilds registered consumers such as `Request`. Until a match
+exists, validation rejects every value. Registering a type without an explicit
+resource includes its direct bases and registered ancestors, skipping mixins.
+An explicit resource list limits which namespaces receive the type.
 
 ### Configuration
 
@@ -432,7 +479,7 @@ Changes to `swarmauri_base` follow the maintainer review process of [swarmauri/s
 
 ### Lifecycle and Migration
 
-The `swarmauri_base` source version is `0.11.0`.
+The `swarmauri_base` source version is `0.11.4`.
 
 ---
 

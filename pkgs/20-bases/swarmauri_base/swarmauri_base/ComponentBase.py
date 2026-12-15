@@ -16,6 +16,7 @@ from swarmauri_base.DynamicBase import DynamicBase
 # Export Subclass Union for Legacy Support
 ###########################################
 from swarmauri_base.DynamicBase import (
+    SubclassIntersection as SubclassIntersection,
     SubclassUnion as SubclassUnion,  # noqa: PLC0414
 )
 from swarmauri_base.LoggerMixin import LoggerMixin
@@ -30,7 +31,7 @@ from swarmauri_base.YamlMixin import YamlMixin
 T = TypeVar("T", bound="ComponentBase")
 
 
-@DynamicBase.register_type()
+@DynamicBase.register_model()
 class ComponentBase(
     LoggerMixin, YamlMixin, TomlMixin, ServiceMixin, DynamicBase
 ):
@@ -72,6 +73,7 @@ class ResourceTypes(Enum):
     GEO_STORE = "GeoStore"
     IMAGE_STORE = "ImageStore"
     AGENT_FACTORY = "AgentFactory"
+    GUARD = "Guard"
     MODEL = "Model"
     MODEL_PROVIDER = "ModelProvider"
     LIVE_MODEL = "LiveModel"
@@ -91,7 +93,9 @@ class ResourceTypes(Enum):
     MESSAGE = "Message"
     MEASUREMENT = "Measurement"
     PARSER = "Parser"
+    GUARDRAIL = "Guardrail"
     PROMPT = "Prompt"
+    PROMPT_SAMPLER = "PromptSampler"
     STATE = "State"
     CHAINSTEP = "ChainStep"
     SCHEMA_CONVERTER = "SchemaConverter"
