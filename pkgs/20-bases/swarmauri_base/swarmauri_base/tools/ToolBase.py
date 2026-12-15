@@ -7,11 +7,12 @@ from pydantic import Field
 from swarmauri_core.tools.ITool import ITool
 
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
+from swarmauri_base.guardrails.GuardrailMixin import GuardrailMixin
 from swarmauri_base.tools.ParameterBase import ParameterBase
 
 
 @ComponentBase.register_model()
-class ToolBase(ITool, ComponentBase):
+class ToolBase(GuardrailMixin, ITool, ComponentBase):
     """
     File: ToolBase.py
     Class: ToolBase
@@ -23,6 +24,7 @@ class ToolBase(ITool, ComponentBase):
     name: str
     description: str | None = None
     parameters: list[ParameterBase] = Field(default_factory=list)
+    _guard_operations = {"__call__": "tool.execute"}
     resource: str | None = Field(default=ResourceTypes.TOOL.value)
     type: Literal["ToolBase"] = "ToolBase"
 

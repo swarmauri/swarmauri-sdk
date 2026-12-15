@@ -1,0 +1,8 @@
+from swarmauri_core.guardrails import GuardrailContext
+from swarmauri_guardrail_token import TokenGuardrail
+
+policy = TokenGuardrail(max_tokens=10)
+context = GuardrailContext(
+    "tool.execute", metadata={"input_tokens": 6, "output_tokens": 4}
+)
+assert policy.evaluate(context).allowed
