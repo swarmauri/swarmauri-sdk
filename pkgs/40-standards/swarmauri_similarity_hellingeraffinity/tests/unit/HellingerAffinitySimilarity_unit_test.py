@@ -106,7 +106,7 @@ class TestSimilarity:
             (
                 np.array([0.3, 0.7]),
                 np.array([0.7, 0.3]),
-                0.86,
+                2 * (0.21**0.5),
             ),  # Partially different (approx value)
         ],
     )

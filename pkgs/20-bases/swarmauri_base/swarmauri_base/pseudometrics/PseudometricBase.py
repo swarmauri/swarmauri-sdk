@@ -252,3 +252,7 @@ class PseudometricBase(IPseudometric, ComponentBase):
             "The check_weak_identity method must be implemented by "
             "derived classes"
         )
+
+    def evaluate(self, left, right) -> float:
+        """Evaluate one pair with the primary operation."""
+        return self.distance(left, right)

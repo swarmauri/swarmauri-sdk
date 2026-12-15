@@ -25,6 +25,7 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 SobolevMetric = "swarmauri_metric_sobolev:SobolevMetric"
 
 [tool.uv.sources]
+swarmauri_tests_lean_proof = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_norm_sobolev = { workspace = true }
@@ -85,6 +86,7 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "swarmauri_tests_lean_proof",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "pytest-timeout>=2.3.1",
@@ -97,3 +99,6 @@ dev = [
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 markers = ["unit: isolated tests", "i9n: integration tests", "r8n: regression tests", "perf: performance tests"]
+
+[tool.poetry]
+include = [{path = "swarmauri_metric_sobolev/proofs", format = ["sdist", "wheel"]}]

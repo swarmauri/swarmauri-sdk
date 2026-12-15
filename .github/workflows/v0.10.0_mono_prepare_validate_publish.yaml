@@ -43,20 +43,20 @@ jobs:
       - name: Chunk workspace members
         id: chunk-members
         run: |
-          cd pkgs
           python - <<'PY'
           import json
           import os
           import toml
+          from scripts.pypi_environment import routine_release
 
-          with open("pyproject.toml", "r") as f:
+          with open("pkgs/pyproject.toml", "r") as f:
               config = toml.load(f)
 
           members = config.get("tool", {}).get("uv", {}).get("workspace", {}).get("members", [])
           if not isinstance(members, list):
               raise RuntimeError("The 'members' entry is not a list.")
 
-          members = list(dict.fromkeys(members))
+          members = [m for m in dict.fromkeys(members) if routine_release(m)]
           first_batch = [
               member
               for member in members

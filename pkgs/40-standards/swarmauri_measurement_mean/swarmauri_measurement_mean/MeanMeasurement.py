@@ -56,3 +56,8 @@ class MeanMeasurement(
         self.update(mean)
         # Return the calculated mean
         return mean
+
+    def evaluate(self, value):
+        """Calculate a batch mean without mutating accumulated observations."""
+        values = list(value)
+        return sum(values) / len(values) if values else None

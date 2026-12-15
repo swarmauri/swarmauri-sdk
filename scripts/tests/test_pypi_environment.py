@@ -12,6 +12,34 @@ policy = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(policy)
 
 
+@pytest.mark.parametrize("layer", sorted(policy.ARCHIVED | {policy.PENDING}))
+def test_retired_packages_never_enter_batches(tmp_path, monkeypatch, layer):
+    monkeypatch.chdir(tmp_path)
+    member = f"{layer}/example"
+    manifest = Path("pkgs") / member / "pyproject.toml"
+    manifest.parent.mkdir(parents=True)
+    manifest.write_text('[project]\nname = "example"\n')
+    assert policy.routine_release("40-standards/example")
+    assert not policy.routine_release(member)
+    with pytest.raises(ValueError):
+        policy.package_name(member, batch=True)
+    with pytest.raises(ValueError):
+        policy.package_name(member)
+    with manifest.open("a") as stream:
+        stream.write('classifiers = ["Development Status :: 7 - Inactive"]\n')
+    if layer in policy.ARCHIVED:
+        with pytest.raises(ValueError):
+            policy.package_name(member)
+    else:
+        assert policy.package_name(member) == "example"
+        monkeypatch.setenv("MEMBER", member)
+        monkeypatch.setenv("PROJECT_SCOPED", "false")
+        monkeypatch.setenv("PUBLISH_MODE", "auto")
+        monkeypatch.setattr(policy, "is_new", lambda name: True)
+        with pytest.raises(ValueError, match="existing PyPI project"):
+            policy.main()
+
+
 def test_scoped_target():
     assert policy.target_for("Foo._-Bar", True, "trusted") == "pypi-foo-bar"
     assert policy.target_for("Foo", False, "auto") == policy.SHARED

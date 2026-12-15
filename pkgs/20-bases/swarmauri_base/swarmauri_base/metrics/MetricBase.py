@@ -218,3 +218,7 @@ class MetricBase(IMetric, ComponentBase):
             "The check_triangle_inequality method must be implemented by "
             "child classes"
         )
+
+    def evaluate(self, left, right) -> float:
+        """Evaluate one pair with the primary operation."""
+        return self.distance(left, right)

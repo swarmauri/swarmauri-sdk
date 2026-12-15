@@ -67,14 +67,13 @@ def test_initialization():
 @pytest.mark.unit
 def test_invalid_p_values():
     """Test that invalid p values raise ValueError."""
-    with pytest.raises(ValueError):
-        GeneralLpNorm(p=1)  # p must be > 1
+    assert GeneralLpNorm(p=1).p == 1
 
     with pytest.raises(ValueError):
-        GeneralLpNorm(p=0)  # p must be > 1
+        GeneralLpNorm(p=0)  # p must be >= 1
 
     with pytest.raises(ValueError):
-        GeneralLpNorm(p=-2)  # p must be > 1
+        GeneralLpNorm(p=-2)  # p must be >= 1
 
 
 @pytest.mark.unit
@@ -232,9 +231,9 @@ def test_valid_p_values_are_accepted(p):
 @pytest.mark.parametrize(
     "p,message",
     [
-        (1, "greater than 1"),
-        (1.0, "greater than 1"),
-        (float("-inf"), "greater than 1"),
+        (0, "at least 1"),
+        (0.5, "at least 1"),
+        (float("-inf"), "at least 1"),
         (float("inf"), "must be finite"),
         (float("nan"), "must be finite"),
     ],

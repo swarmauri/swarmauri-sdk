@@ -1,0 +1,64 @@
+project = "swarmauri-distance-chebyshev"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "nonnegative"
+Domain = "Fixed dimension real vectors"
+ProposedTheorem = "swarmauri_distance_chebyshev.distance_M_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "zero_diagonal"
+Domain = "Fixed dimension real vectors"
+ProposedTheorem = "swarmauri_distance_chebyshev.distance_M_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "separation"
+Domain = "Fixed dimension real vectors"
+ProposedTheorem = "swarmauri_distance_chebyshev.distance_M_separation"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "symmetry"
+Domain = "Fixed dimension real vectors"
+ProposedTheorem = "swarmauri_distance_chebyshev.distance_M_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "triangle"
+Domain = "Fixed dimension real vectors"
+ProposedTheorem = "swarmauri_distance_chebyshev.distance_M_triangle"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "unit_range"
+Domain = "Fixed dimension real vectors"
+ProposedTheorem = "swarmauri_distance_chebyshev.similarity_S_unit_range"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "unit_diagonal"
+Domain = "Fixed dimension real vectors"
+ProposedTheorem = "swarmauri_distance_chebyshev.similarity_S_unit_diagonal"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "unit_separation"
+Domain = "Fixed dimension real vectors"
+ProposedTheorem = "swarmauri_distance_chebyshev.similarity_S_unit_separation"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "symmetry"
+Domain = "Fixed dimension real vectors"
+ProposedTheorem = "swarmauri_distance_chebyshev.similarity_S_symmetry"

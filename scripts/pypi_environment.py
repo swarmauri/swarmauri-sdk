@@ -14,7 +14,16 @@ SHARED = "pypi-trusted-publishing"
 ARCHIVED = {"990_deprecated_unpublished", "999_deprecated_dead"}
 
 
-def package_name(member: str) -> str:
+ARCHIVED = {"990_deprecated_unpublished", "999_deprecated_dead"}
+PENDING = "997_deprecated_pending_migration"
+
+
+def routine_release(member: str) -> bool:
+    layer = member.split("/", 1)[0]
+    return layer not in ARCHIVED and layer != PENDING
+
+
+def package_name(member: str, *, batch: bool = False) -> str:
     if not re.fullmatch(
         r"[A-Za-z0-9_-][A-Za-z0-9_.-]*(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)+", member
     ):
@@ -23,8 +32,16 @@ def package_name(member: str) -> str:
     manifest = root / member / "pyproject.toml"
     if not manifest.resolve().is_relative_to(root):
         raise ValueError("Package manifest must stay under pkgs")
+    layer = manifest.resolve().relative_to(root).parts[0]
+    if layer in ARCHIVED or (batch and layer == PENDING):
+        raise ValueError(f"Cannot publish {member} through this release path")
     with manifest.open("rb") as stream:
-        name = tomllib.load(stream)["project"]["name"]
+        project = tomllib.load(stream)["project"]
+    if layer == PENDING and "Development Status :: 7 - Inactive" not in project.get(
+        "classifiers", []
+    ):
+        raise ValueError("Migration releases must mark the distribution inactive")
+    name = project["name"]
     if not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?", name):
         raise ValueError("Invalid distribution name")
     return name
@@ -84,6 +101,8 @@ def main() -> None:
         name, os.environ["PROJECT_SCOPED"] == "true", os.environ["PUBLISH_MODE"]
     )
     new_package = is_new(name)
+    if new_package and os.environ["MEMBER"].split("/", 1)[0] == PENDING:
+        raise ValueError("A migration release requires an existing PyPI project")
     gate = needs_gate(target, new_package)
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
         print(f"package_name={name}", file=output)

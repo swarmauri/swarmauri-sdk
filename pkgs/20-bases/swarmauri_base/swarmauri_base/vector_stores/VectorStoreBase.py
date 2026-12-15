@@ -23,17 +23,12 @@ class VectorStoreBase(IVectorStore, ComponentBase):
 
     documents: list[IDocument] = []
     _embedder = PrivateAttr()
-    _comparator = PrivateAttr(default=None)
     resource: str | None = Field(default=ResourceTypes.VECTOR_STORE.value)
     type: Literal["VectorStoreBase"] = "VectorStoreBase"
 
     @property
     def embedder(self):
         return self._embedder
-
-    @property
-    def comparator(self):
-        return self._comparator
 
     @abstractmethod
     def add_document(self, document: IDocument) -> None:

@@ -101,7 +101,7 @@ class LpPseudometric(PseudometricBase):
         super().__init__()
 
         # Validate p parameter
-        if p < 1:
+        if math.isnan(p) or p < 1:
             raise ValueError(f"Parameter p must be at least 1, got {p}")
 
         # Validate domain if provided

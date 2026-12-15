@@ -1,5 +1,6 @@
 from typing import List, Literal
 
+from pydantic import PrivateAttr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
@@ -11,9 +12,7 @@ from swarmauri_base.vector_stores.VectorStoreSaveLoadMixin import (
 
 from swarmauri_document_default import Document
 from swarmauri_embedding_local_tfidf import TfidfEmbedding
-from swarmauri_vectorstorecomparator_cosine import (
-    CosineSimilarityComparator,
-)
+from swarmauri_similarity_cosine import CosineSimilarity
 
 
 @ComponentBase.register_type(VectorStoreBase, "TfidfVectorStore")
@@ -22,10 +21,13 @@ class TfidfVectorStore(
 ):
     type: Literal["TfidfVectorStore"] = "TfidfVectorStore"
 
+    _similarity: CosineSimilarity = PrivateAttr(
+        default_factory=CosineSimilarity
+    )
+
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self._embedder = TfidfEmbedding()
-        self._comparator = CosineSimilarityComparator()
         self.documents = []
 
     def add_document(self, document: Document) -> None:
@@ -62,13 +64,14 @@ class TfidfVectorStore(
         self._embedder.fit([doc.content for doc in self.documents])
 
     def retrieve(self, query: str, top_k: int = 5) -> List[Document]:
+        if not self.documents:
+            return []
         documents = [query]
         documents.extend([doc.content for doc in self.documents])
         transform_matrix = self._embedder.fit_transform(documents)
 
-        # The inferred vector is the last vector in the transformed_matrix
-        # The rest of the matrix is what we are comparing
-        top_k_indices = self._comparator.top_k_indices(
-            transform_matrix[-1], transform_matrix[:-1], top_k
+        scores = self.similarity_scores(
+            self._similarity, transform_matrix[0], transform_matrix[1:]
         )
+        top_k_indices = self.top_k_indices(scores, top_k, descending=True)
         return [self.documents[i] for i in top_k_indices]

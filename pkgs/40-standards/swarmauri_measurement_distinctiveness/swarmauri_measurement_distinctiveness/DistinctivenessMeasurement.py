@@ -110,3 +110,6 @@ class DistinctivenessMeasurement(MeasurementBase):
             )
             for column in df.columns
         }
+
+    def evaluate(self, value):
+        return self.call(value)

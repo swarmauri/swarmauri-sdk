@@ -64,3 +64,27 @@ def test_edit_rename_and_reopen():
     assert hit.content == "b"
     assert (hit.metadata["start_line"], hit.metadata["end_line"]) == (12, 14)
     assert len(backend.docs) == 2
+
+
+def test_equal_scores_use_document_id_before_top_k(monkeypatch):
+    from types import SimpleNamespace
+
+    backend = FixtureBackend()
+    embedding = WorkspaceEmbedding(
+        content_encoder=lambda _: VectorBase(value=[1, 0]),
+        content_dimensions=2,
+        encoder_revision="fixture",
+    )
+    store = WorkspaceVectorStore(
+        backend=backend, embedding=embedding, workspace="fixture"
+    )
+    for identity in ("b", "a"):
+        backend.add_document(
+            SimpleNamespace(id=identity, embedding=embedding.infer_vector("x"))
+        )
+    monkeypatch.setattr(
+        WorkspaceVectorStore,
+        "_manifest",
+        lambda self: (None, {"path": ["b", "a"]}),
+    )
+    assert [doc.id for doc in store.search("x", top_k=1)] == ["a"]

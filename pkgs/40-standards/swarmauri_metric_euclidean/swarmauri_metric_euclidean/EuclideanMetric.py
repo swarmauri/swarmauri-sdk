@@ -1,5 +1,5 @@
 import logging
-import math
+from swarmauri_base.measurements.pairwise import lp
 from typing import List, Literal, Sequence
 
 from swarmauri_base.ComponentBase import ComponentBase
@@ -78,9 +78,7 @@ class EuclideanMetric(MetricBase):
             y_values = y.to_numpy()
 
             # Calculate Euclidean distance
-            return math.sqrt(
-                sum((x_i - y_i) ** 2 for x_i, y_i in zip(x_values, y_values))
-            )
+            return lp(x_values, y_values, 2)
 
         elif (
             isinstance(x, Sequence)
@@ -96,9 +94,7 @@ class EuclideanMetric(MetricBase):
                 )
 
             try:
-                return math.sqrt(
-                    sum((x_i - y_i) ** 2 for x_i, y_i in zip(x, y))
-                )
+                return lp(x, y, 2)
             except (TypeError, ValueError) as e:
                 logger.error(
                     f"Failed to compute Euclidean distance for sequences: {e}"
