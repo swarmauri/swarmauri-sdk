@@ -1,4 +1,5 @@
 import re
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -19,17 +20,11 @@ DISTANCE_PACKAGES = [
     "swamauri_metric_wasserstein",
 ]
 
-DISTANCE_WORKSPACE_PACKAGES = [
-    package_name
-    for package_name in DISTANCE_PACKAGES
-    if package_name != "swamauri_metric_wasserstein"
-]
+DISTANCE_WORKSPACE_PACKAGES = DISTANCE_PACKAGES
 
 
 def _member(package_name: str) -> str:
-    if package_name.startswith("swarmauri_distance_"):
-        return f"997_deprecated_pending_migration/{package_name}"
-    return f"40-standards/{package_name}"
+    return f"997_deprecated_pending_migration/{package_name}"
 
 
 def _repo_root() -> Path:
@@ -54,12 +49,9 @@ def test_distance_packages_are_marked_inactive_and_capped_to_current_release():
         pyproject = root / "pkgs" / _member(package_name) / "pyproject.toml"
         text = pyproject.read_text(encoding="utf-8")
         assert "Development Status :: 7 - Inactive" in text
-        if package_name in DISTANCE_WORKSPACE_PACKAGES:
-            assert "swarmauri_base>=0.11.3,<0.12" in text
-            assert "swarmauri_standard" not in text
-            assert "swarmauri.distances" not in text
-        else:
-            assert ">=0.11.0.dev5,<0.12" in text
+        assert "swarmauri_base>=0.11.3,<0.12" in text
+        assert "swarmauri_standard" not in text
+        assert "swarmauri.distances" not in text
 
 
 @pytest.mark.unit
@@ -95,18 +87,21 @@ def test_distance_workspace_members_have_root_sources():
 
 
 @pytest.mark.unit
-def test_wasserstein_metric_uses_metric_entry_point_namespace():
-    root = _repo_root()
-    pyproject = (
-        root
-        / "pkgs"
-        / "40-standards"
-        / "swamauri_metric_wasserstein"
-        / "pyproject.toml"
-    ).read_text(encoding="utf-8")
-
-    assert "[project.entry-points.'swarmauri.metrics']" in pyproject
-    assert "[project.entry-points.'swarmauri.distances']" not in pyproject
+def test_wasserstein_plugin_owners():
+    pkgs = _repo_root() / "pkgs"
+    legacy = pkgs / _member("swamauri_metric_wasserstein")
+    assert not tomllib.loads((legacy / "pyproject.toml").read_text("utf8"))[
+        "project"
+    ].get("entry-points")
+    for family, cls in (
+        ("metric", "WassersteinMetric"),
+        ("pseudometric", "WassersteinPseudometric"),
+    ):
+        name = f"swarmauri_{family}_wasserstein"
+        manifest = pkgs / "40-standards" / name / "pyproject.toml"
+        assert tomllib.loads(manifest.read_text("utf8"))["project"][
+            "entry-points"
+        ] == {f"swarmauri.{family}s": {cls: f"{name}:{cls}"}}
 
 
 @pytest.mark.unit

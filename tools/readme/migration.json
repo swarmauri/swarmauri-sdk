@@ -1239,7 +1239,7 @@
     },
     {
       "name": "swamauri_metric_wasserstein",
-      "manifest": "pkgs/40-standards/swamauri_metric_wasserstein/pyproject.toml",
+      "manifest": "pkgs/997_deprecated_pending_migration/swamauri_metric_wasserstein/pyproject.toml",
       "before_sha256": "1beaac73c281046f31c61bf2c4fa327e8138890fbcc1c4ecc7fb1995b24b79a9",
       "after_sha256": "ccc18dffd882a9f3b1ecb6a918b2a917c9f545d61e34d8cb04882809d56669be",
       "example_origin": "existing README Python example"

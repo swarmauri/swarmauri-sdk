@@ -1,3 +1,4 @@
+import warnings
 from .WassersteinMetric import WassersteinMetric
 
 
@@ -15,3 +16,11 @@ try:
 except PackageNotFoundError:
     # If the package is not installed (for example, during development)
     __version__ = "0.0.0"
+
+warnings.warn(
+    "swamauri_metric_wasserstein is deprecated. "
+    "Use swarmauri_pseudometric_wasserstein for samples or "
+    "swarmauri_metric_wasserstein for measures.",
+    DeprecationWarning,
+    stacklevel=2,
+)

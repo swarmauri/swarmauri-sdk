@@ -1,7 +1,7 @@
 [project]
 name = "swamauri_metric_wasserstein"
 version = "0.11.0.dev3"
-description = "Wasserstein metric plugin for Swarmauri vector comparisons."
+description = "Deprecated vector adapter. Use swarmauri_pseudometric_wasserstein for samples or swarmauri_metric_wasserstein for measures."
 license = "Apache-2.0"
 readme = "README.md"
 repository = "http://github.com/swarmauri/swarmauri-sdk"
@@ -21,9 +21,9 @@ authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
     "swarmauri_vector_default>=0.1.0,<0.2",
 
-    "swarmauri_core>=0.11.0.dev5,<0.12",
-    "swarmauri_base>=0.11.0.dev5,<0.12",
-    "swarmauri_standard>=0.11.0.dev5,<0.12",
+    "swarmauri_core>=0.11.4,<0.12",
+    "swarmauri_base>=0.11.3,<0.12",
+    "swarmauri_pseudometric_wasserstein>=0.1.0,<0.2",
 ]
 keywords = [
     'swarmauri',
@@ -35,11 +35,10 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
-swarmauri_tests_lean_proof = { workspace = true }
 swarmauri_vector_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
+swarmauri_pseudometric_wasserstein = { workspace = true }
 
 [tool.pytest.ini_options]
 norecursedirs = ["combined", "scripts"]
@@ -69,8 +68,8 @@ brand = "swarmauri"
 brand_catalog = "../../../tools/readme/brands.toml"
 repository = "https://github.com/swarmauri/swarmauri-sdk"
 ref = "master"
-package_path = "pkgs/40-standards/swamauri_metric_wasserstein"
-layer = "standards"
+package_path = "pkgs/997_deprecated_pending_migration/swamauri_metric_wasserstein"
+layer = "deprecated"
 lifecycle = "deprecated"
 license_file = "LICENSE"
 notice_file = "NOTICE"
@@ -97,11 +96,11 @@ url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-stand
 
 [tool.readme_standards.statuses.tests]
 label = "example source"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swamauri_metric_wasserstein/tests/unit/test_readme_sources.py"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/997_deprecated_pending_migration/swamauri_metric_wasserstein/tests/unit/test_readme_sources.py"
 
 [tool.readme_standards.statuses.certification]
 label = "not certified"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swamauri_metric_wasserstein/README.md#certification-status"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/997_deprecated_pending_migration/swamauri_metric_wasserstein/README.md#certification-status"
 
 [tool.readme_standards.statuses.governance]
 label = "repository policy"
@@ -110,17 +109,12 @@ url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLIC
 [tool.readme_standards.statuses.evidence]
 label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
-[project.entry-points.'swarmauri.metrics']
-WassersteinMetric = "swamauri_metric_wasserstein:WassersteinMetric"
-
-
 [build-system]
 requires = ["poetry-core>=1.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
-    "swarmauri_tests_lean_proof",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "pytest-xdist>=3.6.1",
@@ -133,6 +127,3 @@ dev = [
     "pytest-benchmark>=4.0.0",
     "readme-standards==0.1.6; python_version >= \"3.11\"",
 ]
-
-[tool.poetry]
-include = [{path = "swamauri_metric_wasserstein/proofs", format = ["sdist", "wheel"]}]

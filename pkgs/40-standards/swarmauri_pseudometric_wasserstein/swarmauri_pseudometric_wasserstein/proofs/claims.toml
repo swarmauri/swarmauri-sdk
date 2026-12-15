@@ -1,0 +1,50 @@
+project = "swarmauri-pseudometric-wasserstein"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "nonnegative"
+Domain = "nonempty raw samples"
+ProposedTheorem = "swarmauri_pseudometric_wasserstein.distance_P_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "zero_diagonal"
+Domain = "nonempty raw samples"
+ProposedTheorem = "swarmauri_pseudometric_wasserstein.distance_P_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "symmetry"
+Domain = "nonempty raw samples"
+ProposedTheorem = "swarmauri_pseudometric_wasserstein.distance_P_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "triangle"
+Domain = "nonempty raw samples"
+ProposedTheorem = "swarmauri_pseudometric_wasserstein.distance_P_triangle"
+
+[[claim]]
+Operation = "similarity"
+Contract = "B"
+Property = "unit_range"
+Domain = "raw samples via 1/(1+W1)"
+ProposedTheorem = "swarmauri_pseudometric_wasserstein.similarity_B_unit_range"
+
+[[claim]]
+Operation = "similarity"
+Contract = "B"
+Property = "unit_diagonal"
+Domain = "raw samples via 1/(1+W1)"
+ProposedTheorem = "swarmauri_pseudometric_wasserstein.similarity_B_unit_diagonal"
+
+[[claim]]
+Operation = "similarity"
+Contract = "B"
+Property = "symmetry"
+Domain = "raw samples via 1/(1+W1)"
+ProposedTheorem = "swarmauri_pseudometric_wasserstein.similarity_B_symmetry"

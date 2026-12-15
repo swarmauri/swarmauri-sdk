@@ -26,7 +26,17 @@ def test_contract_coverage(monkeypatch):
             for row in csv.DictReader(stream)
             if row["Wave"] == "5"
         }
-    originals = {r["Project"] for r in claims}
+    # The historical Wasserstein target now has two domain-specific owners.
+    for key, row in list(targets.items()):
+        if row["Project"] == "swamauri-metric-wasserstein":
+            family = "metric" if row["Contract"] == "M" else "pseudometric"
+            owner = f"swarmauri_{family}_wasserstein"
+            theorem = key.replace("swamauri_metric_wasserstein", owner)
+            del targets[key]
+            targets[theorem] = dict(
+                row, Project=owner.replace("_", "-"), ProposedTheorem=theorem
+            )
+    originals = {r["Project"] for r in targets.values()}
     new = set(replacements) - originals
     assert len(new) == 5
     for owner in new:
@@ -83,7 +93,10 @@ def test_contract_coverage(monkeypatch):
 def test_baseline_entry_points():
     snapshot = json.loads((PLAN / "baseline.json").read_text(encoding="utf8"))
     for name, row in snapshot.items():
-        retired = name.startswith("swarmauri-distance-")
+        retired = (
+            name.startswith("swarmauri-distance-")
+            or name == "swamauri-metric-wasserstein"
+        )
         path = (
             Path("pkgs/997_deprecated_pending_migration") / name.replace("-", "_")
             if retired

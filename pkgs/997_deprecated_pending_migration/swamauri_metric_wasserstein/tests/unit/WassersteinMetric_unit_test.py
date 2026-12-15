@@ -71,3 +71,19 @@ def test_distance_rejects_nan_values_in_second_vector():
         WassersteinMetric().distance(
             Vector(value=[1.0]), Vector(value=[1.0, float("nan")])
         )
+
+
+@pytest.mark.unit
+def test_legacy_vector_and_canonical_providers_coexist():
+    from swarmauri_metric_wasserstein import EmpiricalMeasure
+    from swarmauri_metric_wasserstein import WassersteinMetric as Canonical
+    from swarmauri_pseudometric_wasserstein import WassersteinPseudometric
+
+    x = Vector(value=[0.0, 2.0])
+    y = Vector(value=[2.0, 0.0, 2.0, 0.0])
+    expected = Canonical().distance(
+        EmpiricalMeasure(x.value), EmpiricalMeasure(y.value)
+    )
+    assert expected == 0.0
+    assert WassersteinMetric().distance(x, y) == expected
+    assert WassersteinPseudometric().distance(x, y) == expected

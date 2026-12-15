@@ -2,6 +2,8 @@
 
 Local branch `feature/mathematical-contracts` starts at `a688502fb`, the retirement-layer branch. The [original proposal](sdk-refactor.md), [43-package matrix](sdk-43.csv) and [301 baseline targets](sdk-claims.csv) remain historical snapshots. Use the [model evidence table](model-evidence.csv) for current theorem names, domains and test paths.
 
+The former swamauri-metric-wasserstein target now has two owners. The metric uses normalized empirical measures. The pseudometric maps raw observations to those measures and owns the derived similarity. The misspelled package remains an explicit-import adapter in layer 997. Release the metric first, then the pseudometric, then the adapter.
+
 ## Delivery by wave
 
 | Wave | Implemented | Evidence and boundaries |
@@ -12,7 +14,7 @@ Local branch `feature/mathematical-contracts` starts at `a688502fb`, the retirem
 | W3 | Eight domain-specific metrics and five pseudometrics | Separate raw and quotient claims. Noninjective maps support weaker laws. See assumptions below. |
 | W4 | Eleven similarities, corrections to Dice, Hellinger and Tanimoto, shared affinity and cosine operations | Signed Tanimoto remains supported with range −⅓ to 1. The unit-range contract applies to nonnegative inputs. Gzip symmetry requires symmetric cost. |
 | W5 | Twelve legacy paths share operations with canonical providers. Five new distributions supply the missing owners. | Legacy imports remain usable. The [adapter comparisons](../../scripts/tests/test_mathematics_compatibility.py) test outputs and serialization. |
-| W6 | Facade groups, manifests, test plugin integration, entry-point checks, distributions and isolated consumer tests | 323 model claims across 48 distributions, including 22 claims for the five new providers. No release or credential changes. |
+| W6 | Facade groups, manifests, test plugin integration, entry-point checks, distributions and isolated consumer tests | 323 model claims across 49 distributions, including 22 claims for the five new providers. No release or credential changes. |
 
 ## Compatibility and migration
 
