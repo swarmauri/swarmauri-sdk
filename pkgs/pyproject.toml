@@ -487,7 +487,9 @@ members = [
     "997_deprecated_pending_migration/swarmauri_distance_manhattan",
     "997_deprecated_pending_migration/swarmauri_distance_sorensen_dice",
     "997_deprecated_pending_migration/swarmauri_distance_squared_euclidean",
-    "40-standards/swamauri_metric_wasserstein",
+    "40-standards/swarmauri_metric_wasserstein",
+    "40-standards/swarmauri_pseudometric_wasserstein",
+    "997_deprecated_pending_migration/swamauri_metric_wasserstein",
     "40-standards/swarmauri_embedding_doc2vec",
     "40-standards/swarmauri_embedding_nmf",
     "40-standards/swarmauri_evaluator_abstractmethods",
@@ -1065,6 +1067,8 @@ swarmauri_distance_manhattan = { workspace = true }
 swarmauri_distance_minkowski = { workspace = true }
 swarmauri_distance_sorensen_dice = { workspace = true }
 swarmauri_distance_squared_euclidean = { workspace = true }
+swarmauri_metric_wasserstein = { workspace = true }
+swarmauri_pseudometric_wasserstein = { workspace = true }
 swamauri_metric_wasserstein = { workspace = true }
 swarmauri_embedding_doc2vec = { workspace = true }
 swarmauri_embedding_mlm = { workspace = true }
