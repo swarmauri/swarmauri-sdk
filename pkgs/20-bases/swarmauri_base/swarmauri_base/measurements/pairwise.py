@@ -7,7 +7,7 @@ from numbers import Integral
 
 
 def _coordinate(value):
-    # Widen fixed-width integers before subtraction (including unsigned arrays).
+    # Widen signed and unsigned integers before subtracting.
     if isinstance(value, Integral):
         return int(value)
     if not isfinite(value):
