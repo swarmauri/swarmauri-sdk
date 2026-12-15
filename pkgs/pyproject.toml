@@ -115,6 +115,11 @@ members = [
     "40-standards/swarmauri_measurement_uniqueness",
     "40-standards/swarmauri_measurement_zero",
     "40-standards/swarmauri_metric_absolutevalue",
+    "40-standards/swarmauri_semimetric_squared_euclidean",
+    "40-standards/swarmauri_semimetric_sorensen_dice",
+    "40-standards/swarmauri_semimetric_chi_squared",
+    "40-standards/swarmauri_metric_jaccard",
+    "40-standards/swarmauri_metric_canberra",
     "40-standards/swarmauri_metric_discrete",
     "40-standards/swarmauri_metric_euclidean",
     "40-standards/swarmauri_metric_frobenius",
@@ -692,6 +697,11 @@ swarmauri_measurement_static = { workspace = true }
 swarmauri_measurement_uniqueness = { workspace = true }
 swarmauri_measurement_zero = { workspace = true }
 swarmauri_metric_absolutevalue = { workspace = true }
+swarmauri_semimetric_squared_euclidean = { workspace = true }
+swarmauri_semimetric_sorensen_dice = { workspace = true }
+swarmauri_semimetric_chi_squared = { workspace = true }
+swarmauri_metric_jaccard = { workspace = true }
+swarmauri_metric_canberra = { workspace = true }
 swarmauri_metric_discrete = { workspace = true }
 swarmauri_metric_euclidean = { workspace = true }
 swarmauri_metric_frobenius = { workspace = true }

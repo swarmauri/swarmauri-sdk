@@ -36,11 +36,12 @@ class SorensenDiceDistance(DistanceBase):
             float: The computed Sörensen-Dice distance between vector_a and
             vector_b.
         """
-        # Convert vectors to binary sets
-        left = {i for i, x in enumerate(vector_a.value) if x}
-        right = {i for i, x in enumerate(vector_b.value) if x}
-        mass = len(left) + len(right)
-        return 1 - 2 * len(left & right) / mass if mass else 0.0
+        from swarmauri_base.measurements.pairwise import sorensen_dice
+
+        return sorensen_dice(
+            {i for i, x in enumerate(vector_a.value) if x},
+            {i for i, x in enumerate(vector_b.value) if x},
+        )
 
     def distances(
         self, vector_a: Vector, vectors_b: List[Vector]

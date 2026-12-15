@@ -39,8 +39,9 @@ class ManhattanDistance(DistanceBase):
         """
         if vector_a.shape != vector_b.shape:
             raise ValueError("Vectors must have the same dimensionality.")
+        from swarmauri_base.measurements.pairwise import lp
 
-        return sum(abs(a - b) for a, b in zip(vector_a.value, vector_b.value))
+        return lp(vector_a.value, vector_b.value, 1)
 
     def similarity(self, vector_a: Vector, vector_b: Vector) -> float:
         """

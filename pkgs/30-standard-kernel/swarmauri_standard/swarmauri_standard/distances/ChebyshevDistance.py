@@ -38,10 +38,9 @@ class ChebyshevDistance(DistanceBase):
         """
         if len(vector_a.value) != len(vector_b.value):
             raise ValueError("Expected equal dimensions")
-        return max(
-            (abs(x - y) for x, y in zip(vector_a.value, vector_b.value)),
-            default=0.0,
-        )
+        from swarmauri_base.measurements.pairwise import supremum
+
+        return supremum(vector_a.value, vector_b.value)
 
     def similarity(self, vector_a: Vector, vector_b: Vector) -> float:
         """

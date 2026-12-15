@@ -1,5 +1,4 @@
 import warnings
-from math import atan2, cos, radians, sin, sqrt
 from typing import List, Literal
 
 from swarmauri_base.ComponentBase import ComponentBase
@@ -42,21 +41,11 @@ class HaversineDistance(DistanceBase):
             float: The Haversine distance between vector_a and vector_b in
             kilometers.
         """
-        # Earth radius in kilometers
-        R = 6371.0
+        from swarmauri_base.measurements.pairwise import central_angle
 
-        lat1, lon1 = map(radians, vector_a.value)
-        lat2, lon2 = map(radians, vector_b.value)
-
-        dlat = lat2 - lat1
-        dlon = lon2 - lon1
-
-        # Haversine formula
-        a = sin(dlat / 2) ** 2 + cos(lat1) * cos(lat2) * sin(dlon / 2) ** 2
-        c = 2 * atan2(sqrt(a), sqrt(1 - a))
-        distance = R * c
-
-        return distance
+        lat1, lon1 = vector_a.value
+        lat2, lon2 = vector_b.value
+        return 6371.0 * central_angle(lat1, lon1, lat2, lon2)
 
     def similarity(self, vector_a: Vector, vector_b: Vector) -> float:
         raise NotImplementedError(

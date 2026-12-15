@@ -58,7 +58,9 @@ class CosineDistance(DistanceBase):
             return 1.0
 
         # Compute the cosine similarity between the vectors
-        cos_sim = self.dot_product(vector_a, vector_b) / (norm_a * norm_b)
+        from swarmauri_base.measurements.pairwise import cosine
+
+        cos_sim = cosine(vector_a.value, vector_b.value, legacy=True)
 
         # Covert cosine similarity to cosine distance
         cos_distance = 1 - cos_sim

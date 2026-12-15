@@ -1963,6 +1963,81 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-semimetric-squared-euclidean"
+name = "swarmauri_semimetric_squared_euclidean"
+path = "pkgs/40-standards/swarmauri_semimetric_squared_euclidean"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "semimetric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-semimetric-sorensen-dice"
+name = "swarmauri_semimetric_sorensen_dice"
+path = "pkgs/40-standards/swarmauri_semimetric_sorensen_dice"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "semimetric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-semimetric-chi-squared"
+name = "swarmauri_semimetric_chi_squared"
+path = "pkgs/40-standards/swarmauri_semimetric_chi_squared"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "semimetric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-metric-jaccard"
+name = "swarmauri_metric_jaccard"
+path = "pkgs/40-standards/swarmauri_metric_jaccard"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "metric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-metric-canberra"
+name = "swarmauri_metric_canberra"
+path = "pkgs/40-standards/swarmauri_metric_canberra"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "metric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-metric-discrete"
 name = "swarmauri_metric_discrete"
 path = "pkgs/40-standards/swarmauri_metric_discrete"

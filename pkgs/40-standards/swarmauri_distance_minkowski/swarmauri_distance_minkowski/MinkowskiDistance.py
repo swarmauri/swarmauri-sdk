@@ -1,5 +1,6 @@
 from typing import List, Literal
-from scipy.spatial.distance import minkowski
+from swarmauri_base.measurements.pairwise import lp
+from pydantic import Field
 from swarmauri_vector_default import Vector
 from swarmauri_base.distances.DistanceBase import DistanceBase
 from swarmauri_base.ComponentBase import ComponentBase
@@ -31,7 +32,7 @@ class MinkowskiDistance(DistanceBase):
     """
 
     type: Literal["MinkowskiDistance"] = "MinkowskiDistance"
-    p: int = 2
+    p: int = Field(default=2, ge=1)
 
     def distance(self, vector_a: Vector, vector_b: Vector) -> float:
         """
@@ -54,7 +55,7 @@ class MinkowskiDistance(DistanceBase):
         data_b = vector_b.value
 
         # Calculate and return the Minkowski distance
-        return minkowski(data_a, data_b, p=self.p)
+        return lp(data_a, data_b, p=self.p)
 
     def similarity(self, vector_a: Vector, vector_b: Vector) -> float:
         """

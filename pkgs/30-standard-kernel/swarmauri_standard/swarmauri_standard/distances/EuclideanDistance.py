@@ -1,5 +1,4 @@
 import warnings
-from math import sqrt
 from typing import List, Literal
 
 from swarmauri_base.ComponentBase import ComponentBase
@@ -37,11 +36,9 @@ class EuclideanDistance(DistanceBase):
         """
         if len(vector_a.value) != len(vector_b.value):
             raise ValueError("Vectors do not have the same dimensionality.")
+        from swarmauri_base.measurements.pairwise import lp
 
-        distance = sqrt(
-            sum((a - b) ** 2 for a, b in zip(vector_a.value, vector_b.value))
-        )
-        return distance
+        return lp(vector_a.value, vector_b.value, 2)
 
     def similarity(self, vector_a: Vector, vector_b: Vector) -> float:
         """

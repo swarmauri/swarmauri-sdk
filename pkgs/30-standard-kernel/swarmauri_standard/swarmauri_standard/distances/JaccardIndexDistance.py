@@ -37,20 +37,9 @@ class JaccardIndexDistance(DistanceBase):
         Returns:
             float: The Jaccard distance between vector_a and vector_b.
         """
-        set_a = set(vector_a.value)
-        set_b = set(vector_b.value)
+        from swarmauri_base.measurements.pairwise import jaccard
 
-        # Calculate the intersection and union of the two sets.
-        intersection = len(set_a.intersection(set_b))
-        union = len(set_a.union(set_b))
-
-        if union == 0:
-            return 0.0
-
-        # Compute Jaccard similarity and then return the distance as 1 -
-        # similarity.
-        jaccard_similarity = intersection / union
-        return 1 - jaccard_similarity
+        return jaccard(set(vector_a.value), set(vector_b.value))
 
     def similarity(self, vector_a: Vector, vector_b: Vector) -> float:
         """

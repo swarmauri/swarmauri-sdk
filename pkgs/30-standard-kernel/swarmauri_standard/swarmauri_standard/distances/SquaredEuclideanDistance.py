@@ -35,13 +35,9 @@ class SquaredEuclideanDistance(DistanceBase):
         - float: The computed squared Euclidean distance between vector_a and
           vector_b.
         """
-        if vector_a.shape != vector_b.shape:
-            raise ValueError("Vectors must be of the same dimensionality.")
+        from swarmauri_base.measurements.pairwise import squared_euclidean
 
-        squared_distance = sum(
-            (a - b) ** 2 for a, b in zip(vector_a.value, vector_b.value)
-        )
-        return squared_distance
+        return squared_euclidean(vector_a.value, vector_b.value)
 
     def similarity(self, vector_a: Vector, vector_b: Vector) -> float:
         """

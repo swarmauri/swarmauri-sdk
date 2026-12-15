@@ -20,6 +20,24 @@ def test_contract_coverage(monkeypatch):
         claims = list(csv.DictReader(stream))
     targets = {row["ProposedTheorem"]: row for row in claims}
     assert len(targets) == len(claims)
+    with (PLAN / "sdk-43.csv").open(encoding="utf8") as stream:
+        replacements = {
+            row["CanonicalDistribution"]: row["Project"]
+            for row in csv.DictReader(stream)
+            if row["Wave"] == "5"
+        }
+    originals = {r["Project"] for r in claims}
+    new = set(replacements) - originals
+    assert len(new) == 5
+    for owner in new:
+        legacy = replacements[owner]
+        code = "M" if "-metric-" in owner else "D"
+        for row in claims:
+            if row["Project"] == legacy and row["Contract"] == code:
+                theorem = row["ProposedTheorem"].replace(
+                    legacy.replace("-", "_"), owner.replace("-", "_")
+                )
+                targets[theorem] = dict(row, Project=owner, ProposedTheorem=theorem)
     groups = defaultdict(set)
     actual = {}
     for path in (ROOT / "pkgs").glob("*/*/*/proofs/claims.toml"):
@@ -45,7 +63,7 @@ def test_contract_coverage(monkeypatch):
     }
     for (*_, code), props in groups.items():
         assert props == CONTRACTS[code]
-    assert len({g[0] for g in groups}) == 43
+    assert {g[0] for g in groups} == originals | new
 
 
 @pytest.mark.unit

@@ -35,24 +35,9 @@ class CanberraDistance(DistanceBase):
         Returns:
             float: The computed Canberra distance between the vectors.
         """
-        # Extract data from Vector
-        data_a = np.array(vector_a.value)
-        data_b = np.array(vector_b.value)
+        from swarmauri_base.measurements.pairwise import canberra
 
-        # Checking dimensions match
-        if data_a.shape != data_b.shape:
-            raise ValueError("Vectors must have the same dimensionality.")
-
-        # Computing Canberra distance
-        denominator = np.abs(data_a) + np.abs(data_b)
-        return float(
-            np.divide(
-                np.abs(data_a - data_b),
-                denominator,
-                where=denominator != 0,
-                out=np.zeros_like(denominator, dtype=float),
-            ).sum()
-        )
+        return canberra(vector_a.value, vector_b.value)
 
     def similarity(self, vector_a: Vector, vector_b: Vector) -> float:
         """

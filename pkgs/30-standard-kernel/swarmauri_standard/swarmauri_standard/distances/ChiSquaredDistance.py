@@ -26,15 +26,9 @@ class ChiSquaredDistance(DistanceBase):
         """
         Computes the Chi-squared distance between two vectors.
         """
-        if len(vector_a.value) != len(vector_b.value):
-            raise ValueError("Vectors must have the same dimensionality.")
+        from swarmauri_base.measurements.pairwise import chi_squared
 
-        from math import isfinite
-
-        pairs = list(zip(vector_a.value, vector_b.value))
-        if any(not isfinite(x) or x < 0 for pair in pairs for x in pair):
-            raise ValueError("Expected finite nonnegative coordinates")
-        return 0.5 * sum((x - y) ** 2 / (x + y) for x, y in pairs if x + y)
+        return chi_squared(vector_a.value, vector_b.value)
 
     def similarity(self, vector_a: Vector, vector_b: Vector) -> float:
         """
