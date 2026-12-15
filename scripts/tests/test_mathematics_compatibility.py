@@ -243,9 +243,7 @@ def test_adjacent_integer_coordinates(module, symbol, owner, provider, expected)
     a, b = [2**53, 0.0], [2**53 + 1, 0.0]
     for x, y in ((a, b), (b, a)):
         assert metric.distance(x, y) == pytest.approx(expected, abs=0)
-        # Normal Vector validation coerces entries to float.
-        left, right = (
-            Vector.model_construct(value=x),
-            Vector.model_construct(value=y),
-        )
+        left, right = Vector(value=x), Vector(value=y)
+        if owner in {"metric_euclidean", "metric_lp"}:
+            assert metric.distance(left, right) == expected
         assert adapter.distance(left, right) == pytest.approx(expected, abs=0)

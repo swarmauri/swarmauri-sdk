@@ -1,4 +1,5 @@
 import logging
+from math import hypot
 from typing import (
     Callable,
     Dict,
@@ -243,6 +244,8 @@ class SobolevNorm(NormBase):
             if hasattr(x, "norm"):
                 # Use the object's own norm method if available
                 return x.norm()
+            elif isinstance(x, IVector):
+                return hypot(*x.to_numpy())
             elif isinstance(x, Sequence):
                 # Convert sequence to numpy array and compute norm
                 return np.linalg.norm(np.array(x, dtype=float))

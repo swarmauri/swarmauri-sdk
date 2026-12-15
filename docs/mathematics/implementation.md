@@ -46,7 +46,7 @@ The [December 15 review](https://github.com/swarmauri/swarmauri-sdk/pull/6455#di
 
 The last two operations scale the difference and denominator separately to avoid overflowing coordinate sums. A shared zero contributes zero, matching division by zero in Lean. Python still rounds results. Squaring a difference of `1e-200` can underflow to zero, so the exact separation theorems do not establish separation for every Python input.
 
-The compatibility tests cover these six providers and seven delegates, including both Manhattan and Minkowski. They bypass `Vector` validation for the integer case because its `list[float]` field already rounds the input. Neither adapters nor providers can recover values lost during construction or array conversion. The separate Lp matrix batch path uses NumPy arithmetic. Cosine and the Bhattacharyya and Hellinger affinities consume coordinates without subtracting them. Haversine, Jaccard, Levenshtein and Sørensen–Dice use separate operations.
+The compatibility tests cover these six providers and seven delegates, including both Manhattan and Minkowski. They exercise ordinary `Vector` validation. Integer and finite float coordinates survive Python and JSON construction. NumPy integer scalars are widened before validation. When numeric array promotion would round an integer, `to_numpy()` uses an object array. Operations such as SVD still round at their floating-point boundary. Inputs already rounded by callers cannot be recovered. The separate Lp matrix batch path uses NumPy arithmetic. Cosine and the Bhattacharyya and Hellinger affinities consume coordinates without subtracting them. Haversine, Jaccard, Levenshtein and Sørensen–Dice use separate operations.
 
 ## Evidence and open work
 

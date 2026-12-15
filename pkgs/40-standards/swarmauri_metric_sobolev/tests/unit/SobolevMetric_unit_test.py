@@ -150,6 +150,14 @@ def test_distance_callable_functions(sobolev_metric, test_functions):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("n", [2**53, 2**63])
+def test_adjacent_integer_vectors(sobolev_metric, n):
+    a, b = Vector(value=[n]), Vector(value=[n + 1])
+    assert sobolev_metric.distance(a, b) == 1
+    assert sobolev_metric.distance(b, a) == 1
+
+
+@pytest.mark.unit
 def test_distance_vectors(sobolev_metric, vector_pair):
     """Test distance calculation between vectors."""
     v1, v2 = vector_pair

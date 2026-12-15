@@ -22,11 +22,16 @@ def coordinates(left, right):
         yield _coordinate(a), _coordinate(b)
 
 
-def _difference(a, b):
+def coordinate_delta(a, b):
+    """Subtract normalized coordinates without rounding integer operands."""
     # Mixed subtraction implicitly rounds the integer to binary64 too.
     if type(a) is not type(b) and max(abs(a), abs(b)) >= 2**53:
-        return float(abs(Fraction(a) - Fraction(b)))
-    return float(abs(a - b))
+        return float(Fraction(a) - Fraction(b))
+    return a - b
+
+
+def _difference(a, b):
+    return float(abs(coordinate_delta(a, b)))
 
 
 def canberra(left, right):
