@@ -73,6 +73,7 @@ class ResourceTypes(Enum):
     GEO_STORE = "GeoStore"
     IMAGE_STORE = "ImageStore"
     AGENT_FACTORY = "AgentFactory"
+    GUARD = "Guard"
     MODEL = "Model"
     MODEL_PROVIDER = "ModelProvider"
     LIVE_MODEL = "LiveModel"

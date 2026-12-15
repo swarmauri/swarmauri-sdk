@@ -6,7 +6,7 @@
 <p align="center">Run model tool calls and resume checkpointed human interactions.</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_agent_runner/"><img alt="pypi: swarmauri_agent_runner" src="https://img.shields.io/pypi/v/swarmauri_agent_runner?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_runner/pyproject.toml"><img alt="Source version: 0.1.2" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.2&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_runner/pyproject.toml"><img alt="Source version: 0.1.3" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.3&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_runner/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_runner/pyproject.toml"><img alt="Layer: standards" src="https://img.shields.io/static/v1?label=Layer&amp;message=standards&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_runner/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
@@ -44,6 +44,9 @@ Run model tool calls and resume checkpointed human interactions.
 Choose `swarmauri_agent_runner` when your integration needs run model tool calls and resume checkpointed human interactions. Match the imports below to your application boundary and install its declared dependencies before using the example.
 
 ### Features
+
+- Set `guard` or `guardrails` for agent steps and `model_guard` or `model_guardrails` for model proposals. The operation names are `agent.step` and `predict`. Each check receives the transcript, run ID, elapsed seconds and one-based model iteration. An optional `guardrail_metadata(state)` callback supplies trusted token or cost estimates.
+- Denial raises `GuardrailDenied` before a proposal. Saved runs retain iteration count and start time, including time spent waiting for input. Older checkpoints start accounting on first load. Configure the executor policy separately for tools.
 
 - Run model tool calls and resume checkpointed human interactions.
 - Supports Python 3.11 through 3.15.
@@ -346,7 +349,7 @@ Changes to `swarmauri_agent_runner` follow the maintainer review process of [swa
 
 ### Lifecycle and Migration
 
-The `swarmauri_agent_runner` source version is `0.1.2`. This change standardizes documentation and adds a development-only gate; it does not publish a new runtime version or declare a previously unpublished package released. Preserve explicit deprecation and replacement instructions where present.
+The `swarmauri_agent_runner` source version is `0.1.3`. Guardrails are optional. Keep the same policies configured when restoring a run.
 
 ---
 

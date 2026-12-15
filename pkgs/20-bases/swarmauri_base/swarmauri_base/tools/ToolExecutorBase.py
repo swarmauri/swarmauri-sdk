@@ -5,12 +5,16 @@ import inspect
 import threading
 from collections.abc import Mapping
 from concurrent.futures import Future, ThreadPoolExecutor, TimeoutError
+from dataclasses import replace
 from typing import Any
 
 from pydantic import ConfigDict, Field, PrivateAttr
+from swarmauri_core.guardrails import ToolGuardrailContext
 from swarmauri_core.tools.IToolExecutor import IToolExecutor
 
 from swarmauri_base.ComponentBase import ComponentBase
+from swarmauri_base.guardrails import GuardrailDenied
+from swarmauri_base.guardrails.enforcement import enforce_all
 
 from .ToolExecutionError import (
     DuplicateToolCallError,
@@ -127,6 +131,25 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
             error=str(error),
         )
 
+    @staticmethod
+    def _guard_context(request, context):
+        return ToolGuardrailContext(
+            "tool.execute",
+            input=request.arguments,
+            tool_name=request.tool_name,
+            call_id=request.call_id,
+            metadata=context or {},
+        )
+
+    @staticmethod
+    def _guard_error(request, exc):
+        return ToolExecutionResult(
+            call_id=request.call_id,
+            tool_name=request.tool_name,
+            status="denied" if isinstance(exc, GuardrailDenied) else "failed",
+            error=str(exc),
+        )
+
     def execute(
         self,
         tool: Any,
@@ -148,6 +171,18 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
             )
         if not approved:
             return self._denied(request, self.policy.approval_callback is None)
+        if (
+            self.policy.guard is not None
+            or self.policy.guardrails
+            or self.policy.output_guardrails
+        ):
+            try:
+                self.policy.enforce_guardrails(
+                    self._guard_context(request, context)
+                )
+            except Exception as exc:
+                return self._guard_error(request, exc)
+            arguments = request.arguments
 
         def invoke() -> Any:
             result = self._target(tool)(**dict(arguments))
@@ -169,9 +204,18 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
             value = future.result(
                 timeout=timeout if timeout is not None else self.policy.timeout
             )
+            if self.policy.output_guardrails:
+                enforce_all(
+                    self.policy.output_guardrails,
+                    replace(
+                        self._guard_context(request, context), output=value
+                    ),
+                )
             return ToolExecutionResult(
                 call_id=call_id, tool_name=request.tool_name, value=value
             )
+        except GuardrailDenied as exc:
+            return self._guard_error(request, exc)
         except DuplicateToolCallError as exc:
             return ToolExecutionResult(
                 call_id=call_id,
@@ -217,6 +261,18 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
             )
         if not approved:
             return self._denied(request, self.policy.approval_callback is None)
+        if (
+            self.policy.guard is not None
+            or self.policy.guardrails
+            or self.policy.output_guardrails
+        ):
+            try:
+                await self.policy.aenforce_guardrails(
+                    self._guard_context(request, context)
+                )
+            except Exception as exc:
+                return self._guard_error(request, exc)
+            arguments = request.arguments
 
         async def invoke() -> Any:
             target = self._target(tool)
@@ -244,9 +300,18 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
                 if effective_timeout
                 else await task
             )
+            if self.policy.output_guardrails:
+                enforce_all(
+                    self.policy.output_guardrails,
+                    replace(
+                        self._guard_context(request, context), output=value
+                    ),
+                )
             return ToolExecutionResult(
                 call_id=call_id, tool_name=request.tool_name, value=value
             )
+        except GuardrailDenied as exc:
+            return self._guard_error(request, exc)
         except DuplicateToolCallError as exc:
             return ToolExecutionResult(
                 call_id=call_id,

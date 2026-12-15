@@ -475,7 +475,16 @@ members = [
     "40-standards/swarmauri_gitfilter_minio",
     "40-standards/swarmauri_gitfilter_s3fs",
     "40-standards/swarmauri_grantstore_sqlite",
+    "40-standards/swarmauri_guard_default",
+    "40-standards/swarmauri_guard_operation",
     "40-standards/swarmauri_guardrail_default",
+    "40-standards/swarmauri_guardrail_toolpermission",
+    "40-standards/swarmauri_guardrail_token",
+    "40-standards/swarmauri_guardrail_time",
+    "40-standards/swarmauri_guardrail_schema",
+    "40-standards/swarmauri_guardrail_ratelimit",
+    "40-standards/swarmauri_guardrail_iteration",
+    "40-standards/swarmauri_guardrail_content",
     "40-standards/swarmauri_guardrail_cost",
     "40-standards/swarmauri_guardrail_composite",
     "40-standards/swarmauri_invoker_default",
@@ -767,7 +776,16 @@ swarmauri_metric_haversine = { workspace = true }
 swarmauri_delegation_attenuating = { workspace = true }
 swarmauri_execution_default = { workspace = true }
 swarmauri_grantstore_sqlite = { workspace = true }
+swarmauri_guard_default = { workspace = true }
+swarmauri_guard_operation = { workspace = true }
 swarmauri_guardrail_default = { workspace = true }
+swarmauri_guardrail_toolpermission = { workspace = true }
+swarmauri_guardrail_token = { workspace = true }
+swarmauri_guardrail_time = { workspace = true }
+swarmauri_guardrail_schema = { workspace = true }
+swarmauri_guardrail_ratelimit = { workspace = true }
+swarmauri_guardrail_iteration = { workspace = true }
+swarmauri_guardrail_content = { workspace = true }
 swarmauri_guardrail_cost = { workspace = true }
 swarmauri_guardrail_composite = { workspace = true }
 swarmauri_invoker_default = { workspace = true }
