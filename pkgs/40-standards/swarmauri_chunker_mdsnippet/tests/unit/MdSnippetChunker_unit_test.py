@@ -155,3 +155,39 @@ def test_code_preserves_whitespace_beyond_fence_indent():
 def test_empty_fence_and_incomplete_block():
     text = "```\n```\nUnfinished\n~~~py\nx"
     assert MdSnippetChunker().chunk_text(text) == [("", "", "")]
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    ("outer", "example"),
+    [
+        pytest.param(
+            "````", "```markdown\n## Nested **heading**\n```", id="markdown"
+        ),
+        pytest.param(
+            "````", "```python\nif ready:\n    run()\n```", id="python"
+        ),
+        pytest.param("```", "~~~markdown\n# Example\n~~~", id="inner-tilde"),
+        pytest.param("~~~", "```markdown\n# Example\n```", id="outer-tilde"),
+        pytest.param(
+            "`````",
+            "````markdown\nExample\n```js\nrun();\n```\nEnd example\n````",
+            id="multiple-depths",
+        ),
+    ],
+)
+def test_nested_fences_remain_literal_markdown(outer, example):
+    body = f"Before\n\n{example}\n\nAfter"
+    text = f"Guide\n{outer}markdown\n{body}\n{outer}"
+    assert MdSnippetChunker().chunk_text(text) == [("Guide", "markdown", body)]
+
+
+@pytest.mark.unit
+def test_language_filter_skips_nested_example_and_finds_next_peer():
+    text = (
+        "````markdown\n```python\nexample()\n```\n````\n"
+        "Run this\n```python\nactual()\n```"
+    )
+    assert MdSnippetChunker(language="python").chunk_text(text) == [
+        ("Run this", "python", "actual()")
+    ]
