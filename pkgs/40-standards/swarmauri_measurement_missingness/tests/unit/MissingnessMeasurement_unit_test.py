@@ -103,3 +103,16 @@ def test_list_and_dict_count_nan_as_missing_like_dataframe():
     assert (
         measurement.calculate_missingness(dict(enumerate(values))) == expected
     )
+
+
+@pytest.mark.unit
+def test_internal_measurements_count_nan_and_none():
+    measurement = Measurement(measurements=[float("nan"), None, 0.0, 2.0])
+    assert measurement.calculate() == 50.0
+    assert measurement.value == 50.0
+
+
+@pytest.mark.unit
+def test_only_scalar_missing_values_count():
+    values = [pd.NA, pd.NaT, [None], {"field": None}]
+    assert Measurement().calculate_missingness(values) == 50.0
