@@ -1,7 +1,11 @@
 from typing import Literal
 
 from pydantic import ConfigDict, Field
-from swarmauri_core.guardrails import GuardrailContext, IGuardrail
+from swarmauri_core.guardrails import (
+    GuardrailContext,
+    GuardrailResult,
+    IGuardrail,
+)
 
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
@@ -18,3 +22,10 @@ class GuardrailBase(IGuardrail, ComponentBase):
 
     def claim(self, context: GuardrailContext) -> None:
         """Claim quota or raise GuardrailDenied."""
+
+    def prepare(
+        self, context: GuardrailContext
+    ) -> tuple[GuardrailResult, tuple["GuardrailBase", ...]]:
+        """Evaluate once and retain only claims selected by this decision."""
+        result = self.evaluate(context)
+        return result, (self,) if result.allowed else ()

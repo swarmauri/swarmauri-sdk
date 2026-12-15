@@ -58,3 +58,21 @@ class ModelProviderGuardrailContext(GuardrailContext):
     provider_name: str
     capability: str
     model_name: str | None = None
+
+
+@dataclass(frozen=True, kw_only=True)
+class PipelineGuardrailContext(GuardrailContext):
+    """A pipeline dispatch with its configured execution mode."""
+
+    pipeline_id: str
+    task_count: int
+    parallel: bool = False
+
+
+@dataclass(frozen=True, kw_only=True)
+class WorkflowGuardrailContext(GuardrailContext):
+    """A driver step for a checkpointed execution."""
+
+    execution_id: str
+    driver: str
+    revision: int
