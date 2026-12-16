@@ -913,6 +913,126 @@ class PluginCitizenshipRegistry:
     SECOND_CLASS_REGISTRY: dict[str, str] = {
         "swarmauri.crypto.RustCrypto": "swarmauri_crypto_rust.RustCrypto",
         "swarmauri.cryptos.RustCrypto": "swarmauri_crypto_rust.RustCrypto",
+        "swarmauri.clients.MCPClient": "swarmauri_client_mcp.MCPClient",
+        "swarmauri.clients.WebMCPClient": (
+            "swarmauri_client_webmcp.WebMCPClient"
+        ),
+        "swarmauri.browsers.PlaywrightBrowser": (
+            "swarmauri_browser_playwright.PlaywrightBrowser"
+        ),
+        "swarmauri.toolkits.ClientToolkit": (
+            "swarmauri_toolkit_client.ClientToolkit"
+        ),
+        "swarmauri.tools.ClientTool": "swarmauri_toolkit_client.ClientTool",
+        "swarmauri.toolkits.BrowserToolkit": (
+            "swarmauri_toolkit_browser.BrowserToolkit"
+        ),
+        "swarmauri.tools.BrowserNavigateTool": (
+            "swarmauri_toolkit_browser.BrowserNavigateTool"
+        ),
+        "swarmauri.tools.BrowserBackTool": (
+            "swarmauri_toolkit_browser.BrowserBackTool"
+        ),
+        "swarmauri.tools.BrowserForwardTool": (
+            "swarmauri_toolkit_browser.BrowserForwardTool"
+        ),
+        "swarmauri.tools.BrowserReloadTool": (
+            "swarmauri_toolkit_browser.BrowserReloadTool"
+        ),
+        "swarmauri.tools.BrowserSnapshotTool": (
+            "swarmauri_toolkit_browser.BrowserSnapshotTool"
+        ),
+        "swarmauri.tools.BrowserScreenshotTool": (
+            "swarmauri_toolkit_browser.BrowserScreenshotTool"
+        ),
+        "swarmauri.tools.BrowserGetTextTool": (
+            "swarmauri_toolkit_browser.BrowserGetTextTool"
+        ),
+        "swarmauri.tools.BrowserGetTitleTool": (
+            "swarmauri_toolkit_browser.BrowserGetTitleTool"
+        ),
+        "swarmauri.tools.BrowserClickTool": (
+            "swarmauri_toolkit_browser.BrowserClickTool"
+        ),
+        "swarmauri.tools.BrowserFillTool": (
+            "swarmauri_toolkit_browser.BrowserFillTool"
+        ),
+        "swarmauri.tools.BrowserSelectTool": (
+            "swarmauri_toolkit_browser.BrowserSelectTool"
+        ),
+        "swarmauri.tools.BrowserCheckTool": (
+            "swarmauri_toolkit_browser.BrowserCheckTool"
+        ),
+        "swarmauri.tools.BrowserHoverTool": (
+            "swarmauri_toolkit_browser.BrowserHoverTool"
+        ),
+        "swarmauri.tools.BrowserPressTool": (
+            "swarmauri_toolkit_browser.BrowserPressTool"
+        ),
+        "swarmauri.tools.BrowserTypeTool": (
+            "swarmauri_toolkit_browser.BrowserTypeTool"
+        ),
+        "swarmauri.tools.BrowserScrollTool": (
+            "swarmauri_toolkit_browser.BrowserScrollTool"
+        ),
+        "swarmauri.tools.BrowserDragTool": (
+            "swarmauri_toolkit_browser.BrowserDragTool"
+        ),
+        "swarmauri.tools.BrowserWaitForTool": (
+            "swarmauri_toolkit_browser.BrowserWaitForTool"
+        ),
+        "swarmauri.tools.BrowserListTabsTool": (
+            "swarmauri_toolkit_browser.BrowserListTabsTool"
+        ),
+        "swarmauri.tools.BrowserOpenTabTool": (
+            "swarmauri_toolkit_browser.BrowserOpenTabTool"
+        ),
+        "swarmauri.tools.BrowserSwitchTabTool": (
+            "swarmauri_toolkit_browser.BrowserSwitchTabTool"
+        ),
+        "swarmauri.tools.BrowserCloseTabTool": (
+            "swarmauri_toolkit_browser.BrowserCloseTabTool"
+        ),
+        "swarmauri.tools.BrowserUploadTool": (
+            "swarmauri_toolkit_browser.BrowserUploadTool"
+        ),
+        "swarmauri.tools.BrowserDownloadTool": (
+            "swarmauri_toolkit_browser.BrowserDownloadTool"
+        ),
+        "swarmauri.tools.BrowserHandleDialogTool": (
+            "swarmauri_toolkit_browser.BrowserHandleDialogTool"
+        ),
+        "swarmauri.clients.CDPClient": "swarmauri_client_cdp.CDPClient",
+        "swarmauri.clients.WebDriverClient": (
+            "swarmauri_client_webdriver.WebDriverClient"
+        ),
+        "swarmauri.clients.WebDriverBiDiClient": (
+            "swarmauri_client_webdriver_bidi.WebDriverBiDiClient"
+        ),
+        "swarmauri.clients.OpenAPIClient": (
+            "swarmauri_client_openapi.OpenAPIClient"
+        ),
+        "swarmauri.browsers.SeleniumBrowser": (
+            "swarmauri_browser_selenium.SeleniumBrowser"
+        ),
+        "swarmauri.browsers.CDPBrowser": "swarmauri_browser_cdp.CDPBrowser",
+        "swarmauri.browsers.WebDriverBrowser": (
+            "swarmauri_browser_webdriver.WebDriverBrowser"
+        ),
+        "swarmauri.browsers.WebDriverBiDiBrowser": (
+            "swarmauri_browser_webdriver_bidi.WebDriverBiDiBrowser"
+        ),
+        "swarmauri.clients.GraphQLClient": (
+            "swarmauri_client_graphql.GraphQLClient"
+        ),
+        "swarmauri.clients.GRPCClient": "swarmauri_client_grpc.GRPCClient",
+        "swarmauri.clients.A2AClient": "swarmauri_client_a2a.A2AClient",
+        "swarmauri.browsers.ExtensionBrowser": (
+            "swarmauri_browser_extension.ExtensionBrowser"
+        ),
+        "swarmauri.browsers.RemoteBrowser": (
+            "swarmauri_browser_remote.RemoteBrowser"
+        ),
         "swarmauri.toolkits.MCPToolkit": (
             "swarmauri_toolkit_mcpclient.MCPToolkit"
         ),
