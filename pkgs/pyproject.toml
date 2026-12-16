@@ -577,6 +577,13 @@ members = [
     "40-standards/swarmauri_guardrail_content",
     "40-standards/swarmauri_guardrail_cost",
     "40-standards/swarmauri_guardrail_composite",
+    "40-standards/swarmauri_invoker_delegated",
+    "40-standards/swarmauri_invoker_direct",
+    "40-standards/swarmauri_invoker_event",
+    "40-standards/swarmauri_invoker_session",
+    "40-standards/swarmauri_invoker_task",
+    "40-standards/swarmauri_invoker_tool",
+    "40-standards/swarmauri_invoker_workflow",
     "40-standards/swarmauri_invoker_default",
     "40-standards/swarmauri_keyprovider_file",
     "40-standards/swarmauri_keyprovider_hierarchical",
@@ -937,6 +944,13 @@ swarmauri_guardrail_iteration = { workspace = true }
 swarmauri_guardrail_content = { workspace = true }
 swarmauri_guardrail_cost = { workspace = true }
 swarmauri_guardrail_composite = { workspace = true }
+swarmauri_invoker_delegated = { workspace = true }
+swarmauri_invoker_direct = { workspace = true }
+swarmauri_invoker_event = { workspace = true }
+swarmauri_invoker_session = { workspace = true }
+swarmauri_invoker_task = { workspace = true }
+swarmauri_invoker_tool = { workspace = true }
+swarmauri_invoker_workflow = { workspace = true }
 swarmauri_invoker_default = { workspace = true }
 swarmauri_permission_explicit = { workspace = true }
 swarmauri_taskmanager_default = { workspace = true }

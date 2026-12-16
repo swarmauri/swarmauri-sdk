@@ -117,6 +117,27 @@ class PluginCitizenshipRegistry:
         "swarmauri.skills.ReplanningSkill": (
             "swarmauri_skill_replanning.ReplanningSkill"
         ),
+        "swarmauri.invocations.DelegatedInvoker": (
+            "swarmauri_invoker_delegated.DelegatedInvoker"
+        ),
+        "swarmauri.invocations.DirectInvoker": (
+            "swarmauri_invoker_direct.DirectInvoker"
+        ),
+        "swarmauri.invocations.EventInvoker": (
+            "swarmauri_invoker_event.EventInvoker"
+        ),
+        "swarmauri.invocations.SessionInvoker": (
+            "swarmauri_invoker_session.SessionInvoker"
+        ),
+        "swarmauri.invocations.TaskInvoker": (
+            "swarmauri_invoker_task.TaskInvoker"
+        ),
+        "swarmauri.invocations.ToolInvoker": (
+            "swarmauri_invoker_tool.ToolInvoker"
+        ),
+        "swarmauri.invocations.WorkflowInvoker": (
+            "swarmauri_invoker_workflow.WorkflowInvoker"
+        ),
         "swarmauri.invocations.DefaultInvoker": (
             "swarmauri_invoker_default.DefaultInvoker"
         ),
