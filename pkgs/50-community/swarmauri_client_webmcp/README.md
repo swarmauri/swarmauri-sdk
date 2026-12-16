@@ -204,6 +204,12 @@ Supports Python 3.11 through 3.15.
 
 ### Tests
 
+Set `SWARMAURI_NATIVE_WEBMCP=1` to run the native integration test in an
+isolated Chrome process with WebMCP testing enabled. It registers an echo
+tool on a locally fulfilled HTTPS page and invokes the discovered handle.
+Set `SWARMAURI_CHROME=chrome` to exercise the separate simulated document
+and tool-change fixture. Both tests require Chrome on the host.
+
 Run `uv run --package swarmauri_client_webmcp pytest tests/unit/test_client_webmcp.py` from this package.
 
 ### Certification Status
