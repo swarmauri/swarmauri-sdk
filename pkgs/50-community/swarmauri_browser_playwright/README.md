@@ -116,7 +116,7 @@ The example prints PlaywrightBrowser without opening a network connection.
 
 ### Common Workflows
 
-Inspect the registered component type before configuring PlaywrightBrowser.
+Control Chromium, Firefox and WebKit pages with Playwright.
 
 <!-- readme-standards:begin example.usage -->
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_browser_playwright/docs/readme/usage.py).
@@ -276,7 +276,7 @@ This README follows the repository's [package README policy](../../../tools/read
 
 ### Lifecycle and Migration
 
-This initial community package is available from a repository checkout. Reconnect to rebuild callable tools from server metadata.
+This initial community package is available from a repository checkout.
 
 ---
 

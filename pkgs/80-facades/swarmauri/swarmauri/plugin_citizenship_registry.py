@@ -952,6 +952,11 @@ class PluginCitizenshipRegistry:
         "swarmauri.browsers.CDPBrowser": "swarmauri_browser_cdp.CDPBrowser",
         "swarmauri.browsers.WebDriverBrowser": "swarmauri_browser_webdriver.WebDriverBrowser",
         "swarmauri.browsers.WebDriverBiDiBrowser": "swarmauri_browser_webdriver_bidi.WebDriverBiDiBrowser",
+        "swarmauri.clients.GraphQLClient": "swarmauri_client_graphql.GraphQLClient",
+        "swarmauri.clients.GRPCClient": "swarmauri_client_grpc.GRPCClient",
+        "swarmauri.clients.A2AClient": "swarmauri_client_a2a.A2AClient",
+        "swarmauri.browsers.ExtensionBrowser": "swarmauri_browser_extension.ExtensionBrowser",
+        "swarmauri.browsers.RemoteBrowser": "swarmauri_browser_remote.RemoteBrowser",
         "swarmauri.toolkits.MCPToolkit": (
             "swarmauri_toolkit_mcpclient.MCPToolkit"
         ),

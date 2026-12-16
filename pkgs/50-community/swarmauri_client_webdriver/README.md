@@ -116,7 +116,7 @@ The example prints WebDriverClient without opening a network connection.
 
 ### Common Workflows
 
-Inspect the registered component type before configuring WebDriverClient.
+Control WebDriver Classic sessions over HTTP.
 
 <!-- readme-standards:begin example.usage -->
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_client_webdriver/docs/readme/usage.py).
@@ -278,7 +278,7 @@ This README follows the repository's [package README policy](../../../tools/read
 
 ### Lifecycle and Migration
 
-This initial community package is available from a repository checkout. Reconnect to rebuild callable tools from server metadata.
+This initial community package is available from a repository checkout.
 
 ---
 

@@ -18,7 +18,9 @@ def test_registration():
 @pytest.mark.unit
 def test_retained_handle():
     async def exercise():
-        page = AsyncMock()
+        from types import SimpleNamespace
+
+        page = SimpleNamespace(evaluate_handle=AsyncMock())
         handle = page.evaluate_handle.return_value
         handle.evaluate.side_effect = [
             [dict(name="find", description="Search")],
@@ -28,6 +30,10 @@ def test_retained_handle():
         client = package.WebMCPClient(page=page)
         (tool,) = await client.list_tools()
         assert await client.call_tool(tool.reference, {}) == 42
+        client._page = object()
+        assert await client.changed()
+        with pytest.raises(ValueError):
+            await client.call_tool(tool.reference, {})
         await client.close()
         handle.dispose.assert_awaited_once()
         with pytest.raises(ValueError):

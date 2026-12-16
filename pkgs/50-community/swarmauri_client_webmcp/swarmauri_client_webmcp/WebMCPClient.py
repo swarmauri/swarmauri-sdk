@@ -25,6 +25,7 @@ _DISCOVER = """async () => {
 @ComponentBase.register_type(ClientBase, "WebMCPClient")
 class WebMCPClient(ClientBase, IToolDiscovery, IToolInvocation, IToolChanges):
     type: Literal["WebMCPClient"] = "WebMCPClient"
+    _source: Any = PrivateAttr(None)
     _page: Any = PrivateAttr()
     _handle: Any = PrivateAttr(None)
     _refs: dict[str, int] = PrivateAttr(default_factory=dict)
@@ -58,7 +59,8 @@ class WebMCPClient(ClientBase, IToolDiscovery, IToolInvocation, IToolChanges):
 
     async def list_tools(self):
         await self.close()
-        self._handle = await self._page.evaluate_handle(_DISCOVER)
+        self._source = getattr(self._page, "raw", self._page)
+        self._handle = await self._source.evaluate_handle(_DISCOVER)
         items = await self._handle.evaluate("""c=>c.tools.map(t=>{
             const meta=t.naturalLanguageProperties??t;
             return {name:t.name,description:meta.description??'',
@@ -80,7 +82,9 @@ schema:meta.inputSchema,output:meta.outputSchema}
         return definitions
 
     async def changed(self):
-        if self._handle is None:
+        if self._handle is None or self._source is not getattr(
+            self._page, "raw", self._page
+        ):
             return True
         try:
             return await self._handle.evaluate(
@@ -90,7 +94,9 @@ schema:meta.inputSchema,output:meta.outputSchema}
             return True
 
     async def call_tool(self, reference, arguments):
-        if reference not in self._refs:
+        if reference not in self._refs or self._source is not getattr(
+            self._page, "raw", self._page
+        ):
             raise ValueError("Stale WebMCP reference")
         return await self._handle.evaluate(
             """(c,{index,args})=>{
