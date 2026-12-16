@@ -3,7 +3,7 @@ from swarmauri_core.browsers import IBrowserPage
 
 
 class BrowserPageBase(IBrowserPage):
-    """Dispatch only documented actions. Providers declare their supported subset."""
+    """Dispatch only actions supported by this provider."""
 
     actions: frozenset[str] = frozenset({"navigate"})
 
