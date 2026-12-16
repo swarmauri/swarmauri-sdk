@@ -12,7 +12,7 @@ from swarmauri_core.intents import Intent
 
 @ComponentBase.register_type(IntentResolverBase, "LLMIntentResolver")
 class LLMIntentResolver(IntentResolverBase):
-    """Interpret user prompts as allowed operations or clarification questions."""
+    """Map user prompts to operations or questions."""
 
     type: Literal["LLMIntentResolver"] = "LLMIntentResolver"
     operations: tuple[str, ...] = Field(min_length=1)
@@ -22,7 +22,11 @@ class LLMIntentResolver(IntentResolverBase):
         raw = await self.complete(
             json.dumps(
                 {
-                    "instruction": "Return a JSON object with exactly one key, operation from the offered list or question for clarification.",
+                    "instruction": (
+                        "Return a JSON object with exactly one key, "
+                        "operation from the offered list or question "
+                        "for clarification."
+                    ),
                     "operations": self.operations,
                     "prompt": prompt,
                 }

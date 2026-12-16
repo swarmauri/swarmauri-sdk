@@ -1,4 +1,4 @@
-"""Consult decision providers in priority order until one proposes an action."""
+"""Ask providers in order until one proposes an action."""
 
 from typing import Literal
 
@@ -10,7 +10,7 @@ from swarmauri_core.decisions import IDecisionProvider
 
 @ComponentBase.register_type(DecisionProviderBase, "CompositeDecisionProvider")
 class CompositeDecisionProvider(DecisionProviderBase):
-    """Consult decision providers in priority order until one proposes an action."""
+    """Ask providers in order until one proposes an action."""
 
     type: Literal["CompositeDecisionProvider"] = "CompositeDecisionProvider"
     providers: tuple[IDecisionProvider, ...] = Field(

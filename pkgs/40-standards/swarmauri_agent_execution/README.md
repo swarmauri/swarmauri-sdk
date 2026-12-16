@@ -117,7 +117,7 @@ from swarmauri_taskstore_sqlite import SqliteTaskStore
 
 
 class ReleaseDriver(ExecutionDriverBase):
-    """Build a preview and record a local publication decision. No network calls."""
+    """Build a preview and record a decision offline."""
 
     def supports(self):
         return ExecutionCapabilities()
@@ -213,7 +213,7 @@ from swarmauri_taskstore_sqlite import SqliteTaskStore
 
 
 class ReleaseDriver(ExecutionDriverBase):
-    """Build a preview and record a local publication decision. No network calls."""
+    """Build a preview and record a decision offline."""
 
     def supports(self):
         return ExecutionCapabilities()

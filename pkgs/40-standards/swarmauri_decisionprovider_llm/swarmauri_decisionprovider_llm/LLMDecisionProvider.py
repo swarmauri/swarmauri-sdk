@@ -13,7 +13,7 @@ from swarmauri_core.decisions import Decision
 
 @ComponentBase.register_type(DecisionProviderBase, "LLMDecisionProvider")
 class LLMDecisionProvider(DecisionProviderBase):
-    """Resolve structured task decisions from an asynchronous model completion."""
+    """Parse structured decisions from a model completion."""
 
     type: Literal["LLMDecisionProvider"] = "LLMDecisionProvider"
     complete: Callable[[str], Awaitable[str]] = Field(exclude=True, repr=False)
@@ -21,7 +21,12 @@ class LLMDecisionProvider(DecisionProviderBase):
     async def decide(self, observation):
         prompt = json.dumps(
             {
-                "instruction": "Choose one allowed decision as a JSON object with action and optional target and driver. To clarify or confirm, provide a nonempty question. Return null to abstain.",
+                "instruction": (
+                    "Choose one allowed decision as a JSON object "
+                    "with action and optional target and driver. To "
+                    "clarify or confirm, provide a nonempty "
+                    "question. Return null to abstain."
+                ),
                 "observation": asdict(observation),
             }
         )

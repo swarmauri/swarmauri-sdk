@@ -12,7 +12,7 @@ from .AgentBase import AgentBase
 
 @ComponentBase.register_model()
 class ExecutionAgentBase(AgentBase, IExecutionAgent):
-    """Run objectives with an injected decision provider instead of requiring a model."""
+    """Run objectives with an injected decision provider."""
 
     type: Literal["ExecutionAgentBase"] = "ExecutionAgentBase"
     llm: None = None

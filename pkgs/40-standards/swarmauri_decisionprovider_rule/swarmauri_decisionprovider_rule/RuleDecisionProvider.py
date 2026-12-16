@@ -11,7 +11,7 @@ from swarmauri_core.decisions import Decision, Observation
 
 @ComponentBase.register_type(DecisionProviderBase, "RuleDecisionProvider")
 class RuleDecisionProvider(DecisionProviderBase):
-    """Select task transitions with ordered rules and deterministic fallback."""
+    """Apply ordered rules with deterministic fallback."""
 
     type: Literal["RuleDecisionProvider"] = "RuleDecisionProvider"
     rules: tuple[Callable[[Observation], Decision | None], ...] = Field(

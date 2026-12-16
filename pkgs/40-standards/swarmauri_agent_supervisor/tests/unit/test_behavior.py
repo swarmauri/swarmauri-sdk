@@ -18,11 +18,11 @@ class Worker(AgentBase):
 @pytest.mark.unit
 async def test_worker_rejects_wrong_task_and_released_binding():
     driver = AgentWorkerDriver(worker=Worker())
-    driver.bind("task", "inventory")
+    driver.bind("task", "inventory", "step")
 
-    def snapshot(task):
+    def snapshot(task, execution_id="step"):
         return ExecutionSnapshot(
-            "step",
+            execution_id,
             task,
             "check",
             state={
@@ -35,6 +35,8 @@ async def test_worker_rejects_wrong_task_and_released_binding():
 
     with pytest.raises(PermissionError):
         await driver.step(snapshot("other"))
+    with pytest.raises(PermissionError):
+        await driver.step(snapshot("task", "other-step"))
     assert (await driver.step(snapshot("task"))).result == "inventory"
     driver.release("task", "inventory")
     with pytest.raises(PermissionError):

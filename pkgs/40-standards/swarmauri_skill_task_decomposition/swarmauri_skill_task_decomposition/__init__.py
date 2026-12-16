@@ -1,4 +1,4 @@
-"""Break an objective into ordered units with observable completion criteria."""
+"""Split work into ordered units with completion criteria."""
 
 from .TaskDecompositionSkill import TaskDecompositionSkill
 

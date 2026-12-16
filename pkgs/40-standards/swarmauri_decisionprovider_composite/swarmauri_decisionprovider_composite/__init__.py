@@ -1,4 +1,4 @@
-"""Consult decision providers in priority order until one proposes an action."""
+"""Ask providers in order until one proposes an action."""
 
 from .CompositeDecisionProvider import CompositeDecisionProvider
 

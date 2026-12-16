@@ -24,7 +24,7 @@ from swarmauri_core.tasks import ITaskManager, ITaskStore
 
 @dataclass(frozen=True)
 class WorkBinding:
-    """A host-approved driver and prerequisites. Dependencies must precede this binding."""
+    """A permitted driver whose prerequisites appear earlier."""
 
     name: str
     driver: str
@@ -40,7 +40,7 @@ class WorkBinding:
 
 @dataclass(frozen=True)
 class Progress:
-    """Report task-local progress independently of the task store's admission status."""
+    """Report local progress separately from task admission."""
 
     task_id: str
     status: str
@@ -79,7 +79,7 @@ class ExecutionAgent(ExecutionAgentBase):
     _runs: dict[str, _Run] = PrivateAttr(default_factory=dict)
 
     def submit(self, objective):
-        """Admit a host-authorized objective under the configured permission ceiling."""
+        """Admit an objective within the configured permissions."""
         if not isinstance(objective, str) or not objective.strip():
             raise ValueError("A nonempty objective is required")
         seen = set()
@@ -127,7 +127,7 @@ class ExecutionAgent(ExecutionAgentBase):
         return task, run, executions
 
     def status(self, task_id):
-        """Observe worker results and any outstanding request for human input."""
+        """Return worker results and any pending question."""
         task, run, executions = self._read(task_id)
         states = {
             b.name: executions[b.name].status
@@ -184,7 +184,7 @@ class ExecutionAgent(ExecutionAgentBase):
         return self._control(task_id, "stop")
 
     def respond(self, task_id, interaction_id, answer):
-        """Consume one host-authenticated response. No worker runs on this path."""
+        """Record a verified response without running workers."""
         task, run, executions = self._read(task_id)
         pending = run.pending
         if (
@@ -270,7 +270,7 @@ class ExecutionAgent(ExecutionAgentBase):
             raise PermissionError("Decision outside offered transitions")
 
     async def advance(self, task_id):
-        """Apply at most one proposed transition and recheck after awaited decisions."""
+        """Recheck state before applying one transition."""
         task, run, snaps = self._read(task_id)
         if run.busy:
             raise RuntimeError("Task already advancing")
@@ -343,7 +343,9 @@ class ExecutionAgent(ExecutionAgentBase):
                     request = Decision(
                         "approve",
                         target,
-                        f"Allow {snap.driver} to advance {target} for {binding.permission.resource} at revision {snap.revision}?",
+                        f"Allow {snap.driver} to advance {target} "
+                        f"for {binding.permission.resource} "
+                        f"at revision {snap.revision}?",
                     )
                     run.history.append(request)
                     run.pending = PendingInteraction(
@@ -364,7 +366,7 @@ class ExecutionAgent(ExecutionAgentBase):
             run.busy = False
 
     async def run(self, task_id, *, max_steps=32):
-        """Yield on human input, explicit wait, failure, completion or the step budget."""
+        """Run until blocked, finished or out of steps."""
         if max_steps < 1:
             raise ValueError("Expected positive step budget")
         for _ in range(max_steps):

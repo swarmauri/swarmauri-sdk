@@ -14,7 +14,7 @@ from swarmauri_core.executions import DriverStep, ExecutionCapabilities
 
 @dataclass(frozen=True)
 class Assignment:
-    """Worker input with only declared upstream outputs and no controller credentials."""
+    """Worker input limited to declared results and task context."""
 
     task_id: str
     execution_id: str
@@ -29,13 +29,15 @@ class AgentWorkerDriver(ExecutionDriverBase):
 
     type: Literal["AgentWorkerDriver"] = "AgentWorkerDriver"
     worker: IAgent = Field(exclude=True, repr=False)
-    _assignments: set[tuple[str, str]] = PrivateAttr(default_factory=set)
+    _assignments: dict[tuple[str, str], str] = PrivateAttr(
+        default_factory=dict
+    )
 
-    def bind(self, task_id, binding):
-        self._assignments.add((task_id, binding))
+    def bind(self, task_id, binding, execution_id):
+        self._assignments[task_id, binding] = execution_id
 
     def release(self, task_id, binding):
-        self._assignments.discard((task_id, binding))
+        self._assignments.pop((task_id, binding), None)
 
     def supports(self):
         return ExecutionCapabilities()
@@ -43,7 +45,7 @@ class AgentWorkerDriver(ExecutionDriverBase):
     async def step(self, snapshot):
         state = snapshot.state
         key = (snapshot.task_id, state["binding"])
-        if key not in self._assignments:
+        if self._assignments.get(key) != snapshot.execution_id:
             raise PermissionError("Worker has no assignment for this task")
         assignment = Assignment(
             snapshot.task_id,
@@ -65,7 +67,7 @@ class SupervisorAgent(ExecutionAgent):
     workers: dict[str, AgentWorkerDriver] = Field(exclude=True, repr=False)
 
     def submit(self, objective):
-        """Bind approved workers to this task before proposing any transitions."""
+        """Verify all worker registrations before admission."""
         installed = getattr(self.controller, "drivers", {})
         for item in self.bindings:
             for driver in item.drivers:
@@ -79,7 +81,9 @@ class SupervisorAgent(ExecutionAgent):
         return super().submit(objective)
 
     def _on_start(self, task_id, target, driver):
-        self.workers[driver].bind(task_id, target)
+        self.workers[driver].bind(
+            task_id, target, self._runs[task_id].ids[target]
+        )
 
     def _release(self, task_id):
         for item in self.bindings:
