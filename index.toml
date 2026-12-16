@@ -3914,6 +3914,111 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-invoker-delegated"
+name = "swarmauri_invoker_delegated"
+path = "pkgs/40-standards/swarmauri_invoker_delegated"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 1
+order_reason = "compose the default invoker with delegated authority"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-invoker-default"]
+[packages.metadata.swarmauri]
+family = "invoker"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-invoker-direct"
+name = "swarmauri_invoker_direct"
+path = "pkgs/40-standards/swarmauri_invoker_direct"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "invoker"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-invoker-event"
+name = "swarmauri_invoker_event"
+path = "pkgs/40-standards/swarmauri_invoker_event"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "invoker"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-invoker-session"
+name = "swarmauri_invoker_session"
+path = "pkgs/40-standards/swarmauri_invoker_session"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "invoker"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-invoker-task"
+name = "swarmauri_invoker_task"
+path = "pkgs/40-standards/swarmauri_invoker_task"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "invoker"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-invoker-tool"
+name = "swarmauri_invoker_tool"
+path = "pkgs/40-standards/swarmauri_invoker_tool"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "invoker"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-invoker-workflow"
+name = "swarmauri_invoker_workflow"
+path = "pkgs/40-standards/swarmauri_invoker_workflow"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "invoker"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-invoker-default"
 name = "swarmauri_invoker_default"
 path = "pkgs/40-standards/swarmauri_invoker_default"
