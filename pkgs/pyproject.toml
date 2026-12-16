@@ -323,6 +323,11 @@ members = [
     "50-community/swarmauri_tool_zapierhook",
     "50-community/swarmauri_toolkit_github",
     "50-community/swarmauri_toolkit_jupytertoolkit",
+    "50-community/swarmauri_client_mcp",
+    "50-community/swarmauri_client_webmcp",
+    "50-community/swarmauri_browser_playwright",
+    "50-community/swarmauri_toolkit_client",
+    "50-community/swarmauri_toolkit_browser",
     "50-community/swarmauri_toolkit_mcpclient",
     "50-community/swarmauri_video_lipsync_synclabs",
     "50-community/swarmauri_vectorstore_annoy",
@@ -1272,6 +1277,11 @@ swarmauri_toolkit_runtime = { workspace = true }
 swarmauri_toolkit_containertoolkit = { workspace = true }
 swarmauri_toolkit_github = { workspace = true }
 swarmauri_toolkit_jupytertoolkit = { workspace = true }
+swarmauri_client_mcp = { workspace = true }
+swarmauri_client_webmcp = { workspace = true }
+swarmauri_browser_playwright = { workspace = true }
+swarmauri_toolkit_client = { workspace = true }
+swarmauri_toolkit_browser = { workspace = true }
 swarmauri_toolkit_mcpclient = { workspace = true }
 swarmauri_transport_asgi = { workspace = true }
 swarmauri_transport_h2 = { workspace = true }

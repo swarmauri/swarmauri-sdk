@@ -111,6 +111,8 @@ class ResourceTypes(Enum):
     VECTOR = "Vector"
     VLM = "VLM"
     DATA_CONNECTOR = "DataConnector"
+    CLIENT = "Client"
+    BROWSER = "Browser"
     TRANSPORT = "Transport"
     PUBLISHER = "Publisher"
     FACTORY = "Factory"
