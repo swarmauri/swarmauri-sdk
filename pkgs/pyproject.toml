@@ -404,6 +404,21 @@ members = [
     "60-plugins/zdx",
     "40-standards/swarmauri_agent_compacting",
     "40-standards/swarmauri_agent_package_maintenance",
+    "40-standards/swarmauri_agent_execution",
+    "40-standards/swarmauri_agent_supervisor",
+    "40-standards/swarmauri_decisionprovider_rule",
+    "40-standards/swarmauri_decisionprovider_llm",
+    "40-standards/swarmauri_decisionprovider_composite",
+    "40-standards/swarmauri_intentresolver_rule",
+    "40-standards/swarmauri_intentresolver_llm",
+    "40-standards/swarmauri_invoker_intent",
+    "40-standards/swarmauri_skill_task_management",
+    "40-standards/swarmauri_skill_task_decomposition",
+    "40-standards/swarmauri_skill_agent_coordination",
+    "40-standards/swarmauri_skill_delegation",
+    "40-standards/swarmauri_skill_execution_monitoring",
+    "40-standards/swarmauri_skill_human_interaction",
+    "40-standards/swarmauri_skill_replanning",
     "40-standards/swarmauri_agent_runner",
     "40-standards/swarmauri_agent_wimse",
     "40-standards/swarmauri_metric_haversine",
@@ -974,6 +989,21 @@ ptree_dag_extension_example = { workspace = true }
 # snt = { workspace = true }
 swarmauri = { workspace = true }
 swarmauri_agent_package_maintenance = { workspace = true }
+swarmauri_agent_execution = { workspace = true }
+swarmauri_agent_supervisor = { workspace = true }
+swarmauri_decisionprovider_rule = { workspace = true }
+swarmauri_decisionprovider_llm = { workspace = true }
+swarmauri_decisionprovider_composite = { workspace = true }
+swarmauri_intentresolver_rule = { workspace = true }
+swarmauri_intentresolver_llm = { workspace = true }
+swarmauri_invoker_intent = { workspace = true }
+swarmauri_skill_task_management = { workspace = true }
+swarmauri_skill_task_decomposition = { workspace = true }
+swarmauri_skill_agent_coordination = { workspace = true }
+swarmauri_skill_delegation = { workspace = true }
+swarmauri_skill_execution_monitoring = { workspace = true }
+swarmauri_skill_human_interaction = { workspace = true }
+swarmauri_skill_replanning = { workspace = true }
 swarmauri_agent_runner = { workspace = true }
 swarmauri_agent_wimse = { workspace = true }
 swarmauri_base = { workspace = true }

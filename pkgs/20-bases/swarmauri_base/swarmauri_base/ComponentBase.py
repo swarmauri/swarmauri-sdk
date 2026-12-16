@@ -64,6 +64,8 @@ class ResourceTypes(Enum):
     EXECUTION_DRIVER = "ExecutionDriver"
     EXECUTION_CONTROLLER = "ExecutionController"
     WORKFLOW_DEFINITION = "WorkflowDefinition"
+    DECISION_PROVIDER = "DecisionProvider"
+    INTENT_RESOLVER = "IntentResolver"
     INVOKER = "Invoker"
     AUTHORITY_STRATEGY = "AuthorityStrategy"
 
