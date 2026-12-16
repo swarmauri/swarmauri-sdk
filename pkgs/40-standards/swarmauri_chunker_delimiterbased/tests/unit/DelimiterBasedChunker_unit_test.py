@@ -182,3 +182,26 @@ def test_skip_escaped_delimiters_long_backslash_run_without_delimiter():
     )
     text = "\\" * 50000 + "x"
     assert chunker.chunk_text(text) == [text]
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        (r"a\x\,b,c", [r"a\x\,b,", "c"]),
+        (r"a\x\\,b,c", [r"a\x\\,", "b,", "c"]),
+    ],
+)
+def test_skipped_delimiter_preserves_backslash_parity(text, expected):
+    chunker = DelimiterBasedChunker(
+        delimiters=["x\\", ","], skip_escaped_delimiters=True
+    )
+    assert chunker.chunk_text(text) == expected
+
+
+@pytest.mark.unit
+def test_backslash_run_spans_adjacent_delimiters():
+    chunker = DelimiterBasedChunker(
+        delimiters=["\\", ","], skip_escaped_delimiters=True
+    )
+    assert chunker.chunk_text(r"a\\\,b,c") == ["a\\", "\\\\", ",b,", "c"]

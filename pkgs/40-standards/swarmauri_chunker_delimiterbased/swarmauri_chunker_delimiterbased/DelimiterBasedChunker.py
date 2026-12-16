@@ -84,23 +84,23 @@ class DelimiterBasedChunker(ChunkerBase):
     @staticmethod
     def _chunk_skipping_escaped(text: str, alternatives: str) -> List[str]:
         """Split ``text`` on delimiters that are not backslash-escaped."""
-        # Match the plain longest-first alternation, then count the backslashes
-        # immediately before each match. The delimiter is escaped when that
-        # count is odd; it is still consumed whole so that its characters
-        # cannot start a shorter delimiter. The backward scan never crosses the
-        # end of the previous match, keeping the total work linear.
+        # Scan back only to the previous match's start. If the run reaches
+        # that boundary, reuse its known beginning. This includes backslashes
+        # inside delimiters without rescanning long runs for adjacent matches.
         pattern = re.compile(alternatives)
         chunks = []
         start = 0
-        previous_end = 0
+        previous_start = run_start = 0
         for match in pattern.finditer(text):
             position = match.start()
-            while position > previous_end and text[position - 1] == "\\":
+            while position > previous_start and text[position - 1] == "\\":
                 position -= 1
-            if (match.start() - position) % 2 == 0:
+            if position > previous_start:
+                run_start = position
+            previous_start = match.start()
+            if (match.start() - run_start) % 2 == 0:
                 chunks.append(text[start : match.end()])
                 start = match.end()
-            previous_end = match.end()
         chunks.append(text[start:])
 
         chunks = [chunk.strip() for chunk in chunks]
