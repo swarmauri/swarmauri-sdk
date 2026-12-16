@@ -13,11 +13,28 @@ class DelimiterBasedChunker(ChunkerBase):
     A concrete implementation of IChunker that splits text into chunks based on
     specified delimiters. Provide at least one delimiter. Each delimiter must
     be a nonempty literal string.
+
+    Attributes:
+        delimiters: Literal strings that end a chunk. Longer delimiters are
+            matched before shorter ones.
+        skip_escaped_delimiters: When ``True``, a delimiter immediately
+            preceded by an odd number of consecutive backslashes does not
+            split the text, while an even number (including zero) does.
+            An escaped multi-character delimiter is consumed whole, and the
+            original backslashes are kept in the output. Defaults to
+            ``False``, which splits on every delimiter occurrence.
     """
 
     version: str = "0.1.0.dev13"
     delimiters: List[Annotated[str, Field(min_length=1)]] = Field(
         default=[".", "!", "?"], min_length=1
+    )
+    skip_escaped_delimiters: bool = Field(
+        default=False,
+        description=(
+            "Do not split on delimiters preceded by an odd number of "
+            "backslashes."
+        ),
     )
     type: Literal["DelimiterBasedChunker"] = "DelimiterBasedChunker"
 
@@ -38,7 +55,12 @@ class DelimiterBasedChunker(ChunkerBase):
         # Try longer delimiters first so a delimiter that starts with a shorter
         # one (for example "..." and ".") is matched whole.
         delimiters = sorted(self.delimiters, key=len, reverse=True)
-        delimiter_pattern = f"({'|'.join(map(re.escape, delimiters))})"
+        alternatives = "|".join(map(re.escape, delimiters))
+
+        if self.skip_escaped_delimiters:
+            return self._chunk_skipping_escaped(text, alternatives)
+
+        delimiter_pattern = f"({alternatives})"
 
         # Split the text based on the delimiter pattern, including the
         # delimiters in the result
@@ -58,3 +80,28 @@ class DelimiterBasedChunker(ChunkerBase):
         # over from empty input or trailing delimiters
         combined_chunks = [chunk.strip() for chunk in combined_chunks]
         return [chunk for chunk in combined_chunks if chunk]
+
+    @staticmethod
+    def _chunk_skipping_escaped(text: str, alternatives: str) -> List[str]:
+        """Split ``text`` on delimiters that are not backslash-escaped."""
+        # Scan back only to the previous match's start. If the run reaches
+        # that boundary, reuse its known beginning. This includes backslashes
+        # inside delimiters without rescanning long runs for adjacent matches.
+        pattern = re.compile(alternatives)
+        chunks = []
+        start = 0
+        previous_start = run_start = 0
+        for match in pattern.finditer(text):
+            position = match.start()
+            while position > previous_start and text[position - 1] == "\\":
+                position -= 1
+            if position > previous_start:
+                run_start = position
+            previous_start = match.start()
+            if (match.start() - run_start) % 2 == 0:
+                chunks.append(text[start : match.end()])
+                start = match.end()
+        chunks.append(text[start:])
+
+        chunks = [chunk.strip() for chunk in chunks]
+        return [chunk for chunk in chunks if chunk]
