@@ -21,6 +21,8 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
+    "swarmauri_toolkit_client>=0.1.0",
+    "swarmauri_client_mcp>=0.1.0",
     "anyio>=4.7,<5",
     "httpx>=0.28.1,<1",
     "mcp>=1.30,<2",
@@ -35,6 +37,8 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 MCPToolkit = "swarmauri_toolkit_mcpclient:MCPToolkit"
 
 [tool.uv.sources]
+swarmauri_toolkit_client = { workspace = true }
+swarmauri_client_mcp = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_standard = { workspace = true }
 

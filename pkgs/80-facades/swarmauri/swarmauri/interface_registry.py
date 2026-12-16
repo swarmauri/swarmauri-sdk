@@ -124,6 +124,8 @@ class InterfaceRegistry:
             "swarmauri_base.task_mgmt_strategies.TaskMgmtStrategyBase"
         ),
         "swarmauri.toolkits": "swarmauri_base.toolkits.ToolkitBase",
+        "swarmauri.clients": "swarmauri_base.clients.ClientBase",
+        "swarmauri.browsers": "swarmauri_base.browsers.BrowserBase",
         "swarmauri.tools": "swarmauri_base.tools.ToolBase",
         "swarmauri.tracing": None,
         "swarmauri.transports": "swarmauri_base.transports.TransportBase",

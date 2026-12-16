@@ -323,6 +323,24 @@ members = [
     "50-community/swarmauri_tool_zapierhook",
     "50-community/swarmauri_toolkit_github",
     "50-community/swarmauri_toolkit_jupytertoolkit",
+    "50-community/swarmauri_client_mcp",
+    "50-community/swarmauri_client_webmcp",
+    "50-community/swarmauri_browser_playwright",
+    "50-community/swarmauri_toolkit_client",
+    "50-community/swarmauri_toolkit_browser",
+    "50-community/swarmauri_client_cdp",
+    "50-community/swarmauri_client_webdriver",
+    "50-community/swarmauri_client_webdriver_bidi",
+    "50-community/swarmauri_client_openapi",
+    "50-community/swarmauri_browser_selenium",
+    "50-community/swarmauri_browser_cdp",
+    "50-community/swarmauri_browser_webdriver",
+    "50-community/swarmauri_browser_webdriver_bidi",
+    "50-community/swarmauri_client_graphql",
+    "50-community/swarmauri_client_grpc",
+    "50-community/swarmauri_client_a2a",
+    "50-community/swarmauri_browser_extension",
+    "50-community/swarmauri_browser_remote",
     "50-community/swarmauri_toolkit_mcpclient",
     "50-community/swarmauri_video_lipsync_synclabs",
     "50-community/swarmauri_vectorstore_annoy",
@@ -1286,6 +1304,24 @@ swarmauri_toolkit_runtime = { workspace = true }
 swarmauri_toolkit_containertoolkit = { workspace = true }
 swarmauri_toolkit_github = { workspace = true }
 swarmauri_toolkit_jupytertoolkit = { workspace = true }
+swarmauri_client_mcp = { workspace = true }
+swarmauri_client_webmcp = { workspace = true }
+swarmauri_browser_playwright = { workspace = true }
+swarmauri_toolkit_client = { workspace = true }
+swarmauri_toolkit_browser = { workspace = true }
+swarmauri_client_cdp = { workspace = true }
+swarmauri_client_webdriver = { workspace = true }
+swarmauri_client_webdriver_bidi = { workspace = true }
+swarmauri_client_openapi = { workspace = true }
+swarmauri_browser_selenium = { workspace = true }
+swarmauri_browser_cdp = { workspace = true }
+swarmauri_browser_webdriver = { workspace = true }
+swarmauri_browser_webdriver_bidi = { workspace = true }
+swarmauri_client_graphql = { workspace = true }
+swarmauri_client_grpc = { workspace = true }
+swarmauri_client_a2a = { workspace = true }
+swarmauri_browser_extension = { workspace = true }
+swarmauri_browser_remote = { workspace = true }
 swarmauri_toolkit_mcpclient = { workspace = true }
 swarmauri_transport_asgi = { workspace = true }
 swarmauri_transport_h2 = { workspace = true }

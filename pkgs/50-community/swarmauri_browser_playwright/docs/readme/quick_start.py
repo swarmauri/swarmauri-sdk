@@ -1,0 +1,3 @@
+from swarmauri_browser_playwright import PlaywrightBrowser
+
+print(PlaywrightBrowser.__name__)
