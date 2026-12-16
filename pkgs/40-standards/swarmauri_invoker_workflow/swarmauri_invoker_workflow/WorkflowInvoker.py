@@ -13,7 +13,7 @@ from swarmauri_core.invocations import IInvoker, InvocationRequest
 
 @dataclass(frozen=True)
 class WorkflowStep:
-    """Prepare a child request from the original request and preceding value."""
+    """Build a child request from the parent and previous result."""
 
     invoker: IInvoker
     prepare: Callable[[InvocationRequest, Any], InvocationRequest]

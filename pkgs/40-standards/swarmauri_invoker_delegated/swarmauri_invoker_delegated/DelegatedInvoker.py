@@ -13,13 +13,13 @@ from swarmauri_invoker_default import (
 
 @ComponentBase.register_type(InvokerBase, "DelegatedInvoker")
 class DelegatedInvoker(InvokerBase):
-    """Reject workload-only routes even when they would otherwise accept the request."""
+    """Reject workload-only routes."""
 
     type: Literal["DelegatedInvoker"] = "DelegatedInvoker"
     backend: DefaultInvoker = Field(exclude=True, repr=False)
 
     async def invoke(self, request, context):
-        """Require grant narrowing before routing through the default invoker."""
+        """Require grant narrowing before dispatch."""
         edge = self.backend.edges[request.edge_id]
         strategy = self.backend.authorities.get(request.edge_id)
         if (
