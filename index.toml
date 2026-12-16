@@ -8314,14 +8314,209 @@ workspace = true
 composes = ["swarmauri_tool_jupyterclearoutput", "swarmauri_tool_jupyterdisplay", "swarmauri_tool_jupyterdisplayhtml", "swarmauri_tool_jupyterexecuteandconvert", "swarmauri_tool_jupyterexecutecell", "swarmauri_tool_jupyterexecutenotebook", "swarmauri_tool_jupyterexecutenotebookwithparameters", "swarmauri_tool_jupyterexporthtml", "swarmauri_tool_jupyterexportlatex", "swarmauri_tool_jupyterexportmarkdown", "swarmauri_tool_jupyterexportpython", "swarmauri_tool_jupyterfromdict", "swarmauri_tool_jupytergetiopubmessage", "swarmauri_tool_jupytergetshellmessage", "swarmauri_tool_jupyterreadnotebook", "swarmauri_tool_jupyterruncell", "swarmauri_tool_jupytershutdownkernel", "swarmauri_tool_jupyterstartkernel", "swarmauri_tool_jupytervalidatenotebook", "swarmauri_tool_jupyterwritenotebook"]
 
 [[packages]]
+id = "swarmauri-client-mcp"
+name = "swarmauri_client_mcp"
+path = "pkgs/50-community/swarmauri_client_mcp"
+ecosystem = "pypi"
+layer = "50-community"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "client"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
+id = "swarmauri-client-webmcp"
+name = "swarmauri_client_webmcp"
+path = "pkgs/50-community/swarmauri_client_webmcp"
+ecosystem = "pypi"
+layer = "50-community"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "client"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
+id = "swarmauri-browser-playwright"
+name = "swarmauri_browser_playwright"
+path = "pkgs/50-community/swarmauri_browser_playwright"
+ecosystem = "pypi"
+layer = "50-community"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "browser"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
+id = "swarmauri-toolkit-client"
+name = "swarmauri_toolkit_client"
+path = "pkgs/50-community/swarmauri_toolkit_client"
+ecosystem = "pypi"
+layer = "50-community"
+order = 2
+order_reason = "compose client capabilities"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "toolkit"
+role = "orchestrator"
+maturity = "community"
+workspace = true
+
+[[packages]]
+id = "swarmauri-toolkit-browser"
+name = "swarmauri_toolkit_browser"
+path = "pkgs/50-community/swarmauri_toolkit_browser"
+ecosystem = "pypi"
+layer = "50-community"
+order = 2
+order_reason = "compose client capabilities"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-toolkit-client"]
+[packages.metadata.swarmauri]
+family = "toolkit"
+role = "orchestrator"
+maturity = "community"
+workspace = true
+
+[[packages]]
+id = "swarmauri-client-cdp"
+name = "swarmauri_client_cdp"
+path = "pkgs/50-community/swarmauri_client_cdp"
+ecosystem = "pypi"
+layer = "50-community"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "client"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
+id = "swarmauri-client-webdriver"
+name = "swarmauri_client_webdriver"
+path = "pkgs/50-community/swarmauri_client_webdriver"
+ecosystem = "pypi"
+layer = "50-community"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "client"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
+id = "swarmauri-client-webdriver-bidi"
+name = "swarmauri_client_webdriver_bidi"
+path = "pkgs/50-community/swarmauri_client_webdriver_bidi"
+ecosystem = "pypi"
+layer = "50-community"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "client"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
+id = "swarmauri-client-openapi"
+name = "swarmauri_client_openapi"
+path = "pkgs/50-community/swarmauri_client_openapi"
+ecosystem = "pypi"
+layer = "50-community"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "client"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
+id = "swarmauri-browser-selenium"
+name = "swarmauri_browser_selenium"
+path = "pkgs/50-community/swarmauri_browser_selenium"
+ecosystem = "pypi"
+layer = "50-community"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "browser"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
+id = "swarmauri-browser-cdp"
+name = "swarmauri_browser_cdp"
+path = "pkgs/50-community/swarmauri_browser_cdp"
+ecosystem = "pypi"
+layer = "50-community"
+order = 1
+order_reason = "compose client capabilities"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-client-cdp"]
+[packages.metadata.swarmauri]
+family = "browser"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
+id = "swarmauri-browser-webdriver"
+name = "swarmauri_browser_webdriver"
+path = "pkgs/50-community/swarmauri_browser_webdriver"
+ecosystem = "pypi"
+layer = "50-community"
+order = 1
+order_reason = "compose client capabilities"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-client-webdriver"]
+[packages.metadata.swarmauri]
+family = "browser"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
+id = "swarmauri-browser-webdriver-bidi"
+name = "swarmauri_browser_webdriver_bidi"
+path = "pkgs/50-community/swarmauri_browser_webdriver_bidi"
+ecosystem = "pypi"
+layer = "50-community"
+order = 1
+order_reason = "compose client capabilities"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-client-webdriver-bidi"]
+[packages.metadata.swarmauri]
+family = "browser"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
 id = "swarmauri-toolkit-mcpclient"
 name = "swarmauri_toolkit_mcpclient"
 path = "pkgs/50-community/swarmauri_toolkit_mcpclient"
 ecosystem = "pypi"
 layer = "50-community"
-order = 2
+order = 3
 order_reason = "orchestrator signal from metadata for swarmauri_toolkit_mcpclient"
-dependencies = ["swarmauri-base"]
+dependencies = ["swarmauri-base", "swarmauri-client-mcp", "swarmauri-toolkit-client"]
 [packages.metadata.swarmauri]
 family = "toolkit"
 role = "orchestrator"

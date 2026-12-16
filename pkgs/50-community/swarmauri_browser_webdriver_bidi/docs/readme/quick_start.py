@@ -1,0 +1,3 @@
+from swarmauri_browser_webdriver_bidi import WebDriverBiDiBrowser
+
+print(WebDriverBiDiBrowser.__name__)

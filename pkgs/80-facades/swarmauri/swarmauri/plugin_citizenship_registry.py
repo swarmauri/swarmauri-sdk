@@ -944,6 +944,14 @@ class PluginCitizenshipRegistry:
         "swarmauri.tools.BrowserUploadTool": "swarmauri_toolkit_browser.BrowserUploadTool",
         "swarmauri.tools.BrowserDownloadTool": "swarmauri_toolkit_browser.BrowserDownloadTool",
         "swarmauri.tools.BrowserHandleDialogTool": "swarmauri_toolkit_browser.BrowserHandleDialogTool",
+        "swarmauri.clients.CDPClient": "swarmauri_client_cdp.CDPClient",
+        "swarmauri.clients.WebDriverClient": "swarmauri_client_webdriver.WebDriverClient",
+        "swarmauri.clients.WebDriverBiDiClient": "swarmauri_client_webdriver_bidi.WebDriverBiDiClient",
+        "swarmauri.clients.OpenAPIClient": "swarmauri_client_openapi.OpenAPIClient",
+        "swarmauri.browsers.SeleniumBrowser": "swarmauri_browser_selenium.SeleniumBrowser",
+        "swarmauri.browsers.CDPBrowser": "swarmauri_browser_cdp.CDPBrowser",
+        "swarmauri.browsers.WebDriverBrowser": "swarmauri_browser_webdriver.WebDriverBrowser",
+        "swarmauri.browsers.WebDriverBiDiBrowser": "swarmauri_browser_webdriver_bidi.WebDriverBiDiBrowser",
         "swarmauri.toolkits.MCPToolkit": (
             "swarmauri_toolkit_mcpclient.MCPToolkit"
         ),

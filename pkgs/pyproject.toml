@@ -328,6 +328,14 @@ members = [
     "50-community/swarmauri_browser_playwright",
     "50-community/swarmauri_toolkit_client",
     "50-community/swarmauri_toolkit_browser",
+    "50-community/swarmauri_client_cdp",
+    "50-community/swarmauri_client_webdriver",
+    "50-community/swarmauri_client_webdriver_bidi",
+    "50-community/swarmauri_client_openapi",
+    "50-community/swarmauri_browser_selenium",
+    "50-community/swarmauri_browser_cdp",
+    "50-community/swarmauri_browser_webdriver",
+    "50-community/swarmauri_browser_webdriver_bidi",
     "50-community/swarmauri_toolkit_mcpclient",
     "50-community/swarmauri_video_lipsync_synclabs",
     "50-community/swarmauri_vectorstore_annoy",
@@ -1282,6 +1290,14 @@ swarmauri_client_webmcp = { workspace = true }
 swarmauri_browser_playwright = { workspace = true }
 swarmauri_toolkit_client = { workspace = true }
 swarmauri_toolkit_browser = { workspace = true }
+swarmauri_client_cdp = { workspace = true }
+swarmauri_client_webdriver = { workspace = true }
+swarmauri_client_webdriver_bidi = { workspace = true }
+swarmauri_client_openapi = { workspace = true }
+swarmauri_browser_selenium = { workspace = true }
+swarmauri_browser_cdp = { workspace = true }
+swarmauri_browser_webdriver = { workspace = true }
+swarmauri_browser_webdriver_bidi = { workspace = true }
 swarmauri_toolkit_mcpclient = { workspace = true }
 swarmauri_transport_asgi = { workspace = true }
 swarmauri_transport_h2 = { workspace = true }
