@@ -72,6 +72,51 @@ class PluginCitizenshipRegistry:
         "swarmauri.grant_stores.SqliteGrantStore": (
             "swarmauri_grantstore_sqlite.SqliteGrantStore"
         ),
+        "swarmauri.agents.ExecutionAgent": (
+            "swarmauri_agent_execution.ExecutionAgent"
+        ),
+        "swarmauri.agents.SupervisorAgent": (
+            "swarmauri_agent_supervisor.SupervisorAgent"
+        ),
+        "swarmauri.decision_providers.RuleDecisionProvider": (
+            "swarmauri_decisionprovider_rule.RuleDecisionProvider"
+        ),
+        "swarmauri.decision_providers.LLMDecisionProvider": (
+            "swarmauri_decisionprovider_llm.LLMDecisionProvider"
+        ),
+        "swarmauri.decision_providers.CompositeDecisionProvider": (
+            "swarmauri_decisionprovider_composite.CompositeDecisionProvider"
+        ),
+        "swarmauri.intent_resolvers.RuleIntentResolver": (
+            "swarmauri_intentresolver_rule.RuleIntentResolver"
+        ),
+        "swarmauri.intent_resolvers.LLMIntentResolver": (
+            "swarmauri_intentresolver_llm.LLMIntentResolver"
+        ),
+        "swarmauri.invocations.IntentInvoker": (
+            "swarmauri_invoker_intent.IntentInvoker"
+        ),
+        "swarmauri.skills.TaskManagementSkill": (
+            "swarmauri_skill_task_management.TaskManagementSkill"
+        ),
+        "swarmauri.skills.TaskDecompositionSkill": (
+            "swarmauri_skill_task_decomposition.TaskDecompositionSkill"
+        ),
+        "swarmauri.skills.AgentCoordinationSkill": (
+            "swarmauri_skill_agent_coordination.AgentCoordinationSkill"
+        ),
+        "swarmauri.skills.DelegationSkill": (
+            "swarmauri_skill_delegation.DelegationSkill"
+        ),
+        "swarmauri.skills.ExecutionMonitoringSkill": (
+            "swarmauri_skill_execution_monitoring.ExecutionMonitoringSkill"
+        ),
+        "swarmauri.skills.HumanInteractionSkill": (
+            "swarmauri_skill_human_interaction.HumanInteractionSkill"
+        ),
+        "swarmauri.skills.ReplanningSkill": (
+            "swarmauri_skill_replanning.ReplanningSkill"
+        ),
         "swarmauri.invocations.DefaultInvoker": (
             "swarmauri_invoker_default.DefaultInvoker"
         ),

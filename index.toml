@@ -226,6 +226,231 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-agent-execution"
+name = "swarmauri_agent_execution"
+path = "pkgs/40-standards/swarmauri_agent_execution"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "agent"
+role = "orchestrator"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-agent-supervisor"
+name = "swarmauri_agent_supervisor"
+path = "pkgs/40-standards/swarmauri_agent_supervisor"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 1
+order_reason = "compose execution agents"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-agent-execution"]
+[packages.metadata.swarmauri]
+family = "agent"
+role = "orchestrator"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-decisionprovider-rule"
+name = "swarmauri_decisionprovider_rule"
+path = "pkgs/40-standards/swarmauri_decisionprovider_rule"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "decisionprovider"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-decisionprovider-llm"
+name = "swarmauri_decisionprovider_llm"
+path = "pkgs/40-standards/swarmauri_decisionprovider_llm"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "decisionprovider"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-decisionprovider-composite"
+name = "swarmauri_decisionprovider_composite"
+path = "pkgs/40-standards/swarmauri_decisionprovider_composite"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "decisionprovider"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-intentresolver-rule"
+name = "swarmauri_intentresolver_rule"
+path = "pkgs/40-standards/swarmauri_intentresolver_rule"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "intentresolver"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-intentresolver-llm"
+name = "swarmauri_intentresolver_llm"
+path = "pkgs/40-standards/swarmauri_intentresolver_llm"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "intentresolver"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-invoker-intent"
+name = "swarmauri_invoker_intent"
+path = "pkgs/40-standards/swarmauri_invoker_intent"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "invoker"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-skill-task-management"
+name = "swarmauri_skill_task_management"
+path = "pkgs/40-standards/swarmauri_skill_task_management"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "skill"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-skill-task-decomposition"
+name = "swarmauri_skill_task_decomposition"
+path = "pkgs/40-standards/swarmauri_skill_task_decomposition"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "skill"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-skill-agent-coordination"
+name = "swarmauri_skill_agent_coordination"
+path = "pkgs/40-standards/swarmauri_skill_agent_coordination"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "skill"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-skill-delegation"
+name = "swarmauri_skill_delegation"
+path = "pkgs/40-standards/swarmauri_skill_delegation"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "skill"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-skill-execution-monitoring"
+name = "swarmauri_skill_execution_monitoring"
+path = "pkgs/40-standards/swarmauri_skill_execution_monitoring"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "skill"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-skill-human-interaction"
+name = "swarmauri_skill_human_interaction"
+path = "pkgs/40-standards/swarmauri_skill_human_interaction"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "skill"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-skill-replanning"
+name = "swarmauri_skill_replanning"
+path = "pkgs/40-standards/swarmauri_skill_replanning"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "skill"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-agent-runner"
 name = "swarmauri_agent_runner"
 path = "pkgs/40-standards/swarmauri_agent_runner"

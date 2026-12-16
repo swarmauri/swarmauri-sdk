@@ -1,0 +1,24 @@
+import pytest
+from swarmauri_core.decisions import Decision, Observation
+from swarmauri_decisionprovider_llm import LLMDecisionProvider
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "raw",
+    [
+        '{"action":"advance","target":"other"}',
+        '{"action":"approve"}',
+        '{"action":"clarify"}',
+        '{"action":"wait","actor":"root"}',
+        "bad",
+    ],
+)
+async def test_reject_unavailable_transitions(raw):
+    async def complete(prompt):
+        return raw
+
+    with pytest.raises((ValueError, PermissionError)):
+        await LLMDecisionProvider(complete=complete).decide(
+            Observation("t", "brief", (), (Decision("wait"),))
+        )
