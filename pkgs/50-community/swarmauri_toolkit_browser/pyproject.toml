@@ -54,6 +54,9 @@ BrowserDownloadTool = "swarmauri_toolkit_browser:BrowserDownloadTool"
 BrowserHandleDialogTool = "swarmauri_toolkit_browser:BrowserHandleDialogTool"
 
 [tool.uv.sources]
+swarmauri_client_webmcp = { workspace = true }
+swarmauri_browser_extension = { workspace = true }
+swarmauri_browser_playwright = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_toolkit_client = { workspace = true }
@@ -67,6 +70,9 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "swarmauri_client_webmcp",
+    "swarmauri_browser_extension",
+    "swarmauri_browser_playwright",
     "pytest>=8.0",
     "ruff>=0.9.9",
     "readme-standards==0.1.6; python_version >= '3.11'",
