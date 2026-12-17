@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_mean"
-version = "0.1.0"
+version = "0.1.1"
 description = "A measurement that calculates the mean (average) of a list of numerical values."
 readme = "README.md"
 license = "Apache-2.0"
