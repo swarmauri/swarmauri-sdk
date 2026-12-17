@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_patternmatching"
-version = "0.1.0"
+version = "0.1.1"
 description = "A measurement class to calculate the percentage of data points that match a given pattern in a column."
 readme = "README.md"
 license = "Apache-2.0"
