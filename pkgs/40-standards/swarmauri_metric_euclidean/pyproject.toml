@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_metric_euclidean"
-version = "0.1.0"
+version = "0.1.1"
 description = "Euclidean metric (L2 distance) implementation."
 readme = "README.md"
 license = "Apache-2.0"
