@@ -399,6 +399,7 @@ members = [
     "60-plugins/media_signer",
     "60-plugins/swarmauri_tool_signimage",
     "60-plugins/swarmauri_toolkit_image",
+    "60-plugins/swarmauri_toolkit_review",
     "60-plugins/swarmauri_agent_image_tool",
     "60-plugins/swarmauri_agent_image_skill",
     "60-plugins/zdx",
@@ -1003,6 +1004,7 @@ monotone_ops = { workspace = true }
 MediaSigner = { workspace = true }
 swarmauri_tool_signimage = { workspace = true }
 swarmauri_toolkit_image = { workspace = true }
+swarmauri_toolkit_review = { workspace = true }
 swarmauri_agent_image_tool = { workspace = true }
 swarmauri_agent_image_skill = { workspace = true }
 ptree_dag_extension_example = { workspace = true }

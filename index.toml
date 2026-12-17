@@ -9392,6 +9392,21 @@ workspace = true
 composes = ["EmbedXMP", "MediaSigner"]
 
 [[packages]]
+id = "swarmauri-toolkit-review"
+name = "swarmauri_toolkit_review"
+path = "pkgs/60-plugins/swarmauri_toolkit_review"
+ecosystem = "pypi"
+layer = "60-plugins"
+order = 3
+order_reason = "orchestrator signal from metadata for swarmauri_toolkit_review"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-evaluator-composite", "swarmauri-evaluator-missingness", "swarmauri-evaluator-package-readiness", "swarmauri-evaluatorpool-default"]
+[packages.metadata.swarmauri]
+family = "toolkit"
+role = "plugin-orchestrator"
+maturity = "plugin"
+workspace = true
+
+[[packages]]
 id = "swarmauri-toolkit-image"
 name = "swarmauri_toolkit_image"
 path = "pkgs/60-plugins/swarmauri_toolkit_image"

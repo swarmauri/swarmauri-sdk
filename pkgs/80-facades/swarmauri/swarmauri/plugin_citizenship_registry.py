@@ -102,8 +102,12 @@ class PluginCitizenshipRegistry:
         "swarmauri.evaluators.CompositeEvaluator": (
             "swarmauri_evaluator_composite.CompositeEvaluator"
         ),
-        "swarmauri.evaluators.MissingnessEvaluator": "swarmauri_evaluator_missingness.MissingnessEvaluator",
-        "swarmauri.evaluators.PackageReadinessEvaluator": "swarmauri_evaluator_package_readiness.PackageReadinessEvaluator",
+        "swarmauri.evaluators.MissingnessEvaluator": (
+            "swarmauri_evaluator_missingness.MissingnessEvaluator"
+        ),
+        "swarmauri.evaluators.PackageReadinessEvaluator": (
+            "swarmauri_evaluator_package_readiness.PackageReadinessEvaluator"
+        ),
         "swarmauri.agents.MissingnessAgent": (
             "swarmauri_agent_missingness.MissingnessAgent"
         ),
@@ -1342,7 +1346,11 @@ class PluginCitizenshipRegistry:
             "swarmauri_llm_openrouter.OpenRouterVLM"
         ),
     }
-    THIRD_CLASS_REGISTRY: dict[str, str] = {}
+    THIRD_CLASS_REGISTRY: dict[str, str] = {
+        "swarmauri.toolkits.ReviewToolkit": (
+            "swarmauri_toolkit_review.ReviewToolkit"
+        ),
+    }
 
     @classmethod
     def total_registry(cls) -> dict[str, str]:
