@@ -97,3 +97,14 @@ def test_direct_benchmark_matches_frozen_cases():
         for key, row in batch["tasks"].items():
             assert row["verified"] and not row["unknown"]
             assert row["edits"] == cases[key]["count"]
+
+
+@pytest.mark.unit
+def test_archived_trial_sources_match_frozen_hashes():
+    from hashlib import sha256
+
+    root = Path(__file__).parent / "results/live"
+    files = json.loads((root / "frozen.json").read_text())["files"]
+    for name in ("collector.py", "history_trial.py", "live_trial.py"):
+        digest, = (v for k, v in files.items() if Path(k).name == name)
+        assert sha256((root / (name + ".txt")).read_bytes()).hexdigest() == digest
