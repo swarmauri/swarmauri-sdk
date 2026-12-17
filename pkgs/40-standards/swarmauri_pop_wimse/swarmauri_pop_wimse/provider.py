@@ -133,12 +133,11 @@ class WimseVerifier(PopVerifierBase):
         headers = unique([(k.lower(), v) for k, v in req.headers.items()])
         proof = headers["authorization"]
         wit = headers["workload-identity-token"]
-        if (
-            len(proof) > 16384
-            or not wit
-            or not proof.startswith("WPT ")
-            or "txn-token" in headers
-        ):
+        if len(proof) > 16384 or not wit or "txn-token" in headers:
+            raise ValueError()
+        # WPT draft-02 section 2 allows one or more ASCII spaces.
+        scheme, _, token = proof.partition(" ")
+        if scheme.lower() != "wpt" or not token:
             raise ValueError()
         # Supplied by the relying party only after validating this exact WIT.
         if extras["validated_wit"] != wit:
@@ -164,7 +163,7 @@ class WimseVerifier(PopVerifierBase):
             or policy.require_bind not in (None, BindType.JKT)
         ):
             raise ValueError()
-        h, p, s = proof[4:].split(".")
+        h, p, s = token.lstrip(" ").split(".")
         header = json.loads(decode(h).decode(), object_pairs_hook=unique)
         if header != _HEADER:
             raise ValueError()

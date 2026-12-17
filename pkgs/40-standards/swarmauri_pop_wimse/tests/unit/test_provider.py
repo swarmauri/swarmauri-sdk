@@ -93,6 +93,26 @@ async def test_provider():
             extras=extras,
         )
     proof = req.headers["Authorization"]
+    token = proof.split(" ", 1)[1]
+    for prefix in ("wpt ", "WpT   ", "WPT  "):
+        variant = replace(
+            req, headers=dict(req.headers, Authorization=prefix + token)
+        )
+        await provider.verify_http(
+            variant, cnf, replay=DemoReplay(), extras=extras
+        )
+        with pytest.raises(PoPVerificationError):
+            await provider.verify_http(
+                variant, cnf, replay=replay, extras=extras
+            )
+    for prefix in ("Bearer ", "WPT", "WPT\t", "WPT \t", " WPT "):
+        variant = replace(
+            req, headers=dict(req.headers, Authorization=prefix + token)
+        )
+        with pytest.raises(PoPVerificationError):
+            await provider.verify_http(
+                variant, cnf, replay=DemoReplay(), extras=extras
+            )
     changed = proof.rsplit(".", 1)[0] + "." + encode(bytes(64))
     with pytest.raises(PoPVerificationError):
         await provider.verify_http(
