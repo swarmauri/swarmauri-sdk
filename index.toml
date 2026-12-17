@@ -130,7 +130,7 @@ ecosystem = "pypi"
 layer = "30-standard-kernel"
 order = 1
 order_reason = "build after same-layer component dependencies"
-dependencies = ["swarmauri-document-default", "swarmauri-retry-http", "swarmauri-vector-default"]
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-document-default", "swarmauri-retry-http", "swarmauri-vector-default"]
 [packages.metadata.swarmauri]
 family = "standard-kernel"
 role = "standard-kernel"
@@ -188,9 +188,9 @@ name = "swarmauri_agent_compacting"
 path = "pkgs/40-standards/swarmauri_agent_compacting"
 ecosystem = "pypi"
 layer = "40-standards"
-order = 0
-order_reason = "single-capability package by default"
-dependencies = ["swarmauri-standard"]
+order = 1
+order_reason = "Follows swarmauri-conversation-compacting within the layer."
+dependencies = ["swarmauri-base", "swarmauri-conversation-compacting", "swarmauri-core", "swarmauri-standard"]
 [packages.metadata.swarmauri]
 family = "agent"
 role = "atomic-concrete"
@@ -203,8 +203,8 @@ name = "swarmauri_agent_package_maintenance"
 path = "pkgs/40-standards/swarmauri_agent_package_maintenance"
 ecosystem = "pypi"
 layer = "40-standards"
-order = 0
-order_reason = "single-capability package by default"
+order = 3
+order_reason = "Follows swarmauri-toolkit-containertoolkit, swarmauri-toolkit-runtime, swarmauri-toolkit-skillset within the layer."
 [packages.metadata.swarmauri]
 family = "agent"
 role = "atomic-concrete"
@@ -501,8 +501,8 @@ name = "swarmauri_agent_runner"
 path = "pkgs/40-standards/swarmauri_agent_runner"
 ecosystem = "pypi"
 layer = "40-standards"
-order = 0
-order_reason = "single-capability package by default"
+order = 1
+order_reason = "Follows swarmauri-tool-askuser within the layer."
 [packages.metadata.swarmauri]
 family = "agent"
 role = "atomic-concrete"
@@ -515,8 +515,8 @@ name = "swarmauri_agent_skill"
 path = "pkgs/40-standards/swarmauri_agent_skill"
 ecosystem = "pypi"
 layer = "40-standards"
-order = 0
-order_reason = "single-capability package by default"
+order = 1
+order_reason = "Follows swarmauri-tool-skill-execution within the layer."
 [packages.metadata.swarmauri]
 family = "agent"
 role = "atomic-concrete"
@@ -1100,7 +1100,7 @@ ecosystem = "pypi"
 layer = "40-standards"
 order = 0
 order_reason = "single-capability package by default"
-dependencies = ["swarmauri-standard"]
+dependencies = ["swarmauri-base", "swarmauri-standard"]
 [packages.metadata.swarmauri]
 family = "conversation"
 role = "atomic-concrete"
@@ -4967,8 +4967,8 @@ name = "swarmauri_process_docker"
 path = "pkgs/40-standards/swarmauri_process_docker"
 ecosystem = "pypi"
 layer = "40-standards"
-order = 0
-order_reason = "single-capability package by default"
+order = 1
+order_reason = "Follows swarmauri-process-subprocess within the layer."
 [packages.metadata.swarmauri]
 family = "process"
 role = "atomic-concrete"
@@ -4981,8 +4981,8 @@ name = "swarmauri_process_kubernetes"
 path = "pkgs/40-standards/swarmauri_process_kubernetes"
 ecosystem = "pypi"
 layer = "40-standards"
-order = 0
-order_reason = "single-capability package by default"
+order = 1
+order_reason = "Follows swarmauri-process-subprocess within the layer."
 [packages.metadata.swarmauri]
 family = "process"
 role = "atomic-concrete"
@@ -5569,8 +5569,8 @@ name = "swarmauri_tokens_jwt"
 path = "pkgs/40-standards/swarmauri_tokens_jwt"
 ecosystem = "pypi"
 layer = "40-standards"
-order = 0
-order_reason = "single-capability package by default"
+order = 2
+order_reason = "Follows swarmauri-signing-jws within the layer."
 [packages.metadata.swarmauri]
 family = "tokens"
 role = "atomic-concrete"
@@ -5984,8 +5984,8 @@ name = "swarmauri_tool_subprocess"
 path = "pkgs/40-standards/swarmauri_tool_subprocess"
 ecosystem = "pypi"
 layer = "40-standards"
-order = 0
-order_reason = "single-capability package by default"
+order = 1
+order_reason = "Follows swarmauri-process-subprocess within the layer."
 [packages.metadata.swarmauri]
 family = "tool"
 role = "atomic-concrete"
@@ -6418,8 +6418,8 @@ name = "swarmauri_tts_gemini_dialogue"
 path = "pkgs/40-standards/swarmauri_tts_gemini_dialogue"
 ecosystem = "pypi"
 layer = "40-standards"
-order = 0
-order_reason = "single-capability package by default"
+order = 1
+order_reason = "Follows swarmauri-tts-gemini within the layer."
 [packages.metadata.swarmauri]
 family = "tts"
 role = "atomic-concrete"
@@ -6783,8 +6783,8 @@ name = "swarmauri_middleware_jwt"
 path = "pkgs/40-standards/swarmauri_middleware_jwt"
 ecosystem = "pypi"
 layer = "40-standards"
-order = 2
-order_reason = "raised to order 2 because it depends on same-layer package swarmauri_signing_jws at 40.1"
+order = 3
+order_reason = "Follows swarmauri-tokens-jwt within the layer."
 dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-signing-jws", "swarmauri-tokens-jwt"]
 [packages.metadata.swarmauri]
 family = "middleware"
@@ -6870,15 +6870,15 @@ composes = ["swarmauri_certs_x509verify", "swarmauri_cipher_suite_tls13", "swarm
 [[packages]]
 id = "swarmauri-workflow-delegatedresearch"
 name = "swarmauri_workflow_delegatedresearch"
-path = "pkgs/40-standards/swarmauri_workflow_delegatedresearch"
+path = "pkgs/70-experimental/swarmauri_workflow_delegatedresearch"
 ecosystem = "pypi"
-layer = "40-standards"
-order = 2
-order_reason = "orchestrator signal from metadata for swarmauri_workflow_delegatedresearch"
+layer = "70-experimental"
+order = 3
+order_reason = "Follows swarmauri-workflow-statedriven within the layer."
 [packages.metadata.swarmauri]
 family = "workflow"
-role = "orchestrator"
-maturity = "standard"
+role = "experimental-orchestrator"
+maturity = "experimental"
 workspace = true
 
 [[packages]]
@@ -6887,9 +6887,9 @@ name = "swarmauri_workflow_documentassistant"
 path = "pkgs/40-standards/swarmauri_workflow_documentassistant"
 ecosystem = "pypi"
 layer = "40-standards"
-order = 2
-order_reason = "orchestrator signal from metadata for swarmauri_workflow_documentassistant"
-dependencies = ["swarmauri-serviceregistry-default"]
+order = 3
+order_reason = "Follows swarmauri-tokens-jwt within the layer."
+dependencies = ["swarmauri-agent-runner", "swarmauri-base", "swarmauri-core", "swarmauri-delegation-attenuating", "swarmauri-execution-default", "swarmauri-grantstore-sqlite", "swarmauri-invoker-default", "swarmauri-keyprovider-local", "swarmauri-permission-explicit", "swarmauri-runstore-sqlite", "swarmauri-serviceregistry-default", "swarmauri-standard", "swarmauri-taskmanager-default", "swarmauri-taskstore-sqlite", "swarmauri-tokens-jwt", "swarmauri-transport-httpx"]
 [packages.metadata.swarmauri]
 family = "workflow"
 role = "orchestrator"
@@ -7247,8 +7247,8 @@ name = "swarmauri_live_model_amazon_nova"
 path = "pkgs/50-community/swarmauri_live_model_amazon_nova"
 ecosystem = "pypi"
 layer = "50-community"
-order = 0
-order_reason = "single-capability package by default"
+order = 1
+order_reason = "Follows swarmauri-provider-amazon-nova within the layer."
 [packages.metadata.swarmauri]
 family = "live"
 role = "atomic-concrete"
@@ -7261,8 +7261,8 @@ name = "swarmauri_live_model_gemini"
 path = "pkgs/50-community/swarmauri_live_model_gemini"
 ecosystem = "pypi"
 layer = "50-community"
-order = 0
-order_reason = "single-capability package by default"
+order = 1
+order_reason = "Follows swarmauri-provider-gemini within the layer."
 [packages.metadata.swarmauri]
 family = "live"
 role = "atomic-concrete"
@@ -7275,8 +7275,8 @@ name = "swarmauri_live_model_openai"
 path = "pkgs/50-community/swarmauri_live_model_openai"
 ecosystem = "pypi"
 layer = "50-community"
-order = 0
-order_reason = "single-capability package by default"
+order = 1
+order_reason = "Follows swarmauri-provider-openai within the layer."
 [packages.metadata.swarmauri]
 family = "live"
 role = "atomic-concrete"
@@ -7289,8 +7289,8 @@ name = "swarmauri_live_model_qwen"
 path = "pkgs/50-community/swarmauri_live_model_qwen"
 ecosystem = "pypi"
 layer = "50-community"
-order = 0
-order_reason = "single-capability package by default"
+order = 1
+order_reason = "Follows swarmauri-provider-qwen within the layer."
 [packages.metadata.swarmauri]
 family = "live"
 role = "atomic-concrete"
@@ -7303,8 +7303,8 @@ name = "swarmauri_live_model_xai"
 path = "pkgs/50-community/swarmauri_live_model_xai"
 ecosystem = "pypi"
 layer = "50-community"
-order = 0
-order_reason = "single-capability package by default"
+order = 1
+order_reason = "Follows swarmauri-provider-xai within the layer."
 [packages.metadata.swarmauri]
 family = "live"
 role = "atomic-concrete"
@@ -7482,7 +7482,7 @@ ecosystem = "pypi"
 layer = "50-community"
 order = 0
 order_reason = "single-capability package by default"
-dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-retry-http"]
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-retry-http", "swarmauri-standard"]
 [packages.metadata.swarmauri]
 family = "llm"
 role = "atomic-concrete"
@@ -7556,7 +7556,7 @@ ecosystem = "pypi"
 layer = "50-community"
 order = 0
 order_reason = "single-capability package by default"
-dependencies = ["swarmauri-base", "swarmauri-core"]
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-standard", "swarmauri-tts-openai"]
 [packages.metadata.swarmauri]
 family = "llm"
 role = "atomic-concrete"
@@ -7599,8 +7599,8 @@ name = "swarmauri_llm_xai"
 path = "pkgs/50-community/swarmauri_llm_xai"
 ecosystem = "pypi"
 layer = "50-community"
-order = 0
-order_reason = "single-capability package by default"
+order = 1
+order_reason = "Follows swarmauri-provider-xai within the layer."
 [packages.metadata.swarmauri]
 family = "llm"
 role = "atomic-concrete"
@@ -9144,8 +9144,8 @@ name = "swarmauri_agent_image_skill"
 path = "pkgs/60-plugins/swarmauri_agent_image_skill"
 ecosystem = "pypi"
 layer = "60-plugins"
-order = 0
-order_reason = "single-capability package by default"
+order = 5
+order_reason = "Follows swarmauri-agent-image-tool within the layer."
 [packages.metadata.swarmauri]
 family = "agent"
 role = "plugin"
@@ -9158,8 +9158,8 @@ name = "swarmauri_agent_image_tool"
 path = "pkgs/60-plugins/swarmauri_agent_image_tool"
 ecosystem = "pypi"
 layer = "60-plugins"
-order = 0
-order_reason = "single-capability package by default"
+order = 4
+order_reason = "Follows swarmauri-toolkit-image within the layer."
 [packages.metadata.swarmauri]
 family = "agent"
 role = "plugin"
@@ -9202,8 +9202,8 @@ name = "swarmauri_tool_signimage"
 path = "pkgs/60-plugins/swarmauri_tool_signimage"
 ecosystem = "pypi"
 layer = "60-plugins"
-order = 0
-order_reason = "single-capability package by default"
+order = 2
+order_reason = "Follows mediasigner within the layer."
 [packages.metadata.swarmauri]
 family = "tool"
 role = "plugin"
@@ -9262,8 +9262,8 @@ name = "swarmauri_toolkit_image"
 path = "pkgs/60-plugins/swarmauri_toolkit_image"
 ecosystem = "pypi"
 layer = "60-plugins"
-order = 2
-order_reason = "orchestrator signal from metadata for swarmauri_toolkit_image"
+order = 3
+order_reason = "Follows swarmauri-tool-signimage within the layer."
 [packages.metadata.swarmauri]
 family = "toolkit"
 role = "plugin-orchestrator"
