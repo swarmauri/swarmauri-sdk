@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_sum"
-version = "0.1.0"
+version = "0.1.1"
 description = "Sum the numbers in a list or pandas Series."
 readme = "README.md"
 license = "Apache-2.0"
