@@ -3,7 +3,8 @@
 from .binding import make_cnf_cose, make_cnf_jkt, make_cnf_x5t, normalize_cnf
 from .PopSignerMixin import PopSignerMixin, RequestContext
 from .PopSigningBase import PopSigningBase
-from .PopVerifierMixin import PopVerifierBase, PopVerifierMixin
+from .PopVerifierBase import PopVerifierBase
+from .PopVerifierMixin import PopVerifierMixin
 from .util import canon_htm_htu, sha256_b64u
 
 __all__ = [

@@ -987,6 +987,23 @@ class PluginCitizenshipRegistry:
         "swarmauri.mre_cryptos.MlKemMreCrypto": (
             "swarmauri_mre_crypto_mlkem.MlKemMreCrypto"
         ),
+        "swarmauri.cryptos.AesCrypto": "swarmauri_crypto_aes.AesCrypto",
+        "swarmauri.cryptos.ChaChaCrypto": (
+            "swarmauri_crypto_chacha.ChaChaCrypto"
+        ),
+        "swarmauri.key_providers.TpmKeyProvider": (
+            "swarmauri_keyprovider_tpm.TpmKeyProvider"
+        ),
+        "swarmauri.pop_signers.WimseSigner": "swarmauri_pop_wimse.WimseSigner",
+        "swarmauri.pop_verifiers.WimseVerifier": (
+            "swarmauri_pop_wimse.WimseVerifier"
+        ),
+        "swarmauri.signings.MlDsaSigner": (
+            "swarmauri_signing_mldsa.MlDsaSigner"
+        ),
+        "swarmauri.signings.SlhDsaSigner": (
+            "swarmauri_signing_slhdsa.SlhDsaSigner"
+        ),
         "swarmauri.cryptos.RustCrypto": "swarmauri_crypto_rust.RustCrypto",
         "swarmauri.clients.MCPClient": "swarmauri_client_mcp.MCPClient",
         "swarmauri.clients.WebMCPClient": (
