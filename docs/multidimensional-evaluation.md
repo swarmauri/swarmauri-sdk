@@ -56,6 +56,12 @@ Build profiles with `Profile.from_result(report)`. Supply them to `Archive` for 
 - `reconcile(target)` selects verified positive references for confirmed failures by greedy weighted set cover. Optional costs are positive numbers keyed by subject ID and revision pairs. References include source evidence. The algorithm provides a candidate plan without guaranteeing minimum cost or compatibility. Unknowns require investigation. Adapt the relevant changes and evaluate a fresh revision.
 - `profile.actions()` puts mandatory failures before evidence requests and advisory findings. `trajectory.transitions()` compares successive revisions. Comparisons reveal changes in outcomes, so two different wrong outputs both count as failures.
 
+## Repo Review
+
+Use [the comparison skill](../plugins/repo-review/skills/compare-revisions/SKILL.md) or send a request from the [quality guide](../plugins/repo-review/references/quality.md) to the local `evaluate_quality` operation. From the SDK checkout run `uv run --directory pkgs --package swarmauri_toolkit_review swarmauri-review evaluate_quality --schema` to inspect the CLI request. The same operation runs over MCP. The target is the last snapshot. The tool never applies suggested edits.
+
+
+
 ## Reconcile independent experiments
 
 Use `Experiment` to describe an evaluated variant of the same subject at a fixed baseline. Declare canonical read and write resource IDs, including shared dependencies. Each candidate must have a distinct revision from the baseline and current evidence. A wave excludes any candidate that loses a passing check, drops coverage, introduces an unknown or claims a gain without verification.
