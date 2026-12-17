@@ -47,6 +47,8 @@ Choose `swarmauri_keyprovider_local` when your integration needs in-memory key p
 
 ### Features
 
+- Create standalone ML-KEM keys using `KeyAlg.MLKEM512`, `KeyAlg.MLKEM768` or `KeyAlg.MLKEM1024`. Check `supports()["algs"]` first. Request `include_secret=True` only when the export policy permits it.
+
 - `LocalKeyProvider`: Store and manage keys entirely in memory.
 
 ### Non-Goals

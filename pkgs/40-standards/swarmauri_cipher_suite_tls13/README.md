@@ -45,6 +45,8 @@ Choose `swarmauri_cipher_suite_tls13` when your integration needs tLS 1.3 cipher
 
 ### Features
 
+- Read `features()["named_groups"]` for the three hybrid and three standalone ML-KEM identifiers. Pass `params={"group":"MLKEM768"}` separately from the record cipher suite. The transport determines runtime availability.
+
 - `Tls13CipherSuite`: TLS 1.3 record protection algorithms.
 
 ### Non-Goals
