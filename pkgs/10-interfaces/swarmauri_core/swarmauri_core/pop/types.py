@@ -8,6 +8,7 @@ from typing import Mapping
 class PoPKind(str, Enum):
     """Supported proof-of-possession scheme identifiers."""
 
+    WIMSE = "wimse"
     JWT_DPoP = "jwtpop"
     CWT = "cwtpop"
     X509 = "x509pop"
