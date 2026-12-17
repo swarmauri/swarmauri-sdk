@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_ratioofsums"
-version = "0.1.0"
+version = "0.1.1"
 description = "A measurement class to calculate the ratio of the sum of two columns in a DataFrame."
 readme = "README.md"
 license = "Apache-2.0"
