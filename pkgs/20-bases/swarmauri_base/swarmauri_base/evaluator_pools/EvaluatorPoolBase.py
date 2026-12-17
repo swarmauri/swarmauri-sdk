@@ -3,7 +3,6 @@ import logging
 import threading
 from collections.abc import Callable, Sequence
 from concurrent import futures
-from functools import partial
 from typing import Any, TypeVar
 
 from pydantic import Field
@@ -14,6 +13,9 @@ from swarmauri_core.programs.IProgram import IProgram
 
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 from swarmauri_base.evaluator_results.EvalResultBase import EvalResultBase
+
+from swarmauri_base.evaluator_results.structured import normalize_result
+
 
 logger = logging.getLogger(__name__)
 P = TypeVar("P", bound=IProgram)
@@ -126,48 +128,43 @@ class EvaluatorPoolBase(IEvaluatorPool, ComponentBase):
     async def evaluate_async(
         self, programs: Sequence[P], **kwargs
     ) -> Sequence[IEvalResult]:
-        loop = asyncio.get_event_loop()
-        return await loop.run_in_executor(
-            self.executor, partial(self.evaluate, programs, **kwargs)
-        )
+        # The coordinator must not occupy a worker needed by its own tasks.
+        return await asyncio.to_thread(self.evaluate, programs, **kwargs)
+
+    def _submit(self, evaluators, subject):
+        if evaluators and self.executor is None:
+            raise RuntimeError("Initialize the evaluator pool before dispatch")
+        return {
+            name: self.executor.submit(evaluator.evaluate, subject)
+            for name, evaluator in evaluators.items()
+        }
 
     def _dispatch(self, programs: Sequence[P]) -> Sequence[IEvalResult]:
-        if not self.evaluators:
-            return [self._create_eval_result(p, {}, {}) for p in programs]
-
-        results: list[IEvalResult] = []
+        with self.lock:
+            registered = dict(self.evaluators.items())
+        results = []
         for program in programs:
-            scores: dict[str, float] = {}
-            metadata: dict[str, Any] = {}
-
-            futures_map = {
-                self.executor.submit(evaluator.evaluate, program): name
-                for name, evaluator in self.evaluators.items()
-            }
-
-            for future in futures.as_completed(futures_map):
-                name = futures_map[future]
+            scores = {}
+            metadata = {}
+            errors = []
+            for name, future in self._submit(registered, program).items():
                 try:
-                    res = future.result()
-                    if isinstance(res, IEvalResult):
-                        scores[name] = res.score
-                        metadata[name] = res.metadata
-                    else:  # legacy dict result
-                        scores[name] = res.get("score", 0.0)
-                        metadata[name] = res.get("metadata", {})
-                except Exception as e:
-                    logger.error("Evaluator '%s' failed: %s", name, e)
+                    scores[name], metadata[name] = normalize_result(
+                        future.result()
+                    )
+                except Exception as exc:
+                    logger.error("Evaluator '%s' failed: %s", name, exc)
                     scores[name] = 0.0
-                    metadata[name] = {"error": str(e)}
-
-            agg_score = self.aggregate(scores.values()) if scores else 0.0
+                    metadata[name] = {"error": str(exc) or type(exc).__name__}
+                    errors.append(name)
             results.append(
                 self._create_eval_result(
                     program,
                     scores,
                     {
                         "evaluator_metadata": metadata,
-                        "aggregate_score": agg_score,
+                        "incomplete": bool(errors) or not registered,
+                        "failed_evaluators": errors,
                     },
                 )
             )
@@ -205,7 +202,11 @@ class EvaluatorPoolBase(IEvaluatorPool, ComponentBase):
         return EvalResultBase(
             program=program,
             score=agg_score,
-            metadata={"evaluator_scores": scores, **metadata},
+            metadata={
+                "evaluator_scores": scores,
+                "aggregate_score": agg_score,
+                **metadata,
+            },
         )
 
     def pre_process(self, programs: Sequence[P]) -> Sequence[P]:
