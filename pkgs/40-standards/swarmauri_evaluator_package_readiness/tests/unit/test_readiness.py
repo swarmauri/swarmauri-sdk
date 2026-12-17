@@ -108,3 +108,48 @@ def test_inferred_mapping_is_advisory(request_fixture):
     assert [
         row.finding.severity for row in result.children if row.finding
     ] == ["advisory"]
+
+
+@pytest.mark.unit
+def test_only_resolved_reexports_clear_readiness(request_fixture):
+    req = replace(request_fixture, sdk=False)
+    ev = PackageReadinessEvaluator()
+    folder = req.root / req.package
+    (folder / "demo.py").unlink()
+    package = folder / "demo"
+    package.mkdir()
+    init = package / "__init__.py"
+    init.write_text("from nonexistent_module import Demo")
+    assert ev.evaluate(req).verdict == "indeterminate"
+    init.write_text("from .impl import Example as Demo")
+    impl = package / "impl.py"
+    impl.write_text("from demo import Demo as Example")
+    assert ev.evaluate(req).verdict == "indeterminate"
+    impl.write_text("class Example: pass")
+    assert ev.evaluate(req).verdict == "ready"
+
+
+@pytest.mark.unit
+def test_fixture_changes_expire_pytest_evidence(request_fixture):
+    req = replace(request_fixture, sdk=False, require_tests=True)
+    ev = PackageReadinessEvaluator()
+    tests = req.root / req.package / "tests"
+    tests.mkdir()
+    (tests / "test_demo.py").write_text("def test_demo(): pass")
+    data = tests / "inputs.csv"
+    data.write_text("before")
+    revision = ev.evaluate(req).context.subject.revision
+    req = replace(
+        req,
+        evidence={
+            "pytest": dict(
+                status="pass",
+                package=req.package,
+                revision=revision,
+                location="ci",
+            )
+        },
+    )
+    assert ev.evaluate(req).verdict == "ready"
+    data.write_text("after")
+    assert ev.evaluate(req).verdict == "indeterminate"

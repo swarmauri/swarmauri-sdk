@@ -20,7 +20,6 @@ class CompositeEvaluatorBase(StructuredEvaluatorBase, ICompositeEvaluator):
         children = tuple(children)
         rows = list(leaves(children))
         counts = Counter(row.outcome for row in rows)
-        applicable = [r for r in rows if r.outcome != "not_applicable"]
 
         def reliable(row):
             evidence = row.observation.evidence
@@ -29,6 +28,9 @@ class CompositeEvaluatorBase(StructuredEvaluatorBase, ICompositeEvaluator):
                 and evidence.revision == context.subject.revision
             )
 
+        applicable = [
+            r for r in rows if r.outcome != "not_applicable" or not reliable(r)
+        ]
         known = sum(
             r.outcome in {"pass", "fail"} and reliable(r) for r in applicable
         )

@@ -109,16 +109,7 @@ class Snapshot:
                     raise ValueError("Linked directory in package")
             for name in sorted(files):
                 path = Path(directory) / name
-                if path.suffix in {
-                    ".py",
-                    ".toml",
-                    ".md",
-                    ".json",
-                    ".rst",
-                    ".yaml",
-                    ".yml",
-                } or name in {"LICENSE", "NOTICE"}:
-                    collect(path.relative_to(root).as_posix())
+                collect(path.relative_to(root).as_posix())
         if review.sdk:
             for name in (REGISTRY, WORKSPACE, "index.toml", "AGENTS.md"):
                 collect(name)
@@ -139,6 +130,54 @@ class Snapshot:
 
     def text(self, name):
         return self.files[name].decode("utf-8-sig")
+
+
+def resolve_export(snap, module, attr, seen=frozenset()):
+    """Follow local from-imports without executing the reviewed package."""
+    stem = module.replace(".", "/")
+    candidates = [
+        snap.local(prefix + stem + suffix)
+        for prefix in ("", "src/")
+        for suffix in ("/__init__.py", ".py")
+    ]
+    path = next((p for p in candidates if p in snap.files), candidates[0])
+    key = (module, attr)
+    if key in seen or len(seen) >= 32:
+        return path, None
+    try:
+        tree = ast.parse(snap.text(path))
+    except KeyError:
+        return path, None
+    except (SyntaxError, UnicodeError):
+        return path, False
+    for node in reversed(tree.body):
+        if isinstance(
+            node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)
+        ):
+            if node.name == attr:
+                return path, True
+        if not isinstance(node, (ast.ImportFrom, ast.Import)):
+            continue
+        for alias in node.names:
+            if (alias.asname or alias.name) != attr:
+                continue
+            if isinstance(node, ast.Import) or not node.module:
+                return path, None
+            target = node.module
+            if node.level:
+                package = (
+                    module
+                    if path.endswith("/__init__.py")
+                    else module.rpartition(".")[0]
+                )
+                parts = package.split(".")
+                if not package or node.level > len(parts):
+                    return path, None
+                target = ".".join(
+                    parts[: len(parts) + 1 - node.level] + [target]
+                )
+            return resolve_export(snap, target, alias.name, seen | {key})
+    return path, None
 
 
 class PresenceCheck(CheckBase):
@@ -384,37 +423,7 @@ class PackageReadinessEvaluator(CompositeEvaluatorBase):
             if not valid:
                 continue
             module, attr = target.split(":")
-            stem = module.replace(".", "/")
-            candidates = [
-                snap.local(prefix + stem + suffix)
-                for prefix in ("", "src/")
-                for suffix in ("/__init__.py", ".py")
-            ]
-            path = next(
-                (p for p in candidates if p in snap.files), candidates[0]
-            )
-            exported = False
-            try:
-                tree = ast.parse(snap.text(path))
-                symbols = {
-                    n.name
-                    for n in tree.body
-                    if isinstance(
-                        n,
-                        (ast.FunctionDef, ast.ClassDef, ast.AsyncFunctionDef),
-                    )
-                }
-                symbols.update(
-                    a.asname or a.name
-                    for n in tree.body
-                    if isinstance(n, (ast.Import, ast.ImportFrom))
-                    for a in n.names
-                )
-                exported = True if attr in symbols else None
-            except KeyError:
-                exported = None
-            except (SyntaxError, UnicodeError):
-                exported = False
+            path, exported = resolve_export(snap, module, attr)
             record(
                 "export:" + key,
                 path,
@@ -473,6 +482,7 @@ class PackageReadinessEvaluator(CompositeEvaluatorBase):
                 fresh = (
                     report.get("revision") == snap.revision
                     and report.get("package") == snap.package
+                    and not snap.errors
                     and report.get("location")
                 )
                 status = report.get("status")
