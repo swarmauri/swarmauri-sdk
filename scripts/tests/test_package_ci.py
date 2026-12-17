@@ -1,0 +1,69 @@
+"""Exercise the package selector used by change validation."""
+
+import json
+from pathlib import Path
+import tomllib
+
+import pytest
+
+from scripts.package_ci import main, select_packages
+from scripts.pypi_environment import ARCHIVED, PENDING
+
+
+def test_catalog_packages_are_selectable():
+    with (Path(__file__).parents[2] / "index.toml").open("rb") as catalog:
+        packages = tomllib.load(catalog)["packages"]
+    for package in packages:
+        root = Path(package["path"])
+        changes = f"{root.as_posix()}/pyproject.toml\0".encode()
+        expected = (
+            []
+            if package["layer"] in ARCHIVED
+            else [{"package_path": root.relative_to("pkgs").as_posix(), "tests": ""}]
+        )
+        assert select_packages([package], changes) == expected
+
+
+def test_only_changed_code_once():
+    packages = [
+        {"path": f"pkgs/{layer}/example", "layer": layer}
+        for layer in [PENDING, *ARCHIVED, "40-standards"]
+    ]
+    changes = [f"pkgs/{layer}/example/src/main.py" for layer in [PENDING, *ARCHIVED]]
+    changes += [
+        "pkgs/40-standards/example/README.md",
+        "pkgs/40-standards/example/doc.rst",
+        "pkgs/unknown/mod.py",
+        "pkgs/pyproject.toml",
+        changes[0],
+    ]
+    assert select_packages(packages, "\0".join(changes).encode()) == [
+        {"package_path": f"{PENDING}/example", "tests": ""}
+    ]
+
+
+@pytest.mark.parametrize("size", [0, 256, 257, 512, 513])
+def test_matrix_capacity(size, monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("GITHUB_OUTPUT", "output")
+    roots = [f"40-standards/pkg{i:03}" for i in reversed(range(size))]
+    Path("index.toml").write_text(
+        "packages = [\n"
+        + "".join(f'{{path="pkgs/{root}", layer="40-standards"}},\n' for root in roots)
+        + "]"
+    )
+    Path("changed_files.bin").write_bytes(
+        b"".join(f"pkgs/{root}/test.py\0".encode() for root in roots)
+    )
+    if size > 512:
+        with pytest.raises(SystemExit, match="exceeding"):
+            main()
+        assert not Path("output").exists()
+        return
+    main()
+    outputs = dict(
+        line.split("=", 1) for line in Path("output").read_text().splitlines()
+    )
+    expected = [{"package_path": root, "tests": ""} for root in sorted(roots)]
+    assert json.loads(outputs["matrix"]) == expected[:256]
+    assert json.loads(outputs["overflow_matrix"]) == expected[256:]

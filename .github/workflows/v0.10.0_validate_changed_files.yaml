@@ -46,7 +46,7 @@ jobs:
         run: python -m pip install index.toml-contracts==0.4.0 packaging pytest
 
       - name: Validate index.toml
-        run: python -m pytest -q scripts/tests/test_index_toml.py scripts/tests/test_pypi_environment.py
+        run: python -m pytest -q scripts/tests/test_index_toml.py scripts/tests/test_pypi_environment.py scripts/tests/test_package_ci.py
 
       - name: Validate Python version declarations
         run: python scripts/verify_python_support.py
@@ -69,43 +69,7 @@ jobs:
       # ──────────────────────────────────────────────────────────────────────────
       - name: Detect changes and generate test matrix
         id: detect
-        run: |
-          python3 - <<'PY'
-          import json
-          import os
-          from pathlib import Path
-          import tomllib
-
-          with open("index.toml", "rb") as index_file:
-              index = tomllib.load(index_file)
-          from scripts.pypi_environment import ARCHIVED
-          package_roots = {
-              Path(entry["path"]) for entry in index["packages"]
-              if entry["layer"] not in ARCHIVED
-          }
-          selected = set()
-          for file in Path("changed_files.bin").read_bytes().split(b"\0"):
-              if not file:
-                  continue
-              path = Path(os.fsdecode(file))
-              if path.suffix in {".md", ".rst"}:
-                  continue
-              for parent in path.parents:
-                  if parent in package_roots:
-                      selected.add(parent.relative_to("pkgs").as_posix())
-                      break
-
-          if len(selected) > 512:
-              raise SystemExit(
-                  f"Detected {len(selected)} packages, exceeding the two 256-job matrices."
-              )
-
-          entries = [{"package_path": name, "tests": ""} for name in sorted(selected)]
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              print(f"matrix={json.dumps(entries[:256], separators=(',', ':'))}", file=output)
-              print(f"overflow_matrix={json.dumps(entries[256:], separators=(',', ':'))}", file=output)
-          print(f"Detected {len(entries)} packages for validation.")
-          PY
+        run: python -m scripts.package_ci
 
   # ─────────────────────────────────────────────────────────────────────────────
   # Job: run-tests  – executes once per package reported in matrix
