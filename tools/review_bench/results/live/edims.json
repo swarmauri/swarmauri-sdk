@@ -1,0 +1,469 @@
+{
+  "1": {
+    "times": [
+      1.6229068000102416,
+      1.7262174999923445,
+      1.6529734999639913,
+      1.6648988999659196
+    ],
+    "median": 1.6589361999649554,
+    "schedule": [
+      {
+        "tasks": [
+          "R13"
+        ],
+        "gains": [
+          "missingness:R13/pkgs/40-standards/swarmauri_pop_cwt/swarmauri_pop_cwt/py.typed",
+          "missingness:R13/pkgs/40-standards/swarmauri_pop_dpop/swarmauri_pop_dpop/py.typed",
+          "missingness:R13/pkgs/40-standards/swarmauri_pop_x509/swarmauri_pop_x509/py.typed"
+        ],
+        "quality": {
+          "consistency": 0.0,
+          "drift": 1.0,
+          "missingness": 0.3333333333333333
+        }
+      },
+      {
+        "tasks": [
+          "R07"
+        ],
+        "gains": [
+          "consistency:R07/pkgs/090_engines/tigrbl_engine_membloom/src/tigrbl_engine_membloom/__init__.py",
+          "consistency:R07/pkgs/090_engines/tigrbl_engine_memdedupe/src/tigrbl_engine_memdedupe/__init__.py"
+        ],
+        "quality": {
+          "consistency": 0.1,
+          "drift": 1.0,
+          "missingness": 0.3333333333333333
+        }
+      },
+      {
+        "tasks": [
+          "R14"
+        ],
+        "gains": [
+          "consistency:R14/pkgs/090_engines/tigrbl_engine_inmemcache/src/tigrbl_engine_inmemcache/__init__.py",
+          "consistency:R14/pkgs/090_engines/tigrbl_engine_inmemory/src/tigrbl_engine_inmemory/__init__.py"
+        ],
+        "quality": {
+          "consistency": 0.2,
+          "drift": 1.0,
+          "missingness": 0.3333333333333333
+        }
+      },
+      {
+        "tasks": [
+          "R16"
+        ],
+        "gains": [
+          "consistency:R16/pkgs/090_engines/tigrbl_engine_memkv/src/tigrbl_engine_memkv/__init__.py",
+          "consistency:R16/pkgs/090_engines/tigrbl_engine_memlru/src/tigrbl_engine_memlru/__init__.py"
+        ],
+        "quality": {
+          "consistency": 0.3,
+          "drift": 1.0,
+          "missingness": 0.3333333333333333
+        }
+      },
+      {
+        "tasks": [
+          "R26"
+        ],
+        "gains": [
+          "consistency:R26/pkgs/090_engines/tigrbl_engine_mempubsub/src/tigrbl_engine_mempubsub/__init__.py",
+          "consistency:R26/pkgs/090_engines/tigrbl_engine_memqueue/src/tigrbl_engine_memqueue/__init__.py"
+        ],
+        "quality": {
+          "consistency": 0.4,
+          "drift": 1.0,
+          "missingness": 0.3333333333333333
+        }
+      },
+      {
+        "tasks": [
+          "R00"
+        ],
+        "gains": [
+          "consistency:R00/pkgs/090_engines/tigrbl_engine_s3fs/src/tigrbl_engine_s3fs/__init__.py"
+        ],
+        "quality": {
+          "consistency": 0.45,
+          "drift": 1.0,
+          "missingness": 0.3333333333333333
+        }
+      },
+      {
+        "tasks": [
+          "R01"
+        ],
+        "gains": [
+          "missingness:R01/pkgs/00-typing/swarmauri_typing/swarmauri_typing/py.typed"
+        ],
+        "quality": {
+          "consistency": 0.45,
+          "drift": 1.0,
+          "missingness": 0.4444444444444444
+        }
+      },
+      {
+        "tasks": [
+          "R03"
+        ],
+        "gains": [
+          "consistency:R03/pkgs/70-experimental/monotone_ops/src/monotone_ops/__init__.py"
+        ],
+        "quality": {
+          "consistency": 0.5,
+          "drift": 1.0,
+          "missingness": 0.4444444444444444
+        }
+      },
+      {
+        "tasks": [
+          "R05"
+        ],
+        "gains": [
+          "consistency:R05/pkgs/70-experimental/mto/src/mto/__init__.py"
+        ],
+        "quality": {
+          "consistency": 0.55,
+          "drift": 1.0,
+          "missingness": 0.4444444444444444
+        }
+      },
+      {
+        "tasks": [
+          "R06"
+        ],
+        "gains": [
+          "consistency:R06/pkgs/10-interfaces/swarmauri_core/swarmauri_core/__init__.py"
+        ],
+        "quality": {
+          "consistency": 0.6,
+          "drift": 1.0,
+          "missingness": 0.4444444444444444
+        }
+      },
+      {
+        "tasks": [
+          "R08"
+        ],
+        "gains": [
+          "consistency:R08/src/tigrbl_spiffe/__init__.py"
+        ],
+        "quality": {
+          "consistency": 0.65,
+          "drift": 1.0,
+          "missingness": 0.4444444444444444
+        }
+      },
+      {
+        "tasks": [
+          "R10"
+        ],
+        "gains": [
+          "missingness:R10/pkgs/40-standards/swarmauri_middleware_cachecontrol/swarmauri_middleware_cachecontrol/py.typed"
+        ],
+        "quality": {
+          "consistency": 0.65,
+          "drift": 1.0,
+          "missingness": 0.5555555555555556
+        }
+      },
+      {
+        "tasks": [
+          "R11"
+        ],
+        "gains": [
+          "missingness:R11/pkgs/040_atoms/tigrbl_atoms/tigrbl_atoms/py.typed"
+        ],
+        "quality": {
+          "consistency": 0.65,
+          "drift": 1.0,
+          "missingness": 0.6666666666666666
+        }
+      },
+      {
+        "tasks": [
+          "R12"
+        ],
+        "gains": [
+          "consistency:R12/pkgs/002_model/tigrbl_model/tigrbl_model/__init__.py"
+        ],
+        "quality": {
+          "consistency": 0.7,
+          "drift": 1.0,
+          "missingness": 0.6666666666666666
+        }
+      },
+      {
+        "tasks": [
+          "R17"
+        ],
+        "gains": [
+          "consistency:R17/pkgs/001_spec/tigrbl_spec/tigrbl_spec/__init__.py"
+        ],
+        "quality": {
+          "consistency": 0.75,
+          "drift": 1.0,
+          "missingness": 0.6666666666666666
+        }
+      },
+      {
+        "tasks": [
+          "R18"
+        ],
+        "gains": [
+          "missingness:R18/pkgs/150_client/tigrbl_client/tigrbl_client/py.typed"
+        ],
+        "quality": {
+          "consistency": 0.75,
+          "drift": 1.0,
+          "missingness": 0.7777777777777778
+        }
+      },
+      {
+        "tasks": [
+          "R19"
+        ],
+        "gains": [
+          "consistency:R19/pkgs/70-experimental/layout_engine/src/layout_engine/__init__.py"
+        ],
+        "quality": {
+          "consistency": 0.8,
+          "drift": 1.0,
+          "missingness": 0.7777777777777778
+        }
+      },
+      {
+        "tasks": [
+          "R21"
+        ],
+        "gains": [
+          "missingness:R21/pkgs/60-runtime/tba-cli-identity/src/tba_cli_identity/py.typed"
+        ],
+        "quality": {
+          "consistency": 0.8,
+          "drift": 1.0,
+          "missingness": 0.8888888888888888
+        }
+      },
+      {
+        "tasks": [
+          "R23"
+        ],
+        "gains": [
+          "consistency:R23/pkgs/090_engines/tigrbl_engine_rom/src/tigrbl_engine_rom/__init__.py"
+        ],
+        "quality": {
+          "consistency": 0.85,
+          "drift": 1.0,
+          "missingness": 0.8888888888888888
+        }
+      },
+      {
+        "tasks": [
+          "R24"
+        ],
+        "gains": [
+          "missingness:R24/pkgs/080_facade/tigrbl/tigrbl/py.typed"
+        ],
+        "quality": {
+          "consistency": 0.85,
+          "drift": 1.0,
+          "missingness": 1.0
+        }
+      },
+      {
+        "tasks": [
+          "R25"
+        ],
+        "gains": [
+          "consistency:R25/pkgs/090_engines/tigrbl_engine_memrate/src/tigrbl_engine_memrate/__init__.py"
+        ],
+        "quality": {
+          "consistency": 0.9,
+          "drift": 1.0,
+          "missingness": 1.0
+        }
+      },
+      {
+        "tasks": [
+          "R28"
+        ],
+        "gains": [
+          "consistency:R28/pkgs/090_engines/tigrbl_engine_s3/src/tigrbl_engine_s3/__init__.py"
+        ],
+        "quality": {
+          "consistency": 0.95,
+          "drift": 1.0,
+          "missingness": 1.0
+        }
+      },
+      {
+        "tasks": [
+          "R29"
+        ],
+        "gains": [
+          "consistency:R29/pkgs/50-community/swarmauri_tool_dalechallreadability/swarmauri_tool_dalechallreadability/__init__.py"
+        ],
+        "quality": {
+          "consistency": 1.0,
+          "drift": 1.0,
+          "missingness": 1.0
+        }
+      }
+    ],
+    "initial": {
+      "consistency": 0.0,
+      "drift": 1.0,
+      "missingness": 0.0
+    },
+    "final": {
+      "consistency": 1.0,
+      "drift": 1.0,
+      "missingness": 1.0
+    },
+    "revision": "652c03df0ae4d562214e1c2988053f0f7ae7a025daccb5b71276e582b6afbe6a"
+  },
+  "4": {
+    "times": [
+      0.46979999996256083,
+      0.4695635000243783,
+      0.5047476000036113,
+      0.4506637000013143
+    ],
+    "median": 0.46968174999346957,
+    "schedule": [
+      {
+        "tasks": [
+          "R13",
+          "R07",
+          "R14",
+          "R16"
+        ],
+        "gains": [
+          "consistency:R07/pkgs/090_engines/tigrbl_engine_membloom/src/tigrbl_engine_membloom/__init__.py",
+          "consistency:R07/pkgs/090_engines/tigrbl_engine_memdedupe/src/tigrbl_engine_memdedupe/__init__.py",
+          "consistency:R14/pkgs/090_engines/tigrbl_engine_inmemcache/src/tigrbl_engine_inmemcache/__init__.py",
+          "consistency:R14/pkgs/090_engines/tigrbl_engine_inmemory/src/tigrbl_engine_inmemory/__init__.py",
+          "consistency:R16/pkgs/090_engines/tigrbl_engine_memkv/src/tigrbl_engine_memkv/__init__.py",
+          "consistency:R16/pkgs/090_engines/tigrbl_engine_memlru/src/tigrbl_engine_memlru/__init__.py",
+          "missingness:R13/pkgs/40-standards/swarmauri_pop_cwt/swarmauri_pop_cwt/py.typed",
+          "missingness:R13/pkgs/40-standards/swarmauri_pop_dpop/swarmauri_pop_dpop/py.typed",
+          "missingness:R13/pkgs/40-standards/swarmauri_pop_x509/swarmauri_pop_x509/py.typed"
+        ],
+        "quality": {
+          "consistency": 0.3,
+          "drift": 1.0,
+          "missingness": 0.3333333333333333
+        }
+      },
+      {
+        "tasks": [
+          "R26",
+          "R00",
+          "R01",
+          "R03"
+        ],
+        "gains": [
+          "consistency:R00/pkgs/090_engines/tigrbl_engine_s3fs/src/tigrbl_engine_s3fs/__init__.py",
+          "consistency:R03/pkgs/70-experimental/monotone_ops/src/monotone_ops/__init__.py",
+          "consistency:R26/pkgs/090_engines/tigrbl_engine_mempubsub/src/tigrbl_engine_mempubsub/__init__.py",
+          "consistency:R26/pkgs/090_engines/tigrbl_engine_memqueue/src/tigrbl_engine_memqueue/__init__.py",
+          "missingness:R01/pkgs/00-typing/swarmauri_typing/swarmauri_typing/py.typed"
+        ],
+        "quality": {
+          "consistency": 0.5,
+          "drift": 1.0,
+          "missingness": 0.4444444444444444
+        }
+      },
+      {
+        "tasks": [
+          "R05",
+          "R06",
+          "R08",
+          "R10"
+        ],
+        "gains": [
+          "consistency:R05/pkgs/70-experimental/mto/src/mto/__init__.py",
+          "consistency:R06/pkgs/10-interfaces/swarmauri_core/swarmauri_core/__init__.py",
+          "consistency:R08/src/tigrbl_spiffe/__init__.py",
+          "missingness:R10/pkgs/40-standards/swarmauri_middleware_cachecontrol/swarmauri_middleware_cachecontrol/py.typed"
+        ],
+        "quality": {
+          "consistency": 0.65,
+          "drift": 1.0,
+          "missingness": 0.5555555555555556
+        }
+      },
+      {
+        "tasks": [
+          "R11",
+          "R12",
+          "R17",
+          "R18"
+        ],
+        "gains": [
+          "consistency:R12/pkgs/002_model/tigrbl_model/tigrbl_model/__init__.py",
+          "consistency:R17/pkgs/001_spec/tigrbl_spec/tigrbl_spec/__init__.py",
+          "missingness:R11/pkgs/040_atoms/tigrbl_atoms/tigrbl_atoms/py.typed",
+          "missingness:R18/pkgs/150_client/tigrbl_client/tigrbl_client/py.typed"
+        ],
+        "quality": {
+          "consistency": 0.75,
+          "drift": 1.0,
+          "missingness": 0.7777777777777778
+        }
+      },
+      {
+        "tasks": [
+          "R19",
+          "R21",
+          "R23",
+          "R24"
+        ],
+        "gains": [
+          "consistency:R19/pkgs/70-experimental/layout_engine/src/layout_engine/__init__.py",
+          "consistency:R23/pkgs/090_engines/tigrbl_engine_rom/src/tigrbl_engine_rom/__init__.py",
+          "missingness:R21/pkgs/60-runtime/tba-cli-identity/src/tba_cli_identity/py.typed",
+          "missingness:R24/pkgs/080_facade/tigrbl/tigrbl/py.typed"
+        ],
+        "quality": {
+          "consistency": 0.85,
+          "drift": 1.0,
+          "missingness": 1.0
+        }
+      },
+      {
+        "tasks": [
+          "R25",
+          "R28",
+          "R29"
+        ],
+        "gains": [
+          "consistency:R25/pkgs/090_engines/tigrbl_engine_memrate/src/tigrbl_engine_memrate/__init__.py",
+          "consistency:R28/pkgs/090_engines/tigrbl_engine_s3/src/tigrbl_engine_s3/__init__.py",
+          "consistency:R29/pkgs/50-community/swarmauri_tool_dalechallreadability/swarmauri_tool_dalechallreadability/__init__.py"
+        ],
+        "quality": {
+          "consistency": 1.0,
+          "drift": 1.0,
+          "missingness": 1.0
+        }
+      }
+    ],
+    "initial": {
+      "consistency": 0.0,
+      "drift": 1.0,
+      "missingness": 0.0
+    },
+    "final": {
+      "consistency": 1.0,
+      "drift": 1.0,
+      "missingness": 1.0
+    },
+    "revision": "652c03df0ae4d562214e1c2988053f0f7ae7a025daccb5b71276e582b6afbe6a"
+  }
+}

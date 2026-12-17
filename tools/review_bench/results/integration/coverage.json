@@ -1,0 +1,242 @@
+{
+  "R00": {
+    "scope_type": "facade",
+    "route": "review",
+    "required": 2,
+    "reported": 2,
+    "matched": 2,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R01": {
+    "scope_type": "facade",
+    "route": "review",
+    "required": 7,
+    "reported": 7,
+    "matched": 7,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R02": {
+    "scope_type": "facade",
+    "route": "review",
+    "required": 3,
+    "reported": 3,
+    "matched": 3,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R03": {
+    "scope_type": "facade",
+    "route": "review",
+    "required": 3,
+    "reported": 3,
+    "matched": 3,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R04": {
+    "scope_type": "facade",
+    "route": "review",
+    "required": 7,
+    "reported": 7,
+    "matched": 7,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R05": {
+    "scope_type": "facade",
+    "route": "review",
+    "required": 3,
+    "reported": 3,
+    "matched": 3,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R06": {
+    "scope_type": "facade",
+    "route": "review",
+    "required": 3,
+    "reported": 3,
+    "matched": 3,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R07": {
+    "scope_type": "imports",
+    "route": "review",
+    "required": 1,
+    "reported": 1,
+    "matched": 1,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R08": {
+    "scope_type": "imports",
+    "route": "review",
+    "required": 1,
+    "reported": 1,
+    "matched": 1,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R09": {
+    "scope_type": "imports",
+    "route": "review",
+    "required": 1,
+    "reported": 1,
+    "matched": 1,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R10": {
+    "scope_type": "imports",
+    "route": "review",
+    "required": 1,
+    "reported": 1,
+    "matched": 1,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R11": {
+    "scope_type": "imports",
+    "route": "review",
+    "required": 2,
+    "reported": 2,
+    "matched": 2,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R12": {
+    "scope_type": "imports",
+    "route": "review",
+    "required": 1,
+    "reported": 1,
+    "matched": 1,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R13": {
+    "scope_type": "imports",
+    "route": "review",
+    "required": 8,
+    "reported": 8,
+    "matched": 8,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R14": {
+    "scope_type": "imports",
+    "route": "review",
+    "required": 8,
+    "reported": 8,
+    "matched": 8,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R15": {
+    "scope_type": "sources",
+    "route": "review",
+    "required": 14,
+    "reported": 14,
+    "matched": 14,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R16": {
+    "scope_type": "sources",
+    "route": "review",
+    "required": 3,
+    "reported": 3,
+    "matched": 3,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R17": {
+    "scope_type": "sources",
+    "route": "review",
+    "required": 3,
+    "reported": 3,
+    "matched": 3,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R18": {
+    "scope_type": "sources",
+    "route": "review",
+    "required": 3,
+    "reported": 3,
+    "matched": 3,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R19": {
+    "scope_type": "sources",
+    "route": "review",
+    "required": 3,
+    "reported": 3,
+    "matched": 3,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R20": {
+    "scope_type": "sources",
+    "route": "review",
+    "required": 4,
+    "reported": 4,
+    "matched": 4,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R21": {
+    "scope_type": "clean",
+    "route": "inspect",
+    "required": 0,
+    "reported": 0,
+    "matched": 0,
+    "first_match": null,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R22": {
+    "scope_type": "clean",
+    "route": "inspect",
+    "required": 0,
+    "reported": 0,
+    "matched": 0,
+    "first_match": null,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "R23": {
+    "scope_type": "clean",
+    "route": "inspect",
+    "required": 0,
+    "reported": 0,
+    "matched": 0,
+    "first_match": null,
+    "omitted": 0,
+    "unparsed": 0
+  }
+}

@@ -1,0 +1,553 @@
+{
+  "protocol": {
+    "schedule": [
+      [
+        "S1",
+        1,
+        "review"
+      ],
+      [
+        "S0",
+        1,
+        "control"
+      ],
+      [
+        "S3",
+        1,
+        "control"
+      ],
+      [
+        "S4",
+        1,
+        "control"
+      ],
+      [
+        "S2",
+        1,
+        "review"
+      ],
+      [
+        "S5",
+        1,
+        "review"
+      ],
+      [
+        "S5",
+        2,
+        "review"
+      ],
+      [
+        "S3",
+        2,
+        "control"
+      ],
+      [
+        "S1",
+        2,
+        "review"
+      ],
+      [
+        "S2",
+        2,
+        "control"
+      ],
+      [
+        "S4",
+        2,
+        "review"
+      ],
+      [
+        "S0",
+        2,
+        "control"
+      ],
+      [
+        "S2",
+        3,
+        "control"
+      ],
+      [
+        "S5",
+        3,
+        "review"
+      ],
+      [
+        "S4",
+        3,
+        "review"
+      ],
+      [
+        "S1",
+        3,
+        "control"
+      ],
+      [
+        "S0",
+        3,
+        "control"
+      ],
+      [
+        "S3",
+        3,
+        "review"
+      ]
+    ],
+    "cases": "f720d6bd1226cd895303e43102d7e6bae6fa9a9af0ed275cc12449ae67760280",
+    "prompts": "21fdc9dc0e30a9e99c072a03d486f708b3ae59638202ae9e3f60d9ac01f0044e",
+    "guide": "5cc2a2d304dbd13eee79ac2bf631f18ce8c0448d9044d466d50edfc1ab7fd71e",
+    "runner": "ba853a08e868b2cf795be025434c98cd36521ae509b5a257c76d004d76538976",
+    "budget": 120
+  },
+  "rows": [
+    {
+      "task": "S0",
+      "repeat": 1,
+      "arm": "control",
+      "commands": 5,
+      "ok": 3,
+      "action": 44.949589199968614,
+      "completion": 44.97117119998438,
+      "elapsed": 44.97117119998438,
+      "incorrect": 0,
+      "tokens": 153170
+    },
+    {
+      "task": "S0",
+      "repeat": 1,
+      "arm": "review",
+      "commands": 1,
+      "ok": 1,
+      "action": 13.327929300023243,
+      "completion": 13.342789700021967,
+      "elapsed": 13.342789700021967,
+      "incorrect": 0,
+      "tokens": 50785
+    },
+    {
+      "task": "S0",
+      "repeat": 2,
+      "arm": "control",
+      "commands": 5,
+      "ok": 3,
+      "action": 41.50064929999644,
+      "completion": 41.52577400003793,
+      "elapsed": 41.52577400003793,
+      "incorrect": 0,
+      "tokens": 154078
+    },
+    {
+      "task": "S0",
+      "repeat": 2,
+      "arm": "review",
+      "commands": 2,
+      "ok": 2,
+      "action": 16.505520000006072,
+      "completion": 16.521353500022087,
+      "elapsed": 16.521353500022087,
+      "incorrect": 0,
+      "tokens": 86727
+    },
+    {
+      "task": "S0",
+      "repeat": 3,
+      "arm": "control",
+      "commands": 5,
+      "ok": 3,
+      "action": 36.979115100053605,
+      "completion": 36.995942000008654,
+      "elapsed": 36.995942000008654,
+      "incorrect": 0,
+      "tokens": 153982
+    },
+    {
+      "task": "S0",
+      "repeat": 3,
+      "arm": "review",
+      "commands": 1,
+      "ok": 1,
+      "action": 12.008038199972361,
+      "completion": 12.024400199996307,
+      "elapsed": 12.024400199996307,
+      "incorrect": 0,
+      "tokens": 51178
+    },
+    {
+      "task": "S1",
+      "repeat": 1,
+      "arm": "control",
+      "commands": 6,
+      "ok": 4,
+      "action": 40.75803469994571,
+      "completion": 40.7807653999771,
+      "elapsed": 40.7807653999771,
+      "incorrect": 0,
+      "tokens": 180062
+    },
+    {
+      "task": "S1",
+      "repeat": 1,
+      "arm": "review",
+      "commands": 1,
+      "ok": 1,
+      "action": 11.897638000024017,
+      "completion": 11.911566400027368,
+      "elapsed": 11.911566400027368,
+      "incorrect": 0,
+      "tokens": 51178
+    },
+    {
+      "task": "S1",
+      "repeat": 2,
+      "arm": "control",
+      "commands": 4,
+      "ok": 3,
+      "action": 31.31043579999823,
+      "completion": 31.33530689997133,
+      "elapsed": 31.33530689997133,
+      "incorrect": 0,
+      "tokens": 127582
+    },
+    {
+      "task": "S1",
+      "repeat": 2,
+      "arm": "review",
+      "commands": 1,
+      "ok": 1,
+      "action": 20.594513299991377,
+      "completion": 20.609898099966813,
+      "elapsed": 20.609898099966813,
+      "incorrect": 0,
+      "tokens": 51480
+    },
+    {
+      "task": "S1",
+      "repeat": 3,
+      "arm": "control",
+      "commands": 5,
+      "ok": 3,
+      "action": 33.6952975000022,
+      "completion": 33.720804600045085,
+      "elapsed": 33.720804600045085,
+      "incorrect": 0,
+      "tokens": 153390
+    },
+    {
+      "task": "S1",
+      "repeat": 3,
+      "arm": "review",
+      "commands": 2,
+      "ok": 2,
+      "action": 14.571976499981247,
+      "completion": 14.58725169999525,
+      "elapsed": 14.58725169999525,
+      "incorrect": 0,
+      "tokens": 86687
+    },
+    {
+      "task": "S2",
+      "repeat": 1,
+      "arm": "control",
+      "commands": 3,
+      "ok": 2,
+      "action": 27.731309700000565,
+      "completion": 27.781129999959376,
+      "elapsed": 27.781129999959376,
+      "incorrect": 0,
+      "tokens": 102165
+    },
+    {
+      "task": "S2",
+      "repeat": 1,
+      "arm": "review",
+      "commands": 1,
+      "ok": 1,
+      "action": 13.265923400002066,
+      "completion": 13.321750800008886,
+      "elapsed": 13.321750800008886,
+      "incorrect": 0,
+      "tokens": 51692
+    },
+    {
+      "task": "S2",
+      "repeat": 2,
+      "arm": "control",
+      "commands": 3,
+      "ok": 2,
+      "action": 20.080543100018986,
+      "completion": 20.146395199990366,
+      "elapsed": 20.146395199990366,
+      "incorrect": 0,
+      "tokens": 102722
+    },
+    {
+      "task": "S2",
+      "repeat": 2,
+      "arm": "review",
+      "commands": 1,
+      "ok": 1,
+      "action": 14.046319200017024,
+      "completion": 14.078249000012875,
+      "elapsed": 14.078249000012875,
+      "incorrect": 0,
+      "tokens": 51547
+    },
+    {
+      "task": "S2",
+      "repeat": 3,
+      "arm": "control",
+      "commands": 3,
+      "ok": 2,
+      "action": 24.81397169997217,
+      "completion": 24.859076099994127,
+      "elapsed": 24.859076099994127,
+      "incorrect": 0,
+      "tokens": 102618
+    },
+    {
+      "task": "S2",
+      "repeat": 3,
+      "arm": "review",
+      "commands": 1,
+      "ok": 1,
+      "action": 13.984961299982388,
+      "completion": 14.019114399969112,
+      "elapsed": 14.019114399969112,
+      "incorrect": 0,
+      "tokens": 51690
+    },
+    {
+      "task": "S3",
+      "repeat": 1,
+      "arm": "control",
+      "commands": 4,
+      "ok": 2,
+      "action": 23.791573899972718,
+      "completion": 23.868718500016257,
+      "elapsed": 23.868718500016257,
+      "incorrect": 0,
+      "tokens": 128556
+    },
+    {
+      "task": "S3",
+      "repeat": 1,
+      "arm": "review",
+      "commands": 1,
+      "ok": 1,
+      "action": 15.607231200032402,
+      "completion": 15.631007399992086,
+      "elapsed": 15.631007399992086,
+      "incorrect": 0,
+      "tokens": 52146
+    },
+    {
+      "task": "S3",
+      "repeat": 2,
+      "arm": "control",
+      "commands": 3,
+      "ok": 2,
+      "action": 32.48580470000161,
+      "completion": 32.52300260000629,
+      "elapsed": 32.52300260000629,
+      "incorrect": 0,
+      "tokens": 102867
+    },
+    {
+      "task": "S3",
+      "repeat": 2,
+      "arm": "review",
+      "commands": 1,
+      "ok": 1,
+      "action": 16.609715699974913,
+      "completion": 16.633757399977185,
+      "elapsed": 16.633757399977185,
+      "incorrect": 0,
+      "tokens": 52099
+    },
+    {
+      "task": "S3",
+      "repeat": 3,
+      "arm": "control",
+      "commands": 4,
+      "ok": 2,
+      "action": 24.755509099981282,
+      "completion": 24.795985899982043,
+      "elapsed": 24.795985899982043,
+      "incorrect": 0,
+      "tokens": 128505
+    },
+    {
+      "task": "S3",
+      "repeat": 3,
+      "arm": "review",
+      "commands": 1,
+      "ok": 1,
+      "action": 15.049017900018953,
+      "completion": 15.071898100024555,
+      "elapsed": 15.071898100024555,
+      "incorrect": 0,
+      "tokens": 52113
+    },
+    {
+      "task": "S4",
+      "repeat": 1,
+      "arm": "control",
+      "commands": 2,
+      "ok": 1,
+      "action": 24.56191829999443,
+      "completion": 24.753307699982543,
+      "elapsed": 24.753307699982543,
+      "incorrect": 0,
+      "tokens": 78256
+    },
+    {
+      "task": "S4",
+      "repeat": 1,
+      "arm": "review",
+      "commands": 1,
+      "ok": 1,
+      "action": 17.387014000036288,
+      "completion": 17.511696200002916,
+      "elapsed": 17.511696200002916,
+      "incorrect": 0,
+      "tokens": 52423
+    },
+    {
+      "task": "S4",
+      "repeat": 2,
+      "arm": "control",
+      "commands": 3,
+      "ok": 1,
+      "action": 20.975935099995695,
+      "completion": 21.13008339999942,
+      "elapsed": 21.13008339999942,
+      "incorrect": 0,
+      "tokens": 103477
+    },
+    {
+      "task": "S4",
+      "repeat": 2,
+      "arm": "review",
+      "commands": 1,
+      "ok": 1,
+      "action": 19.15672549995361,
+      "completion": 19.273647399968468,
+      "elapsed": 19.273647399968468,
+      "incorrect": 0,
+      "tokens": 53707
+    },
+    {
+      "task": "S4",
+      "repeat": 3,
+      "arm": "control",
+      "commands": 2,
+      "ok": 1,
+      "action": 17.030976500012912,
+      "completion": 17.193138000031468,
+      "elapsed": 17.193138000031468,
+      "incorrect": 0,
+      "tokens": 78148
+    },
+    {
+      "task": "S4",
+      "repeat": 3,
+      "arm": "review",
+      "commands": 1,
+      "ok": 1,
+      "action": 17.422046400024556,
+      "completion": 17.593499500013422,
+      "elapsed": 17.593499500013422,
+      "incorrect": 0,
+      "tokens": 53747
+    },
+    {
+      "task": "S5",
+      "repeat": 1,
+      "arm": "control",
+      "commands": 4,
+      "ok": 2,
+      "action": 20.90881650004303,
+      "completion": 20.91518970002653,
+      "elapsed": 20.91518970002653,
+      "incorrect": 0,
+      "tokens": 128578
+    },
+    {
+      "task": "S5",
+      "repeat": 1,
+      "arm": "review",
+      "commands": 1,
+      "ok": 1,
+      "action": 12.546901300025638,
+      "completion": 12.556211200018879,
+      "elapsed": 12.556211200018879,
+      "incorrect": 0,
+      "tokens": 51137
+    },
+    {
+      "task": "S5",
+      "repeat": 2,
+      "arm": "control",
+      "commands": 3,
+      "ok": 2,
+      "action": 17.09005130000878,
+      "completion": 17.095735200040508,
+      "elapsed": 17.095735200040508,
+      "incorrect": 0,
+      "tokens": 102679
+    },
+    {
+      "task": "S5",
+      "repeat": 2,
+      "arm": "review",
+      "commands": 1,
+      "ok": 1,
+      "action": 12.943398900039028,
+      "completion": 12.947682800004259,
+      "elapsed": 12.947682800004259,
+      "incorrect": 0,
+      "tokens": 51061
+    },
+    {
+      "task": "S5",
+      "repeat": 3,
+      "arm": "control",
+      "commands": 3,
+      "ok": 2,
+      "action": 25.959401200001594,
+      "completion": 25.96555950003676,
+      "elapsed": 25.96555950003676,
+      "incorrect": 0,
+      "tokens": 102645
+    },
+    {
+      "task": "S5",
+      "repeat": 3,
+      "arm": "review",
+      "commands": 1,
+      "ok": 1,
+      "action": 11.7547171000042,
+      "completion": 11.758945500012487,
+      "elapsed": 11.758945500012487,
+      "incorrect": 0,
+      "tokens": 50954
+    }
+  ],
+  "summary": {
+    "action": 0.4181653579790762,
+    "completion": 0.4178585791836997,
+    "tokens": 0.5485897389306988,
+    "commands": 0.7083333333333334,
+    "control": {
+      "passed": 18,
+      "failures": 27,
+      "median_commands": 3.5,
+      "median_elapsed": 25.412317800015444
+    },
+    "review": {
+      "passed": 18,
+      "failures": 0,
+      "median_commands": 1.0,
+      "median_elapsed": 14.332750350004062
+    }
+  }
+}

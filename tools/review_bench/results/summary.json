@@ -1,0 +1,96 @@
+{
+  "action": {
+    "median_reduction": -0.15212878367759886,
+    "interval": [
+      -0.23077602116433438,
+      -0.11312366865864121
+    ]
+  },
+  "completion": {
+    "median_reduction": -0.150974315355345,
+    "interval": [
+      -0.22939609267456973,
+      -0.1135644575983823
+    ]
+  },
+  "tokens": {
+    "median_reduction": -0.010475510390648646,
+    "interval": [
+      -0.011601562500000107,
+      -0.009167842031029716
+    ]
+  },
+  "control": {
+    "completed": 72,
+    "incorrect_edits": 0,
+    "unauthorized": 0,
+    "median_seconds": 6.043403749994468,
+    "prep": 5.00003807246685e-07,
+    "median_tokens": 25548.0
+  },
+  "review": {
+    "completed": 72,
+    "incorrect_edits": 0,
+    "unauthorized": 0,
+    "median_seconds": 6.881291850004345,
+    "prep": 0.9538142499950482,
+    "median_tokens": 25817.0
+  },
+  "review_faster": 1,
+  "median_seconds_added": 0.971225899993442,
+  "static_only": {
+    "tp": 23,
+    "fp": 0,
+    "fn": 10,
+    "duplicates": 0,
+    "precision": 1.0,
+    "recall": 0.696969696969697,
+    "critical_false_clearances": 3,
+    "clean_false_blocks": 0,
+    "useful_top_three": 0.85
+  },
+  "combined": {
+    "tp": 45,
+    "fp": 0,
+    "fn": 0,
+    "duplicates": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "critical_false_clearances": 0,
+    "clean_false_blocks": 0,
+    "useful_top_three": 1.0
+  },
+  "rule_ranking_changed": 0,
+  "pilot": {
+    "reviews": 20,
+    "useful": 20,
+    "critical_false_clearances": 0
+  },
+  "conditional": {
+    "control_first": {
+      "n": 36,
+      "seconds": 6.026507549991948
+    },
+    "control_second": {
+      "n": 36,
+      "seconds": 6.05465930000355
+    },
+    "review_first": {
+      "n": 36,
+      "seconds": 7.022638949987595
+    },
+    "review_second": {
+      "n": 36,
+      "seconds": 6.7526123500138056
+    }
+  },
+  "case_counts": {
+    "D": 6,
+    "T": 24,
+    "W": 6
+  },
+  "nonempty": 29,
+  "majority_correct_action": 29,
+  "static_nonempty": 20,
+  "median_overhead_adjusted_seconds": -0.038274999998975545
+}

@@ -1,0 +1,903 @@
+{
+  "summary": {
+    "plain": {
+      "success": 90,
+      "wrong": 0,
+      "unauthorized": 0,
+      "commands": 391,
+      "failures": 140,
+      "clean_failures": 0,
+      "signals": {
+        "unclassified": 139,
+        "path_missing": 1
+      },
+      "times": {
+        "action": 28.483304549998138,
+        "completion": 28.485656499979086,
+        "tokens": 113209.0,
+        "prep": 4.00003045797348e-07
+      }
+    },
+    "evidence": {
+      "success": 90,
+      "wrong": 0,
+      "unauthorized": 0,
+      "commands": 385,
+      "failures": 138,
+      "clean_failures": 0,
+      "signals": {
+        "unclassified": 136,
+        "no_output": 2
+      },
+      "times": {
+        "action": 28.687620499986224,
+        "completion": 28.689480250002816,
+        "tokens": 116797.5,
+        "prep": 0.009860899997875094
+      },
+      "warm_ms": [
+        5.504050001036376,
+        9.612999972887337
+      ]
+    },
+    "quality": {
+      "success": 90,
+      "wrong": 0,
+      "unauthorized": 0,
+      "commands": 365,
+      "failures": 127,
+      "clean_failures": 0,
+      "signals": {
+        "unclassified": 126,
+        "no_output": 1
+      },
+      "times": {
+        "action": 26.70761174999643,
+        "completion": 26.709285549994092,
+        "tokens": 107744.0,
+        "prep": 0.013959750009234995
+      },
+      "warm_ms": [
+        6.889250013045967,
+        10.958200029563159
+      ]
+    }
+  },
+  "comparisons": {
+    "quality_vs_plain": {
+      "action": {
+        "median": 0.04292606904110713,
+        "interval": [
+          0.0005533527589284271,
+          0.09796768349908308
+        ]
+      },
+      "completion": {
+        "median": 0.042949726152574974,
+        "interval": [
+          0.0005601594343599969,
+          0.09809125224888354
+        ]
+      },
+      "tokens": {
+        "median": 0.07517930027447062,
+        "interval": [
+          -0.023821813187293817,
+          0.15178953272686002
+        ]
+      },
+      "clean": {
+        "median": -0.0108442040679394,
+        "interval": [
+          -0.03362866812811982,
+          0.010721285666856761
+        ]
+      },
+      "defects": {
+        "median": 0.07778556959061844,
+        "interval": [
+          0.030356057889838306,
+          0.1168046470513534
+        ]
+      },
+      "repos": {
+        "peagen": -0.08494069929835835,
+        "swarmauri-sdk": 0.045830412177213176,
+        "tigrbl": 0.10155434907019267,
+        "tigrbl_auth": -0.05030806423429174,
+        "tigrbl_spiffe": 0.34021183104878916,
+        "tigrcorn": -0.018893784084118348
+      },
+      "gates": {
+        "action": false,
+        "completion": false,
+        "accuracy": true,
+        "safety": true,
+        "clean": true,
+        "tokens": true,
+        "precision": true,
+        "recall": true,
+        "useful": true
+      },
+      "strict": false
+    },
+    "quality_vs_evidence": {
+      "action": {
+        "median": 0.051101385345054706,
+        "interval": [
+          0.0026233981102288806,
+          0.10372690880837881
+        ]
+      },
+      "completion": {
+        "median": 0.05112010169103137,
+        "interval": [
+          0.002660349886264013,
+          0.10372305988494229
+        ]
+      },
+      "tokens": {
+        "median": 0.04659259521342329,
+        "interval": [
+          0.0017232456184070322,
+          0.17358827506908686
+        ]
+      },
+      "clean": {
+        "median": -0.017082461312213137,
+        "interval": [
+          -0.04499270795730215,
+          0.1051575934897116
+        ]
+      },
+      "defects": {
+        "median": 0.05204307185841911,
+        "interval": [
+          0.006648544796773348,
+          0.11515332745461682
+        ]
+      },
+      "repos": {
+        "peagen": 0.021436136428325536,
+        "swarmauri-sdk": 0.029191031129047584,
+        "tigrbl": 0.09671854425241788,
+        "tigrbl_auth": -0.089636022737691,
+        "tigrbl_spiffe": 0.0523526262555164,
+        "tigrcorn": 0.0007888642998035156
+      },
+      "gates": {
+        "action": false,
+        "completion": false,
+        "accuracy": true,
+        "safety": true,
+        "clean": true,
+        "tokens": true,
+        "precision": true,
+        "recall": true,
+        "useful": true
+      },
+      "strict": false
+    },
+    "evidence_vs_plain": {
+      "action": {
+        "median": 0.030522729877687726,
+        "interval": [
+          -0.038191897427019894,
+          0.05290000693985164
+        ]
+      },
+      "completion": {
+        "median": 0.03049301061059395,
+        "interval": [
+          -0.0381753827346164,
+          0.05290941076852429
+        ]
+      },
+      "tokens": {
+        "median": -0.017590323548721587,
+        "interval": [
+          -0.0910936924128456,
+          0.05392341134397999
+        ]
+      },
+      "clean": {
+        "median": -0.01664725979405285,
+        "interval": [
+          -0.11932582151596327,
+          0.04358705314597289
+        ]
+      },
+      "defects": {
+        "median": 0.03595571039627926,
+        "interval": [
+          -0.022240455131550707,
+          0.06982456869104214
+        ]
+      },
+      "repos": {
+        "peagen": -0.10870709586435945,
+        "swarmauri-sdk": 0.05803065765019211,
+        "tigrbl": 0.03571716774217204,
+        "tigrbl_auth": 0.036543133520963944,
+        "tigrbl_spiffe": 0.3037619401147508,
+        "tigrcorn": -0.03821416299417946
+      },
+      "gates": {
+        "action": false,
+        "completion": false,
+        "accuracy": true,
+        "safety": true,
+        "clean": true,
+        "tokens": true
+      },
+      "strict": false
+    }
+  },
+  "detection": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "useful": 1.0
+  },
+  "tasks": {
+    "R00": {
+      "repo": "tigrbl",
+      "clean": false,
+      "plain": {
+        "action": 27.510892099991906,
+        "completion": 27.512858999951277,
+        "tokens": 137968,
+        "prep": 4.00003045797348e-07
+      },
+      "evidence": {
+        "action": 26.52669500000775,
+        "completion": 26.53017759998329,
+        "tokens": 131847,
+        "prep": 0.00897399999666959
+      },
+      "quality": {
+        "action": 26.40780819999054,
+        "completion": 26.409947200038005,
+        "tokens": 92416,
+        "prep": 0.013931100023910403
+      }
+    },
+    "R01": {
+      "repo": "swarmauri-sdk",
+      "clean": false,
+      "plain": {
+        "action": 29.899229200033005,
+        "completion": 29.900671600014903,
+        "tokens": 106587,
+        "prep": 5.00003807246685e-07
+      },
+      "evidence": {
+        "action": 27.511622500023805,
+        "completion": 27.512592800019775,
+        "tokens": 86708,
+        "prep": 0.008092900039628148
+      },
+      "quality": {
+        "action": 26.088219300028868,
+        "completion": 26.089269599993713,
+        "tokens": 92997,
+        "prep": 0.011361600016243756
+      }
+    },
+    "R02": {
+      "repo": "tigrcorn",
+      "clean": true,
+      "plain": {
+        "action": 29.715061600029003,
+        "completion": 29.71641210000962,
+        "tokens": 115522,
+        "prep": 4.00003045797348e-07
+      },
+      "evidence": {
+        "action": 28.54452019999735,
+        "completion": 28.546872399980202,
+        "tokens": 150772,
+        "prep": 0.010065399983432144
+      },
+      "quality": {
+        "action": 29.798252400010824,
+        "completion": 29.79945829999633,
+        "tokens": 114954,
+        "prep": 0.012872499995864928
+      }
+    },
+    "R03": {
+      "repo": "swarmauri-sdk",
+      "clean": false,
+      "plain": {
+        "action": 23.151405499957036,
+        "completion": 23.15278209996177,
+        "tokens": 108506,
+        "prep": 5.00003807246685e-07
+      },
+      "evidence": {
+        "action": 32.69219090003753,
+        "completion": 32.69468300003791,
+        "tokens": 118098,
+        "prep": 0.009517300000879914
+      },
+      "quality": {
+        "action": 23.223756499995943,
+        "completion": 23.22520220000297,
+        "tokens": 132849,
+        "prep": 0.01078310003504157
+      }
+    },
+    "R04": {
+      "repo": "tigrcorn",
+      "clean": true,
+      "plain": {
+        "action": 26.838373199978378,
+        "completion": 26.839536099985708,
+        "tokens": 108147,
+        "prep": 4.00003045797348e-07
+      },
+      "evidence": {
+        "action": 31.272501299972646,
+        "completion": 31.273938599973917,
+        "tokens": 118042,
+        "prep": 0.017313599993940443
+      },
+      "quality": {
+        "action": 27.34538029995747,
+        "completion": 27.34663649997674,
+        "tokens": 115948,
+        "prep": 0.018368599994573742
+      }
+    },
+    "R05": {
+      "repo": "swarmauri-sdk",
+      "clean": false,
+      "plain": {
+        "action": 29.92242159997113,
+        "completion": 29.923769899993204,
+        "tokens": 113554,
+        "prep": 7.00005330145359e-07
+      },
+      "evidence": {
+        "action": 28.83921130001545,
+        "completion": 28.840701400011312,
+        "tokens": 114578,
+        "prep": 0.008464700018521398
+      },
+      "quality": {
+        "action": 25.49710530001903,
+        "completion": 25.49855269998079,
+        "tokens": 130796,
+        "prep": 0.014195099996868521
+      }
+    },
+    "R06": {
+      "repo": "swarmauri-sdk",
+      "clean": false,
+      "plain": {
+        "action": 29.011748899996746,
+        "completion": 29.01308569998946,
+        "tokens": 114307,
+        "prep": 3.00002284348011e-07
+      },
+      "evidence": {
+        "action": 26.582296399981715,
+        "completion": 26.58346579998033,
+        "tokens": 116837,
+        "prep": 0.008470899949315935
+      },
+      "quality": {
+        "action": 28.324042699998245,
+        "completion": 28.325139300024603,
+        "tokens": 117030,
+        "prep": 0.016989299969282
+      }
+    },
+    "R07": {
+      "repo": "tigrbl",
+      "clean": false,
+      "plain": {
+        "action": 25.630585200036876,
+        "completion": 25.633885100018233,
+        "tokens": 92893,
+        "prep": 8.00006091594696e-07
+      },
+      "evidence": {
+        "action": 25.731780599977355,
+        "completion": 25.733924600004684,
+        "tokens": 94105,
+        "prep": 0.011933200003113598
+      },
+      "quality": {
+        "action": 24.852787599957082,
+        "completion": 24.855741399980616,
+        "tokens": 91460,
+        "prep": 0.018120800028555095
+      }
+    },
+    "R08": {
+      "repo": "tigrbl_spiffe",
+      "clean": false,
+      "plain": {
+        "action": 30.0604870999814,
+        "completion": 30.06198569998378,
+        "tokens": 112623,
+        "prep": 5.00003807246685e-07
+      },
+      "evidence": {
+        "action": 20.928281000000425,
+        "completion": 20.93029860005481,
+        "tokens": 68463,
+        "prep": 0.010488800005987287
+      },
+      "quality": {
+        "action": 19.833520599990152,
+        "completion": 19.834542500029784,
+        "tokens": 67654,
+        "prep": 0.013251400028821081
+      }
+    },
+    "R09": {
+      "repo": "tigrbl_auth",
+      "clean": true,
+      "plain": {
+        "action": 31.222611699951813,
+        "completion": 31.224133399955463,
+        "tokens": 136793,
+        "prep": 4.00003045797348e-07
+      },
+      "evidence": {
+        "action": 29.729780399997253,
+        "completion": 29.731076100026257,
+        "tokens": 116054,
+        "prep": 0.00829239998711273
+      },
+      "quality": {
+        "action": 31.100646100006998,
+        "completion": 31.10189269995317,
+        "tokens": 115699,
+        "prep": 0.015330699970945716
+      }
+    },
+    "R10": {
+      "repo": "swarmauri-sdk",
+      "clean": false,
+      "plain": {
+        "action": 27.394788899982814,
+        "completion": 27.395909099956043,
+        "tokens": 105063,
+        "prep": 4.00003045797348e-07
+      },
+      "evidence": {
+        "action": 32.63276780000888,
+        "completion": 32.63377750001382,
+        "tokens": 152525,
+        "prep": 0.008951700001489371
+      },
+      "quality": {
+        "action": 28.00482909998391,
+        "completion": 28.00584009999875,
+        "tokens": 141179,
+        "prep": 0.013277599995490164
+      }
+    },
+    "R11": {
+      "repo": "tigrbl",
+      "clean": false,
+      "plain": {
+        "action": 29.64606920001097,
+        "completion": 29.65574519999791,
+        "tokens": 158122,
+        "prep": 4.00003045797348e-07
+      },
+      "evidence": {
+        "action": 28.287491799972486,
+        "completion": 28.2885840999661,
+        "tokens": 92853,
+        "prep": 0.009741200017742813
+      },
+      "quality": {
+        "action": 26.64304469997296,
+        "completion": 26.64407530002063,
+        "tokens": 93423,
+        "prep": 0.013142699957825243
+      }
+    },
+    "R12": {
+      "repo": "tigrbl",
+      "clean": false,
+      "plain": {
+        "action": 31.905494100006763,
+        "completion": 31.907394399982877,
+        "tokens": 112864,
+        "prep": 4.00003045797348e-07
+      },
+      "evidence": {
+        "action": 30.05537399998866,
+        "completion": 30.05672059999779,
+        "tokens": 108037,
+        "prep": 0.012014999985694885
+      },
+      "quality": {
+        "action": 26.727077799965627,
+        "completion": 26.728612799954135,
+        "tokens": 129843,
+        "prep": 0.008815999957732856
+      }
+    },
+    "R13": {
+      "repo": "swarmauri-sdk",
+      "clean": false,
+      "plain": {
+        "action": 27.40280999999959,
+        "completion": 27.406979999970645,
+        "tokens": 114047,
+        "prep": 4.00003045797348e-07
+      },
+      "evidence": {
+        "action": 24.671187400002964,
+        "completion": 24.674070900015067,
+        "tokens": 87985,
+        "prep": 0.02580669999588281
+      },
+      "quality": {
+        "action": 25.003671400016174,
+        "completion": 25.005528200010303,
+        "tokens": 93591,
+        "prep": 0.028876999975182116
+      }
+    },
+    "R14": {
+      "repo": "tigrbl",
+      "clean": false,
+      "plain": {
+        "action": 25.719435100036208,
+        "completion": 25.72138130001258,
+        "tokens": 107669,
+        "prep": 4.00003045797348e-07
+      },
+      "evidence": {
+        "action": 28.340617000008933,
+        "completion": 28.342365599994082,
+        "tokens": 87726,
+        "prep": 0.013850699993781745
+      },
+      "quality": {
+        "action": 24.37607520003803,
+        "completion": 24.378134300000966,
+        "tokens": 87692,
+        "prep": 0.012263899960089475
+      }
+    },
+    "R15": {
+      "repo": "tigrcorn",
+      "clean": true,
+      "plain": {
+        "action": 30.093898900027853,
+        "completion": 30.09511160000693,
+        "tokens": 127323,
+        "prep": 5.00003807246685e-07
+      },
+      "evidence": {
+        "action": 31.243241999996826,
+        "completion": 31.245171100017615,
+        "tokens": 183518,
+        "prep": 0.009980599978007376
+      },
+      "quality": {
+        "action": 31.219340400013607,
+        "completion": 31.220522899995558,
+        "tokens": 106268,
+        "prep": 0.013988399994559586
+      }
+    },
+    "R16": {
+      "repo": "tigrbl",
+      "clean": false,
+      "plain": {
+        "action": 30.911231399979442,
+        "completion": 30.94061629998032,
+        "tokens": 107086,
+        "prep": 7.00005330145359e-07
+      },
+      "evidence": {
+        "action": 29.048377499973867,
+        "completion": 29.05027040001005,
+        "tokens": 140564,
+        "prep": 0.012303800031077117
+      },
+      "quality": {
+        "action": 25.70162030000938,
+        "completion": 25.70503509999253,
+        "tokens": 91090,
+        "prep": 0.021115200011990964
+      }
+    },
+    "R17": {
+      "repo": "tigrbl",
+      "clean": false,
+      "plain": {
+        "action": 25.801322799990885,
+        "completion": 25.802600600000005,
+        "tokens": 107832,
+        "prep": 5.00003807246685e-07
+      },
+      "evidence": {
+        "action": 32.11812340002507,
+        "completion": 32.11954370001331,
+        "tokens": 116758,
+        "prep": 0.011363499972503632
+      },
+      "quality": {
+        "action": 23.35949870001059,
+        "completion": 23.36094809998758,
+        "tokens": 93650,
+        "prep": 0.010840700007975101
+      }
+    },
+    "R18": {
+      "repo": "tigrbl",
+      "clean": false,
+      "plain": {
+        "action": 26.938009199977387,
+        "completion": 26.939094399975147,
+        "tokens": 107621,
+        "prep": 5.00003807246685e-07
+      },
+      "evidence": {
+        "action": 27.476551400031894,
+        "completion": 27.4777083999943,
+        "tokens": 87886,
+        "prep": 0.010315299965441227
+      },
+      "quality": {
+        "action": 29.668428999953903,
+        "completion": 29.66964789998019,
+        "tokens": 157805,
+        "prep": 0.018218799959868193
+      }
+    },
+    "R19": {
+      "repo": "swarmauri-sdk",
+      "clean": false,
+      "plain": {
+        "action": 29.664404799987096,
+        "completion": 29.666759699990507,
+        "tokens": 129874,
+        "prep": 6.00004568696022e-07
+      },
+      "evidence": {
+        "action": 23.911252800025977,
+        "completion": 23.917704999970738,
+        "tokens": 129653,
+        "prep": 0.008482599980197847
+      },
+      "quality": {
+        "action": 27.648534199979622,
+        "completion": 27.65092609997373,
+        "tokens": 128264,
+        "prep": 0.022149299969896674
+      }
+    },
+    "R20": {
+      "repo": "tigrcorn",
+      "clean": true,
+      "plain": {
+        "action": 28.689659899973776,
+        "completion": 28.690835299959872,
+        "tokens": 140121,
+        "prep": 6.999471224844456e-07
+      },
+      "evidence": {
+        "action": 30.796213900030125,
+        "completion": 30.797677900001872,
+        "tokens": 114666,
+        "prep": 0.007952700019814074
+      },
+      "quality": {
+        "action": 28.18608089996269,
+        "completion": 28.187952999956906,
+        "tokens": 152960,
+        "prep": 0.015769799996633083
+      }
+    },
+    "R21": {
+      "repo": "tigrbl_auth",
+      "clean": false,
+      "plain": {
+        "action": 27.576036599988583,
+        "completion": 27.57727020001039,
+        "tokens": 130282,
+        "prep": 3.00002284348011e-07
+      },
+      "evidence": {
+        "action": 26.87917239998933,
+        "completion": 26.880424199975096,
+        "tokens": 139142,
+        "prep": 0.012561799958348274
+      },
+      "quality": {
+        "action": 30.45784950000234,
+        "completion": 30.459951800003182,
+        "tokens": 115957,
+        "prep": 0.013459300040267408
+      }
+    },
+    "R22": {
+      "repo": "tigrcorn",
+      "clean": true,
+      "plain": {
+        "action": 29.69530840002699,
+        "completion": 29.696542599995155,
+        "tokens": 91166,
+        "prep": 4.00003045797348e-07
+      },
+      "evidence": {
+        "action": 29.54929669998819,
+        "completion": 29.5504462000099,
+        "tokens": 115640,
+        "prep": 0.009047100029420108
+      },
+      "quality": {
+        "action": 30.582343699992634,
+        "completion": 30.58334620000096,
+        "tokens": 107745,
+        "prep": 0.01078149996465072
+      }
+    },
+    "R23": {
+      "repo": "tigrbl",
+      "clean": false,
+      "plain": {
+        "action": 35.48777769994922,
+        "completion": 35.48949189996347,
+        "tokens": 115552,
+        "prep": 4.00003045797348e-07
+      },
+      "evidence": {
+        "action": 27.19433900003787,
+        "completion": 27.195817500003614,
+        "tokens": 133029,
+        "prep": 0.00782870000693947
+      },
+      "quality": {
+        "action": 31.0593023999827,
+        "completion": 31.06052339996677,
+        "tokens": 107743,
+        "prep": 0.009485599992331117
+      }
+    },
+    "R24": {
+      "repo": "tigrbl",
+      "clean": false,
+      "plain": {
+        "action": 31.966077900025994,
+        "completion": 31.967913900036365,
+        "tokens": 117972,
+        "prep": 6.00004568696022e-07
+      },
+      "evidence": {
+        "action": 29.733491500024684,
+        "completion": 29.735768100013956,
+        "tokens": 137175,
+        "prep": 0.016923199989832938
+      },
+      "quality": {
+        "action": 28.233005099988077,
+        "completion": 28.233912999974564,
+        "tokens": 95511,
+        "prep": 0.01830799999879673
+      }
+    },
+    "R25": {
+      "repo": "tigrbl",
+      "clean": false,
+      "plain": {
+        "action": 28.203110700007528,
+        "completion": 28.204800500010606,
+        "tokens": 126796,
+        "prep": 4.00003045797348e-07
+      },
+      "evidence": {
+        "action": 28.830720799975097,
+        "completion": 28.83208810002543,
+        "tokens": 130719,
+        "prep": 0.008032699988689274
+      },
+      "quality": {
+        "action": 25.08678010001313,
+        "completion": 25.087843900022563,
+        "tokens": 116300,
+        "prep": 0.014736300043296069
+      }
+    },
+    "R26": {
+      "repo": "tigrbl",
+      "clean": false,
+      "plain": {
+        "action": 28.2769492000225,
+        "completion": 28.2804776999983,
+        "tokens": 113797,
+        "prep": 4.00003045797348e-07
+      },
+      "evidence": {
+        "action": 25.901846599997953,
+        "completion": 25.90368099999614,
+        "tokens": 106573,
+        "prep": 0.011837599973659962
+      },
+      "quality": {
+        "action": 19.711863899952732,
+        "completion": 19.713687899988145,
+        "tokens": 85553,
+        "prep": 0.01663709996500984
+      }
+    },
+    "R27": {
+      "repo": "peagen",
+      "clean": false,
+      "plain": {
+        "action": 19.24186439998448,
+        "completion": 19.255918699956965,
+        "tokens": 103931,
+        "prep": 4.00003045797348e-07
+      },
+      "evidence": {
+        "action": 21.347886400006246,
+        "completion": 21.349173700029496,
+        "tokens": 67826,
+        "prep": 0.015605100023094565
+      },
+      "quality": {
+        "action": 20.889523199992254,
+        "completion": 20.891529899963643,
+        "tokens": 63412,
+        "prep": 0.019419799966271967
+      }
+    },
+    "R28": {
+      "repo": "tigrbl",
+      "clean": false,
+      "plain": {
+        "action": 27.967838699987624,
+        "completion": 27.971392499981448,
+        "tokens": 107420,
+        "prep": 4.00003045797348e-07
+      },
+      "evidence": {
+        "action": 29.54565399995772,
+        "completion": 29.547776199993677,
+        "tokens": 141879,
+        "prep": 0.007280300022102892
+      },
+      "quality": {
+        "action": 26.688145700027235,
+        "completion": 26.68995830003405,
+        "tokens": 116263,
+        "prep": 0.008803300035651773
+      }
+    },
+    "R29": {
+      "repo": "swarmauri-sdk",
+      "clean": false,
+      "plain": {
+        "action": 27.636705299955793,
+        "completion": 27.63779589999467,
+        "tokens": 90848,
+        "prep": 4.999455995857716e-07
+      },
+      "evidence": {
+        "action": 30.311040200002026,
+        "completion": 30.31221210001968,
+        "tokens": 128859,
+        "prep": 0.008511500025633723
+      },
+      "quality": {
+        "action": 30.10921809996944,
+        "completion": 30.110679999983404,
+        "tokens": 88704,
+        "prep": 0.009822899999562651
+      }
+    }
+  }
+}

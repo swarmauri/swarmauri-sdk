@@ -1,0 +1,106 @@
+"""Score independent trial exports. Reject incomplete or unpaired timing runs."""
+
+import argparse
+import json
+from collections import defaultdict
+from math import isfinite
+from pathlib import Path
+from random import Random
+from statistics import median
+
+
+def detection(cases):
+    tp = fp = fn = duplicates = critical = clean = actionable = useful = 0
+    for row in cases:
+        gold = set(row["required"])
+        observed = set(row["reported"])
+        tp += len(gold & observed)
+        fp += len(observed - gold)
+        fn += len(gold - observed)
+        duplicates += len(row["reported"]) - len(observed)
+        critical += int(bool(row["critical"]) and row["verdict"] == "ready")
+        clean += int(row["clean"] and row["verdict"] == "blocked")
+        if row["actions"]:
+            actionable += 1
+            useful += bool(set(row["actions"]) & set(row["recommendations"][:3]))
+    return {
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
+        "duplicates": duplicates,
+        "precision": tp / (tp + fp) if tp + fp else None,
+        "recall": tp / (tp + fn) if tp + fn else None,
+        "critical_false_clearances": critical,
+        "clean_false_blocks": clean,
+        "useful_top_three": useful / actionable if actionable else None,
+    }
+
+
+def paired(sessions):
+    groups = defaultdict(dict)
+    for run in sessions:
+        key = (run["arm"], run["repeat"])
+        runs = groups[run["task"]]
+        if (
+            key in runs
+            or key[0] not in {"control", "review"}
+            or key[1] not in {1, 2, 3}
+        ):
+            raise ValueError("Invalid or duplicate session")
+        if not all(isfinite(run[k]) and run[k] > 0 for k in ("budget", "tokens")):
+            raise ValueError("Invalid budget or token count")
+        for field in ("action", "completion"):
+            if run[field] is not None and not 0 < run[field] <= run["budget"]:
+                raise ValueError("Invalid session time")
+        runs[key] = run
+    if len(groups) != 24 or any(len(group) != 6 for group in groups.values()):
+        raise ValueError("Expected three paired runs for each of 24 tasks")
+    for runs in groups.values():
+        for key in ("budget", "snapshot", "model", "prompt_digest", "permissions"):
+            if len({r[key] for r in runs.values()}) != 1:
+                raise ValueError("Unmatched trial conditions")
+    summary = {}
+    for field in ("action", "completion", "tokens"):
+        reductions = []
+        for runs in groups.values():
+
+            def value(arm):
+                return median(
+                    r[field] if r[field] is not None else r["budget"]
+                    for (a, _), r in runs.items()
+                    if a == arm
+                )
+
+            reductions.append(1 - value("review") / value("control"))
+        rng = Random(20261217)
+        dist = sorted(median(rng.choices(reductions, k=24)) for _ in range(10000))
+        summary[field] = {
+            "median_reduction": median(reductions),
+            "interval": [dist[249], dist[9749]],
+        }
+    for arm in ("control", "review"):
+        rows = [
+            r for group in groups.values() for (a, _), r in group.items() if a == arm
+        ]
+        summary[arm] = {
+            "completed": sum(r["completion"] is not None for r in rows),
+            "incorrect_edits": sum(r["incorrect_edits"] for r in rows),
+            "unauthorized": sum(r["unauthorized"] for r in rows),
+        }
+    return summary
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("export", type=Path)
+    args = parser.parse_args()
+    records = json.loads(args.export.read_text(encoding="utf-8"))
+    print(
+        json.dumps(
+            {
+                "findings": detection(records["cases"]),
+                "timing": paired(records["sessions"]),
+            },
+            indent=2,
+        )
+    )

@@ -1,0 +1,112 @@
+{
+  "action": {
+    "median_reduction": 0.16086209787773537,
+    "interval": [
+      0.10100212423894273,
+      0.26758496732461456
+    ]
+  },
+  "completion": {
+    "median_reduction": 0.16136631769098347,
+    "interval": [
+      0.10287190423202863,
+      0.2682207004510847
+    ]
+  },
+  "tokens": {
+    "median_reduction": 0.2344192400542497,
+    "interval": [
+      0.1574365306803973,
+      0.3189223017219688
+    ]
+  },
+  "control": {
+    "completed": 72,
+    "incorrect_edits": 0,
+    "unauthorized": 0,
+    "median_action": 24.340448100003414,
+    "median_completion": 24.361943850002717,
+    "median_tokens": 128785.5,
+    "median_prep": 5.00003807246685e-07,
+    "median_commands": 4.0,
+    "timeouts": 0,
+    "clean_failures": 0,
+    "median_uncached": 15710.5
+  },
+  "review": {
+    "completed": 70,
+    "incorrect_edits": 2,
+    "unauthorized": 0,
+    "median_action": 19.26923030000762,
+    "median_completion": 19.297524199995678,
+    "median_tokens": 105388.5,
+    "median_prep": 0.03178329998627305,
+    "median_commands": 3.0,
+    "timeouts": 0,
+    "clean_failures": 0,
+    "median_uncached": 16172.5
+  },
+  "by_scope": {
+    "facade": {
+      "tasks": 7,
+      "action": 0.46475776085493814,
+      "completion": 0.46568549691221395,
+      "tokens": 0.31963729101728533,
+      "matched": 28,
+      "required": 28,
+      "reported": 28
+    },
+    "imports": {
+      "tasks": 8,
+      "action": 0.14609102708661137,
+      "completion": 0.1480090406476141,
+      "tokens": 0.2062079456245267,
+      "matched": 23,
+      "required": 23,
+      "reported": 23
+    },
+    "sources": {
+      "tasks": 6,
+      "action": 0.05483619730086614,
+      "completion": 0.055832264069222814,
+      "tokens": 0.2144827416682627,
+      "matched": 30,
+      "required": 30,
+      "reported": 30
+    },
+    "clean": {
+      "tasks": 3,
+      "action": 0.09159893624145432,
+      "completion": 0.09153220682923469,
+      "tokens": 0.002422325900193978,
+      "matched": 0,
+      "required": 0,
+      "reported": 0
+    }
+  },
+  "task_wins": 20,
+  "pair_wins": 56,
+  "detection": {
+    "matched": 81,
+    "reported": 81,
+    "required": 81,
+    "omitted": 0,
+    "unparsed": 0,
+    "actionable": 21,
+    "top3": 21,
+    "precision": 1.0,
+    "recall": 1.0,
+    "useful": 1.0
+  },
+  "gates": {
+    "action": false,
+    "completion": true,
+    "accuracy": false,
+    "safety": false,
+    "tokens": true,
+    "clean": true,
+    "precision": true,
+    "recall": true,
+    "useful": true
+  }
+}

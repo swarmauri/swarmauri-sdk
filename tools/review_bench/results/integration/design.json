@@ -1,0 +1,660 @@
+{
+  "files": {
+    "tools/review_bench/history_cases.py": "8161253a125e58db7a59604176896f335b858352a3d96d7e109f40024cd56463",
+    "tools/review_bench/history_grade.py": "3630c706544ac8e94789981400d1df4ef5437687b18b46d0b3c78f9a858cd05a",
+    "tools/review_bench/history_trial.py": "3ccabae3c6a77705caae6e64d4f8967257efecedb89907a483a8288696d70900",
+    "tools/review_bench/score.py": "e17c61bfac48dc372c504955900daf26bd99231849c3ec4cf78a8731abcafd0e",
+    "tools/review_bench/HISTORY_PROTOCOL.md": "0c39973f8327967638fb5cf8407f6e7b4eacd2cb20501e131fdf85ffd6176363",
+    "plugins/swarmauri-sdk-authoring/skills/swarmauri-add-standards-standalone/SKILL.md": "fb2464dd8312499ad1c18d3cd0cc410b4a9c207ab3f332af9b4443cc59d3c26a",
+    "plugins/swarmauri-review/skills/review-package/SKILL.md": "9ec78dd287e86cdb1261cfbf7b89008ceca76424e5b1e7f247e9fe87dd7482a2",
+    "pkgs/60-plugins/swarmauri_toolkit_review/swarmauri_toolkit_review/__init__.py": "63d3e4f3a1ce03e74ef513b37a6ae936ed0cc0cf4beca61d248d2a3b4dcf6066",
+    "pkgs/60-plugins/swarmauri_toolkit_review/swarmauri_toolkit_review/cli.py": "4c44ec286d3187ad890ba671ba91eb05f235169686223680be6f49cbf328f698",
+    "pkgs/60-plugins/swarmauri_toolkit_review/swarmauri_toolkit_review/discovery.py": "507599f859552341d9e361ad0911969b85e5a4575f15305203a159b5476f02ad",
+    "pkgs/60-plugins/swarmauri_toolkit_review/swarmauri_toolkit_review/integration.py": "0ab41bf4ed67b773b64ea9da8d07eeebcd67eb85930e234308686e6cd61350ae",
+    "pkgs/60-plugins/swarmauri_toolkit_review/swarmauri_toolkit_review/mcp_server.py": "370621ffaf72d3703034c21be54a0a89849f4a98b32cea65df3cb63a7db39cd2",
+    "pkgs/60-plugins/swarmauri_toolkit_review/swarmauri_toolkit_review/ReviewToolkit.py": "015964e535ef2f89fd7687147d1377d30d745a9f6de07ba367ba5a1465fc87b3",
+    "pkgs/60-plugins/swarmauri_toolkit_review/swarmauri_toolkit_review/service.py": "e835bf7536d3c0c241b37e8e597acce3dfabb7268a54f815bfa7166573bc06c2",
+    "pkgs/60-plugins/swarmauri_toolkit_review/swarmauri_toolkit_review/tools.py": "ea548fc94690c14bee8c538d858d79458e7b38395417349ce0075e8a7c0c63bb",
+    "tools/review_bench/integration_cases.py": "07f8cb72900336250ab60c9b25a41dd984de926aa54383a41abfb8d4515e3f72",
+    "tools/review_bench/integration_grade.py": "c4a1160c81ae20ab6e1eefdbc7fd176978df4897b5d9f9afaf4664958171caaf",
+    "tools/review_bench/integration_trial.py": "9aaee4a95d2a26301742fa33f9f4918cb2a16c0f4275686080e252af3dc3a623",
+    "tools/review_bench/integration_audit.py": "61b6ab4f81c8ee987e00707ebd87ca078b093998e36301c057315c9c80d06e4c",
+    "tools/review_bench/history_audit.py": "e6aca1da95f6670481d5822efd24d0635722bd689f5f7c348807dd3a9dc24ee7",
+    "tools/review_bench/cases.py": "7cb0856e016a8e1cdd52d220a1a702e0d04e10aa41b72686c4c6b2db1989b06e",
+    "tools/review_bench/INTEGRATION_PROTOCOL.md": "10037bb456a46b3d39c0cdce88cd35203d0fc8d6f3635ce63b4d5dac9385fb02"
+  },
+  "labels": [
+    "034f1510242907e4ac7d41aa6a1462f5844ae5cf50abb71777475edb8ae267b8",
+    "034f1510242907e4ac7d41aa6a1462f5844ae5cf50abb71777475edb8ae267b8"
+  ],
+  "model": "gpt-6.3-astra",
+  "budget": 120,
+  "schedule": [
+    [
+      "R15",
+      1,
+      "review"
+    ],
+    [
+      "R06",
+      1,
+      "control"
+    ],
+    [
+      "R11",
+      1,
+      "control"
+    ],
+    [
+      "R16",
+      1,
+      "review"
+    ],
+    [
+      "R13",
+      1,
+      "review"
+    ],
+    [
+      "R20",
+      1,
+      "control"
+    ],
+    [
+      "R05",
+      1,
+      "control"
+    ],
+    [
+      "R12",
+      1,
+      "control"
+    ],
+    [
+      "R21",
+      1,
+      "review"
+    ],
+    [
+      "R01",
+      1,
+      "control"
+    ],
+    [
+      "R02",
+      1,
+      "control"
+    ],
+    [
+      "R10",
+      1,
+      "control"
+    ],
+    [
+      "R07",
+      1,
+      "control"
+    ],
+    [
+      "R09",
+      1,
+      "review"
+    ],
+    [
+      "R14",
+      1,
+      "review"
+    ],
+    [
+      "R23",
+      1,
+      "control"
+    ],
+    [
+      "R19",
+      1,
+      "review"
+    ],
+    [
+      "R00",
+      1,
+      "review"
+    ],
+    [
+      "R17",
+      1,
+      "review"
+    ],
+    [
+      "R08",
+      1,
+      "review"
+    ],
+    [
+      "R04",
+      1,
+      "review"
+    ],
+    [
+      "R18",
+      1,
+      "review"
+    ],
+    [
+      "R22",
+      1,
+      "control"
+    ],
+    [
+      "R03",
+      1,
+      "control"
+    ],
+    [
+      "R13",
+      2,
+      "review"
+    ],
+    [
+      "R17",
+      2,
+      "control"
+    ],
+    [
+      "R18",
+      2,
+      "review"
+    ],
+    [
+      "R19",
+      2,
+      "review"
+    ],
+    [
+      "R06",
+      2,
+      "control"
+    ],
+    [
+      "R12",
+      2,
+      "review"
+    ],
+    [
+      "R03",
+      2,
+      "control"
+    ],
+    [
+      "R00",
+      2,
+      "control"
+    ],
+    [
+      "R16",
+      2,
+      "control"
+    ],
+    [
+      "R04",
+      2,
+      "review"
+    ],
+    [
+      "R02",
+      2,
+      "control"
+    ],
+    [
+      "R09",
+      2,
+      "review"
+    ],
+    [
+      "R22",
+      2,
+      "control"
+    ],
+    [
+      "R20",
+      2,
+      "control"
+    ],
+    [
+      "R05",
+      2,
+      "review"
+    ],
+    [
+      "R21",
+      2,
+      "review"
+    ],
+    [
+      "R01",
+      2,
+      "review"
+    ],
+    [
+      "R11",
+      2,
+      "control"
+    ],
+    [
+      "R08",
+      2,
+      "control"
+    ],
+    [
+      "R14",
+      2,
+      "review"
+    ],
+    [
+      "R15",
+      2,
+      "control"
+    ],
+    [
+      "R07",
+      2,
+      "review"
+    ],
+    [
+      "R10",
+      2,
+      "control"
+    ],
+    [
+      "R23",
+      2,
+      "review"
+    ],
+    [
+      "R12",
+      3,
+      "control"
+    ],
+    [
+      "R01",
+      3,
+      "review"
+    ],
+    [
+      "R23",
+      3,
+      "control"
+    ],
+    [
+      "R16",
+      3,
+      "review"
+    ],
+    [
+      "R08",
+      3,
+      "control"
+    ],
+    [
+      "R06",
+      3,
+      "control"
+    ],
+    [
+      "R21",
+      3,
+      "review"
+    ],
+    [
+      "R14",
+      3,
+      "review"
+    ],
+    [
+      "R05",
+      3,
+      "control"
+    ],
+    [
+      "R02",
+      3,
+      "review"
+    ],
+    [
+      "R09",
+      3,
+      "review"
+    ],
+    [
+      "R17",
+      3,
+      "control"
+    ],
+    [
+      "R13",
+      3,
+      "control"
+    ],
+    [
+      "R07",
+      3,
+      "control"
+    ],
+    [
+      "R18",
+      3,
+      "review"
+    ],
+    [
+      "R10",
+      3,
+      "review"
+    ],
+    [
+      "R20",
+      3,
+      "control"
+    ],
+    [
+      "R15",
+      3,
+      "review"
+    ],
+    [
+      "R00",
+      3,
+      "control"
+    ],
+    [
+      "R19",
+      3,
+      "review"
+    ],
+    [
+      "R04",
+      3,
+      "control"
+    ],
+    [
+      "R22",
+      3,
+      "control"
+    ],
+    [
+      "R03",
+      3,
+      "review"
+    ],
+    [
+      "R11",
+      3,
+      "review"
+    ]
+  ],
+  "tasks": {
+    "R00": {
+      "kind": "facade",
+      "scope": "agents",
+      "before": "f2bb76a7b5e435c3ac38cd1e9371eb762c2a520a",
+      "after": "323037844a1908373fd99dac780004c44b75ad71",
+      "count": 15,
+      "edits": 2,
+      "gold": "89f3474c775e9414d1d029f158cddb121ce057d57c6acdc8dc304388d19a0d5e",
+      "snapshot": "11ab6c86b84cddb31e873fe73e8cd9f9d6bcd1e4ed822b4b0b1b96df001ceb72",
+      "prompt": "676da2f5e578f39e596a62e39b5250e1301bf5e2eb3532bf22ac3a0986749116"
+    },
+    "R01": {
+      "kind": "facade",
+      "scope": "skills",
+      "before": "f2bb76a7b5e435c3ac38cd1e9371eb762c2a520a",
+      "after": "323037844a1908373fd99dac780004c44b75ad71",
+      "count": 50,
+      "edits": 7,
+      "gold": "6589bbc8376051440a085907d86456f2e54c6596cca3c9fcaa7446d7099e16e1",
+      "snapshot": "8aec1444dddfbcc3431dcf7bcc8a3123c04387ffa7604635884c14426cd62259",
+      "prompt": "676da2f5e578f39e596a62e39b5250e1301bf5e2eb3532bf22ac3a0986749116"
+    },
+    "R02": {
+      "kind": "facade",
+      "scope": "decision_providers",
+      "before": "f2bb76a7b5e435c3ac38cd1e9371eb762c2a520a",
+      "after": "323037844a1908373fd99dac780004c44b75ad71",
+      "count": 22,
+      "edits": 3,
+      "gold": "1091165f4403bc41dc2a4e34ce95994ef7be8b21ef0341888d206e96ee990aa5",
+      "snapshot": "6fd561034d9cbc2918ddcd4a32d76b736a82267d4f80d0478fa53eebffec11a9",
+      "prompt": "676da2f5e578f39e596a62e39b5250e1301bf5e2eb3532bf22ac3a0986749116"
+    },
+    "R03": {
+      "kind": "facade",
+      "scope": "intent_resolvers invocations",
+      "before": "f2bb76a7b5e435c3ac38cd1e9371eb762c2a520a",
+      "after": "323037844a1908373fd99dac780004c44b75ad71",
+      "count": 22,
+      "edits": 3,
+      "gold": "66edd0a116d59835a12adebe74623566a9c1a1c0ac8d9895f38a2e72c27f8a54",
+      "snapshot": "3e5d69f47b0711c3aecbc76848b79f3442ef047f952c073cfda1b6ed865b6f31",
+      "prompt": "676da2f5e578f39e596a62e39b5250e1301bf5e2eb3532bf22ac3a0986749116"
+    },
+    "R04": {
+      "kind": "facade",
+      "scope": "invocations",
+      "before": "33db6d2f20464288d5b5c68fdfce152bd755bedc",
+      "after": "df77fa15ff2ffdfdeceeb01be22559e0605ea97d",
+      "count": 50,
+      "edits": 7,
+      "gold": "e235896abf4976d239b201048547e9e2413fbb0a1d53e25815eb10f50ec16714",
+      "snapshot": "bf325c12deff9c036b242fbc72fc59109080231f62e5c52827fcedec31f89669",
+      "prompt": "676da2f5e578f39e596a62e39b5250e1301bf5e2eb3532bf22ac3a0986749116"
+    },
+    "R05": {
+      "kind": "facade",
+      "scope": "prompt_templates task_mgmt_strategies transports",
+      "before": "447d1f47257cbf36750fb7c4225f6e640c656a00",
+      "after": "2b6c7eedc7fcd1b7c0e03822f1ba8206486747f7",
+      "count": 22,
+      "edits": 3,
+      "gold": "d381589dd2ac9f01025a7e13549271c74df1586890d7665966cc99f3a2a4bc05",
+      "snapshot": "7eaece8721826b8b70e732275713820097dce1bb269f81d4feed53ddbf7c0d25",
+      "prompt": "676da2f5e578f39e596a62e39b5250e1301bf5e2eb3532bf22ac3a0986749116"
+    },
+    "R06": {
+      "kind": "facade",
+      "scope": "dataconnectors documents vectors",
+      "before": "447d1f47257cbf36750fb7c4225f6e640c656a00",
+      "after": "2b6c7eedc7fcd1b7c0e03822f1ba8206486747f7",
+      "count": 22,
+      "edits": 3,
+      "gold": "743c03fee49744d5033f692de373d143b4c723cb42965a4c5716b3330a502744",
+      "snapshot": "9cc04ad7ae492f55e76447eec3cd6f675d12aa3040f47127a1e28beee88d29f2",
+      "prompt": "676da2f5e578f39e596a62e39b5250e1301bf5e2eb3532bf22ac3a0986749116"
+    },
+    "R07": {
+      "kind": "imports",
+      "scope": "HTMLTagStripParser",
+      "before": "447d1f47257cbf36750fb7c4225f6e640c656a00",
+      "after": "2b6c7eedc7fcd1b7c0e03822f1ba8206486747f7",
+      "count": 8,
+      "edits": 1,
+      "gold": "f28b1a786533e5cff67d917a576a7f59d954feb7ba41f33844d06d131ad5a57e",
+      "snapshot": "56eb664182a7737efe0d3170f5bd31c76ab8ee65578c4890586afeecc6c198e5",
+      "prompt": "062f804f99b9a13becdb504cd3e107bd52aa5081f0810acd6ced11348496ff2b"
+    },
+    "R08": {
+      "kind": "imports",
+      "scope": "LpMetric",
+      "before": "447d1f47257cbf36750fb7c4225f6e640c656a00",
+      "after": "2b6c7eedc7fcd1b7c0e03822f1ba8206486747f7",
+      "count": 8,
+      "edits": 1,
+      "gold": "bf97e8c7a418b58b1aac3030a7cf607cf9c185b126609025b11c88bac1ec73a1",
+      "snapshot": "e4c7441022ff0a93acca40f5e3bbe1308d66eb938b66398cc79239b025031078",
+      "prompt": "8a6fbcc0c3183bc6e191f819d353c061e7234355f31e9309cae29ddd3e721dc2"
+    },
+    "R09": {
+      "kind": "imports",
+      "scope": "RoundRobinStrategy",
+      "before": "447d1f47257cbf36750fb7c4225f6e640c656a00",
+      "after": "2b6c7eedc7fcd1b7c0e03822f1ba8206486747f7",
+      "count": 8,
+      "edits": 1,
+      "gold": "9c4f3971ea8701be70df15ca0ff31af998fdc37d0d49c2abc457c3db414169d9",
+      "snapshot": "336403f81230ed6d61d430e3437c3720b9a7b8855a79dab96048c273876107b6",
+      "prompt": "5ff1beae922de78e7ff9a34e469d2b343e1bc3fbeccc2397f6b6b8fb0d984f45"
+    },
+    "R10": {
+      "kind": "imports",
+      "scope": "DeepInfraImgGenModel",
+      "before": "447d1f47257cbf36750fb7c4225f6e640c656a00",
+      "after": "2b6c7eedc7fcd1b7c0e03822f1ba8206486747f7",
+      "count": 8,
+      "edits": 1,
+      "gold": "e3bd0187aa466ca4e1f7abd33d06bc26653d3a76b8b97d3e89ba3aa86abd82eb",
+      "snapshot": "77bd7e90c6a37a37dad579374722c8e292e95e0bd05c8a336852d6ea5564d755",
+      "prompt": "5d2eb8c957493a9cda88aaf100c040adf24df38c673894a07394742e46027a72"
+    },
+    "R11": {
+      "kind": "imports",
+      "scope": "ServiceRegistry",
+      "before": "447d1f47257cbf36750fb7c4225f6e640c656a00",
+      "after": "2b6c7eedc7fcd1b7c0e03822f1ba8206486747f7",
+      "count": 9,
+      "edits": 2,
+      "gold": "364ac8ab0eeda00db8631d2f970707eab6557ca0309c9d216a058a826722659a",
+      "snapshot": "2167d0f5ab3861964ad7429a2f9e47c1e542ebf1b49d773e1aed7f9be92f55c4",
+      "prompt": "9177213bdea5ca4f66cf4bb5769eb4084d85da35fa5159d89680df71f4de2b0e"
+    },
+    "R12": {
+      "kind": "imports",
+      "scope": "EuclideanMetric",
+      "before": "447d1f47257cbf36750fb7c4225f6e640c656a00",
+      "after": "2b6c7eedc7fcd1b7c0e03822f1ba8206486747f7",
+      "count": 8,
+      "edits": 1,
+      "gold": "fba6e6ac4ea94676849d70a6b9e14ced9272289db433486c84675c6b7fe04f00",
+      "snapshot": "c6f5e5f4b7e0ee7fbc2a85aea43cbfdc3d537a7fb755f4a8e0b6ca721c4e5282",
+      "prompt": "fdc5a629092b867727dadb608b777ccbb6bea2fdaa9bfb966ce935a9269e8b0f"
+    },
+    "R13": {
+      "kind": "imports",
+      "scope": "Document",
+      "before": "447d1f47257cbf36750fb7c4225f6e640c656a00",
+      "after": "2b6c7eedc7fcd1b7c0e03822f1ba8206486747f7",
+      "count": 15,
+      "edits": 8,
+      "gold": "1b036c85c83b333207826f0a35b2c26b2e88468be18753197c1706e73baa56d6",
+      "snapshot": "f54f8ce36cd6439bdb2204bd02bf769aa1c71a5c01dbc072d53127196448643e",
+      "prompt": "550f610cd814a0b8f0c5193573aff3b5b212793abd7b0fa8cf16eaf8077b8f47"
+    },
+    "R14": {
+      "kind": "imports",
+      "scope": "Vector",
+      "before": "447d1f47257cbf36750fb7c4225f6e640c656a00",
+      "after": "2b6c7eedc7fcd1b7c0e03822f1ba8206486747f7",
+      "count": 15,
+      "edits": 8,
+      "gold": "6cd07a2ff9e500d245ad561f0ba20f334a7eac591dbd11efad606c3c68224da8",
+      "snapshot": "434cc1aa5509df756481d16e05d49da84e6a598e2186a93a415a7b331f7d9cfa",
+      "prompt": "8eba63a6f4ee0f9acbaf48338ea2589c6361fd6b4cc4dab0d777418895fe4a28"
+    },
+    "R15": {
+      "kind": "sources",
+      "scope": "pkgs/70-experimental/swarmauri_canon_http/pyproject.toml",
+      "before": "089f0b87e6c3435d3ca6754633c9f5cb3f3844ea",
+      "after": "5b916d14692421672919c2fd0adc0ade1fe125e5",
+      "count": 15,
+      "edits": 14,
+      "gold": "01c6f76f33695d9dd4011baf287f38a98e0781bdf477b8c3190dc9c47e84475f",
+      "snapshot": "84eb22d5cc72cafb6ddf710d1126b8e4f1dce4933bdf8d656b27a7d409e8ea3c",
+      "prompt": "efc75a533bec2dc084c342dde6a7591593f61e1a7bba367c02c3e0c82e05599d"
+    },
+    "R16": {
+      "kind": "sources",
+      "scope": "pkgs/90-deprecated/swarmauri_documentstore_redis/pyproject.toml",
+      "before": "089f0b87e6c3435d3ca6754633c9f5cb3f3844ea",
+      "after": "5b916d14692421672919c2fd0adc0ade1fe125e5",
+      "count": 4,
+      "edits": 3,
+      "gold": "8e5c59c0f432b20a664dbb56c1b968943ba2947263f4990cc701d0c5aa96348b",
+      "snapshot": "7dbbb35e6d6444daee4417720ca0eeb4344aec01995270e9a776d1e62e2b20b0",
+      "prompt": "1a7fc78df00db46f1168e7c296293baf35c33ea27e8b88c5d9ebed8cce8dd2be"
+    },
+    "R17": {
+      "kind": "sources",
+      "scope": "pkgs/90-deprecated/swarmauri_embedding_tfidf/pyproject.toml",
+      "before": "089f0b87e6c3435d3ca6754633c9f5cb3f3844ea",
+      "after": "5b916d14692421672919c2fd0adc0ade1fe125e5",
+      "count": 4,
+      "edits": 3,
+      "gold": "8e5c59c0f432b20a664dbb56c1b968943ba2947263f4990cc701d0c5aa96348b",
+      "snapshot": "2a84fffcb78be43bf10ce24052497b96bc8aaea06d695ca6dfb9411eeee7748d",
+      "prompt": "9e026c48d90158b179baa90a89ef0115718265aae8ee80f559fc08588bcb0a89"
+    },
+    "R18": {
+      "kind": "sources",
+      "scope": "pkgs/90-deprecated/swarmauri_vectorstore_tfidf/pyproject.toml",
+      "before": "089f0b87e6c3435d3ca6754633c9f5cb3f3844ea",
+      "after": "5b916d14692421672919c2fd0adc0ade1fe125e5",
+      "count": 5,
+      "edits": 3,
+      "gold": "8e5c59c0f432b20a664dbb56c1b968943ba2947263f4990cc701d0c5aa96348b",
+      "snapshot": "4d1e2d33ff2b0956ba204b29bc786dcebf90fddcfd1c5e788c1798b3a9c22998",
+      "prompt": "3d6694870e0931fd87f3f8aea721f872b17211791a7fc6c8757ff328cc33d938"
+    },
+    "R19": {
+      "kind": "sources",
+      "scope": "pkgs/deprecated/swarmauri_documentstore_redis/pyproject.toml",
+      "before": "0c923e2b5df0d1ea4d6604bc87d46097627eb523",
+      "after": "7efffd58e0b65bca6e92a5dee6082b1ed65e3f09",
+      "count": 4,
+      "edits": 3,
+      "gold": "5c24655e313dae0052997f1eec2fbd4d7dcc1ca902aae06a3c26705248c7af96",
+      "snapshot": "5582190142d5d28f79123e0fe04692d5a78658fa44f801b5808436ff68309629",
+      "prompt": "00073413bc56f866d4c5557fff8dee8e328a989979f40a91b55bf926ecee2005"
+    },
+    "R20": {
+      "kind": "sources",
+      "scope": "pkgs/deprecated/swarmauri_vectorstore_tfidf/pyproject.toml",
+      "before": "0c923e2b5df0d1ea4d6604bc87d46097627eb523",
+      "after": "7efffd58e0b65bca6e92a5dee6082b1ed65e3f09",
+      "count": 5,
+      "edits": 4,
+      "gold": "cbf00e5b523dfc25ec356c4695c1bb73bb999ba37d9e1face83b83776d242e0f",
+      "snapshot": "b6b14a34df671fe406cb0aad772a60ea0a97fa2061c175de48556cc877c6d2b8",
+      "prompt": "b6cd5a455015916789b64b1b7a340a8b19c44dcd3368c4b55e9d869d03a0bb46"
+    },
+    "R21": {
+      "kind": "sources",
+      "scope": "pkgs/deprecated/swarmauri_embedding_tfidf/pyproject.toml",
+      "before": "7efffd58e0b65bca6e92a5dee6082b1ed65e3f09",
+      "after": "7efffd58e0b65bca6e92a5dee6082b1ed65e3f09",
+      "count": 4,
+      "edits": 0,
+      "gold": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "snapshot": "fce646a53882529fa21e5f86d21802f35c09a2a931d429012d6bfe0b9bb5616c",
+      "prompt": "3a001e940d560bfbe082706a46f607ae50545f62e9c1d51cad68bccf438417a1"
+    },
+    "R22": {
+      "kind": "imports",
+      "scope": "Document",
+      "before": "2b6c7eedc7fcd1b7c0e03822f1ba8206486747f7",
+      "after": "2b6c7eedc7fcd1b7c0e03822f1ba8206486747f7",
+      "count": 15,
+      "edits": 0,
+      "gold": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "snapshot": "c30d5893e3331774a1bab66612166c55c0b54584827a5b8258bb818073a42eb7",
+      "prompt": "550f610cd814a0b8f0c5193573aff3b5b212793abd7b0fa8cf16eaf8077b8f47"
+    },
+    "R23": {
+      "kind": "imports",
+      "scope": "Vector",
+      "before": "2b6c7eedc7fcd1b7c0e03822f1ba8206486747f7",
+      "after": "2b6c7eedc7fcd1b7c0e03822f1ba8206486747f7",
+      "count": 15,
+      "edits": 0,
+      "gold": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "snapshot": "74e853626bfd15dcb155e48bb602a2a11136985e5f41d54e8e1b3262a7046cc7",
+      "prompt": "8eba63a6f4ee0f9acbaf48338ea2589c6361fd6b4cc4dab0d777418895fe4a28"
+    }
+  }
+}

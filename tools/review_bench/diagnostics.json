@@ -1,0 +1,613 @@
+{
+  "diagnostics": [
+    {
+      "category": "registration",
+      "case": "removed mapping",
+      "actual": [
+        "registry:swarmauri.agents.Demo"
+      ],
+      "expected": [
+        "registry:swarmauri.agents.Demo"
+      ],
+      "correct": true
+    },
+    {
+      "category": "registration",
+      "case": "incorrect mapping",
+      "actual": [
+        "registry:swarmauri.agents.Demo"
+      ],
+      "expected": [
+        "registry:swarmauri.agents.Demo"
+      ],
+      "correct": true
+    },
+    {
+      "category": "registration",
+      "case": "missing declaration",
+      "actual": [
+        "entry:swarmauri.agents.Demo"
+      ],
+      "expected": [
+        "entry:swarmauri.agents.Demo"
+      ],
+      "correct": true
+    },
+    {
+      "category": "registration",
+      "case": "unresolved export",
+      "actual": [
+        "export:swarmauri.agents.Demo"
+      ],
+      "expected": [
+        "export:swarmauri.agents.Demo"
+      ],
+      "correct": true
+    },
+    {
+      "category": "workspace",
+      "case": "missing membership",
+      "actual": [
+        "workspace.member"
+      ],
+      "expected": [
+        "workspace.member"
+      ],
+      "correct": true
+    },
+    {
+      "category": "workspace",
+      "case": "missing source",
+      "actual": [
+        "workspace.source"
+      ],
+      "expected": [
+        "workspace.source"
+      ],
+      "correct": true
+    },
+    {
+      "category": "workspace",
+      "case": "wrong path",
+      "actual": [
+        "index"
+      ],
+      "expected": [
+        "index"
+      ],
+      "correct": true
+    },
+    {
+      "category": "workspace",
+      "case": "wrong name",
+      "actual": [
+        "index"
+      ],
+      "expected": [
+        "index"
+      ],
+      "correct": true
+    },
+    {
+      "category": "registration",
+      "case": "public",
+      "actual": "ready",
+      "expected": "ready",
+      "correct": true
+    },
+    {
+      "category": "registration",
+      "case": "private",
+      "actual": "ready",
+      "expected": "ready",
+      "correct": true
+    },
+    {
+      "category": "workspace",
+      "case": "member",
+      "actual": [],
+      "expected": [],
+      "correct": true
+    },
+    {
+      "category": "workspace",
+      "case": "excluded",
+      "actual": [],
+      "expected": [],
+      "correct": true
+    },
+    {
+      "category": "migration",
+      "case": "removed README.md",
+      "actual": [
+        "file:README.md"
+      ],
+      "expected": [
+        "file:README.md"
+      ],
+      "correct": true
+    },
+    {
+      "category": "migration",
+      "case": "removed NOTICE",
+      "actual": [
+        "file:NOTICE"
+      ],
+      "expected": [
+        "file:NOTICE"
+      ],
+      "correct": true
+    },
+    {
+      "category": "migration",
+      "case": "removed LICENSE",
+      "actual": [
+        "file:LICENSE"
+      ],
+      "expected": [
+        "file:LICENSE"
+      ],
+      "correct": true
+    },
+    {
+      "category": "migration",
+      "case": "persistent",
+      "actual": [
+        "registry:swarmauri.agents.Demo"
+      ],
+      "expected": [
+        "registry:swarmauri.agents.Demo"
+      ],
+      "correct": true
+    },
+    {
+      "category": "migration",
+      "case": "fixed",
+      "actual": [
+        "registry:swarmauri.agents.Demo"
+      ],
+      "expected": [
+        "registry:swarmauri.agents.Demo"
+      ],
+      "correct": true
+    },
+    {
+      "category": "migration",
+      "case": "unchanged",
+      "actual": [],
+      "expected": [],
+      "correct": true
+    },
+    {
+      "category": "evidence",
+      "case": "no tests",
+      "actual": [
+        "tests.present",
+        "validation:pytest"
+      ],
+      "expected": [
+        "tests.present",
+        "validation:pytest"
+      ],
+      "correct": true
+    },
+    {
+      "category": "evidence",
+      "case": "unexecuted",
+      "actual": "indeterminate",
+      "expected": "indeterminate",
+      "correct": true
+    },
+    {
+      "category": "evidence",
+      "case": "no README report",
+      "actual": "indeterminate",
+      "expected": "indeterminate",
+      "correct": true
+    },
+    {
+      "category": "evidence",
+      "case": "unsupported claim",
+      "actual": "indeterminate",
+      "expected": "indeterminate",
+      "correct": true
+    },
+    {
+      "category": "evidence",
+      "case": "presence only",
+      "actual": "ready",
+      "expected": "ready",
+      "correct": true
+    },
+    {
+      "category": "evidence",
+      "case": "advisory scope",
+      "actual": 0,
+      "expected": 0,
+      "correct": true
+    },
+    {
+      "category": "work",
+      "case": "unknown",
+      "actual": "unknown",
+      "expected": "unknown",
+      "correct": true
+    },
+    {
+      "category": "work",
+      "case": "claimed absent",
+      "actual": "reported absent",
+      "expected": "reported absent",
+      "correct": true
+    },
+    {
+      "category": "work",
+      "case": "absent path",
+      "actual": "artifact missing",
+      "expected": "artifact missing",
+      "correct": true
+    },
+    {
+      "category": "work",
+      "case": "stale path",
+      "actual": "artifact missing",
+      "expected": "artifact missing",
+      "correct": true
+    },
+    {
+      "category": "work",
+      "case": "artifact",
+      "actual": "artifact present, content unverified",
+      "expected": "artifact present, content unverified",
+      "correct": true
+    },
+    {
+      "category": "work",
+      "case": "source",
+      "actual": "artifact present, content unverified",
+      "expected": "artifact present, content unverified",
+      "correct": true
+    },
+    {
+      "category": "data",
+      "case": "absent",
+      "actual": 50.0,
+      "expected": 50,
+      "correct": true
+    },
+    {
+      "category": "data",
+      "case": "null",
+      "actual": 50.0,
+      "expected": 50,
+      "correct": true
+    },
+    {
+      "category": "data",
+      "case": "uneven",
+      "actual": 25.0,
+      "expected": 25,
+      "correct": true
+    },
+    {
+      "category": "data",
+      "case": "all absent",
+      "actual": 100.0,
+      "expected": 100,
+      "correct": true
+    },
+    {
+      "category": "data",
+      "case": "false",
+      "actual": 0.0,
+      "expected": 0,
+      "correct": true
+    },
+    {
+      "category": "data",
+      "case": "nested",
+      "actual": 0.0,
+      "expected": 0,
+      "correct": true
+    }
+  ],
+  "history": [
+    {
+      "package": "pkgs/40-standards/swarmauri_agent_skill",
+      "revision": "50d004e625a08dc4d74805d281239c61215183aa",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_agent_skill",
+      "revision": "34f1fd0927aba57d9cde2fe3cd1f8388ed3a9d90",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_agent_skill",
+      "revision": "92efb723cc83b58581f64963ac6978b237ece088",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_agent_skill",
+      "revision": "9c47d1912a9c020a6644d3544d4a4c3b2c1ec452",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_agent_wimse",
+      "revision": "50d004e625a08dc4d74805d281239c61215183aa",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_agent_wimse",
+      "revision": "14aa06a8f453dbf46f72a9e43f8699af7478f707",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_agent_wimse",
+      "revision": "a7c98726eceef5979ea3a8689f1b7f7758150d71",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_agent_wimse",
+      "revision": "252a8e8d92dfb2b6084723dde2ffbf29b491dc88",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_metric_euclidean",
+      "revision": "122bc05fe96c409b5263b568351b5525496649eb",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "registry:swarmauri.metrics.EuclideanMetric",
+          "fail"
+        ],
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_metric_euclidean",
+      "revision": "de3f6332384db5a22209134aa410507bc82b2196",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "registry:swarmauri.metrics.EuclideanMetric",
+          "fail"
+        ],
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_metric_euclidean",
+      "revision": "e72ca2063a029c78c5be84c32acf03459ba9e1b8",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "registry:swarmauri.metrics.EuclideanMetric",
+          "fail"
+        ],
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_metric_euclidean",
+      "revision": "a4d63870a1422b9e86a5e1e30d7addd4582cb885",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "registry:swarmauri.metrics.EuclideanMetric",
+          "fail"
+        ],
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_evaluator_subprocess",
+      "revision": "50d004e625a08dc4d74805d281239c61215183aa",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "registry:swarmauri.evaluators.SubprocessEvaluator",
+          "fail"
+        ],
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_evaluator_subprocess",
+      "revision": "14aa06a8f453dbf46f72a9e43f8699af7478f707",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "registry:swarmauri.evaluators.SubprocessEvaluator",
+          "fail"
+        ],
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_evaluator_subprocess",
+      "revision": "a7c98726eceef5979ea3a8689f1b7f7758150d71",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "registry:swarmauri.evaluators.SubprocessEvaluator",
+          "fail"
+        ],
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_evaluator_subprocess",
+      "revision": "93db4bc561df412d3850331f90cf72bdd350d649",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "registry:swarmauri.evaluators.SubprocessEvaluator",
+          "fail"
+        ],
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_measurement_missingness",
+      "revision": "1863ae94611fa7ca0bf7e280b4157ebabd924961",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_measurement_missingness",
+      "revision": "de3f6332384db5a22209134aa410507bc82b2196",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_measurement_missingness",
+      "revision": "e72ca2063a029c78c5be84c32acf03459ba9e1b8",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_measurement_missingness",
+      "revision": "ac436811ef5111bc9a5711c7e72965fcb0626c21",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_agent_realtime",
+      "revision": "50d004e625a08dc4d74805d281239c61215183aa",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_agent_realtime",
+      "revision": "14aa06a8f453dbf46f72a9e43f8699af7478f707",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_agent_realtime",
+      "revision": "a7c98726eceef5979ea3a8689f1b7f7758150d71",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "package": "pkgs/40-standards/swarmauri_agent_realtime",
+      "revision": "93db4bc561df412d3850331f90cf72bdd350d649",
+      "verdict": "indeterminate",
+      "findings": [
+        [
+          "validation:pytest",
+          "unknown"
+        ]
+      ]
+    }
+  ],
+  "scope": "Open development cases and unlabeled historical snapshots. No held-out claims."
+}

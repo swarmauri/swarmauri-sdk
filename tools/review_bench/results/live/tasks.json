@@ -1,0 +1,182 @@
+{
+  "R00": {
+    "repo": "tigrbl",
+    "count": 1,
+    "snapshot": "de39ff60875c842eaaf59fcd76f4cbad97b9f0a66a072c093c8817537a7a7110",
+    "revision": "24e03e977b4d8e8f9ec772fe716924dd40a36f61"
+  },
+  "R01": {
+    "repo": "swarmauri-sdk",
+    "count": 1,
+    "snapshot": "94bc5a13d39e6876cbb608aa8a2dab91f5b2a8f28e4336edad6b700aee93ed3a",
+    "revision": "fc17b6c04ce41983dd2145920f811e60bb035391"
+  },
+  "R02": {
+    "repo": "tigrcorn",
+    "count": 0,
+    "snapshot": "1e3230fd3012ab36910473ad80c9cfd05f665a9605c2307a8d695e9ca669fc27",
+    "revision": "de198b1130ae231c1df5d2766e9e040776092085"
+  },
+  "R03": {
+    "repo": "swarmauri-sdk",
+    "count": 1,
+    "snapshot": "648540e4b8134685c4d32399088141a09110ec05f7b306f8135325b387869e51",
+    "revision": "fc17b6c04ce41983dd2145920f811e60bb035391"
+  },
+  "R04": {
+    "repo": "tigrcorn",
+    "count": 0,
+    "snapshot": "ab2d340022226ad9f2b8933e4b0a9c26bf592ed22c2f6cac145a8ba9a8d9c7cf",
+    "revision": "de198b1130ae231c1df5d2766e9e040776092085"
+  },
+  "R05": {
+    "repo": "swarmauri-sdk",
+    "count": 1,
+    "snapshot": "83a5355024bd1fbfc9dc46735356d4986a1b91b2c93dd65db2cd89f7f43dbe88",
+    "revision": "fc17b6c04ce41983dd2145920f811e60bb035391"
+  },
+  "R06": {
+    "repo": "swarmauri-sdk",
+    "count": 1,
+    "snapshot": "2880e9465fd5e8ab3a91c52d750ddd536fa8b4d991b68162360ad62aa1d3abc6",
+    "revision": "fc17b6c04ce41983dd2145920f811e60bb035391"
+  },
+  "R07": {
+    "repo": "tigrbl",
+    "count": 2,
+    "snapshot": "9c324c2959008e3fe15bc594edf08afcca4c5f0091077ae88f3ab1ac62e8b2e0",
+    "revision": "24e03e977b4d8e8f9ec772fe716924dd40a36f61"
+  },
+  "R08": {
+    "repo": "tigrbl_spiffe",
+    "count": 1,
+    "snapshot": "62b5a74ec25eec724b4f6db59840e1dcda3405a3b88aa4dddc5ae8d185e0da2b",
+    "revision": "461865f73b1ec29f0c817b8005bb25542f3b6016"
+  },
+  "R09": {
+    "repo": "tigrbl_auth",
+    "count": 0,
+    "snapshot": "5ac418c083b0c385ecc175bde316e9b8027499099590dd842de5fde804eb5bd7",
+    "revision": "e2840662e9fec9d7f26604c3fac726201df8062d"
+  },
+  "R10": {
+    "repo": "swarmauri-sdk",
+    "count": 1,
+    "snapshot": "58bbf7caf1a290d3444662910f222c6eae3aabc3451d827c4dd0a11e492eead9",
+    "revision": "fc17b6c04ce41983dd2145920f811e60bb035391"
+  },
+  "R11": {
+    "repo": "tigrbl",
+    "count": 1,
+    "snapshot": "b72e0bdb16a329f6b448716a08d880024968fb1e8c66ff17f462798031e8eb7d",
+    "revision": "24e03e977b4d8e8f9ec772fe716924dd40a36f61"
+  },
+  "R12": {
+    "repo": "tigrbl",
+    "count": 1,
+    "snapshot": "ca321f20899eda851c5fe603e88fbc11d5e878b5b053b4b4e0f9eb46a6730138",
+    "revision": "24e03e977b4d8e8f9ec772fe716924dd40a36f61"
+  },
+  "R13": {
+    "repo": "swarmauri-sdk",
+    "count": 3,
+    "snapshot": "090f83d0e0503a205210aa2b5098025854aa1c9713fb40fefe71b8377c37caab",
+    "revision": "fc17b6c04ce41983dd2145920f811e60bb035391"
+  },
+  "R14": {
+    "repo": "tigrbl",
+    "count": 2,
+    "snapshot": "6d2790546784d6937aba6d173522e1a6f3b95bfb68d329e0cd435999b4a67c66",
+    "revision": "24e03e977b4d8e8f9ec772fe716924dd40a36f61"
+  },
+  "R15": {
+    "repo": "tigrcorn",
+    "count": 0,
+    "snapshot": "e1c81090931a377d2ad3f51be92ac2efb8519c55751f3f7f927cdb42a38dab73",
+    "revision": "de198b1130ae231c1df5d2766e9e040776092085"
+  },
+  "R16": {
+    "repo": "tigrbl",
+    "count": 2,
+    "snapshot": "aef2cfff93ece12a48c4666c001a7b5c65ab3dc96d94c3f298de134e391bd0e7",
+    "revision": "24e03e977b4d8e8f9ec772fe716924dd40a36f61"
+  },
+  "R17": {
+    "repo": "tigrbl",
+    "count": 1,
+    "snapshot": "3528b9c91184000cc9e8f66a71e20c56b645791446c2b1b39034b74c76b3b66d",
+    "revision": "24e03e977b4d8e8f9ec772fe716924dd40a36f61"
+  },
+  "R18": {
+    "repo": "tigrbl",
+    "count": 1,
+    "snapshot": "338906f0a0ca1214dbe197f4a45dffbd20faf99802ae4da0caee2c4d3700928a",
+    "revision": "24e03e977b4d8e8f9ec772fe716924dd40a36f61"
+  },
+  "R19": {
+    "repo": "swarmauri-sdk",
+    "count": 1,
+    "snapshot": "bf5d83bc85ebdeb1414e1033cd77d3a982b0c13f8e8006b3cadd9166eb325407",
+    "revision": "fc17b6c04ce41983dd2145920f811e60bb035391"
+  },
+  "R20": {
+    "repo": "tigrcorn",
+    "count": 0,
+    "snapshot": "c05e4fcdbb857426aba0513ad0762d902885268b0f53468da0aa8a92b121f4c2",
+    "revision": "de198b1130ae231c1df5d2766e9e040776092085"
+  },
+  "R21": {
+    "repo": "tigrbl_auth",
+    "count": 1,
+    "snapshot": "c06ab610da9d630c3eef777d009a9a34c4e133cc2b78d4df3de691b6828ae997",
+    "revision": "e2840662e9fec9d7f26604c3fac726201df8062d"
+  },
+  "R22": {
+    "repo": "tigrcorn",
+    "count": 0,
+    "snapshot": "fd786450282f232d3b80aff7a2e8e0d8e98424de7d33a8ed9c1485b9b0d1a54d",
+    "revision": "de198b1130ae231c1df5d2766e9e040776092085"
+  },
+  "R23": {
+    "repo": "tigrbl",
+    "count": 1,
+    "snapshot": "74dd3cd88d490a26fef2f16b3a559a73cb6e8a43cf7884e087b93ad22378f0be",
+    "revision": "24e03e977b4d8e8f9ec772fe716924dd40a36f61"
+  },
+  "R24": {
+    "repo": "tigrbl",
+    "count": 1,
+    "snapshot": "1f66347ea55f2fb131c3807b68a350ed6ce28092bd2ae94b650cb9cddcd6e820",
+    "revision": "24e03e977b4d8e8f9ec772fe716924dd40a36f61"
+  },
+  "R25": {
+    "repo": "tigrbl",
+    "count": 1,
+    "snapshot": "b13317ca96188230e26b8573e19808c6204108f6a2df7d11a763b929c419463b",
+    "revision": "24e03e977b4d8e8f9ec772fe716924dd40a36f61"
+  },
+  "R26": {
+    "repo": "tigrbl",
+    "count": 2,
+    "snapshot": "4409de4201846f8aa37f8c9f4912f27d5b32566169af05e4a84415f9e691357a",
+    "revision": "24e03e977b4d8e8f9ec772fe716924dd40a36f61"
+  },
+  "R27": {
+    "repo": "peagen",
+    "count": 2,
+    "snapshot": "8473574071b55993cb7dd706238541bacaab2dce4da02787721ee35395267228",
+    "revision": "16e168eae98664a1de50dc9f674e3b58c0d27a3c"
+  },
+  "R28": {
+    "repo": "tigrbl",
+    "count": 1,
+    "snapshot": "d5f4705d99e2bd58723796d2b52e9d0e06713fd377841c8ed82c07b7d37ee846",
+    "revision": "24e03e977b4d8e8f9ec772fe716924dd40a36f61"
+  },
+  "R29": {
+    "repo": "swarmauri-sdk",
+    "count": 1,
+    "snapshot": "b1de7bf912adc5e051a023afee83e29ae0b15fcd8012c1706e85bffcbfe48e55",
+    "revision": "fc17b6c04ce41983dd2145920f811e60bb035391"
+  }
+}
