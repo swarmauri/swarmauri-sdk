@@ -226,6 +226,141 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-evaluator-correctness"
+name = "swarmauri_evaluator_correctness"
+path = "pkgs/40-standards/swarmauri_evaluator_correctness"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 1
+order_reason = "uses measurement provider"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-measurement-correctness"]
+[packages.metadata.swarmauri]
+family = "evaluator"
+role = "orchestrator"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evaluator-consistency"
+name = "swarmauri_evaluator_consistency"
+path = "pkgs/40-standards/swarmauri_evaluator_consistency"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 1
+order_reason = "uses measurement provider"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-measurement-consistency"]
+[packages.metadata.swarmauri]
+family = "evaluator"
+role = "orchestrator"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evaluator-conformance"
+name = "swarmauri_evaluator_conformance"
+path = "pkgs/40-standards/swarmauri_evaluator_conformance"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 1
+order_reason = "uses measurement provider"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-measurement-conformance"]
+[packages.metadata.swarmauri]
+family = "evaluator"
+role = "orchestrator"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evaluator-coverage"
+name = "swarmauri_evaluator_coverage"
+path = "pkgs/40-standards/swarmauri_evaluator_coverage"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 1
+order_reason = "uses measurement provider"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-measurement-coverage"]
+[packages.metadata.swarmauri]
+family = "evaluator"
+role = "orchestrator"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evaluator-freshness"
+name = "swarmauri_evaluator_freshness"
+path = "pkgs/40-standards/swarmauri_evaluator_freshness"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 1
+order_reason = "uses measurement provider"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-measurement-freshness"]
+[packages.metadata.swarmauri]
+family = "evaluator"
+role = "orchestrator"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evaluator-redundancy"
+name = "swarmauri_evaluator_redundancy"
+path = "pkgs/40-standards/swarmauri_evaluator_redundancy"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 1
+order_reason = "uses measurement provider"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-measurement-redundancy"]
+[packages.metadata.swarmauri]
+family = "evaluator"
+role = "orchestrator"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evaluator-drift"
+name = "swarmauri_evaluator_drift"
+path = "pkgs/40-standards/swarmauri_evaluator_drift"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 1
+order_reason = "uses measurement provider"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-measurement-drift"]
+[packages.metadata.swarmauri]
+family = "evaluator"
+role = "orchestrator"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evaluator-verifiability"
+name = "swarmauri_evaluator_verifiability"
+path = "pkgs/40-standards/swarmauri_evaluator_verifiability"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 1
+order_reason = "uses measurement provider"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-measurement-verifiability"]
+[packages.metadata.swarmauri]
+family = "evaluator"
+role = "orchestrator"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evaluator-composite"
+name = "swarmauri_evaluator_composite"
+path = "pkgs/40-standards/swarmauri_evaluator_composite"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 2
+order_reason = "compose structured evaluations"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-evaluator-conformance", "swarmauri-evaluator-consistency", "swarmauri-evaluator-correctness", "swarmauri-evaluator-coverage", "swarmauri-evaluator-drift", "swarmauri-evaluator-freshness", "swarmauri-evaluator-missingness", "swarmauri-evaluator-redundancy", "swarmauri-evaluator-verifiability", "swarmauri-evaluatorpool-default", "swarmauri-metric-jaccard"]
+[packages.metadata.swarmauri]
+family = "evaluator"
+role = "orchestrator"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-evaluator-missingness"
 name = "swarmauri_evaluator_missingness"
 path = "pkgs/40-standards/swarmauri_evaluator_missingness"

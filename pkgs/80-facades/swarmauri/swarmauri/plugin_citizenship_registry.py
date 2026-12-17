@@ -75,6 +75,33 @@ class PluginCitizenshipRegistry:
         "swarmauri.agents.ExecutionAgent": (
             "swarmauri_agent_execution.ExecutionAgent"
         ),
+        "swarmauri.evaluators.CorrectnessEvaluator": (
+            "swarmauri_evaluator_correctness.CorrectnessEvaluator"
+        ),
+        "swarmauri.evaluators.ConsistencyEvaluator": (
+            "swarmauri_evaluator_consistency.ConsistencyEvaluator"
+        ),
+        "swarmauri.evaluators.ConformanceEvaluator": (
+            "swarmauri_evaluator_conformance.ConformanceEvaluator"
+        ),
+        "swarmauri.evaluators.CoverageEvaluator": (
+            "swarmauri_evaluator_coverage.CoverageEvaluator"
+        ),
+        "swarmauri.evaluators.FreshnessEvaluator": (
+            "swarmauri_evaluator_freshness.FreshnessEvaluator"
+        ),
+        "swarmauri.evaluators.RedundancyEvaluator": (
+            "swarmauri_evaluator_redundancy.RedundancyEvaluator"
+        ),
+        "swarmauri.evaluators.DriftEvaluator": (
+            "swarmauri_evaluator_drift.DriftEvaluator"
+        ),
+        "swarmauri.evaluators.VerifiabilityEvaluator": (
+            "swarmauri_evaluator_verifiability.VerifiabilityEvaluator"
+        ),
+        "swarmauri.evaluators.CompositeEvaluator": (
+            "swarmauri_evaluator_composite.CompositeEvaluator"
+        ),
         "swarmauri.evaluators.MissingnessEvaluator": "swarmauri_evaluator_missingness.MissingnessEvaluator",
         "swarmauri.evaluators.PackageReadinessEvaluator": "swarmauri_evaluator_package_readiness.PackageReadinessEvaluator",
         "swarmauri.agents.MissingnessAgent": (

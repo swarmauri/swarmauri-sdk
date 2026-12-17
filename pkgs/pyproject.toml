@@ -413,6 +413,15 @@ members = [
     "40-standards/swarmauri_measurement_redundancy",
     "40-standards/swarmauri_measurement_drift",
     "40-standards/swarmauri_measurement_verifiability",
+    "40-standards/swarmauri_evaluator_correctness",
+    "40-standards/swarmauri_evaluator_consistency",
+    "40-standards/swarmauri_evaluator_conformance",
+    "40-standards/swarmauri_evaluator_coverage",
+    "40-standards/swarmauri_evaluator_freshness",
+    "40-standards/swarmauri_evaluator_redundancy",
+    "40-standards/swarmauri_evaluator_drift",
+    "40-standards/swarmauri_evaluator_verifiability",
+    "40-standards/swarmauri_evaluator_composite",
     "40-standards/swarmauri_evaluator_missingness",
     "40-standards/swarmauri_evaluator_package_readiness",
     "40-standards/swarmauri_agent_missingness",
@@ -1012,6 +1021,15 @@ swarmauri_measurement_freshness = { workspace = true }
 swarmauri_measurement_redundancy = { workspace = true }
 swarmauri_measurement_drift = { workspace = true }
 swarmauri_measurement_verifiability = { workspace = true }
+swarmauri_evaluator_correctness = { workspace = true }
+swarmauri_evaluator_consistency = { workspace = true }
+swarmauri_evaluator_conformance = { workspace = true }
+swarmauri_evaluator_coverage = { workspace = true }
+swarmauri_evaluator_freshness = { workspace = true }
+swarmauri_evaluator_redundancy = { workspace = true }
+swarmauri_evaluator_drift = { workspace = true }
+swarmauri_evaluator_verifiability = { workspace = true }
+swarmauri_evaluator_composite = { workspace = true }
 swarmauri_evaluator_missingness = { workspace = true }
 swarmauri_evaluator_package_readiness = { workspace = true }
 swarmauri_agent_missingness = { workspace = true }
