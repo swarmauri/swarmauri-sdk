@@ -17,7 +17,7 @@ Ergonomics:
   • quick_manifest_from_table(...)  — authoring DSL → manifest
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1.dev1"
 
 # ---- Core ----
 from .core import (
