@@ -78,3 +78,28 @@ def test_stale_or_claimed_results_do_not_clear_or_block(tmp_path):
     review = Pair.aggregate(context, [result])
     assert review.coverage == 0
     assert review.verdict == "indeterminate"
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "revision,level", [("v0", "observed"), ("v1", "claimed")]
+)
+def test_unconfirmed_exemption_stays_required(tmp_path, revision, level):
+    from dataclasses import replace
+
+    path = tmp_path / "example"
+    path.touch()
+    pair = Pair().evaluate(path)
+    passed, missing = pair.children
+    exemption = replace(missing, outcome="not_applicable")
+    assert Pair.aggregate(pair.context, [passed, exemption]).verdict == "ready"
+    evidence = replace(
+        exemption.observation.evidence, revision=revision, level=level
+    )
+    unresolved = replace(
+        exemption,
+        observation=replace(exemption.observation, evidence=evidence),
+    )
+    review = Pair.aggregate(pair.context, [passed, unresolved])
+    assert review.verdict == "indeterminate"
+    assert review.coverage == 0.5
