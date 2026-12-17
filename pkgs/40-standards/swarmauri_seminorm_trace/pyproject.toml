@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_seminorm_trace"
-version = "0.1.0"
+version = "0.1.1"
 description = "Trace seminorm implementation that computes the trace norm of a matrix."
 readme = "README.md"
 license = "Apache-2.0"
