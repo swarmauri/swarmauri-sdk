@@ -6,21 +6,21 @@
 <p align="center">Compose multi-hop delegated research agents.</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_workflow_delegatedresearch/"><img alt="pypi: swarmauri_workflow_delegatedresearch" src="https://img.shields.io/pypi/v/swarmauri_workflow_delegatedresearch?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/pyproject.toml"><img alt="Source version: 0.1.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.1&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/pyproject.toml"><img alt="Layer: standards" src="https://img.shields.io/static/v1?label=Layer&amp;message=standards&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/pyproject.toml"><img alt="Source version: 0.1.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.1&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/pyproject.toml"><img alt="Layer: experimental" src="https://img.shields.io/static/v1?label=Layer&amp;message=experimental&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=292421&amp;color=994525"></a>
 </p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_workflow_delegatedresearch/"><img alt="Monthly PyPI downloads: swarmauri_workflow_delegatedresearch" src="https://img.shields.io/pypi/dm/swarmauri_workflow_delegatedresearch?labelColor=292421&amp;color=08704E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/README.md"><img alt="README hits: swarmauri_workflow_delegatedresearch" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/pkgs/40-standards/swarmauri_workflow_delegatedresearch/README.md.svg?label=README%20hits&amp;labelColor=292421&amp;color=08704E"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/README.md"><img alt="README hits: swarmauri_workflow_delegatedresearch" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/README.md.svg?label=README%20hits&amp;labelColor=292421&amp;color=08704E"></a>
 </p>
 <p align="center">
 <a href="https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"><img alt="README standards: CI gate" src="https://img.shields.io/static/v1?label=README%20standards&amp;message=CI%20gate&amp;labelColor=292421&amp;color=67437E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/tests/unit/test_readme_sources.py"><img alt="Tests: example source" src="https://img.shields.io/static/v1?label=Tests&amp;message=example%20source&amp;labelColor=292421&amp;color=67437E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/README.md#certification-status"><img alt="Certification: not certified" src="https://img.shields.io/static/v1?label=Certification&amp;message=not%20certified&amp;labelColor=292421&amp;color=805500"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/tests/unit/test_readme_sources.py"><img alt="Tests: example source" src="https://img.shields.io/static/v1?label=Tests&amp;message=example%20source&amp;labelColor=292421&amp;color=67437E"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/README.md#certification-status"><img alt="Certification: not certified" src="https://img.shields.io/static/v1?label=Certification&amp;message=not%20certified&amp;labelColor=292421&amp;color=805500"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLICY.md"><img alt="Governance: repository policy" src="https://img.shields.io/static/v1?label=Governance&amp;message=repository%20policy&amp;labelColor=292421&amp;color=67437E"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"><img alt="Evidence: source and CI" src="https://img.shields.io/static/v1?label=Evidence&amp;message=source%20and%20CI&amp;labelColor=292421&amp;color=67437E"></a>
 </p>
@@ -37,7 +37,7 @@ Runnable reference composition built from injectable Swarmauri factors.
 
 ### Why This Package
 
-`swarmauri_workflow_delegatedresearch` isolates this responsibility: Compose multi-hop delegated research agents. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/swarmauri_workflow_delegatedresearch/__init__.py) exposes `DelegatedResearchWorkflow`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
+`swarmauri_workflow_delegatedresearch` isolates this responsibility: Compose multi-hop delegated research agents. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/swarmauri_workflow_delegatedresearch/__init__.py) exposes `DelegatedResearchWorkflow`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
 
 ### When to Use
 
@@ -60,15 +60,15 @@ Choose `swarmauri_workflow_delegatedresearch` when your integration needs compos
 
 ### Prerequisites
 
-Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-workflow-documentassistant`, `swarmauri-workflow-statedriven`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-workflow-documentassistant`, `swarmauri-workflow-statedriven`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
 Install the package with its declared dependencies. The composable APIs require swarmauri_core 0.11.0.dev8 or newer and swarmauri_base 0.11.0.dev13 or newer within the declared version bounds.
 
 ```sh
-uv pip install ./pkgs/40-standards/swarmauri_workflow_delegatedresearch
-pip install ./pkgs/40-standards/swarmauri_workflow_delegatedresearch
+uv pip install ./pkgs/70-experimental/swarmauri_workflow_delegatedresearch
+pip install ./pkgs/70-experimental/swarmauri_workflow_delegatedresearch
 ```
 
 #### Install with uv
@@ -100,7 +100,7 @@ poetry add swarmauri_workflow_delegatedresearch
 #### Example
 
 <!-- readme-standards:begin example.quick-start -->
-Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/docs/readme/quick_start.py).
+Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/docs/readme/quick_start.py).
 
 ```python
 import importlib
@@ -121,7 +121,7 @@ This quick start is explicitly an import smoke check for `swarmauri_workflow_del
 ### Common Workflows
 
 <!-- readme-standards:begin example.usage -->
-Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/docs/readme/usage.py).
+Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/docs/readme/usage.py).
 
 ```python
 import importlib
@@ -155,7 +155,7 @@ See [the complete architecture and deployment guide](../../../docs/examples/comp
 
 ### Configuration
 
-Configure `swarmauri_workflow_delegatedresearch` through the APIs in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/swarmauri_workflow_delegatedresearch/__init__.py); its [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/pyproject.toml) describes installation requirements, not an implicit service configuration. No additional package-global configuration contract is inferred from dependencies.
+Configure `swarmauri_workflow_delegatedresearch` through the APIs in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/swarmauri_workflow_delegatedresearch/__init__.py); its [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/pyproject.toml) describes installation requirements, not an implicit service configuration. No additional package-global configuration contract is inferred from dependencies.
 
 ### Error Handling
 
@@ -171,7 +171,7 @@ Use the explicit `swarmauri_workflow_delegatedresearch` imports documented below
 
 ### What It Owns
 
-`swarmauri_workflow_delegatedresearch` is located in `standards` and owns compose multi-hop delegated research agents. Source-declared APIs include `DelegatedResearchWorkflow`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/pyproject.toml) records its direct dependency boundary.
+`swarmauri_workflow_delegatedresearch` is located in `standards` and owns compose multi-hop delegated research agents. Source-declared APIs include `DelegatedResearchWorkflow`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/pyproject.toml) records its direct dependency boundary.
 
 ### Public API and Import Surfaces
 
@@ -179,7 +179,7 @@ Import namespace: `swarmauri_workflow_delegatedresearch`.
 
 Source-declared exports or types: `DelegatedResearchWorkflow`.
 
-Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/swarmauri_workflow_delegatedresearch/__init__.py) for exact signatures; this inventory does not designate every internal module as stable.
+Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/swarmauri_workflow_delegatedresearch/__init__.py) for exact signatures; this inventory does not designate every internal module as stable.
 
 ### Entry Points
 
@@ -190,7 +190,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_workflow_delegatedresearch` are `swarmauri-core`, `swarmauri-base`, `swarmauri-workflow-documentassistant`, `swarmauri-workflow-statedriven`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/swarmauri_workflow_delegatedresearch/__init__.py).
+The direct installation dependencies of `swarmauri_workflow_delegatedresearch` are `swarmauri-core`, `swarmauri-base`, `swarmauri-workflow-documentassistant`, `swarmauri-workflow-statedriven`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/swarmauri_workflow_delegatedresearch/__init__.py).
 
 ### Protocol Consumers
 
@@ -206,7 +206,7 @@ For `swarmauri_workflow_delegatedresearch`, use the source-declared public inter
 
 ### Operational Requirements
 
-Operate `swarmauri_workflow_delegatedresearch` according to its actual entry points and collaborators. The dependency and Python requirements in the [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/pyproject.toml) are prerequisites; deployment topology, credentials, and readiness remain the responsibility of the consuming application unless explicitly documented above.
+Operate `swarmauri_workflow_delegatedresearch` according to its actual entry points and collaborators. The dependency and Python requirements in the [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/pyproject.toml) are prerequisites; deployment topology, credentials, and readiness remain the responsibility of the consuming application unless explicitly documented above.
 
 ### Health and Observability
 
@@ -214,7 +214,7 @@ This README does not establish a standalone health endpoint for `swarmauri_workf
 
 ### Security and Resource Limits
 
-Apply the input, credential, and resource constraints implemented in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/swarmauri_workflow_delegatedresearch/__init__.py). The `swarmauri_workflow_delegatedresearch` README gate is a documentation check, not a security review or a substitute for the implementation’s limits and caller authorization.
+Apply the input, credential, and resource constraints implemented in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/swarmauri_workflow_delegatedresearch/__init__.py). The `swarmauri_workflow_delegatedresearch` README gate is a documentation check, not a security review or a substitute for the implementation’s limits and caller authorization.
 
 ### Compatibility
 
@@ -229,8 +229,8 @@ This source version of `swarmauri_workflow_delegatedresearch` declares Python `>
 From `pkgs/`, with the workspace dependencies installed:
 
 ```sh
-uv run --package swarmauri_workflow_delegatedresearch --directory standards/swarmauri_workflow_delegatedresearch pytest
-uv run --package swarmauri_workflow_delegatedresearch --directory standards/swarmauri_workflow_delegatedresearch ruff check .
+uv run --package swarmauri_workflow_delegatedresearch --directory 70-experimental/swarmauri_workflow_delegatedresearch pytest
+uv run --package swarmauri_workflow_delegatedresearch --directory 70-experimental/swarmauri_workflow_delegatedresearch ruff check .
 ```
 
 Tests use real signing and stores where applicable; scripted models are explicitly identified fixtures. No live provider interoperability is claimed by offline tests.
@@ -241,7 +241,7 @@ No external certification is asserted for `swarmauri_workflow_delegatedresearch`
 
 ### Evidence
 
-The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml) records mechanical documentation results for its tested commit. The [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/swarmauri_workflow_delegatedresearch/__init__.py) and example sources support the package-boundary description; external runtime behavior requires its own test evidence.
+The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml) records mechanical documentation results for its tested commit. The [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/swarmauri_workflow_delegatedresearch/__init__.py) and example sources support the package-boundary description; external runtime behavior requires its own test evidence.
 
 ---
 
@@ -253,7 +253,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 ### How
 
-**How do I start?** Install or synchronize the environment under Getting Started, follow the maintained example for `swarmauri_workflow_delegatedresearch`, and consult [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/swarmauri_workflow_delegatedresearch/__init__.py) for the exact types and signatures involved.
+**How do I start?** Install or synchronize the environment under Getting Started, follow the maintained example for `swarmauri_workflow_delegatedresearch`, and consult [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/swarmauri_workflow_delegatedresearch/__init__.py) for the exact types and signatures involved.
 
 ### When
 
@@ -265,7 +265,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 ### More Documentation
 
-The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/master/CONTRIBUTING.md), [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/swarmauri_workflow_delegatedresearch/__init__.py), and [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/pyproject.toml) provide the supporting context for `swarmauri_workflow_delegatedresearch`. The [README policy](https://github.com/groupsum/readme-standards/blob/master/docs/outline.md) defines the common document structure.
+The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/master/CONTRIBUTING.md), [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/swarmauri_workflow_delegatedresearch/__init__.py), and [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/pyproject.toml) provide the supporting context for `swarmauri_workflow_delegatedresearch`. The [README policy](https://github.com/groupsum/readme-standards/blob/master/docs/outline.md) defines the common document structure.
 
 ### Related Packages
 
@@ -291,7 +291,7 @@ Follow the repository [contribution guide](https://github.com/swarmauri/swarmaur
 
 ### Development Setup
 
-Work from the `pkgs/40-standards/swarmauri_workflow_delegatedresearch` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.6` without resolving unrelated runtime packages.
+Work from the `pkgs/70-experimental/swarmauri_workflow_delegatedresearch` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.6` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 
@@ -303,7 +303,7 @@ Edit authored prose directly in this `swarmauri_workflow_delegatedresearch` READ
 
 ### Ownership and Decision Making
 
-Changes to `swarmauri_workflow_delegatedresearch` follow the maintainer review process of [swarmauri/swarmauri-sdk](https://github.com/swarmauri/swarmauri-sdk) and its contribution guide. Author attribution remains in the [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/pyproject.toml); this README does not assign new publishing or administrative authority.
+Changes to `swarmauri_workflow_delegatedresearch` follow the maintainer review process of [swarmauri/swarmauri-sdk](https://github.com/swarmauri/swarmauri-sdk) and its contribution guide. Author attribution remains in the [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/pyproject.toml); this README does not assign new publishing or administrative authority.
 
 ### Standards and Policies
 
@@ -320,11 +320,11 @@ The `swarmauri_workflow_delegatedresearch` source version is `0.1.1`. This chang
 ### License
 
 <!-- readme-standards:begin license -->
-Licensed under `Apache-2.0`. See [LICENSE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/LICENSE).
+Licensed under `Apache-2.0`. See [LICENSE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/LICENSE).
 <!-- readme-standards:end license -->
 
 ### Notices
 
 <!-- readme-standards:begin notices -->
-See [NOTICE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/NOTICE) for attribution.
+See [NOTICE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/NOTICE) for attribution.
 <!-- readme-standards:end notices -->

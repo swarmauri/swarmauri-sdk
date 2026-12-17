@@ -40,8 +40,8 @@ brand = "swarmauri"
 brand_catalog = "../../../tools/readme/brands.toml"
 repository = "https://github.com/swarmauri/swarmauri-sdk"
 ref = "master"
-package_path = "pkgs/40-standards/swarmauri_workflow_delegatedresearch"
-layer = "standards"
+package_path = "pkgs/70-experimental/swarmauri_workflow_delegatedresearch"
+layer = "experimental"
 lifecycle = "active"
 license_file = "LICENSE"
 notice_file = "NOTICE"
@@ -68,11 +68,11 @@ url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-stand
 
 [tool.readme_standards.statuses.tests]
 label = "example source"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/tests/unit/test_readme_sources.py"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/tests/unit/test_readme_sources.py"
 
 [tool.readme_standards.statuses.certification]
 label = "not certified"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_delegatedresearch/README.md#certification-status"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_delegatedresearch/README.md#certification-status"
 
 [tool.readme_standards.statuses.governance]
 label = "repository policy"
