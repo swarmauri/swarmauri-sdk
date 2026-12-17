@@ -405,6 +405,14 @@ members = [
     "40-standards/swarmauri_agent_compacting",
     "40-standards/swarmauri_agent_package_maintenance",
     "40-standards/swarmauri_agent_execution",
+    "40-standards/swarmauri_measurement_correctness",
+    "40-standards/swarmauri_measurement_consistency",
+    "40-standards/swarmauri_measurement_conformance",
+    "40-standards/swarmauri_measurement_coverage",
+    "40-standards/swarmauri_measurement_freshness",
+    "40-standards/swarmauri_measurement_redundancy",
+    "40-standards/swarmauri_measurement_drift",
+    "40-standards/swarmauri_measurement_verifiability",
     "40-standards/swarmauri_evaluator_missingness",
     "40-standards/swarmauri_evaluator_package_readiness",
     "40-standards/swarmauri_agent_missingness",
@@ -996,6 +1004,14 @@ ptree_dag_extension_example = { workspace = true }
 swarmauri = { workspace = true }
 swarmauri_agent_package_maintenance = { workspace = true }
 swarmauri_agent_execution = { workspace = true }
+swarmauri_measurement_correctness = { workspace = true }
+swarmauri_measurement_consistency = { workspace = true }
+swarmauri_measurement_conformance = { workspace = true }
+swarmauri_measurement_coverage = { workspace = true }
+swarmauri_measurement_freshness = { workspace = true }
+swarmauri_measurement_redundancy = { workspace = true }
+swarmauri_measurement_drift = { workspace = true }
+swarmauri_measurement_verifiability = { workspace = true }
 swarmauri_evaluator_missingness = { workspace = true }
 swarmauri_evaluator_package_readiness = { workspace = true }
 swarmauri_agent_missingness = { workspace = true }
