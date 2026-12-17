@@ -12,7 +12,7 @@ logger = logging.getLogger(__name__)
 
 
 @ComponentBase.register_model()
-class EvaluatorBase(IEvaluate, ComponentBase):
+class EvaluatorBase(ComponentBase, IEvaluate):
     """
     Abstract base class implementing reusable logic for evaluation functions.
 

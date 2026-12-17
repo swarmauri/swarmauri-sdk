@@ -2,8 +2,13 @@ from collections.abc import Mapping
 from math import isfinite
 from numbers import Real
 from typing import Any
+from dataclasses import asdict
 
-from swarmauri_core.evaluator_results.IEvalResult import IEvalResult
+from pydantic import TypeAdapter
+from swarmauri_core.evaluator_results import IEvalResult, EvaluationResult
+from .EvalResultBase import EvalResultBase
+
+result_schema = TypeAdapter(EvaluationResult)
 
 
 def normalize_result(value: Any) -> tuple[float, dict[str, Any]]:
@@ -25,3 +30,12 @@ def normalize_result(value: Any) -> tuple[float, dict[str, Any]]:
     if not isinstance(metadata, Mapping):
         raise TypeError("Expected metadata mapping")
     return float(score), dict(metadata)
+
+
+def as_program_result(result: EvaluationResult, program, scoring=None):
+    """Require an explicit conversion for unscored structured assessments."""
+    if result.score is None and scoring is None:
+        raise ValueError("A scoring policy is required")
+    value = result.score if scoring is None else scoring(result)
+    score, metadata = normalize_result((value, asdict(result)))
+    return EvalResultBase(score=score, metadata=metadata, program=program)
