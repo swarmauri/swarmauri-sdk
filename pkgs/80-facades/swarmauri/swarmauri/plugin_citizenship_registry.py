@@ -978,6 +978,15 @@ class PluginCitizenshipRegistry:
     _KNOWN_GROUPS_CACHE: set[str] | None = None
     SECOND_CLASS_REGISTRY: dict[str, str] = {
         "swarmauri.crypto.RustCrypto": "swarmauri_crypto_rust.RustCrypto",
+        "swarmauri.cryptos.OpenSslCrypto": (
+            "swarmauri_crypto_openssl.OpenSslCrypto"
+        ),
+        "swarmauri.mre_cryptos.HybridMreCrypto": (
+            "swarmauri_mre_crypto_hybrid.HybridMreCrypto"
+        ),
+        "swarmauri.mre_cryptos.MlKemMreCrypto": (
+            "swarmauri_mre_crypto_mlkem.MlKemMreCrypto"
+        ),
         "swarmauri.cryptos.RustCrypto": "swarmauri_crypto_rust.RustCrypto",
         "swarmauri.clients.MCPClient": "swarmauri_client_mcp.MCPClient",
         "swarmauri.clients.WebMCPClient": (

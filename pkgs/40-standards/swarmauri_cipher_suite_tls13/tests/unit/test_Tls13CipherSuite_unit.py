@@ -128,3 +128,18 @@ def test_hybrid_group_is_independent_of_record_suite(cipher_suite):
         cipher_suite.normalize(
             op="encrypt", params={"hybrid_group": "unknown"}
         )
+
+
+@pytest.mark.unit
+def test_named_groups(cipher_suite):
+    groups = cipher_suite.features()["named_groups"]
+    assert set(groups.values()) == {4587, 4588, 4589, 512, 513, 514}
+    for name in groups:
+        normalized = cipher_suite.normalize(
+            op="encrypt", params={"group": name}
+        )
+        assert normalized["mapped"]["group"] == name
+    with pytest.raises(ValueError):
+        cipher_suite.normalize(
+            op="encrypt", params={"group": "X25519Kyber768Draft00"}
+        )

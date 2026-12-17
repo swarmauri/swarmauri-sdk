@@ -49,6 +49,8 @@ Choose `swarmauri_keyprovider_file` when your integration needs file-backed key 
 
 ### Features
 
+- Use the MLKEM512, MLKEM768 or MLKEM1024 KeyAlg with an asymmetric KeySpec. Supply a separate 32-byte `hybrid_storage_key` to persist private seeds. Preserve that storage key when reopening the provider.
+
 - Generate symmetric AES-256-GCM keys and asymmetric Ed25519, X25519, RSA
   (OAEP/PSS), or ECDSA (P-256) key material.
 - Import existing keys while preserving private material when allowed by the

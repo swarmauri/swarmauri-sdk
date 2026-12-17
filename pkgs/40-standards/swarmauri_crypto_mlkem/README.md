@@ -45,7 +45,9 @@ Choose `swarmauri_crypto_mlkem` when your integration needs ML-KEM-768 key encap
 
 ### Features
 
-- Exchange a shared secret using ML-KEM-768.
+- Exchange a shared secret using ML-KEM-512, ML-KEM-768 or ML-KEM-1024. Untagged keys default to ML-KEM-768.
+- Inspect `MlKemCrypto().supports()["encaps"]` for available algorithms. Install `swarmauri_crypto_mlkem[openssl]` with a usable OpenSSL 3.5 library for ML-KEM-512 when the Python backend lacks it.
+- Use raw public keys and 64-byte private seeds. Set `KeyRef.tags["alg"]` to the FIPS name and keep it with the seed. The SDK authenticates its own envelopes separately from TLS key establishment.
 - Wrap data keys or seal messages with HKDF-SHA256 and AES-256-GCM.
 
 ### Non-Goals

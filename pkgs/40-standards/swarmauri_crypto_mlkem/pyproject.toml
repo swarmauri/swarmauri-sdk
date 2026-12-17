@@ -108,6 +108,9 @@ url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLIC
 [tool.readme_standards.statuses.evidence]
 label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
+[project.optional-dependencies]
+openssl = ["swarmauri_crypto_openssl>=0.1.0"]
+
 [dependency-groups]
 dev = [
     "swarmauri_crypto_composite",

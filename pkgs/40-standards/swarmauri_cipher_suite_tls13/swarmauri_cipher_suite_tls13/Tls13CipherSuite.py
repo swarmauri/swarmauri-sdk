@@ -13,7 +13,17 @@ from swarmauri_core.cipher_suites import (
     ParamMapping,
 )
 
-_HYBRID_GROUP = "X25519MLKEM768"
+_HYBRID_GROUPS = {
+    "X25519MLKEM768": 4588,
+    "SecP256r1MLKEM768": 4587,
+    "SecP384r1MLKEM1024": 4589,
+}
+_GROUPS = {
+    **_HYBRID_GROUPS,
+    "MLKEM512": 512,
+    "MLKEM768": 513,
+    "MLKEM1024": 514,
+}
 
 _TLS13 = (
     "TLS_AES_128_GCM_SHA256",
@@ -44,7 +54,8 @@ class Tls13CipherSuite(CipherSuiteBase):
         return {
             "suite": "tls13",
             "version": 1,
-            "hybrid_groups": [_HYBRID_GROUP],
+            "hybrid_groups": list(_HYBRID_GROUPS),
+            "named_groups": dict(_GROUPS),
             "dialects": {"tls": list(_TLS13)},
             "ops": {
                 "encrypt": {
@@ -73,9 +84,16 @@ class Tls13CipherSuite(CipherSuiteBase):
         resolved = dict(params or {})
         mapped = {"tls": chosen, "provider": chosen}
         if "hybrid_group" in resolved:
-            if resolved["hybrid_group"] != _HYBRID_GROUP:
+            if (
+                resolved["hybrid_group"] not in _HYBRID_GROUPS
+                or "group" in resolved
+            ):
                 raise ValueError("Unsupported hybrid TLS group")
-            mapped["group"] = _HYBRID_GROUP
+            mapped["group"] = resolved["hybrid_group"]
+        if "group" in resolved:
+            if resolved["group"] not in _GROUPS:
+                raise ValueError("Unsupported TLS group")
+            mapped["group"] = resolved["group"]
         return {
             "op": op,
             "alg": chosen,
