@@ -102,8 +102,12 @@ class PluginCitizenshipRegistry:
         "swarmauri.evaluators.CompositeEvaluator": (
             "swarmauri_evaluator_composite.CompositeEvaluator"
         ),
-        "swarmauri.evaluators.MissingnessEvaluator": "swarmauri_evaluator_missingness.MissingnessEvaluator",
-        "swarmauri.evaluators.PackageReadinessEvaluator": "swarmauri_evaluator_package_readiness.PackageReadinessEvaluator",
+        "swarmauri.evaluators.MissingnessEvaluator": (
+            "swarmauri_evaluator_missingness.MissingnessEvaluator"
+        ),
+        "swarmauri.evaluators.PackageReadinessEvaluator": (
+            "swarmauri_evaluator_package_readiness.PackageReadinessEvaluator"
+        ),
         "swarmauri.agents.MissingnessAgent": (
             "swarmauri_agent_missingness.MissingnessAgent"
         ),
