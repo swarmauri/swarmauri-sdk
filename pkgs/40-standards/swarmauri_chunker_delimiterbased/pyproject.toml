@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_chunker_delimiterbased"
-version = "0.1.0"
+version = "0.1.1"
 description = "A concrete implementation of IChunker that splits text into chunks based on specified delimiters."
 readme = "README.md"
 license = "Apache-2.0"
