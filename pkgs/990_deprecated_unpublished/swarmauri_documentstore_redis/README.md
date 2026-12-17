@@ -1,14 +1,14 @@
 > **Retired before publication.** This source is retained for reference only.
 
-![Swarmauri Logo](https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri_sdk_brand.png)
+![Swarmauri Logo](https://github.com/swarmauri/swarmauri-sdk/blob/3d4d1cfa949399d7019ae9d8f296afba773dfb7f/assets/swarmauri.brand.theme.svg)
 
 <p align="center">
     <a href="https://pepy.tech/project/swarmauri_documentstore_redis/">
-        <img src="https://static.pepy.tech/badge/swarmauri_documentstore_redis/month" alt="PyPI - Downloads"/></a>
+        <img src="https://img.shields.io/pypi/dm/swarmauri_documentstore_redis" alt="PyPI - Downloads"/></a>
     <a href="https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/990_deprecated_unpublished/swarmauri_documentstore_redis/">
         <img alt="Hits" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/990_deprecated_unpublished/swarmauri_documentstore_redis.svg"/></a>
     <a href="https://pypi.org/project/swarmauri_documentstore_redis/">
-        <img src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14%20%7C%203.15-blue" alt="PyPI - Python Version"/></a>
+        <img src="https://img.shields.io/pypi/pyversions/swarmauri_documentstore_redis" alt="PyPI - Python Version"/></a>
     <a href="https://pypi.org/project/swarmauri_documentstore_redis/">
         <img src="https://img.shields.io/pypi/l/swarmauri_documentstore_redis" alt="PyPI - License"/></a>
     <a href="https://pypi.org/project/swarmauri_documentstore_redis/">
