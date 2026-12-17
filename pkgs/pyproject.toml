@@ -710,7 +710,7 @@ members = [
     "40-standards/swarmauri_tts_polly",
     "40-standards/swarmauri_tts_together",
     "40-standards/swarmauri_vectorstore_doc2vec",
-    "40-standards/swarmauri_workflow_delegatedresearch",
+    "70-experimental/swarmauri_workflow_delegatedresearch",
     "40-standards/swarmauri_workflow_documentassistant",
     "40-standards/swarmauri_xmp_gif",
     "40-standards/swarmauri_xmp_jpeg",
