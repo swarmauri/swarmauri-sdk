@@ -1,14 +1,14 @@
 > **Deprecated.** Migrate to `swarmauri_embedding_local_tfidf` before removing this compatibility package.
 
-![Swarmauri Logo](https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri_sdk_brand.png)
+![Swarmauri Logo](https://github.com/swarmauri/swarmauri-sdk/blob/3d4d1cfa949399d7019ae9d8f296afba773dfb7f/assets/swarmauri.brand.theme.svg)
 
 <p align="center">
     <a href="https://pepy.tech/project/swarmauri_embedding_tfidf/">
-        <img src="https://static.pepy.tech/badge/swarmauri_embedding_tfidf/month" alt="PyPI - Downloads"/></a>
+        <img src="https://img.shields.io/pypi/dm/swarmauri_embedding_tfidf" alt="PyPI - Downloads"/></a>
     <a href="https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/997_deprecated_pending_migration/swarmauri_embedding_tfidf/">
         <img alt="Hits" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/997_deprecated_pending_migration/swarmauri_embedding_tfidf.svg"/></a>
     <a href="https://pypi.org/project/swarmauri_embedding_tfidf/">
-        <img src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14%20%7C%203.15-blue" alt="PyPI - Python Version"/></a>
+        <img src="https://img.shields.io/pypi/pyversions/swarmauri_embedding_tfidf" alt="PyPI - Python Version"/></a>
     <a href="https://pypi.org/project/swarmauri_embedding_tfidf/">
         <img src="https://img.shields.io/pypi/l/swarmauri_embedding_tfidf" alt="PyPI - License"/></a>
     <a href="https://pypi.org/project/swarmauri_embedding_tfidf/">
