@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_distinctiveness"
-version = "0.1.0"
+version = "0.1.1"
 description = "Measurement for evaluating the distinctiveness of a dataset or collection of values."
 readme = "README.md"
 license = "Apache-2.0"
