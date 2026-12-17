@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_metric_absolutevalue"
-version = "0.1.0"
+version = "0.1.1"
 description = "Implementation of a metric based on absolute value difference."
 readme = "README.md"
 license = "Apache-2.0"
