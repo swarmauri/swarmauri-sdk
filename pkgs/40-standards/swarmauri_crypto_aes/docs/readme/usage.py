@@ -1,0 +1,22 @@
+import asyncio
+from swarmauri_crypto_aes import AesCrypto
+
+from swarmauri_core.crypto.types import KeyRef, KeyType, KeyUse, ExportPolicy
+import secrets
+
+
+async def main():
+    provider = AesCrypto()
+    key = KeyRef(
+        "local",
+        1,
+        KeyType.SYMMETRIC,
+        (KeyUse.ENCRYPT, KeyUse.DECRYPT, KeyUse.WRAP, KeyUse.UNWRAP),
+        ExportPolicy.NONE,
+        material=secrets.token_bytes(32),
+    )
+    envelope = await provider.encrypt(key, b"example", aad=b"record-1")
+    assert await provider.decrypt(key, envelope, aad=b"record-1") == b"example"
+
+
+asyncio.run(main())
