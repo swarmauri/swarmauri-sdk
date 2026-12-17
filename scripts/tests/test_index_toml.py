@@ -2,6 +2,7 @@
 
 import os
 import tomllib
+from index_toml_contracts.layout import resolve
 from pathlib import Path
 
 from index_toml_contracts import load
@@ -25,7 +26,7 @@ def test_index_toml_contract():
 
 
 def test_deprecation_layers_and_dependencies():
-    catalog = tomllib.loads((ROOT / "index.toml").read_text(encoding="utf-8"))
+    catalog = resolve(tomllib.loads((ROOT / "index.toml").read_text(encoding="utf-8")), ROOT)
     workspace = tomllib.loads(
         (ROOT / "pkgs/pyproject.toml").read_text(encoding="utf-8")
     )
