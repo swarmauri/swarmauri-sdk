@@ -405,6 +405,9 @@ members = [
     "40-standards/swarmauri_agent_compacting",
     "40-standards/swarmauri_agent_package_maintenance",
     "40-standards/swarmauri_agent_execution",
+    "40-standards/swarmauri_evaluator_missingness",
+    "40-standards/swarmauri_evaluator_package_readiness",
+    "40-standards/swarmauri_agent_missingness",
     "40-standards/swarmauri_agent_supervisor",
     "40-standards/swarmauri_decisionprovider_rule",
     "40-standards/swarmauri_decisionprovider_llm",
@@ -993,6 +996,9 @@ ptree_dag_extension_example = { workspace = true }
 swarmauri = { workspace = true }
 swarmauri_agent_package_maintenance = { workspace = true }
 swarmauri_agent_execution = { workspace = true }
+swarmauri_evaluator_missingness = { workspace = true }
+swarmauri_evaluator_package_readiness = { workspace = true }
+swarmauri_agent_missingness = { workspace = true }
 swarmauri_agent_supervisor = { workspace = true }
 swarmauri_decisionprovider_rule = { workspace = true }
 swarmauri_decisionprovider_llm = { workspace = true }

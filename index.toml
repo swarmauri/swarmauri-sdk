@@ -226,6 +226,51 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-evaluator-missingness"
+name = "swarmauri_evaluator_missingness"
+path = "pkgs/40-standards/swarmauri_evaluator_missingness"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 1
+order_reason = "uses metric, divergence and measurement providers"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-divergence-kl", "swarmauri-measurement-missingness", "swarmauri-metric-euclidean"]
+[packages.metadata.swarmauri]
+family = "evaluator"
+role = "orchestrator"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evaluator-package-readiness"
+name = "swarmauri_evaluator_package_readiness"
+path = "pkgs/40-standards/swarmauri_evaluator_package_readiness"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+dependencies = ["swarmauri-base", "swarmauri-core"]
+[packages.metadata.swarmauri]
+family = "evaluator"
+role = "orchestrator"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-agent-missingness"
+name = "swarmauri_agent_missingness"
+path = "pkgs/40-standards/swarmauri_agent_missingness"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 2
+order_reason = "delegates to the missingness evaluator"
+dependencies = ["swarmauri-base", "swarmauri-evaluator-missingness"]
+[packages.metadata.swarmauri]
+family = "agent"
+role = "orchestrator"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-agent-execution"
 name = "swarmauri_agent_execution"
 path = "pkgs/40-standards/swarmauri_agent_execution"
