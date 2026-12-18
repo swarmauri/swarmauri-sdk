@@ -619,6 +619,30 @@ class PluginCitizenshipRegistry:
         "swarmauri.measurements.MaximumLengthMeasurement": (
             "swarmauri_measurement_maximumlength.MaximumLengthMeasurement"
         ),
+        "swarmauri.measurements.CorrectnessMeasurement": (
+            "swarmauri_measurement_correctness.CorrectnessMeasurement"
+        ),
+        "swarmauri.measurements.ConsistencyMeasurement": (
+            "swarmauri_measurement_consistency.ConsistencyMeasurement"
+        ),
+        "swarmauri.measurements.ConformanceMeasurement": (
+            "swarmauri_measurement_conformance.ConformanceMeasurement"
+        ),
+        "swarmauri.measurements.CoverageMeasurement": (
+            "swarmauri_measurement_coverage.CoverageMeasurement"
+        ),
+        "swarmauri.measurements.FreshnessMeasurement": (
+            "swarmauri_measurement_freshness.FreshnessMeasurement"
+        ),
+        "swarmauri.measurements.RedundancyMeasurement": (
+            "swarmauri_measurement_redundancy.RedundancyMeasurement"
+        ),
+        "swarmauri.measurements.DriftMeasurement": (
+            "swarmauri_measurement_drift.DriftMeasurement"
+        ),
+        "swarmauri.measurements.VerifiabilityMeasurement": (
+            "swarmauri_measurement_verifiability.VerifiabilityMeasurement"
+        ),
         "swarmauri.measurements.MissingnessMeasurement": (
             "swarmauri_measurement_missingness.MissingnessMeasurement"
         ),
