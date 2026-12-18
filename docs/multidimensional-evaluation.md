@@ -8,10 +8,10 @@ Use Python 3.11 through 3.15 and uv from the SDK checkout. All packages depend o
 
 ```powershell
 Set-Location pkgs
-uv run --package swarmauri_evaluator_composite python ../tools/review_bench/quality_example.py
+uv run --package swarmauri_evaluator_composite python ../docs/benchmarks/quality_example.py
 ```
 
-The [example](../tools/review_bench/quality_example.py) models three revisions. The first two each lack one of two required artifacts. The second gains the guide and loses registration. Its missingness remains 0.5. The trajectory identifies both changes and points to the first revision as a candidate source for registration. The third revision satisfies both criteria and becomes the sole nondominated profile.
+The [example](benchmarks/quality_example.py) models three revisions. The first two each lack one of two required artifacts. The second gains the guide and loses registration. Its missingness remains 0.5. The trajectory identifies both changes and points to the first revision as a candidate source for registration. The third revision satisfies both criteria and becomes the sole nondominated profile.
 
 ## Supply the evidence
 
@@ -56,6 +56,12 @@ Build profiles with `Profile.from_result(report)`. Supply them to `Archive` for 
 - `reconcile(target)` selects verified positive references for confirmed failures by greedy weighted set cover. Optional costs are positive numbers keyed by subject ID and revision pairs. References include source evidence. The algorithm provides a candidate plan without guaranteeing minimum cost or compatibility. Unknowns require investigation. Adapt the relevant changes and evaluate a fresh revision.
 - `profile.actions()` puts mandatory failures before evidence requests and advisory findings. `trajectory.transitions()` compares successive revisions. Comparisons reveal changes in outcomes, so two different wrong outputs both count as failures.
 
+## Repo Review
+
+Use [the comparison skill](../pkgs/60-plugins/swarmauri_plugin_repo_review/swarmauri_plugin_repo_review/repo-review/skills/compare-revisions/SKILL.md) or send a request from the [quality guide](../pkgs/60-plugins/swarmauri_plugin_repo_review/swarmauri_plugin_repo_review/repo-review/references/quality.md) to the local `evaluate_quality` operation. From the SDK checkout run `uv run --directory pkgs --package swarmauri_toolkit_review swarmauri-review evaluate_quality --schema` to inspect the CLI request. The same operation runs over MCP. The target is the last snapshot. The tool never applies suggested edits.
+
+
+
 ## Reconcile independent experiments
 
 Use `Experiment` to describe an evaluated variant of the same subject at a fixed baseline. Declare canonical read and write resource IDs, including shared dependencies. Each candidate must have a distinct revision from the baseline and current evidence. A wave excludes any candidate that loses a passing check, drops coverage, introduces an unknown or claims a gain without verification.
@@ -77,3 +83,5 @@ Supply nonnegative integer values by criterion ID, for example `{"consistency:ve
 The solver is exact for one wave. Independent disjoint improvements with equal durations and zero tokens use sorting. General cases enumerate up to 250,000 subsets and reject larger searches. Multi-round schedules may be globally suboptimal when dependencies or payoffs change. After selecting a wave, construct the combined candidate in isolation and freshly evaluate it. Use `new_baseline = wave.accept(combined_profile)` before retaining the revision. Rebase remaining variants. Stop when requirements pass or no beneficial wave exists. Preserve rejected results separately.
 
 The planner starts with a zero total token budget. It rejects reservations above 1,000 tokens per session and respects the caller's aggregate token budget. It never starts a model. An external executor must independently enforce the entire session cap including input, output, cached context and tool turns. If it cannot, stay local.
+
+The [artifact replay](https://github.com/swarmauri/swarmauri-sdk/blob/ef8c9be8eca3a156e4d05be3af5ba6f10b2104ec/tools/review_bench/reconcile_edims.py) evaluates the existing release snapshots without invoking models. It assigns one demonstration point per known repair and protects the distribution version. [Timing and schedule](https://github.com/swarmauri/swarmauri-sdk/blob/ef8c9be8eca3a156e4d05be3af5ba6f10b2104ec/tools/review_bench/results/live/edims.json) include four alternating pairs. Timing excludes prior builds, module import, implementation and agent costs. All 23 groups are independent with one variant per group. Four workers need at least six waves, and the measured schedule meets that bound. The replay does not estimate business value.
