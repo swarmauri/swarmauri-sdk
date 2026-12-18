@@ -125,18 +125,24 @@ def test_only_resolved_reexports_clear_readiness(request_fixture):
     impl = package / "impl.py"
     impl.write_text("from demo import Demo as Example")
     assert ev.evaluate(req).verdict == "indeterminate"
+    impl.write_text("class Example: pass\ndel Example")
+    assert ev.evaluate(req).verdict == "indeterminate"
     impl.write_text("class Example: pass")
     assert ev.evaluate(req).verdict == "ready"
 
 
 @pytest.mark.unit
-def test_fixture_changes_expire_pytest_evidence(request_fixture):
+@pytest.mark.parametrize(
+    "filename", ["inputs.csv", ".fixtures/payload.bin", "data.txt"]
+)
+def test_fixture_changes_expire_pytest_evidence(request_fixture, filename):
     req = replace(request_fixture, sdk=False, require_tests=True)
     ev = PackageReadinessEvaluator()
     tests = req.root / req.package / "tests"
     tests.mkdir()
     (tests / "test_demo.py").write_text("def test_demo(): pass")
-    data = tests / "inputs.csv"
+    data = tests / filename
+    data.parent.mkdir(exist_ok=True)
     data.write_text("before")
     revision = ev.evaluate(req).context.subject.revision
     req = replace(

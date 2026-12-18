@@ -96,12 +96,20 @@ class InterfaceRegistry:
             "swarmauri_base.storage.StorageAdapterBase"
         ),
         "swarmauri.vlms": "swarmauri_base.vlms.VLMBase",
-        "swarmauri.distributions": "swarmauri_base.distributions.DistributionBase",
+        "swarmauri.distributions": (
+            "swarmauri_base.distributions.DistributionBase"
+        ),
         "swarmauri.evaluators": "swarmauri_core.evaluators.IEvaluator",
-        "swarmauri.knowledge_archives": "swarmauri_base.knowledge_archives.KnowledgeArchiveBase",
+        "swarmauri.knowledge_archives": (
+            "swarmauri_base.knowledge_archives.KnowledgeArchiveBase"
+        ),
         "swarmauri.optimizers": "swarmauri_base.optimizers.OptimizerBase",
-        "swarmauri.search_strategies": "swarmauri_base.search_strategies.SearchStrategyBase",
-        "swarmauri.evolution_strategies": "swarmauri_base.evolution_strategies.EvolutionStrategyBase",
+        "swarmauri.search_strategies": (
+            "swarmauri_base.search_strategies.SearchStrategyBase"
+        ),
+        "swarmauri.evolution_strategies": (
+            "swarmauri_base.evolution_strategies.EvolutionStrategyBase"
+        ),
         "swarmauri.models": "swarmauri_base.models.ModelBase",
         "swarmauri.experiments": "swarmauri_base.experiments.ExperimentBase",
         "swarmauri.benchmarks": "swarmauri_base.benchmarks.BenchmarkBase",

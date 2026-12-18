@@ -1,4 +1,4 @@
-"""Typed measurement bases. Use measure to retain provenance and undefined status."""
+"""Typed measurements with provenance and undefined status."""
 
 from .MeasurementBase import MeasurementBase
 from .FractionMeasurementBase import FractionMeasurementBase

@@ -12,7 +12,7 @@ result_schema = TypeAdapter(EvaluationResult)
 
 
 def normalize_result(value: Any) -> tuple[float, dict[str, Any]]:
-    """Normalize supported program results without inventing a missing score."""
+    """Normalize program results without inventing a missing score."""
     if isinstance(value, IEvalResult):
         score, metadata = value.score, value.metadata
     elif isinstance(value, Mapping):

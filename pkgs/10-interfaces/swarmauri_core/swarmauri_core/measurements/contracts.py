@@ -1,4 +1,4 @@
-"""Named invocation contracts. Units and optimization goals remain provider-specific."""
+"""Named signatures with provider-specific units and objectives."""
 
 from abc import ABC, abstractmethod
 from collections.abc import Iterable

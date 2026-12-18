@@ -1,6 +1,8 @@
 """Verify the installed packages from outside the SDK source path."""
 
 import json
+import subprocess
+import re
 from pathlib import Path
 from statistics import median
 from tempfile import TemporaryDirectory
@@ -27,6 +29,22 @@ def verify(dist):
     )
     (entry,) = [p for p in market["plugins"] if p["name"] == "repo-review"]
     source = root / entry["source"]["path"]
+    guide = (root / "docs/multidimensional-evaluation.md").read_text(
+        encoding="utf-8"
+    )
+    links = re.findall(r"\]\(([^)]*/repo-review/[^)]+)\)", guide)
+    if len(links) < 2 or any(
+        not (root / "docs" / link).is_file() for link in links
+    ):
+        raise ValueError("Unavailable Repo Review documentation")
+    cli = Path(sys.executable).parent / "swarmauri-review"
+    if sys.platform == "win32":
+        cli = cli.with_suffix(".exe")
+    schema = json.loads(
+        subprocess.check_output([cli, "evaluate_quality", "--schema"])
+    )
+    if "snapshots" not in schema["required"]:
+        raise ValueError("Missing quality evaluation request schema")
     expected = {
         f.relative_to(source).as_posix(): f.read_bytes().replace(
             b"\r\n", b"\n"

@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 from collections.abc import Hashable, Iterable, Mapping
-from typing import Generic, TypeVar, Protocol, Literal, TYPE_CHECKING
+from typing import Generic, TypeVar, Protocol, Literal
 
 
 class DataFrame(Protocol):

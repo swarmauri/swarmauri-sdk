@@ -1,4 +1,4 @@
-"""An experiment evaluates immutable candidate identifiers on aligned checks."""
+"""Evaluate candidate identifiers on aligned checks."""
 
 from dataclasses import dataclass
 from collections.abc import Callable, Mapping

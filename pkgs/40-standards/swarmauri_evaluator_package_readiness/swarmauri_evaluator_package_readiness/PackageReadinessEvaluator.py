@@ -33,6 +33,10 @@ IGNORE = {
     ".venv",
     ".uv-cache",
     ".pytest_cache",
+    ".mypy_cache",
+    ".tox",
+    ".nox",
+    ".benchmarks",
     ".ruff_cache",
     "__pycache__",
     "node_modules",
@@ -100,9 +104,7 @@ class Snapshot:
                 self.errors[name] = type(exc).__name__
 
         for directory, dirs, files in os.walk(folder, onerror=_raise):
-            dirs[:] = sorted(
-                d for d in dirs if d not in IGNORE and not d.startswith(".")
-            )
+            dirs[:] = sorted(d for d in dirs if d not in IGNORE)
             for d in dirs:
                 path = Path(directory) / d
                 if path.resolve() != path:
@@ -156,9 +158,22 @@ def resolve_export(snap, module, attr, seen=frozenset()):
         ):
             if node.name == attr:
                 return path, True
+        # Later bindings invalidate an earlier definition or import.
+        if isinstance(
+            node, (ast.Assign, ast.AnnAssign, ast.AugAssign, ast.Delete)
+        ):
+            if any(
+                isinstance(n, ast.Name)
+                and n.id == attr
+                and isinstance(n.ctx, (ast.Store, ast.Del))
+                for n in ast.walk(node)
+            ):
+                return path, None
         if not isinstance(node, (ast.ImportFrom, ast.Import)):
             continue
         for alias in node.names:
+            if alias.name == "*":
+                return path, None
             if (alias.asname or alias.name) != attr:
                 continue
             if isinstance(node, ast.Import) or not node.module:

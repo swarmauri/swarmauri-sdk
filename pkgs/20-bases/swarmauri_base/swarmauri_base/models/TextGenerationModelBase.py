@@ -8,7 +8,7 @@ from swarmauri_core.models.ITextGenerationModel import (
 
 
 class TextGenerationModelBase(ModelBase, ITextGenerationModel):
-    """Count the actual frame before generation. Never retry on invalid usage."""
+    """Count frames before generation and reject invalid usage."""
 
     @abstractmethod
     def encode(self, packet: bytes) -> tuple[int, ...]: ...
