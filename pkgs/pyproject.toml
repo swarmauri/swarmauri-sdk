@@ -172,6 +172,9 @@ members = [
     "40-standards/swarmauri_evaluator_missingness",
     "40-standards/swarmauri_evaluator_package_readiness",
     "40-standards/swarmauri_evaluator_composite",
+    "40-standards/swarmauri_model_simulated",
+    "40-standards/swarmauri_model_replay",
+    "50-community/swarmauri_model_transformers",
     "40-standards/swarmauri_measurement_mean",
     "40-standards/swarmauri_measurement_sum",
     "40-standards/swarmauri_measurement_minimum",
@@ -939,6 +942,9 @@ swarmauri_evaluator_missingness = { workspace = true }
 swarmauri_evaluator_package_readiness = { workspace = true }
 swarmauri_evaluator_composite = { workspace = true }
 swarmauri_toolkit_review = { workspace = true }
+swarmauri_model_simulated = { workspace = true }
+swarmauri_model_replay = { workspace = true }
+swarmauri_model_transformers = { workspace = true }
 swarmauri_measurement_mean = { workspace = true }
 swarmauri_measurement_sum = { workspace = true }
 swarmauri_measurement_minimum = { workspace = true }

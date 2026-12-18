@@ -662,6 +662,8 @@ class PluginCitizenshipRegistry:
         "swarmauri.evaluators.MissingnessEvaluator": "swarmauri_evaluator_missingness.MissingnessEvaluator",
         "swarmauri.evaluators.PackageReadinessEvaluator": "swarmauri_evaluator_package_readiness.PackageReadinessEvaluator",
         "swarmauri.evaluators.CompositeEvaluator": "swarmauri_evaluator_composite.CompositeEvaluator",
+        "swarmauri.models.SimulatedModel": "swarmauri_model_simulated.SimulatedModel",
+        "swarmauri.models.ReplayModel": "swarmauri_model_replay.ReplayModel",
         "swarmauri.measurements.MeanMeasurement": (
             "swarmauri_measurement_mean.MeanMeasurement"
         ),
@@ -1047,6 +1049,7 @@ class PluginCitizenshipRegistry:
     }
     _KNOWN_GROUPS_CACHE: set[str] | None = None
     SECOND_CLASS_REGISTRY: dict[str, str] = {
+        "swarmauri.models.TransformersModel": "swarmauri_model_transformers.TransformersModel",
         "swarmauri.crypto.RustCrypto": "swarmauri_crypto_rust.RustCrypto",
         "swarmauri.cryptos.OpenSslCrypto": (
             "swarmauri_crypto_openssl.OpenSslCrypto"
