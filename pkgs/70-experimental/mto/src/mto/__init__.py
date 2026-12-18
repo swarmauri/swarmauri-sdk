@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-__version__ = "0.1.0"
+__version__ = "0.11.0.dev3"
 PLANNING_STAGE = True
 INTENDED_SCOPE = "monotone operators"
 
