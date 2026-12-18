@@ -2382,6 +2382,136 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-searchstrategy-exhaustive"
+path = "pkgs/40-standards/swarmauri_searchstrategy_exhaustive"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "searchstrategy"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-searchstrategy-bounded"
+path = "pkgs/40-standards/swarmauri_searchstrategy_bounded"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "searchstrategy"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-searchstrategy-neighborhood"
+path = "pkgs/40-standards/swarmauri_searchstrategy_neighborhood"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "searchstrategy"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-searchstrategy-grammar"
+path = "pkgs/40-standards/swarmauri_searchstrategy_grammar"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "searchstrategy"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-searchstrategy-negativeknowledge"
+path = "pkgs/40-standards/swarmauri_searchstrategy_negativeknowledge"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "searchstrategy"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-searchstrategy-modelguided"
+path = "pkgs/40-standards/swarmauri_searchstrategy_modelguided"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "searchstrategy"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evolutionstrategy-monotonic"
+path = "pkgs/40-standards/swarmauri_evolutionstrategy_monotonic"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "evolutionstrategy"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evolutionstrategy-deterministicfirst"
+path = "pkgs/40-standards/swarmauri_evolutionstrategy_deterministicfirst"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "evolutionstrategy"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evolutionstrategy-costaware"
+path = "pkgs/40-standards/swarmauri_evolutionstrategy_costaware"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "evolutionstrategy"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evolutionstrategy-convergencefirst"
+path = "pkgs/40-standards/swarmauri_evolutionstrategy_convergencefirst"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "evolutionstrategy"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-measurement-mean"
 path = "pkgs/40-standards/swarmauri_measurement_mean"
 layer = "40-standards"

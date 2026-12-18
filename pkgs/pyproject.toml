@@ -143,6 +143,16 @@ members = [
     "40-standards/swarmauri_optimizer_reconciliation",
     "40-standards/swarmauri_optimizer_experimentwave",
     "40-standards/swarmauri_optimizer_utility",
+    "40-standards/swarmauri_searchstrategy_exhaustive",
+    "40-standards/swarmauri_searchstrategy_bounded",
+    "40-standards/swarmauri_searchstrategy_neighborhood",
+    "40-standards/swarmauri_searchstrategy_grammar",
+    "40-standards/swarmauri_searchstrategy_negativeknowledge",
+    "40-standards/swarmauri_searchstrategy_modelguided",
+    "40-standards/swarmauri_evolutionstrategy_monotonic",
+    "40-standards/swarmauri_evolutionstrategy_deterministicfirst",
+    "40-standards/swarmauri_evolutionstrategy_costaware",
+    "40-standards/swarmauri_evolutionstrategy_convergencefirst",
     "40-standards/swarmauri_measurement_mean",
     "40-standards/swarmauri_measurement_sum",
     "40-standards/swarmauri_measurement_minimum",
@@ -879,6 +889,16 @@ swarmauri_optimizer_weightedsetcover = { workspace = true }
 swarmauri_optimizer_reconciliation = { workspace = true }
 swarmauri_optimizer_experimentwave = { workspace = true }
 swarmauri_optimizer_utility = { workspace = true }
+swarmauri_searchstrategy_exhaustive = { workspace = true }
+swarmauri_searchstrategy_bounded = { workspace = true }
+swarmauri_searchstrategy_neighborhood = { workspace = true }
+swarmauri_searchstrategy_grammar = { workspace = true }
+swarmauri_searchstrategy_negativeknowledge = { workspace = true }
+swarmauri_searchstrategy_modelguided = { workspace = true }
+swarmauri_evolutionstrategy_monotonic = { workspace = true }
+swarmauri_evolutionstrategy_deterministicfirst = { workspace = true }
+swarmauri_evolutionstrategy_costaware = { workspace = true }
+swarmauri_evolutionstrategy_convergencefirst = { workspace = true }
 swarmauri_measurement_mean = { workspace = true }
 swarmauri_measurement_sum = { workspace = true }
 swarmauri_measurement_minimum = { workspace = true }

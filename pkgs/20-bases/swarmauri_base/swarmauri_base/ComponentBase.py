@@ -96,6 +96,8 @@ class ResourceTypes(Enum):
     DISTRIBUTION = "Distribution"
     KNOWLEDGEARCHIVE = "KnowledgeArchive"
     OPTIMIZER = "Optimizer"
+    SEARCHSTRATEGY = "SearchStrategy"
+    EVOLUTIONSTRATEGY = "EvolutionStrategy"
     MEASUREMENT = "Measurement"
     PARSER = "Parser"
     GUARDRAIL = "Guardrail"

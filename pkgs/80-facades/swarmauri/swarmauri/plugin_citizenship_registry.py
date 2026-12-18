@@ -633,6 +633,16 @@ class PluginCitizenshipRegistry:
         "swarmauri.optimizers.ReconciliationOptimizer": "swarmauri_optimizer_reconciliation.ReconciliationOptimizer",
         "swarmauri.optimizers.ExperimentWaveOptimizer": "swarmauri_optimizer_experimentwave.ExperimentWaveOptimizer",
         "swarmauri.optimizers.UtilityOptimizer": "swarmauri_optimizer_utility.UtilityOptimizer",
+        "swarmauri.search_strategies.ExhaustiveSearchStrategy": "swarmauri_searchstrategy_exhaustive.ExhaustiveSearchStrategy",
+        "swarmauri.search_strategies.BoundedSearchStrategy": "swarmauri_searchstrategy_bounded.BoundedSearchStrategy",
+        "swarmauri.search_strategies.NeighborhoodSearchStrategy": "swarmauri_searchstrategy_neighborhood.NeighborhoodSearchStrategy",
+        "swarmauri.search_strategies.GrammarSearchStrategy": "swarmauri_searchstrategy_grammar.GrammarSearchStrategy",
+        "swarmauri.search_strategies.NegativeKnowledgeSearchStrategy": "swarmauri_searchstrategy_negativeknowledge.NegativeKnowledgeSearchStrategy",
+        "swarmauri.search_strategies.ModelGuidedSearchStrategy": "swarmauri_searchstrategy_modelguided.ModelGuidedSearchStrategy",
+        "swarmauri.evolution_strategies.MonotonicEvolutionStrategy": "swarmauri_evolutionstrategy_monotonic.MonotonicEvolutionStrategy",
+        "swarmauri.evolution_strategies.DeterministicFirstEvolutionStrategy": "swarmauri_evolutionstrategy_deterministicfirst.DeterministicFirstEvolutionStrategy",
+        "swarmauri.evolution_strategies.CostAwareEvolutionStrategy": "swarmauri_evolutionstrategy_costaware.CostAwareEvolutionStrategy",
+        "swarmauri.evolution_strategies.ConvergenceFirstEvolutionStrategy": "swarmauri_evolutionstrategy_convergencefirst.ConvergenceFirstEvolutionStrategy",
         "swarmauri.measurements.MeanMeasurement": (
             "swarmauri_measurement_mean.MeanMeasurement"
         ),
