@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "repo-review": {
+      "command": "swarmauri-review-mcp",
+      "args": [],
+      "startup_timeout_sec": 45
+    }
+  }
+}

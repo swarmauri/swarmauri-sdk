@@ -643,6 +643,25 @@ class PluginCitizenshipRegistry:
         "swarmauri.evolution_strategies.DeterministicFirstEvolutionStrategy": "swarmauri_evolutionstrategy_deterministicfirst.DeterministicFirstEvolutionStrategy",
         "swarmauri.evolution_strategies.CostAwareEvolutionStrategy": "swarmauri_evolutionstrategy_costaware.CostAwareEvolutionStrategy",
         "swarmauri.evolution_strategies.ConvergenceFirstEvolutionStrategy": "swarmauri_evolutionstrategy_convergencefirst.ConvergenceFirstEvolutionStrategy",
+        "swarmauri.measurements.CorrectnessMeasurement": "swarmauri_measurement_correctness.CorrectnessMeasurement",
+        "swarmauri.measurements.ConsistencyMeasurement": "swarmauri_measurement_consistency.ConsistencyMeasurement",
+        "swarmauri.measurements.ConformanceMeasurement": "swarmauri_measurement_conformance.ConformanceMeasurement",
+        "swarmauri.measurements.CoverageMeasurement": "swarmauri_measurement_coverage.CoverageMeasurement",
+        "swarmauri.measurements.FreshnessMeasurement": "swarmauri_measurement_freshness.FreshnessMeasurement",
+        "swarmauri.measurements.RedundancyMeasurement": "swarmauri_measurement_redundancy.RedundancyMeasurement",
+        "swarmauri.measurements.DriftMeasurement": "swarmauri_measurement_drift.DriftMeasurement",
+        "swarmauri.measurements.VerifiabilityMeasurement": "swarmauri_measurement_verifiability.VerifiabilityMeasurement",
+        "swarmauri.evaluators.CorrectnessEvaluator": "swarmauri_evaluator_correctness.CorrectnessEvaluator",
+        "swarmauri.evaluators.ConsistencyEvaluator": "swarmauri_evaluator_consistency.ConsistencyEvaluator",
+        "swarmauri.evaluators.ConformanceEvaluator": "swarmauri_evaluator_conformance.ConformanceEvaluator",
+        "swarmauri.evaluators.CoverageEvaluator": "swarmauri_evaluator_coverage.CoverageEvaluator",
+        "swarmauri.evaluators.FreshnessEvaluator": "swarmauri_evaluator_freshness.FreshnessEvaluator",
+        "swarmauri.evaluators.RedundancyEvaluator": "swarmauri_evaluator_redundancy.RedundancyEvaluator",
+        "swarmauri.evaluators.DriftEvaluator": "swarmauri_evaluator_drift.DriftEvaluator",
+        "swarmauri.evaluators.VerifiabilityEvaluator": "swarmauri_evaluator_verifiability.VerifiabilityEvaluator",
+        "swarmauri.evaluators.MissingnessEvaluator": "swarmauri_evaluator_missingness.MissingnessEvaluator",
+        "swarmauri.evaluators.PackageReadinessEvaluator": "swarmauri_evaluator_package_readiness.PackageReadinessEvaluator",
+        "swarmauri.evaluators.CompositeEvaluator": "swarmauri_evaluator_composite.CompositeEvaluator",
         "swarmauri.measurements.MeanMeasurement": (
             "swarmauri_measurement_mean.MeanMeasurement"
         ),
@@ -1354,7 +1373,9 @@ class PluginCitizenshipRegistry:
             "swarmauri_llm_openrouter.OpenRouterVLM"
         ),
     }
-    THIRD_CLASS_REGISTRY: dict[str, str] = {}
+    THIRD_CLASS_REGISTRY: dict[str, str] = {
+        "swarmauri.toolkits.ReviewToolkit": "swarmauri_toolkit_review.ReviewToolkit"
+    }
 
     @classmethod
     def total_registry(cls) -> dict[str, str]:

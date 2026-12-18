@@ -153,6 +153,25 @@ members = [
     "40-standards/swarmauri_evolutionstrategy_deterministicfirst",
     "40-standards/swarmauri_evolutionstrategy_costaware",
     "40-standards/swarmauri_evolutionstrategy_convergencefirst",
+    "40-standards/swarmauri_measurement_correctness",
+    "40-standards/swarmauri_measurement_consistency",
+    "40-standards/swarmauri_measurement_conformance",
+    "40-standards/swarmauri_measurement_coverage",
+    "40-standards/swarmauri_measurement_freshness",
+    "40-standards/swarmauri_measurement_redundancy",
+    "40-standards/swarmauri_measurement_drift",
+    "40-standards/swarmauri_measurement_verifiability",
+    "40-standards/swarmauri_evaluator_correctness",
+    "40-standards/swarmauri_evaluator_consistency",
+    "40-standards/swarmauri_evaluator_conformance",
+    "40-standards/swarmauri_evaluator_coverage",
+    "40-standards/swarmauri_evaluator_freshness",
+    "40-standards/swarmauri_evaluator_redundancy",
+    "40-standards/swarmauri_evaluator_drift",
+    "40-standards/swarmauri_evaluator_verifiability",
+    "40-standards/swarmauri_evaluator_missingness",
+    "40-standards/swarmauri_evaluator_package_readiness",
+    "40-standards/swarmauri_evaluator_composite",
     "40-standards/swarmauri_measurement_mean",
     "40-standards/swarmauri_measurement_sum",
     "40-standards/swarmauri_measurement_minimum",
@@ -372,6 +391,7 @@ members = [
     "50-community/swarmauri_tool_textlength",
     "50-community/swarmauri_tool_webscraping",
     "50-community/swarmauri_tool_zapierhook",
+    "60-plugins/swarmauri_toolkit_review",
     "50-community/swarmauri_toolkit_github",
     "50-community/swarmauri_toolkit_jupytertoolkit",
     "50-community/swarmauri_client_mcp",
@@ -899,6 +919,26 @@ swarmauri_evolutionstrategy_monotonic = { workspace = true }
 swarmauri_evolutionstrategy_deterministicfirst = { workspace = true }
 swarmauri_evolutionstrategy_costaware = { workspace = true }
 swarmauri_evolutionstrategy_convergencefirst = { workspace = true }
+swarmauri_measurement_correctness = { workspace = true }
+swarmauri_measurement_consistency = { workspace = true }
+swarmauri_measurement_conformance = { workspace = true }
+swarmauri_measurement_coverage = { workspace = true }
+swarmauri_measurement_freshness = { workspace = true }
+swarmauri_measurement_redundancy = { workspace = true }
+swarmauri_measurement_drift = { workspace = true }
+swarmauri_measurement_verifiability = { workspace = true }
+swarmauri_evaluator_correctness = { workspace = true }
+swarmauri_evaluator_consistency = { workspace = true }
+swarmauri_evaluator_conformance = { workspace = true }
+swarmauri_evaluator_coverage = { workspace = true }
+swarmauri_evaluator_freshness = { workspace = true }
+swarmauri_evaluator_redundancy = { workspace = true }
+swarmauri_evaluator_drift = { workspace = true }
+swarmauri_evaluator_verifiability = { workspace = true }
+swarmauri_evaluator_missingness = { workspace = true }
+swarmauri_evaluator_package_readiness = { workspace = true }
+swarmauri_evaluator_composite = { workspace = true }
+swarmauri_toolkit_review = { workspace = true }
 swarmauri_measurement_mean = { workspace = true }
 swarmauri_measurement_sum = { workspace = true }
 swarmauri_measurement_minimum = { workspace = true }

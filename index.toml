@@ -2512,6 +2512,269 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-measurement-correctness"
+path = "pkgs/40-standards/swarmauri_measurement_correctness"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "measurement"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-measurement-consistency"
+path = "pkgs/40-standards/swarmauri_measurement_consistency"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "measurement"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-measurement-conformance"
+path = "pkgs/40-standards/swarmauri_measurement_conformance"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "measurement"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-measurement-coverage"
+path = "pkgs/40-standards/swarmauri_measurement_coverage"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "measurement"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-measurement-freshness"
+path = "pkgs/40-standards/swarmauri_measurement_freshness"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "measurement"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-measurement-redundancy"
+path = "pkgs/40-standards/swarmauri_measurement_redundancy"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "measurement"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-measurement-drift"
+path = "pkgs/40-standards/swarmauri_measurement_drift"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "measurement"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-measurement-verifiability"
+path = "pkgs/40-standards/swarmauri_measurement_verifiability"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "measurement"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evaluator-correctness"
+path = "pkgs/40-standards/swarmauri_evaluator_correctness"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "evaluator"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evaluator-consistency"
+path = "pkgs/40-standards/swarmauri_evaluator_consistency"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "evaluator"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evaluator-conformance"
+path = "pkgs/40-standards/swarmauri_evaluator_conformance"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "evaluator"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evaluator-coverage"
+path = "pkgs/40-standards/swarmauri_evaluator_coverage"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "evaluator"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evaluator-freshness"
+path = "pkgs/40-standards/swarmauri_evaluator_freshness"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "evaluator"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evaluator-redundancy"
+path = "pkgs/40-standards/swarmauri_evaluator_redundancy"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "evaluator"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evaluator-drift"
+path = "pkgs/40-standards/swarmauri_evaluator_drift"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "evaluator"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evaluator-verifiability"
+path = "pkgs/40-standards/swarmauri_evaluator_verifiability"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "evaluator"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evaluator-missingness"
+path = "pkgs/40-standards/swarmauri_evaluator_missingness"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "evaluator"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evaluator-package-readiness"
+path = "pkgs/40-standards/swarmauri_evaluator_package_readiness"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "evaluator"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evaluator-composite"
+path = "pkgs/40-standards/swarmauri_evaluator_composite"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "evaluator"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-toolkit-review"
+name = "swarmauri_toolkit_review"
+path = "pkgs/60-plugins/swarmauri_toolkit_review"
+ecosystem = "pypi"
+layer = "60-plugins"
+order = 3
+order_reason = "orchestrator signal from metadata for swarmauri_toolkit_review"
+dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-evaluator-composite", "swarmauri-evaluator-missingness", "swarmauri-evaluator-package-readiness", "swarmauri-evaluatorpool-default"]
+[packages.metadata.swarmauri]
+family = "toolkit"
+role = "plugin-orchestrator"
+maturity = "plugin"
+workspace = true
+
+
+[[packages]]
 id = "swarmauri-measurement-mean"
 path = "pkgs/40-standards/swarmauri_measurement_mean"
 layer = "40-standards"

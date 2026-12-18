@@ -56,6 +56,7 @@ class InterfaceRegistry:
             "swarmauri_base.pseudometrics.PseudometricBase"
         ),
         "swarmauri.semimetrics": "swarmauri_base.semimetrics.SemimetricBase",
+        "swarmauri.divergences": "swarmauri_base.divergences.DivergenceBase",
         "swarmauri.metrics": "swarmauri_base.metrics.MetricBase",
         "swarmauri.agents": "swarmauri_base.agents.AgentBase",
         "swarmauri.chains": "swarmauri_base.chains.ChainBase",
