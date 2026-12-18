@@ -1,0 +1,282 @@
+"""Typed measurement bases. Use measure to retain provenance and undefined status."""
+
+from .MeasurementBase import MeasurementBase
+from .FractionMeasurementBase import FractionMeasurementBase
+from swarmauri_core.measurements import contracts
+from swarmauri_core.measurements.types import MeasurementResult
+from collections.abc import Iterable
+from swarmauri_core.measurements.types import (
+    ConfusionMatrix,
+    DataFrame,
+    Dataset,
+    Distribution,
+    History,
+    JointDistribution,
+    Labels,
+    Numbers,
+    Rankings,
+    Texts,
+    VectorDistance,
+)
+
+
+class DatasetMeasurementBase(MeasurementBase, contracts.IDatasetMeasurement):
+    def measure(self, value: Dataset) -> MeasurementResult[float]:
+        return MeasurementResult(
+            self.evaluate(value), self.unit, type(self).__name__
+        )
+
+
+class JointDistributionMeasurementBase(
+    MeasurementBase, contracts.IJointDistributionMeasurement
+):
+    def measure(self, data: JointDistribution) -> MeasurementResult[float]:
+        return MeasurementResult(
+            self.evaluate(data), self.unit, type(self).__name__
+        )
+
+
+class LabelSetMeasurementBase(MeasurementBase, contracts.ILabelSetMeasurement):
+    def measure(
+        self,
+        predicted: Labels,
+        expected: Labels,
+        universe: Labels | None = None,
+    ) -> MeasurementResult[ConfusionMatrix]:
+        return MeasurementResult(
+            self.evaluate(predicted, expected, universe),
+            self.unit,
+            type(self).__name__,
+        )
+
+
+class CostMeasurementBase(MeasurementBase, contracts.ICostMeasurement):
+    def measure(
+        self, cost: float, outcomes: int
+    ) -> MeasurementResult[float | None]:
+        return MeasurementResult(
+            self.evaluate(cost, outcomes), self.unit, type(self).__name__
+        )
+
+
+class IdealMeasurementBase(MeasurementBase, contracts.IIdealMeasurement):
+    def measure(
+        self, observed: Distribution, metric: VectorDistance | None = None
+    ) -> MeasurementResult[float]:
+        return MeasurementResult(
+            self.evaluate(observed, metric), self.unit, type(self).__name__
+        )
+
+
+class ConfusionMatrixMeasurementBase(
+    MeasurementBase, contracts.IConfusionMatrixMeasurement
+):
+    def measure(
+        self, matrix: ConfusionMatrix
+    ) -> MeasurementResult[float | None]:
+        return MeasurementResult(
+            self.evaluate(matrix), self.unit, type(self).__name__
+        )
+
+
+class ValueMeasurementBase(MeasurementBase, contracts.IValueMeasurement):
+    def measure(self) -> MeasurementResult[object]:
+        return MeasurementResult(
+            self.evaluate(), self.unit, type(self).__name__
+        )
+
+
+class RankingMeasurementBase(MeasurementBase, contracts.IRankingMeasurement):
+    def measure(self, cases: Rankings) -> MeasurementResult[float | None]:
+        return MeasurementResult(
+            self.evaluate(cases), self.unit, type(self).__name__
+        )
+
+
+class RevisionRateMeasurementBase(
+    MeasurementBase, contracts.IRevisionRateMeasurement
+):
+    def measure(self, history: History) -> MeasurementResult[float | None]:
+        return MeasurementResult(
+            self.evaluate(history), self.unit, type(self).__name__
+        )
+
+
+class RevisionCountMeasurementBase(
+    MeasurementBase, contracts.IRevisionCountMeasurement
+):
+    def measure(self, history: History) -> MeasurementResult[int]:
+        return MeasurementResult(
+            self.evaluate(history), self.unit, type(self).__name__
+        )
+
+
+class HistoryCoverageMeasurementBase(
+    MeasurementBase, contracts.IHistoryCoverageMeasurement
+):
+    def measure(self, history: History) -> MeasurementResult[float]:
+        return MeasurementResult(
+            self.evaluate(history), self.unit, type(self).__name__
+        )
+
+
+class NumericMeasurementBase(MeasurementBase, contracts.INumericMeasurement):
+    def measure(self, value: Numbers) -> MeasurementResult[int | float]:
+        return MeasurementResult(
+            self.evaluate(value), self.unit, type(self).__name__
+        )
+
+
+class LengthMeasurementBase(MeasurementBase, contracts.ILengthMeasurement):
+    def measure(self, value: Texts) -> MeasurementResult[int | float]:
+        return MeasurementResult(
+            self.evaluate(value), self.unit, type(self).__name__
+        )
+
+
+class AverageMeasurementBase(MeasurementBase, contracts.IAverageMeasurement):
+    def measure(self, value: Distribution) -> MeasurementResult[float | None]:
+        return MeasurementResult(
+            self.evaluate(value), self.unit, type(self).__name__
+        )
+
+
+class DeficiencyMeasurementBase(
+    MeasurementBase, contracts.IDeficiencyMeasurement
+):
+    def measure(
+        self, quality: Distribution, weights: Distribution | None = None
+    ) -> MeasurementResult[float]:
+        return MeasurementResult(
+            self.evaluate(quality, weights), self.unit, type(self).__name__
+        )
+
+
+class PatternMeasurementBase(MeasurementBase, contracts.IPatternMeasurement):
+    def measure(
+        self, value: DataFrame, *, column: str, pattern: str
+    ) -> MeasurementResult[float]:
+        return MeasurementResult(
+            self.evaluate(value, column=column, pattern=pattern),
+            self.unit,
+            type(self).__name__,
+        )
+
+
+class RatioMeasurementBase(MeasurementBase, contracts.IRatioMeasurement):
+    def measure(
+        self, numerator: Distribution, denominator: Distribution
+    ) -> MeasurementResult[float]:
+        return MeasurementResult(
+            self.evaluate(numerator, denominator),
+            self.unit,
+            type(self).__name__,
+        )
+
+
+class QuantityComparisonMeasurementBase(
+    MeasurementBase, contracts.IQuantityComparisonMeasurement
+):
+    def measure(
+        self, baseline: float, current: float
+    ) -> MeasurementResult[float | None]:
+        return MeasurementResult(
+            self.evaluate(baseline, current), self.unit, type(self).__name__
+        )
+
+
+class ProbabilityDistributionMeasurementBase(
+    MeasurementBase, contracts.IProbabilityDistributionMeasurement
+):
+    def measure(self, data: Distribution) -> MeasurementResult[float]:
+        return MeasurementResult(
+            self.evaluate(data), self.unit, type(self).__name__
+        )
+
+
+class ThroughputMeasurementBase(
+    MeasurementBase, contracts.IThroughputMeasurement
+):
+    def measure(
+        self, outcomes: int, elapsed: float
+    ) -> MeasurementResult[float | None]:
+        return MeasurementResult(
+            self.evaluate(outcomes, elapsed), self.unit, type(self).__name__
+        )
+
+
+class IntegerMeasurementBase(MeasurementBase, contracts.IIntegerMeasurement):
+    def measure(self) -> MeasurementResult[int]:
+        return MeasurementResult(
+            self.evaluate(), self.unit, type(self).__name__
+        )
+
+
+class FeaturesMeasurementBase(MeasurementBase, contracts.IFeaturesMeasurement):
+    def measure(
+        self, features: JointDistribution | DataFrame, target: Labels
+    ) -> MeasurementResult[float]:
+        return MeasurementResult(
+            self.evaluate(features, target), self.unit, type(self).__name__
+        )
+
+
+class TokenCountMeasurementBase(
+    MeasurementBase, contracts.ITokenCountMeasurement
+):
+    def measure(self, value: str) -> MeasurementResult[int]:
+        return MeasurementResult(
+            self.evaluate(value), self.unit, type(self).__name__
+        )
+
+
+class FlagsMeasurementBase(
+    FractionMeasurementBase, contracts.IFlagsMeasurement
+):
+    def evaluate(self, data: Iterable[tuple[bool]]) -> float:
+        return self.calculate(data)
+
+    def measure(self, data: Iterable[tuple[bool]]) -> MeasurementResult[float]:
+        return MeasurementResult(
+            self.evaluate(data), self.unit, type(self).__name__
+        )
+
+
+class ComparisonMeasurementBase(
+    FractionMeasurementBase, contracts.IComparisonMeasurement
+):
+    def evaluate(self, data: Iterable[tuple[object, object]]) -> float:
+        return self.calculate(data)
+
+    def measure(
+        self, data: Iterable[tuple[object, object]]
+    ) -> MeasurementResult[float]:
+        return MeasurementResult(
+            self.evaluate(data), self.unit, type(self).__name__
+        )
+
+
+class AgeMeasurementBase(FractionMeasurementBase, contracts.IAgeMeasurement):
+    def evaluate(self, data: Iterable[tuple[float, float]]) -> float:
+        return self.calculate(data)
+
+    def measure(
+        self, data: Iterable[tuple[float, float]]
+    ) -> MeasurementResult[float]:
+        return MeasurementResult(
+            self.evaluate(data), self.unit, type(self).__name__
+        )
+
+
+class FlagPairMeasurementBase(
+    FractionMeasurementBase, contracts.IFlagPairMeasurement
+):
+    def evaluate(self, data: Iterable[tuple[bool, bool]]) -> float:
+        return self.calculate(data)
+
+    def measure(
+        self, data: Iterable[tuple[bool, bool]]
+    ) -> MeasurementResult[float]:
+        return MeasurementResult(
+            self.evaluate(data), self.unit, type(self).__name__
+        )
