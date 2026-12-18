@@ -15,6 +15,7 @@ from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 from swarmauri_base.evaluator_results.EvalResultBase import EvalResultBase
 
 from swarmauri_base.evaluator_results.structured import normalize_result
+from swarmauri_core.evaluator_results import CheckResult, EvaluationResult
 
 
 logger = logging.getLogger(__name__)
@@ -138,6 +139,19 @@ class EvaluatorPoolBase(IEvaluatorPool, ComponentBase):
             name: self.executor.submit(evaluator.evaluate, subject)
             for name, evaluator in evaluators.items()
         }
+
+    def evaluate_structured(self, subject, evaluators):
+        """Run a named snapshot without reducing findings to program scores."""
+        results = {}
+        for name, future in self._submit(dict(evaluators), subject).items():
+            try:
+                result = future.result()
+                if not isinstance(result, (CheckResult, EvaluationResult)):
+                    raise TypeError("Expected a structured result")
+            except Exception as exc:
+                raise RuntimeError(f"Evaluator {name} failed") from exc
+            results[name] = result
+        return results
 
     def _dispatch(self, programs: Sequence[P]) -> Sequence[IEvalResult]:
         with self.lock:

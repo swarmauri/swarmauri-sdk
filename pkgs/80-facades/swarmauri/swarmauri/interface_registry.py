@@ -57,6 +57,7 @@ class InterfaceRegistry:
         ),
         "swarmauri.semimetrics": "swarmauri_base.semimetrics.SemimetricBase",
         "swarmauri.metrics": "swarmauri_base.metrics.MetricBase",
+        "swarmauri.evaluators": "swarmauri_core.evaluators.IEvaluator",
         "swarmauri.agents": "swarmauri_base.agents.AgentBase",
         "swarmauri.chains": "swarmauri_base.chains.ChainBase",
         "swarmauri.chunkers": "swarmauri_base.chunkers.ChunkerBase",
