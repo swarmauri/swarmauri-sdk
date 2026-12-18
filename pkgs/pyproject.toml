@@ -510,6 +510,12 @@ members = [
     "40-standards/swarmauri_crypto_openssl",
     "40-standards/swarmauri_mre_crypto_mlkem",
     "40-standards/swarmauri_mre_crypto_hybrid",
+    "40-standards/swarmauri_crypto_aes",
+    "40-standards/swarmauri_crypto_chacha",
+    "40-standards/swarmauri_signing_mldsa",
+    "40-standards/swarmauri_signing_slhdsa",
+    "40-standards/swarmauri_pop_wimse",
+    "40-standards/swarmauri_keyprovider_tpm",
     "40-standards/swarmauri_crypto_mlkem",
     "40-standards/swarmauri_crypto_nacl_pkcs11",
     "40-standards/swarmauri_crypto_paramiko",
@@ -1123,6 +1129,12 @@ swarmauri_crypto_jwe = { workspace = true }
 swarmauri_crypto_openssl = { workspace = true }
 swarmauri_mre_crypto_mlkem = { workspace = true }
 swarmauri_mre_crypto_hybrid = { workspace = true }
+swarmauri_crypto_aes = { workspace = true }
+swarmauri_crypto_chacha = { workspace = true }
+swarmauri_signing_mldsa = { workspace = true }
+swarmauri_signing_slhdsa = { workspace = true }
+swarmauri_pop_wimse = { workspace = true }
+swarmauri_keyprovider_tpm = { workspace = true }
 swarmauri_crypto_mlkem = { workspace = true }
 swarmauri_crypto_nacl_pkcs11 = { workspace = true }
 swarmauri_crypto_paramiko = { workspace = true }
