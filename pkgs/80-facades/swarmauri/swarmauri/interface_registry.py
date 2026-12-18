@@ -98,6 +98,7 @@ class InterfaceRegistry:
         "swarmauri.distributions": "swarmauri_base.distributions.DistributionBase",
         "swarmauri.evaluators": "swarmauri_core.evaluators.IEvaluator",
         "swarmauri.knowledge_archives": "swarmauri_base.knowledge_archives.KnowledgeArchiveBase",
+        "swarmauri.optimizers": "swarmauri_base.optimizers.OptimizerBase",
         "swarmauri.measurements": (
             "swarmauri_base.measurements.MeasurementBase"
         ),

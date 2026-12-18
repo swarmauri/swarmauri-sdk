@@ -628,6 +628,11 @@ class PluginCitizenshipRegistry:
         "swarmauri.evaluators.ConvergenceEvaluator": "swarmauri_evaluator_convergence.ConvergenceEvaluator",
         "swarmauri.evaluators.DiscoveryEvaluator": "swarmauri_evaluator_discovery.DiscoveryEvaluator",
         "swarmauri.evaluators.PreservationEvaluator": "swarmauri_evaluator_preservation.PreservationEvaluator",
+        "swarmauri.optimizers.ParetoOptimizer": "swarmauri_optimizer_pareto.ParetoOptimizer",
+        "swarmauri.optimizers.WeightedSetCoverOptimizer": "swarmauri_optimizer_weightedsetcover.WeightedSetCoverOptimizer",
+        "swarmauri.optimizers.ReconciliationOptimizer": "swarmauri_optimizer_reconciliation.ReconciliationOptimizer",
+        "swarmauri.optimizers.ExperimentWaveOptimizer": "swarmauri_optimizer_experimentwave.ExperimentWaveOptimizer",
+        "swarmauri.optimizers.UtilityOptimizer": "swarmauri_optimizer_utility.UtilityOptimizer",
         "swarmauri.measurements.MeanMeasurement": (
             "swarmauri_measurement_mean.MeanMeasurement"
         ),

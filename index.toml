@@ -2317,6 +2317,71 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-optimizer-pareto"
+path = "pkgs/40-standards/swarmauri_optimizer_pareto"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "optimizer"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-optimizer-weightedsetcover"
+path = "pkgs/40-standards/swarmauri_optimizer_weightedsetcover"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "optimizer"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-optimizer-reconciliation"
+path = "pkgs/40-standards/swarmauri_optimizer_reconciliation"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "optimizer"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-optimizer-experimentwave"
+path = "pkgs/40-standards/swarmauri_optimizer_experimentwave"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "optimizer"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-optimizer-utility"
+path = "pkgs/40-standards/swarmauri_optimizer_utility"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "optimizer"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-measurement-mean"
 path = "pkgs/40-standards/swarmauri_measurement_mean"
 layer = "40-standards"
