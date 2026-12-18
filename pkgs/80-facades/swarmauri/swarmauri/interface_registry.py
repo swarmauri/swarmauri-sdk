@@ -126,10 +126,16 @@ class InterfaceRegistry:
         "swarmauri.toolkits": "swarmauri_base.toolkits.ToolkitBase",
         "swarmauri.clients": "swarmauri_base.clients.ClientBase",
         "swarmauri.browsers": "swarmauri_base.browsers.BrowserBase",
-        "swarmauri.credential_providers": "swarmauri_base.credential_providers.CredentialProviderBase",
-        "swarmauri.credential_brokers": "swarmauri_base.credential_brokers.CredentialBrokerBase",
+        "swarmauri.credential_providers": (
+            "swarmauri_base.credential_providers.CredentialProviderBase"
+        ),
+        "swarmauri.credential_brokers": (
+            "swarmauri_base.credential_brokers.CredentialBrokerBase"
+        ),
         "swarmauri.vaults": "swarmauri_base.vaults.VaultBase",
-        "swarmauri.authenticators": "swarmauri_base.authenticators.AuthenticatorBase",
+        "swarmauri.authenticators": (
+            "swarmauri_base.authenticators.AuthenticatorBase"
+        ),
         "swarmauri.tools": "swarmauri_base.tools.ToolBase",
         "swarmauri.tracing": None,
         "swarmauri.transports": "swarmauri_base.transports.TransportBase",

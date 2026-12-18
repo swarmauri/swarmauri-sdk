@@ -1,4 +1,4 @@
-"""Provider-neutral operation messages. No credential material or grant tokens."""
+"""Operation messages exclude credential material and grant tokens."""
 
 import re
 from dataclasses import dataclass
