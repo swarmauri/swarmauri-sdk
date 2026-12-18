@@ -1,13 +1,41 @@
 import asyncio
 
 import pytest
-from cryptwalk_crypto import LocalInventory
 from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType
 from swarmauri_crypto_cryptwalk import CryptwalkCrypto
 
 
 @pytest.mark.unit
-def test_adapter():
+def test_injected_client():
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+
+    client = Mock()
+    client.get.return_value = SimpleNamespace(algorithm="AES256_GCM")
+    client.seal.return_value = (b"N" * 12, b"ciphertext" + b"T" * 16)
+    client.open.return_value = b"message"
+    adapter = CryptwalkCrypto(client=client)
+    key = KeyRef("key", 1, KeyType.SYMMETRIC, (), ExportPolicy.NONE)
+    packet = asyncio.run(adapter.encrypt(key, b"message", aad=b"context"))
+    client.seal.assert_called_once_with("key", 1, b"message", b"context")
+    assert packet.ct == b"ciphertext" and packet.tag == b"T" * 16
+    assert asyncio.run(adapter.decrypt(key, packet)) == b"message"
+    client.open.assert_called_once_with(
+        "key", 1, b"N" * 12, b"ciphertext" + b"T" * 16, b"context"
+    )
+    with pytest.raises(ValueError):
+        asyncio.run(adapter.encrypt(key, b"message", nonce=b"N" * 12))
+
+
+@pytest.mark.integration
+def test_local_inventory():
+    from pytest import importorskip
+
+    LocalInventory = importorskip(
+        "cryptwalk_crypto",
+        reason="Requires the host's Cryptwalk suite",
+        exc_type=ModuleNotFoundError,
+    ).LocalInventory
     client = LocalInventory()
     x = CryptwalkCrypto(client=client)
     assert "LocalInventory" not in x.model_dump_json()

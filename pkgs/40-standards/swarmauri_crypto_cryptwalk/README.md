@@ -164,6 +164,8 @@ Import from `swarmauri_crypto_cryptwalk`. See [the package entry point](swarmaur
 
 ### Injected Dependencies
 
+Use Python 3.12 or later with the matching Cryptwalk workspace build. Pass a shared `cryptwalk_crypto.LocalInventory()` as `client`. The adapter does not install the host backend. Unit tests exercise the injected contract. Install the matching Cryptwalk suite to run the additional backend integration test.
+
 The [package manifest](pyproject.toml) lists direct dependencies. Supply live integrations from trusted host code.
 
 ### Protocol Consumers
