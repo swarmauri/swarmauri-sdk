@@ -1,13 +1,11 @@
 from typing import Literal, ClassVar
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.measurements.MeasurementBase import MeasurementBase
-from swarmauri_base.measurements.FractionMeasurementBase import (
-    FractionMeasurementBase,
-)
+from swarmauri_base.measurements.contracts import ComparisonMeasurementBase
 
 
 @ComponentBase.register_type(MeasurementBase, "DriftMeasurement")
-class DriftMeasurement(FractionMeasurementBase):
+class DriftMeasurement(ComparisonMeasurementBase):
     """Compute drift across supplied observations."""
 
     type: Literal["DriftMeasurement"] = "DriftMeasurement"

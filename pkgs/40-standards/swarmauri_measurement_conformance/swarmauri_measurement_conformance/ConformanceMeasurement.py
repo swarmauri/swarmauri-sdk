@@ -4,10 +4,11 @@ from swarmauri_base.measurements.MeasurementBase import MeasurementBase
 from swarmauri_base.measurements.FractionMeasurementBase import (
     FractionMeasurementBase,
 )
+from swarmauri_base.measurements.contracts import FlagsMeasurementBase
 
 
 @ComponentBase.register_type(MeasurementBase, "ConformanceMeasurement")
-class ConformanceMeasurement(FractionMeasurementBase):
+class ConformanceMeasurement(FlagsMeasurementBase):
     """Compute conformance across supplied observations."""
 
     type: Literal["ConformanceMeasurement"] = "ConformanceMeasurement"

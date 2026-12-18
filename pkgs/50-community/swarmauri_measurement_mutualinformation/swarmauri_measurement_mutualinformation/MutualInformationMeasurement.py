@@ -6,10 +6,18 @@ from swarmauri_base.measurements.MeasurementBase import MeasurementBase
 from swarmauri_base.measurements.MeasurementCalculateMixin import (
     MeasurementCalculateMixin,
 )
+from swarmauri_core.measurements.types import (
+    JointDistribution,
+    DataFrame,
+    Labels,
+)
+from swarmauri_base.measurements.contracts import FeaturesMeasurementBase
 
 
 @ComponentBase.register_type(MeasurementBase, "MutualInformationMeasurement")
-class MutualInformationMeasurement(MeasurementBase, MeasurementCalculateMixin):
+class MutualInformationMeasurement(
+    FeaturesMeasurementBase, MeasurementCalculateMixin
+):
     """
     A Measurement class to calculate mutual information between features and a
     target column in a given dataset.
@@ -49,5 +57,7 @@ class MutualInformationMeasurement(MeasurementBase, MeasurementCalculateMixin):
         # Return the average mutual information across all features
         return float(mi.mean())  # Output as a float
 
-    def evaluate(self, features, target) -> float:
+    def evaluate(
+        self, features: JointDistribution | DataFrame, target: Labels
+    ) -> float:
         return float(mutual_info_classif(features, target).mean())

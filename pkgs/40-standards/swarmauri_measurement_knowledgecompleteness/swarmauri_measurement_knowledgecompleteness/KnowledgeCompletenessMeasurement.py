@@ -5,12 +5,16 @@ from swarmauri_base.knowledge_archives.observations import (
     aligned,
     gaps,
 )
+from swarmauri_core.measurements.types import History
+from swarmauri_base.measurements.contracts import (
+    HistoryCoverageMeasurementBase,
+)
 
 
 @ComponentBase.register_type(
     MeasurementBase, "KnowledgeCompletenessMeasurement"
 )
-class KnowledgeCompletenessMeasurement(MeasurementBase):
+class KnowledgeCompletenessMeasurement(HistoryCoverageMeasurementBase):
     """Measure the share of criteria ever demonstrated in aligned
     history."""
 
@@ -19,7 +23,7 @@ class KnowledgeCompletenessMeasurement(MeasurementBase):
     )
     unit: str = "fraction"
 
-    def evaluate(self, history):
+    def evaluate(self, history: History) -> float:
         rows = aligned(history)
         g = gaps(rows)
         self.value = len(g["demonstrated"]) / len(rows[0])

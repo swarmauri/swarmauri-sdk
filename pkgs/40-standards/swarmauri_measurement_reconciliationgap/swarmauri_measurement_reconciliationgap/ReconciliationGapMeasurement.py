@@ -5,10 +5,12 @@ from swarmauri_base.knowledge_archives.observations import (
     aligned,
     gaps,
 )
+from swarmauri_core.measurements.types import History
+from swarmauri_base.measurements.contracts import RevisionCountMeasurementBase
 
 
 @ComponentBase.register_type(MeasurementBase, "ReconciliationGapMeasurement")
-class ReconciliationGapMeasurement(MeasurementBase):
+class ReconciliationGapMeasurement(RevisionCountMeasurementBase):
     """Count current failures with a successful reference revision."""
 
     type: Literal["ReconciliationGapMeasurement"] = (
@@ -16,7 +18,7 @@ class ReconciliationGapMeasurement(MeasurementBase):
     )
     unit: str = "count"
 
-    def evaluate(self, history):
+    def evaluate(self, history: History) -> int:
         rows = aligned(history)
         g = gaps(rows)
         self.value = len(g["reconciliation"])

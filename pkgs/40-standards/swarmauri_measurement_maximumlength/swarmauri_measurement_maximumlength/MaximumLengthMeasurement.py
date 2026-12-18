@@ -7,10 +7,12 @@ from swarmauri_base.measurements.MeasurementBase import MeasurementBase
 
 if TYPE_CHECKING:
     from pandas import Series
+from swarmauri_core.measurements.types import Texts
+from swarmauri_base.measurements.contracts import LengthMeasurementBase
 
 
 @ComponentBase.register_type(MeasurementBase, "MaximumLengthMeasurement")
-class MaximumLengthMeasurement(MeasurementBase):
+class MaximumLengthMeasurement(LengthMeasurementBase):
     """Find the length of the longest string in a list or pandas Series."""
 
     type: Literal["MaximumLengthMeasurement"] = "MaximumLengthMeasurement"
@@ -28,5 +30,5 @@ class MaximumLengthMeasurement(MeasurementBase):
         self.value = result
         return result
 
-    def evaluate(self, value):
+    def evaluate(self, value: Texts) -> int | float:
         return self(value)

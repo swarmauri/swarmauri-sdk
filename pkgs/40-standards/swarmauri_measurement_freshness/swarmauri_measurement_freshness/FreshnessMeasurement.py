@@ -2,13 +2,11 @@ from typing import Literal, ClassVar
 from math import isfinite
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.measurements.MeasurementBase import MeasurementBase
-from swarmauri_base.measurements.FractionMeasurementBase import (
-    FractionMeasurementBase,
-)
+from swarmauri_base.measurements.contracts import AgeMeasurementBase
 
 
 @ComponentBase.register_type(MeasurementBase, "FreshnessMeasurement")
-class FreshnessMeasurement(FractionMeasurementBase):
+class FreshnessMeasurement(AgeMeasurementBase):
     """Compute freshness across supplied observations."""
 
     type: Literal["FreshnessMeasurement"] = "FreshnessMeasurement"

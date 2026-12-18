@@ -4,10 +4,11 @@ from swarmauri_base.measurements.MeasurementBase import MeasurementBase
 from swarmauri_base.measurements.FractionMeasurementBase import (
     FractionMeasurementBase,
 )
+from swarmauri_base.measurements.contracts import FlagPairMeasurementBase
 
 
 @ComponentBase.register_type(MeasurementBase, "RedundancyMeasurement")
-class RedundancyMeasurement(FractionMeasurementBase):
+class RedundancyMeasurement(FlagPairMeasurementBase):
     """Compute redundancy across supplied observations."""
 
     type: Literal["RedundancyMeasurement"] = "RedundancyMeasurement"

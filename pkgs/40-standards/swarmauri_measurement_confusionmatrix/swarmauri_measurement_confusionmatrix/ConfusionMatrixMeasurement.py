@@ -2,17 +2,24 @@ from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.measurements.MeasurementBase import MeasurementBase
 from swarmauri_base.measurements.classification import ConfusionMatrix
+from swarmauri_core.measurements.types import Labels
+from swarmauri_base.measurements.contracts import LabelSetMeasurementBase
 
 
 @ComponentBase.register_type(MeasurementBase, "ConfusionMatrixMeasurement")
-class ConfusionMatrixMeasurement(MeasurementBase):
+class ConfusionMatrixMeasurement(LabelSetMeasurementBase):
     """Count distinct positive labels and optional true negatives
     in a declared universe."""
 
     type: Literal["ConfusionMatrixMeasurement"] = "ConfusionMatrixMeasurement"
     unit: str = "counts"
 
-    def evaluate(self, predicted, expected, universe=None):
+    def evaluate(
+        self,
+        predicted: Labels,
+        expected: Labels,
+        universe: Labels | None = None,
+    ) -> ConfusionMatrix:
         p, g = set(predicted), set(expected)
         tn = None
         if universe is not None:

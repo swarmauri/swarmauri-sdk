@@ -5,16 +5,18 @@ from swarmauri_base.knowledge_archives.observations import (
     aligned,
     passed,
 )
+from swarmauri_core.measurements.types import History
+from swarmauri_base.measurements.contracts import RevisionRateMeasurementBase
 
 
 @ComponentBase.register_type(MeasurementBase, "RegressionMeasurement")
-class RegressionMeasurement(MeasurementBase):
+class RegressionMeasurement(RevisionRateMeasurementBase):
     """Measure the share of prior successes lost after a change."""
 
     type: Literal["RegressionMeasurement"] = "RegressionMeasurement"
     unit: str = "fraction"
 
-    def evaluate(self, history):
+    def evaluate(self, history: History) -> float | None:
         rows = aligned(history)
         if len(rows) < 2:
             raise ValueError("Expected at least two revisions")

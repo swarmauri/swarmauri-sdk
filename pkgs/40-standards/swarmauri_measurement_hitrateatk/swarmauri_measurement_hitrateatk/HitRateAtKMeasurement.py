@@ -3,10 +3,12 @@ from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.measurements.MeasurementBase import MeasurementBase
 from pydantic import Field
 from itertools import islice
+from swarmauri_core.measurements.types import Rankings
+from swarmauri_base.measurements.contracts import RankingMeasurementBase
 
 
 @ComponentBase.register_type(MeasurementBase, "HitRateAtKMeasurement")
-class HitRateAtKMeasurement(MeasurementBase):
+class HitRateAtKMeasurement(RankingMeasurementBase):
     """Measure actionable cases with a relevant item among the
     first k recommendations."""
 
@@ -14,7 +16,7 @@ class HitRateAtKMeasurement(MeasurementBase):
     unit: str = "fraction"
     k: int = Field(gt=0, strict=True)
 
-    def evaluate(self, cases):
+    def evaluate(self, cases: Rankings) -> float | None:
         hits = []
         for recommendations, relevant in cases:
             valid = set(relevant)
