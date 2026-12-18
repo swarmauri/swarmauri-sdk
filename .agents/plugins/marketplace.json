@@ -20,7 +20,7 @@
       "name": "repo-review",
       "source": {
         "source": "local",
-        "path": "./plugins/repo-review"
+        "path": "./pkgs/60-plugins/swarmauri_plugin_repo_review/swarmauri_plugin_repo_review/repo-review"
       },
       "policy": {
         "installation": "AVAILABLE",

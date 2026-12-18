@@ -2905,6 +2905,32 @@ maturity = "experimental"
 workspace = true
 
 [[packages]]
+id = "swarmauri-plugin-repo-review"
+path = "pkgs/60-plugins/swarmauri_plugin_repo_review"
+layer = "60-plugins"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "plugin"
+role = "atomic-concrete"
+maturity = "plugins"
+workspace = true
+
+[[packages]]
+id = "swarmauri-plugin-review-bench"
+path = "pkgs/60-plugins/swarmauri_plugin_review_bench"
+layer = "60-plugins"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "plugin"
+role = "atomic-concrete"
+maturity = "plugins"
+workspace = true
+
+[[packages]]
 id = "swarmauri-measurement-mean"
 path = "pkgs/40-standards/swarmauri_measurement_mean"
 layer = "40-standards"

@@ -33,7 +33,7 @@ by initializer path relative to the review root. Each entry contains
 `sha256`, `observed_at` in Unix seconds, `passed` and `independent`. Use a
 trusted runner outside the target. The scanner checks the digest and age.
 It cannot authenticate who produced a receipt. Missing or mismatched evidence
-requires inspection. See tools/review_bench/api_pilot.py for collection.
+requires inspection.
 
 Use `expectation_counts` and `unmeasured` to identify gaps. A passing measured
 subset does not prove runtime behavior. Dynamic exports can require review.

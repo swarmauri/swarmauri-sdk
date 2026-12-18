@@ -48,7 +48,9 @@ def detection(cases):
     }
 
 
-def paired(sessions):
+def paired(sessions, *, tasks=24, repeats=3):
+    if any(type(x) is not int or x < 1 for x in (tasks, repeats)):
+        raise ValueError("Expected positive task and repeat counts")
     groups = defaultdict(dict)
     for run in sessions:
         key = (run["arm"], run["repeat"])
@@ -56,7 +58,8 @@ def paired(sessions):
         if (
             key in runs
             or key[0] not in {"control", "review"}
-            or key[1] not in {1, 2, 3}
+            or type(key[1]) is not int
+            or not 1 <= key[1] <= repeats
         ):
             raise ValueError("Invalid or duplicate session")
         if not all(
@@ -67,8 +70,12 @@ def paired(sessions):
             if run[field] is not None and not 0 < run[field] <= run["budget"]:
                 raise ValueError("Invalid session time")
         runs[key] = run
-    if len(groups) != 24 or any(len(group) != 6 for group in groups.values()):
-        raise ValueError("Expected three paired runs for each of 24 tasks")
+    if len(groups) != tasks or any(
+        len(group) != 2 * repeats for group in groups.values()
+    ):
+        raise ValueError(
+            "Expected matching paired runs for each registered task"
+        )
     for runs in groups.values():
         for key in (
             "budget",
@@ -98,7 +105,7 @@ def paired(sessions):
             )
         rng = Random(20261217)
         dist = sorted(
-            median(rng.choices(reductions, k=24)) for _ in range(10000)
+            median(rng.choices(reductions, k=tasks)) for _ in range(10000)
         )
         summary[field] = {
             "median_reduction": median(reductions),

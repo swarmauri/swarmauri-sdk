@@ -1382,6 +1382,8 @@ class PluginCitizenshipRegistry:
         ),
     }
     THIRD_CLASS_REGISTRY: dict[str, str] = {
+        "swarmauri.plugins.ReviewBenchPlugin": "swarmauri_plugin_review_bench.ReviewBenchPlugin",
+        "swarmauri.plugins.RepoReviewPlugin": "swarmauri_plugin_repo_review.RepoReviewPlugin",
         "swarmauri.toolkits.ReviewToolkit": "swarmauri_toolkit_review.ReviewToolkit"
     }
 
