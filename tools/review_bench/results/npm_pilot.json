@@ -1,0 +1,118 @@
+{
+  "seconds": 0.21983660000842065,
+  "local_runs": {
+    "baseline": {
+      "session": 1,
+      "revision": "5edb5f33231d874327b3bf5e8f6d3c247dde2c1e5945f8c693033e92c637bbad",
+      "tokens": 0,
+      "seconds": 0.08002059999853373,
+      "dimensions": {
+        "conformance": 0.5,
+        "correctness": 0.3333333333333333,
+        "coverage": 0.0
+      },
+      "checks": {
+        "coverage:peers": false,
+        "coverage:optional": false,
+        "conformance:malformed": false,
+        "correctness:targets": false,
+        "correctness:pinpoint": false,
+        "correctness:clean": true,
+        "conformance:redact": true
+      }
+    },
+    "scope": {
+      "session": 2,
+      "revision": "e7a8180fa55c52a7d964df38dd68c98524cb9cc26fbcef31eed4e44bba090997",
+      "tokens": 0,
+      "seconds": 0.056641100032720715,
+      "dimensions": {
+        "conformance": 1.0,
+        "correctness": 0.3333333333333333,
+        "coverage": 1.0
+      },
+      "checks": {
+        "coverage:peers": true,
+        "coverage:optional": true,
+        "conformance:malformed": true,
+        "correctness:targets": false,
+        "correctness:pinpoint": false,
+        "correctness:clean": true,
+        "conformance:redact": true
+      }
+    },
+    "detail": {
+      "session": 3,
+      "revision": "3e78a3229eef4d405df13bf2ae5293736f13e223f1f67d8826b43896918cdb26",
+      "tokens": 0,
+      "seconds": 0.05677170003764331,
+      "dimensions": {
+        "conformance": 0.5,
+        "correctness": 1.0,
+        "coverage": 0.0
+      },
+      "checks": {
+        "coverage:peers": false,
+        "coverage:optional": false,
+        "conformance:malformed": false,
+        "correctness:targets": true,
+        "correctness:pinpoint": true,
+        "correctness:clean": true,
+        "conformance:redact": true
+      }
+    },
+    "combined": {
+      "session": 4,
+      "revision": "e87eacdc13c9f2be6df809d7871fcf7176278f49f4d39eeb6a7892321de7370b",
+      "tokens": 0,
+      "seconds": 0.0414329000050202,
+      "dimensions": {
+        "conformance": 1.0,
+        "correctness": 1.0,
+        "coverage": 1.0
+      },
+      "checks": {
+        "coverage:peers": true,
+        "coverage:optional": true,
+        "conformance:malformed": true,
+        "correctness:targets": true,
+        "correctness:pinpoint": true,
+        "correctness:clean": true,
+        "conformance:redact": true
+      }
+    },
+    "integrated": {
+      "session": 5,
+      "revision": "6c6411d2a282fd0094a3117c1009ceee9e847903141d3957a0f5d8cb25f0c73c",
+      "tokens": 0,
+      "seconds": 0.03565340000204742,
+      "dimensions": {
+        "conformance": 1.0,
+        "correctness": 1.0,
+        "coverage": 1.0
+      },
+      "checks": {
+        "coverage:peers": true,
+        "coverage:optional": true,
+        "conformance:malformed": true,
+        "correctness:targets": true,
+        "correctness:pinpoint": true,
+        "correctness:clean": true,
+        "conformance:redact": true
+      }
+    }
+  },
+  "parallel_seconds": 0.05851320002693683,
+  "selected": [
+    "scope",
+    "detail"
+  ],
+  "verified_gains": [
+    "conformance:malformed",
+    "correctness:pinpoint",
+    "correctness:targets",
+    "coverage:optional",
+    "coverage:peers"
+  ],
+  "model_sessions": 0
+}

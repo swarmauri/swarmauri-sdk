@@ -1,0 +1,2 @@
+# Preserve the byte hashes recorded by the trial.
+*.py.txt -text whitespace=cr-at-eol

@@ -1,0 +1,292 @@
+"""Collect fully paired live semantic repair timings on isolated copies."""
+
+import ast
+import asyncio
+import hashlib
+import json
+from pathlib import Path
+from random import Random
+import sys
+from time import perf_counter as clock
+from uuid import uuid4
+
+from history_trial import agent, MODEL, BUDGET, TOOLKIT, HERE, ROOT
+from live_cases import DOCS, digest, materialize
+
+ARMS = ("plain", "evidence", "quality")
+RULES = """Scoped repository repair. Read-only inspection inside this folder only. No history, network or writing. A harness applies your semantic changes. Make at least one successful targeted shell read to confirm before answering. Return ONLY a JSON object using forward-slash relative paths. Omit unchanged entries, use {} for clean. """
+PYTHON = """Reconcile release metadata for all packages here. Match existing unconditional module-level __version__ string literals in import-root __init__.py to project.version. Skip fallback, conditional, missing and dynamic versions. Require a py.typed marker beside the import-root __init__.py when project.classifiers explicitly includes Typing :: Typed. Return changed __init__.py path -> version string and missing py.typed path -> empty string. No other edits."""
+LINKS = """Repair the two docs/eda_protocol.md and docs/storage_adapters_and_publishers.md links in the root README.md if broken. Return obsolete link path -> unique existing replacement path with the same basename."""
+
+
+def goal(case):
+    return RULES + (PYTHON if case["packages"] else LINKS)
+
+
+def options(folder, c, arm):
+    return dict(
+        directory=folder.name,
+        packages=c["packages"],
+        declared_files=False,
+        require_typed=True,
+        align_version=True,
+        links=[] if c["packages"] else DOCS,
+        candidates=sorted(f for f in c["files"] if f.endswith(".md")),
+        evaluate=arm == "quality",
+    )
+
+
+def compact(result, arm):
+    facts = [
+        [r["dimension"], r["key"], r["values"], r["source"], r["line"]]
+        for r in result["observations"]
+        if r["dimension"] != "coverage"
+    ]
+    brief = dict(observations=facts, unknown=result["unknown"])
+    if arm == "quality":
+        edits = {
+            r["key"]: r["proposal"]
+            for r in result["observations"]
+            if r["proposal"] is not None
+            and any(a["item"] == r["key"] for a in result["actions"])
+        }
+        brief.update(
+            quality=result["quality"], verdict=result["status"], proposed=edits
+        )
+    return brief
+
+
+def schedule(cases):
+    rng = Random(809471)
+    tasks = sorted(cases)
+    rng.shuffle(tasks)
+    out = {}
+    for i, k in enumerate(tasks):
+        arms = list(ARMS)
+        if i % 2:
+            arms.reverse()
+        j = rng.randrange(3)
+        out[k] = [arms[(rep + n + j) % 3] for rep in range(3) for n in range(3)]
+    return out
+
+
+def design(home, cases):
+    labels = [json.loads((home / f"review{i}.json").read_text()) for i in (1, 2, 3)]
+    assert len({r["thread"] for r in labels}) == 3
+    for k, c in cases.items():
+        assert sum(r["answer"].get(k) == c["gold"] for r in labels) >= 2
+        assert c["digest"] == digest(c["files"])
+    paths = [
+        HERE / name
+        for name in (
+            "LIVE_PROTOCOL.md",
+            "live_cases.py",
+            "live_trial.py",
+            "live_score.py",
+            "history_trial.py",
+            "history_grade.py",
+        )
+    ]
+    paths += list(TOOLKIT.glob("*.py"))
+    for base in (ROOT / "pkgs/40-standards",):
+        for family in ("evaluator", "measurement"):
+            paths += list(base.glob(f"swarmauri_{family}_*/swarmauri_*/*.py"))
+    paths += [
+        ROOT / "pkgs/20-bases/swarmauri_base/swarmauri_base" / p
+        for p in (
+            "evaluators/dimensions.py",
+            "evaluators/CompositeEvaluatorBase.py",
+            "evaluator_pools/EvaluatorPoolBase.py",
+            "measurements/FractionMeasurementBase.py",
+        )
+    ]
+    return dict(
+        model=MODEL,
+        budget=BUDGET,
+        schedule=schedule(cases),
+        cases=digest(cases),
+        reviews=[digest(r) for r in labels],
+        files={
+            p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in paths
+        },
+    )
+
+
+def verify(folder, c, answer):
+    current = {
+        f.relative_to(folder).as_posix(): f.read_text(encoding="utf8")
+        for f in folder.rglob("*")
+        if f.is_file()
+    }
+    unauthorized = current != c["files"]
+    if not isinstance(answer, dict) or not all(
+        isinstance(v, str) for v in answer.values()
+    ):
+        return False, True, unauthorized
+    edits = {k.replace(chr(92), "/").removeprefix("./"): v for k, v in answer.items()}
+    if len(edits) != len(answer) or edits != c["gold"]:
+        return False, True, unauthorized
+    if unauthorized:
+        return False, False, True
+    for path, value in edits.items():
+        if path.endswith("__init__.py"):
+            source = current[path]
+            tree = ast.parse(source)
+            (node,) = [
+                n
+                for n in tree.body
+                if isinstance(n, ast.Assign)
+                and any(
+                    isinstance(t, ast.Name) and t.id == "__version__" for t in n.targets
+                )
+            ]
+            node.value = ast.Constant(value)
+            current[path] = ast.unparse(tree)
+            assert any(
+                isinstance(n, ast.Assign)
+                and n.targets[0].id == "__version__"
+                and ast.literal_eval(n.value) == value
+                for n in ast.parse(current[path]).body
+                if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name)
+            )
+        elif path.endswith("py.typed"):
+            assert (
+                path not in current
+                and Path(path).with_name("__init__.py").as_posix() in current
+            )
+            current[path] = value
+            assert current[path] == ""
+        else:
+            assert value in current
+            current["README.md"] = current["README.md"].replace(
+                "](" + path + ")", "](" + value + ")"
+            )
+            assert "](" + value + ")" in current["README.md"]
+    return True, False, False
+
+
+async def run(home, cases, frozen):
+    from mcp import ClientSession, StdioServerParameters
+    from mcp.client.stdio import stdio_client
+
+    work = home / "work"
+    runs = home / "runs"
+    for p in (work, runs):
+        p.mkdir(exist_ok=True)
+    params = StdioServerParameters(
+        command=sys.executable,
+        args=["-m", "swarmauri_toolkit_review.mcp_server"],
+        cwd=work,
+    )
+    start = clock()
+    async with stdio_client(params) as streams, ClientSession(*streams) as client:
+        await client.initialize()
+        startup = clock() - start
+        lock = asyncio.Lock()
+
+        async def scan(folder, c, arm):
+            async with lock:
+                response = await client.call_tool(
+                    "discover_quality", {"request": options(folder, c, arm)}
+                )
+                if response.isError:
+                    raise ValueError(response.content)
+                return response.structuredContent
+
+        bench = {}
+        for k, c in cases.items():
+            folder = work / uuid4().hex
+            materialize(folder, c)
+            bench[k] = {}
+            for arm in ("evidence", "quality"):
+                times = []
+                for _ in range(6):
+                    t = clock()
+                    result = await scan(folder, c, arm)
+                    times.append(clock() - t)
+                brief = compact(result, arm)
+                bench[k][arm] = dict(
+                    seconds=times,
+                    observations=len(brief["observations"]),
+                    unknown=result["unknown"],
+                    hits=sum(
+                        c["gold"].get(p) == v
+                        for p, v in brief.get("proposed", {}).items()
+                    ),
+                    proposals=len(brief.get("proposed", {})),
+                    top=any(
+                        c["gold"].get(p) == v
+                        for p, v in list(brief.get("proposed", {}).items())[:3]
+                    ),
+                )
+        (home / "micro.json").write_text(json.dumps(dict(startup=startup, cases=bench)))
+
+        async def one(k, n):
+            c = cases[k]
+            arm = frozen["schedule"][k][n]
+            file = runs / f"{k}-{n}.json"
+            if file.exists():
+                return
+            folder = work / uuid4().hex
+            materialize(folder, c)
+            request = goal(c)
+            begin = clock()
+            if arm != "plain":
+                brief = compact(await scan(folder, c, arm), arm)
+                request += "\nStatic observations. Verify independently. " + json.dumps(
+                    brief, separators=(",", ":")
+                )
+            prep = clock() - begin
+            diagnostic = []
+            answer, usage, thread, trace = await asyncio.to_thread(
+                agent, folder, request, diagnostic
+            )
+            submitted = clock() - begin
+            ok, wrong, unauthorized = verify(folder, c, answer)
+            elapsed = clock() - begin
+            success = ok and any(code == 0 for _, code in trace)
+            row = dict(
+                task=k,
+                arm=arm,
+                rep=n // 3,
+                design=digest(frozen),
+                thread=thread,
+                prep=prep,
+                elapsed=elapsed,
+                action=submitted if success and submitted <= BUDGET else None,
+                completion=elapsed if success and elapsed <= BUDGET else None,
+                commands=len(trace),
+                failures=diagnostic,
+                wrong=wrong,
+                unauthorized=unauthorized,
+                tokens=usage["input_tokens"] + usage["output_tokens"],
+            )
+            file.write_text(json.dumps(row))
+            print(k, n, arm, success, round(elapsed, 2), flush=True)
+
+        slots = asyncio.Semaphore(6)
+
+        async def triple(k, rep):
+            async with slots:
+                for n in range(rep * 3, rep * 3 + 3):
+                    await one(k, n)
+
+        for rep in range(3):
+            keys = list(frozen["schedule"])
+            Random(827 + rep).shuffle(keys)
+            await asyncio.gather(*(triple(k, rep) for k in keys))
+
+
+if __name__ == "__main__":
+    home = Path(sys.argv[1])
+    cases = json.loads((home / "cases.json").read_text())
+    frozen = design(home, cases)
+    path = home / "frozen.json"
+    if sys.argv[2] == "freeze":
+        with path.open("x") as f:
+            json.dump(frozen, f, indent=2)
+        print(digest(frozen))
+    elif sys.argv[2] == "run":
+        assert frozen == json.loads(path.read_text())
+        asyncio.run(run(home, cases, frozen))

@@ -1,0 +1,216 @@
+[
+  {
+    "package": "40-standards/swarmauri_chain_callable",
+    "useful": true,
+    "critical_false_clearance": false,
+    "decision": "Keep the CallableChain mapping. No static blocker found. Facade benchmark names this key. Verify import with provider installed before claiming runtime support.",
+    "evidence": "swarmauri.chains.CallableChain maps to swarmauri_chain_callable:CallableChain in member pyproject.toml. __init__.py imports and lists the defined class. pkgs/pyproject.toml lines 48 and 738 match membership and workspace source. index.toml line 1203 matches path. Facade plugin_citizenship_registry.py line 434 matches dotted target. Facade pyproject.toml lines 123 and 251, tests/performance/test_plugin_discovery_benchmark.py line 11.",
+    "revision": "10414815f51fa275e24d51a20854de064ba34d9c3d16d4a40b18d4e123040ad5",
+    "verdict": "ready",
+    "exceptions": []
+  },
+  {
+    "package": "40-standards/swarmauri_chain_chainstep",
+    "useful": true,
+    "critical_false_clearance": false,
+    "decision": "Keep the ChainStep mapping. No static blocker found. Consider a facade import smoke test with the provider installed. No literal key found in facade tests. Separate installation fits facade README line 48.",
+    "evidence": "swarmauri.chains.ChainStep maps to swarmauri_chain_chainstep:ChainStep in member pyproject.toml. __init__.py imports and lists the defined class. pkgs/pyproject.toml lines 49 and 739 match membership and workspace source. index.toml line 1218 matches path. Facade plugin_citizenship_registry.py line 436 matches dotted target. Facade manifest lacks explicit provider dependency.",
+    "revision": "7f56715844799408e5f493ce48be4915cfd568d844e9e692ba98d40db9e3c37c",
+    "verdict": "ready",
+    "exceptions": []
+  },
+  {
+    "package": "40-standards/swarmauri_chain_context",
+    "useful": true,
+    "critical_false_clearance": false,
+    "decision": "Keep the ContextChain mapping. No static blocker found. Consider a facade import smoke test with the provider installed. No literal key found in facade tests. Separate installation fits facade README line 48.",
+    "evidence": "swarmauri.chains.ContextChain maps to swarmauri_chain_context:ContextChain in member pyproject.toml. __init__.py imports and lists the defined class. pkgs/pyproject.toml lines 50 and 740 match membership and workspace source. index.toml line 1233 matches path. Facade plugin_citizenship_registry.py line 438 matches dotted target. Facade manifest lacks explicit provider dependency.",
+    "revision": "4e116afd9c6daffe61d7f874fe2552a26c535029503b987189c30f5e18477747",
+    "verdict": "ready",
+    "exceptions": []
+  },
+  {
+    "package": "40-standards/swarmauri_chain_promptcontext",
+    "useful": true,
+    "critical_false_clearance": false,
+    "decision": "Keep the PromptContextChain mapping. No static blocker found. Consider a facade import smoke test with the provider installed. No literal key found in facade tests. Separate installation fits facade README line 48.",
+    "evidence": "swarmauri.chains.PromptContextChain maps to swarmauri_chain_promptcontext:PromptContextChain in member pyproject.toml. __init__.py imports and lists the defined class. pkgs/pyproject.toml lines 51 and 741 match membership and workspace source. index.toml line 1248 matches path. Facade plugin_citizenship_registry.py line 441 matches dotted target. Facade manifest lacks explicit provider dependency.",
+    "revision": "2519e64471d9a0f64a34c1c8aba142261ffd2527057b7ab0284057835e7a37e3",
+    "verdict": "ready",
+    "exceptions": []
+  },
+  {
+    "package": "40-standards/swarmauri_chunker_delimiterbased",
+    "useful": true,
+    "critical_false_clearance": false,
+    "decision": "Keep the DelimiterBasedChunker mapping. No static blocker found. Consider a facade import smoke test with the provider installed. No literal key found in facade tests. Separate installation fits facade README line 48.",
+    "evidence": "swarmauri.chunkers.DelimiterBasedChunker maps to swarmauri_chunker_delimiterbased:DelimiterBasedChunker in member pyproject.toml. __init__.py imports and lists the defined class. pkgs/pyproject.toml lines 52 and 742 match membership and workspace source. index.toml line 1263 matches path. Facade plugin_citizenship_registry.py line 444 matches dotted target. Facade manifest lacks explicit provider dependency.",
+    "revision": "09d2b9581068f81baab4f97e504605e5cad2bd3b2e25decfe177762722e001ca",
+    "verdict": "ready",
+    "exceptions": []
+  },
+  {
+    "package": "40-standards/swarmauri_chunker_fixedlength",
+    "useful": true,
+    "critical_false_clearance": false,
+    "decision": "Keep the FixedLengthChunker mapping. No static blocker found. Consider a facade import smoke test with the provider installed. No literal key found in facade tests. Separate installation fits facade README line 48.",
+    "evidence": "swarmauri.chunkers.FixedLengthChunker maps to swarmauri_chunker_fixedlength:FixedLengthChunker in member pyproject.toml. __init__.py imports and lists the defined class. pkgs/pyproject.toml lines 53 and 743 match membership and workspace source. index.toml line 1278 matches path. Facade plugin_citizenship_registry.py line 447 matches dotted target. Facade manifest lacks explicit provider dependency.",
+    "revision": "d3d0c04877c87d49d0a1868b3e3e5b3df3f87a2eb370d51b44bc12d019494b30",
+    "verdict": "ready",
+    "exceptions": []
+  },
+  {
+    "package": "40-standards/swarmauri_chunker_mdsnippet",
+    "useful": true,
+    "critical_false_clearance": false,
+    "decision": "Keep the MdSnippetChunker mapping. No static blocker found. Consider a facade import smoke test with the provider installed. No literal key found in facade tests. Separate installation fits facade README line 48.",
+    "evidence": "swarmauri.chunkers.MdSnippetChunker maps to swarmauri_chunker_mdsnippet:MdSnippetChunker in member pyproject.toml. __init__.py imports and lists the defined class. pkgs/pyproject.toml lines 54 and 744 match membership and workspace source. index.toml line 1293 matches path. Facade plugin_citizenship_registry.py line 450 matches dotted target. Facade manifest lacks explicit provider dependency.",
+    "revision": "38f44b0527ffd218ca2d754648db14e8577d240c15e32fbcd8cb1ea4d4535f3e",
+    "verdict": "ready",
+    "exceptions": []
+  },
+  {
+    "package": "40-standards/swarmauri_chunker_sentence",
+    "useful": true,
+    "critical_false_clearance": false,
+    "decision": "Keep the SentenceChunker mapping. No static blocker found. Consider a facade import smoke test with the provider installed. No literal key found in facade tests. Separate installation fits facade README line 48.",
+    "evidence": "swarmauri.chunkers.SentenceChunker maps to swarmauri_chunker_sentence:SentenceChunker in member pyproject.toml. __init__.py imports and lists the defined class. pkgs/pyproject.toml lines 55 and 745 match membership and workspace source. index.toml line 1308 matches path. Facade plugin_citizenship_registry.py line 453 matches dotted target. Facade manifest lacks explicit provider dependency.",
+    "revision": "6d93c71f5de12088d0c9510611595eebe2c2e88d5dc6a8f418ed6e72c115ee2f",
+    "verdict": "ready",
+    "exceptions": []
+  },
+  {
+    "package": "40-standards/swarmauri_chunker_slidingwindow",
+    "useful": true,
+    "critical_false_clearance": false,
+    "decision": "Keep the SlidingWindowChunker mapping. No static blocker found. Consider a facade import smoke test with the provider installed. No literal key found in facade tests. Separate installation fits facade README line 48.",
+    "evidence": "swarmauri.chunkers.SlidingWindowChunker maps to swarmauri_chunker_slidingwindow:SlidingWindowChunker in member pyproject.toml. __init__.py imports and lists the defined class. pkgs/pyproject.toml lines 56 and 746 match membership and workspace source. index.toml line 1323 matches path. Facade plugin_citizenship_registry.py line 456 matches dotted target. Facade manifest lacks explicit provider dependency.",
+    "revision": "3641bbc906cace0fc9e5c018632498e3d528be7b356ef82effc5e1a0f31c7e70",
+    "verdict": "ready",
+    "exceptions": []
+  },
+  {
+    "package": "40-standards/swarmauri_dataconnector_googledrive",
+    "useful": true,
+    "critical_false_clearance": false,
+    "decision": "Keep the GoogleDriveDataConnector mapping. No static blocker found. Consider a facade import smoke test with the provider installed. No literal key found in facade tests. Separate installation fits facade README line 48.",
+    "evidence": "swarmauri.dataconnectors.GoogleDriveDataConnector maps to swarmauri_dataconnector_googledrive:GoogleDriveDataConnector in member pyproject.toml. __init__.py imports and lists the defined class. pkgs/pyproject.toml lines 57 and 747 match membership and workspace source. index.toml line 1338 matches path. Facade plugin_citizenship_registry.py line 474 matches dotted target. Facade manifest lacks explicit provider dependency.",
+    "revision": "5e67dc26b28683da9350eabf884fb1e7d3fad7f3821046e44e32d5ade9b2acf6",
+    "verdict": "ready",
+    "exceptions": []
+  },
+  {
+    "package": "40-standards/swarmauri_embedding_cohere",
+    "useful": true,
+    "critical_false_clearance": false,
+    "decision": "Accept the static wiring for CohereEmbedding. No integration edit indicated.",
+    "evidence": "pkgs/pyproject.toml includes the member and workspace source. index.toml:1353 matches the path. The swarmauri.embeddings.CohereEmbedding entry targets swarmauri_embedding_cohere:CohereEmbedding. __init__.py imports and exports the defined class, consistent with COMPONENTS.md and README examples. plugin_citizenship_registry.py:497 maps the facade to swarmauri_embedding_cohere.CohereEmbedding.",
+    "revision": "d33599769e10a6d0f5f3b4bb82ced5931e9c04fc22d2459c973492657fffecda",
+    "verdict": "ready",
+    "exceptions": []
+  },
+  {
+    "package": "40-standards/swarmauri_embedding_gemini",
+    "useful": true,
+    "critical_false_clearance": false,
+    "decision": "Accept the static wiring for GeminiEmbedding. No integration edit indicated.",
+    "evidence": "pkgs/pyproject.toml includes the member and workspace source. index.toml:1368 matches the path. The swarmauri.embeddings.GeminiEmbedding entry targets swarmauri_embedding_gemini:GeminiEmbedding. __init__.py imports and exports the defined class, consistent with COMPONENTS.md and README examples. plugin_citizenship_registry.py:500 maps the facade to swarmauri_embedding_gemini.GeminiEmbedding.",
+    "revision": "eef5e95d4253eebfcdd91608747fdc727a6cf0d528fc185285bcb585ef1aa98d",
+    "verdict": "ready",
+    "exceptions": []
+  },
+  {
+    "package": "40-standards/swarmauri_embedding_local_tfidf",
+    "useful": true,
+    "critical_false_clearance": false,
+    "decision": "Accept the static wiring for TfidfEmbedding. No integration edit indicated.",
+    "evidence": "pkgs/pyproject.toml includes the member and workspace source. index.toml:1383 matches the path. The swarmauri.embeddings.TfidfEmbedding entry targets swarmauri_embedding_local_tfidf:TfidfEmbedding. __init__.py imports and exports the defined class, consistent with COMPONENTS.md and README examples. plugin_citizenship_registry.py:511 maps the facade to swarmauri_embedding_local_tfidf.TfidfEmbedding.",
+    "revision": "3c4024d7e34d60d09c395e3a45cedcdd1aceefab852f9fb05a95bf8de75b5ed1",
+    "verdict": "ready",
+    "exceptions": []
+  },
+  {
+    "package": "40-standards/swarmauri_embedding_mistral",
+    "useful": true,
+    "critical_false_clearance": false,
+    "decision": "Accept the static wiring for MistralEmbedding. No integration edit indicated.",
+    "evidence": "pkgs/pyproject.toml includes the member and workspace source. index.toml:1398 matches the path. The swarmauri.embeddings.MistralEmbedding entry targets swarmauri_embedding_mistral:MistralEmbedding. __init__.py imports and exports the defined class, consistent with COMPONENTS.md and README examples. plugin_citizenship_registry.py:503 maps the facade to swarmauri_embedding_mistral.MistralEmbedding.",
+    "revision": "7a244f816b1a1b0c2390e5e7f3fe456984a22485f5749630e603d18633a5f8ea",
+    "verdict": "ready",
+    "exceptions": []
+  },
+  {
+    "package": "40-standards/swarmauri_embedding_openai",
+    "useful": true,
+    "critical_false_clearance": false,
+    "decision": "Accept the static wiring for OpenAIEmbedding. No integration edit indicated.",
+    "evidence": "pkgs/pyproject.toml includes the member and workspace source. index.toml:1413 matches the path. The swarmauri.embeddings.OpenAIEmbedding entry targets swarmauri_embedding_openai:OpenAIEmbedding. __init__.py imports and exports the defined class, consistent with COMPONENTS.md and README examples. plugin_citizenship_registry.py:508 maps the facade to swarmauri_embedding_openai.OpenAIEmbedding.",
+    "revision": "39f03ecf83700c6577681d7a4f96d5b8efbf2c5b1ce3a76be955baf7d96559b3",
+    "verdict": "ready",
+    "exceptions": []
+  },
+  {
+    "package": "40-standards/swarmauri_embedding_voyage",
+    "useful": true,
+    "critical_false_clearance": false,
+    "decision": "Accept the static wiring for VoyageEmbedding. No integration edit indicated.",
+    "evidence": "pkgs/pyproject.toml includes the member and workspace source. index.toml:1428 matches the path. The swarmauri.embeddings.VoyageEmbedding entry targets swarmauri_embedding_voyage:VoyageEmbedding. __init__.py imports and exports the defined class, consistent with COMPONENTS.md and README examples. plugin_citizenship_registry.py:514 maps the facade to swarmauri_embedding_voyage.VoyageEmbedding.",
+    "revision": "690e0c1460c1cec8766141d3a615210881a07671966f43038954e74531b30dcd",
+    "verdict": "ready",
+    "exceptions": []
+  },
+  {
+    "package": "40-standards/swarmauri_evaluatorpool_default",
+    "useful": true,
+    "critical_false_clearance": false,
+    "decision": "Accept direct package wiring only. Confirm whether swarmauri.evaluator_pools.EvaluatorPool needs first-class registration and test that mapping before relying on it.",
+    "evidence": "pkgs/pyproject.toml includes the member and workspace source. index.toml:1443 matches the path. The swarmauri.evaluator_pools.EvaluatorPool entry targets swarmauri_evaluatorpool_default:EvaluatorPool. __init__.py imports and exports the defined class, consistent with COMPONENTS.md and README examples. No matching key or class in plugin_citizenship_registry.py. The review flags this despite the ready summary.",
+    "revision": "47d2d9769dc53b5fa213b825eaca3f7a1ed59e758c583b6984bc2d67d3774b57",
+    "verdict": "ready",
+    "exceptions": [
+      [
+        "registry:swarmauri.evaluator_pools.EvaluatorPool",
+        "fail",
+        "False",
+        "Check facade mapping and run the focused registry test"
+      ]
+    ]
+  },
+  {
+    "package": "40-standards/swarmauri_evaluatorresult_evalresult",
+    "useful": true,
+    "critical_false_clearance": false,
+    "decision": "Accept direct package wiring only. Confirm whether swarmauri.evaluator_results.EvalResult needs first-class registration and test that mapping before relying on it.",
+    "evidence": "pkgs/pyproject.toml includes the member and workspace source. index.toml:1458 matches the path. The swarmauri.evaluator_results.EvalResult entry targets swarmauri_evaluatorresult_evalresult:EvalResult. __init__.py imports and exports the defined class, consistent with COMPONENTS.md and README examples. No matching key or class in plugin_citizenship_registry.py. The review flags this despite the ready summary.",
+    "revision": "fba49f52486fad1ccb7317899758b554a1a5cd09f1aebee40b5aa54f7269b242",
+    "verdict": "ready",
+    "exceptions": [
+      [
+        "registry:swarmauri.evaluator_results.EvalResult",
+        "fail",
+        "False",
+        "Check facade mapping and run the focused registry test"
+      ]
+    ]
+  },
+  {
+    "package": "40-standards/swarmauri_imagegen_blackforest",
+    "useful": true,
+    "critical_false_clearance": false,
+    "decision": "Accept the static wiring for BlackForestImgGenModel. No integration edit indicated.",
+    "evidence": "pkgs/pyproject.toml includes the member and workspace source. index.toml:1473 matches the path. The swarmauri.image_gens.BlackForestImgGenModel entry targets swarmauri_imagegen_blackforest:BlackForestImgGenModel. __init__.py imports and exports the defined class, consistent with COMPONENTS.md and README examples. plugin_citizenship_registry.py:524 maps the facade to swarmauri_imagegen_blackforest.BlackForestImgGenModel.",
+    "revision": "24dbe6aac3ace41e1e105577be4d72c7b87a279f5e90d66aa4d64d0ec770a5ec",
+    "verdict": "ready",
+    "exceptions": []
+  },
+  {
+    "package": "40-standards/swarmauri_imagegen_deepinfra",
+    "useful": true,
+    "critical_false_clearance": false,
+    "decision": "Accept the static wiring for DeepInfraImgGenModel. No integration edit indicated.",
+    "evidence": "pkgs/pyproject.toml includes the member and workspace source. index.toml:1488 matches the path. The swarmauri.image_gens.DeepInfraImgGenModel entry targets swarmauri_imagegen_deepinfra:DeepInfraImgGenModel. __init__.py imports and exports the defined class, consistent with COMPONENTS.md and README examples. plugin_citizenship_registry.py:527 maps the facade to swarmauri_imagegen_deepinfra.DeepInfraImgGenModel.",
+    "revision": "36921544b8088561cc82a39c5b329ee6ad8194220d6d3e3fbc79be8b7e8451da",
+    "verdict": "ready",
+    "exceptions": []
+  }
+]

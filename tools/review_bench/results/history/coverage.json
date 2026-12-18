@@ -1,0 +1,218 @@
+{
+  "H00": {
+    "scope_type": "facade",
+    "required": 4,
+    "reported": 4,
+    "matched": 4,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H01": {
+    "scope_type": "facade",
+    "required": 5,
+    "reported": 5,
+    "matched": 5,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H02": {
+    "scope_type": "facade",
+    "required": 9,
+    "reported": 9,
+    "matched": 9,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H03": {
+    "scope_type": "facade",
+    "required": 6,
+    "reported": 6,
+    "matched": 6,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H04": {
+    "scope_type": "facade",
+    "required": 5,
+    "reported": 5,
+    "matched": 5,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H05": {
+    "scope_type": "facade",
+    "required": 3,
+    "reported": 3,
+    "matched": 3,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H06": {
+    "scope_type": "facade",
+    "required": 4,
+    "reported": 4,
+    "matched": 4,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H07": {
+    "scope_type": "facade",
+    "required": 5,
+    "reported": 5,
+    "matched": 5,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H08": {
+    "scope_type": "facade",
+    "required": 3,
+    "reported": 3,
+    "matched": 3,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H09": {
+    "scope_type": "facade",
+    "required": 2,
+    "reported": 2,
+    "matched": 2,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H10": {
+    "scope_type": "facade",
+    "required": 5,
+    "reported": 5,
+    "matched": 5,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H11": {
+    "scope_type": "facade",
+    "required": 3,
+    "reported": 3,
+    "matched": 3,
+    "first_match": 1,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H12": {
+    "scope_type": "imports",
+    "required": 8,
+    "reported": 0,
+    "matched": 0,
+    "first_match": null,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H13": {
+    "scope_type": "imports",
+    "required": 8,
+    "reported": 0,
+    "matched": 0,
+    "first_match": null,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H14": {
+    "scope_type": "imports",
+    "required": 8,
+    "reported": 0,
+    "matched": 0,
+    "first_match": null,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H15": {
+    "scope_type": "imports",
+    "required": 8,
+    "reported": 0,
+    "matched": 0,
+    "first_match": null,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H16": {
+    "scope_type": "imports",
+    "required": 5,
+    "reported": 0,
+    "matched": 0,
+    "first_match": null,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H17": {
+    "scope_type": "imports",
+    "required": 2,
+    "reported": 0,
+    "matched": 0,
+    "first_match": null,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H18": {
+    "scope_type": "sources",
+    "required": 1,
+    "reported": 0,
+    "matched": 0,
+    "first_match": null,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H19": {
+    "scope_type": "sources",
+    "required": 1,
+    "reported": 0,
+    "matched": 0,
+    "first_match": null,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H20": {
+    "scope_type": "sources",
+    "required": 2,
+    "reported": 0,
+    "matched": 0,
+    "first_match": null,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H21": {
+    "scope_type": "clean",
+    "required": 0,
+    "reported": 0,
+    "matched": 0,
+    "first_match": null,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H22": {
+    "scope_type": "clean",
+    "required": 0,
+    "reported": 0,
+    "matched": 0,
+    "first_match": null,
+    "omitted": 0,
+    "unparsed": 0
+  },
+  "H23": {
+    "scope_type": "clean",
+    "required": 0,
+    "reported": 0,
+    "matched": 0,
+    "first_match": null,
+    "omitted": 0,
+    "unparsed": 0
+  }
+}

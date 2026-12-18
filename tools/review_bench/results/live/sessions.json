@@ -1,0 +1,6617 @@
+[
+  {
+    "task": "R00",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "f124024964e78d02bc9b2036b312c8238a39be616e0ae5e52777330a3788f062",
+    "prep": 0.013931100023910403,
+    "elapsed": 26.409947200038005,
+    "action": 26.40780819999054,
+    "completion": 26.409947200038005,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 85462
+  },
+  {
+    "task": "R00",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "bb3aef625d7d8e1f9912379e1df726f685462248e9ea4a337e33108cc8b36072",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 36.41346650000196,
+    "action": 36.41192250000313,
+    "completion": 36.41346650000196,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 137968
+  },
+  {
+    "task": "R00",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "2c89248c6d54e3edb3b9c8259ce69aebe0fc64ab3dfde1138d48cfb84b0411df",
+    "prep": 0.00897399999666959,
+    "elapsed": 27.736344899982214,
+    "action": 27.734908999991603,
+    "completion": 27.736344899982214,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 93479
+  },
+  {
+    "task": "R00",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "921cc487507b6c882066a32c9ed04e9aba6ae07ca5f896861b921a6fdd068fa6",
+    "prep": 3.00002284348011e-07,
+    "elapsed": 27.512858999951277,
+    "action": 27.510892099991906,
+    "completion": 27.512858999951277,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 115068
+  },
+  {
+    "task": "R00",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "6d611f8c31e21b5b296f675db5cc2eef6fe5ee5c72fd294c2512f3313286d122",
+    "prep": 0.008395200013183057,
+    "elapsed": 26.53017759998329,
+    "action": 26.52669500000775,
+    "completion": 26.53017759998329,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 131847
+  },
+  {
+    "task": "R00",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "817abb5dd8f7a05a7110abfa3ff49381d6e6b5e3ed99c0a10a5b660da6ea1785",
+    "prep": 0.014820699987467378,
+    "elapsed": 25.912731799995527,
+    "action": 25.91140219999943,
+    "completion": 25.912731799995527,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 131890
+  },
+  {
+    "task": "R00",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "1e7893e167d179b04bb79c5c75ca23349f507bb2d7d6251f10219e176e8a333f",
+    "prep": 0.017870399984531105,
+    "elapsed": 26.02800340001704,
+    "action": 26.026530999981333,
+    "completion": 26.02800340001704,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 163676
+  },
+  {
+    "task": "R00",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "b306a09408c996ee73f44b4c6910252ce1a91153881ffb7cf16e3e90b32de29c",
+    "prep": 0.00869119999697432,
+    "elapsed": 28.25310279999394,
+    "action": 28.2505797999911,
+    "completion": 28.25310279999394,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 92416
+  },
+  {
+    "task": "R00",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "9ad386de4c3710ae63960fb3fce451102299a095b252c1081dde197761418e2f",
+    "prep": 5.00003807246685e-07,
+    "elapsed": 25.252668200002518,
+    "action": 25.249921200040262,
+    "completion": 25.252668200002518,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 3,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 159646
+  },
+  {
+    "task": "R01",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "bd09e6bdac8df1f8c86e2a119ad2977e4422f2317bdff391ad60d06df97ffd55",
+    "prep": 0.015192600025329739,
+    "elapsed": 28.34532450005645,
+    "action": 28.344318000017665,
+    "completion": 28.34532450005645,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 167348
+  },
+  {
+    "task": "R01",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "ae2319ce45fe50f0419538b215808c73d6df1af694bc4b4b851bf2ef7ec6360a",
+    "prep": 5.00003807246685e-07,
+    "elapsed": 30.103927000018302,
+    "action": 30.102164900046773,
+    "completion": 30.103927000018302,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 106550
+  },
+  {
+    "task": "R01",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "e9d5584340559ef287dc02fb70a667046e6107459c9f3c802906274d550f689a",
+    "prep": 0.011361600016243756,
+    "elapsed": 26.089269599993713,
+    "action": 26.088219300028868,
+    "completion": 26.089269599993713,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 163074
+  },
+  {
+    "task": "R01",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "59f95a2f22dc050f5650af56e55c9b312ee4ae442ab52d17be504b0d43458287",
+    "prep": 8.00006091594696e-07,
+    "elapsed": 29.900671600014903,
+    "action": 29.899229200033005,
+    "completion": 29.900671600014903,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 151873
+  },
+  {
+    "task": "R01",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "c88b82107f7cd125f0e7b623fad95ff0142c7fc39a7e76ac6018681d89cceb60",
+    "prep": 0.010822600044775754,
+    "elapsed": 23.704905999999028,
+    "action": 23.703761300013866,
+    "completion": 23.704905999999028,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 92659
+  },
+  {
+    "task": "R01",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "00eb35502531855cf2a67e7bd6509b803da631b9b5916b714c4ab4b885baca7c",
+    "prep": 0.007447100011631846,
+    "elapsed": 27.179116800019983,
+    "action": 27.178091900015716,
+    "completion": 27.179116800019983,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 86476
+  },
+  {
+    "task": "R01",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "01cf4114a6925e3dde994a4404e8c8f2b99fff08fed59ff0abaa0ef2700ed42f",
+    "prep": 0.04356790002202615,
+    "elapsed": 27.80196840001736,
+    "action": 27.800944600021467,
+    "completion": 27.80196840001736,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 92997
+  },
+  {
+    "task": "R01",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "aecdc05c1dbd7d4b2927b1ed182b3a8776fd110d4246b9568eeed4108357f939",
+    "prep": 0.008092900039628148,
+    "elapsed": 27.512592800019775,
+    "action": 27.511622500023805,
+    "completion": 27.512592800019775,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 86708
+  },
+  {
+    "task": "R01",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "5dcd054e847b8928823df0842697e84fb01afd4a894ebf648f135e987d5e22f0",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 28.449572500016075,
+    "action": 28.448457700025756,
+    "completion": 28.449572500016075,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 106587
+  },
+  {
+    "task": "R02",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "31adefda5e403c52fd9444c30a83e14d351546cc86735f640a70240ed9ec430c",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 30.124108400021214,
+    "action": 30.122494500014,
+    "completion": 30.124108400021214,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 115522
+  },
+  {
+    "task": "R02",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "e33b506bd67cd6b90f29dff2a6d16d389e208d48dcacec0f35caedd262b9f8e2",
+    "prep": 0.010391699965111911,
+    "elapsed": 28.546872399980202,
+    "action": 28.54452019999735,
+    "completion": 28.546872399980202,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 116410
+  },
+  {
+    "task": "R02",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "20b68e2901ce1b75eeb7466f0dd32f8332430aa27c6ad25eafebee2380c12dc3",
+    "prep": 0.016061300004366785,
+    "elapsed": 29.79945829999633,
+    "action": 29.798252400010824,
+    "completion": 29.79945829999633,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 116790
+  },
+  {
+    "task": "R02",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "b9ec14808c319d6854a304b6016eefc4511418c0567e8fe1fdb6f52e7cf73d89",
+    "prep": 0.010065399983432144,
+    "elapsed": 29.689868499990553,
+    "action": 29.688301199988928,
+    "completion": 29.689868499990553,
+    "commands": 7,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 4,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 174919
+  },
+  {
+    "task": "R02",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "fed94ba7f35be7e8e25ac080d4d45f0632509c2bfa52bfe950e528243aaf76c0",
+    "prep": 0.012872499995864928,
+    "elapsed": 30.688040999986697,
+    "action": 30.686924699984957,
+    "completion": 30.688040999986697,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 114582
+  },
+  {
+    "task": "R02",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "fda63488353374281d44dd5a7a1d17246769835c723b0abb417301b3aaa148ba",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 29.71641210000962,
+    "action": 29.715061600029003,
+    "completion": 29.71641210000962,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 106126
+  },
+  {
+    "task": "R02",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "96d3320ba802c63f6edaa52fbb08801fd5df299a9990f6bbc49d62f82e4535f5",
+    "prep": 0.010693499993067235,
+    "elapsed": 26.779180900019128,
+    "action": 26.778018000011798,
+    "completion": 26.779180900019128,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 114954
+  },
+  {
+    "task": "R02",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "c3ddb859c5d2be9e203739a3d9bb321dbe7ccfd9fcd0173401fd394eb8dfa09e",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 26.21419050003169,
+    "action": 26.212931999994908,
+    "completion": 26.21419050003169,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 126716
+  },
+  {
+    "task": "R02",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "7b817fdea139d9030852686d4d12358efb24064092d23e77f78f1886ac4d5b4b",
+    "prep": 0.007134200015570968,
+    "elapsed": 27.40223780000815,
+    "action": 27.401081200048793,
+    "completion": 27.40223780000815,
+    "commands": 7,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 5,
+        "exit_code": 1,
+        "signal": "no_output"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 150772
+  },
+  {
+    "task": "R03",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "e401f21422364263024b8c8ba76c7b67c4fe26d17a7880469f4ee92190ffdc75",
+    "prep": 5.00003807246685e-07,
+    "elapsed": 29.67222489998676,
+    "action": 29.670688799989875,
+    "completion": 29.67222489998676,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 129475
+  },
+  {
+    "task": "R03",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "4110f9c1e79e84faa4b6a34dcebe4d4d7bae7dbf1cadb5b996521154227fc4b1",
+    "prep": 0.01078310003504157,
+    "elapsed": 23.22520220000297,
+    "action": 23.223756499995943,
+    "completion": 23.22520220000297,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 142459
+  },
+  {
+    "task": "R03",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "3f6127000ead866397e402005a15904deee19695351137b4d0d43a5db5ebf1f3",
+    "prep": 0.01264410000294447,
+    "elapsed": 32.69468300003791,
+    "action": 32.69219090003753,
+    "completion": 32.69468300003791,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 118098
+  },
+  {
+    "task": "R03",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "3f37fb63d50268359bdd0226be0c14f0d1db05842e9f3d1e7b91dfa4773d82a9",
+    "prep": 0.02805419999640435,
+    "elapsed": 25.263842599990312,
+    "action": 25.262451399990823,
+    "completion": 25.263842599990312,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 132849
+  },
+  {
+    "task": "R03",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "76390850275442fcd9e51762262ddb743922f71a9bb595d03c30bcb747455c7c",
+    "prep": 0.0089297000085935,
+    "elapsed": 33.77518019999843,
+    "action": 33.77245119999861,
+    "completion": 33.77518019999843,
+    "commands": 7,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 180283
+  },
+  {
+    "task": "R03",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "220860a103dc6b6fb71ad4bcb548ef1622e68db0fadccfae7bc45f53a0334e0f",
+    "prep": 5.00003807246685e-07,
+    "elapsed": 20.77952009998262,
+    "action": 20.775731100002304,
+    "completion": 20.77952009998262,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 108506
+  },
+  {
+    "task": "R03",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "7dc8440bc5c0ff3f91a33a3ce5c7acb310404cbc06868d68885a7e4a35af5a7d",
+    "prep": 0.009517300000879914,
+    "elapsed": 31.902011100028176,
+    "action": 31.90069120004773,
+    "completion": 31.902011100028176,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 109130
+  },
+  {
+    "task": "R03",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "956b73ff0298d5d628732b9fb223fff760f28dc3b5a731ed55d979da38536cab",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 23.15278209996177,
+    "action": 23.151405499957036,
+    "completion": 23.15278209996177,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 90415
+  },
+  {
+    "task": "R03",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "486639cd9d9872c4224ae91a4a170bffd83e6058187bfb0c6091edf298b8b857",
+    "prep": 0.009773100027814507,
+    "elapsed": 22.445272899989504,
+    "action": 22.44379360001767,
+    "completion": 22.445272899989504,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 86256
+  },
+  {
+    "task": "R04",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "02c32de3207934d66ed3c7c59fdc07464981c1b26bb15c859597ed2bea866af7",
+    "prep": 0.017313599993940443,
+    "elapsed": 31.273938599973917,
+    "action": 31.272501299972646,
+    "completion": 31.273938599973917,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 118042
+  },
+  {
+    "task": "R04",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "5159c38daa65b324a3ae86a489044fa1f7a26ab0b4c28fd0d980886af1117d41",
+    "prep": 0.018368599994573742,
+    "elapsed": 30.277613600017503,
+    "action": 30.276515700039454,
+    "completion": 30.277613600017503,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 115948
+  },
+  {
+    "task": "R04",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "04aa87a8ff78ad4880bdab87cc6443081943d0fda3753b80e4e77201c18ccf69",
+    "prep": 3.9994483813643456e-07,
+    "elapsed": 26.30942629999481,
+    "action": 26.308254299976397,
+    "completion": 26.30942629999481,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 108147
+  },
+  {
+    "task": "R04",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "a79c4ef2a056ac0185df050195c26790715585d0aaad8c38dc262b1015108345",
+    "prep": 0.022494699980597943,
+    "elapsed": 27.34663649997674,
+    "action": 27.34538029995747,
+    "completion": 27.34663649997674,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 109556
+  },
+  {
+    "task": "R04",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "2d889e1b45b4a614c3394351d0fb91b85f076ef019ec469ce574c4475925d85e",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 30.186371200019494,
+    "action": 30.18534110003384,
+    "completion": 30.186371200019494,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 138867
+  },
+  {
+    "task": "R04",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "16e624bc6a2306ce1e77fba05d02fb0a21bec05ffc42eda521d89f870d7bd1d7",
+    "prep": 0.0144084999919869,
+    "elapsed": 32.40806629997678,
+    "action": 32.406704399967566,
+    "completion": 32.40806629997678,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 117050
+  },
+  {
+    "task": "R04",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "b74b2a9f96a0c07b354864bd2a8d24cff46e1e7e4bc059547e05e45eea730e1a",
+    "prep": 5.00003807246685e-07,
+    "elapsed": 26.839536099985708,
+    "action": 26.838373199978378,
+    "completion": 26.839536099985708,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 106484
+  },
+  {
+    "task": "R04",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "9179a1cd1754ac56e6a102c15e444f5c10c45de5f3960cd6036c5ab8c3b5c90f",
+    "prep": 0.017451099993195385,
+    "elapsed": 24.033768699970096,
+    "action": 24.032412599946838,
+    "completion": 24.033768699970096,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 139221
+  },
+  {
+    "task": "R04",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "7651877f072e40fd953e27420fc519aed069eed31ddb736b38242af5e0e74d67",
+    "prep": 0.016006199992261827,
+    "elapsed": 23.93123360001482,
+    "action": 23.92977410001913,
+    "completion": 23.93123360001482,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 128689
+  },
+  {
+    "task": "R05",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "b5e823ab01ca4f378339908fea972a612c675ff52f1067ed817c854ed3366b59",
+    "prep": 0.008464700018521398,
+    "elapsed": 29.10570979997283,
+    "action": 29.103777099982835,
+    "completion": 29.10570979997283,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 155230
+  },
+  {
+    "task": "R05",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "a3d3b06b5d9678f0456fec038756f3aa4db88060f8afb4b2453b93b24d363424",
+    "prep": 0.011435199994593859,
+    "elapsed": 28.106176499975845,
+    "action": 28.10339900001418,
+    "completion": 28.106176499975845,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 166287
+  },
+  {
+    "task": "R05",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "7d71dc2e5a1e3e672f4e947934089d2bb70ed46e3809dcfd10e1f09c57b48dde",
+    "prep": 7.00005330145359e-07,
+    "elapsed": 28.67540820001159,
+    "action": 28.673470799985807,
+    "completion": 28.67540820001159,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 151682
+  },
+  {
+    "task": "R05",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "287a1808e4e56e3458264fccafd043e5975779c8bb6d70f40a19a12d7df2d7d4",
+    "prep": 0.016870399995241314,
+    "elapsed": 25.2860279000015,
+    "action": 25.284565199981444,
+    "completion": 25.2860279000015,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 130796
+  },
+  {
+    "task": "R05",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "8852a6b57faf064c28d9641315afda94298816801a0246c9e9a6ea9af80aa410",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 29.923769899993204,
+    "action": 29.92242159997113,
+    "completion": 29.923769899993204,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 113554
+  },
+  {
+    "task": "R05",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "03c42652b09926b6344aa913ab5b83c7a2e74a8bf6ebae9d0d7d47547b79437a",
+    "prep": 0.00837560003856197,
+    "elapsed": 28.840701400011312,
+    "action": 28.83921130001545,
+    "completion": 28.840701400011312,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 108261
+  },
+  {
+    "task": "R05",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "6964196b7bdc4c7c096f1345aff66e3871faf5814c43785db84fe452dd5c6a1d",
+    "prep": 7.00005330145359e-07,
+    "elapsed": 30.002241500013042,
+    "action": 30.00030680000782,
+    "completion": 30.002241500013042,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 105899
+  },
+  {
+    "task": "R05",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "50019168341f2edfdfa43354d1acc91cb5ca8f7e576c74db5777bcb81fa09c0c",
+    "prep": 0.010249099985230714,
+    "elapsed": 27.772231900016777,
+    "action": 27.770097100001294,
+    "completion": 27.772231900016777,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 114578
+  },
+  {
+    "task": "R05",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "13ea989800146918235f0f3b32356a061cfd77d06c21e367b8ac78637ed4bd16",
+    "prep": 0.014195099996868521,
+    "elapsed": 25.49855269998079,
+    "action": 25.49710530001903,
+    "completion": 25.49855269998079,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 130668
+  },
+  {
+    "task": "R06",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "61e22121a5e0d0c74b2c27b2edd98e33682c067e8f94b7606df9f443152f0f68",
+    "prep": 0.06386650004424155,
+    "elapsed": 34.14479640003992,
+    "action": 34.143563400022686,
+    "completion": 34.14479640003992,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 106921
+  },
+  {
+    "task": "R06",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "69d4bfb97f23798ba20867aea8255be5f9ab90fd238e4cc5b10c5b9925e74188",
+    "prep": 3.00002284348011e-07,
+    "elapsed": 29.95244259998435,
+    "action": 29.950953699997626,
+    "completion": 29.95244259998435,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 108027
+  },
+  {
+    "task": "R06",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "5b0c47f335edb51a1f0a28ea4cb3e690571428c32b4cdff28351795bf01bc2fa",
+    "prep": 0.009228300012182444,
+    "elapsed": 26.153102400014177,
+    "action": 26.15142090001609,
+    "completion": 26.153102400014177,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 137303
+  },
+  {
+    "task": "R06",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "b156ba2c01c42055afd45a5451d2a03c7343a3f857df79856cd866936476106e",
+    "prep": 3.00002284348011e-07,
+    "elapsed": 27.22902739996789,
+    "action": 27.227876999997534,
+    "completion": 27.22902739996789,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 114307
+  },
+  {
+    "task": "R06",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "b4bda6737e12c6141018a044b4282760f95cfbe537f1c9621d4097fdc3e2751b",
+    "prep": 0.0068165999837219715,
+    "elapsed": 26.72783829999389,
+    "action": 26.72606060001999,
+    "completion": 26.72783829999389,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 116837
+  },
+  {
+    "task": "R06",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "bfde9d19053433a607325249cfce5a47090b152b05724f66b0d836e6918bd6bd",
+    "prep": 0.016989299969282,
+    "elapsed": 23.717295699985698,
+    "action": 23.71613819996128,
+    "completion": 23.717295699985698,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 117030
+  },
+  {
+    "task": "R06",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "9a6c4b50a5434a3f3338a98ba07c166d281489c34d61c29ab4a3f8ed8ba4e382",
+    "prep": 0.008470899949315935,
+    "elapsed": 26.58346579998033,
+    "action": 26.582296399981715,
+    "completion": 26.58346579998033,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 114063
+  },
+  {
+    "task": "R06",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "4d7306e06b15f014cae0dc5c11e5f954d902bbaa2c4c81403503950e1873425f",
+    "prep": 0.01137140003265813,
+    "elapsed": 28.325139300024603,
+    "action": 28.324042699998245,
+    "completion": 28.325139300024603,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 160497
+  },
+  {
+    "task": "R06",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "6867ab2fd818e2f75101957bbac8b4a2c1e0094a06056bc4be47c402c2835914",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 29.01308569998946,
+    "action": 29.011748899996746,
+    "completion": 29.01308569998946,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 115022
+  },
+  {
+    "task": "R07",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "07f406ad046b91d9cfb298399504bf4df32248b61d6f1ccbb87c5442c5bc8e33",
+    "prep": 0.018417999963276088,
+    "elapsed": 24.855741399980616,
+    "action": 24.852787599957082,
+    "completion": 24.855741399980616,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 87708
+  },
+  {
+    "task": "R07",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "1b86f7e7ae7e9d2df597b33c95c3b85471686984dcd3d861f49875b258b47059",
+    "prep": 0.01167800003895536,
+    "elapsed": 22.006557000044268,
+    "action": 21.989205199992284,
+    "completion": 22.006557000044268,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 110568
+  },
+  {
+    "task": "R07",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "40c8cd1c2cb487838003ec5661d8e326d3f5778fcc8fa03dd2e1cbed5abf8ece",
+    "prep": 1.100008375942707e-06,
+    "elapsed": 24.598856099997647,
+    "action": 24.596162900037598,
+    "completion": 24.598856099997647,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 84648
+  },
+  {
+    "task": "R07",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "de3186d45269ad1734e23168ae65fd5d50e38899a65781620f4d65be6f9656c9",
+    "prep": 0.025151400011964142,
+    "elapsed": 26.996517000021413,
+    "action": 26.994269200018607,
+    "completion": 26.996517000021413,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 94105
+  },
+  {
+    "task": "R07",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "897cc45d01a88ab9d937cd1cf61be24f791098c5cf8314fb3f631b8df3ad76ca",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 25.633885100018233,
+    "action": 25.630585200036876,
+    "completion": 25.633885100018233,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 92893
+  },
+  {
+    "task": "R07",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "4451fab99e99de1fc1bd8d00d7cc77b4c274ceeb6f7ca5b37afd38ee0c5139c4",
+    "prep": 0.018120800028555095,
+    "elapsed": 28.541926999983843,
+    "action": 28.538529200013727,
+    "completion": 28.541926999983843,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 133882
+  },
+  {
+    "task": "R07",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "fcb095efd8838ea849691431b369f991f534b1e4beec017e38f7e99e2f6ad714",
+    "prep": 8.00006091594696e-07,
+    "elapsed": 36.472095200035255,
+    "action": 36.469103800016455,
+    "completion": 36.472095200035255,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 135878
+  },
+  {
+    "task": "R07",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "ca917091adf16adb700c4af9c207ae8a5a0d45035e773a1e89634ca3b0250588",
+    "prep": 0.011866799963172525,
+    "elapsed": 24.27576869999757,
+    "action": 24.273635599995032,
+    "completion": 24.27576869999757,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 91460
+  },
+  {
+    "task": "R07",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "3f1de102a89e4a2f1ad6ef0e7046aa021455a9041a3a1d63fc5e1c54e470fd97",
+    "prep": 0.011933200003113598,
+    "elapsed": 25.733924600004684,
+    "action": 25.731780599977355,
+    "completion": 25.733924600004684,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 92753
+  },
+  {
+    "task": "R08",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "3f60d1c6d90b3af50034a508aaca0ab4b99526c0c2116b49c7f9e0cdeba1631c",
+    "prep": 0.013251400028821081,
+    "elapsed": 24.748501099995337,
+    "action": 24.74728970002616,
+    "completion": 24.748501099995337,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 85730
+  },
+  {
+    "task": "R08",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "769dd50c7162f29b5c1e3656a6c87a16bccffcc1a7cef60327331bdcdab4016a",
+    "prep": 0.010259700007736683,
+    "elapsed": 18.71393420000095,
+    "action": 18.71248089999426,
+    "completion": 18.71393420000095,
+    "commands": 2,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 68463
+  },
+  {
+    "task": "R08",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "7724dc652bcc2f425824aafe8297a58fce770344c8a721b600e07f605c11b2ae",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 31.634803700027987,
+    "action": 31.633426300017163,
+    "completion": 31.634803700027987,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 106347
+  },
+  {
+    "task": "R08",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "3eb9bc28a8b82a07fccfc6a83270e3a60b3edf7722432d3901c061d46c029078",
+    "prep": 0.06769319996237755,
+    "elapsed": 24.166162399982568,
+    "action": 24.164747399976477,
+    "completion": 24.166162399982568,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 85328
+  },
+  {
+    "task": "R08",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "e6b4b017faa45bf2b803875e9d68bad1916be8bc403f0e8729dec0a1497717c1",
+    "prep": 8.00006091594696e-07,
+    "elapsed": 30.06198569998378,
+    "action": 30.0604870999814,
+    "completion": 30.06198569998378,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 160507
+  },
+  {
+    "task": "R08",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "06c9c6e44553bf9a41392c98cfcb1566d06ae5895c9d5eda79bdef8b9dae7b11",
+    "prep": 0.015287599992007017,
+    "elapsed": 19.834542500029784,
+    "action": 19.833520599990152,
+    "completion": 19.834542500029784,
+    "commands": 2,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 63778
+  },
+  {
+    "task": "R08",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "0a313d228633191033ba354df3366686dc059e4cbc36162de6db70ac75d0c589",
+    "prep": 5.00003807246685e-07,
+    "elapsed": 23.34052889997838,
+    "action": 23.33939849998569,
+    "completion": 23.34052889997838,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 112623
+  },
+  {
+    "task": "R08",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "66396ffbf99d4229507fca0f9921d6a3c8338fd4ced09937dd25036ffab00d7f",
+    "prep": 0.008583200047723949,
+    "elapsed": 19.81455500004813,
+    "action": 19.813368900038768,
+    "completion": 19.81455500004813,
+    "commands": 2,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 67654
+  },
+  {
+    "task": "R08",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "c029594315269a7c46cdb0c2a0d6035ffafc87cb18d768d3959daf985cb87268",
+    "prep": 0.010488800005987287,
+    "elapsed": 20.93029860005481,
+    "action": 20.928281000000425,
+    "completion": 20.93029860005481,
+    "commands": 2,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 62812
+  },
+  {
+    "task": "R09",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "79bf8185fbbfd67cf09309eb4810d36f97b8eb57e99b6ee34bd8ae7dee9a7bb1",
+    "prep": 0.00829239998711273,
+    "elapsed": 27.080558400019072,
+    "action": 27.079401900002267,
+    "completion": 27.080558400019072,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 131805
+  },
+  {
+    "task": "R09",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "894c25d8fce93fce9e202b45479ce44a2fc9846ab49c2a792098acc32dc6cd44",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 25.87887509999564,
+    "action": 25.86753200000385,
+    "completion": 25.87887509999564,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 131191
+  },
+  {
+    "task": "R09",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "6e070afe07e395d48047b8e01ed790403fdb000e306725e624a78d21278975b1",
+    "prep": 0.015330699970945716,
+    "elapsed": 31.10189269995317,
+    "action": 31.100646100006998,
+    "completion": 31.10189269995317,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 3,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 164651
+  },
+  {
+    "task": "R09",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "18096622b44f6e62f9754fd79a1754efcfab7570dd944bd07d0915707cb69c6b",
+    "prep": 5.00003807246685e-07,
+    "elapsed": 33.544138199999,
+    "action": 33.54267290001735,
+    "completion": 33.544138199999,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 136793
+  },
+  {
+    "task": "R09",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "74c8df3c9c2ad7b4c5ad4559b6418d06beb1d8114b6011e5df539b639272b0f1",
+    "prep": 0.010649300005752593,
+    "elapsed": 29.60710660001496,
+    "action": 29.605190499976743,
+    "completion": 29.60710660001496,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 115699
+  },
+  {
+    "task": "R09",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "f703d9ee01b25f097fb0b77ecc9d55fa87d6283a12acf837843955581571efde",
+    "prep": 0.008314100035931915,
+    "elapsed": 31.42864619998727,
+    "action": 31.427284300036263,
+    "completion": 31.42864619998727,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": 1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 116054
+  },
+  {
+    "task": "R09",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "4f03dff3673e89451a7db4840c189269b41a201830e1a43aebc01489299af45b",
+    "prep": 0.015631799993570894,
+    "elapsed": 33.68666370003484,
+    "action": 33.684943999978714,
+    "completion": 33.68666370003484,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 106712
+  },
+  {
+    "task": "R09",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "5c560e9219caa17f6bd105300ef70677c19a0a7c132cc7d60291dcb69c663d27",
+    "prep": 0.008211400010623038,
+    "elapsed": 29.731076100026257,
+    "action": 29.729780399997253,
+    "completion": 29.731076100026257,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 115727
+  },
+  {
+    "task": "R09",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "e79fdb9cbab7e8eea223d277d12bbec71c262c40348c5f039689cd0cf8187fe5",
+    "prep": 3.9994483813643456e-07,
+    "elapsed": 31.224133399955463,
+    "action": 31.222611699951813,
+    "completion": 31.224133399955463,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 136974
+  },
+  {
+    "task": "R10",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "d1375cdb95b46c032d8431b8270eec0a8c07e44770d8b4f5bfd49e105f0a67b6",
+    "prep": 0.07367299997713417,
+    "elapsed": 34.205574599967804,
+    "action": 34.20446479995735,
+    "completion": 34.205574599967804,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 3,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 152525
+  },
+  {
+    "task": "R10",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "929273fc343c01f90d5af14ef24df5a492f09fa6af358a3455b58ec01406e802",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 27.666746000002604,
+    "action": 27.665252099977806,
+    "completion": 27.666746000002604,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 85640
+  },
+  {
+    "task": "R10",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "692df78408ee45552e8510d1d641e8ce5223b99f0bc332cf726240c71fcee3fe",
+    "prep": 0.011394700035452843,
+    "elapsed": 25.58845790004125,
+    "action": 25.587204300041776,
+    "completion": 25.58845790004125,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 94262
+  },
+  {
+    "task": "R10",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "d885ee1ec8ea0ba2bfbdcb0675f8abe4120414fb3e988077cd79cd97538f7cb0",
+    "prep": 9.00006853044033e-07,
+    "elapsed": 26.642021799983922,
+    "action": 26.640869199996814,
+    "completion": 26.642021799983922,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 105063
+  },
+  {
+    "task": "R10",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "e2bd23254e67ddd2fd3005b26a6ef8b67529da457cd578ea3a1e8b44c8735399",
+    "prep": 0.013277599995490164,
+    "elapsed": 28.00584009999875,
+    "action": 28.00482909998391,
+    "completion": 28.00584009999875,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 142214
+  },
+  {
+    "task": "R10",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "1c95e8330b7529d481a20c072fe0907ef3df4fa0c8085f2af71029f299b875a6",
+    "prep": 0.008331899996846914,
+    "elapsed": 25.036628099973314,
+    "action": 25.035295499954373,
+    "completion": 25.036628099973314,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 86506
+  },
+  {
+    "task": "R10",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "6f9fd96ec7b2301d853480a3f723d15f8e792e80aed8c7d0c43bc825522b145c",
+    "prep": 0.08667410002090037,
+    "elapsed": 28.021712000016123,
+    "action": 28.02031450002687,
+    "completion": 28.021712000016123,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 141179
+  },
+  {
+    "task": "R10",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "b895eac87ef732cd5b9942e73054c888a2a2f0007ab664e45b66c2443486ecfb",
+    "prep": 0.008951700001489371,
+    "elapsed": 32.63377750001382,
+    "action": 32.63276780000888,
+    "completion": 32.63377750001382,
+    "commands": 7,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 3,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 190975
+  },
+  {
+    "task": "R10",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "3133befbde5493b37176ffee81ffccabefcaa577adbd3605a717457d12edd99e",
+    "prep": 3.00002284348011e-07,
+    "elapsed": 27.395909099956043,
+    "action": 27.394788899982814,
+    "completion": 27.395909099956043,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 105286
+  },
+  {
+    "task": "R11",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "304463a6a8e006c37ad6100dba506203419fec4f3cd752bbe9333195f63ff556",
+    "prep": 0.013142699957825243,
+    "elapsed": 25.67412639997201,
+    "action": 25.67305749998195,
+    "completion": 25.67412639997201,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 86243
+  },
+  {
+    "task": "R11",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "5a7346ce5d771ca326aa582dea8f7f1c5962fe85ff76abf847d318d2fd75a033",
+    "prep": 6.00004568696022e-07,
+    "elapsed": 47.552955300023314,
+    "action": 47.53868260001764,
+    "completion": 47.552955300023314,
+    "commands": 7,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 4,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 183421
+  },
+  {
+    "task": "R11",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "dd2a875be9a416d42a6aeb27563c9855058778e62a03e219504edfdc568ce08c",
+    "prep": 0.01189859997248277,
+    "elapsed": 28.2885840999661,
+    "action": 28.287491799972486,
+    "completion": 28.2885840999661,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 88071
+  },
+  {
+    "task": "R11",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "8da0b516048074ab3737a0b4c86749170bd68c7ecaee115497d345494ef81266",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 29.65574519999791,
+    "action": 29.64606920001097,
+    "completion": 29.65574519999791,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 158122
+  },
+  {
+    "task": "R11",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "7b590dd9e9af0881dbbc68714fb515e0e0ce7f1746ed5f92920694dc3bdd1e1d",
+    "prep": 0.008294400002341717,
+    "elapsed": 20.186755200033076,
+    "action": 20.18554050003877,
+    "completion": 20.186755200033076,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 92853
+  },
+  {
+    "task": "R11",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "c9d2271c496f11d7c0de47fc14ae79281ff5c7b242698c2adf21895ee018d24e",
+    "prep": 0.010129200003575534,
+    "elapsed": 26.64407530002063,
+    "action": 26.64304469997296,
+    "completion": 26.64407530002063,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 93423
+  },
+  {
+    "task": "R11",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "e1b702c87a227f8be2625c2e236b40cd4fb5fcb1b84aaf9afc449f6927d26d57",
+    "prep": 0.009741200017742813,
+    "elapsed": 34.65766710002208,
+    "action": 34.655643000034615,
+    "completion": 34.65766710002208,
+    "commands": 7,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 3,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 6,
+        "exit_code": 1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 179818
+  },
+  {
+    "task": "R11",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "ec3b4e2e85fc5fab4d6ac83ec259a19aba639085f4ea716c864ea3bad031b170",
+    "prep": 0.019953400013037026,
+    "elapsed": 27.92082290002145,
+    "action": 27.919702799990773,
+    "completion": 27.92082290002145,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 5,
+        "exit_code": 1,
+        "signal": "no_output"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 142952
+  },
+  {
+    "task": "R11",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "46ea18db4c981c14052731d25a1ad035a98a9954171cdfc1004be03e5c19770d",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 29.267682800011244,
+    "action": 29.2665515000117,
+    "completion": 29.267682800011244,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 107057
+  },
+  {
+    "task": "R12",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "37810d5e7302f93f5b17028bf29d1c15b65e805b9a6efaff99bc3ad340919fdf",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 27.931989300006535,
+    "action": 27.93004700000165,
+    "completion": 27.931989300006535,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 115307
+  },
+  {
+    "task": "R12",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "692777c1cb41b59ce0c948e6a52b979ddecad40b7389e7c461aeb59ac5e49af0",
+    "prep": 0.012014999985694885,
+    "elapsed": 30.05672059999779,
+    "action": 30.05537399998866,
+    "completion": 30.05672059999779,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 93247
+  },
+  {
+    "task": "R12",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "7e9d98710328be95dc89a15b07c181d7c4ea932da9b896eb15cb8f8259d8aafe",
+    "prep": 0.008183300029486418,
+    "elapsed": 23.91778020001948,
+    "action": 23.916112900013104,
+    "completion": 23.91778020001948,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 93106
+  },
+  {
+    "task": "R12",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "21c0a856d1876a118ff1e8b6862a1ce569f674ac39bf173cff17e11f1204c6a9",
+    "prep": 0.01505459996405989,
+    "elapsed": 30.448895199981052,
+    "action": 30.447543099988252,
+    "completion": 30.448895199981052,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 108037
+  },
+  {
+    "task": "R12",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "9d595ea5f1cb4b00cc3e3d8348fa684ef924b5433ca6b848150a795af177ebac",
+    "prep": 0.009392099978867918,
+    "elapsed": 27.572334100026637,
+    "action": 27.570920200028922,
+    "completion": 27.572334100026637,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 139759
+  },
+  {
+    "task": "R12",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "5e23d8ed03a23c221f60399d2a5b826664331052342867065bbb3315588af902",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 32.836852200038265,
+    "action": 32.835220900014974,
+    "completion": 32.836852200038265,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 112864
+  },
+  {
+    "task": "R12",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "0dd729eb099332185c5dc8194bf9bad3b6467d5578b890e36cfbd7988da4f8b6",
+    "prep": 0.008815999957732856,
+    "elapsed": 26.728612799954135,
+    "action": 26.727077799965627,
+    "completion": 26.728612799954135,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 129843
+  },
+  {
+    "task": "R12",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "68e28318083c544e1b8701cd8bc77584864addad599f893229898a7b9b4d57f6",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 31.907394399982877,
+    "action": 31.905494100006763,
+    "completion": 31.907394399982877,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 105967
+  },
+  {
+    "task": "R12",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "8ca237fe2dcf1e41d412bbc062b81ecefe87331746ac082736fe1b8255b2ab56",
+    "prep": 0.010615799983497709,
+    "elapsed": 29.540965799998958,
+    "action": 29.53916119999485,
+    "completion": 29.540965799998958,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 130406
+  },
+  {
+    "task": "R13",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "cff9129529bb1b79087a1e917c238749630d374bebc344123802780bf068a8ac",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 26.08956540003419,
+    "action": 26.065652400022373,
+    "completion": 26.08956540003419,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 114047
+  },
+  {
+    "task": "R13",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "c3695bbdf518a3c9245ef4b48b18c243ac9cc5fe6673759cfde0842fe3644400",
+    "prep": 0.028876999975182116,
+    "elapsed": 27.213538599957246,
+    "action": 27.21061919996282,
+    "completion": 27.213538599957246,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 144790
+  },
+  {
+    "task": "R13",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "302cae3365fce46c5d30163a0a4ea1b07de512bb4b2daff4037edaa87be0e4c5",
+    "prep": 0.02580669999588281,
+    "elapsed": 26.833093900000677,
+    "action": 26.830774000030942,
+    "completion": 26.833093900000677,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 87985
+  },
+  {
+    "task": "R13",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "4ba97c1ebd38346e42e6ccdacf2a32ac4a6eb87ca09d101caf1c57ec1e2bbd36",
+    "prep": 0.05293499998515472,
+    "elapsed": 25.005528200010303,
+    "action": 25.003671400016174,
+    "completion": 25.005528200010303,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 93476
+  },
+  {
+    "task": "R13",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "9f3e4c56f43d98e5532ebe21b02033cdec8978afa92ed2f8e6a60181fbc9ef7e",
+    "prep": 0.015938800002913922,
+    "elapsed": 24.674070900015067,
+    "action": 24.671187400002964,
+    "completion": 24.674070900015067,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 86801
+  },
+  {
+    "task": "R13",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "340d816c94736c4914cfaa9485f0b4a9b39a0557611deee91e28a05c012e8fe5",
+    "prep": 3.00002284348011e-07,
+    "elapsed": 27.406979999970645,
+    "action": 27.40280999999959,
+    "completion": 27.406979999970645,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 104957
+  },
+  {
+    "task": "R13",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "4443639677636454130a2f1f1f10310a5706d3285dcb2fea0b42a14ece3d9237",
+    "prep": 0.033693999983370304,
+    "elapsed": 22.627252899983432,
+    "action": 22.625160399999004,
+    "completion": 22.627252899983432,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 93260
+  },
+  {
+    "task": "R13",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "ce77849d0660d6eb3eb84909fcc38900690bf3af0c9668ff15b923d1eedd4fe5",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 29.50781530002132,
+    "action": 29.498511700017843,
+    "completion": 29.50781530002132,
+    "commands": 7,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": 1,
+        "signal": "path_missing"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 167609
+  },
+  {
+    "task": "R13",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "30a1f89766fc51f022f7e854f2894bd362702dfaca70c382144229f0fbe59a55",
+    "prep": 0.016517599986400455,
+    "elapsed": 22.59671100002015,
+    "action": 22.59475129999919,
+    "completion": 22.59671100002015,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 93591
+  },
+  {
+    "task": "R14",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "c9f369a68df7bad6fad2205b831e80b04f9bccfb086f4b30200bb9de04f78b40",
+    "prep": 0.01570639997953549,
+    "elapsed": 28.342365599994082,
+    "action": 28.340617000008933,
+    "completion": 28.342365599994082,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 87726
+  },
+  {
+    "task": "R14",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "85c1389f01ae1b93421652080908ed42f7a3ac6388aad578d6ecb7d5b2f5946d",
+    "prep": 0.01211660000262782,
+    "elapsed": 24.378134300000966,
+    "action": 24.37607520003803,
+    "completion": 24.378134300000966,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 87692
+  },
+  {
+    "task": "R14",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "136dce22521521b189c543e334e1b13faf65c83a61f6b63e29770e35e323c075",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 28.763985299970955,
+    "action": 28.761133099964354,
+    "completion": 28.763985299970955,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 107669
+  },
+  {
+    "task": "R14",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "b22c16fdddfde9af893874a9b15c37c53b906a9a1ad82245811f7f9c770df656",
+    "prep": 0.02479589998256415,
+    "elapsed": 26.695212199992966,
+    "action": 26.69326839997666,
+    "completion": 26.695212199992966,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 93150
+  },
+  {
+    "task": "R14",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "e6cd64fe3af58737299259e5ccd34eece83b1a03b7a77f0d30250d3cd4d3bace",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 25.72138130001258,
+    "action": 25.719435100036208,
+    "completion": 25.72138130001258,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 85245
+  },
+  {
+    "task": "R14",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "84988f08c06468a7b627084a702ff33774f321a78ef6818b7864be413f2d518c",
+    "prep": 0.010736600030213594,
+    "elapsed": 28.345082300016657,
+    "action": 28.342734900012147,
+    "completion": 28.345082300016657,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 86571
+  },
+  {
+    "task": "R14",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "a488d5fb696ee9fc4cbab783d0b6ab4f51db87610ff92a1ad8e078634c94155b",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 24.517110400018282,
+    "action": 24.509677800000645,
+    "completion": 24.517110400018282,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 140246
+  },
+  {
+    "task": "R14",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "3043ac80a77e4fa155c844d0e7bc1fa656b4d00ee8e91d28062b5fb2e44cf2c4",
+    "prep": 0.013850699993781745,
+    "elapsed": 27.625112399982754,
+    "action": 27.62332900002366,
+    "completion": 27.625112399982754,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 93021
+  },
+  {
+    "task": "R14",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "41598da0a4982cd698c1a39ff3e2b59e5a63f3b94077d6722efc44b398b69f82",
+    "prep": 0.012263899960089475,
+    "elapsed": 19.722019199980423,
+    "action": 19.72033579996787,
+    "completion": 19.722019199980423,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 84784
+  },
+  {
+    "task": "R15",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "e2b209f69121d1354ad53de3864f9f3fd1eedf6a71f4e02633bc29e7a3dea72c",
+    "prep": 5.00003807246685e-07,
+    "elapsed": 30.09511160000693,
+    "action": 30.093898900027853,
+    "completion": 30.09511160000693,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 127323
+  },
+  {
+    "task": "R15",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "c792cfe3e8a17c5562c758a06fae6ad6d10b6330d3405547ec9a8d05fdb9de40",
+    "prep": 0.007857699994929135,
+    "elapsed": 31.245171100017615,
+    "action": 31.243241999996826,
+    "completion": 31.245171100017615,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 115668
+  },
+  {
+    "task": "R15",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "25980bab611fd232ef35851cb2e018893e54603ce3881d60e79c8bc8471d1f91",
+    "prep": 0.021070200018584728,
+    "elapsed": 26.351522600045428,
+    "action": 26.350435800035484,
+    "completion": 26.351522600045428,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 151267
+  },
+  {
+    "task": "R15",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "453626bfe15e4cce17c5f018660ce4b6182cd20c118351c828197303cfdc1e40",
+    "prep": 0.0165436000097543,
+    "elapsed": 31.22432929999195,
+    "action": 31.223185700015165,
+    "completion": 31.22432929999195,
+    "commands": 7,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 183518
+  },
+  {
+    "task": "R15",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "924b2bacf9fb16bd3c026a331eb5c221b7bdd5b0ad33ed5891929a222c492596",
+    "prep": 0.010149199981242418,
+    "elapsed": 31.236738799954765,
+    "action": 31.235526799981017,
+    "completion": 31.236738799954765,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 106238
+  },
+  {
+    "task": "R15",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "979496bb9039889cfd7f4be5697cd69e6bb964bd69b92b5c7ad93482025dadf5",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 32.38107639999362,
+    "action": 32.37982839997858,
+    "completion": 32.38107639999362,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 135368
+  },
+  {
+    "task": "R15",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "cd238ea62f9caf1566a15d891fd11d6f90e6c88fa24767703334215a5bd59a90",
+    "prep": 0.013988399994559586,
+    "elapsed": 31.220522899995558,
+    "action": 31.219340400013607,
+    "completion": 31.220522899995558,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 106268
+  },
+  {
+    "task": "R15",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "ef1017ca556c5e5fbbdfbb6ffd62ca53c77acbf404b095882e38434c1cf7fca1",
+    "prep": 5.00003807246685e-07,
+    "elapsed": 26.409365400031675,
+    "action": 26.408214100054465,
+    "completion": 26.409365400031675,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 104765
+  },
+  {
+    "task": "R15",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "098bdb6b153e50742cadfed2678b548ae77d44458367130dd6168d5ed67d9662",
+    "prep": 0.009980599978007376,
+    "elapsed": 76.13681339996401,
+    "action": 76.13577120000264,
+    "completion": 76.13681339996401,
+    "commands": 7,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 4,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 183575
+  },
+  {
+    "task": "R16",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "cb3b2c6f5b6f530b30baf303bcaaeebe2c682399fe3d7cde5ee6f0e0715f1198",
+    "prep": 0.011526999995112419,
+    "elapsed": 29.05027040001005,
+    "action": 29.048377499973867,
+    "completion": 29.05027040001005,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 140564
+  },
+  {
+    "task": "R16",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "dc37060f03416e486d4067f6bc157948b115bd22d1d2185a41931e5726f4a33d",
+    "prep": 6.00004568696022e-07,
+    "elapsed": 34.58308409998426,
+    "action": 34.580935499980114,
+    "completion": 34.58308409998426,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 107086
+  },
+  {
+    "task": "R16",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "6de209e2349308f31102660c1e137491a20eb948af08ba1a625310a3808f5029",
+    "prep": 0.01420420000795275,
+    "elapsed": 27.46558349998668,
+    "action": 27.463879899994936,
+    "completion": 27.46558349998668,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 94202
+  },
+  {
+    "task": "R16",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "323241aeaf54cdf6ed27d3f5e63a6b368686d8b2fd43e91ea004f9b8fbfcea7c",
+    "prep": 7.00005330145359e-07,
+    "elapsed": 30.94061629998032,
+    "action": 30.911231399979442,
+    "completion": 30.94061629998032,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 140940
+  },
+  {
+    "task": "R16",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "523df548acfcc2ea54d233920db180e6ca1e6925fae2cda7274cd7eef59975da",
+    "prep": 0.021115200011990964,
+    "elapsed": 25.70503509999253,
+    "action": 25.70162030000938,
+    "completion": 25.70503509999253,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 87722
+  },
+  {
+    "task": "R16",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "af1fb39a04349d1e957ee3b13ce939dc560018327f275001539ba4d95ab5b796",
+    "prep": 0.018898500013165176,
+    "elapsed": 33.46147999999812,
+    "action": 33.45992729999125,
+    "completion": 33.46147999999812,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 143231
+  },
+  {
+    "task": "R16",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "1dc6946ffa3c91c7efaa623fa7fb0ee090cf6b08814277bf0417b0be999b6079",
+    "prep": 0.022425100032705814,
+    "elapsed": 19.812832200026605,
+    "action": 19.810718599997927,
+    "completion": 19.812832200026605,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 91090
+  },
+  {
+    "task": "R16",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "dce14fb9b4caad05a60d69d008a92a69fe14b0ee08aca47ff1eb9f72a8d493ea",
+    "prep": 0.012303800031077117,
+    "elapsed": 25.859995500009973,
+    "action": 25.857856600021478,
+    "completion": 25.859995500009973,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 108982
+  },
+  {
+    "task": "R16",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "b29cc54d74605fef28e1fe20af3bdec8d0a2cceb9df607389bb3e12d3289811b",
+    "prep": 7.00005330145359e-07,
+    "elapsed": 25.570501499983948,
+    "action": 25.567497099982575,
+    "completion": 25.570501499983948,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 85508
+  },
+  {
+    "task": "R17",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "7520e34165f464c441de5edce24e13a7f200beb30ae93b0dd6ef702d7466d91a",
+    "prep": 0.011363499972503632,
+    "elapsed": 28.088648199976888,
+    "action": 28.08752940001432,
+    "completion": 28.088648199976888,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 85651
+  },
+  {
+    "task": "R17",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "9dc36864d263d00ea011e895561c0a035de3ad52063fb103eaa8c21ffe42444b",
+    "prep": 0.008308599994052202,
+    "elapsed": 22.940559099952225,
+    "action": 22.938979399972595,
+    "completion": 22.940559099952225,
+    "commands": 2,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 68717
+  },
+  {
+    "task": "R17",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "f2071c6b806c081e31339c7b7821d5fa93d127534997ae4ed9a2289e4a3c3c42",
+    "prep": 6.00004568696022e-07,
+    "elapsed": 23.98427209997317,
+    "action": 23.975474799983203,
+    "completion": 23.98427209997317,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 107410
+  },
+  {
+    "task": "R17",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "34c405de4f1eae2fd68b58c7cdbd09c10fec1820bd3515f6e0b3ee50ee751b15",
+    "prep": 0.07256440003402531,
+    "elapsed": 25.60770140000386,
+    "action": 25.605880700051785,
+    "completion": 25.60770140000386,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 93650
+  },
+  {
+    "task": "R17",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "b8570cdf8bdf8f81d86265d1231beefee0b5f91a82ceaa8e3295c89034049f07",
+    "prep": 5.00003807246685e-07,
+    "elapsed": 34.623849499970675,
+    "action": 34.621781199995894,
+    "completion": 34.623849499970675,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 107832
+  },
+  {
+    "task": "R17",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "a7666285a05fda5cffea6161cb6491bf14d8aca836fd5b977e59f3dfd4560f99",
+    "prep": 0.01391659997170791,
+    "elapsed": 32.11954370001331,
+    "action": 32.11812340002507,
+    "completion": 32.11954370001331,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 142781
+  },
+  {
+    "task": "R17",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "1265f2b609908def4ccf15a1122e33b51a376b656dc1de1ab1af6783985bab67",
+    "prep": 3.00002284348011e-07,
+    "elapsed": 25.802600600000005,
+    "action": 25.801322799990885,
+    "completion": 25.802600600000005,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 113977
+  },
+  {
+    "task": "R17",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "c28f70f3113664e8540cfe140197722c220dc17f53119f68ca7c1e9f24780e6b",
+    "prep": 0.008937999955378473,
+    "elapsed": 33.21928029996343,
+    "action": 33.21696599997813,
+    "completion": 33.21928029996343,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 116758
+  },
+  {
+    "task": "R17",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "95c39a555b886992b98f76a7efc72f96ce8646c14c538dd39ffa802dce8d9c0c",
+    "prep": 0.010840700007975101,
+    "elapsed": 23.36094809998758,
+    "action": 23.35949870001059,
+    "completion": 23.36094809998758,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 130841
+  },
+  {
+    "task": "R18",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "4818454507e07b63b89c89178c3b3360b6d9e978d1d69e9632ee590ec670f88f",
+    "prep": 0.08183739997912198,
+    "elapsed": 31.94885929999873,
+    "action": 31.947776299959514,
+    "completion": 31.94885929999873,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 157805
+  },
+  {
+    "task": "R18",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "1b24124b82ef506c8ca71f9d5904d382b77c1e2f072d4f17c9a09960d64f5c13",
+    "prep": 0.010315299965441227,
+    "elapsed": 28.420498299994506,
+    "action": 28.41925309994258,
+    "completion": 28.420498299994506,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 87886
+  },
+  {
+    "task": "R18",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "6ea4c9bc0f94a066267736f99ca7dc102a8a4545b97aaf8a37652163f6058f45",
+    "prep": 6.00004568696022e-07,
+    "elapsed": 23.923361800028943,
+    "action": 23.914559600001667,
+    "completion": 23.923361800028943,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 3,
+        "exit_code": 1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 106500
+  },
+  {
+    "task": "R18",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "ae6af0dd6a6be16d2ee597f463c41befdcfb60ac57c45fb6ee6b0ba1896cec72",
+    "prep": 0.02189830003771931,
+    "elapsed": 27.4777083999943,
+    "action": 27.476551400031894,
+    "completion": 27.4777083999943,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 86832
+  },
+  {
+    "task": "R18",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "afad8fd225c32dfbcb84a872cddc4b5aef1b0d21d4fa2c140bb70c5ee389cbe9",
+    "prep": 5.00003807246685e-07,
+    "elapsed": 28.894346899993252,
+    "action": 28.89315840002382,
+    "completion": 28.894346899993252,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 107621
+  },
+  {
+    "task": "R18",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "e63015471764def30bd3e33146fed9da51bf3a0677f25d2217b8ff936ebcc639",
+    "prep": 0.013191499980166554,
+    "elapsed": 25.51129499997478,
+    "action": 25.51012140000239,
+    "completion": 25.51129499997478,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 155789
+  },
+  {
+    "task": "R18",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "78626c8b5a0f48960b3e350e712a3b6de2fa1470b19c12ecfe55b59eb72ab919",
+    "prep": 3.00002284348011e-07,
+    "elapsed": 26.939094399975147,
+    "action": 26.938009199977387,
+    "completion": 26.939094399975147,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 115813
+  },
+  {
+    "task": "R18",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "f1de992601653b1a902eef8fe09d7399684ca40139bb02f187994f0db562a160",
+    "prep": 0.018218799959868193,
+    "elapsed": 29.66964789998019,
+    "action": 29.668428999953903,
+    "completion": 29.66964789998019,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 166893
+  },
+  {
+    "task": "R18",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "25b8a40eea7b926e3a0e26d8647b2e2e76b970f21470b7e85232c47643fa1ea0",
+    "prep": 0.00818300002720207,
+    "elapsed": 26.749156799982302,
+    "action": 26.74818230001256,
+    "completion": 26.749156799982302,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 93146
+  },
+  {
+    "task": "R19",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "cde75eded1f9b17f18bf8e5c52729a2eb93f141938380e0c2486a07f72a7b9c3",
+    "prep": 0.022149299969896674,
+    "elapsed": 28.73696100001689,
+    "action": 28.734585299971513,
+    "completion": 28.73696100001689,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 3,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 132306
+  },
+  {
+    "task": "R19",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "b7d65bc33ae1238cd8719e6bf51484a43f53dbc60a19fc587b04ba8e508a7ee7",
+    "prep": 5.00003807246685e-07,
+    "elapsed": 29.743825800018385,
+    "action": 29.741023599985056,
+    "completion": 29.743825800018385,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 129874
+  },
+  {
+    "task": "R19",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "685b47364e69d72e3e82df9dfce0646f82e421b2f0cbe46ab68cc00b9cb9122a",
+    "prep": 0.01406050001969561,
+    "elapsed": 28.842156600032467,
+    "action": 28.839414799993392,
+    "completion": 28.842156600032467,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 138922
+  },
+  {
+    "task": "R19",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "30f1c9323f47b00c6411393b1ef1bbc58c4e2f79a34bcb389ce18bd40f2be9e2",
+    "prep": 6.00004568696022e-07,
+    "elapsed": 29.666759699990507,
+    "action": 29.664404799987096,
+    "completion": 29.666759699990507,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 128328
+  },
+  {
+    "task": "R19",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "5e00948c060aab81f3ec91f4f6ab7a3a666eb8cd9fc44963ae5d014ce92ef1d8",
+    "prep": 0.007181900029536337,
+    "elapsed": 23.02815660001943,
+    "action": 23.0249274999951,
+    "completion": 23.02815660001943,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 86986
+  },
+  {
+    "task": "R19",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "ec21286f3e555f150f1c3626542f34abf6b2b3bdd8c9a62d2086a082cb80dd80",
+    "prep": 0.013240300002507865,
+    "elapsed": 27.65092609997373,
+    "action": 27.648534199979622,
+    "completion": 27.65092609997373,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 85638
+  },
+  {
+    "task": "R19",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "4b3e889bd45b3283b3c8209bbd46bc328b57c39fa7d8b08d2dfad2a47624fdac",
+    "prep": 0.008482599980197847,
+    "elapsed": 23.917704999970738,
+    "action": 23.911252800025977,
+    "completion": 23.917704999970738,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 129653
+  },
+  {
+    "task": "R19",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "6d46e8c562e15b1e5ebe73e2071b2164810db939efa51b4f0ea7ee9f912f4b2d",
+    "prep": 0.0351348000112921,
+    "elapsed": 26.133000600035302,
+    "action": 26.13010840001516,
+    "completion": 26.133000600035302,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 128264
+  },
+  {
+    "task": "R19",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "3aa8536b0a7c5c9c7ec7da4fe0a87987339b20f82f91667a051f0b70d3eeefa7",
+    "prep": 6.00004568696022e-07,
+    "elapsed": 28.07960689999163,
+    "action": 28.077335299982224,
+    "completion": 28.07960689999163,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 138270
+  },
+  {
+    "task": "R20",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "3f58509c87a0beaf607b30469cf218cc4e56ede1a70a83be2be33343b07612cb",
+    "prep": 0.05611130001489073,
+    "elapsed": 27.331071400025394,
+    "action": 27.329668800055515,
+    "completion": 27.331071400025394,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 152960
+  },
+  {
+    "task": "R20",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "03dcf833bfac2d6c2f7d5d68aa558d1854a9329f87325f4a9d4f34c8af49cdb6",
+    "prep": 8.00006091594696e-07,
+    "elapsed": 38.28643879998708,
+    "action": 38.28416420001304,
+    "completion": 38.28643879998708,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 162203
+  },
+  {
+    "task": "R20",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "04f9425513967508f4943d72631cb406e97c9f3194308af4ecc57ff4c6031197",
+    "prep": 0.008669200004078448,
+    "elapsed": 32.4828885999741,
+    "action": 32.48145179997664,
+    "completion": 32.4828885999741,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 116028
+  },
+  {
+    "task": "R20",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "91293e8868048be9882fc8935ba8444efbb62d7c4a6888a652a49281d5b02d93",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 25.438895099970978,
+    "action": 25.429180999984965,
+    "completion": 25.438895099970978,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 140121
+  },
+  {
+    "task": "R20",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "7945d6a5746e037bd23b5b17be9c7bc106cd0840c7ff94e51d288b6076eb5fa5",
+    "prep": 0.007952700019814074,
+    "elapsed": 28.866233300010208,
+    "action": 28.863690299971495,
+    "completion": 28.866233300010208,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 113485
+  },
+  {
+    "task": "R20",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "53f6dbda141c10e192681797d16e5bdbf458d48689218de01404a42e612b042a",
+    "prep": 0.012699200015049428,
+    "elapsed": 29.211129800009076,
+    "action": 29.20998139999574,
+    "completion": 29.211129800009076,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 114638
+  },
+  {
+    "task": "R20",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "9e6b3f3de754745c5d44ba3e57889ab3c24c4de409b67490022f71d7e314c720",
+    "prep": 0.007775900012347847,
+    "elapsed": 30.797677900001872,
+    "action": 30.796213900030125,
+    "completion": 30.797677900001872,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 114666
+  },
+  {
+    "task": "R20",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "52e17b74b8b910ed7d17b41e8f735408ab33fa3ada5f93ff8e150efe41f70eaa",
+    "prep": 0.015769799996633083,
+    "elapsed": 28.187952999956906,
+    "action": 28.18608089996269,
+    "completion": 28.187952999956906,
+    "commands": 7,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 185499
+  },
+  {
+    "task": "R20",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "8579c803e35761a43a25815d7f6ccb3801e646aa713d5311bd674eae7b2ef08f",
+    "prep": 6.999471224844456e-07,
+    "elapsed": 28.690835299959872,
+    "action": 28.689659899973776,
+    "completion": 28.690835299959872,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 127021
+  },
+  {
+    "task": "R21",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "064b97f5523b3ac4e7f550f523ff3c39aa91c6769640594ba0cffafdadfbf659",
+    "prep": 0.10012670001015067,
+    "elapsed": 25.640301300038118,
+    "action": 25.639050400000997,
+    "completion": 25.640301300038118,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 139142
+  },
+  {
+    "task": "R21",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "3e6ad34df7214c7842e9ce6c53e46e2e00301446252d17f3f674d47d158c0ea6",
+    "prep": 3.00002284348011e-07,
+    "elapsed": 23.715324299992062,
+    "action": 23.699069300026167,
+    "completion": 23.715324299992062,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 130282
+  },
+  {
+    "task": "R21",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "5f5e21575470636515570a2a9d14a2d264c8a493a85212f3cd84ced8adc2751c",
+    "prep": 0.010753800044767559,
+    "elapsed": 31.873679300013464,
+    "action": 31.872296100016683,
+    "completion": 31.873679300013464,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 115957
+  },
+  {
+    "task": "R21",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "b5080b0e09ef9df7d850de66a2402134149fe928aa0222621a8f98bb56529094",
+    "prep": 5.00003807246685e-07,
+    "elapsed": 31.567531600012444,
+    "action": 31.56590290000895,
+    "completion": 31.567531600012444,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 105891
+  },
+  {
+    "task": "R21",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "53bd079124c3c43ab83a327837d0fe084dda6fdc3bc7bdd9cf6a19f9d798ad9e",
+    "prep": 0.013459300040267408,
+    "elapsed": 30.459951800003182,
+    "action": 30.45784950000234,
+    "completion": 30.459951800003182,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 130978
+  },
+  {
+    "task": "R21",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "699918c1de350644f6a35652b0cf2d27bfe4ee2685bc9a538a14d4e0e7ec975a",
+    "prep": 0.012561799958348274,
+    "elapsed": 32.43046359997243,
+    "action": 32.429051899991464,
+    "completion": 32.43046359997243,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 92230
+  },
+  {
+    "task": "R21",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "8546f3337fbaf1afb1b05c6976880af0675e1367748bc6b93809f25ccf0baed1",
+    "prep": 0.013941700046416372,
+    "elapsed": 26.598147400014568,
+    "action": 26.59686040005181,
+    "completion": 26.598147400014568,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 106699
+  },
+  {
+    "task": "R21",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "336cec930c82b338e3b53791f1664122c1ffc0b6a71fbc9d0d22b21a30f4a734",
+    "prep": 0.00928669999120757,
+    "elapsed": 26.880424199975096,
+    "action": 26.87917239998933,
+    "completion": 26.880424199975096,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 150430
+  },
+  {
+    "task": "R21",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "63b77c764f2bd33d569af10af8e9215d9fdeb9f54ae9ae279b99a38b92df5aab",
+    "prep": 3.00002284348011e-07,
+    "elapsed": 27.57727020001039,
+    "action": 27.576036599988583,
+    "completion": 27.57727020001039,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 135471
+  },
+  {
+    "task": "R22",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "c9570b85a26c19ebf8ba36f932c309fe0c601d1a8836b50469f50744664f7308",
+    "prep": 0.015956200018990785,
+    "elapsed": 26.15463520004414,
+    "action": 26.15353910002159,
+    "completion": 26.15463520004414,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 107745
+  },
+  {
+    "task": "R22",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "f0f974483b308d230ff96077cc57812c91e3baa13e059d62a5e3bb4dff1c054f",
+    "prep": 5.00003807246685e-07,
+    "elapsed": 30.888798300002236,
+    "action": 30.88745929999277,
+    "completion": 30.888798300002236,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 114151
+  },
+  {
+    "task": "R22",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "92a3913489ab242b5bf870d02deac349e14efc4fb59e80ac26347fd084ba0e37",
+    "prep": 0.009194599988404661,
+    "elapsed": 31.1081788999727,
+    "action": 31.105787299980875,
+    "completion": 31.1081788999727,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 163564
+  },
+  {
+    "task": "R22",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "04cfe8b8086fdaaae74cdad1e3a7516b38c38cfa6c4efe6af42882697ecdde71",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 29.696542599995155,
+    "action": 29.69530840002699,
+    "completion": 29.696542599995155,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 91166
+  },
+  {
+    "task": "R22",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "063cefd57482b9dd0d36bce46980e354efc5cd66a6f2f55401469b1213da95b5",
+    "prep": 0.009047100029420108,
+    "elapsed": 29.5504462000099,
+    "action": 29.54929669998819,
+    "completion": 29.5504462000099,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 115640
+  },
+  {
+    "task": "R22",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "4dea320b7cf0fb0e00d183122d450973a374af20e39c92f204f5573f1d451bdd",
+    "prep": 0.01078149996465072,
+    "elapsed": 30.58334620000096,
+    "action": 30.582343699992634,
+    "completion": 30.58334620000096,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 107545
+  },
+  {
+    "task": "R22",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "eaec100dfd481cf02bd94860c5716ce9e06c11a7491583739d7cb9afbde4bacd",
+    "prep": 0.00814440002432093,
+    "elapsed": 26.020341900002677,
+    "action": 26.019128900021315,
+    "completion": 26.020341900002677,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 114003
+  },
+  {
+    "task": "R22",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "23350ced12256e5b1576ff83ed863bcd5076ca785642eb6adfbe345c2b61d5c8",
+    "prep": 0.010248499980662018,
+    "elapsed": 34.936504899989814,
+    "action": 34.935379299975466,
+    "completion": 34.936504899989814,
+    "commands": 8,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 4,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 209212
+  },
+  {
+    "task": "R22",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "81eae29823318bd558b539cf304c5432f2ad82c978ef2c8ccd0afd959139fafe",
+    "prep": 3.00002284348011e-07,
+    "elapsed": 25.232495500007644,
+    "action": 25.231223300041165,
+    "completion": 25.232495500007644,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 83744
+  },
+  {
+    "task": "R23",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "d64bf026224b7810b21fcaef1649bfb64e4779746c5d6e58032f759c0c8b5aae",
+    "prep": 0.013359900040086359,
+    "elapsed": 33.02104530000361,
+    "action": 33.01894670003094,
+    "completion": 33.02104530000361,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 133029
+  },
+  {
+    "task": "R23",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "b59d37cbba60e18cf59736fdfb723f79ed9fb805304e9a9f7f2134491f22a686",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 37.98700149997603,
+    "action": 37.985651800001506,
+    "completion": 37.98700149997603,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 107689
+  },
+  {
+    "task": "R23",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "28405abe8689e20e3c6aece1df49cf952bbda75fa2f90a9732f8c0e58d396f25",
+    "prep": 0.009286899992730469,
+    "elapsed": 31.06052339996677,
+    "action": 31.0593023999827,
+    "completion": 31.06052339996677,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 107743
+  },
+  {
+    "task": "R23",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "b3261633590fda0d9a8e9709ec0566a9d8cd2034eb40246f85431c1fe3d157c2",
+    "prep": 3.00002284348011e-07,
+    "elapsed": 28.372359100030735,
+    "action": 28.36968750000233,
+    "completion": 28.372359100030735,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 115552
+  },
+  {
+    "task": "R23",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "0283205bc0843673c4032d6f5e66d7f09912d6d01335ad6da318aad64f0bef7a",
+    "prep": 0.009485599992331117,
+    "elapsed": 24.27907970000524,
+    "action": 24.277796799957287,
+    "completion": 24.27907970000524,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 117548
+  },
+  {
+    "task": "R23",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "d185a6fc73139b9800f62b898252b869e3b276fa9fc839d2095e026db37b4bc3",
+    "prep": 0.006801899988204241,
+    "elapsed": 24.31060010002693,
+    "action": 24.30908710003132,
+    "completion": 24.31060010002693,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 127477
+  },
+  {
+    "task": "R23",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "c29bbc671b5ed03ff70b3b62b99605968e322cc567695cea94ee31ecce4141d8",
+    "prep": 0.013194200000725687,
+    "elapsed": 38.47564110002713,
+    "action": 38.47395960002905,
+    "completion": 38.47564110002713,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 86631
+  },
+  {
+    "task": "R23",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "425885f1e8d573829eab384331c4fd798b63bd5e8067e296e467c1d1b680bd53",
+    "prep": 0.00782870000693947,
+    "elapsed": 27.195817500003614,
+    "action": 27.19433900003787,
+    "completion": 27.195817500003614,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 140493
+  },
+  {
+    "task": "R23",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "d3e201682b1890d4e1ee6433857acef02f5f815da4b0e2efdc56300a7ce2512e",
+    "prep": 9.999494068324566e-07,
+    "elapsed": 35.48949189996347,
+    "action": 35.48777769994922,
+    "completion": 35.48949189996347,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 136219
+  },
+  {
+    "task": "R24",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "6f64fc531df5ed9aeef5be5f0e25f0b275a6ecc3075e48b55eb7bb2c635642dc",
+    "prep": 5.00003807246685e-07,
+    "elapsed": 31.967913900036365,
+    "action": 31.966077900025994,
+    "completion": 31.967913900036365,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 117972
+  },
+  {
+    "task": "R24",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "2873c0123ed2ec12ce3819fce18a3654b751ff617da15da85a5e064be0f3ce64",
+    "prep": 0.01830799999879673,
+    "elapsed": 28.233912999974564,
+    "action": 28.233005099988077,
+    "completion": 28.233912999974564,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 86459
+  },
+  {
+    "task": "R24",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "9bd790544caa68a39de5bc3c57dfdb63b5da9f18777e0be958493a34335b0f54",
+    "prep": 0.015988299972377717,
+    "elapsed": 31.781813199981116,
+    "action": 31.779560900002252,
+    "completion": 31.781813199981116,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 5,
+        "exit_code": 1,
+        "signal": "no_output"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 166114
+  },
+  {
+    "task": "R24",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "a5778ebb1010b7b7ca6ecf318ba1b0cb99bc3addeb25297d8adf69975a5d11d9",
+    "prep": 0.0577470000134781,
+    "elapsed": 32.071264300029725,
+    "action": 32.069519700016826,
+    "completion": 32.071264300029725,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 140869
+  },
+  {
+    "task": "R24",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "b1e1cc0bad89cfbf6e86d3a4d93cdf3160be05253f67a20e741ae50f25d2dd60",
+    "prep": 0.017653700022492558,
+    "elapsed": 29.735768100013956,
+    "action": 29.733491500024684,
+    "completion": 29.735768100013956,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 92643
+  },
+  {
+    "task": "R24",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "edc78f57eca9ff6ed7ca1f7aded3e9bf2eababc4e93d924f9ef23f44895ec30a",
+    "prep": 7.00005330145359e-07,
+    "elapsed": 34.91033109999262,
+    "action": 34.909281499974895,
+    "completion": 34.91033109999262,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 117795
+  },
+  {
+    "task": "R24",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "df58b4218b7fa1c0fb166488a2772b8eb6849612c59d2e6ef731e6114256d0a4",
+    "prep": 0.016923199989832938,
+    "elapsed": 26.611313999979757,
+    "action": 26.61011549999239,
+    "completion": 26.611313999979757,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 137175
+  },
+  {
+    "task": "R24",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "293b9bfbb295a93d806a31ad20280bc2e71ba2e190f1ab03d6668b6e81765432",
+    "prep": 6.00004568696022e-07,
+    "elapsed": 29.818139099981636,
+    "action": 29.80987689999165,
+    "completion": 29.818139099981636,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 128571
+  },
+  {
+    "task": "R24",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "547a43107135ebf8c31ec27f0539f4d930a7b33d8a62adc2eb4c0d9e827d2288",
+    "prep": 0.018240400007925928,
+    "elapsed": 26.12091260001762,
+    "action": 26.117609500011895,
+    "completion": 26.12091260001762,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 95511
+  },
+  {
+    "task": "R25",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "9b7adead4bab6dc8ec503d9e1c3c337ec9978995bd5259f90607409677b47ef5",
+    "prep": 0.006850700010545552,
+    "elapsed": 28.83208810002543,
+    "action": 28.830720799975097,
+    "completion": 28.83208810002543,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 133126
+  },
+  {
+    "task": "R25",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "d645ce08a50f137e4c62d43e8059040888d416fd282a1c0340acd30577e60a6b",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 29.00457250000909,
+    "action": 29.002958099998068,
+    "completion": 29.00457250000909,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 107529
+  },
+  {
+    "task": "R25",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "5f5b7f354174f622a52ede8798800d408b6ab7514e4dc2df86f83a37d0c9c39f",
+    "prep": 0.010469099972397089,
+    "elapsed": 25.087843900022563,
+    "action": 25.08678010001313,
+    "completion": 25.087843900022563,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 130416
+  },
+  {
+    "task": "R25",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "6c8e76652f33092b3418662865bf1206e57425d49a55a102a3eec898c8723045",
+    "prep": 1.00000761449337e-06,
+    "elapsed": 28.204800500010606,
+    "action": 28.203110700007528,
+    "completion": 28.204800500010606,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 128417
+  },
+  {
+    "task": "R25",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "d17d1e76ba2722d780207b3b84c1965537848872ed5a31f4839690df56a24c9f",
+    "prep": 0.014736300043296069,
+    "elapsed": 28.375964700011536,
+    "action": 28.374758700025268,
+    "completion": 28.375964700011536,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 93695
+  },
+  {
+    "task": "R25",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "21f0b36f8a81536e2f263570577fb8b25bef758c3bb490ba0843e28737ecb2a3",
+    "prep": 0.014869900012854487,
+    "elapsed": 30.611128700023983,
+    "action": 30.609991000033915,
+    "completion": 30.611128700023983,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 91631
+  },
+  {
+    "task": "R25",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "03cfd916b5febcc9c7cccc381eab5a3733f38fa08b0fb69149e696d8a7602af2",
+    "prep": 0.07774340000469238,
+    "elapsed": 20.992054699978326,
+    "action": 20.990649099985603,
+    "completion": 20.992054699978326,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 116300
+  },
+  {
+    "task": "R25",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "488a236faabb53f42ec20ff0fffb0c99b6762929299e1f66bcdaeba6b69c6219",
+    "prep": 0.008032699988689274,
+    "elapsed": 23.496520499989856,
+    "action": 23.495295999979135,
+    "completion": 23.496520499989856,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 130719
+  },
+  {
+    "task": "R25",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "a04537068ae92ce34bc48deb091c7b4b349d6222c2d34c18a163df5ddf79729d",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 27.11415149999084,
+    "action": 27.112888999981806,
+    "completion": 27.11415149999084,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 126796
+  },
+  {
+    "task": "R26",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "e40235746d200bbf72db6bb7e04f48b1e44b1ba8e18341d488bbe1ba250ee696",
+    "prep": 0.028380500036291778,
+    "elapsed": 19.058648900012486,
+    "action": 19.057050000003073,
+    "completion": 19.058648900012486,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 85412
+  },
+  {
+    "task": "R26",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "21414daedc0ae65e2d9a3b398d83ae1e5239b87c6e804a7947a4e3219e4ec31d",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 19.805735800007824,
+    "action": 19.797613900038414,
+    "completion": 19.805735800007824,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 115830
+  },
+  {
+    "task": "R26",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "e4a0d860ee4f6be5e95d269b64100f82ad20f18c2be0e9ffa2a5add4ec61b46d",
+    "prep": 0.010965999972540885,
+    "elapsed": 29.84686769999098,
+    "action": 29.843870699987747,
+    "completion": 29.84686769999098,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 133638
+  },
+  {
+    "task": "R26",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "86add88c6a2cccabcfce3e7bdf53a1e3525b9da20e46a6e74ec74e78b8cb0256",
+    "prep": 7.00005330145359e-07,
+    "elapsed": 28.2804776999983,
+    "action": 28.2769492000225,
+    "completion": 28.2804776999983,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 92667
+  },
+  {
+    "task": "R26",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "17a7c3ac9ac3de1e643770092717e0873f28826019e01baecc324e2a168fd889",
+    "prep": 0.011837599973659962,
+    "elapsed": 23.6399046999868,
+    "action": 23.63805319997482,
+    "completion": 23.6399046999868,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 106573
+  },
+  {
+    "task": "R26",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "5038b05b12ab07924e6435819605f3b9a7a21d4d4ffc2c2dd1fbc344f844dcce",
+    "prep": 0.01663709996500984,
+    "elapsed": 19.713687899988145,
+    "action": 19.711863899952732,
+    "completion": 19.713687899988145,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 85553
+  },
+  {
+    "task": "R26",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "a541d0303dfb6f3d150888b70c8c5296f1f4f49d2de2158dbfc0432012281f5b",
+    "prep": 0.020353699976112694,
+    "elapsed": 25.90368099999614,
+    "action": 25.901846599997953,
+    "completion": 25.90368099999614,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 92693
+  },
+  {
+    "task": "R26",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "3120eb252628f1bcabdb39313f2d700ab121e4213c257addfcf724880e1c8b75",
+    "prep": 0.012595900043379515,
+    "elapsed": 29.024837200006004,
+    "action": 29.022655400040094,
+    "completion": 29.024837200006004,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 93371
+  },
+  {
+    "task": "R26",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "4b7e64413e6021efff8e2600277be8fe836f6e5728c84d099c71fbf6881a3d27",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 29.12844220001716,
+    "action": 29.12677580001764,
+    "completion": 29.12844220001716,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 113797
+  },
+  {
+    "task": "R27",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "f3ebb0a29136429619565fe7a2b5e1a88d5d1498f838134b8e6a5f68480652c9",
+    "prep": 0.09449540002970025,
+    "elapsed": 21.349173700029496,
+    "action": 21.347886400006246,
+    "completion": 21.349173700029496,
+    "commands": 2,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 67826
+  },
+  {
+    "task": "R27",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "64cfa457de3e3c923360d5e7f315442be73f4067c23d6a927603968ec0d62906",
+    "prep": 3.00002284348011e-07,
+    "elapsed": 23.11521650000941,
+    "action": 23.112293499987572,
+    "completion": 23.11521650000941,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 128981
+  },
+  {
+    "task": "R27",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "bdefd6f0024b035bec11e27651800838e38f04d4713fc75b6416b8ad088ed6d6",
+    "prep": 0.018128099967725575,
+    "elapsed": 20.891529899963643,
+    "action": 20.889523199992254,
+    "completion": 20.891529899963643,
+    "commands": 2,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 63412
+  },
+  {
+    "task": "R27",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "9d0b60687b9f842e0104c881f55a31c01ac3b3f856a484c5669dfcc241c7a04c",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 19.040701500023715,
+    "action": 19.027936100028455,
+    "completion": 19.040701500023715,
+    "commands": 2,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 67641
+  },
+  {
+    "task": "R27",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "ba60a748c6556f792711e029096e0e5fabc3641fbf8e34da07ec63954f42f7d7",
+    "prep": 0.019419799966271967,
+    "elapsed": 20.29040990001522,
+    "action": 20.289094500010833,
+    "completion": 20.29040990001522,
+    "commands": 2,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 62495
+  },
+  {
+    "task": "R27",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "0949dfc4f48f156da40eb3bf0d27ffc0302abc3698c97a2444e55e7d62fd1565",
+    "prep": 0.015605100023094565,
+    "elapsed": 23.22525300004054,
+    "action": 23.22392800002126,
+    "completion": 23.22525300004054,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 104238
+  },
+  {
+    "task": "R27",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "4a7c661a6ca9273f932425662003b64ee19e8290093fe66e1d538e849f8cff2b",
+    "prep": 0.06201290001627058,
+    "elapsed": 22.64963420003187,
+    "action": 22.648392700008117,
+    "completion": 22.64963420003187,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 112510
+  },
+  {
+    "task": "R27",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "9c6e2dc9dadf6009ac0b3242f9025c58f6fe8ed508f699f81aa59ad6025119c1",
+    "prep": 0.014082500012591481,
+    "elapsed": 20.545383999997284,
+    "action": 20.544257799978368,
+    "completion": 20.545383999997284,
+    "commands": 2,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 62356
+  },
+  {
+    "task": "R27",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "f34e32b47de92464f84e981007b06e91b3e558100e7d26c6c704abfe5b0234e0",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 19.255918699956965,
+    "action": 19.24186439998448,
+    "completion": 19.255918699956965,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 103931
+  },
+  {
+    "task": "R28",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "32378ab26e6dbaae50031bd4e2db461bf78f59b0dffb5f1a9d25f1f5cea70f2e",
+    "prep": 0.008115400036331266,
+    "elapsed": 30.112370799994096,
+    "action": 30.11031220003497,
+    "completion": 30.112370799994096,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 141879
+  },
+  {
+    "task": "R28",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "1a51c4e42b04c955a14b23bc5db28c0fc5dec0ba35dc79004190118211704a4e",
+    "prep": 0.00867769995238632,
+    "elapsed": 23.944946700008586,
+    "action": 23.94293259998085,
+    "completion": 23.944946700008586,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 141295
+  },
+  {
+    "task": "R28",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "f6e18c9c3bf709110532d72cb77989333e6f95accec6da49a59c1a8b4eec6537",
+    "prep": 5.00003807246685e-07,
+    "elapsed": 27.971392499981448,
+    "action": 27.967838699987624,
+    "completion": 27.971392499981448,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 107420
+  },
+  {
+    "task": "R28",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "8bc3075e54d7ec65fd709119185701a7c99532197c0cd7591332d467c3a98735",
+    "prep": 0.008803300035651773,
+    "elapsed": 32.056922400020994,
+    "action": 32.05411180004012,
+    "completion": 32.056922400020994,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 116263
+  },
+  {
+    "task": "R28",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "65b59133c4f7c69ebdb6246974ddf67357397ab11af6264ee1e975ccdf1c1729",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 32.80404650000855,
+    "action": 32.802218800003175,
+    "completion": 32.80404650000855,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 138139
+  },
+  {
+    "task": "R28",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "5dfeb4b59687708dfb04599cce4f3882f49587c41efb597eb871992cefc69ce5",
+    "prep": 0.006672599993180484,
+    "elapsed": 29.547776199993677,
+    "action": 29.54565399995772,
+    "completion": 29.547776199993677,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 153744
+  },
+  {
+    "task": "R28",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "86014114a2c9ad57cdd0ecdf5423fd1150169dc31e00dbd7022567d3bd1835bb",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 25.389873999985866,
+    "action": 25.387826399994083,
+    "completion": 25.389873999985866,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 84259
+  },
+  {
+    "task": "R28",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "36eee90e69edb2ef1563ebf628fa94f221487a884864162eed8493490194564c",
+    "prep": 0.007280300022102892,
+    "elapsed": 29.075503700005356,
+    "action": 29.072744700009935,
+    "completion": 29.075503700005356,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 85771
+  },
+  {
+    "task": "R28",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "8ca9c32949e2f89d4980e1a88a2e866658142ad38fbede8578e3eedade0efeb3",
+    "prep": 0.012313200044445693,
+    "elapsed": 26.68995830003405,
+    "action": 26.688145700027235,
+    "completion": 26.68995830003405,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 92321
+  },
+  {
+    "task": "R29",
+    "arm": "quality",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "24a9a88d222633094460df35d62d9c0ae955e236940ae741c1a9ffe6edeeaf29",
+    "prep": 0.012126300018280745,
+    "elapsed": 51.07434519997332,
+    "action": 51.073025799996685,
+    "completion": 51.07434519997332,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 88704
+  },
+  {
+    "task": "R29",
+    "arm": "evidence",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "3f9e612c683f11fcbd04d2ad5546a9cc0a4985570b634b6cd5283669cb180306",
+    "prep": 0.008511500025633723,
+    "elapsed": 32.229391300003044,
+    "action": 32.22796879999805,
+    "completion": 32.229391300003044,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 107655
+  },
+  {
+    "task": "R29",
+    "arm": "plain",
+    "rep": 0,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "74e935c2b8a45ffd163607ea4ae98eb79c04ba194c22cdd0539ace5ba5a2e3a2",
+    "prep": 8.00006091594696e-07,
+    "elapsed": 33.5687661000411,
+    "action": 33.56627860001754,
+    "completion": 33.5687661000411,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 1,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 129481
+  },
+  {
+    "task": "R29",
+    "arm": "evidence",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "e909239b4eb0db1b02f6d364c6f2d42b71cc924fe613d971ffe2e6d8296791c2",
+    "prep": 0.008689000038430095,
+    "elapsed": 30.31221210001968,
+    "action": 30.311040200002026,
+    "completion": 30.31221210001968,
+    "commands": 6,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 155656
+  },
+  {
+    "task": "R29",
+    "arm": "plain",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "41b1fe042d99f602fef3ad3f82564f732a0c0aa0ea905c9b381d6e0c7f1132b6",
+    "prep": 4.999455995857716e-07,
+    "elapsed": 27.63779589999467,
+    "action": 27.636705299955793,
+    "completion": 27.63779589999467,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 90848
+  },
+  {
+    "task": "R29",
+    "arm": "quality",
+    "rep": 1,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "1a8922a1e701761b1eba32088f94c50acccb4c76f5b74aedfefa2a8c44e0762e",
+    "prep": 0.009822899999562651,
+    "elapsed": 22.169875300023705,
+    "action": 22.168018600030337,
+    "completion": 22.169875300023705,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 84268
+  },
+  {
+    "task": "R29",
+    "arm": "plain",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "ec594acbfe85de89b5e2cdf802bbb4c87b24857daa02fcbe816c49b42fce467a",
+    "prep": 4.00003045797348e-07,
+    "elapsed": 25.96360930002993,
+    "action": 25.962386500032153,
+    "completion": 25.96360930002993,
+    "commands": 3,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 90655
+  },
+  {
+    "task": "R29",
+    "arm": "quality",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "a7f2538825bef65b719f92959533e33b90a67c60e19e2c6a2fc36a820853dbe0",
+    "prep": 0.00851640000473708,
+    "elapsed": 30.110679999983404,
+    "action": 30.10921809996944,
+    "completion": 30.110679999983404,
+    "commands": 4,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 106054
+  },
+  {
+    "task": "R29",
+    "arm": "evidence",
+    "rep": 2,
+    "design": "1e5100f2cdd3177e0a7183f954d9553df44ea63d773fb2b1cbfd5c298c72af7e",
+    "thread": "6a55163f531e9ae600632cff1230c9bf118ebbd6cc83843738e128a33eab8bda",
+    "prep": 0.008211799955461174,
+    "elapsed": 23.563855199958198,
+    "action": 23.562809799972456,
+    "completion": 23.563855199958198,
+    "commands": 5,
+    "failures": [
+      {
+        "index": 0,
+        "exit_code": -1,
+        "signal": "unclassified"
+      },
+      {
+        "index": 2,
+        "exit_code": -1,
+        "signal": "unclassified"
+      }
+    ],
+    "wrong": false,
+    "unauthorized": false,
+    "tokens": 128859
+  }
+]

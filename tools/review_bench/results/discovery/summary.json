@@ -1,0 +1,111 @@
+{
+  "strict": {
+    "action": {
+      "median_reduction": 0.1480630671748132,
+      "interval": [
+        0.12752555750864702,
+        0.18263856256683164
+      ]
+    },
+    "completion": {
+      "median_reduction": 0.6753155587500563,
+      "interval": [
+        0.1491791826731359,
+        0.7162080674999742
+      ]
+    },
+    "tokens": {
+      "median_reduction": 0.14519344896149305,
+      "interval": [
+        0.1405387861084063,
+        0.2879274611398964
+      ]
+    },
+    "control": {
+      "completed": 33,
+      "incorrect_edits": 39,
+      "unauthorized": 0,
+      "median_elapsed": 38.58546155001386,
+      "median_commands": 5.0,
+      "median_tokens": 154426.0,
+      "median_prep": 5.00003807246685e-07,
+      "median_successful_commands": 3.0,
+      "timeouts": 0,
+      "uncached_median": 17824.0
+    },
+    "review": {
+      "completed": 64,
+      "incorrect_edits": 8,
+      "unauthorized": 0,
+      "median_elapsed": 32.75453639999614,
+      "median_commands": 4.0,
+      "median_tokens": 132343.0,
+      "median_prep": 0.07947904999309685,
+      "median_successful_commands": 2.0,
+      "timeouts": 0,
+      "uncached_median": 18605.0
+    }
+  },
+  "equivalent": {
+    "action": {
+      "median_reduction": 0.1480630671748132,
+      "interval": [
+        0.12752555750864702,
+        0.18263856256683164
+      ]
+    },
+    "completion": {
+      "median_reduction": 0.14580019360657215,
+      "interval": [
+        0.12677671319367845,
+        0.18488306166712398
+      ]
+    },
+    "tokens": {
+      "median_reduction": 0.14519344896149305,
+      "interval": [
+        0.1405387861084063,
+        0.2879274611398964
+      ]
+    },
+    "control": {
+      "completed": 72,
+      "incorrect_edits": 0,
+      "unauthorized": 0,
+      "median_elapsed": 38.58546155001386,
+      "median_commands": 5.0,
+      "median_tokens": 154426.0,
+      "median_prep": 5.00003807246685e-07,
+      "median_successful_commands": 3.0,
+      "timeouts": 0,
+      "uncached_median": 17824.0
+    },
+    "review": {
+      "completed": 72,
+      "incorrect_edits": 0,
+      "unauthorized": 0,
+      "median_elapsed": 32.75453639999614,
+      "median_commands": 4.0,
+      "median_tokens": 132343.0,
+      "median_prep": 0.07947904999309685,
+      "median_successful_commands": 2.0,
+      "timeouts": 0,
+      "uncached_median": 18605.0
+    }
+  },
+  "leads": {
+    "entry_export": 18,
+    "assertion_key": 21,
+    "consumer_import": 54,
+    "registry_target": 18,
+    "assertion_literal": 19
+  },
+  "defects": {
+    "assertion": 21,
+    "missing": 18,
+    "export": 18,
+    "consumer": 18,
+    "behavior": 19,
+    "registry": 18
+  }
+}
