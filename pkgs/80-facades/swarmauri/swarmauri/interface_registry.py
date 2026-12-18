@@ -96,6 +96,8 @@ class InterfaceRegistry:
         ),
         "swarmauri.vlms": "swarmauri_base.vlms.VLMBase",
         "swarmauri.distributions": "swarmauri_base.distributions.DistributionBase",
+        "swarmauri.evaluators": "swarmauri_core.evaluators.IEvaluator",
+        "swarmauri.knowledge_archives": "swarmauri_base.knowledge_archives.KnowledgeArchiveBase",
         "swarmauri.measurements": (
             "swarmauri_base.measurements.MeasurementBase"
         ),

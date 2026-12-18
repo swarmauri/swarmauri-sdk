@@ -125,6 +125,19 @@ members = [
     "40-standards/swarmauri_measurement_speedup",
     "40-standards/swarmauri_measurement_costperoutcome",
     "40-standards/swarmauri_measurement_throughput",
+    "40-standards/swarmauri_knowledgearchive_capability",
+    "40-standards/swarmauri_knowledgearchive_pareto",
+    "40-standards/swarmauri_knowledgearchive_negative",
+    "40-standards/swarmauri_measurement_knowledgecompleteness",
+    "40-standards/swarmauri_measurement_knowledgegrowth",
+    "40-standards/swarmauri_measurement_knowledgegap",
+    "40-standards/swarmauri_measurement_reconciliationgap",
+    "40-standards/swarmauri_measurement_preservation",
+    "40-standards/swarmauri_measurement_regression",
+    "40-standards/swarmauri_measurement_improvement",
+    "40-standards/swarmauri_evaluator_convergence",
+    "40-standards/swarmauri_evaluator_discovery",
+    "40-standards/swarmauri_evaluator_preservation",
     "40-standards/swarmauri_measurement_mean",
     "40-standards/swarmauri_measurement_sum",
     "40-standards/swarmauri_measurement_minimum",
@@ -843,6 +856,19 @@ swarmauri_measurement_relativereduction = { workspace = true }
 swarmauri_measurement_speedup = { workspace = true }
 swarmauri_measurement_costperoutcome = { workspace = true }
 swarmauri_measurement_throughput = { workspace = true }
+swarmauri_knowledgearchive_capability = { workspace = true }
+swarmauri_knowledgearchive_pareto = { workspace = true }
+swarmauri_knowledgearchive_negative = { workspace = true }
+swarmauri_measurement_knowledgecompleteness = { workspace = true }
+swarmauri_measurement_knowledgegrowth = { workspace = true }
+swarmauri_measurement_knowledgegap = { workspace = true }
+swarmauri_measurement_reconciliationgap = { workspace = true }
+swarmauri_measurement_preservation = { workspace = true }
+swarmauri_measurement_regression = { workspace = true }
+swarmauri_measurement_improvement = { workspace = true }
+swarmauri_evaluator_convergence = { workspace = true }
+swarmauri_evaluator_discovery = { workspace = true }
+swarmauri_evaluator_preservation = { workspace = true }
 swarmauri_measurement_mean = { workspace = true }
 swarmauri_measurement_sum = { workspace = true }
 swarmauri_measurement_minimum = { workspace = true }

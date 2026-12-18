@@ -94,6 +94,7 @@ class ResourceTypes(Enum):
     LLM = "LLM"
     MESSAGE = "Message"
     DISTRIBUTION = "Distribution"
+    KNOWLEDGEARCHIVE = "KnowledgeArchive"
     MEASUREMENT = "Measurement"
     PARSER = "Parser"
     GUARDRAIL = "Guardrail"
