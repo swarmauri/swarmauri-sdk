@@ -116,6 +116,15 @@ members = [
     "40-standards/swarmauri_similarity_jensenshannon",
     "40-standards/swarmauri_measurement_distancetoideal",
     "40-standards/swarmauri_measurement_normalizeddeficiency",
+    "40-standards/swarmauri_measurement_confusionmatrix",
+    "40-standards/swarmauri_measurement_precision",
+    "40-standards/swarmauri_measurement_recall",
+    "40-standards/swarmauri_measurement_f1",
+    "40-standards/swarmauri_measurement_hitrateatk",
+    "40-standards/swarmauri_measurement_relativereduction",
+    "40-standards/swarmauri_measurement_speedup",
+    "40-standards/swarmauri_measurement_costperoutcome",
+    "40-standards/swarmauri_measurement_throughput",
     "40-standards/swarmauri_measurement_mean",
     "40-standards/swarmauri_measurement_sum",
     "40-standards/swarmauri_measurement_minimum",
@@ -825,6 +834,15 @@ swarmauri_similarity_simplematching = { workspace = true }
 swarmauri_similarity_jensenshannon = { workspace = true }
 swarmauri_measurement_distancetoideal = { workspace = true }
 swarmauri_measurement_normalizeddeficiency = { workspace = true }
+swarmauri_measurement_confusionmatrix = { workspace = true }
+swarmauri_measurement_precision = { workspace = true }
+swarmauri_measurement_recall = { workspace = true }
+swarmauri_measurement_f1 = { workspace = true }
+swarmauri_measurement_hitrateatk = { workspace = true }
+swarmauri_measurement_relativereduction = { workspace = true }
+swarmauri_measurement_speedup = { workspace = true }
+swarmauri_measurement_costperoutcome = { workspace = true }
+swarmauri_measurement_throughput = { workspace = true }
 swarmauri_measurement_mean = { workspace = true }
 swarmauri_measurement_sum = { workspace = true }
 swarmauri_measurement_minimum = { workspace = true }

@@ -606,6 +606,15 @@ class PluginCitizenshipRegistry:
         "swarmauri.similarities.JensenShannonSimilarity": "swarmauri_similarity_jensenshannon.JensenShannonSimilarity",
         "swarmauri.measurements.DistanceToIdealMeasurement": "swarmauri_measurement_distancetoideal.DistanceToIdealMeasurement",
         "swarmauri.measurements.NormalizedDeficiencyMeasurement": "swarmauri_measurement_normalizeddeficiency.NormalizedDeficiencyMeasurement",
+        "swarmauri.measurements.ConfusionMatrixMeasurement": "swarmauri_measurement_confusionmatrix.ConfusionMatrixMeasurement",
+        "swarmauri.measurements.PrecisionMeasurement": "swarmauri_measurement_precision.PrecisionMeasurement",
+        "swarmauri.measurements.RecallMeasurement": "swarmauri_measurement_recall.RecallMeasurement",
+        "swarmauri.measurements.F1Measurement": "swarmauri_measurement_f1.F1Measurement",
+        "swarmauri.measurements.HitRateAtKMeasurement": "swarmauri_measurement_hitrateatk.HitRateAtKMeasurement",
+        "swarmauri.measurements.RelativeReductionMeasurement": "swarmauri_measurement_relativereduction.RelativeReductionMeasurement",
+        "swarmauri.measurements.SpeedupMeasurement": "swarmauri_measurement_speedup.SpeedupMeasurement",
+        "swarmauri.measurements.CostPerOutcomeMeasurement": "swarmauri_measurement_costperoutcome.CostPerOutcomeMeasurement",
+        "swarmauri.measurements.ThroughputMeasurement": "swarmauri_measurement_throughput.ThroughputMeasurement",
         "swarmauri.measurements.MeanMeasurement": (
             "swarmauri_measurement_mean.MeanMeasurement"
         ),
