@@ -1,0 +1,81 @@
+[project]
+name = "swarmauri_crypto_cryptwalk"
+version = "0.11.0"
+description = "Translate AEAD packets, nonce, tag and associated data using Cryptwalk"
+readme = "README.md"
+requires-python = ">=3.11,<3.16"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name="Jacob Stewart",email="jacob@swarmauri.com"}]
+keywords = ["swarmauri", "credentials", "authentication", "vault"]
+classifiers = ["Development Status :: 1 - Planning", "Typing :: Typed", "Programming Language :: Python :: 3.11", "Programming Language :: Python :: 3.12", "Programming Language :: Python :: 3.13", "Programming Language :: Python :: 3.14", "Programming Language :: Python :: 3.15"]
+dependencies = ["swarmauri_core>=0.11.7,<0.12", "swarmauri_base>=0.11.6,<0.12"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["swarmauri_crypto_cryptwalk"]
+
+[dependency-groups]
+dev = ["readme-standards==0.1.6; python_version >= '3.11'", "pytest"]
+
+[project.entry-points."swarmauri.cryptos"]
+CryptwalkCrypto = "swarmauri_crypto_cryptwalk:CryptwalkCrypto"
+
+[tool.readme_standards]
+policy = "package-guide-v1"
+readme = "README.md"
+brand = "swarmauri"
+brand_catalog = "../../../tools/readme/brands.toml"
+repository = "https://github.com/swarmauri/swarmauri-sdk"
+ref = "master"
+package_path = "pkgs/40-standards/swarmauri_crypto_cryptwalk"
+layer = "standards"
+lifecycle = "active"
+license_file = "LICENSE"
+notice_file = "NOTICE"
+
+[tool.readme_standards.distributions.pypi]
+name = "swarmauri_crypto_cryptwalk"
+published = false
+
+[tool.readme_standards.examples.quick_start]
+source = "docs/readme/quick_start.py"
+test = "docs/readme/test_examples.py"
+language = "python"
+expected_exit_code = 0
+
+[tool.readme_standards.examples.usage]
+source = "docs/readme/usage.py"
+test = "docs/readme/test_examples.py"
+language = "python"
+expected_exit_code = 0
+
+[tool.readme_standards.statuses.readme]
+label = "CI gate"
+url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
+
+[tool.readme_standards.statuses.tests]
+label = "example source"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_cryptwalk/docs/readme/test_examples.py"
+
+[tool.readme_standards.statuses.certification]
+label = "not certified"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_cryptwalk/README.md#certification-status"
+
+[tool.readme_standards.statuses.governance]
+label = "repository policy"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLICY.md"
+
+[tool.readme_standards.statuses.evidence]
+label = "source and CI"
+url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
+
+[tool.uv.sources]
+swarmauri_base = { workspace = true }
+swarmauri_core = { workspace = true }
+
+[project.optional-dependencies]
+cryptwalk = ["cryptwalk-crypto==0.1.0a1; python_version >= '3.12'"]

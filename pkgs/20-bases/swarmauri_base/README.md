@@ -45,6 +45,8 @@ Use `swarmauri_base` when implementing a Swarmauri component that needs serializ
 
 ### Features
 
+CredentialProviderBase, CredentialBrokerBase, AuthenticatorBase and VaultBase store live clients in private attributes. Reinject a trusted client after loading configuration.
+
 - Use `guard=...` or `guardrails=[...]` on agents, models, tools and providers. GuardrailMixin runs checks on agent exec and batch methods, model prediction, batching and streaming, tool calls and provider prepare_connection. Live policies are excluded from serialization. Reattach them when loading resources.
 - Use `output_guardrails` to check results. Streaming checks accumulated text or individual structured chunks. Earlier chunks may already be visible. Pass trusted counts via `guardrail_metadata` to guarded agent and model calls.
 - Configure `ToolExecutionPolicy(guard=policy)` to check `tool.execute` after approval. A denial returns a denied result. Policy errors return a failed result. Both prevent invocation. The actual tool name overrides context metadata.
