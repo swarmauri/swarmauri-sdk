@@ -61,9 +61,15 @@ class InMemoryKeyProvider(KeyProviderBase):
             uses=tuple(spec.uses),
             export_policy=spec.export_policy,
             material=(
-                material if spec.export_policy != ExportPolicy.NONE else None
+                material
+                if spec.export_policy == ExportPolicy.SECRET_WHEN_ALLOWED
+                else None
             ),
-            tags={"label": spec.label or "", **(spec.tags or {})},
+            tags={
+                "label": spec.label or "",
+                **(spec.tags or {}),
+                "algorithm": spec.alg.value,
+            },
         )
         self._store.setdefault(kid, {})[version] = ref
         return ref
@@ -95,10 +101,16 @@ class InMemoryKeyProvider(KeyProviderBase):
             uses=tuple(spec.uses),
             export_policy=spec.export_policy,
             material=(
-                material if spec.export_policy != ExportPolicy.NONE else None
+                material
+                if spec.export_policy == ExportPolicy.SECRET_WHEN_ALLOWED
+                else None
             ),
             public=public,
-            tags={"label": spec.label or "", **(spec.tags or {})},
+            tags={
+                "label": spec.label or "",
+                **(spec.tags or {}),
+                "algorithm": spec.alg.value,
+            },
         )
         self._store.setdefault(kid, {})[version] = ref
         return ref
@@ -127,10 +139,12 @@ class InMemoryKeyProvider(KeyProviderBase):
             uses=base.uses,
             export_policy=base.export_policy,
             material=(
-                material if base.export_policy != ExportPolicy.NONE else None
+                material
+                if base.export_policy == ExportPolicy.SECRET_WHEN_ALLOWED
+                else None
             ),
             public=base.public,
-            tags=base.tags,
+            tags=dict(base.tags or {}),
             uri=base.uri,
         )
         bucket[version] = ref
