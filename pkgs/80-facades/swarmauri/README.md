@@ -45,6 +45,8 @@ Use `swarmauri` when you want the stable SDK namespace and plugin discovery beha
 
 ### Features
 
+Import the GSvault adapters through the credential_providers, credential_brokers and vaults namespaces. The authenticators namespace exposes TbaAuthenticator. Install the individual integration packages before importing their classes.
+
 - Stable `swarmauri.*` namespace imports for installed SDK components.
 - Registry-backed component discovery through first-class, second-class, and third-class citizenship mappings.
 - Entry-point scanning for installed plugins and community packages.

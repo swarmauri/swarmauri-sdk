@@ -56,6 +56,10 @@ class ComponentBase(
 class ResourceTypes(Enum):
     """Enumeration of built-in resource type names."""
 
+    CREDENTIAL_PROVIDER = "CredentialProvider"
+    CREDENTIAL_BROKER = "CredentialBroker"
+    AUTHENTICATOR = "Authenticator"
+    VAULT = "Vault"
     PERMISSION_POLICY = "PermissionPolicy"
     TASK_STORE = "TaskStore"
     TASK_MANAGER = "TaskManager"

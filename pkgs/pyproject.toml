@@ -41,6 +41,14 @@ package = false
 
 [tool.uv.workspace]
 members = [
+    "40-standards/swarmauri_toolkit_gsvault",
+    "40-standards/swarmauri_authenticator_tba",
+    "40-standards/swarmauri_vault_gsvault",
+    "40-standards/swarmauri_credentialbroker_gsvault",
+    "40-standards/swarmauri_credentialprovider_gsvault",
+    "40-standards/swarmauri_signing_cryptwalk",
+    "40-standards/swarmauri_crypto_cryptwalk",
+    "40-standards/swarmauri_keyprovider_cryptwalk",
     "997_deprecated_pending_migration/swarmauri_distance_cosine",
     "997_deprecated_pending_migration/swarmauri_embedding_tfidf",
     "997_deprecated_pending_migration/swarmauri_vectorstore_tfidf",
@@ -818,6 +826,14 @@ members = [
 ]
 
 [tool.uv.sources]
+swarmauri_toolkit_gsvault = { workspace = true }
+swarmauri_authenticator_tba = { workspace = true }
+swarmauri_vault_gsvault = { workspace = true }
+swarmauri_credentialbroker_gsvault = { workspace = true }
+swarmauri_credentialprovider_gsvault = { workspace = true }
+swarmauri_signing_cryptwalk = { workspace = true }
+swarmauri_crypto_cryptwalk = { workspace = true }
+swarmauri_keyprovider_cryptwalk = { workspace = true }
 # The 4.4.0 sdist bundles C incompatible with CPython 3.14+.
 # Build the same release from its .pyx sources with current Cython.
 gensim = { git = "https://github.com/piskvorky/gensim.git", rev = "ee2642b4fa26e689ba4595067504668bc7a89016", marker = "python_version >= '3.14'" }

@@ -45,6 +45,8 @@ Use `swarmauri_core` when you are designing or implementing a Swarmauri-compatib
 
 ### Features
 
+The credential_use module defines opaque references and request outcomes for credential_providers, credential_brokers, authenticators and vaults. Never put secret material into request fields.
+
 - IGuard separates advisory evaluation from admission. Agent, tool, model and provider contexts carry typed operation details.
 - IGuardrail evaluates a GuardrailContext and reports a GuardrailResult.
 - IPromptSampler defines single and batch selection from stored or per-call candidates.
