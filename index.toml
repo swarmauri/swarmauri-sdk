@@ -1849,6 +1849,188 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-distribution-bernoulli"
+path = "pkgs/40-standards/swarmauri_distribution_bernoulli"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "distribution"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-distribution-categorical"
+path = "pkgs/40-standards/swarmauri_distribution_categorical"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "distribution"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-distribution-empirical"
+path = "pkgs/40-standards/swarmauri_distribution_empirical"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "distribution"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-distribution-mixture"
+path = "pkgs/40-standards/swarmauri_distribution_mixture"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "distribution"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-measurement-shannonentropy"
+path = "pkgs/40-standards/swarmauri_measurement_shannonentropy"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "measurement"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-measurement-conditionalentropy"
+path = "pkgs/40-standards/swarmauri_measurement_conditionalentropy"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "measurement"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-measurement-informationgain"
+path = "pkgs/40-standards/swarmauri_measurement_informationgain"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "measurement"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-divergence-jensen-shannon"
+path = "pkgs/40-standards/swarmauri_divergence_jensen_shannon"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "divergence"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-metric-normalizedhamming"
+path = "pkgs/40-standards/swarmauri_metric_normalizedhamming"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "metric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-metric-jensenshannon"
+path = "pkgs/40-standards/swarmauri_metric_jensenshannon"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "metric"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-similarity-simplematching"
+path = "pkgs/40-standards/swarmauri_similarity_simplematching"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "similarity"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-similarity-jensenshannon"
+path = "pkgs/40-standards/swarmauri_similarity_jensenshannon"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "similarity"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-measurement-distancetoideal"
+path = "pkgs/40-standards/swarmauri_measurement_distancetoideal"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "measurement"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-measurement-normalizeddeficiency"
+path = "pkgs/40-standards/swarmauri_measurement_normalizeddeficiency"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "measurement"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-measurement-mean"
 path = "pkgs/40-standards/swarmauri_measurement_mean"
 layer = "40-standards"

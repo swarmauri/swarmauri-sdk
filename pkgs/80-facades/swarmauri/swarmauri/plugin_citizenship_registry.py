@@ -592,6 +592,20 @@ class PluginCitizenshipRegistry:
         "swarmauri.measurements.FirstImpressionMeasurement": (
             "swarmauri_measurement_firstimpression.FirstImpressionMeasurement"
         ),
+        "swarmauri.distributions.BernoulliDistribution": "swarmauri_distribution_bernoulli.BernoulliDistribution",
+        "swarmauri.distributions.CategoricalDistribution": "swarmauri_distribution_categorical.CategoricalDistribution",
+        "swarmauri.distributions.EmpiricalDistribution": "swarmauri_distribution_empirical.EmpiricalDistribution",
+        "swarmauri.distributions.MixtureDistribution": "swarmauri_distribution_mixture.MixtureDistribution",
+        "swarmauri.measurements.ShannonEntropyMeasurement": "swarmauri_measurement_shannonentropy.ShannonEntropyMeasurement",
+        "swarmauri.measurements.ConditionalEntropyMeasurement": "swarmauri_measurement_conditionalentropy.ConditionalEntropyMeasurement",
+        "swarmauri.measurements.InformationGainMeasurement": "swarmauri_measurement_informationgain.InformationGainMeasurement",
+        "swarmauri.divergences.JensenShannonDivergence": "swarmauri_divergence_jensen_shannon.JensenShannonDivergence",
+        "swarmauri.metrics.NormalizedHammingMetric": "swarmauri_metric_normalizedhamming.NormalizedHammingMetric",
+        "swarmauri.metrics.JensenShannonMetric": "swarmauri_metric_jensenshannon.JensenShannonMetric",
+        "swarmauri.similarities.SimpleMatchingSimilarity": "swarmauri_similarity_simplematching.SimpleMatchingSimilarity",
+        "swarmauri.similarities.JensenShannonSimilarity": "swarmauri_similarity_jensenshannon.JensenShannonSimilarity",
+        "swarmauri.measurements.DistanceToIdealMeasurement": "swarmauri_measurement_distancetoideal.DistanceToIdealMeasurement",
+        "swarmauri.measurements.NormalizedDeficiencyMeasurement": "swarmauri_measurement_normalizeddeficiency.NormalizedDeficiencyMeasurement",
         "swarmauri.measurements.MeanMeasurement": (
             "swarmauri_measurement_mean.MeanMeasurement"
         ),

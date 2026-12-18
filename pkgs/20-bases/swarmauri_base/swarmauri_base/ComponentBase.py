@@ -93,6 +93,7 @@ class ResourceTypes(Enum):
     VIDEO_LIP_SYNC = "VideoLipSync"
     LLM = "LLM"
     MESSAGE = "Message"
+    DISTRIBUTION = "Distribution"
     MEASUREMENT = "Measurement"
     PARSER = "Parser"
     GUARDRAIL = "Guardrail"

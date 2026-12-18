@@ -95,6 +95,7 @@ class InterfaceRegistry:
             "swarmauri_base.storage.StorageAdapterBase"
         ),
         "swarmauri.vlms": "swarmauri_base.vlms.VLMBase",
+        "swarmauri.distributions": "swarmauri_base.distributions.DistributionBase",
         "swarmauri.measurements": (
             "swarmauri_base.measurements.MeasurementBase"
         ),

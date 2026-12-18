@@ -102,6 +102,20 @@ members = [
     "40-standards/swarmauri_measurement_completeness",
     "40-standards/swarmauri_measurement_distinctiveness",
     "40-standards/swarmauri_measurement_firstimpression",
+    "40-standards/swarmauri_distribution_bernoulli",
+    "40-standards/swarmauri_distribution_categorical",
+    "40-standards/swarmauri_distribution_empirical",
+    "40-standards/swarmauri_distribution_mixture",
+    "40-standards/swarmauri_measurement_shannonentropy",
+    "40-standards/swarmauri_measurement_conditionalentropy",
+    "40-standards/swarmauri_measurement_informationgain",
+    "40-standards/swarmauri_divergence_jensen_shannon",
+    "40-standards/swarmauri_metric_normalizedhamming",
+    "40-standards/swarmauri_metric_jensenshannon",
+    "40-standards/swarmauri_similarity_simplematching",
+    "40-standards/swarmauri_similarity_jensenshannon",
+    "40-standards/swarmauri_measurement_distancetoideal",
+    "40-standards/swarmauri_measurement_normalizeddeficiency",
     "40-standards/swarmauri_measurement_mean",
     "40-standards/swarmauri_measurement_sum",
     "40-standards/swarmauri_measurement_minimum",
@@ -797,6 +811,20 @@ swarmauri_loggerhandler_timedrotatingfile = { workspace = true }
 swarmauri_measurement_completeness = { workspace = true }
 swarmauri_measurement_distinctiveness = { workspace = true }
 swarmauri_measurement_firstimpression = { workspace = true }
+swarmauri_distribution_bernoulli = { workspace = true }
+swarmauri_distribution_categorical = { workspace = true }
+swarmauri_distribution_empirical = { workspace = true }
+swarmauri_distribution_mixture = { workspace = true }
+swarmauri_measurement_shannonentropy = { workspace = true }
+swarmauri_measurement_conditionalentropy = { workspace = true }
+swarmauri_measurement_informationgain = { workspace = true }
+swarmauri_divergence_jensen_shannon = { workspace = true }
+swarmauri_metric_normalizedhamming = { workspace = true }
+swarmauri_metric_jensenshannon = { workspace = true }
+swarmauri_similarity_simplematching = { workspace = true }
+swarmauri_similarity_jensenshannon = { workspace = true }
+swarmauri_measurement_distancetoideal = { workspace = true }
+swarmauri_measurement_normalizeddeficiency = { workspace = true }
 swarmauri_measurement_mean = { workspace = true }
 swarmauri_measurement_sum = { workspace = true }
 swarmauri_measurement_minimum = { workspace = true }
