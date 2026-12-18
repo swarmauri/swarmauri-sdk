@@ -2814,6 +2814,71 @@ maturity = "community"
 workspace = true
 
 [[packages]]
+id = "swarmauri-experiment-paired"
+path = "pkgs/40-standards/swarmauri_experiment_paired"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "experiment"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-experiment-parallel"
+path = "pkgs/40-standards/swarmauri_experiment_parallel"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "experiment"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-experiment-replay"
+path = "pkgs/40-standards/swarmauri_experiment_replay"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "experiment"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-experiment-convergence"
+path = "pkgs/40-standards/swarmauri_experiment_convergence"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "experiment"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-benchmark-evolution"
+path = "pkgs/40-standards/swarmauri_benchmark_evolution"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "benchmark"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-measurement-mean"
 path = "pkgs/40-standards/swarmauri_measurement_mean"
 layer = "40-standards"

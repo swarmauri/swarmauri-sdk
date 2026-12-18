@@ -664,6 +664,11 @@ class PluginCitizenshipRegistry:
         "swarmauri.evaluators.CompositeEvaluator": "swarmauri_evaluator_composite.CompositeEvaluator",
         "swarmauri.models.SimulatedModel": "swarmauri_model_simulated.SimulatedModel",
         "swarmauri.models.ReplayModel": "swarmauri_model_replay.ReplayModel",
+        "swarmauri.experiments.PairedExperiment": "swarmauri_experiment_paired.PairedExperiment",
+        "swarmauri.experiments.ParallelExperiment": "swarmauri_experiment_parallel.ParallelExperiment",
+        "swarmauri.experiments.ReplayExperiment": "swarmauri_experiment_replay.ReplayExperiment",
+        "swarmauri.experiments.ConvergenceExperiment": "swarmauri_experiment_convergence.ConvergenceExperiment",
+        "swarmauri.benchmarks.EvolutionBenchmark": "swarmauri_benchmark_evolution.EvolutionBenchmark",
         "swarmauri.measurements.MeanMeasurement": (
             "swarmauri_measurement_mean.MeanMeasurement"
         ),

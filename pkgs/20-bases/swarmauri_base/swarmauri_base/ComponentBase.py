@@ -98,6 +98,8 @@ class ResourceTypes(Enum):
     OPTIMIZER = "Optimizer"
     SEARCHSTRATEGY = "SearchStrategy"
     EVOLUTIONSTRATEGY = "EvolutionStrategy"
+    EXPERIMENT = "Experiment"
+    BENCHMARK = "Benchmark"
     MEASUREMENT = "Measurement"
     PARSER = "Parser"
     GUARDRAIL = "Guardrail"

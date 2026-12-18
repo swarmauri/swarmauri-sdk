@@ -103,6 +103,8 @@ class InterfaceRegistry:
         "swarmauri.search_strategies": "swarmauri_base.search_strategies.SearchStrategyBase",
         "swarmauri.evolution_strategies": "swarmauri_base.evolution_strategies.EvolutionStrategyBase",
         "swarmauri.models": "swarmauri_base.models.ModelBase",
+        "swarmauri.experiments": "swarmauri_base.experiments.ExperimentBase",
+        "swarmauri.benchmarks": "swarmauri_base.benchmarks.BenchmarkBase",
         "swarmauri.measurements": (
             "swarmauri_base.measurements.MeasurementBase"
         ),

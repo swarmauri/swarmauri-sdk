@@ -175,6 +175,11 @@ members = [
     "40-standards/swarmauri_model_simulated",
     "40-standards/swarmauri_model_replay",
     "50-community/swarmauri_model_transformers",
+    "40-standards/swarmauri_experiment_paired",
+    "40-standards/swarmauri_experiment_parallel",
+    "40-standards/swarmauri_experiment_replay",
+    "40-standards/swarmauri_experiment_convergence",
+    "40-standards/swarmauri_benchmark_evolution",
     "40-standards/swarmauri_measurement_mean",
     "40-standards/swarmauri_measurement_sum",
     "40-standards/swarmauri_measurement_minimum",
@@ -945,6 +950,11 @@ swarmauri_toolkit_review = { workspace = true }
 swarmauri_model_simulated = { workspace = true }
 swarmauri_model_replay = { workspace = true }
 swarmauri_model_transformers = { workspace = true }
+swarmauri_experiment_paired = { workspace = true }
+swarmauri_experiment_parallel = { workspace = true }
+swarmauri_experiment_replay = { workspace = true }
+swarmauri_experiment_convergence = { workspace = true }
+swarmauri_benchmark_evolution = { workspace = true }
 swarmauri_measurement_mean = { workspace = true }
 swarmauri_measurement_sum = { workspace = true }
 swarmauri_measurement_minimum = { workspace = true }
