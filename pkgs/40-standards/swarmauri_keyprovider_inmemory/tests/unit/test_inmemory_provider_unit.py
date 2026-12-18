@@ -220,3 +220,28 @@ async def test_random_bytes_and_hkdf() -> None:
 @pytest.mark.unit
 def test_type() -> None:
     assert InMemoryKeyProvider().type == "InMemoryKeyProvider"
+
+
+@pytest.mark.unit
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "policy", [ExportPolicy.NONE, ExportPolicy.PUBLIC_ONLY]
+)
+async def test_restricted_key_references(policy: ExportPolicy) -> None:
+    provider = InMemoryKeyProvider()
+    spec = KeySpec(
+        klass=KeyClass.symmetric,
+        alg=KeyAlg.CHACHA20_POLY1305,
+        uses=(KeyUse.ENCRYPT,),
+        export_policy=policy,
+        tags={"algorithm": "AES256_GCM"},
+    )
+    for ref in (
+        await provider.create_key(spec),
+        await provider.import_key(spec, bytes(32)),
+    ):
+        assert ref.material is None
+        assert ref.tags["algorithm"] == "CHACHA20_POLY1305"
+        rotated = await provider.rotate_key(ref.kid)
+        assert rotated.material is None
+        assert rotated.tags["algorithm"] == "CHACHA20_POLY1305"

@@ -20,6 +20,7 @@ class KeyAlg(str, Enum):
     """Supported key algorithms."""
 
     AES256_GCM = "AES256_GCM"
+    CHACHA20_POLY1305 = "CHACHA20_POLY1305"
     ED25519 = "ED25519"
     MLKEM512 = "ML-KEM-512"
     MLKEM768 = "ML-KEM-768"
