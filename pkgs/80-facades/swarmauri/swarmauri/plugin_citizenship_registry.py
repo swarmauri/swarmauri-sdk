@@ -75,6 +75,7 @@ class PluginCitizenshipRegistry:
         "swarmauri.agents.ExecutionAgent": (
             "swarmauri_agent_execution.ExecutionAgent"
         ),
+        "swarmauri.agents.MissingnessAgent": "swarmauri_agent_missingness.MissingnessAgent",
         "swarmauri.agents.SupervisorAgent": (
             "swarmauri_agent_supervisor.SupervisorAgent"
         ),

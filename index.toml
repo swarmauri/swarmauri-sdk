@@ -2720,6 +2720,19 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-agent-missingness"
+path = "pkgs/40-standards/swarmauri_agent_missingness"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 2
+order_reason = "delegates to the missingness evaluator"
+[packages.metadata.swarmauri]
+family = "agent"
+role = "orchestrator"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-evaluator-missingness"
 path = "pkgs/40-standards/swarmauri_evaluator_missingness"
 layer = "40-standards"
