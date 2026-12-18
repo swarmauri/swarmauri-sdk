@@ -50,6 +50,57 @@ class PluginCitizenshipRegistry:
 
     # Class variables for registries
     FIRST_CLASS_REGISTRY: dict[str, str] = {
+        "swarmauri.authenticators.TbaAuthenticator": (
+            "swarmauri_authenticator_tba.TbaAuthenticator"
+        ),
+        "swarmauri.credential_brokers.GSvaultCredentialBroker": (
+            "swarmauri_credentialbroker_gsvault.GSvaultCredentialBroker"
+        ),
+        "swarmauri.credential_providers.GSvaultCredentialProvider": (
+            "swarmauri_credentialprovider_gsvault.GSvaultCredentialProvider"
+        ),
+        "swarmauri.cryptos.CryptwalkCrypto": (
+            "swarmauri_crypto_cryptwalk.CryptwalkCrypto"
+        ),
+        "swarmauri.key_providers.CryptwalkKeyProvider": (
+            "swarmauri_keyprovider_cryptwalk.CryptwalkKeyProvider"
+        ),
+        "swarmauri.signings.CryptwalkSigning": (
+            "swarmauri_signing_cryptwalk.CryptwalkSigning"
+        ),
+        "swarmauri.vaults.GSvaultVault": (
+            "swarmauri_vault_gsvault.GSvaultVault"
+        ),
+        "swarmauri.toolkits.GSvaultToolkit": (
+            "swarmauri_toolkit_gsvault.GSvaultToolkit"
+        ),
+        "swarmauri.tools.VaultLoginTool": (
+            "swarmauri_toolkit_gsvault.tools.VaultLoginTool"
+        ),
+        "swarmauri.tools.VaultLogoutTool": (
+            "swarmauri_toolkit_gsvault.tools.VaultLogoutTool"
+        ),
+        "swarmauri.tools.VaultAuthenticateTool": (
+            "swarmauri_toolkit_gsvault.tools.VaultAuthenticateTool"
+        ),
+        "swarmauri.tools.VaultBrowserLoginTool": (
+            "swarmauri_toolkit_gsvault.tools.VaultBrowserLoginTool"
+        ),
+        "swarmauri.tools.VaultSSHTool": (
+            "swarmauri_toolkit_gsvault.tools.VaultSSHTool"
+        ),
+        "swarmauri.tools.VaultSignTool": (
+            "swarmauri_toolkit_gsvault.tools.VaultSignTool"
+        ),
+        "swarmauri.tools.VaultAuthorizedRequestTool": (
+            "swarmauri_toolkit_gsvault.tools.VaultAuthorizedRequestTool"
+        ),
+        "swarmauri.tools.VaultSessionTool": (
+            "swarmauri_toolkit_gsvault.tools.VaultSessionTool"
+        ),
+        "swarmauri.tools.VaultStatusTool": (
+            "swarmauri_toolkit_gsvault.tools.VaultStatusTool"
+        ),
         "swarmauri.agents.WimseResearchAgent": (
             "swarmauri_agent_wimse.WimseResearchAgent"
         ),

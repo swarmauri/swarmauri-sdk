@@ -9207,3 +9207,99 @@ family = "semimetric"
 role = "atomic-concrete"
 maturity = "standard"
 workspace = true
+
+[[packages]]
+id = "swarmauri-keyprovider-cryptwalk"
+path = "pkgs/40-standards/swarmauri_keyprovider_cryptwalk"
+layer = "40-standards"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "key_providers"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-crypto-cryptwalk"
+path = "pkgs/40-standards/swarmauri_crypto_cryptwalk"
+layer = "40-standards"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "cryptos"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-signing-cryptwalk"
+path = "pkgs/40-standards/swarmauri_signing_cryptwalk"
+layer = "40-standards"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "signings"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-credentialprovider-gsvault"
+path = "pkgs/40-standards/swarmauri_credentialprovider_gsvault"
+layer = "40-standards"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "credential_providers"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-credentialbroker-gsvault"
+path = "pkgs/40-standards/swarmauri_credentialbroker_gsvault"
+layer = "40-standards"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "credential_brokers"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-vault-gsvault"
+path = "pkgs/40-standards/swarmauri_vault_gsvault"
+layer = "40-standards"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "vaults"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-authenticator-tba"
+path = "pkgs/40-standards/swarmauri_authenticator_tba"
+layer = "40-standards"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "authenticators"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-toolkit-gsvault"
+path = "pkgs/40-standards/swarmauri_toolkit_gsvault"
+layer = "40-standards"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "toolkits"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
