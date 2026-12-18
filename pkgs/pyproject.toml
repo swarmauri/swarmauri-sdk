@@ -39,6 +39,14 @@ dev = [
 [tool.uv]
 package = false
 
+# Resolve the pinned Gensim source without cloning it for unrelated packages.
+# Keep these runtime requirements in sync with the revision in tool.uv.sources.
+[[tool.uv.dependency-metadata]]
+name = "gensim"
+version = "4.4.0"
+requires-python = ">=3.9"
+requires-dist = ["numpy>=1.18.5", "scipy>=1.7.0", "smart_open>=1.8.1"]
+
 [tool.uv.workspace]
 members = [
     "40-standards/swarmauri_toolkit_gsvault",
