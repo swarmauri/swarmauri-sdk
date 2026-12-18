@@ -1,16 +1,19 @@
-# Offline evaluation checks
+# Portable development benchmarks
 
-Use the workspace editions of swarmauri_core and swarmauri_base and the
-[portable providers](../../docs/portable-evaluation.md). From the checkout,
-install the benchmark dependencies in a dedicated Python 3.13 environment
-with a current uv. In PowerShell run the following from the repository root.
+Install the two experimental benchmark distributions with their SDK
+dependencies, then run their package suites from the checkout.
 
 ```powershell
-Push-Location pkgs
-uv sync --package swarmauri_toolkit_review --extra mcp --package swarmauri_evolutionstrategy_costaware --package swarmauri_measurement_confusionmatrix --package swarmauri_measurement_precision --package swarmauri_measurement_recall --package swarmauri_measurement_hitrateatk --package swarmauri_measurement_relativereduction
-Pop-Location
-pkgs/.venv/Scripts/python.exe -m pytest tools/review_bench -q
+python -m pytest --import-mode=importlib pkgs/70-experimental/swarmauri_benchmark_pythonbindings/tests pkgs/70-experimental/swarmauri_benchmark_repositorydevelopment/tests
 ```
+
+The former tools/review_bench scripts split into reusable operations.
+The Python bindings package owns the 14 fixed examples and branch replay.
+The repository development package owns paired scoring and isolated execution.
+The Transformers model owns local decoding. Experiments own execution order
+and verified selection. Prior campaign launchers and private task logs are
+excluded from distributions. Historical reports describe retired fixtures,
+not fresh holdouts. See PR #6478 for the original campaign scripts.
 
 ## What runs
 
@@ -59,6 +62,6 @@ numbers measure in-memory comparison only. The exhaustive test in the
 composite evaluator package checks the distances without a timing threshold.
 
 To check the 51 installed providers, install the staging facade and run
-`python tools/review_bench/audit_providers.py` from the checkout. The script
+`python tools/verification/audit_evaluation_providers.py` from the checkout. The script
 reads the provider list from the guide and checks workspace membership,
 entry points, interface classes and facade routes.

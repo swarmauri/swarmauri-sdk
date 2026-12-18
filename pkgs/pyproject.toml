@@ -180,6 +180,8 @@ members = [
     "40-standards/swarmauri_experiment_replay",
     "40-standards/swarmauri_experiment_convergence",
     "40-standards/swarmauri_benchmark_evolution",
+    "70-experimental/swarmauri_benchmark_pythonbindings",
+    "70-experimental/swarmauri_benchmark_repositorydevelopment",
     "40-standards/swarmauri_measurement_mean",
     "40-standards/swarmauri_measurement_sum",
     "40-standards/swarmauri_measurement_minimum",
@@ -955,6 +957,8 @@ swarmauri_experiment_parallel = { workspace = true }
 swarmauri_experiment_replay = { workspace = true }
 swarmauri_experiment_convergence = { workspace = true }
 swarmauri_benchmark_evolution = { workspace = true }
+swarmauri_benchmark_pythonbindings = { workspace = true }
+swarmauri_benchmark_repositorydevelopment = { workspace = true }
 swarmauri_measurement_mean = { workspace = true }
 swarmauri_measurement_sum = { workspace = true }
 swarmauri_measurement_minimum = { workspace = true }

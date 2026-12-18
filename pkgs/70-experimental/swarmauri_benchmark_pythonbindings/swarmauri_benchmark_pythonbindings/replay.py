@@ -2,17 +2,17 @@
 
 import json
 from pathlib import Path
-import pytest
+
 from swarmauri_evolutionstrategy_costaware import CostAwareEvolutionStrategy
 from swarmauri_evolutionstrategy_deterministicfirst import (
     DeterministicFirstEvolutionStrategy,
 )
 
 
-@pytest.mark.unit
-def test_branch_selections():
+def replay():
+    scores = {}
     data = json.loads(
-        (Path(__file__).parent / "results" / "branch-replay.json").read_text()
+        (Path(__file__).parent / "branch-replay.json").read_text()
     )
 
     def evaluate(edit):
@@ -20,7 +20,7 @@ def test_branch_selections():
         return {k: k not in failed for k in data["checks"]}
 
     domain = data["order"]
-    assert len(set(domain)) == 150
+
     parent = data["parent"]
     args = parent, evaluate(parent), evaluate
 
@@ -43,18 +43,24 @@ def test_branch_selections():
             propose=model,
             neighbors=neighbors,
         )
-        assert [
+        scores[name] = [
             result["selected"],
             len(result["attempts"]),
             sum(result["checks"].values()),
-        ] == data["expected"][name]
+        ]
 
     routed = CostAwareEvolutionStrategy().evolve(
         *args,
         candidates=domain,
         limit=len(domain),
         **data["costs"],
-        propose=lambda *_: pytest.fail("Unexpected inference"),
+        propose=lambda *_: (_ for _ in ()).throw(
+            RuntimeError("Unexpected inference")
+        ),
     )
-    assert len(routed["attempts"]) == 102
-    assert all(routed["checks"].values())
+    scores["routed"] = [
+        routed["selected"],
+        len(routed["attempts"]),
+        sum(routed["checks"].values()),
+    ]
+    return scores

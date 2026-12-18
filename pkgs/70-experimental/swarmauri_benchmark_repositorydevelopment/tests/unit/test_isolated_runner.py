@@ -7,7 +7,7 @@ import subprocess
 import sys
 from threading import Barrier
 import pytest
-import isolated_runner as ir
+from swarmauri_benchmark_repositorydevelopment import isolated_runner as ir
 
 
 def task():
@@ -66,7 +66,7 @@ def test_skip_multiple_oversize_items_and_preserve_literal_evidence():
 
 @pytest.mark.unit
 def test_qwen_counts_frame_before_generation():
-    from bounded_llama import QwenCoder
+    from swarmauri_model_transformers.bounded_llama import QwenCoder
     from types import SimpleNamespace
 
     class Tokenizer:
@@ -216,7 +216,7 @@ def test_recorded_inference_boundary():
 
 @pytest.mark.unit
 def test_adapter_rejects_before_tensor_creation():
-    from bounded_llama import BoundedLlama
+    from swarmauri_model_transformers.bounded_llama import BoundedLlama
 
     engine = object.__new__(BoundedLlama)
     for n, m in [(601, 1), (0, 400), (600, 401), (1, True), (1, 0)]:

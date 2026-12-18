@@ -52,7 +52,7 @@ proving that a combined implementation works. Check the combined revision
 with Wave.accept before advancing.
 
 The benchmark scorer and archived strategy replay are documented in
-[the benchmark guide](../tools/review_bench/README.md).
+[the benchmark guide](benchmarks/README.md).
 
 ## Mathematical foundations
 

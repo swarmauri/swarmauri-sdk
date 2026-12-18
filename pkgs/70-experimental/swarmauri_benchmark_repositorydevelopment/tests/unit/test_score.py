@@ -3,7 +3,7 @@ import pytest
 
 @pytest.mark.unit
 def test_pairing_and_timeouts():
-    from score import paired
+    from swarmauri_benchmark_repositorydevelopment.score import paired
 
     with pytest.raises(ValueError):
         paired([])
@@ -34,7 +34,7 @@ def test_pairing_and_timeouts():
 
 @pytest.mark.unit
 def test_unknown_is_a_miss_and_duplicates_are_counted():
-    from score import detection
+    from swarmauri_benchmark_repositorydevelopment.score import detection
 
     outcome = detection(
         [

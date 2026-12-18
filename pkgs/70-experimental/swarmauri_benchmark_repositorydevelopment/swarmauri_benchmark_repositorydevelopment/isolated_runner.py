@@ -266,8 +266,14 @@ def main():
         raise Denied("Launch with -I -S")
     if len(sys.argv) == 4 and sys.argv[1] == "--local":
         # Only the sibling adapter, never a module selected by the task.
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
-        from bounded_llama import load_engine
+        from runpy import run_path
+
+        backend = (
+            Path(__file__).resolve().parents[1]
+            / "swarmauri_model_transformers"
+            / "bounded_llama.py"
+        )
+        load_engine = run_path(str(backend))["load_engine"]
 
         raw = sys.stdin.buffer.read(2_000_001)
         if len(raw) > 2_000_000:
