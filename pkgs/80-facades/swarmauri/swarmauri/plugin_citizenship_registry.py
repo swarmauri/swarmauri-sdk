@@ -1054,6 +1054,8 @@ class PluginCitizenshipRegistry:
     }
     _KNOWN_GROUPS_CACHE: set[str] | None = None
     SECOND_CLASS_REGISTRY: dict[str, str] = {
+        "swarmauri.benchmarks.RepositoryDevelopmentBenchmark": "swarmauri_benchmark_repositorydevelopment.RepositoryDevelopmentBenchmark",
+        "swarmauri.benchmarks.PythonBindingsBenchmark": "swarmauri_benchmark_pythonbindings.PythonBindingsBenchmark",
         "swarmauri.models.TransformersModel": "swarmauri_model_transformers.TransformersModel",
         "swarmauri.crypto.RustCrypto": "swarmauri_crypto_rust.RustCrypto",
         "swarmauri.cryptos.OpenSslCrypto": (
@@ -1384,7 +1386,7 @@ class PluginCitizenshipRegistry:
     THIRD_CLASS_REGISTRY: dict[str, str] = {
         "swarmauri.plugins.ReviewBenchPlugin": "swarmauri_plugin_review_bench.ReviewBenchPlugin",
         "swarmauri.plugins.RepoReviewPlugin": "swarmauri_plugin_repo_review.RepoReviewPlugin",
-        "swarmauri.toolkits.ReviewToolkit": "swarmauri_toolkit_review.ReviewToolkit"
+        "swarmauri.toolkits.ReviewToolkit": "swarmauri_toolkit_review.ReviewToolkit",
     }
 
     @classmethod

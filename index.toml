@@ -1891,8 +1891,8 @@ workspace = true
 id = "swarmauri-distribution-mixture"
 path = "pkgs/40-standards/swarmauri_distribution_mixture"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "depends on lower-order providers in this layer"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "distribution"
@@ -1969,8 +1969,8 @@ workspace = true
 id = "swarmauri-metric-jensenshannon"
 path = "pkgs/40-standards/swarmauri_metric_jensenshannon"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "depends on lower-order providers in this layer"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "metric"
@@ -1995,8 +1995,8 @@ workspace = true
 id = "swarmauri-similarity-jensenshannon"
 path = "pkgs/40-standards/swarmauri_similarity_jensenshannon"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "depends on lower-order providers in this layer"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "similarity"
@@ -2346,8 +2346,8 @@ workspace = true
 id = "swarmauri-optimizer-reconciliation"
 path = "pkgs/40-standards/swarmauri_optimizer_reconciliation"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "depends on lower-order providers in this layer"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "optimizer"
@@ -2437,8 +2437,8 @@ workspace = true
 id = "swarmauri-searchstrategy-negativeknowledge"
 path = "pkgs/40-standards/swarmauri_searchstrategy_negativeknowledge"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "depends on lower-order providers in this layer"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "searchstrategy"
@@ -2463,8 +2463,8 @@ workspace = true
 id = "swarmauri-evolutionstrategy-monotonic"
 path = "pkgs/40-standards/swarmauri_evolutionstrategy_monotonic"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "depends on lower-order providers in this layer"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "evolutionstrategy"
@@ -2476,8 +2476,8 @@ workspace = true
 id = "swarmauri-evolutionstrategy-deterministicfirst"
 path = "pkgs/40-standards/swarmauri_evolutionstrategy_deterministicfirst"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "depends on lower-order providers in this layer"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "evolutionstrategy"
@@ -2489,8 +2489,8 @@ workspace = true
 id = "swarmauri-evolutionstrategy-costaware"
 path = "pkgs/40-standards/swarmauri_evolutionstrategy_costaware"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "depends on lower-order providers in this layer"
+order = 2
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "evolutionstrategy"
@@ -2502,8 +2502,8 @@ workspace = true
 id = "swarmauri-evolutionstrategy-convergencefirst"
 path = "pkgs/40-standards/swarmauri_evolutionstrategy_convergencefirst"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "depends on lower-order providers in this layer"
+order = 2
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "evolutionstrategy"
@@ -2619,8 +2619,8 @@ workspace = true
 id = "swarmauri-evaluator-correctness"
 path = "pkgs/40-standards/swarmauri_evaluator_correctness"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "depends on lower-order providers in this layer"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "evaluator"
@@ -2632,8 +2632,8 @@ workspace = true
 id = "swarmauri-evaluator-consistency"
 path = "pkgs/40-standards/swarmauri_evaluator_consistency"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "depends on lower-order providers in this layer"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "evaluator"
@@ -2645,8 +2645,8 @@ workspace = true
 id = "swarmauri-evaluator-conformance"
 path = "pkgs/40-standards/swarmauri_evaluator_conformance"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "depends on lower-order providers in this layer"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "evaluator"
@@ -2658,8 +2658,8 @@ workspace = true
 id = "swarmauri-evaluator-coverage"
 path = "pkgs/40-standards/swarmauri_evaluator_coverage"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "depends on lower-order providers in this layer"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "evaluator"
@@ -2671,8 +2671,8 @@ workspace = true
 id = "swarmauri-evaluator-freshness"
 path = "pkgs/40-standards/swarmauri_evaluator_freshness"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "depends on lower-order providers in this layer"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "evaluator"
@@ -2684,8 +2684,8 @@ workspace = true
 id = "swarmauri-evaluator-redundancy"
 path = "pkgs/40-standards/swarmauri_evaluator_redundancy"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "depends on lower-order providers in this layer"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "evaluator"
@@ -2697,8 +2697,8 @@ workspace = true
 id = "swarmauri-evaluator-drift"
 path = "pkgs/40-standards/swarmauri_evaluator_drift"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "depends on lower-order providers in this layer"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "evaluator"
@@ -2710,8 +2710,8 @@ workspace = true
 id = "swarmauri-evaluator-verifiability"
 path = "pkgs/40-standards/swarmauri_evaluator_verifiability"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "depends on lower-order providers in this layer"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "evaluator"
@@ -2723,8 +2723,8 @@ workspace = true
 id = "swarmauri-evaluator-missingness"
 path = "pkgs/40-standards/swarmauri_evaluator_missingness"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "depends on lower-order providers in this layer"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "evaluator"
@@ -2749,8 +2749,8 @@ workspace = true
 id = "swarmauri-evaluator-composite"
 path = "pkgs/40-standards/swarmauri_evaluator_composite"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "depends on lower-order providers in this layer"
+order = 2
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "evaluator"
@@ -2760,13 +2760,11 @@ workspace = true
 
 [[packages]]
 id = "swarmauri-toolkit-review"
-name = "swarmauri_toolkit_review"
 path = "pkgs/60-plugins/swarmauri_toolkit_review"
 ecosystem = "pypi"
 layer = "60-plugins"
 order = 3
 order_reason = "orchestrator signal from metadata for swarmauri_toolkit_review"
-dependencies = ["swarmauri-base", "swarmauri-core", "swarmauri-evaluator-composite", "swarmauri-evaluator-missingness", "swarmauri-evaluator-package-readiness", "swarmauri-evaluatorpool-default"]
 [packages.metadata.swarmauri]
 family = "toolkit"
 role = "plugin-orchestrator"
@@ -2869,8 +2867,8 @@ workspace = true
 id = "swarmauri-benchmark-evolution"
 path = "pkgs/40-standards/swarmauri_benchmark_evolution"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "depends on lower-order providers in this layer"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "benchmark"
@@ -2880,41 +2878,41 @@ workspace = true
 
 [[packages]]
 id = "swarmauri-benchmark-pythonbindings"
-path = "pkgs/70-experimental/swarmauri_benchmark_pythonbindings"
-layer = "70-experimental"
+path = "pkgs/50-community/swarmauri_benchmark_pythonbindings"
+layer = "50-community"
 order_reason = "single-capability package by default"
 order = 0
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "benchmark"
 role = "atomic-concrete"
-maturity = "experimental"
+maturity = "community"
 workspace = true
 
 [[packages]]
 id = "swarmauri-benchmark-repositorydevelopment"
-path = "pkgs/70-experimental/swarmauri_benchmark_repositorydevelopment"
-layer = "70-experimental"
-order_reason = "single-capability package by default"
-order = 0
+path = "pkgs/50-community/swarmauri_benchmark_repositorydevelopment"
+layer = "50-community"
+order_reason = "depends on lower-order providers in this layer"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "benchmark"
 role = "atomic-concrete"
-maturity = "experimental"
+maturity = "community"
 workspace = true
 
 [[packages]]
 id = "swarmauri-plugin-repo-review"
 path = "pkgs/60-plugins/swarmauri_plugin_repo_review"
 layer = "60-plugins"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "depends on lower-order providers in this layer"
+order = 4
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "plugin"
-role = "atomic-concrete"
-maturity = "plugins"
+role = "plugin-orchestrator"
+maturity = "plugin"
 workspace = true
 
 [[packages]]
@@ -2926,8 +2924,8 @@ order = 0
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "plugin"
-role = "atomic-concrete"
-maturity = "plugins"
+role = "plugin-orchestrator"
+maturity = "plugin"
 workspace = true
 
 [[packages]]
