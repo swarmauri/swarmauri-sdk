@@ -5,6 +5,7 @@ from collections import defaultdict
 import csv
 import json
 import tomllib
+from index_toml_contracts.layout import resolve
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -118,7 +119,7 @@ def test_distance_retirement_and_canonical_discovery():
             if row["Wave"] == "5"
         }
     assert len(targets) == 12
-    index = tomllib.loads((ROOT / "index.toml").read_text(encoding="utf8"))
+    index = resolve(tomllib.loads((ROOT / "index.toml").read_text(encoding="utf8")), ROOT)
     by_id = {entry["id"]: entry for entry in index["packages"]}
     assert {key for key in by_id if key.startswith("swarmauri-distance-")} == set(
         targets
