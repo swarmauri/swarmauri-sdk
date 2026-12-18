@@ -100,9 +100,11 @@ poetry add mto
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/mto/docs/readme/quick_start.py).
 
 ```python
+from importlib.metadata import version
+
 import mto
 
-assert mto.__version__ == "0.1.0"
+assert mto.__version__ == version("mto")
 assert mto.PLANNING_STAGE is True
 ```
 <!-- readme-standards:end example.quick-start -->
@@ -121,9 +123,11 @@ The example demonstrates the documented `mto` source boundary or workflow. Compl
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/mto/docs/readme/usage.py).
 
 ```python
+from importlib.metadata import version
+
 import mto
 
-assert mto.__version__ == "0.1.0"
+assert mto.__version__ == version("mto")
 assert mto.PLANNING_STAGE is True
 ```
 <!-- readme-standards:end example.usage -->

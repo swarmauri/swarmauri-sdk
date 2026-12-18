@@ -1,4 +1,4 @@
-__version__ = "0.11.1"
+__version__ = "0.11.7"
 __long_desc__ = """
 # Swarmauri Core
 

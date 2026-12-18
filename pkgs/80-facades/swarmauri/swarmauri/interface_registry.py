@@ -141,6 +141,8 @@ class InterfaceRegistry:
         "swarmauri.cipher_suites": (
             "swarmauri_base.cipher_suites.CipherSuiteBase"
         ),
+        "swarmauri.pop_signers": "swarmauri_base.pop.PopSigningBase",
+        "swarmauri.pop_verifiers": "swarmauri_base.pop.PopVerifierBase",
         "swarmauri.signings": "swarmauri_base.signing.SigningBase",
         "swarmauri.key_providers": (
             "swarmauri_base.key_providers.KeyProviderBase"
