@@ -918,6 +918,12 @@ class PluginCitizenshipRegistry:
         "swarmauri.evaluators.CandidateEvaluator": (
             "swarmauri_evaluator_candidate.CandidateEvaluator"
         ),
+        "swarmauri.experiments.ControlledExperiment": (
+            "swarmauri_experiment_controlled.ControlledExperiment"
+        ),
+        "swarmauri.experiments.HoldoutExperiment": (
+            "swarmauri_experiment_holdout.HoldoutExperiment"
+        ),
         "swarmauri.measurements.MeanMeasurement": (
             "swarmauri_measurement_mean.MeanMeasurement"
         ),

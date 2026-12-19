@@ -214,6 +214,8 @@ members = [
     "40-standards/swarmauri_model_vocabulary",
     "40-standards/swarmauri_evaluator_repository",
     "40-standards/swarmauri_evaluator_candidate",
+    "40-standards/swarmauri_experiment_controlled",
+    "40-standards/swarmauri_experiment_holdout",
     "40-standards/swarmauri_measurement_mean",
     "40-standards/swarmauri_measurement_sum",
     "40-standards/swarmauri_measurement_minimum",
@@ -1015,6 +1017,8 @@ swarmauri_measurement_probabilityoverlap = { workspace = true }
 swarmauri_model_vocabulary = { workspace = true }
 swarmauri_evaluator_repository = { workspace = true }
 swarmauri_evaluator_candidate = { workspace = true }
+swarmauri_experiment_controlled = { workspace = true }
+swarmauri_experiment_holdout = { workspace = true }
 swarmauri_measurement_mean = { workspace = true }
 swarmauri_measurement_sum = { workspace = true }
 swarmauri_measurement_minimum = { workspace = true }
