@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_similarity_hellingeraffinity"
-version = "0.1.0"
+version = "0.1.1"
 description = "Hellinger Affinity Similarity measure for probability distributions."
 readme = "README.md"
 license = "Apache-2.0"

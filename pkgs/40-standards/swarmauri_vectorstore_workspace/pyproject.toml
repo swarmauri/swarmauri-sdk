@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_vectorstore_workspace"
-version = "0.1.0"
+version = "0.1.1"
 description = "Workspace file revisions and source-aware vector retrieval."
 readme = "README.md"
 license = "Apache-2.0"

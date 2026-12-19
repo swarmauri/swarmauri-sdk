@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_pseudometric_lp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Lp-style pseudometric without point separation."
 readme = "README.md"
 license = "Apache-2.0"
