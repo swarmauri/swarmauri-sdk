@@ -216,6 +216,8 @@ members = [
     "40-standards/swarmauri_evaluator_candidate",
     "40-standards/swarmauri_experiment_controlled",
     "40-standards/swarmauri_experiment_holdout",
+    "40-standards/swarmauri_policy_tokenbudget",
+    "40-standards/swarmauri_policy_negativeknowledge",
     "40-standards/swarmauri_measurement_mean",
     "40-standards/swarmauri_measurement_sum",
     "40-standards/swarmauri_measurement_minimum",
@@ -1019,6 +1021,8 @@ swarmauri_evaluator_repository = { workspace = true }
 swarmauri_evaluator_candidate = { workspace = true }
 swarmauri_experiment_controlled = { workspace = true }
 swarmauri_experiment_holdout = { workspace = true }
+swarmauri_policy_tokenbudget = { workspace = true }
+swarmauri_policy_negativeknowledge = { workspace = true }
 swarmauri_measurement_mean = { workspace = true }
 swarmauri_measurement_sum = { workspace = true }
 swarmauri_measurement_minimum = { workspace = true }

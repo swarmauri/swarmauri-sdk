@@ -924,6 +924,12 @@ class PluginCitizenshipRegistry:
         "swarmauri.experiments.HoldoutExperiment": (
             "swarmauri_experiment_holdout.HoldoutExperiment"
         ),
+        "swarmauri.guardrails.TokenBudgetPolicy": (
+            "swarmauri_policy_tokenbudget.TokenBudgetPolicy"
+        ),
+        "swarmauri.guardrails.NegativeKnowledgePolicy": (
+            "swarmauri_policy_negativeknowledge.NegativeKnowledgePolicy"
+        ),
         "swarmauri.measurements.MeanMeasurement": (
             "swarmauri_measurement_mean.MeanMeasurement"
         ),
