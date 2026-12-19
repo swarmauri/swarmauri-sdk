@@ -1,0 +1,76 @@
+{
+  "kind": "local boundary verification",
+  "external_calls": 0,
+  "runtime": {
+    "torch": "2.9.1",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.8.0"
+  },
+  "sessions": [
+    {
+      "slot": 1,
+      "mode": "boundary",
+      "role": "interpret",
+      "fingerprint": "3a9636da66613c98439fa65a48383a8c19e843d1d2a5995cad7ab5096f96a9e7",
+      "reserved_input": 600,
+      "reserved_output": 400,
+      "status": "done",
+      "consumed_input": 600,
+      "consumed_output": 400
+    },
+    {
+      "slot": 2,
+      "mode": "boundary",
+      "role": "candidate_a",
+      "fingerprint": "cdf08be34ca27491a26e5b06c353e12fff5249d2e0d5943ef65cc5ac67730b9d",
+      "reserved_input": 600,
+      "reserved_output": 400,
+      "status": "done",
+      "consumed_input": 600,
+      "consumed_output": 400
+    },
+    {
+      "slot": 3,
+      "mode": "boundary",
+      "role": "candidate_b",
+      "fingerprint": "cebdf07f9486c35092004bfe8b9e6c57d2b8561695b85ef33c54811ac611f1f6",
+      "reserved_input": 600,
+      "reserved_output": 400,
+      "status": "done",
+      "consumed_input": 600,
+      "consumed_output": 400
+    },
+    {
+      "slot": 4,
+      "mode": "boundary",
+      "role": "reconcile",
+      "fingerprint": "cad477527308907be7fc740eb763300e5d602e3cd236440ab26b50d078641b90",
+      "reserved_input": 600,
+      "reserved_output": 400,
+      "status": "done",
+      "consumed_input": 600,
+      "consumed_output": 400
+    },
+    {
+      "slot": 5,
+      "mode": "boundary",
+      "role": "verify",
+      "fingerprint": "cea86f32fe51f3c1e03aa0a1c008b4120345b22cc8bc93d3a89c068d5e6257ed",
+      "reserved_input": 600,
+      "reserved_output": 400,
+      "status": "done",
+      "consumed_input": 600,
+      "consumed_output": 400
+    }
+  ],
+  "input_tokens": 3000,
+  "output_tokens": 2000,
+  "prefill_steps": 5,
+  "decode_steps": 1995,
+  "denied": [
+    "601 input",
+    "401 output",
+    "sixth session after reopen"
+  ]
+}

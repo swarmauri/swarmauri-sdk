@@ -5,11 +5,12 @@ from swarmauri_base.measurements.MeasurementBase import MeasurementBase
 from swarmauri_base.measurements.MeasurementCalculateMixin import (
     MeasurementCalculateMixin,
 )
+from swarmauri_base.measurements.contracts import TokenCountMeasurementBase
 
 
 @ComponentBase.register_type(MeasurementBase, "TokenCountEstimatorMeasurement")
 class TokenCountEstimatorMeasurement(
-    MeasurementBase, MeasurementCalculateMixin
+    TokenCountMeasurementBase, MeasurementCalculateMixin
 ):
     """
     A measurement class to estimate the number of tokens in a given text.
@@ -37,5 +38,5 @@ class TokenCountEstimatorMeasurement(
         tokens = encoding.encode(text)
         return len(tokens)
 
-    def evaluate(self, value):
+    def evaluate(self, value: str) -> int:
         return self.calculate(value)

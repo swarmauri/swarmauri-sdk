@@ -2,10 +2,11 @@ from typing import Literal
 
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.measurements.MeasurementBase import MeasurementBase
+from swarmauri_base.measurements.contracts import IntegerMeasurementBase
 
 
 @ComponentBase.register_type(MeasurementBase, "ZeroMeasurement")
-class ZeroMeasurement(MeasurementBase):
+class ZeroMeasurement(IntegerMeasurementBase):
     """
     A concrete implementation of MeasurementBase that statically represents the
     value 0.
@@ -23,5 +24,5 @@ class ZeroMeasurement(MeasurementBase):
         """
         return self.value
 
-    def evaluate(self):
+    def evaluate(self) -> int:
         return self()

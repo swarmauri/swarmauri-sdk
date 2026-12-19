@@ -2,10 +2,11 @@ from typing import Any, Literal
 
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.measurements.MeasurementBase import MeasurementBase
+from swarmauri_base.measurements.contracts import ValueMeasurementBase
 
 
 @ComponentBase.register_type(MeasurementBase, "FirstImpressionMeasurement")
-class FirstImpressionMeasurement(MeasurementBase):
+class FirstImpressionMeasurement(ValueMeasurementBase):
     """
     Measurement for capturing the first impression score from a set of scores.
     """
@@ -21,5 +22,5 @@ class FirstImpressionMeasurement(MeasurementBase):
         """
         return self.value
 
-    def evaluate(self):
+    def evaluate(self) -> object:
         return self()

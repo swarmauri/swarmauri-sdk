@@ -6,10 +6,12 @@ from swarmauri_base.measurements.MeasurementBase import MeasurementBase
 from swarmauri_base.measurements.MeasurementCalculateMixin import (
     MeasurementCalculateMixin,
 )
+from swarmauri_core.measurements.types import Distribution
+from swarmauri_base.measurements.contracts import RatioMeasurementBase
 
 
 @ComponentBase.register_type(MeasurementBase, "RatioOfSumsMeasurement")
-class RatioOfSumsMeasurement(MeasurementBase, MeasurementCalculateMixin):
+class RatioOfSumsMeasurement(RatioMeasurementBase, MeasurementCalculateMixin):
     """
     A measurement class to calculate the ratio of the sum of two columns in a
     DataFrame.
@@ -43,7 +45,9 @@ class RatioOfSumsMeasurement(MeasurementBase, MeasurementCalculateMixin):
 
         return sum_a / sum_b
 
-    def evaluate(self, numerator, denominator) -> float:
+    def evaluate(
+        self, numerator: Distribution, denominator: Distribution
+    ) -> float:
         import pandas as pd
 
         return self.calculate(

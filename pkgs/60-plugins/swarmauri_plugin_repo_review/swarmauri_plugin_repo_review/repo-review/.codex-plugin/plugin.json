@@ -1,0 +1,26 @@
+{
+  "name": "repo-review",
+  "version": "0.1.0",
+  "description": "Check any local repository for missing files, manifests, scripts, work evidence and data. Includes optional Swarmauri SDK integration checks.",
+  "author": {
+    "name": "Swarmauri"
+  },
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Repo Review",
+    "shortDescription": "Check repository requirements and verify fixes.",
+    "longDescription": "Review files, Python and Node manifests, package scripts and project-specific requirements in any local checkout. Verify work evidence, measure missing data and run optional Swarmauri SDK checks.",
+    "category": "Developer Tools",
+    "developerName": "Swarmauri",
+    "capabilities": [
+      "Interactive",
+      "Read"
+    ],
+    "defaultPrompt": [
+      "Use $review-repository to check this checkout against its documented requirements.",
+      "Use $review-agent-work to verify the delivered work."
+    ]
+  }
+}

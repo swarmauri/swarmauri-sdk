@@ -8,11 +8,15 @@ from swarmauri_base.measurements.MeasurementBase import MeasurementBase
 from swarmauri_base.measurements.MeasurementCalculateMixin import (
     MeasurementCalculateMixin,
 )
+from swarmauri_core.measurements.types import Distribution
+from swarmauri_base.measurements.contracts import AverageMeasurementBase
 
 
 @ComponentBase.register_type(MeasurementBase, "MeanMeasurement")
 class MeanMeasurement(
-    MeasurementAggregateMixin, MeasurementCalculateMixin, MeasurementBase
+    MeasurementAggregateMixin,
+    MeasurementCalculateMixin,
+    AverageMeasurementBase,
 ):
     """
     A measurement that calculates the mean (average) of a list of numerical
@@ -57,7 +61,7 @@ class MeanMeasurement(
         # Return the calculated mean
         return mean
 
-    def evaluate(self, value):
+    def evaluate(self, value: Distribution) -> float | None:
         """Calculate a batch mean without mutating accumulated observations."""
         values = list(value)
         return sum(values) / len(values) if values else None

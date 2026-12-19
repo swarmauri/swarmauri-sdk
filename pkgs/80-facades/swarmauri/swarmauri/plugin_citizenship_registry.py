@@ -126,6 +126,9 @@ class PluginCitizenshipRegistry:
         "swarmauri.agents.ExecutionAgent": (
             "swarmauri_agent_execution.ExecutionAgent"
         ),
+        "swarmauri.agents.MissingnessAgent": (
+            "swarmauri_agent_missingness.MissingnessAgent"
+        ),
         "swarmauri.agents.SupervisorAgent": (
             "swarmauri_agent_supervisor.SupervisorAgent"
         ),
@@ -643,6 +646,243 @@ class PluginCitizenshipRegistry:
         "swarmauri.measurements.FirstImpressionMeasurement": (
             "swarmauri_measurement_firstimpression.FirstImpressionMeasurement"
         ),
+        "swarmauri.distributions.BernoulliDistribution": (
+            "swarmauri_distribution_bernoulli.BernoulliDistribution"
+        ),
+        "swarmauri.distributions.CategoricalDistribution": (
+            "swarmauri_distribution_categorical.CategoricalDistribution"
+        ),
+        "swarmauri.distributions.EmpiricalDistribution": (
+            "swarmauri_distribution_empirical.EmpiricalDistribution"
+        ),
+        "swarmauri.distributions.MixtureDistribution": (
+            "swarmauri_distribution_mixture.MixtureDistribution"
+        ),
+        "swarmauri.measurements.ShannonEntropyMeasurement": (
+            "swarmauri_measurement_shannonentropy.ShannonEntropyMeasurement"
+        ),
+        "swarmauri.measurements.ConditionalEntropyMeasurement": (
+            "swarmauri_measurement_conditionalentropy"
+            ".ConditionalEntropyMeasurement"
+        ),
+        "swarmauri.measurements.InformationGainMeasurement": (
+            "swarmauri_measurement_informationgain.InformationGainMeasurement"
+        ),
+        "swarmauri.divergences.JensenShannonDivergence": (
+            "swarmauri_divergence_jensen_shannon.JensenShannonDivergence"
+        ),
+        "swarmauri.metrics.NormalizedHammingMetric": (
+            "swarmauri_metric_normalizedhamming.NormalizedHammingMetric"
+        ),
+        "swarmauri.metrics.JensenShannonMetric": (
+            "swarmauri_metric_jensenshannon.JensenShannonMetric"
+        ),
+        "swarmauri.similarities.SimpleMatchingSimilarity": (
+            "swarmauri_similarity_simplematching.SimpleMatchingSimilarity"
+        ),
+        "swarmauri.similarities.JensenShannonSimilarity": (
+            "swarmauri_similarity_jensenshannon.JensenShannonSimilarity"
+        ),
+        "swarmauri.measurements.DistanceToIdealMeasurement": (
+            "swarmauri_measurement_distancetoideal.DistanceToIdealMeasurement"
+        ),
+        "swarmauri.measurements.NormalizedDeficiencyMeasurement": (
+            "swarmauri_measurement_normalizeddeficiency"
+            ".NormalizedDeficiencyMeasurement"
+        ),
+        "swarmauri.measurements.ConfusionMatrixMeasurement": (
+            "swarmauri_measurement_confusionmatrix.ConfusionMatrixMeasurement"
+        ),
+        "swarmauri.measurements.PrecisionMeasurement": (
+            "swarmauri_measurement_precision.PrecisionMeasurement"
+        ),
+        "swarmauri.measurements.RecallMeasurement": (
+            "swarmauri_measurement_recall.RecallMeasurement"
+        ),
+        "swarmauri.measurements.F1Measurement": (
+            "swarmauri_measurement_f1.F1Measurement"
+        ),
+        "swarmauri.measurements.HitRateAtKMeasurement": (
+            "swarmauri_measurement_hitrateatk.HitRateAtKMeasurement"
+        ),
+        "swarmauri.measurements.RelativeReductionMeasurement": (
+            "swarmauri_measurement_relativereduction"
+            ".RelativeReductionMeasurement"
+        ),
+        "swarmauri.measurements.SpeedupMeasurement": (
+            "swarmauri_measurement_speedup.SpeedupMeasurement"
+        ),
+        "swarmauri.measurements.CostPerOutcomeMeasurement": (
+            "swarmauri_measurement_costperoutcome.CostPerOutcomeMeasurement"
+        ),
+        "swarmauri.measurements.ThroughputMeasurement": (
+            "swarmauri_measurement_throughput.ThroughputMeasurement"
+        ),
+        "swarmauri.knowledge_archives.CapabilityKnowledgeArchive": (
+            "swarmauri_knowledgearchive_capability.CapabilityKnowledgeArchive"
+        ),
+        "swarmauri.knowledge_archives.ParetoKnowledgeArchive": (
+            "swarmauri_knowledgearchive_pareto.ParetoKnowledgeArchive"
+        ),
+        "swarmauri.knowledge_archives.NegativeKnowledgeArchive": (
+            "swarmauri_knowledgearchive_negative.NegativeKnowledgeArchive"
+        ),
+        "swarmauri.measurements.KnowledgeCompletenessMeasurement": (
+            "swarmauri_measurement_knowledgecompleteness"
+            ".KnowledgeCompletenessMeasurement"
+        ),
+        "swarmauri.measurements.KnowledgeGrowthMeasurement": (
+            "swarmauri_measurement_knowledgegrowth.KnowledgeGrowthMeasurement"
+        ),
+        "swarmauri.measurements.KnowledgeGapMeasurement": (
+            "swarmauri_measurement_knowledgegap.KnowledgeGapMeasurement"
+        ),
+        "swarmauri.measurements.ReconciliationGapMeasurement": (
+            "swarmauri_measurement_reconciliationgap"
+            ".ReconciliationGapMeasurement"
+        ),
+        "swarmauri.measurements.PreservationMeasurement": (
+            "swarmauri_measurement_preservation.PreservationMeasurement"
+        ),
+        "swarmauri.measurements.RegressionMeasurement": (
+            "swarmauri_measurement_regression.RegressionMeasurement"
+        ),
+        "swarmauri.measurements.ImprovementMeasurement": (
+            "swarmauri_measurement_improvement.ImprovementMeasurement"
+        ),
+        "swarmauri.evaluators.ConvergenceEvaluator": (
+            "swarmauri_evaluator_convergence.ConvergenceEvaluator"
+        ),
+        "swarmauri.evaluators.DiscoveryEvaluator": (
+            "swarmauri_evaluator_discovery.DiscoveryEvaluator"
+        ),
+        "swarmauri.evaluators.PreservationEvaluator": (
+            "swarmauri_evaluator_preservation.PreservationEvaluator"
+        ),
+        "swarmauri.optimizers.ParetoOptimizer": (
+            "swarmauri_optimizer_pareto.ParetoOptimizer"
+        ),
+        "swarmauri.optimizers.WeightedSetCoverOptimizer": (
+            "swarmauri_optimizer_weightedsetcover.WeightedSetCoverOptimizer"
+        ),
+        "swarmauri.optimizers.ReconciliationOptimizer": (
+            "swarmauri_optimizer_reconciliation.ReconciliationOptimizer"
+        ),
+        "swarmauri.optimizers.ExperimentWaveOptimizer": (
+            "swarmauri_optimizer_experimentwave.ExperimentWaveOptimizer"
+        ),
+        "swarmauri.optimizers.UtilityOptimizer": (
+            "swarmauri_optimizer_utility.UtilityOptimizer"
+        ),
+        "swarmauri.search_strategies.ExhaustiveSearchStrategy": (
+            "swarmauri_searchstrategy_exhaustive.ExhaustiveSearchStrategy"
+        ),
+        "swarmauri.search_strategies.BoundedSearchStrategy": (
+            "swarmauri_searchstrategy_bounded.BoundedSearchStrategy"
+        ),
+        "swarmauri.search_strategies.NeighborhoodSearchStrategy": (
+            "swarmauri_searchstrategy_neighborhood.NeighborhoodSearchStrategy"
+        ),
+        "swarmauri.search_strategies.GrammarSearchStrategy": (
+            "swarmauri_searchstrategy_grammar.GrammarSearchStrategy"
+        ),
+        "swarmauri.search_strategies.NegativeKnowledgeSearchStrategy": (
+            "swarmauri_searchstrategy_negativeknowledge"
+            ".NegativeKnowledgeSearchStrategy"
+        ),
+        "swarmauri.search_strategies.ModelGuidedSearchStrategy": (
+            "swarmauri_searchstrategy_modelguided.ModelGuidedSearchStrategy"
+        ),
+        "swarmauri.evolution_strategies.MonotonicEvolutionStrategy": (
+            "swarmauri_evolutionstrategy_monotonic.MonotonicEvolutionStrategy"
+        ),
+        "swarmauri.evolution_strategies.DeterministicFirstEvolutionStrategy": (
+            "swarmauri_evolutionstrategy_deterministicfirst"
+            ".DeterministicFirstEvolutionStrategy"
+        ),
+        "swarmauri.evolution_strategies.CostAwareEvolutionStrategy": (
+            "swarmauri_evolutionstrategy_costaware.CostAwareEvolutionStrategy"
+        ),
+        "swarmauri.evolution_strategies.ConvergenceFirstEvolutionStrategy": (
+            "swarmauri_evolutionstrategy_convergencefirst"
+            ".ConvergenceFirstEvolutionStrategy"
+        ),
+        "swarmauri.measurements.CorrectnessMeasurement": (
+            "swarmauri_measurement_correctness.CorrectnessMeasurement"
+        ),
+        "swarmauri.measurements.ConsistencyMeasurement": (
+            "swarmauri_measurement_consistency.ConsistencyMeasurement"
+        ),
+        "swarmauri.measurements.ConformanceMeasurement": (
+            "swarmauri_measurement_conformance.ConformanceMeasurement"
+        ),
+        "swarmauri.measurements.CoverageMeasurement": (
+            "swarmauri_measurement_coverage.CoverageMeasurement"
+        ),
+        "swarmauri.measurements.FreshnessMeasurement": (
+            "swarmauri_measurement_freshness.FreshnessMeasurement"
+        ),
+        "swarmauri.measurements.RedundancyMeasurement": (
+            "swarmauri_measurement_redundancy.RedundancyMeasurement"
+        ),
+        "swarmauri.measurements.DriftMeasurement": (
+            "swarmauri_measurement_drift.DriftMeasurement"
+        ),
+        "swarmauri.measurements.VerifiabilityMeasurement": (
+            "swarmauri_measurement_verifiability.VerifiabilityMeasurement"
+        ),
+        "swarmauri.evaluators.CorrectnessEvaluator": (
+            "swarmauri_evaluator_correctness.CorrectnessEvaluator"
+        ),
+        "swarmauri.evaluators.ConsistencyEvaluator": (
+            "swarmauri_evaluator_consistency.ConsistencyEvaluator"
+        ),
+        "swarmauri.evaluators.ConformanceEvaluator": (
+            "swarmauri_evaluator_conformance.ConformanceEvaluator"
+        ),
+        "swarmauri.evaluators.CoverageEvaluator": (
+            "swarmauri_evaluator_coverage.CoverageEvaluator"
+        ),
+        "swarmauri.evaluators.FreshnessEvaluator": (
+            "swarmauri_evaluator_freshness.FreshnessEvaluator"
+        ),
+        "swarmauri.evaluators.RedundancyEvaluator": (
+            "swarmauri_evaluator_redundancy.RedundancyEvaluator"
+        ),
+        "swarmauri.evaluators.DriftEvaluator": (
+            "swarmauri_evaluator_drift.DriftEvaluator"
+        ),
+        "swarmauri.evaluators.VerifiabilityEvaluator": (
+            "swarmauri_evaluator_verifiability.VerifiabilityEvaluator"
+        ),
+        "swarmauri.evaluators.MissingnessEvaluator": (
+            "swarmauri_evaluator_missingness.MissingnessEvaluator"
+        ),
+        "swarmauri.evaluators.PackageReadinessEvaluator": (
+            "swarmauri_evaluator_package_readiness.PackageReadinessEvaluator"
+        ),
+        "swarmauri.evaluators.CompositeEvaluator": (
+            "swarmauri_evaluator_composite.CompositeEvaluator"
+        ),
+        "swarmauri.models.SimulatedModel": (
+            "swarmauri_model_simulated.SimulatedModel"
+        ),
+        "swarmauri.models.ReplayModel": "swarmauri_model_replay.ReplayModel",
+        "swarmauri.experiments.PairedExperiment": (
+            "swarmauri_experiment_paired.PairedExperiment"
+        ),
+        "swarmauri.experiments.ParallelExperiment": (
+            "swarmauri_experiment_parallel.ParallelExperiment"
+        ),
+        "swarmauri.experiments.ReplayExperiment": (
+            "swarmauri_experiment_replay.ReplayExperiment"
+        ),
+        "swarmauri.experiments.ConvergenceExperiment": (
+            "swarmauri_experiment_convergence.ConvergenceExperiment"
+        ),
+        "swarmauri.benchmarks.EvolutionBenchmark": (
+            "swarmauri_benchmark_evolution.EvolutionBenchmark"
+        ),
         "swarmauri.measurements.MeanMeasurement": (
             "swarmauri_measurement_mean.MeanMeasurement"
         ),
@@ -1028,6 +1268,16 @@ class PluginCitizenshipRegistry:
     }
     _KNOWN_GROUPS_CACHE: set[str] | None = None
     SECOND_CLASS_REGISTRY: dict[str, str] = {
+        "swarmauri.benchmarks.RepositoryDevelopmentBenchmark": (
+            "swarmauri_benchmark_repositorydevelopment"
+            ".RepositoryDevelopmentBenchmark"
+        ),
+        "swarmauri.benchmarks.PythonBindingsBenchmark": (
+            "swarmauri_benchmark_pythonbindings.PythonBindingsBenchmark"
+        ),
+        "swarmauri.models.TransformersModel": (
+            "swarmauri_model_transformers.TransformersModel"
+        ),
         "swarmauri.crypto.RustCrypto": "swarmauri_crypto_rust.RustCrypto",
         "swarmauri.cryptos.OpenSslCrypto": (
             "swarmauri_crypto_openssl.OpenSslCrypto"
@@ -1354,7 +1604,17 @@ class PluginCitizenshipRegistry:
             "swarmauri_llm_openrouter.OpenRouterVLM"
         ),
     }
-    THIRD_CLASS_REGISTRY: dict[str, str] = {}
+    THIRD_CLASS_REGISTRY: dict[str, str] = {
+        "swarmauri.plugins.ReviewBenchPlugin": (
+            "swarmauri_plugin_review_bench.ReviewBenchPlugin"
+        ),
+        "swarmauri.plugins.RepoReviewPlugin": (
+            "swarmauri_plugin_repo_review.RepoReviewPlugin"
+        ),
+        "swarmauri.toolkits.ReviewToolkit": (
+            "swarmauri_toolkit_review.ReviewToolkit"
+        ),
+    }
 
     @classmethod
     def total_registry(cls) -> dict[str, str]:
