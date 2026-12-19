@@ -45,13 +45,13 @@ def test_compress():
     ]
     assert json.loads(ir.compress(t, "verify"))["omitted"] > 0
     with pytest.raises(ir.Denied):
-        ir.compress(dict(t, constraints=["é" * 500]), "verify")
+        ir.compress(dict(t, constraints=["ÃƒÂ©" * 500]), "verify")
 
 
 @pytest.mark.unit
 def test_skip_multiple_oversize_items_and_preserve_literal_evidence():
     t = task()
-    items = ["0" * 700, "1" * 701, "src/α  β.py", "src/α β.py"]
+    items = ["0" * 700, "1" * 701, "src/ÃŽÂ±  ÃŽÂ².py", "src/ÃŽÂ± ÃŽÂ².py"]
     t["actions"] = [
         dict(category="drift", item=item, severity="verify") for item in items
     ]
@@ -65,19 +65,27 @@ def test_skip_multiple_oversize_items_and_preserve_literal_evidence():
 
 
 @pytest.mark.unit
-def test_qwen_counts_frame_before_generation():
-    from swarmauri_model_transformers.bounded_llama import QwenCoder
+def test_qwen_counts_frame_before_generation(tmp_path, monkeypatch):
+    from swarmauri_model_qwencoder import QwenCoderModel
     from types import SimpleNamespace
+    from unittest.mock import Mock
 
-    class Tokenizer:
-        def encode(self, text, add_special_tokens):
-            assert not add_special_tokens
-            return SimpleNamespace(ids=list(text.encode()))
-
-    engine = object.__new__(QwenCoder)
-    engine.bos = None
-    engine.model = SimpleNamespace(config=SimpleNamespace(vocab_size=256))
-    engine.tokenizer = Tokenizer()
+    tokenizer = Mock()
+    tokenizer.encode.side_effect = lambda text, add_special_tokens: (
+        SimpleNamespace(ids=list(text.encode()))
+    )
+    model = Mock()
+    model.eval.return_value.config = SimpleNamespace(
+        vocab_size=256,
+        max_position_embeddings=1024,
+        eos_token_id=1,
+        bos_token_id=2,
+    )
+    monkeypatch.setattr(
+        QwenCoderModel, "_load_backend", lambda *args: (None, model, tokenizer)
+    )
+    (tmp_path / "config.json").write_text("{}")
+    engine = QwenCoderModel(checkpoint=tmp_path)
     frame = bytes(engine.encode(b"test"))
     assert frame.endswith(b"test<|im_end|>\n<|im_start|>assistant\n")
     with pytest.raises(ValueError):
@@ -216,9 +224,9 @@ def test_recorded_inference_boundary():
 
 @pytest.mark.unit
 def test_adapter_rejects_before_tensor_creation():
-    from swarmauri_model_transformers.bounded_llama import BoundedLlama
+    from swarmauri_model_boundedllama import BoundedLlamaModel
 
-    engine = object.__new__(BoundedLlama)
+    engine = object.__new__(BoundedLlamaModel)
     for n, m in [(601, 1), (0, 400), (600, 401), (1, True), (1, 0)]:
         with pytest.raises(ValueError, match="hard limit"):
             engine.complete((1,) * n, max_tokens=m)
@@ -240,3 +248,52 @@ def test_local_cap_includes_orchestration(tmp_path):
         ir.dispatch(
             task(), ["reconcile"], ir.Ledger(path, "local"), ir.Simulation()
         )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "kind, provider, threads",
+    [
+        ("llama", "BoundedLlamaModel", 1),
+        ("qwen2", "QwenCoderModel", 4),
+    ],
+)
+def test_isolated_provider_selection(tmp_path, kind, provider, threads):
+    runtime = tmp_path / "runtime"
+    runtime.mkdir()
+    checkpoint = tmp_path / "checkpoint"
+    checkpoint.mkdir()
+    (checkpoint / "config.json").write_text(json.dumps({"model_type": kind}))
+    (runtime / "torch.py").write_text(
+        f"def set_num_threads(n): assert n == {threads}"
+    )
+    package = "swarmauri_model_" + provider.removesuffix("Model").lower()
+    (runtime / f"{package}.py").write_text(
+        "import os, sys\n"
+        "assert os.environ['HF_HUB_OFFLINE'] == '1'\n"
+        "assert os.environ['TRANSFORMERS_OFFLINE'] == '1'\n"
+        "assert 'site' not in sys.modules\n"
+        f"class {provider}:\n"
+        "    def __init__(self, checkpoint): assert checkpoint.is_dir()\n"
+    )
+    (tmp_path / f"{package}.py").write_text("raise RuntimeError('cwd')")
+    code = (
+        "import runpy, sys; from pathlib import Path; "
+        "load = runpy.run_path(sys.argv[1])['load_engine']; "
+        "print(type(load(Path('runtime'), Path('checkpoint'))).__name__)"
+    )
+    proc = subprocess.run(
+        [sys.executable, "-I", "-S", "-c", code, ir.__file__],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert proc.stdout.strip() == provider
+
+
+@pytest.mark.unit
+def test_runtime_requires_isolation(tmp_path):
+    with pytest.raises(ir.Denied, match="Launch"):
+        ir.load_engine(tmp_path, tmp_path)

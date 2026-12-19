@@ -1,6 +1,7 @@
 """Isolated worker. Launch with python -I -S."""
 
 import hashlib
+import os
 import json
 import sqlite3
 import sys
@@ -261,20 +262,39 @@ def orchestrate(task, ledger, engine):
     return answers
 
 
+def load_engine(directory: Path, checkpoint: Path):
+    """Import only installed wheels from the operator's trusted runtime."""
+    if not (sys.flags.isolated and sys.flags.no_site):
+        raise Denied("Launch with -I -S")
+    directory = directory.resolve(strict=True)
+    if not directory.is_dir():
+        raise Denied("Expected trusted runtime directory")
+    os.environ.update(
+        HF_HUB_OFFLINE="1",
+        TRANSFORMERS_OFFLINE="1",
+        HF_HUB_DISABLE_TELEMETRY="1",
+        TOKENIZERS_PARALLELISM="false",
+    )
+    sys.path.append(str(directory))
+    kind = json.loads((checkpoint / "config.json").read_bytes()).get(
+        "model_type"
+    )
+    if kind == "llama":
+        from swarmauri_model_boundedllama import BoundedLlamaModel as Provider
+    elif kind == "qwen2":
+        from swarmauri_model_qwencoder import QwenCoderModel as Provider
+    else:
+        raise Denied("Unsupported checkpoint")
+    import torch
+
+    torch.set_num_threads(4 if kind == "qwen2" else 1)
+    return Provider(checkpoint=checkpoint)
+
+
 def main():
     if not (sys.flags.isolated and sys.flags.no_site):
         raise Denied("Launch with -I -S")
     if len(sys.argv) == 4 and sys.argv[1] == "--local":
-        # Only the sibling adapter, never a module selected by the task.
-        from runpy import run_path
-
-        backend = (
-            Path(__file__).resolve().parents[1]
-            / "swarmauri_model_transformers"
-            / "bounded_llama.py"
-        )
-        load_engine = run_path(str(backend))["load_engine"]
-
         raw = sys.stdin.buffer.read(2_000_001)
         if len(raw) > 2_000_000:
             raise Denied("Task too large")
