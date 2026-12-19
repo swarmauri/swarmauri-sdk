@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_transport_aws_eventstream"
-version = "0.1.0"
+version = "0.1.1"
 description = "Amazon Bedrock bidirectional EventStream transport for Swarmauri live models."
 readme = "README.md"
 requires-python = ">=3.11,<3.16"

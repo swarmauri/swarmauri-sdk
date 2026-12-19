@@ -1,6 +1,6 @@
 from typing import Annotated, Union, get_args, get_origin
 
-import time
+import timeit
 import pytest
 
 from swarmauri_typing.Intersection import Intersection, IntersectionMetadata
@@ -89,18 +89,18 @@ def test_intersection_multi_inheritance():
 @pytest.mark.perf
 def test_intersection_performance_happy_path():
     """Ensure happy path intersection performs efficiently"""
-    start = time.perf_counter()
-    for _ in range(1000):
-        Intersection[B, D]
-    duration = time.perf_counter() - start
+    # Repeat the same workload to isolate runner scheduling noise.
+    duration = min(
+        timeit.repeat(lambda: Intersection[B, D], number=1000, repeat=5)
+    )
     assert duration < 0.05
 
 
 @pytest.mark.perf
 def test_intersection_performance_worst_case():
     """Ensure worst-case intersection performs within bounds"""
-    start = time.perf_counter()
-    for _ in range(1000):
-        Intersection[A, C]
-    duration = time.perf_counter() - start
+    # Repeat the same workload to isolate runner scheduling noise.
+    duration = min(
+        timeit.repeat(lambda: Intersection[A, C], number=1000, repeat=5)
+    )
     assert duration < 0.05

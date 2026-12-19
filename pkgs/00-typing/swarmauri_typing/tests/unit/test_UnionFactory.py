@@ -1,6 +1,6 @@
 from typing import Annotated, Any, Union, get_args, get_origin
 
-import time
+import timeit
 import pytest
 
 from swarmauri_typing.UnionFactory import UnionFactory, UnionFactoryMetadata
@@ -163,10 +163,8 @@ def test_add_metadata_to_annotated_type():
 def test_union_factory_performance_happy_path():
     """Ensure creating unions in happy path performs efficiently"""
     factory = UnionFactory(get_types_by_class)
-    start = time.perf_counter()
-    for _ in range(1000):
-        factory[A]
-    duration = time.perf_counter() - start
+    # Repeat the same workload to isolate runner scheduling noise.
+    duration = min(timeit.repeat(lambda: factory[A], number=1000, repeat=5))
     assert duration < 0.05
 
 
@@ -174,8 +172,8 @@ def test_union_factory_performance_happy_path():
 def test_union_factory_performance_worst_case():
     """Ensure creating unions with empty result stays performant"""
     factory = UnionFactory(get_types_by_class)
-    start = time.perf_counter()
-    for _ in range(1000):
-        factory["empty"]
-    duration = time.perf_counter() - start
+    # Repeat the same workload to isolate runner scheduling noise.
+    duration = min(
+        timeit.repeat(lambda: factory["empty"], number=1000, repeat=5)
+    )
     assert duration < 0.05
