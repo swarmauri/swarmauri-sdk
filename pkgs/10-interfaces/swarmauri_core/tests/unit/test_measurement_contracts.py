@@ -13,7 +13,7 @@ def test_named_contracts_are_fully_annotated():
         and n.endswith("Measurement")
         and c.__module__ == contracts.__name__
     ]
-    assert len(types) == 27
+    assert len(types) == 35
     for c in types:
         assert inspect.isabstract(c)
         assert get_type_hints(c.evaluate).keys() == (

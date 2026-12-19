@@ -1,5 +1,13 @@
 """Named signatures with provider-specific units and objectives."""
 
+from .types import (
+    BinaryVector,
+    RealVector,
+    ProbabilityVector,
+    EvaluationProfile,
+    Observation,
+)
+from .arity import IPairwiseMeasurement
 from .IMeasurement import IMeasurement
 from .arity import INullaryMeasurement, IUnaryMeasurement, IBinaryMeasurement
 from abc import abstractmethod
@@ -187,3 +195,59 @@ class IFlagPairMeasurement(
 ):
     @abstractmethod
     def evaluate(self, data: Iterable[tuple[bool, bool]]) -> float: ...
+
+
+class IBinaryVectorMeasurement(IUnaryMeasurement[BinaryVector, float]):
+    @abstractmethod
+    def evaluate(self, value: BinaryVector) -> float: ...
+
+
+class IObservationMeasurement(IUnaryMeasurement[Observation, float | None]):
+    @abstractmethod
+    def evaluate(self, value: Observation) -> float | None: ...
+
+
+class IEvaluationProfileMeasurement(
+    IUnaryMeasurement[EvaluationProfile, float | None]
+):
+    @abstractmethod
+    def evaluate(self, value: EvaluationProfile) -> float | None: ...
+
+
+class IBinaryVectorComparisonMeasurement(
+    IBinaryMeasurement[BinaryVector, BinaryVector, float]
+):
+    @abstractmethod
+    def evaluate(self, left: BinaryVector, right: BinaryVector) -> float: ...
+
+
+class ISetComparisonMeasurement(
+    IBinaryMeasurement[frozenset[str], frozenset[str], float]
+):
+    @abstractmethod
+    def evaluate(
+        self, left: frozenset[str], right: frozenset[str]
+    ) -> float: ...
+
+
+class IDistributionComparisonMeasurement(
+    IBinaryMeasurement[ProbabilityVector, ProbabilityVector, float]
+):
+    @abstractmethod
+    def evaluate(
+        self, left: ProbabilityVector, right: ProbabilityVector
+    ) -> float: ...
+
+
+class IVectorPairwiseMeasurement(IPairwiseMeasurement[RealVector, float]):
+    @abstractmethod
+    def evaluate(self, left: RealVector, right: RealVector) -> float: ...
+
+
+class IDistributionPairwiseMeasurement(
+    IPairwiseMeasurement[ProbabilityVector, float]
+):
+    @abstractmethod
+    def evaluate(
+        self, left: ProbabilityVector, right: ProbabilityVector
+    ) -> float: ...

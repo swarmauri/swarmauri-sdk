@@ -57,3 +57,22 @@ class ConfusionMatrix:
             counts += (self.true_negative,)
         if any(type(n) is not int or n < 0 for n in counts):
             raise ValueError("Expected nonnegative integer counts")
+
+
+# Immutable operands can be reused across Cartesian rows.
+BinaryVector = tuple[bool, ...]
+RealVector = tuple[float, ...]
+ProbabilityVector = tuple[float, ...]
+EvaluationProfile = Mapping[str, float | None]
+
+
+@dataclass(frozen=True)
+class Observation:
+    expected: bool
+    observed: bool | None
+
+    def __post_init__(self):
+        if type(self.expected) is not bool or (
+            self.observed is not None and type(self.observed) is not bool
+        ):
+            raise ValueError("Expected explicit boolean evidence or unknown")
