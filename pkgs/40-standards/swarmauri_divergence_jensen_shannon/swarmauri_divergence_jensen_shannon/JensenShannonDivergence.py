@@ -1,4 +1,8 @@
 from typing import Literal
+from swarmauri_core.divergences.IProbabilityDivergence import (
+    IProbabilityDivergence,
+)
+from swarmauri_core.measurements.types import ProbabilityVector
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.divergences.DivergenceBase import DivergenceBase
 from math import fsum, log
@@ -6,13 +10,13 @@ from swarmauri_base.measurements.information import probabilities
 
 
 @ComponentBase.register_type(DivergenceBase, "JensenShannonDivergence")
-class JensenShannonDivergence(DivergenceBase):
+class JensenShannonDivergence(DivergenceBase, IProbabilityDivergence):
     """Measure Jensen-Shannon divergence in nats for aligned
     discrete probability vectors."""
 
     type: Literal["JensenShannonDivergence"] = "JensenShannonDivergence"
 
-    def evaluate(self, x, y):
+    def evaluate(self, x: ProbabilityVector, y: ProbabilityVector) -> float:
         pairs = zip(probabilities(x), probabilities(y), strict=True)
         terms = []
         for a, b in pairs:

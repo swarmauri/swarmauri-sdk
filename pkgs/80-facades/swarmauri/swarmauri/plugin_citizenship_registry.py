@@ -883,6 +883,53 @@ class PluginCitizenshipRegistry:
         "swarmauri.benchmarks.EvolutionBenchmark": (
             "swarmauri_benchmark_evolution.EvolutionBenchmark"
         ),
+        "swarmauri.measurements.PrevalenceMeasurement": (
+            "swarmauri_measurement_prevalence.PrevalenceMeasurement"
+        ),
+        "swarmauri.measurements.ObservationAgreementMeasurement": (
+            "swarmauri_measurement_observationagreement"
+            ".ObservationAgreementMeasurement"
+        ),
+        "swarmauri.measurements.ProfileMeanMeasurement": (
+            "swarmauri_measurement_profilemean.ProfileMeanMeasurement"
+        ),
+        "swarmauri.measurements.DisagreementMeasurement": (
+            "swarmauri_measurement_disagreement.DisagreementMeasurement"
+        ),
+        "swarmauri.measurements.SetOverlapMeasurement": (
+            "swarmauri_measurement_setoverlap.SetOverlapMeasurement"
+        ),
+        "swarmauri.measurements.VariationMeasurement": (
+            "swarmauri_measurement_variation.VariationMeasurement"
+        ),
+        "swarmauri.measurements.MaxDeviationMeasurement": (
+            "swarmauri_measurement_maxdeviation.MaxDeviationMeasurement"
+        ),
+        "swarmauri.measurements.ProbabilityOverlapMeasurement": (
+            "swarmauri_measurement_probabilityoverlap"
+            ".ProbabilityOverlapMeasurement"
+        ),
+        "swarmauri.models.VocabularyModel": (
+            "swarmauri_model_vocabulary.VocabularyModel"
+        ),
+        "swarmauri.evaluators.RepositoryEvaluator": (
+            "swarmauri_evaluator_repository.RepositoryEvaluator"
+        ),
+        "swarmauri.evaluators.CandidateEvaluator": (
+            "swarmauri_evaluator_candidate.CandidateEvaluator"
+        ),
+        "swarmauri.experiments.ControlledExperiment": (
+            "swarmauri_experiment_controlled.ControlledExperiment"
+        ),
+        "swarmauri.experiments.HoldoutExperiment": (
+            "swarmauri_experiment_holdout.HoldoutExperiment"
+        ),
+        "swarmauri.guardrails.TokenBudgetPolicy": (
+            "swarmauri_policy_tokenbudget.TokenBudgetPolicy"
+        ),
+        "swarmauri.guardrails.NegativeKnowledgePolicy": (
+            "swarmauri_policy_negativeknowledge.NegativeKnowledgePolicy"
+        ),
         "swarmauri.measurements.MeanMeasurement": (
             "swarmauri_measurement_mean.MeanMeasurement"
         ),
