@@ -909,6 +909,15 @@ class PluginCitizenshipRegistry:
             "swarmauri_measurement_probabilityoverlap"
             ".ProbabilityOverlapMeasurement"
         ),
+        "swarmauri.models.VocabularyModel": (
+            "swarmauri_model_vocabulary.VocabularyModel"
+        ),
+        "swarmauri.evaluators.RepositoryEvaluator": (
+            "swarmauri_evaluator_repository.RepositoryEvaluator"
+        ),
+        "swarmauri.evaluators.CandidateEvaluator": (
+            "swarmauri_evaluator_candidate.CandidateEvaluator"
+        ),
         "swarmauri.measurements.MeanMeasurement": (
             "swarmauri_measurement_mean.MeanMeasurement"
         ),
