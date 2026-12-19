@@ -1275,6 +1275,12 @@ class PluginCitizenshipRegistry:
         "swarmauri.benchmarks.PythonBindingsBenchmark": (
             "swarmauri_benchmark_pythonbindings.PythonBindingsBenchmark"
         ),
+        "swarmauri.models.BoundedLlamaModel": (
+            "swarmauri_model_boundedllama.BoundedLlamaModel"
+        ),
+        "swarmauri.models.QwenCoderModel": (
+            "swarmauri_model_qwencoder.QwenCoderModel"
+        ),
         "swarmauri.models.TransformersModel": (
             "swarmauri_model_transformers.TransformersModel"
         ),

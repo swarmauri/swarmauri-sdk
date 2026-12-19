@@ -169,3 +169,13 @@ def test_wimse_research_components_are_first_class(namespace, component):
         ]
         == f"swarmauri_agent_wimse.{component}"
     )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("model", ["BoundedLlamaModel", "QwenCoderModel"])
+def test_bounded_models_are_community_providers(model):
+    registry = PluginCitizenshipRegistry.SECOND_CLASS_REGISTRY
+    package = model.removesuffix("Model").lower()
+    assert registry[f"swarmauri.models.{model}"] == (
+        f"swarmauri_model_{package}.{model}"
+    )

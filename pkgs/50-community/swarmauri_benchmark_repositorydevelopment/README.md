@@ -123,6 +123,8 @@ The example prints `1.0`.
 
 ## Usage
 
+For local inference, install the selected provider wheel with its `local` extra and all dependencies (including the matching SDK base and core wheels) into a dedicated trusted runtime directory. Pass that directory as `--runtime` and keep the checkpoint separate. The worker uses `python -I -S`, so editable installs and site startup hooks are unavailable. Simulation requires no model runtime.
+
 ### Common Workflows
 
 The second example prints `new`.

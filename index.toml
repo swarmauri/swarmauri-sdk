@@ -2812,6 +2812,32 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-model-boundedllama"
+path = "pkgs/50-community/swarmauri_model_boundedllama"
+layer = "50-community"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "model"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
+id = "swarmauri-model-qwencoder"
+path = "pkgs/50-community/swarmauri_model_qwencoder"
+layer = "50-community"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "model"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
 id = "swarmauri-model-transformers"
 path = "pkgs/50-community/swarmauri_model_transformers"
 layer = "50-community"
