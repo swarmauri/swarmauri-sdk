@@ -12,8 +12,11 @@ permissions:
   actions: read
 
 concurrency:
-  group: sdk-pr-validation
-  queue: max
+  group: >-
+    ${{ github.event_name == 'pull_request' && github.run_attempt == 1 &&
+      format('pr-pr-change-validation.yml-{0}', github.event.pull_request.number) ||
+      format('run-pr-change-validation.yml-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.run_attempt == 1 }}
 
 jobs:
   current-head:

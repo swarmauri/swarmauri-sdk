@@ -21,9 +21,9 @@ on:
         description: "Version (e.g. 0.2.0 or 0.2.0.dev1)"
         required: false
       cadence_seconds:
-        description: "Minimum delay before each package publication"
+        description: "Optional delay in seconds before each package publication (0 disables)"
         required: false
-        default: "300"
+        default: "0"
       publish_mode:
         description: "PyPI authentication mode"
         required: false
@@ -368,9 +368,10 @@ jobs:
         if: ${{ matrix.package_name == 'swarmauri_crypto_sodium' }}
         run: pkg-config --exists libsodium
 
-      - name: Enforce publication cadence
+      - name: Apply optional publication delay
+        if: inputs.cadence_seconds != '0' && inputs.cadence_seconds != ''
         env:
-          CADENCE_SECONDS: ${{ github.event.inputs.cadence_seconds }}
+          CADENCE_SECONDS: ${{ inputs.cadence_seconds }}
         run: |
           if ! [[ "$CADENCE_SECONDS" =~ ^[0-9]+$ ]]; then
             echo "cadence_seconds must be a non-negative integer."
