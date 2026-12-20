@@ -1,5 +1,7 @@
 name: Pull request change validation
 
+run-name: "Validate PR #${{ github.event.pull_request.number }} on ${{ github.event.pull_request.base.sha }}"
+
 on:
   # The required check must report even when no package matches the diff.
   pull_request:
@@ -7,16 +9,30 @@ on:
 permissions:
   contents: read
   pull-requests: read
+  actions: read
 
 concurrency:
-  group: >-
-    ${{ github.event_name == 'pull_request' && github.run_attempt == 1 &&
-      format('pr-pr-change-validation.yml-{0}', github.event.pull_request.number) ||
-      format('run-pr-change-validation.yml-{0}', github.run_id) }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.run_attempt == 1 }}
+  group: sdk-pr-validation
+  queue: max
 
 jobs:
+  current-head:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      pull-requests: read
+    steps:
+      - name: Reject closed or superseded requests before allocating package runners
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          current=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq 'select(.state == "open") | .head.sha')
+          test "$current" = "$HEAD_SHA"
+
   branch-checks:
+    needs: current-head
     uses: swarmauri/swarmauri-sdk/.github/workflows/v0.10.0_validate_changed_files.yaml@master
     with:
       verify_runner: true
@@ -35,3 +51,22 @@ jobs:
         run: |
           echo "Change validation finished with $RESULT"
           test "$RESULT" = success
+
+  license:
+    needs: current-head
+    if: github.base_ref == 'master' || github.base_ref == 'mono/dev'
+    uses: swarmauri/swarmauri-sdk/.github/workflows/v0.10.0_license-scan.yml@master
+    with:
+      verify_runner: true
+
+  readme:
+    needs: current-head
+    uses: swarmauri/swarmauri-sdk/.github/workflows/readme-standards.yml@master
+    with:
+      verify_runner: true
+
+  metadata:
+    needs: current-head
+    uses: swarmauri/swarmauri-sdk/.github/workflows/v0.10.0_package-metadata.yaml@master
+    with:
+      verify_runner: true
