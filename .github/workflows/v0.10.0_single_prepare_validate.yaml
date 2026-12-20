@@ -15,7 +15,6 @@ jobs:
   test:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -30,6 +29,11 @@ jobs:
           echo "::notice::Installing Python test dependencies..."
           pip install uv==0.13.6 toml
 
+      - name: Check package formatting and lint
+        uses: ./.github/actions/lint-members
+        with:
+          members: '[${{ toJSON(inputs.member) }}]'
+
       - name: Bump Version Placeholder
         run: |
           MEMBER="${{ github.event.inputs.member }}"
@@ -43,22 +47,6 @@ jobs:
           echo "::notice::Package name detected: $PACKAGE_NAME"
 
           uv run --active scripts/bump_pyproject_version.py --bump patch ${{ github.workspace }}/pkgs/${{ github.event.inputs.member }}/pyproject.toml
-
-      - name: Ruff format
-        run: |
-          cd pkgs
-          MEMBER="${{ github.event.inputs.member }}"
-          echo "::notice::Running Ruff format on $MEMBER"
-          PACKAGE_NAME=$(python -c "import toml; print(toml.load('${{ github.workspace }}/pkgs/${MEMBER}/pyproject.toml')['project']['name'])")
-          uvx --from ruff==0.15.21 ruff format "$MEMBER" --config "${{ github.workspace }}/pkgs/pyproject.toml"
-
-      - name: Ruff lint check & fix
-        run: |
-          cd pkgs
-          MEMBER="${{ github.event.inputs.member }}"
-          echo "::notice::Running Ruff lint check & fix on $MEMBER"
-          PACKAGE_NAME=$(python -c "import toml; print(toml.load('${{ github.workspace }}/pkgs/${MEMBER}/pyproject.toml')['project']['name'])")
-          uvx --from ruff==0.15.21 ruff check "$MEMBER" --fix --config "${{ github.workspace }}/pkgs/pyproject.toml"
 
       - name: Run tests for member
         run: |
@@ -102,7 +90,7 @@ jobs:
     name: Commit Changes
     needs: test
     runs-on: ubuntu-latest
-    if: ${{ !cancelled() && always() }}
+    if: ${{ needs.test.result == 'success' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -149,7 +137,7 @@ jobs:
           git add .
           if ! git diff-index --quiet HEAD; then
             echo "::notice::Changes detected; committing and pushing..."
-            git commit -m "chore: apply automatic formatting and lint fixes"
+            git commit -m "chore: prepare package versions"
             git pull --rebase origin "${{ github.ref }}"
             git push origin HEAD:"${{ github.ref }}" --force
           else

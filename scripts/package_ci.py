@@ -63,6 +63,9 @@ def main():
     if len(remaining) > 256 * len(MATRICES):
         raise SystemExit("More jobs than available matrices. Add a validation matrix.")
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+        # Prior pytest evidence never exempts a selected package from lint.
+        members = [entry["package_path"] for entry in entries]
+        print(f"lint_members={json.dumps(members)}", file=output)
         for i, name in enumerate(MATRICES):
             chunk = remaining[i * 256 : (i + 1) * 256]
             print(f"{name}={json.dumps(chunk, separators=(',', ':'))}", file=output)

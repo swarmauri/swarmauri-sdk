@@ -100,6 +100,12 @@ jobs:
           REUSE_TESTS: ${{ needs.runner-policy.outputs.trusted }}
         run: python -m scripts.package_ci
 
+      - name: Check formatting and lint for all selected packages
+        if: steps.detect.outputs.lint_members != '[]'
+        uses: ./.github/actions/lint-members
+        with:
+          members: ${{ steps.detect.outputs.lint_members }}
+
       - uses: actions/upload-artifact@v4
         if: steps.detect.outputs.matrix != '[]'
         with:
@@ -158,12 +164,6 @@ jobs:
         with:
           name: package-lock-${{ github.run_id }}
           path: pkgs
-
-      - name: Ruff Format
-        run: uvx --from ruff==0.15.21 ruff format "pkgs/$PKG_PATH" --config pkgs/pyproject.toml
-
-      - name: Ruff Check
-        run: uvx --from ruff==0.15.21 ruff check "pkgs/$PKG_PATH" --fix --config pkgs/pyproject.toml
 
       - name: Provision supported interpreters
         run: uv python install $PYTHON_VERSIONS

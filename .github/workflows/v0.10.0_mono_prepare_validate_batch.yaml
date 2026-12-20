@@ -31,9 +31,6 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: Install dependencies for matrix generation
-        run: pip install toml
-
       - name: Get workspace members from input
         id: get-matrix
         env:
@@ -59,9 +56,14 @@ jobs:
           print(f"Prepared matrix for {len(members)} members.")
           PY
 
+      - name: Check package formatting and lint
+        uses: ./.github/actions/lint-members
+        with:
+          members: ${{ inputs.members_json }}
+
   test:
     needs: set-matrix
-    if: ${{ !cancelled() && needs.set-matrix.outputs.has_members == 'true' }}
+    if: ${{ !cancelled() && needs.set-matrix.result == 'success' && needs.set-matrix.outputs.has_members == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -88,24 +90,6 @@ jobs:
           echo "Package name: $PACKAGE_NAME"
 
           uv run --active scripts/bump_pyproject_version.py --bump patch ${{ github.workspace }}/pkgs/${MEMBER}/pyproject.toml
-
-      - name: Ruff format
-        run: |
-          cd pkgs
-          MEMBER="${{ matrix.member }}"
-          echo "Running tests for workspace member: $MEMBER"
-          PACKAGE_NAME=$(python -c "import toml; print(toml.load('${{ github.workspace }}/pkgs/${MEMBER}/pyproject.toml')['project']['name'])")
-          echo "Package name: $PACKAGE_NAME"
-          uvx --from ruff==0.15.21 ruff format "$MEMBER" --config "${{ github.workspace }}/pkgs/pyproject.toml"
-
-      - name: Ruff lint check & fix
-        run: |
-          cd pkgs
-          MEMBER="${{ matrix.member }}"
-          echo "Running tests for workspace member: $MEMBER"
-          PACKAGE_NAME=$(python -c "import toml; print(toml.load('${{ github.workspace }}/pkgs/${MEMBER}/pyproject.toml')['project']['name'])")
-          echo "Package name: $PACKAGE_NAME"
-          uvx --from ruff==0.15.21 ruff check "$MEMBER" --fix --config "${{ github.workspace }}/pkgs/pyproject.toml"
 
       - name: Run tests for member ${{ matrix.member }}
         run: |
@@ -144,7 +128,7 @@ jobs:
     name: Commit Changes
     needs: [set-matrix, test]
     runs-on: ubuntu-latest
-    if: ${{ !cancelled() && always() && needs.set-matrix.outputs.has_members == 'true' }}
+    if: ${{ !cancelled() && needs.set-matrix.result == 'success' && needs.set-matrix.outputs.has_members == 'true' }}
     timeout-minutes: 15
     outputs:
       checkout_ref: ${{ steps.commit_and_push.outputs.checkout_ref }}
@@ -199,7 +183,7 @@ jobs:
           TARGET_BRANCH="${DEFAULT_REF#refs/heads/}"
 
           if ! git diff-index --quiet HEAD; then
-            git commit -m "chore: apply automatic formatting and lint fixes"
+            git commit -m "chore: prepare package versions"
             # Keep updates on the trigger branch (e.g. master) while avoiding protected-branch force pushes.
             # Sync with any upstream movement first, then push as a fast-forward update.
             pushed="false"
