@@ -119,6 +119,15 @@ The provider lists ML-KEM-768 for encapsulation.
 
 ## Usage
 
+Import `Exchange` and `respond` from `swarmauri_crypto_mlkem.exchange`.
+Create a fresh `client = Exchange(algorithm)` per handshake. The peer calls
+`reply, secret = respond(algorithm, client.offer())`. The client recovers
+the same secret with `client.finish(reply)`. Select `ML-KEM-768` for the
+standalone KEM, `X25519MLKEM768` for the 64-byte concatenated secret, or
+`mlkem768x25519-sha256` for the SSH SHA-256 result. SSH inputs and outputs
+are the contents of the exchange strings. The transport must authenticate
+the transcript and derive session keys before using the result.
+
 ### Common Workflows
 
 <!-- readme-standards:begin example.usage -->
