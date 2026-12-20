@@ -2,16 +2,23 @@ from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.optimizers.OptimizerBase import OptimizerBase
 from math import isfinite
+from swarmauri_core.optimizers.IMultiObjectiveOptimizer import (
+    CandidateSet,
+    ParetoFrontier,
+    IMultiObjectiveOptimizer,
+)
 
 
 @ComponentBase.register_type(OptimizerBase, "ParetoOptimizer")
-class ParetoOptimizer(OptimizerBase):
+class ParetoOptimizer(OptimizerBase, IMultiObjectiveOptimizer):
     """Select all nondominated alternatives from aligned finite
     benefit vectors."""
 
     type: Literal["ParetoOptimizer"] = "ParetoOptimizer"
 
-    def optimize(self, candidates, **constraints):
+    def optimize(
+        self, candidates: CandidateSet, **constraints: object
+    ) -> ParetoFrontier:
         if constraints:
             raise ValueError("Unexpected constraint")
         rows = {k: tuple(v) for k, v in candidates.items()}

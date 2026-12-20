@@ -1,5 +1,12 @@
 """Typed measurements with provenance and undefined status."""
 
+from swarmauri_core.measurements.types import (
+    BinaryVector,
+    RealVector,
+    ProbabilityVector,
+    EvaluationProfile,
+    Observation,
+)
 from .MeasurementBase import MeasurementBase
 from .FractionMeasurementBase import FractionMeasurementBase
 from swarmauri_core.measurements import contracts
@@ -280,3 +287,99 @@ class FlagPairMeasurementBase(
         return MeasurementResult(
             self.evaluate(data), self.unit, type(self).__name__
         )
+
+
+class BinaryVectorMeasurementBase(
+    MeasurementBase, contracts.IBinaryVectorMeasurement
+):
+    def measure(self, value: BinaryVector) -> MeasurementResult[float]:
+        return MeasurementResult(
+            self.evaluate(value), self.unit, type(self).__name__
+        )
+
+
+class ObservationMeasurementBase(
+    MeasurementBase, contracts.IObservationMeasurement
+):
+    def measure(self, value: Observation) -> MeasurementResult[float | None]:
+        return MeasurementResult(
+            self.evaluate(value), self.unit, type(self).__name__
+        )
+
+
+class EvaluationProfileMeasurementBase(
+    MeasurementBase, contracts.IEvaluationProfileMeasurement
+):
+    def measure(
+        self, value: EvaluationProfile
+    ) -> MeasurementResult[float | None]:
+        return MeasurementResult(
+            self.evaluate(value), self.unit, type(self).__name__
+        )
+
+
+class BinaryVectorComparisonMeasurementBase(
+    MeasurementBase, contracts.IBinaryVectorComparisonMeasurement
+):
+    def measure(
+        self, left: BinaryVector, right: BinaryVector
+    ) -> MeasurementResult[float]:
+        return MeasurementResult(
+            self.evaluate(left, right), self.unit, type(self).__name__
+        )
+
+
+class SetComparisonMeasurementBase(
+    MeasurementBase, contracts.ISetComparisonMeasurement
+):
+    def measure(
+        self, left: frozenset[str], right: frozenset[str]
+    ) -> MeasurementResult[float]:
+        return MeasurementResult(
+            self.evaluate(left, right), self.unit, type(self).__name__
+        )
+
+
+class DistributionComparisonMeasurementBase(
+    MeasurementBase, contracts.IDistributionComparisonMeasurement
+):
+    def measure(
+        self, left: ProbabilityVector, right: ProbabilityVector
+    ) -> MeasurementResult[float]:
+        return MeasurementResult(
+            self.evaluate(left, right), self.unit, type(self).__name__
+        )
+
+
+class VectorPairwiseMeasurementBase(
+    MeasurementBase, contracts.IVectorPairwiseMeasurement
+):
+    def measure(
+        self, left: RealVector, right: RealVector
+    ) -> MeasurementResult[float]:
+        return MeasurementResult(
+            self.evaluate(left, right), self.unit, type(self).__name__
+        )
+
+    def evaluate_many(
+        self, xs: Iterable[RealVector], ys: Iterable[RealVector]
+    ) -> list[list[float]]:
+        columns = tuple(ys)
+        return [[self.evaluate(x, y) for y in columns] for x in xs]
+
+
+class DistributionPairwiseMeasurementBase(
+    MeasurementBase, contracts.IDistributionPairwiseMeasurement
+):
+    def measure(
+        self, left: ProbabilityVector, right: ProbabilityVector
+    ) -> MeasurementResult[float]:
+        return MeasurementResult(
+            self.evaluate(left, right), self.unit, type(self).__name__
+        )
+
+    def evaluate_many(
+        self, xs: Iterable[ProbabilityVector], ys: Iterable[ProbabilityVector]
+    ) -> list[list[float]]:
+        columns = tuple(ys)
+        return [[self.evaluate(x, y) for y in columns] for x in xs]
