@@ -35,43 +35,66 @@ def test_batch_publication_delay_is_opt_in():
             assert "inputs.cadence_seconds != '0'" in step.get("if", "")
 
 
-def test_pr_runner_policy_and_required_check():
-    caller = workflow("pr-change-validation.yml")["jobs"]
-    validation = workflow("v0.10.0_validate_changed_files.yaml")
-    jobs = validation["jobs"]
-    assert caller["branch-checks"]["uses"].endswith(
-        "/v0.10.0_validate_changed_files.yaml@master"
+def test_only_package_jobs_use_trusted_capacity():
+    validation = workflow("v0.10.0_validate_changed_files.yaml")["jobs"]
+    assert validation["detect-changed-files"]["runs-on"] == "ubuntu-latest"
+    for name in (
+        "pr-runner-policy.yml",
+        "readme-standards.yml",
+        "v0.10.0_license-scan.yml",
+        "v0.10.0_package-metadata.yaml",
+    ):
+        assert all(
+            job["runs-on"] == "ubuntu-latest" for job in workflow(name)["jobs"].values()
+        )
+    matrices = [job for key, job in validation.items() if key.startswith("run-tests")]
+    from scripts.package_ci import MATRICES
+
+    assert len(matrices) == len(MATRICES)
+    for job, key in zip(matrices, MATRICES):
+        assert f"outputs.{key})" in job["strategy"]["matrix"]["package_tests"]
+        assert "max-parallel" not in job["strategy"]
+        assert "needs.runner-policy.outputs.trusted" in job["runs-on"]
+        assert job["env"]["PYTHON_VERSIONS"] == "3.11 3.12 3.13 3.14 3.15"
+        assert job["env"]["UV_LOCKED"] == "true"
+
+
+def test_manual_validation_only_accepts_active_catalog_members():
+    import pytest
+
+    from scripts.package_ci import member_changes
+
+    packages = [{"layer": "40-standards", "path": "pkgs/40-standards/example"}]
+    assert (
+        member_changes(packages, ["40-standards/example"])
+        == b"pkgs/40-standards/example/pyproject.toml\0"
     )
+    for invalid in ([], ["../example"], ["unknown"], "example", [None]):
+        with pytest.raises(ValueError):
+            member_changes(packages, invalid)
+
+
+def test_one_policy_and_one_lint_batch_gate_the_required_check():
+    caller = workflow("pr-change-validation.yml")["jobs"]
     assert [
         name for name, job in caller.items() if "verify_runner" in job.get("with", {})
     ] == ["branch-checks"]
-    assert jobs["runner-policy"]["uses"] == "./.github/workflows/pr-runner-policy.yml"
-    assert set(validation["on"]["workflow_call"]["inputs"]) == {
-        "scope",
-        "verify_runner",
-    }
-    for name in (
-        "license-scan",
-        "readme-standards",
-        "tls-readme-workflow",
-        "verify",
-        "detect-changed-files",
-        "run-tests",
-        "run-tests-overflow",
-    ):
-        runner = jobs[name]["runs-on"]
-        assert "needs.runner-policy.outputs.trusted == 'true'" in runner
-        assert "|| 'ubuntu-latest'" in runner
-    assert jobs["lint"]["runs-on"] == "ubuntu-latest"
-    result = validation["on"]["workflow_call"]["outputs"]["package_result"]["value"]
-    for name in ("detect-changed-files", "lint", "run-tests", "run-tests-overflow"):
-        assert f"jobs.{name}.result == 'success'" in result
+    assert caller["branch-checks"]["uses"].endswith(
+        "/v0.10.0_validate_changed_files.yaml@master"
+    )
     gate = caller["detect-changed-files"]
     assert "always()" in gate["if"]
-    assert (
-        "needs.branch-checks.outputs.package_result"
-        in gate["steps"][0]["env"]["RESULT"]
-    )
+    assert gate["steps"][0]["env"]["RESULT"] == "${{ needs.branch-checks.result }}"
+    jobs = workflow("v0.10.0_validate_changed_files.yaml")["jobs"]
+    assert jobs["runner-policy"]["uses"] == "./.github/workflows/pr-runner-policy.yml"
+    steps = jobs["detect-changed-files"]["steps"]
+    (lint,) = [s for s in steps if s.get("uses") == "./.github/actions/lint-members"]
+    assert lint["with"]["members"] == "${{ steps.detect.outputs.lint_members }}"
+    for name, job in jobs.items():
+        if name.startswith("run-tests"):
+            assert "ruff" not in str(job["steps"]).lower()
+            assert "lint-members" not in str(job["steps"])
+            assert "needs.detect-changed-files.result == 'success'" in job["if"]
 
 
 def test_lint_includes_packages_with_reusable_test_evidence(tmp_path, monkeypatch):

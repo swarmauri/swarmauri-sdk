@@ -1,8 +1,8 @@
 """Exercise the package selector used by change validation."""
 
 import json
-from pathlib import Path
 import tomllib
+from pathlib import Path
 
 import pytest
 
@@ -42,7 +42,7 @@ def test_only_changed_code_once():
     ]
 
 
-@pytest.mark.parametrize("size", [0, 256, 257, 512, 513])
+@pytest.mark.parametrize("size", [0, 256, 257, 512, 513, 811, 1024, 1025])
 def test_matrix_capacity(size, monkeypatch, tmp_path):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("GITHUB_OUTPUT", "output")
@@ -55,8 +55,8 @@ def test_matrix_capacity(size, monkeypatch, tmp_path):
     Path("changed_files.bin").write_bytes(
         b"".join(f"pkgs/{root}/test.py\0".encode() for root in roots)
     )
-    if size > 512:
-        with pytest.raises(SystemExit, match="exceeding"):
+    if size > 1024:
+        with pytest.raises(SystemExit, match="More jobs"):
             main()
         assert not Path("output").exists()
         return
@@ -67,4 +67,6 @@ def test_matrix_capacity(size, monkeypatch, tmp_path):
     expected = [{"package_path": root, "tests": ""} for root in sorted(roots)]
     assert json.loads(outputs["lint_members"]) == sorted(roots)
     assert json.loads(outputs["matrix"]) == expected[:256]
-    assert json.loads(outputs["overflow_matrix"]) == expected[256:]
+    assert json.loads(outputs["overflow_matrix"]) == expected[256:512]
+    assert json.loads(outputs["matrix_3"]) == expected[512:768]
+    assert json.loads(outputs["matrix_4"]) == expected[768:]

@@ -6,21 +6,12 @@ on:
       verify_runner:
         type: boolean
         default: false
-      scope:
-        description: Standalone validation to run outside the PR pipeline
-        type: string
-        default: packages
-    outputs:
-      # Keep the required status scoped to change detection and package checks.
-      package_result:
-        value: >-
-          ${{ (jobs.runner-policy.result == 'success' || jobs.runner-policy.result == 'skipped') &&
-              jobs.detect-changed-files.result == 'success' &&
-              (jobs.lint.result == 'success' || jobs.detect-changed-files.outputs.lint_members == '[]') &&
-              (jobs.run-tests.result == 'success' || jobs.detect-changed-files.outputs.matrix == '[]') &&
-              (jobs.run-tests-overflow.result == 'success' || jobs.detect-changed-files.outputs.overflow_matrix == '[]') &&
-              'success' || 'failure' }}
   workflow_dispatch:
+    inputs:
+      members_json:
+        description: Optional JSON array of catalog member paths relative to pkgs
+        type: string
+        default: '[]'
 
 permissions:
   actions: read
@@ -28,7 +19,6 @@ permissions:
   pull-requests: read
 
 jobs:
-  # Callers can request verification but cannot supply a trust verdict.
   runner-policy:
     if: ${{ inputs.verify_runner }}
     uses: ./.github/workflows/pr-runner-policy.yml
@@ -36,13 +26,12 @@ jobs:
       pull-requests: read
   detect-changed-files:
     needs: runner-policy
-    if: ${{ !cancelled() && (!inputs.scope || inputs.scope == 'packages') }}
-    runs-on: &validation-runner >-
-      ${{ needs.runner-policy.outputs.trusted == 'true' &&
-        fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
-      lint_members: ${{ steps.detect.outputs.lint_members }}
+      matrix_4: ${{ steps.detect.outputs.matrix_4 }}
+      matrix_3: ${{ steps.detect.outputs.matrix_3 }}
       matrix: ${{ steps.detect.outputs.matrix }}
       overflow_matrix: ${{ steps.detect.outputs.overflow_matrix }}
 
@@ -74,12 +63,17 @@ jobs:
       - name: Get changed files
         id: files
         env:
+          MEMBERS_JSON: ${{ inputs.members_json }}
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -eo pipefail
           echo "Collecting changed files …"
-          git diff --name-only -z --no-renames "${BASE:-HEAD^}...${HEAD_SHA:-HEAD}" -- pkgs/ > changed_files.bin
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$MEMBERS_JSON" != "[]" ]]; then
+            python -m scripts.package_ci --write-members
+          else
+            git diff --name-only -z --no-renames "${BASE:-HEAD^}...${HEAD_SHA:-HEAD}" -- pkgs/ > changed_files.bin
+          fi
           tr '\0' '\n' < changed_files.bin
 
       # ──────────────────────────────────────────────────────────────────────────
@@ -99,6 +93,12 @@ jobs:
           REUSE_TESTS: ${{ needs.runner-policy.outputs.trusted }}
         run: python -m scripts.package_ci
 
+      - name: Check formatting and lint for all selected packages
+        if: steps.detect.outputs.lint_members != '[]'
+        uses: ./.github/actions/lint-members
+        with:
+          members: ${{ steps.detect.outputs.lint_members }}
+
       - uses: actions/upload-artifact@v4
         if: steps.detect.outputs.matrix != '[]'
         with:
@@ -107,23 +107,6 @@ jobs:
           if-no-files-found: error
           overwrite: true
 
-  # Use a hosted runner even when the batch mixes trusted and hosted-only packages.
-  lint:
-    needs: detect-changed-files
-    if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && needs.detect-changed-files.outputs.lint_members != '[]' }}
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: ./.github/actions/lint-members
-        with:
-          members: ${{ needs.detect-changed-files.outputs.lint_members }}
-
   # ─────────────────────────────────────────────────────────────────────────────
   # Job: run-tests  – executes once per package reported in matrix
   # ─────────────────────────────────────────────────────────────────────────────
@@ -131,22 +114,22 @@ jobs:
     name: run-tests (${{ matrix.package_tests.package_path }}, ${{ matrix.package_tests.tests || 'uncached' }})
     needs: [runner-policy, detect-changed-files]
     if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && (github.event_name != 'pull_request' || inputs.verify_runner) && needs.detect-changed-files.outputs.matrix != '[]' }}
-    runs-on: >-
-      ${{ needs.runner-policy.outputs.trusted == 'true' &&
+    runs-on: &package-runner >-
+      ${{ (needs.runner-policy.outputs.trusted == 'true' ||
+        (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' &&
+         github.workflow_ref == 'swarmauri/swarmauri-sdk/.github/workflows/v0.10.0_validate_changed_files.yaml@refs/heads/master')) &&
         matrix.package_tests.package_path != '70-experimental/swarmauri_rust_tokenizer' &&
         fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      max-parallel: 10
       matrix:
         package_tests: ${{ fromJSON(needs.detect-changed-files.outputs.matrix) }}
 
     env: &package-test-env
-      # Keep one matrix job per package so both 256-entry matrices remain usable.
       UV_LOCKED: "true"
+      PKG_PATH: ${{ matrix.package_tests.package_path }}
       PYTHON_VERSIONS: "3.11 3.12 3.13 3.14 3.15"
-      UNIQUE_VENV_PATH: "${{ github.workspace }}/.venv_core_${{ github.run_id }}"
       # Meson editable installs refer to the temporary isolated build tools.
       UV_NO_EDITABLE: ${{ (startsWith(matrix.package_tests.package_path, '70-experimental/RapidSimilarity/') || matrix.package_tests.package_path == '70-experimental/swarmauri_crypto_sodium') && 'true' || 'false' }}
 
@@ -157,25 +140,11 @@ jobs:
       - name: Check out code
         uses: actions/checkout@v4
 
-      # ────────────────────────────────────────────────────────────────────────
-      # Step: Set up Python ─ (uses: actions/setup-python@v5)
-      # ────────────────────────────────────────────────────────────────────────
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v6
         with:
-          python-version: '3.12'
+          version: '0.13.6'
+          enable-cache: false
 
-      # ────────────────────────────────────────────────────────────────────────
-      # Step: Create & activate venv
-      # ────────────────────────────────────────────────────────────────────────
-      - name: Create and activate virtual environment
-        run: |
-          python -m venv "$UNIQUE_VENV_PATH"
-          source "$UNIQUE_VENV_PATH/bin/activate"
-
-      # ────────────────────────────────────────────────────────────────────────
-      # Step: Install dependencies
-      # ────────────────────────────────────────────────────────────────────────
       - name: Provide the native linker for RustCrypto
         if: matrix.package_tests.package_path == '50-community/swarmauri_crypto_rust'
         run: |
@@ -184,28 +153,19 @@ jobs:
             sudo apt-get install -y build-essential
           fi
 
-      - name: Install dependencies
-        run: |
-          source "$UNIQUE_VENV_PATH/bin/activate"
-          python -m pip install --upgrade pip
-          pip install uv==0.13.6 poetry toml
-
       - uses: actions/download-artifact@v4
         with:
           name: package-lock-${{ github.run_id }}
           path: pkgs
 
-      # ────────────────────────────────────────────────────────────────────────
-      # Step: Run Pytests  (run all tests in package)
-      # ────────────────────────────────────────────────────────────────────────
+      - name: Provision supported interpreters
+        run: uv python install $PYTHON_VERSIONS
+
       - name: Run Pytests
         run: |
           set -o pipefail
-          source "$UNIQUE_VENV_PATH/bin/activate"
-          PKG_PATH="${{ matrix.package_tests.package_path }}"
-          echo "Running pytest in pkgs/$PKG_PATH"
           cd pkgs
-          PACKAGE_NAME=$(python -c "import toml, pathlib, sys; print(toml.load(pathlib.Path('$PKG_PATH')/'pyproject.toml')['project']['name'])")
+          PACKAGE_NAME=$(env -u UV_LOCKED uv run --no-project --python 3.12 python -c 'import os, pathlib, tomllib; print(tomllib.loads((pathlib.Path(os.environ["PKG_PATH"]) / "pyproject.toml").read_text(encoding="utf-8"))["project"]["name"])')
           case "$PKG_PATH" in
             50-community/swarmauri_parser_textblob)
               corpora=(punkt_tab averaged_perceptron_tagger_eng brown wordnet)
@@ -226,7 +186,7 @@ jobs:
           if (( ${#corpora[@]} )); then
             export NLTK_DATA="$RUNNER_TEMP/nltk_data"
             mkdir -p "$NLTK_DATA"
-            uv run --directory "$PKG_PATH" --package "$PACKAGE_NAME" --isolated --active \
+            uv run --directory "$PKG_PATH" --package "$PACKAGE_NAME" --isolated --python 3.12 \
               python - "${corpora[@]}" <<'PY'
           import os
           import sys
@@ -262,10 +222,7 @@ jobs:
     name: run-tests (${{ matrix.package_tests.package_path }}, ${{ matrix.package_tests.tests || 'uncached' }})
     needs: [runner-policy, detect-changed-files]
     if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && (github.event_name != 'pull_request' || inputs.verify_runner) && needs.detect-changed-files.outputs.overflow_matrix != '[]' }}
-    runs-on: >-
-      ${{ needs.runner-policy.outputs.trusted == 'true' &&
-        matrix.package_tests.package_path != '70-experimental/swarmauri_rust_tokenizer' &&
-        fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
+    runs-on: *package-runner
     timeout-minutes: 25
     strategy:
       fail-fast: false
@@ -274,145 +231,28 @@ jobs:
     env: *package-test-env
     steps: *package-test-steps
 
-  license-scan:
-    needs: runner-policy
-    permissions:
-      contents: read
-      pull-requests: read
-    if: >-
-      ${{ !cancelled() && (inputs.scope == 'license' ||
-          (inputs.scope == 'packages' && github.event_name == 'pull_request' && inputs.verify_runner && (github.base_ref == 'master' || github.base_ref == 'mono/dev'))) }}
-    runs-on: *validation-runner
-    steps:
-      - uses: actions/checkout@v4
+  run-tests-3:
+    name: run-tests (${{ matrix.package_tests.package_path }}, ${{ matrix.package_tests.tests || 'uncached' }})
+    needs: [runner-policy, detect-changed-files]
+    if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && (github.event_name != 'pull_request' || inputs.verify_runner) && needs.detect-changed-files.outputs.matrix_3 != '[]' }}
+    runs-on: *package-runner
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        package_tests: ${{ fromJSON(needs.detect-changed-files.outputs.matrix_3) }}
+    env: *package-test-env
+    steps: *package-test-steps
 
-      - uses: astral-sh/setup-uv@v3
-
-      - name: Run license scan
-        id: scan
-        continue-on-error: true
-        run: |
-          set -o pipefail
-          ./scripts/license_scan.py | tee license_report.log
-
-      - name: Upload license report
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: license-report
-          path: license_report.log
-
-      - name: Summarize and annotate
-        if: always()
-        run: |
-          echo "## License Scan Report" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          cat license_report.log >> "$GITHUB_STEP_SUMMARY"
-          if [[ "${{ steps.scan.outcome }}" == "failure" ]]; then
-            echo "" >> "$GITHUB_STEP_SUMMARY"
-            echo "### Disallowed licences" >> "$GITHUB_STEP_SUMMARY"
-            grep '^  - ' license_report.log >> "$GITHUB_STEP_SUMMARY"
-            grep '^  - ' license_report.log | while read -r line; do
-              pkg=$(echo "$line" | sed 's/  - //')
-              echo "::error title=Disallowed license::$pkg"
-            done
-            exit 1
-          fi
-        shell: bash
-
-  readme-standards:
-    needs: runner-policy
-    permissions:
-      contents: read
-      pull-requests: read
-    if: >-
-      ${{ !cancelled() && (inputs.scope == 'readme' ||
-          (inputs.scope == 'packages' && github.event_name == 'pull_request' && inputs.verify_runner)) }}
-    runs-on: *validation-runner
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-        with:
-          python-version: '3.12'
-      - name: Enforce every active Python package README
-        run: >-
-          uv run --no-project --with readme-standards==0.1.6 pytest
-          --readme-standards --readme-all --readme-root .
-          -c tools/readme/pytest.ini --confcutdir tools/readme tools/readme
-          --junitxml=readme-standards-results.xml
-      - name: Reject undefined inputs in maintained Python examples
-        run: >-
-          uv run --no-project --with ruff==0.15.21 ruff check --isolated
-          --select F821 --config 'include = ["**/docs/readme/*.py"]' .
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          name: readme-standards-results
-          path: readme-standards-results.xml
-
-  tls-readme-workflow:
-    needs: runner-policy
-    permissions:
-      contents: read
-      pull-requests: read
-    if: >-
-      ${{ !cancelled() && (inputs.scope == 'readme' ||
-          (inputs.scope == 'packages' && github.event_name == 'pull_request' && inputs.verify_runner)) }}
-    runs-on: *validation-runner
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-        with:
-          python-version: '3.12'
-      - name: Verify documented TLS capability and certificate-verified peer exchange
-        run: >-
-          uv run --no-project --with "pydantic>=2.10,<3" --with "pyyaml>=6.0.2"
-          --with "httpx>=0.27,<0.29" --with "numpy>=1.26.4" --with starlette
-          --with "toml>=0.10.2" --with "cryptography>=45" --with pytest
-          python tools/readme/verify_tls_examples.py --junitxml=tls-readme-results.xml
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          name: tls-readme-results
-          path: tls-readme-results.xml
-
-  verify:
-    needs: runner-policy
-    permissions:
-      contents: read
-      pull-requests: read
-    if: >-
-      ${{ !cancelled() && (inputs.scope == 'metadata' ||
-          (inputs.scope == 'packages' && github.event_name == 'pull_request' && inputs.verify_runner)) }}
-    runs-on: *validation-runner
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Check out the pull request baseline
-        if: github.event_name == 'pull_request'
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.base.sha }}
-          path: .metadata-base
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Run package verification
-        id: verify
-        continue-on-error: true
-        shell: bash
-        run: |
-          baseline=()
-          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
-            baseline=(--baseline .metadata-base)
-          fi
-          python scripts/verify_package_metadata.py "${baseline[@]}" | tee report.md
-      - name: Append report to summary
-        if: always()
-        run: cat report.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Fail if verification failed
-        if: steps.verify.outcome == 'failure'
-        run: exit 1
+  run-tests-4:
+    name: run-tests (${{ matrix.package_tests.package_path }}, ${{ matrix.package_tests.tests || 'uncached' }})
+    needs: [runner-policy, detect-changed-files]
+    if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && (github.event_name != 'pull_request' || inputs.verify_runner) && needs.detect-changed-files.outputs.matrix_4 != '[]' }}
+    runs-on: *package-runner
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        package_tests: ${{ fromJSON(needs.detect-changed-files.outputs.matrix_4) }}
+    env: *package-test-env
+    steps: *package-test-steps
