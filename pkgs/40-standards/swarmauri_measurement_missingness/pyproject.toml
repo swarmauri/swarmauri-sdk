@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_missingness"
-version = "0.1.0"
+version = "0.1.2"
 description = "A metric that evaluates the percentage of missing values in a dataset."
 readme = "README.md"
 license = "Apache-2.0"
@@ -15,7 +15,7 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["pandas", "swarmauri_base>=0.11.1,<0.12"]
+dependencies = ["pandas", "swarmauri_base>=0.11.7,<0.12"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]

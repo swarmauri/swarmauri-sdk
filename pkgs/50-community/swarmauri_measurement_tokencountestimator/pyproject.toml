@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_tokencountestimator"
-version = "0.11.0"
+version = "0.11.2"
 description = "Token-budget estimation measurement for Swarmauri using tiktoken encodings and prompt-length preflight checks."
 license = "Apache-2.0"
 readme = "README.md"
@@ -25,7 +25,7 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
-dependencies = ["tiktoken>=0.8.0", "swarmauri_core", "swarmauri_base"]
+dependencies = ["tiktoken>=0.8.0", "swarmauri_core", "swarmauri_base>=0.11.7,<0.12"]
 keywords = [
     "swarmauri",
     "measurement",

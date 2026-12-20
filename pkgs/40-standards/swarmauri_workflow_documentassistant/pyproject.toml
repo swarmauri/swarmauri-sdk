@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_workflow_documentassistant"
-version = "0.1.1"
+version = "0.1.2"
 description = "Compose an authenticated document assistant."
 readme = "README.md"
 license = "Apache-2.0"

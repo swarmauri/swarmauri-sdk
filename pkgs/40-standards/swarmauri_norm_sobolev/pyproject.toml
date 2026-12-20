@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_norm_sobolev"
-version = "0.1.0"
+version = "0.1.1"
 description = "Sobolev norm implementation that combines function and derivative norms."
 readme = "README.md"
 license = "Apache-2.0"

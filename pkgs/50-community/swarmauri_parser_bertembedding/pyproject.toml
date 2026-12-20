@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_parser_bertembedding"
-version = "0.11.0"
+version = "0.11.1"
 description = "BERT-based dense embedding parser for Swarmauri with batch text encoding and document metadata vectors."
 license = "Apache-2.0"
 readme = "README.md"
@@ -59,7 +59,7 @@ swarmauri_base = { workspace = true }
 swarmauri_standard = { workspace = true }
 
 [tool.pytest.ini_options]
-addopts = "--pylicense-accept-deps=tqdm"
+addopts = "--pylicense-accept-deps=huggingface-hub,tqdm"
 norecursedirs = ["combined", "scripts"]
 markers = [
     "test: standard test",
@@ -135,6 +135,9 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    # The 0.36.2 wheel ships Apache-2.0 in licenses/LICENSE but reports "Apache".
+    # Review the license again before changing this test pin or its pytest exception.
+    "huggingface-hub==0.36.2",
     "swarmauri_tests_pylicense",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",

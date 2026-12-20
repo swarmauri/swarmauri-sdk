@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_metric_levenshtein"
-version = "0.1.0"
+version = "0.1.1"
 description = "Implementation of Levenshtein distance metric."
 readme = "README.md"
 license = "Apache-2.0"
