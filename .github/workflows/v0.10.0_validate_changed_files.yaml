@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pull-requests: read
 
@@ -46,7 +47,7 @@ jobs:
         run: python -m pip install index.toml-contracts==0.4.0 packaging pytest
 
       - name: Validate index.toml
-        run: python -m pytest -q scripts/tests/test_index_toml.py scripts/tests/test_pypi_environment.py scripts/tests/test_package_ci.py
+        run: python -m pytest -q scripts/tests/test_index_toml.py scripts/tests/test_pypi_environment.py scripts/tests/test_package_ci.py scripts/tests/test_package_evidence.py
 
       - name: Validate Python version declarations
         run: python scripts/verify_python_support.py
@@ -56,25 +57,45 @@ jobs:
       # ──────────────────────────────────────────────────────────────────────────
       - name: Get changed files
         id: files
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -eo pipefail
           echo "Collecting changed files …"
-          git diff --name-only -z \
-            "${{ github.event.pull_request.base.sha }}" \
-            "${{ github.event.pull_request.head.sha }}" -- pkgs/ > changed_files.bin
+          git diff --name-only -z --no-renames "${BASE:-HEAD^}...${HEAD_SHA:-HEAD}" -- pkgs/ > changed_files.bin
           tr '\0' '\n' < changed_files.bin
 
       # ──────────────────────────────────────────────────────────────────────────
       # Step: Detect changes and generate package matrix (id=detect)
       # ──────────────────────────────────────────────────────────────────────────
+      - name: Resolve workspace once for the matrix
+        run: |
+          if test -s changed_files.bin; then
+            python -m pip install uv==0.13.6
+            uv lock --directory pkgs
+          fi
+
       - name: Detect changes and generate test matrix
         id: detect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REUSE_TESTS: ${{ needs.runner-policy.outputs.trusted }}
         run: python -m scripts.package_ci
+
+      - uses: actions/upload-artifact@v4
+        if: steps.detect.outputs.matrix != '[]'
+        with:
+          name: package-lock-${{ github.run_id }}
+          path: pkgs/uv.lock
+          if-no-files-found: error
+          overwrite: true
 
   # ─────────────────────────────────────────────────────────────────────────────
   # Job: run-tests  – executes once per package reported in matrix
   # ─────────────────────────────────────────────────────────────────────────────
   run-tests:
+    name: run-tests (${{ matrix.package_tests.package_path }}, ${{ matrix.package_tests.tests || 'uncached' }})
     needs: [runner-policy, detect-changed-files]
     if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && (github.event_name != 'pull_request' || inputs.verify_runner) && needs.detect-changed-files.outputs.matrix != '[]' }}
     runs-on: >-
@@ -90,6 +111,7 @@ jobs:
 
     env: &package-test-env
       # Keep one matrix job per package so both 256-entry matrices remain usable.
+      UV_LOCKED: "true"
       PYTHON_VERSIONS: "3.11 3.12 3.13 3.14 3.15"
       UNIQUE_VENV_PATH: "${{ github.workspace }}/.venv_core_${{ github.run_id }}"
       # Meson editable installs refer to the temporary isolated build tools.
@@ -133,7 +155,12 @@ jobs:
         run: |
           source "$UNIQUE_VENV_PATH/bin/activate"
           python -m pip install --upgrade pip
-          pip install uv poetry toml
+          pip install uv==0.13.6 poetry toml
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: package-lock-${{ github.run_id }}
+          path: pkgs
 
       # ────────────────────────────────────────────────────────────────────────
       # Step: Ruff Format  (package_path only)
@@ -223,6 +250,7 @@ jobs:
           exit "$result"
 
   run-tests-overflow:
+    name: run-tests (${{ matrix.package_tests.package_path }}, ${{ matrix.package_tests.tests || 'uncached' }})
     needs: [runner-policy, detect-changed-files]
     if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && (github.event_name != 'pull_request' || inputs.verify_runner) && needs.detect-changed-files.outputs.overflow_matrix != '[]' }}
     runs-on: >-

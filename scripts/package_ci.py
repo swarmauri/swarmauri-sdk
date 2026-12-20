@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import tomllib
 
+from scripts.package_evidence import filter_matrix
 from scripts.pypi_environment import ARCHIVED
 
 
@@ -37,6 +38,7 @@ def main():
     with open("index.toml", "rb") as catalog:
         packages = tomllib.load(catalog)["packages"]
     entries = select_packages(packages, Path("changed_files.bin").read_bytes())
+    entries = filter_matrix(entries)
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
         print(f"matrix={json.dumps(entries[:256], separators=(',', ':'))}", file=output)
         print(
