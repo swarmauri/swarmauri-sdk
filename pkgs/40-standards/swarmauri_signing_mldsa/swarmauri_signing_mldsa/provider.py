@@ -1,6 +1,7 @@
-"""Detached pure-mode signatures with OpenSSL 3.5 DER keys."""
+"""Detached ML-DSA signatures with DER keys or raw SSH composite keys."""
 
-from typing import Literal, ClassVar
+from typing import Literal
+from . import composite
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.signing.SigningBase import SigningBase
 from swarmauri_core.signing.types import Signature
@@ -18,7 +19,13 @@ from swarmauri_crypto_openssl.native import generate, signature
 @ComponentBase.register_type(SigningBase, "MlDsaSigner")
 class MlDsaSigner(SigningBase):
     type: Literal["MlDsaSigner"] = "MlDsaSigner"
-    algorithm: ClassVar[str] = "ML-DSA-65"
+    algorithm: Literal[
+        "ML-DSA-44",
+        "ML-DSA-65",
+        "ML-DSA-87",
+        "ssh-mldsa44-ed25519",
+        "mldsa44-ed25519",
+    ] = "ML-DSA-65"
 
     def supports(self):
         return {
@@ -28,7 +35,11 @@ class MlDsaSigner(SigningBase):
         }
 
     def generate_key(self, kid, version=1):
-        public, private = generate(self.algorithm)
+        public, private = (
+            composite.generate()
+            if self.algorithm in composite.ALIASES
+            else generate(self.algorithm)
+        )
         return KeyRef(
             kid,
             version,
@@ -44,7 +55,11 @@ class MlDsaSigner(SigningBase):
             raise UnsupportedAlgorithm("Unsupported signing profile")
         if KeyUse.SIGN not in key.uses:
             raise PermissionDenied("Signing not allowed")
-        result = signature(self.algorithm, key.material, payload)
+        result = (
+            composite.sign(key.material, payload)
+            if self.algorithm in composite.ALIASES
+            else signature(self.algorithm, key.material, payload)
+        )
         return (
             Signature(
                 key.kid, key.version, "raw", "detached", self.algorithm, result
@@ -81,8 +96,12 @@ class MlDsaSigner(SigningBase):
                 ) or record.sig != record.artifact:
                     continue
                 try:
-                    if isinstance(record.artifact, bytes) and signature(
-                        self.algorithm, der, payload, record.artifact
+                    if isinstance(record.artifact, bytes) and (
+                        composite.verify(der, payload, record.artifact)
+                        if self.algorithm in composite.ALIASES
+                        else signature(
+                            self.algorithm, der, payload, record.artifact
+                        )
                     ):
                         trusted.add(der)
                 except ValueError:

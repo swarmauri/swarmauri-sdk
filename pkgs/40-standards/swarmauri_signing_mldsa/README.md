@@ -3,7 +3,7 @@
 <!-- readme-standards:begin branding -->
 <p align="center"><a href="https://github.com/swarmauri/swarmauri-sdk"><img src="https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri.brand.theme.svg" alt="Swarmauri SDK" width="300"></a></p>
 <p align="center"><strong>swarmauri_signing_mldsa</strong></p>
-<p align="center">Detached ML-DSA-65 signatures</p>
+<p align="center">Detached ML-DSA and SSH composite signatures</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_signing_mldsa/"><img alt="pypi: swarmauri_signing_mldsa unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=swarmauri_signing_mldsa%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_signing_mldsa/pyproject.toml"><img alt="Source version: 0.1.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -33,24 +33,24 @@
 
 ### Summary
 
-`swarmauri_signing_mldsa`: Detached ML-DSA-65 signatures
+`swarmauri_signing_mldsa`: Detached ML-DSA and SSH composite signatures
 
 ### Why This Package
 
-`swarmauri_signing_mldsa` isolates this responsibility: Detached ML-DSA-65 signatures. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_signing_mldsa/swarmauri_signing_mldsa/provider.py) exposes `MlDsaSigner`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
+`swarmauri_signing_mldsa` isolates this responsibility: Detached ML-DSA and SSH composite signatures. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_signing_mldsa/swarmauri_signing_mldsa/provider.py) exposes `MlDsaSigner`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
 
 ### When to Use
 
-Choose `swarmauri_signing_mldsa` when your integration needs Detached ML-DSA-65 signatures. Match the imports below to your application boundary and install its declared dependencies before using the example.
+Choose `swarmauri_signing_mldsa` when your integration needs Detached ML-DSA and SSH composite signatures. Match the imports below to your application boundary and install its declared dependencies before using the example.
 
 ### Features
 
-- Detached ML-DSA-65 signatures.
+- Detached ML-DSA and SSH composite signatures.
 - Discover MlDsaSigner using SDK entry points.
 
 ### Non-Goals
 
-`swarmauri_signing_mldsa` owns Detached ML-DSA-65 signatures. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
+`swarmauri_signing_mldsa` owns Detached ML-DSA and SSH composite signatures. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
 
 ---
 
@@ -117,6 +117,14 @@ The example prints the provider's declared capabilities.
 
 ## Usage
 
+Select `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`, or `ssh-mldsa44-ed25519`
+with `MlDsaSigner(algorithm=...)`. The default remains `ML-DSA-65`.
+The short name `mldsa44-ed25519` is also accepted. For SSH framing, use
+`swarmauri_signing_mldsa.composite` with `generate()` (raw public key and private seeds),
+`public_blob(public)`, `sign_blob(secret, data)`, and
+`verify_blob(key_blob, data, signature_blob)`. Both components must verify.
+Keep private seeds secret. SSH signatures use an empty application context.
+
 ### Common Workflows
 
 <!-- readme-standards:begin example.usage -->
@@ -160,7 +168,7 @@ Use the explicit `swarmauri_signing_mldsa` imports documented below and keep col
 
 ### What It Owns
 
-`swarmauri_signing_mldsa` is located in `standards` and owns Detached ML-DSA-65 signatures. Source-declared APIs include `MlDsaSigner`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_signing_mldsa/pyproject.toml) records its direct dependency boundary.
+`swarmauri_signing_mldsa` is located in `standards` and owns Detached ML-DSA and SSH composite signatures. Source-declared APIs include `MlDsaSigner`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_signing_mldsa/pyproject.toml) records its direct dependency boundary.
 
 ### Public API and Import Surfaces
 
@@ -237,7 +245,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 ### Why
 
-**Why select this package?** `swarmauri_signing_mldsa` provides Detached ML-DSA-65 signatures; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
+**Why select this package?** `swarmauri_signing_mldsa` provides Detached ML-DSA and SSH composite signatures; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
 
 ### How
 
