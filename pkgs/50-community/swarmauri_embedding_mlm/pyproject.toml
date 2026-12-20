@@ -62,7 +62,7 @@ swarmauri_base = { workspace = true }
 swarmauri_standard = { workspace = true }
 
 [tool.pytest.ini_options]
-addopts = "--pylicense-accept-deps=nvidia-cublas-cu12,nvidia-cuda-cupti-cu12,nvidia-cuda-nvrtc-cu12,nvidia-cuda-runtime-cu12,nvidia-cudnn-cu12,nvidia-cufft-cu12,nvidia-cufile-cu12,nvidia-curand-cu12,nvidia-cusolver-cu12,nvidia-cusparse-cu12,nvidia-cusparselt-cu12,nvidia-nccl-cu12,nvidia-nvjitlink-cu12,nvidia-nvtx-cu12,tqdm"
+addopts = "--pylicense-accept-deps=huggingface-hub,nvidia-cublas-cu12,nvidia-cuda-cupti-cu12,nvidia-cuda-nvrtc-cu12,nvidia-cuda-runtime-cu12,nvidia-cudnn-cu12,nvidia-cufft-cu12,nvidia-cufile-cu12,nvidia-curand-cu12,nvidia-cusolver-cu12,nvidia-cusparse-cu12,nvidia-cusparselt-cu12,nvidia-nccl-cu12,nvidia-nvjitlink-cu12,nvidia-nvtx-cu12,tqdm"
 norecursedirs = ["combined", "scripts"]
 markers = [
     "test: standard test",
@@ -138,6 +138,9 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    # The 0.36.2 wheel ships Apache-2.0 in licenses/LICENSE but reports "Apache".
+    # Review the license again before changing this test pin or its pytest exception.
+    "huggingface-hub==0.36.2",
     "swarmauri_tests_pylicense",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
