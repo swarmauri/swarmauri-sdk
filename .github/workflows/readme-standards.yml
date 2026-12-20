@@ -20,6 +20,10 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: '3.12'
+          version: '0.13.6'
+          enable-cache: true
+          cache-dependency-glob: '.github/workflows/readme-standards.yml'
+          cache-suffix: ${{ github.job }}
       - name: Enforce every active Python package README
         run: >-
           uv run --no-project --with readme-standards==0.1.6 pytest
@@ -28,7 +32,7 @@ jobs:
           --junitxml=readme-standards-results.xml
       - name: Reject undefined inputs in maintained Python examples
         run: >-
-          uv run --no-project --with ruff==0.15.21 ruff check --isolated
+          uvx --from ruff==0.15.21 ruff check --isolated
           --select F821 --config 'include = ["**/docs/readme/*.py"]' .
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
@@ -44,6 +48,10 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: '3.12'
+          version: '0.13.6'
+          enable-cache: true
+          cache-dependency-glob: '.github/workflows/readme-standards.yml'
+          cache-suffix: ${{ github.job }}
       - name: Verify documented TLS capability and certificate-verified peer exchange
         run: >-
           uv run --no-project --with "pydantic>=2.10,<3" --with "pyyaml>=6.0.2"

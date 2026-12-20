@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: v0.10.0-mono-prepare-validate-dispatch
+  group: v0.10.0-mono-prepare-validate-dispatch-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:

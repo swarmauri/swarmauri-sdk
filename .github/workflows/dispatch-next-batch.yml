@@ -1,0 +1,66 @@
+name: Dispatch next ordered publishing batch
+on:
+  workflow_call:
+    inputs:
+      plan:
+        type: string
+        required: true
+      bump_type:
+        type: string
+        required: true
+      set_version:
+        type: string
+        default: ''
+      publish_mode:
+        type: string
+        default: auto
+      cadence_seconds:
+        type: string
+        default: '0'
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          PLAN: ${{ inputs.plan }}
+          BUMP_TYPE: ${{ inputs.bump_type }}
+          SET_VERSION: ${{ inputs.set_version }}
+          PUBLISH_MODE: ${{ inputs.publish_mode }}
+          CADENCE: ${{ inputs.cadence_seconds }}
+        with:
+          script: |
+            const {include} = JSON.parse(process.env.PLAN);
+            if (!Array.isArray(include) || !include.length ||
+                include.some(b => !Array.isArray(b.members) || !b.members.length ||
+                  b.members.some(m => typeof m !== 'string'))) {
+              throw new Error('Expected an ordered list of nonempty batches');
+            }
+            const [batch, ...remaining] = include;
+            const inputs = {
+              members_json: JSON.stringify(batch.members),
+              batch_index: String(batch.index),
+              batch_label: batch.label,
+              bump_type: process.env.BUMP_TYPE,
+              set_version: process.env.SET_VERSION,
+              publish_mode: process.env.PUBLISH_MODE,
+              cadence_seconds: process.env.CADENCE,
+              remaining_plan: remaining.length ? JSON.stringify({include: remaining}) : '',
+            };
+            await github.rest.actions.createWorkflowDispatch({
+              ...context.repo,
+              workflow_id: 'v0.10.0_mono_prepare_validate_publish_batch.yaml',
+              ref: context.ref,
+              inputs,
+            });
+            await core.summary.addRaw(
+              'Dispatched batch ' + batch.index + '. Remaining batches: ' + remaining.length +
+              '. Each batch dispatches its successor only after successful publication. ' +
+              'Check the batch runs for publication results.'
+            ).write();

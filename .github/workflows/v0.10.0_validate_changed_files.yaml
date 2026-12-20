@@ -79,6 +79,12 @@ jobs:
       # ──────────────────────────────────────────────────────────────────────────
       # Step: Detect changes and generate package matrix (id=detect)
       # ──────────────────────────────────────────────────────────────────────────
+      - name: Restore matching workspace resolution
+        uses: actions/cache@v4
+        with:
+          path: pkgs/uv.lock
+          key: sdk-lock-uv-0.13.6-${{ hashFiles('pkgs/**/pyproject.toml', 'pkgs/**/uv.toml', 'uv.toml', '.python-version', 'pkgs/.python-version') }}
+
       - name: Resolve workspace once for the matrix
         run: |
           if test -s changed_files.bin; then

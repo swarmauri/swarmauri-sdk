@@ -28,7 +28,7 @@ jobs:
       - name: Install dependencies for testing
         run: |
           echo "::notice::Installing Python test dependencies..."
-          pip install uv pytest toml
+          pip install uv==0.13.6 toml
 
       - name: Bump Version Placeholder
         run: |
@@ -50,7 +50,7 @@ jobs:
           MEMBER="${{ github.event.inputs.member }}"
           echo "::notice::Running Ruff format on $MEMBER"
           PACKAGE_NAME=$(python -c "import toml; print(toml.load('${{ github.workspace }}/pkgs/${MEMBER}/pyproject.toml')['project']['name'])")
-          uv run --directory "$MEMBER" --package "$PACKAGE_NAME" --isolated --active --with "ruff==0.15.21" ruff format . --config "${{ github.workspace }}/pkgs/pyproject.toml"
+          uvx --from ruff==0.15.21 ruff format "$MEMBER" --config "${{ github.workspace }}/pkgs/pyproject.toml"
 
       - name: Ruff lint check & fix
         run: |
@@ -58,7 +58,7 @@ jobs:
           MEMBER="${{ github.event.inputs.member }}"
           echo "::notice::Running Ruff lint check & fix on $MEMBER"
           PACKAGE_NAME=$(python -c "import toml; print(toml.load('${{ github.workspace }}/pkgs/${MEMBER}/pyproject.toml')['project']['name'])")
-          uv run --directory "$MEMBER" --package "$PACKAGE_NAME" --isolated --active --with "ruff==0.15.21" ruff check . --fix --config "${{ github.workspace }}/pkgs/pyproject.toml"
+          uvx --from ruff==0.15.21 ruff check "$MEMBER" --fix --config "${{ github.workspace }}/pkgs/pyproject.toml"
 
       - name: Run tests for member
         run: |
