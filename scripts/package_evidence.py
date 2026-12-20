@@ -1,12 +1,13 @@
 """Reuse only successful package jobs from this trusted PR and base."""
 
-from collections import defaultdict
 import hashlib
 import json
 import os
-from pathlib import Path
 import subprocess
 import tomllib
+from collections import defaultdict
+from pathlib import Path
+from time import monotonic
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -75,14 +76,15 @@ def api(endpoint):
         return json.load(response)
 
 
-def successful_jobs(pr):
+def successful_jobs(pr, wanted=None):
+    deadline = monotonic() + 15
     query = urlencode(
-        dict(
-            branch=pr["head"]["ref"],
-            event="pull_request",
-            status="completed",
-            per_page=5,
-        )
+        {
+            "branch": pr["head"]["ref"],
+            "event": "pull_request",
+            "status": "completed",
+            "per_page": 5,
+        }
     )
     runs = api("actions/workflows/pr-change-validation.yml/runs?" + query)
     for run in runs["workflow_runs"]:
@@ -93,7 +95,10 @@ def successful_jobs(pr):
             or run["head_repository"]["full_name"] != os.environ["GITHUB_REPOSITORY"]
         ):
             continue
-        for page in range(1, 7):
+        for page in range(1, 12):
+            if monotonic() >= deadline:
+                print("Evidence lookup budget reached. Testing unmatched packages.")
+                return
             jobs = api(f"actions/runs/{run['id']}/jobs?per_page=100&page={page}")[
                 "jobs"
             ]
@@ -103,6 +108,10 @@ def successful_jobs(pr):
                     for step in job.get("steps", [])
                 ):
                     yield job["name"], job["html_url"]
+                    if wanted is not None:
+                        wanted.discard(job["name"])
+                        if not wanted:
+                            return
             if len(jobs) < 100:
                 break
 
@@ -120,7 +129,12 @@ def filter_matrix(entries):
             lock = tomllib.load(stream)
         tree = subprocess.check_output(["git", "ls-tree", "-rz", "HEAD"])
         keys = fingerprints(lock, tree, pr["base"]["sha"])
-        passed = dict(successful_jobs(pr))
+        wanted = {
+            f"branch-checks / run-tests ({path}, {keys[path]})"
+            for entry in entries
+            if (path := entry["package_path"]) in keys
+        }
+        passed = dict(successful_jobs(pr, wanted)) if wanted else {}
     except (
         OSError,
         ValueError,

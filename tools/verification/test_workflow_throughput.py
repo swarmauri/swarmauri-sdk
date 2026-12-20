@@ -1,5 +1,6 @@
 """Guard PR concurrency and the default batch publishing path."""
 
+import subprocess
 from pathlib import Path
 
 import yaml
@@ -125,3 +126,145 @@ def test_metadata_delegates_only_migrated_readmes(tmp_path):
     assert rows[0]["readme"] is None
     assert ("pkgs/example", "readme") not in failures(rows)
     assert ("pkgs/example", "license_file") in failures(rows)
+
+
+def test_ordered_dispatch_advances_once_and_stops_after_last_batch():
+    dispatcher = workflow("v0.10.0_mono_prepare_validate_publish.yaml")["jobs"]
+    batch = workflow("v0.10.0_mono_prepare_validate_publish_batch.yaml")["jobs"]
+    for job in (dispatcher["dispatch-batches"], batch["dispatch-next"]):
+        assert job["uses"] == "./.github/workflows/dispatch-next-batch.yml"
+    assert batch["dispatch-next"]["needs"] == "release"
+    assert "needs.release.result == 'success'" in batch["dispatch-next"]["if"]
+    assert "inputs.remaining_plan != ''" in batch["dispatch-next"]["if"]
+    code = workflow("dispatch-next-batch.yml")["jobs"]["dispatch"]["steps"][0]["with"][
+        "script"
+    ]
+    assert "setTimeout" not in code
+    harness = (
+        """
+    const assert = require("node:assert/strict");
+    const calls = [];
+    const context = {repo:{owner:"org",repo:"repo"},ref:"refs/heads/master"};
+    const github = {rest:{actions:{createWorkflowDispatch: async data=>calls.push(data)}}};
+    const core = {summary:{addRaw:()=>({write:async()=>{}})}};
+    async function dispatch() {
+    """
+        + code
+        + """
+    }
+    (async()=>{
+      process.env.PLAN = JSON.stringify({include:[1,2,3].map(index=>({
+        index, label:"batch"+index, members:["layer/pkg"+index]
+      }))});
+      process.env.BUMP_TYPE="patch";
+      process.env.PUBLISH_MODE="trusted";
+      process.env.CADENCE="0";
+      for (let i=1;i<=3;i++) {
+        await dispatch();
+        assert.equal(calls.length, i);
+        const {inputs,ref} = calls.at(-1);
+        assert.equal(ref,context.ref);
+        assert.equal(inputs.batch_index,String(i));
+        assert.deepEqual(JSON.parse(inputs.members_json),["layer/pkg"+i]);
+        assert.equal(inputs.publish_mode,"trusted");
+        assert.equal(inputs.cadence_seconds,"0");
+        process.env.PLAN=inputs.remaining_plan;
+      }
+      assert.equal(process.env.PLAN,"");
+      process.env.PLAN='{"include":[]}';
+      await assert.rejects(dispatch);
+      assert.equal(calls.length,3);
+    })().catch(error=>{console.error(error);process.exitCode=1});
+    """
+    )
+    subprocess.run(["node", "-"], input=harness, text=True, check=True, timeout=10)
+
+
+def test_release_builds_do_not_publish_and_gates_are_required():
+    batch = workflow("v0.10.0_mono_prepare_validate_publish_batch.yaml")
+    assert "concurrency" not in batch
+    jobs = batch["jobs"]
+    build, release = jobs["build"], jobs["release"]
+    assert "max-parallel" not in build["strategy"]
+    assert build["permissions"] == {"contents": "read"}
+    assert "environment" not in build
+    assert "build" in release["needs"]
+    assert "needs.build.result == 'success'" in release["if"]
+    assert release["strategy"]["max-parallel"] == "1"
+    assert release["concurrency"]["queue"] == "max"
+    assert jobs["commit"]["concurrency"]["queue"] == "max"
+    upload = next(
+        step
+        for step in build["steps"]
+        if step.get("uses") == "actions/upload-artifact@v4"
+    )
+    download = next(
+        step
+        for step in release["steps"]
+        if step.get("uses") == "actions/download-artifact@v4"
+    )
+    assert upload["with"]["name"] == download["with"]["name"]
+    assert "needs.commit.outputs.checkout_ref" in upload["with"]["name"]
+    single = workflow("v0.10.0_single_prepare_validate_publish.yaml")["jobs"]
+    for flow in (jobs, single):
+        assert "needs.pypi_approval_gate.result == 'success'" in flow["release"]["if"]
+        assert (
+            flow["pypi_approval_gate"]["environment"]["name"]
+            == "pypi-new-package-approval"
+        )
+        assert any(
+            "Verify PyPI" in step.get("name", "") for step in flow["release"]["steps"]
+        )
+    assert "needs.test.outputs.changed == 'true'" in single["commit"]["if"]
+    assert (
+        "needs.test.outputs.changed == 'false' && needs.commit.result == 'skipped'"
+        in single["release"]["if"]
+    )
+    assert "needs.test.result == 'success'" in single["release"]["if"]
+
+
+def test_matching_evidence_stops_before_older_pages(monkeypatch):
+    from scripts import package_evidence
+
+    monkeypatch.setenv("GITHUB_REPOSITORY", "owner/sdk")
+    pr = {"number": 1, "base": {"sha": "base"}, "head": {"ref": "topic"}}
+
+    def api(endpoint):
+        if "workflows/" in endpoint:
+            return {
+                "workflow_runs": [
+                    {
+                        "id": 1,
+                        "display_title": "Validate PR #1 on base",
+                        "head_repository": {"full_name": "owner/sdk"},
+                    }
+                ]
+            }
+        assert endpoint.endswith("&page=1")
+        return {
+            "jobs": [
+                {
+                    "name": "matched",
+                    "html_url": "link",
+                    "conclusion": "success",
+                    "steps": [{"name": "Run Pytests", "conclusion": "success"}],
+                }
+            ]
+            * 100
+        }
+
+    monkeypatch.setattr(package_evidence, "api", api)
+    assert list(package_evidence.successful_jobs(pr, {"matched"})) == [
+        ("matched", "link")
+    ]
+
+
+def test_build_only_cannot_write_or_publish():
+    batch = workflow("v0.10.0_mono_prepare_validate_publish_batch.yaml")
+    jobs = batch["jobs"]
+    for job in ("commit", "release"):
+        assert "!inputs.build_only" in jobs[job]["if"]
+    assert "needs.test.result == 'success'" in jobs["build"]["if"]
+    assert "needs.commit.result == 'skipped'" in jobs["build"]["if"]
+    assert "needs.pypi_approval_gate.result == 'success'" in jobs["build"]["if"]
+    assert "needs.release.result == 'success'" in jobs["dispatch-next"]["if"]

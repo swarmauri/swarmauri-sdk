@@ -27,9 +27,14 @@ jobs:
           ref: ${{ github.event.pull_request.base.sha }}
           path: .metadata-base
           persist-credentials: false
-      - uses: actions/setup-python@v5
+          sparse-checkout: |
+            pkgs
+            tools/readme
+      - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.11"
+          version: "0.13.6"
+          enable-cache: false
       - name: Run package verification
         id: verify
         continue-on-error: true
@@ -39,7 +44,7 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
             baseline=(--baseline .metadata-base)
           fi
-          python scripts/verify_package_metadata.py "${baseline[@]}" | tee report.md
+          uv run --no-project python scripts/verify_package_metadata.py "${baseline[@]}" | tee report.md
       - name: Append report to summary
         if: always()
         run: cat report.md >> "$GITHUB_STEP_SUMMARY"

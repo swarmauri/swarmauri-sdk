@@ -27,7 +27,7 @@ jobs:
       - name: Install dependencies for testing
         run: |
           echo "::notice::Installing Python test dependencies..."
-          pip install uv pytest toml
+          pip install uv==0.13.6 toml
 
       - name: Check package formatting and lint
         uses: ./.github/actions/lint-members

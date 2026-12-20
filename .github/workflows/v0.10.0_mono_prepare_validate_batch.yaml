@@ -14,10 +14,6 @@ on:
         description: "Batch label for logging"
         required: false
 
-concurrency:
-  group: v0.10.0-mono-prepare-validate-batch-${{ github.run_id }}
-  cancel-in-progress: false
-
 jobs:
   set-matrix:
     if: ${{ !cancelled() }}
@@ -84,7 +80,7 @@ jobs:
           python-version: '3.x'
 
       - name: Install dependencies for testing
-        run: pip install uv pytest toml
+        run: pip install uv==0.13.6 toml
 
       - name: Bump Version Placeholder
         run: |
@@ -126,6 +122,9 @@ jobs:
           if-no-files-found: warn
 
   commit:
+    concurrency:
+      group: sdk-batch-writes-${{ github.ref }}
+      queue: max
     name: Commit Changes
     needs: [set-matrix, test]
     runs-on: ubuntu-latest
