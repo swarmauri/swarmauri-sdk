@@ -14,7 +14,7 @@ from swarmauri_core.cipher_suites import (
 )
 
 _ML_DSA: tuple[Alg, ...] = ("ML-DSA-44", "ML-DSA-65", "ML-DSA-87")
-_ML_DSA_LEVEL = {"ML-DSA-44": 1, "ML-DSA-65": 3, "ML-DSA-87": 5}
+_ML_DSA_LEVEL = {"ML-DSA-44": 2, "ML-DSA-65": 3, "ML-DSA-87": 5}
 
 
 @ComponentBase.register_type(CipherSuiteBase, "Fips204CipherSuite")
