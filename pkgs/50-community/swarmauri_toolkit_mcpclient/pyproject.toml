@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_toolkit_mcpclient"
-version = "0.1.0"
+version = "0.1.1"
 description = "Discover and call Model Context Protocol server tools from Swarmauri agents."
 readme = "README.md"
 license = "Apache-2.0"

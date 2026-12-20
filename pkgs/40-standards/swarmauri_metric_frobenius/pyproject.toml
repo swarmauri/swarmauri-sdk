@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_metric_frobenius"
-version = "0.1.0"
+version = "0.1.1"
 description = "Implementation of the Frobenius metric for matrices."
 readme = "README.md"
 license = "Apache-2.0"

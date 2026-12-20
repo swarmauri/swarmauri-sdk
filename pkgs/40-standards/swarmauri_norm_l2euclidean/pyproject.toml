@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_norm_l2euclidean"
-version = "0.1.0"
+version = "0.1.1"
 description = "Implementation of the Euclidean (L2) norm."
 readme = "README.md"
 license = "Apache-2.0"

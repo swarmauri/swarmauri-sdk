@@ -1,4 +1,6 @@
 from typing import Literal
+from swarmauri_core.guardrails import GuardrailContext
+from swarmauri_policy_negativeknowledge import NegativeKnowledgePolicy
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.search_strategies.SearchStrategyBase import (
     SearchStrategyBase,
@@ -18,5 +20,14 @@ class NegativeKnowledgeSearchStrategy(SearchStrategyBase):
 
     def propose(self, context, *, archive, scope, key=str):
         for edit in context:
-            if not archive.excludes(key(edit), scope):
+            identity = key(edit)
+            if isinstance(archive, NegativeKnowledgePolicy):
+                allowed = archive.evaluate(
+                    GuardrailContext(
+                        "propose", identity, metadata={"scope": scope}
+                    )
+                ).allowed
+            else:
+                allowed = not archive.excludes(identity, scope)
+            if allowed:
                 yield edit
