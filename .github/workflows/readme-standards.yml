@@ -12,17 +12,8 @@ permissions:
   contents: read
   pull-requests: read
 jobs:
-  runner-policy:
-    if: ${{ inputs.verify_runner }}
-    uses: ./.github/workflows/pr-runner-policy.yml
-    permissions:
-      pull-requests: read
   readme-standards:
-    needs: runner-policy
-    if: ${{ !cancelled() }}
-    runs-on: >-
-      ${{ needs.runner-policy.outputs.trusted == 'true' &&
-        fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -46,11 +37,7 @@ jobs:
           path: readme-standards-results.xml
 
   tls-readme-workflow:
-    needs: runner-policy
-    if: ${{ !cancelled() }}
-    runs-on: >-
-      ${{ needs.runner-policy.outputs.trusted == 'true' &&
-        fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

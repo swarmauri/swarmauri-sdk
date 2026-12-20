@@ -30,3 +30,42 @@ def test_batch_publication_delay_is_opt_in():
             for line in step.get("run", "").splitlines()
         ):
             assert "inputs.cadence_seconds != '0'" in step.get("if", "")
+
+
+def test_only_package_jobs_use_trusted_capacity():
+    validation = workflow("v0.10.0_validate_changed_files.yaml")["jobs"]
+    assert validation["detect-changed-files"]["runs-on"] == "ubuntu-latest"
+    for name in (
+        "pr-runner-policy.yml",
+        "readme-standards.yml",
+        "v0.10.0_license-scan.yml",
+        "v0.10.0_package-metadata.yaml",
+    ):
+        assert all(
+            job["runs-on"] == "ubuntu-latest" for job in workflow(name)["jobs"].values()
+        )
+    matrices = [job for key, job in validation.items() if key.startswith("run-tests")]
+    from scripts.package_ci import MATRICES
+
+    assert len(matrices) == len(MATRICES)
+    for job, key in zip(matrices, MATRICES):
+        assert f"outputs.{key})" in job["strategy"]["matrix"]["package_tests"]
+        assert "max-parallel" not in job["strategy"]
+        assert "needs.runner-policy.outputs.trusted" in job["runs-on"]
+        assert job["env"]["PYTHON_VERSIONS"] == "3.11 3.12 3.13 3.14 3.15"
+        assert job["env"]["UV_LOCKED"] == "true"
+
+
+def test_manual_validation_only_accepts_active_catalog_members():
+    import pytest
+
+    from scripts.package_ci import member_changes
+
+    packages = [{"layer": "40-standards", "path": "pkgs/40-standards/example"}]
+    assert (
+        member_changes(packages, ["40-standards/example"])
+        == b"pkgs/40-standards/example/pyproject.toml\0"
+    )
+    for invalid in ([], ["../example"], ["unknown"], "example", [None]):
+        with pytest.raises(ValueError):
+            member_changes(packages, invalid)

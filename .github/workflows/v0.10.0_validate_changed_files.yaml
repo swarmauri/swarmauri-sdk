@@ -7,6 +7,11 @@ on:
         type: boolean
         default: false
   workflow_dispatch:
+    inputs:
+      members_json:
+        description: Optional JSON array of catalog member paths relative to pkgs
+        type: string
+        default: '[]'
 
 permissions:
   actions: read
@@ -22,11 +27,11 @@ jobs:
   detect-changed-files:
     needs: runner-policy
     if: ${{ !cancelled() }}
-    runs-on: >-
-      ${{ needs.runner-policy.outputs.trusted == 'true' &&
-        fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
+      matrix_4: ${{ steps.detect.outputs.matrix_4 }}
+      matrix_3: ${{ steps.detect.outputs.matrix_3 }}
       matrix: ${{ steps.detect.outputs.matrix }}
       overflow_matrix: ${{ steps.detect.outputs.overflow_matrix }}
 
@@ -58,12 +63,17 @@ jobs:
       - name: Get changed files
         id: files
         env:
+          MEMBERS_JSON: ${{ inputs.members_json }}
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -eo pipefail
           echo "Collecting changed files …"
-          git diff --name-only -z --no-renames "${BASE:-HEAD^}...${HEAD_SHA:-HEAD}" -- pkgs/ > changed_files.bin
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$MEMBERS_JSON" != "[]" ]]; then
+            python -m scripts.package_ci --write-members
+          else
+            git diff --name-only -z --no-renames "${BASE:-HEAD^}...${HEAD_SHA:-HEAD}" -- pkgs/ > changed_files.bin
+          fi
           tr '\0' '\n' < changed_files.bin
 
       # ──────────────────────────────────────────────────────────────────────────
@@ -98,22 +108,22 @@ jobs:
     name: run-tests (${{ matrix.package_tests.package_path }}, ${{ matrix.package_tests.tests || 'uncached' }})
     needs: [runner-policy, detect-changed-files]
     if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && (github.event_name != 'pull_request' || inputs.verify_runner) && needs.detect-changed-files.outputs.matrix != '[]' }}
-    runs-on: >-
-      ${{ needs.runner-policy.outputs.trusted == 'true' &&
+    runs-on: &package-runner >-
+      ${{ (needs.runner-policy.outputs.trusted == 'true' ||
+        (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' &&
+         github.workflow_ref == 'swarmauri/swarmauri-sdk/.github/workflows/v0.10.0_validate_changed_files.yaml@refs/heads/master')) &&
         matrix.package_tests.package_path != '70-experimental/swarmauri_rust_tokenizer' &&
         fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      max-parallel: 10
       matrix:
         package_tests: ${{ fromJSON(needs.detect-changed-files.outputs.matrix) }}
 
     env: &package-test-env
-      # Keep one matrix job per package so both 256-entry matrices remain usable.
       UV_LOCKED: "true"
+      PKG_PATH: ${{ matrix.package_tests.package_path }}
       PYTHON_VERSIONS: "3.11 3.12 3.13 3.14 3.15"
-      UNIQUE_VENV_PATH: "${{ github.workspace }}/.venv_core_${{ github.run_id }}"
       # Meson editable installs refer to the temporary isolated build tools.
       UV_NO_EDITABLE: ${{ (startsWith(matrix.package_tests.package_path, '70-experimental/RapidSimilarity/') || matrix.package_tests.package_path == '70-experimental/swarmauri_crypto_sodium') && 'true' || 'false' }}
 
@@ -124,25 +134,11 @@ jobs:
       - name: Check out code
         uses: actions/checkout@v4
 
-      # ────────────────────────────────────────────────────────────────────────
-      # Step: Set up Python ─ (uses: actions/setup-python@v5)
-      # ────────────────────────────────────────────────────────────────────────
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v6
         with:
-          python-version: '3.12'
+          version: '0.13.6'
+          enable-cache: false
 
-      # ────────────────────────────────────────────────────────────────────────
-      # Step: Create & activate venv
-      # ────────────────────────────────────────────────────────────────────────
-      - name: Create and activate virtual environment
-        run: |
-          python -m venv "$UNIQUE_VENV_PATH"
-          source "$UNIQUE_VENV_PATH/bin/activate"
-
-      # ────────────────────────────────────────────────────────────────────────
-      # Step: Install dependencies
-      # ────────────────────────────────────────────────────────────────────────
       - name: Provide the native linker for RustCrypto
         if: matrix.package_tests.package_path == '50-community/swarmauri_crypto_rust'
         run: |
@@ -151,52 +147,25 @@ jobs:
             sudo apt-get install -y build-essential
           fi
 
-      - name: Install dependencies
-        run: |
-          source "$UNIQUE_VENV_PATH/bin/activate"
-          python -m pip install --upgrade pip
-          pip install uv==0.13.6 poetry toml
-
       - uses: actions/download-artifact@v4
         with:
           name: package-lock-${{ github.run_id }}
           path: pkgs
 
-      # ────────────────────────────────────────────────────────────────────────
-      # Step: Ruff Format  (package_path only)
-      # ────────────────────────────────────────────────────────────────────────
       - name: Ruff Format
-        run: |
-          source "$UNIQUE_VENV_PATH/bin/activate"
-          PKG_PATH="${{ matrix.package_tests.package_path }}"
-          echo "Running ruff format on pkgs/$PKG_PATH"
-          cd pkgs
-          PACKAGE_NAME=$(python -c "import toml, pathlib, sys; print(toml.load(pathlib.Path('$PKG_PATH')/'pyproject.toml')['project']['name'])")
-          uv run --directory "$PKG_PATH" --package "$PACKAGE_NAME" --isolated --active --with "ruff==0.15.21" ruff format . --config "${{ github.workspace }}/pkgs/pyproject.toml"
+        run: uvx --from ruff==0.15.21 ruff format "pkgs/$PKG_PATH" --config pkgs/pyproject.toml
 
-      # ────────────────────────────────────────────────────────────────────────
-      # Step: Ruff Check  (package_path only)
-      # ────────────────────────────────────────────────────────────────────────
       - name: Ruff Check
-        run: |
-          source "$UNIQUE_VENV_PATH/bin/activate"
-          PKG_PATH="${{ matrix.package_tests.package_path }}"
-          echo "Running ruff check on pkgs/$PKG_PATH"
-          cd pkgs
-          PACKAGE_NAME=$(python -c "import toml, pathlib, sys; print(toml.load(pathlib.Path('$PKG_PATH')/'pyproject.toml')['project']['name'])")
-          uv run --directory "$PKG_PATH" --package "$PACKAGE_NAME" --isolated --active --with "ruff==0.15.21" ruff check . --fix --config "${{ github.workspace }}/pkgs/pyproject.toml"
+        run: uvx --from ruff==0.15.21 ruff check "pkgs/$PKG_PATH" --fix --config pkgs/pyproject.toml
 
-      # ────────────────────────────────────────────────────────────────────────
-      # Step: Run Pytests  (run all tests in package)
-      # ────────────────────────────────────────────────────────────────────────
+      - name: Provision supported interpreters
+        run: uv python install $PYTHON_VERSIONS
+
       - name: Run Pytests
         run: |
           set -o pipefail
-          source "$UNIQUE_VENV_PATH/bin/activate"
-          PKG_PATH="${{ matrix.package_tests.package_path }}"
-          echo "Running pytest in pkgs/$PKG_PATH"
           cd pkgs
-          PACKAGE_NAME=$(python -c "import toml, pathlib, sys; print(toml.load(pathlib.Path('$PKG_PATH')/'pyproject.toml')['project']['name'])")
+          PACKAGE_NAME=$(env -u UV_LOCKED uv run --no-project --python 3.12 python -c 'import os, pathlib, tomllib; print(tomllib.loads((pathlib.Path(os.environ["PKG_PATH"]) / "pyproject.toml").read_text(encoding="utf-8"))["project"]["name"])')
           case "$PKG_PATH" in
             50-community/swarmauri_parser_textblob)
               corpora=(punkt_tab averaged_perceptron_tagger_eng brown wordnet)
@@ -217,7 +186,7 @@ jobs:
           if (( ${#corpora[@]} )); then
             export NLTK_DATA="$RUNNER_TEMP/nltk_data"
             mkdir -p "$NLTK_DATA"
-            uv run --directory "$PKG_PATH" --package "$PACKAGE_NAME" --isolated --active \
+            uv run --directory "$PKG_PATH" --package "$PACKAGE_NAME" --isolated --python 3.12 \
               python - "${corpora[@]}" <<'PY'
           import os
           import sys
@@ -253,14 +222,37 @@ jobs:
     name: run-tests (${{ matrix.package_tests.package_path }}, ${{ matrix.package_tests.tests || 'uncached' }})
     needs: [runner-policy, detect-changed-files]
     if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && (github.event_name != 'pull_request' || inputs.verify_runner) && needs.detect-changed-files.outputs.overflow_matrix != '[]' }}
-    runs-on: >-
-      ${{ needs.runner-policy.outputs.trusted == 'true' &&
-        matrix.package_tests.package_path != '70-experimental/swarmauri_rust_tokenizer' &&
-        fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
+    runs-on: *package-runner
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
         package_tests: ${{ fromJSON(needs.detect-changed-files.outputs.overflow_matrix) }}
+    env: *package-test-env
+    steps: *package-test-steps
+
+  run-tests-3:
+    name: run-tests (${{ matrix.package_tests.package_path }}, ${{ matrix.package_tests.tests || 'uncached' }})
+    needs: [runner-policy, detect-changed-files]
+    if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && (github.event_name != 'pull_request' || inputs.verify_runner) && needs.detect-changed-files.outputs.matrix_3 != '[]' }}
+    runs-on: *package-runner
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        package_tests: ${{ fromJSON(needs.detect-changed-files.outputs.matrix_3) }}
+    env: *package-test-env
+    steps: *package-test-steps
+
+  run-tests-4:
+    name: run-tests (${{ matrix.package_tests.package_path }}, ${{ matrix.package_tests.tests || 'uncached' }})
+    needs: [runner-policy, detect-changed-files]
+    if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && (github.event_name != 'pull_request' || inputs.verify_runner) && needs.detect-changed-files.outputs.matrix_4 != '[]' }}
+    runs-on: *package-runner
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        package_tests: ${{ fromJSON(needs.detect-changed-files.outputs.matrix_4) }}
     env: *package-test-env
     steps: *package-test-steps

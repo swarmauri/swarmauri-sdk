@@ -59,17 +59,11 @@ jobs:
     needs: current-head
     if: github.base_ref == 'master' || github.base_ref == 'mono/dev'
     uses: swarmauri/swarmauri-sdk/.github/workflows/v0.10.0_license-scan.yml@master
-    with:
-      verify_runner: true
 
   readme:
     needs: current-head
     uses: swarmauri/swarmauri-sdk/.github/workflows/readme-standards.yml@master
-    with:
-      verify_runner: true
 
   metadata:
     needs: current-head
     uses: swarmauri/swarmauri-sdk/.github/workflows/v0.10.0_package-metadata.yaml@master
-    with:
-      verify_runner: true
