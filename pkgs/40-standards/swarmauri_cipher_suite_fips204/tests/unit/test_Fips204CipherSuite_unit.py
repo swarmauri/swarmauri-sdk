@@ -82,7 +82,11 @@ def test_policy_exposes_expected_metadata(
 
     assert policy["fips"] == "204"
     assert policy["nist_document"] == "ML-DSA"
-    assert policy["nist_security_levels"]["ML-DSA-65"] == 3
+    assert policy["nist_security_levels"] == {
+        "ML-DSA-44": 2,
+        "ML-DSA-65": 3,
+        "ML-DSA-87": 5,
+    }
 
 
 @pytest.mark.unit
@@ -99,7 +103,7 @@ def test_normalize_with_explicit_alg(cipher_suite: Fips204CipherSuite) -> None:
     assert descriptor["mapped"] == {"provider": "ml-dsa:ML-DSA-44"}
     assert descriptor["params"] == {"context": "test"}
     assert descriptor["constraints"] == {
-        "nistLevel": 1,
+        "nistLevel": 2,
         "category": "post-quantum",
     }
     assert descriptor["policy"] == cipher_suite.policy()
