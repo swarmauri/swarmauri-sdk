@@ -50,26 +50,32 @@ jobs:
     steps:
       - name: Report change validation result
         env:
-          RESULT: ${{ needs.branch-checks.result }}
+          # Older master revisions only expose the overall workflow result.
+          RESULT: ${{ needs.branch-checks.outputs.package_result || needs.branch-checks.result }}
         run: |
           echo "Change validation finished with $RESULT"
           test "$RESULT" = success
 
+  # During rollout @master still runs only the package jobs. Fall back to
+  # hosted checks until it returns package_result. Remove after cutover.
   license:
-    needs: current-head
-    if: github.base_ref == 'master' || github.base_ref == 'mono/dev'
+    needs: [current-head, branch-checks]
+    if: >-
+      !cancelled() && needs.current-head.result == 'success' &&
+      needs.branch-checks.outputs.package_result == '' &&
+      (github.base_ref == 'master' || github.base_ref == 'mono/dev')
     uses: swarmauri/swarmauri-sdk/.github/workflows/v0.10.0_license-scan.yml@master
-    with:
-      verify_runner: true
 
   readme:
-    needs: current-head
+    needs: [current-head, branch-checks]
+    if: >-
+      !cancelled() && needs.current-head.result == 'success' &&
+      needs.branch-checks.outputs.package_result == ''
     uses: swarmauri/swarmauri-sdk/.github/workflows/readme-standards.yml@master
-    with:
-      verify_runner: true
 
   metadata:
-    needs: current-head
+    needs: [current-head, branch-checks]
+    if: >-
+      !cancelled() && needs.current-head.result == 'success' &&
+      needs.branch-checks.outputs.package_result == ''
     uses: swarmauri/swarmauri-sdk/.github/workflows/v0.10.0_package-metadata.yaml@master
-    with:
-      verify_runner: true

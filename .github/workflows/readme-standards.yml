@@ -9,62 +9,13 @@ on:
     branches: [master]
   workflow_dispatch:
 permissions:
+  actions: read
   contents: read
   pull-requests: read
-jobs:
-  runner-policy:
-    if: ${{ inputs.verify_runner }}
-    uses: ./.github/workflows/pr-runner-policy.yml
-    permissions:
-      pull-requests: read
-  readme-standards:
-    needs: runner-policy
-    if: ${{ !cancelled() }}
-    runs-on: >-
-      ${{ needs.runner-policy.outputs.trusted == 'true' &&
-        fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-        with:
-          python-version: '3.12'
-      - name: Enforce every active Python package README
-        run: >-
-          uv run --no-project --with readme-standards==0.1.6 pytest
-          --readme-standards --readme-all --readme-root .
-          -c tools/readme/pytest.ini --confcutdir tools/readme tools/readme
-          --junitxml=readme-standards-results.xml
-      - name: Reject undefined inputs in maintained Python examples
-        run: >-
-          uv run --no-project --with ruff==0.15.21 ruff check --isolated
-          --select F821 --config 'include = ["**/docs/readme/*.py"]' .
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          name: readme-standards-results
-          path: readme-standards-results.xml
 
-  tls-readme-workflow:
-    needs: runner-policy
-    if: ${{ !cancelled() }}
-    runs-on: >-
-      ${{ needs.runner-policy.outputs.trusted == 'true' &&
-        fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-        with:
-          python-version: '3.12'
-      - name: Verify documented TLS capability and certificate-verified peer exchange
-        run: >-
-          uv run --no-project --with "pydantic>=2.10,<3" --with "pyyaml>=6.0.2"
-          --with "httpx>=0.27,<0.29" --with "numpy>=1.26.4" --with starlette
-          --with "toml>=0.10.2" --with "cryptography>=45" --with pytest
-          python tools/readme/verify_tls_examples.py --junitxml=tls-readme-results.xml
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          name: tls-readme-results
-          path: tls-readme-results.xml
+jobs:
+  readme:
+    uses: ./.github/workflows/v0.10.0_validate_changed_files.yaml
+    with:
+      verify_runner: ${{ inputs.verify_runner || false }}
+      scope: readme

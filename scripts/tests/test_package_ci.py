@@ -65,5 +65,6 @@ def test_matrix_capacity(size, monkeypatch, tmp_path):
         line.split("=", 1) for line in Path("output").read_text().splitlines()
     )
     expected = [{"package_path": root, "tests": ""} for root in sorted(roots)]
+    assert json.loads(outputs["lint_members"]) == sorted(roots)
     assert json.loads(outputs["matrix"]) == expected[:256]
     assert json.loads(outputs["overflow_matrix"]) == expected[256:]

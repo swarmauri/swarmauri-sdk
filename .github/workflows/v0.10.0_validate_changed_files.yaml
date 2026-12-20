@@ -6,6 +6,20 @@ on:
       verify_runner:
         type: boolean
         default: false
+      scope:
+        description: Standalone validation to run outside the PR pipeline
+        type: string
+        default: packages
+    outputs:
+      # Keep the required status scoped to change detection and package checks.
+      package_result:
+        value: >-
+          ${{ (jobs.runner-policy.result == 'success' || jobs.runner-policy.result == 'skipped') &&
+              jobs.detect-changed-files.result == 'success' &&
+              (jobs.lint.result == 'success' || jobs.detect-changed-files.outputs.lint_members == '[]') &&
+              (jobs.run-tests.result == 'success' || jobs.detect-changed-files.outputs.matrix == '[]') &&
+              (jobs.run-tests-overflow.result == 'success' || jobs.detect-changed-files.outputs.overflow_matrix == '[]') &&
+              'success' || 'failure' }}
   workflow_dispatch:
 
 permissions:
@@ -14,6 +28,7 @@ permissions:
   pull-requests: read
 
 jobs:
+  # Callers can request verification but cannot supply a trust verdict.
   runner-policy:
     if: ${{ inputs.verify_runner }}
     uses: ./.github/workflows/pr-runner-policy.yml
@@ -21,12 +36,13 @@ jobs:
       pull-requests: read
   detect-changed-files:
     needs: runner-policy
-    if: ${{ !cancelled() }}
-    runs-on: >-
+    if: ${{ !cancelled() && (!inputs.scope || inputs.scope == 'packages') }}
+    runs-on: &validation-runner >-
       ${{ needs.runner-policy.outputs.trusted == 'true' &&
         fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
     timeout-minutes: 10
     outputs:
+      lint_members: ${{ steps.detect.outputs.lint_members }}
       matrix: ${{ steps.detect.outputs.matrix }}
       overflow_matrix: ${{ steps.detect.outputs.overflow_matrix }}
 
@@ -90,6 +106,23 @@ jobs:
           path: pkgs/uv.lock
           if-no-files-found: error
           overwrite: true
+
+  # Use a hosted runner even when the batch mixes trusted and hosted-only packages.
+  lint:
+    needs: detect-changed-files
+    if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && needs.detect-changed-files.outputs.lint_members != '[]' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/lint-members
+        with:
+          members: ${{ needs.detect-changed-files.outputs.lint_members }}
 
   # ─────────────────────────────────────────────────────────────────────────────
   # Job: run-tests  – executes once per package reported in matrix
@@ -161,30 +194,6 @@ jobs:
         with:
           name: package-lock-${{ github.run_id }}
           path: pkgs
-
-      # ────────────────────────────────────────────────────────────────────────
-      # Step: Ruff Format  (package_path only)
-      # ────────────────────────────────────────────────────────────────────────
-      - name: Ruff Format
-        run: |
-          source "$UNIQUE_VENV_PATH/bin/activate"
-          PKG_PATH="${{ matrix.package_tests.package_path }}"
-          echo "Running ruff format on pkgs/$PKG_PATH"
-          cd pkgs
-          PACKAGE_NAME=$(python -c "import toml, pathlib, sys; print(toml.load(pathlib.Path('$PKG_PATH')/'pyproject.toml')['project']['name'])")
-          uv run --directory "$PKG_PATH" --package "$PACKAGE_NAME" --isolated --active --with "ruff==0.15.21" ruff format . --config "${{ github.workspace }}/pkgs/pyproject.toml"
-
-      # ────────────────────────────────────────────────────────────────────────
-      # Step: Ruff Check  (package_path only)
-      # ────────────────────────────────────────────────────────────────────────
-      - name: Ruff Check
-        run: |
-          source "$UNIQUE_VENV_PATH/bin/activate"
-          PKG_PATH="${{ matrix.package_tests.package_path }}"
-          echo "Running ruff check on pkgs/$PKG_PATH"
-          cd pkgs
-          PACKAGE_NAME=$(python -c "import toml, pathlib, sys; print(toml.load(pathlib.Path('$PKG_PATH')/'pyproject.toml')['project']['name'])")
-          uv run --directory "$PKG_PATH" --package "$PACKAGE_NAME" --isolated --active --with "ruff==0.15.21" ruff check . --fix --config "${{ github.workspace }}/pkgs/pyproject.toml"
 
       # ────────────────────────────────────────────────────────────────────────
       # Step: Run Pytests  (run all tests in package)
@@ -264,3 +273,146 @@ jobs:
         package_tests: ${{ fromJSON(needs.detect-changed-files.outputs.overflow_matrix) }}
     env: *package-test-env
     steps: *package-test-steps
+
+  license-scan:
+    needs: runner-policy
+    permissions:
+      contents: read
+      pull-requests: read
+    if: >-
+      ${{ !cancelled() && (inputs.scope == 'license' ||
+          (inputs.scope == 'packages' && github.event_name == 'pull_request' && inputs.verify_runner && (github.base_ref == 'master' || github.base_ref == 'mono/dev'))) }}
+    runs-on: *validation-runner
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v3
+
+      - name: Run license scan
+        id: scan
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          ./scripts/license_scan.py | tee license_report.log
+
+      - name: Upload license report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: license-report
+          path: license_report.log
+
+      - name: Summarize and annotate
+        if: always()
+        run: |
+          echo "## License Scan Report" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          cat license_report.log >> "$GITHUB_STEP_SUMMARY"
+          if [[ "${{ steps.scan.outcome }}" == "failure" ]]; then
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "### Disallowed licences" >> "$GITHUB_STEP_SUMMARY"
+            grep '^  - ' license_report.log >> "$GITHUB_STEP_SUMMARY"
+            grep '^  - ' license_report.log | while read -r line; do
+              pkg=$(echo "$line" | sed 's/  - //')
+              echo "::error title=Disallowed license::$pkg"
+            done
+            exit 1
+          fi
+        shell: bash
+
+  readme-standards:
+    needs: runner-policy
+    permissions:
+      contents: read
+      pull-requests: read
+    if: >-
+      ${{ !cancelled() && (inputs.scope == 'readme' ||
+          (inputs.scope == 'packages' && github.event_name == 'pull_request' && inputs.verify_runner)) }}
+    runs-on: *validation-runner
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+      - name: Enforce every active Python package README
+        run: >-
+          uv run --no-project --with readme-standards==0.1.6 pytest
+          --readme-standards --readme-all --readme-root .
+          -c tools/readme/pytest.ini --confcutdir tools/readme tools/readme
+          --junitxml=readme-standards-results.xml
+      - name: Reject undefined inputs in maintained Python examples
+        run: >-
+          uv run --no-project --with ruff==0.15.21 ruff check --isolated
+          --select F821 --config 'include = ["**/docs/readme/*.py"]' .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: readme-standards-results
+          path: readme-standards-results.xml
+
+  tls-readme-workflow:
+    needs: runner-policy
+    permissions:
+      contents: read
+      pull-requests: read
+    if: >-
+      ${{ !cancelled() && (inputs.scope == 'readme' ||
+          (inputs.scope == 'packages' && github.event_name == 'pull_request' && inputs.verify_runner)) }}
+    runs-on: *validation-runner
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+      - name: Verify documented TLS capability and certificate-verified peer exchange
+        run: >-
+          uv run --no-project --with "pydantic>=2.10,<3" --with "pyyaml>=6.0.2"
+          --with "httpx>=0.27,<0.29" --with "numpy>=1.26.4" --with starlette
+          --with "toml>=0.10.2" --with "cryptography>=45" --with pytest
+          python tools/readme/verify_tls_examples.py --junitxml=tls-readme-results.xml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: tls-readme-results
+          path: tls-readme-results.xml
+
+  verify:
+    needs: runner-policy
+    permissions:
+      contents: read
+      pull-requests: read
+    if: >-
+      ${{ !cancelled() && (inputs.scope == 'metadata' ||
+          (inputs.scope == 'packages' && github.event_name == 'pull_request' && inputs.verify_runner)) }}
+    runs-on: *validation-runner
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out the pull request baseline
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .metadata-base
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run package verification
+        id: verify
+        continue-on-error: true
+        shell: bash
+        run: |
+          baseline=()
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            baseline=(--baseline .metadata-base)
+          fi
+          python scripts/verify_package_metadata.py "${baseline[@]}" | tee report.md
+      - name: Append report to summary
+        if: always()
+        run: cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Fail if verification failed
+        if: steps.verify.outcome == 'failure'
+        run: exit 1

@@ -15,13 +15,12 @@ jobs:
   test:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Setup Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: '3.x'
 
@@ -29,6 +28,11 @@ jobs:
         run: |
           echo "::notice::Installing Python test dependencies..."
           pip install uv pytest toml
+
+      - name: Check package formatting and lint
+        uses: ./.github/actions/lint-members
+        with:
+          members: '[${{ toJSON(inputs.member) }}]'
 
       - name: Bump Version Placeholder
         run: |
@@ -43,22 +47,6 @@ jobs:
           echo "::notice::Package name detected: $PACKAGE_NAME"
 
           uv run --active scripts/bump_pyproject_version.py --bump patch ${{ github.workspace }}/pkgs/${{ github.event.inputs.member }}/pyproject.toml
-
-      - name: Ruff format
-        run: |
-          cd pkgs
-          MEMBER="${{ github.event.inputs.member }}"
-          echo "::notice::Running Ruff format on $MEMBER"
-          PACKAGE_NAME=$(python -c "import toml; print(toml.load('${{ github.workspace }}/pkgs/${MEMBER}/pyproject.toml')['project']['name'])")
-          uv run --directory "$MEMBER" --package "$PACKAGE_NAME" --isolated --active --with "ruff==0.15.21" ruff format . --config "${{ github.workspace }}/pkgs/pyproject.toml"
-
-      - name: Ruff lint check & fix
-        run: |
-          cd pkgs
-          MEMBER="${{ github.event.inputs.member }}"
-          echo "::notice::Running Ruff lint check & fix on $MEMBER"
-          PACKAGE_NAME=$(python -c "import toml; print(toml.load('${{ github.workspace }}/pkgs/${MEMBER}/pyproject.toml')['project']['name'])")
-          uv run --directory "$MEMBER" --package "$PACKAGE_NAME" --isolated --active --with "ruff==0.15.21" ruff check . --fix --config "${{ github.workspace }}/pkgs/pyproject.toml"
 
       - name: Run tests for member
         run: |
@@ -102,15 +90,15 @@ jobs:
     name: Commit Changes
     needs: test
     runs-on: ubuntu-latest
-    if: ${{ !cancelled() && always() }}
+    if: ${{ needs.test.result == 'success' }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           ref: ${{ github.ref }}
 
       - name: Setup Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: '3.x'
 
@@ -149,7 +137,7 @@ jobs:
           git add .
           if ! git diff-index --quiet HEAD; then
             echo "::notice::Changes detected; committing and pushing..."
-            git commit -m "chore: apply automatic formatting and lint fixes"
+            git commit -m "chore: prepare package versions"
             git pull --rebase origin "${{ github.ref }}"
             git push origin HEAD:"${{ github.ref }}" --force
           else

@@ -133,9 +133,15 @@ jobs:
           print(f"Prepared matrix for {len(members)} members.")
           PY
 
+      - name: Check package formatting and lint
+        uses: ./.github/actions/lint-members
+        with:
+          members: ${{ inputs.members_json }}
+          discover-config: "true"
+
   test:
     needs: set-matrix
-    if: ${{ !cancelled() && needs.set-matrix.outputs.has_members == 'true' }}
+    if: ${{ !cancelled() && needs.set-matrix.result == 'success' && needs.set-matrix.outputs.has_members == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -174,24 +180,6 @@ jobs:
           fi
 
           uv run --active scripts/bump_pyproject_version.py $VERSION_ARG ${{ github.workspace }}/pkgs/${MEMBER}/pyproject.toml
-
-      - name: Ruff format
-        run: |
-          cd pkgs
-          MEMBER="${{ matrix.member }}"
-          echo "Running tests for workspace member: $MEMBER"
-          PACKAGE_NAME="${{ matrix.package_name }}"
-          echo "Package name: $PACKAGE_NAME"
-          uv run --exact --directory "$MEMBER" --package "$PACKAGE_NAME" --isolated --active --with "ruff==0.15.21" ruff format --check .
-
-      - name: Ruff lint check
-        run: |
-          cd pkgs
-          MEMBER="${{ matrix.member }}"
-          echo "Running tests for workspace member: $MEMBER"
-          PACKAGE_NAME="${{ matrix.package_name }}"
-          echo "Package name: $PACKAGE_NAME"
-          uv run --exact --directory "$MEMBER" --package "$PACKAGE_NAME" --isolated --active --with "ruff==0.15.21" ruff check .
 
       - name: Run tests for member ${{ matrix.member }}
         run: |
@@ -316,7 +304,7 @@ jobs:
   pypi_approval_gate:
     name: PyPI approval gate (batch)
     needs: set-matrix
-    if: ${{ !cancelled() && needs.set-matrix.outputs.has_members == 'true' && needs.set-matrix.outputs.approval_required == 'true' }}
+    if: ${{ !cancelled() && needs.set-matrix.result == 'success' && needs.set-matrix.outputs.has_members == 'true' && needs.set-matrix.outputs.approval_required == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:

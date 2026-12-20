@@ -38,8 +38,11 @@ def main():
     with open("index.toml", "rb") as catalog:
         packages = tomllib.load(catalog)["packages"]
     entries = select_packages(packages, Path("changed_files.bin").read_bytes())
+    # Reusable pytest evidence never exempts a package from linting.
+    members = [entry["package_path"] for entry in entries]
     entries = filter_matrix(entries)
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+        print(f"lint_members={json.dumps(members)}", file=output)
         print(f"matrix={json.dumps(entries[:256], separators=(',', ':'))}", file=output)
         print(
             f"overflow_matrix={json.dumps(entries[256:], separators=(',', ':'))}",

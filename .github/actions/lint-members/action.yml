@@ -1,0 +1,19 @@
+name: Check package formatting and lint
+description: Check one JSON array of workspace members with the pinned Ruff version
+inputs:
+  members:
+    description: JSON array of paths relative to pkgs
+    required: true
+  discover-config:
+    description: Use package-specific configuration for batch publication
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        MEMBERS_JSON: ${{ inputs.members }}
+        DISCOVER_CONFIG: ${{ inputs.discover-config }}
+      run: |
+        python -m pip install ruff==0.15.21
+        python scripts/lint_members.py

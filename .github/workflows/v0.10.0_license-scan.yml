@@ -8,53 +8,13 @@ on:
         type: boolean
         default: false
 permissions:
+  actions: read
   contents: read
   pull-requests: read
 
 jobs:
-  runner-policy:
-    if: ${{ inputs.verify_runner }}
-    uses: ./.github/workflows/pr-runner-policy.yml
-    permissions:
-      pull-requests: read
-  license-scan:
-    needs: runner-policy
-    if: ${{ !cancelled() }}
-    runs-on: >-
-      ${{ needs.runner-policy.outputs.trusted == 'true' &&
-        fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: astral-sh/setup-uv@v3
-
-      - name: Run license scan
-        id: scan
-        continue-on-error: true
-        run: |
-          set -o pipefail
-          ./scripts/license_scan.py | tee license_report.log
-
-      - name: Upload license report
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: license-report
-          path: license_report.log
-
-      - name: Summarize and annotate
-        if: always()
-        run: |
-          echo "## License Scan Report" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          cat license_report.log >> "$GITHUB_STEP_SUMMARY"
-          if [[ "${{ steps.scan.outcome }}" == "failure" ]]; then
-            echo "" >> "$GITHUB_STEP_SUMMARY"
-            echo "### Disallowed licences" >> "$GITHUB_STEP_SUMMARY"
-            grep '^  - ' license_report.log >> "$GITHUB_STEP_SUMMARY"
-            grep '^  - ' license_report.log | while read -r line; do
-              pkg=$(echo "$line" | sed 's/  - //')
-              echo "::error title=Disallowed license::$pkg"
-            done
-            exit 1
-          fi
-        shell: bash
+  license:
+    uses: ./.github/workflows/v0.10.0_validate_changed_files.yaml
+    with:
+      verify_runner: ${{ inputs.verify_runner || false }}
+      scope: license

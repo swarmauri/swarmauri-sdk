@@ -65,6 +65,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/pypi_environment.py
 
+      - name: Check package formatting and lint
+        uses: ./.github/actions/lint-members
+        with:
+          members: '[${{ toJSON(inputs.member) }}]'
+
   test:
     needs: package-info
     if: ${{ !cancelled() && needs.package-info.result == 'success' }}
@@ -98,22 +103,6 @@ jobs:
           fi
 
           uv run --active scripts/bump_pyproject_version.py "${VERSION_ARG[@]}" "$GITHUB_WORKSPACE/pkgs/$MEMBER/pyproject.toml"
-
-      - name: Ruff format
-        run: |
-          cd pkgs
-          MEMBER="${{ github.event.inputs.member }}"
-          PACKAGE_NAME="${{ needs.package-info.outputs.package_name }}"
-          echo "::notice::Running Ruff format on $MEMBER"
-          uv run --directory "$MEMBER" --package "$PACKAGE_NAME" --isolated --active --with "ruff==0.15.21" ruff format --check . --config "${{ github.workspace }}/pkgs/pyproject.toml"
-
-      - name: Ruff lint check
-        run: |
-          cd pkgs
-          MEMBER="${{ github.event.inputs.member }}"
-          PACKAGE_NAME="${{ needs.package-info.outputs.package_name }}"
-          echo "::notice::Running Ruff lint check on $MEMBER"
-          uv run --directory "$MEMBER" --package "$PACKAGE_NAME" --isolated --active --with "ruff==0.15.21" ruff check . --config "${{ github.workspace }}/pkgs/pyproject.toml"
 
       - name: Run tests
         run: |
