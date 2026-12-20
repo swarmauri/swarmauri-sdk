@@ -224,6 +224,7 @@ jobs:
         with:
           ref: ${{ needs.commit.outputs.release_sha || github.sha }}
           fetch-depth: 0
+          filter: blob:none
 
       - name: Setup Python
         uses: actions/setup-python@v5
