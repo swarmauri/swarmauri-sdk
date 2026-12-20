@@ -2,6 +2,8 @@ import logging
 from swarmauri_base.measurements.pairwise import lp
 from typing import List, Literal, Sequence
 
+from swarmauri_core.metrics.IRealVectorMetric import IRealVectorMetric
+from swarmauri_core.measurements.types import RealVector
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.metrics.MetricBase import MetricBase
 from swarmauri_core.matrices.IMatrix import IMatrix
@@ -13,7 +15,7 @@ logger = logging.getLogger(__name__)
 
 
 @ComponentBase.register_type(MetricBase, "EuclideanMetric")
-class EuclideanMetric(MetricBase):
+class EuclideanMetric(MetricBase, IRealVectorMetric):
     """
     Euclidean metric (L2 distance) implementation.
 
@@ -367,3 +369,6 @@ class EuclideanMetric(MetricBase):
         except (TypeError, ValueError) as e:
             logger.error(f"Error checking triangle inequality: {e}")
             return False
+
+    def evaluate(self, x: RealVector, y: RealVector) -> float:
+        return self.distance(x, y)

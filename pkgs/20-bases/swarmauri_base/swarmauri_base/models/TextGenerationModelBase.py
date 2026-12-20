@@ -1,4 +1,7 @@
 from abc import abstractmethod
+from swarmauri_core.guardrails import GuardrailContext, IGuardrail
+from swarmauri_base.guardrails.enforcement import enforce_all
+from pydantic import Field
 from .ModelBase import ModelBase
 from swarmauri_core.models.ITextGenerationModel import (
     GenerationRequest,
@@ -9,6 +12,10 @@ from swarmauri_core.models.ITextGenerationModel import (
 
 class TextGenerationModelBase(ModelBase, ITextGenerationModel):
     """Count frames before generation and reject invalid usage."""
+
+    token_policy: IGuardrail | None = Field(
+        default=None, exclude=True, frozen=True
+    )
 
     @abstractmethod
     def encode(self, packet: bytes) -> tuple[int, ...]: ...
@@ -21,6 +28,17 @@ class TextGenerationModelBase(ModelBase, ITextGenerationModel):
         ids = self.encode(request.prompt.encode())
         if not ids or len(ids) > request.input_limit:
             raise ValueError("Input exceeds budget or is empty")
+        if self.token_policy is not None:
+            enforce_all(
+                (self.token_policy,),
+                GuardrailContext(
+                    "generate",
+                    metadata={
+                        "input_tokens": len(ids),
+                        "max_tokens": request.max_tokens,
+                    },
+                ),
+            )
         result = GenerationResult(
             *self.complete(ids, max_tokens=request.max_tokens)
         )

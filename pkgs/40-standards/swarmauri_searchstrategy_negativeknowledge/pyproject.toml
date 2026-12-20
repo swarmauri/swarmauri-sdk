@@ -15,7 +15,7 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["swarmauri_knowledgearchive_negative>=0.1.0", "swarmauri_base>=0.11.6,<0.12"]
+dependencies = ["swarmauri_policy_negativeknowledge>=0.1.0", "swarmauri_knowledgearchive_negative>=0.1.0", "swarmauri_base>=0.11.6,<0.12"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
@@ -25,6 +25,7 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 NegativeKnowledgeSearchStrategy = "swarmauri_searchstrategy_negativeknowledge:NegativeKnowledgeSearchStrategy"
 
 [tool.uv.sources]
+swarmauri_policy_negativeknowledge = { workspace = true }
 swarmauri_knowledgearchive_negative = { workspace = true }
 swarmauri_base = { workspace = true }
 
