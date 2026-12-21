@@ -140,7 +140,7 @@ build-backend = "poetry.core.masonry.api"
 dev = [
     # The 0.36.2 wheel ships Apache-2.0 in licenses/LICENSE but reports "Apache".
     # Review the license again before changing this test pin or its pytest exception.
-    "huggingface-hub==0.36.2",
+    "huggingface-hub==2.8.0",
     "swarmauri_tests_pylicense",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
