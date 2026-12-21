@@ -10,7 +10,6 @@ dependencies = [
     "swarmauri_base>=0.11.0",
     "swarmauri_conversation_compacting>=0.1.0",
     "swarmauri_core>=0.11.0",
-    "pillow>=13.0.0",
     "swarmauri_standard",
 ]
 classifiers = [
