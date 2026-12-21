@@ -1,4 +1,3 @@
-import logging
 from typing import Any, Dict, List, Optional, Type
 
 import httpx
@@ -193,7 +192,6 @@ class OpenAIReasonModel(LLMBase):
 
         with DurationManager() as promt_timer:
             with httpx.Client(timeout=self.timeout) as client:
-                logging.info(f"headers: {self._headers}")
                 response = client.post(
                     self._BASE_URL, headers=self._headers, json=payload
                 )
