@@ -67,20 +67,9 @@ def test_bounded_native_priority(size):
     )
 
 
-def test_ram_guards():
-    from scripts.sdk_ram import MIB, eligible
+def test_small_dependency_family_selection():
+    from scripts.sdk_ram import eligible
 
-    mount = "tmpfs /run/gsdeps tmpfs rw,nosuid,nodev,noswap,size=524288k 0 0"
-    member = "40-standards/swarmauri_metric_small"
-    args = [member, mount, 12000 * MIB, 6144 * MIB, 300 * MIB, 512 * MIB]
-    assert eligible(*args)
-    for i, val in [
-        (0, "50-community/swarmauri_embedding_mlm"),
-        (1, mount.replace("noswap", "swap")),
-        (2, 500 * MIB),
-        (4, 5500 * MIB),
-        (5, 20 * MIB),
-    ]:
-        changed = args.copy()
-        changed[i] = val
-        assert not eligible(*changed)
+    assert eligible("40-standards/swarmauri_metric_small")
+    assert not eligible("40-standards/swarmauri_metric_mutualinformation")
+    assert not eligible("50-community/swarmauri_embedding_mlm")
