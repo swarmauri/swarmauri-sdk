@@ -56,6 +56,7 @@ class InterfaceRegistry:
             "swarmauri_base.pseudometrics.PseudometricBase"
         ),
         "swarmauri.semimetrics": "swarmauri_base.semimetrics.SemimetricBase",
+        "swarmauri.divergences": "swarmauri_base.divergences.DivergenceBase",
         "swarmauri.metrics": "swarmauri_base.metrics.MetricBase",
         "swarmauri.agents": "swarmauri_base.agents.AgentBase",
         "swarmauri.chains": "swarmauri_base.chains.ChainBase",
@@ -95,6 +96,24 @@ class InterfaceRegistry:
             "swarmauri_base.storage.StorageAdapterBase"
         ),
         "swarmauri.vlms": "swarmauri_base.vlms.VLMBase",
+        "swarmauri.distributions": (
+            "swarmauri_base.distributions.DistributionBase"
+        ),
+        "swarmauri.evaluators": "swarmauri_core.evaluators.IEvaluator",
+        "swarmauri.knowledge_archives": (
+            "swarmauri_base.knowledge_archives.KnowledgeArchiveBase"
+        ),
+        "swarmauri.optimizers": "swarmauri_base.optimizers.OptimizerBase",
+        "swarmauri.search_strategies": (
+            "swarmauri_base.search_strategies.SearchStrategyBase"
+        ),
+        "swarmauri.evolution_strategies": (
+            "swarmauri_base.evolution_strategies.EvolutionStrategyBase"
+        ),
+        "swarmauri.models": "swarmauri_base.models.ModelBase",
+        "swarmauri.experiments": "swarmauri_base.experiments.ExperimentBase",
+        "swarmauri.benchmarks": "swarmauri_base.benchmarks.BenchmarkBase",
+        "swarmauri.guardrails": "swarmauri_base.guardrails.GuardrailBase",
         "swarmauri.measurements": (
             "swarmauri_base.measurements.MeasurementBase"
         ),
@@ -126,6 +145,16 @@ class InterfaceRegistry:
         "swarmauri.toolkits": "swarmauri_base.toolkits.ToolkitBase",
         "swarmauri.clients": "swarmauri_base.clients.ClientBase",
         "swarmauri.browsers": "swarmauri_base.browsers.BrowserBase",
+        "swarmauri.credential_providers": (
+            "swarmauri_base.credential_providers.CredentialProviderBase"
+        ),
+        "swarmauri.credential_brokers": (
+            "swarmauri_base.credential_brokers.CredentialBrokerBase"
+        ),
+        "swarmauri.vaults": "swarmauri_base.vaults.VaultBase",
+        "swarmauri.authenticators": (
+            "swarmauri_base.authenticators.AuthenticatorBase"
+        ),
         "swarmauri.tools": "swarmauri_base.tools.ToolBase",
         "swarmauri.tracing": None,
         "swarmauri.transports": "swarmauri_base.transports.TransportBase",

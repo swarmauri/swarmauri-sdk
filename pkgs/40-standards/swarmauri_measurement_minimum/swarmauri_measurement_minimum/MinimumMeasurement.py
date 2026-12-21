@@ -7,10 +7,12 @@ from swarmauri_base.measurements.MeasurementBase import MeasurementBase
 
 if TYPE_CHECKING:
     from pandas import Series
+from swarmauri_core.measurements.types import Numbers
+from swarmauri_base.measurements.contracts import NumericMeasurementBase
 
 
 @ComponentBase.register_type(MeasurementBase, "MinimumMeasurement")
-class MinimumMeasurement(MeasurementBase):
+class MinimumMeasurement(NumericMeasurementBase):
     """Find the smallest number in a list or pandas Series."""
 
     type: Literal["MinimumMeasurement"] = "MinimumMeasurement"
@@ -28,5 +30,5 @@ class MinimumMeasurement(MeasurementBase):
         self.value = result
         return result
 
-    def evaluate(self, value):
+    def evaluate(self, value: Numbers) -> int | float:
         return self(value)

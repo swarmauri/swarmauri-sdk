@@ -14,17 +14,8 @@ permissions:
   pull-requests: read
 
 jobs:
-  runner-policy:
-    if: ${{ inputs.verify_runner }}
-    uses: ./.github/workflows/pr-runner-policy.yml
-    permissions:
-      pull-requests: read
   verify:
-    needs: runner-policy
-    if: ${{ !cancelled() }}
-    runs-on: >-
-      ${{ needs.runner-policy.outputs.trusted == 'true' &&
-        fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,11 +27,14 @@ jobs:
           ref: ${{ github.event.pull_request.base.sha }}
           path: .metadata-base
           persist-credentials: false
-      - uses: actions/setup-python@v5
+          sparse-checkout: |
+            pkgs
+            tools/readme
+      - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.11"
-      - name: Install the shared README policy checker
-        run: python -m pip install readme-standards==0.1.6
+          version: "0.13.6"
+          enable-cache: false
       - name: Run package verification
         id: verify
         continue-on-error: true
@@ -50,7 +44,7 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
             baseline=(--baseline .metadata-base)
           fi
-          python scripts/verify_package_metadata.py "${baseline[@]}" | tee report.md
+          uv run --no-project python scripts/verify_package_metadata.py "${baseline[@]}" | tee report.md
       - name: Append report to summary
         if: always()
         run: cat report.md >> "$GITHUB_STEP_SUMMARY"

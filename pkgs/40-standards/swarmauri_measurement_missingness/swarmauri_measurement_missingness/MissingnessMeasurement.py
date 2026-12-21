@@ -6,6 +6,8 @@ from swarmauri_base.measurements.MeasurementBase import MeasurementBase
 from swarmauri_base.measurements.MeasurementCalculateMixin import (
     MeasurementCalculateMixin,
 )
+from swarmauri_core.measurements.types import Dataset
+from swarmauri_base.measurements.contracts import DatasetMeasurementBase
 
 
 def _is_missing(value: object) -> bool:
@@ -14,7 +16,9 @@ def _is_missing(value: object) -> bool:
 
 
 @ComponentBase.register_type(MeasurementBase, "MissingnessMeasurement")
-class MissingnessMeasurement(MeasurementCalculateMixin, MeasurementBase):
+class MissingnessMeasurement(
+    MeasurementCalculateMixin, DatasetMeasurementBase
+):
     """
     A metric that evaluates the percentage of missing values in a dataset.
 
@@ -132,5 +136,5 @@ class MissingnessMeasurement(MeasurementCalculateMixin, MeasurementBase):
         """
         self.measurements.append(measurement)
 
-    def evaluate(self, value):
+    def evaluate(self, value: Dataset) -> float:
         return self(value)

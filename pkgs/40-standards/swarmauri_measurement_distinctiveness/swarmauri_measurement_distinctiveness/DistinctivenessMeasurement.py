@@ -3,10 +3,12 @@ from typing import Any, Dict, List, Literal
 import pandas as pd
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.measurements.MeasurementBase import MeasurementBase
+from swarmauri_core.measurements.types import Dataset
+from swarmauri_base.measurements.contracts import DatasetMeasurementBase
 
 
 @ComponentBase.register_type(MeasurementBase, "DistinctivenessMeasurement")
-class DistinctivenessMeasurement(MeasurementBase):
+class DistinctivenessMeasurement(DatasetMeasurementBase):
     """
     Measurement for evaluating the distinctiveness of a dataset or collection
     of values.
@@ -111,5 +113,5 @@ class DistinctivenessMeasurement(MeasurementBase):
             for column in df.columns
         }
 
-    def evaluate(self, value):
+    def evaluate(self, value: Dataset) -> float:
         return self.call(value)

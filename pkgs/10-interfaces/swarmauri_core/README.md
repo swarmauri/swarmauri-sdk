@@ -6,7 +6,7 @@
 <p align="center">Core interface contracts and shared types for Swarmauri composable intelligence infrastructure components.</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_core/"><img alt="pypi: swarmauri_core" src="https://img.shields.io/pypi/v/swarmauri_core?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/pyproject.toml"><img alt="Source version: 0.11.7" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.7&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/pyproject.toml"><img alt="Source version: 0.11.8" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.8&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/pyproject.toml"><img alt="Layer: core" src="https://img.shields.io/static/v1?label=Layer&amp;message=core&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
@@ -44,6 +44,8 @@
 Use `swarmauri_core` when you are designing or implementing a Swarmauri-compatible component and need the interface contract. Use `swarmauri_base` when you also need reusable base-class behavior, serialization helpers, and component registration. Use `swarmauri_standard` when you want ready-to-use implementations.
 
 ### Features
+
+The credential_use module defines opaque references and request outcomes for credential_providers, credential_brokers, authenticators and vaults. Never put secret material into request fields.
 
 - IGuard separates advisory evaluation from admission. Agent, tool, model and provider contexts carry typed operation details.
 - IGuardrail evaluates a GuardrailContext and reports a GuardrailResult.

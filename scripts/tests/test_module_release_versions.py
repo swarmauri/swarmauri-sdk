@@ -15,6 +15,10 @@ ROOT = Path(__file__).resolve().parents[2]
         ("pkgs/70-experimental/monotone_ops", "src/monotone_ops/__init__.py"),
         ("pkgs/70-experimental/mto", "src/mto/__init__.py"),
         ("pkgs/10-interfaces/swarmauri_core", "swarmauri_core/__init__.py"),
+        (
+            "pkgs/40-standards/swarmauri_workflow_documentassistant",
+            "swarmauri_workflow_documentassistant/__init__.py",
+        ),
         ("pkgs/70-experimental/layout_engine", "src/layout_engine/__init__.py"),
         (
             "pkgs/50-community/swarmauri_tool_dalechallreadability",

@@ -10,6 +10,14 @@ on:
       batch_index:
         description: "Batch index for logging"
         required: false
+      remaining_plan:
+        description: Remaining ordered batches from the mono dispatcher
+        type: string
+        required: false
+      build_only:
+        description: Test and build prepared versions without committing or publishing (requires preserve)
+        type: boolean
+        default: false
       batch_label:
         description: "Batch label for logging"
         required: false
@@ -21,9 +29,9 @@ on:
         description: "Version (e.g. 0.2.0 or 0.2.0.dev1)"
         required: false
       cadence_seconds:
-        description: "Minimum delay before each package publication"
+        description: "Optional delay in seconds before each package publication (0 disables)"
         required: false
-        default: "300"
+        default: "0"
       publish_mode:
         description: "PyPI authentication mode"
         required: false
@@ -33,10 +41,6 @@ on:
           - auto
           - trusted
           - token
-
-concurrency:
-  group: v0.10.0-mono-prepare-validate-publish-batch
-  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -65,6 +69,9 @@ jobs:
       - name: Get workspace members
         id: get-matrix
         env:
+          BUILD_ONLY: ${{ inputs.build_only }}
+          BUMP_TYPE: ${{ inputs.bump_type }}
+          SET_VERSION: ${{ inputs.set_version }}
           MEMBERS_JSON: ${{ github.event.inputs.members_json }}
           PUBLISH_MODE: ${{ github.event.inputs.publish_mode }}
         run: |
@@ -75,19 +82,22 @@ jobs:
           import urllib.error
           import urllib.request
 
+          if os.environ["BUILD_ONLY"] == "true" and (
+              os.environ["BUMP_TYPE"] != "preserve" or os.environ["SET_VERSION"]
+          ):
+              raise RuntimeError("Build-only requires preserve mode with no set_version")
           members = json.loads(os.environ["MEMBERS_JSON"])
           if not isinstance(members, list):
               raise RuntimeError("members_json must be a JSON list.")
 
           members = list(dict.fromkeys(members))
-          matrix_entries = []
-          approval_entries = []
+          from concurrent.futures import ThreadPoolExecutor
 
-          for member in members:
+          def inspect_member(member):
               package_name = release_name(member, batch=True)
               requires_approval = True
               try:
-                  with urllib.request.urlopen(f"https://pypi.org/pypi/{package_name}/json") as response:
+                  with urllib.request.urlopen(f"https://pypi.org/pypi/{package_name}/json", timeout=20) as response:
                       requires_approval = response.status != 200
               except urllib.error.HTTPError as exc:
                   if exc.code == 404:
@@ -99,9 +109,11 @@ jobs:
                   "package_name": package_name,
                   "requires_approval": "true" if requires_approval else "false",
               }
-              matrix_entries.append(entry)
-              if requires_approval:
-                  approval_entries.append(entry)
+              return entry
+
+          with ThreadPoolExecutor(max_workers=6) as pool:
+              matrix_entries = list(pool.map(inspect_member, members))
+          approval_entries = [entry for entry in matrix_entries if entry["requires_approval"] == "true"]
 
           # Token publication permits four new projects per day. Trusted
           # publishing uses separately registered pending publishers; cap that
@@ -133,9 +145,15 @@ jobs:
           print(f"Prepared matrix for {len(members)} members.")
           PY
 
+      - name: Check package formatting and lint
+        uses: ./.github/actions/lint-members
+        with:
+          members: ${{ inputs.members_json }}
+          discover-config: "true"
+
   test:
     needs: set-matrix
-    if: ${{ !cancelled() && needs.set-matrix.outputs.has_members == 'true' }}
+    if: ${{ !cancelled() && needs.set-matrix.result == 'success' && needs.set-matrix.outputs.has_members == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -151,47 +169,32 @@ jobs:
           python-version: '3.12'
 
       - name: Install dependencies for testing
-        run: pip install uv pytest toml packaging
+        run: pip install uv==0.13.6 toml packaging
 
       - name: Install libsodium for sodium package
         if: ${{ matrix.package_name == 'swarmauri_crypto_sodium' }}
         run: sudo apt-get update && sudo apt-get install -y libsodium-dev
 
       - name: Bump Version Placeholder
+        env:
+          SET_VERSION: ${{ inputs.set_version }}
+          BUMP_TYPE: ${{ inputs.bump_type }}
         run: |
           MEMBER="${{ matrix.member }}"
           echo "Running tests for workspace member: $MEMBER"
           PACKAGE_NAME="${{ matrix.package_name }}"
           echo "Package name: $PACKAGE_NAME"
 
-          if [ "${{ github.event.inputs.bump_type }}" = "preserve" ] && [ -z "${{ github.event.inputs.set_version }}" ]; then
+          if [ "$BUMP_TYPE" = "preserve" ] && [ -z "$SET_VERSION" ]; then
             echo "Preserving the prepared version for $PACKAGE_NAME."
             exit 0
-          elif [ -n "${{ github.event.inputs.set_version }}" ]; then
-            VERSION_ARG="--set ${{ github.event.inputs.set_version }}"
+          elif [ -n "$SET_VERSION" ]; then
+            VERSION_ARG=(--set "$SET_VERSION")
           else
-            VERSION_ARG="--bump ${{ github.event.inputs.bump_type }}"
+            VERSION_ARG=(--bump "$BUMP_TYPE")
           fi
 
-          uv run --active scripts/bump_pyproject_version.py $VERSION_ARG ${{ github.workspace }}/pkgs/${MEMBER}/pyproject.toml
-
-      - name: Ruff format
-        run: |
-          cd pkgs
-          MEMBER="${{ matrix.member }}"
-          echo "Running tests for workspace member: $MEMBER"
-          PACKAGE_NAME="${{ matrix.package_name }}"
-          echo "Package name: $PACKAGE_NAME"
-          uv run --exact --directory "$MEMBER" --package "$PACKAGE_NAME" --isolated --active --with "ruff==0.15.21" ruff format --check .
-
-      - name: Ruff lint check
-        run: |
-          cd pkgs
-          MEMBER="${{ matrix.member }}"
-          echo "Running tests for workspace member: $MEMBER"
-          PACKAGE_NAME="${{ matrix.package_name }}"
-          echo "Package name: $PACKAGE_NAME"
-          uv run --exact --directory "$MEMBER" --package "$PACKAGE_NAME" --isolated --active --with "ruff==0.15.21" ruff check .
+          uv run --active scripts/bump_pyproject_version.py "${VERSION_ARG[@]}" ${{ github.workspace }}/pkgs/${MEMBER}/pyproject.toml
 
       - name: Run tests for member ${{ matrix.member }}
         run: |
@@ -202,33 +205,42 @@ jobs:
           echo "Package name: $PACKAGE_NAME"
           uv run --exact --directory "$MEMBER" --package "$PACKAGE_NAME" --isolated --active pytest tests -vvv
 
+      - name: Verify prepared member is unchanged
+        if: inputs.bump_type == 'preserve' && inputs.set_version == ''
+        env:
+          MEMBER: ${{ matrix.member }}
+        run: git diff --exit-code HEAD -- "pkgs/$MEMBER"
+
       - name: Create patch for changes
-        if: always()
+        if: inputs.bump_type != 'preserve' || inputs.set_version != ''
         run: |
           mkdir -p patches
           MEMBER="${{ matrix.member }}"
           SAFE_MEMBER=$(echo "$MEMBER" | tr '/' '-')
-          git diff HEAD -- pkgs/"$MEMBER" > patches/patch_${SAFE_MEMBER}.patch
+          git diff --binary HEAD -- pkgs/"$MEMBER" > patches/patch_${SAFE_MEMBER}.patch
 
       - name: Set safe member variable
-        if: always()
+        if: inputs.bump_type != 'preserve' || inputs.set_version != ''
         id: set_safe_member
         run: |
           echo "SAFE_MEMBER=$(echo '${{ matrix.member }}' | tr '/' '-')" >> $GITHUB_OUTPUT
 
       - name: Upload patch artifact
-        if: always()
+        if: inputs.bump_type != 'preserve' || inputs.set_version != ''
         uses: actions/upload-artifact@v4
         with:
           name: patch-${{ steps.set_safe_member.outputs.SAFE_MEMBER }}
           path: patches/patch_${{ steps.set_safe_member.outputs.SAFE_MEMBER }}.patch
-          if-no-files-found: warn
+          if-no-files-found: error
 
   commit:
+    concurrency:
+      group: sdk-batch-writes-${{ github.ref }}
+      queue: max
     name: Commit Changes
     needs: [set-matrix, test]
     runs-on: ubuntu-latest
-    if: ${{ !cancelled() && needs.test.result == 'success' && needs.set-matrix.outputs.has_members == 'true' }}
+    if: ${{ !cancelled() && !inputs.build_only && (inputs.bump_type != 'preserve' || inputs.set_version != '') && needs.test.result == 'success' && needs.set-matrix.outputs.has_members == 'true' }}
     timeout-minutes: 15
     outputs:
       checkout_ref: ${{ steps.commit_and_push.outputs.checkout_ref }}
@@ -236,7 +248,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref }}
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          filter: blob:none
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -247,15 +261,20 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           path: patches
+          pattern: patch-*
 
       - name: List downloaded artifacts
         run: ls -R patches || true
 
       - name: Apply patches
+        env:
+          MATRIX: ${{ needs.set-matrix.outputs.matrix }}
         run: |
-          find patches -type f -name "*.patch" | while read patch; do
+          set -eo pipefail
+          test "$(find patches -type f -name '*.patch' | wc -l)" -eq "$(jq '.include | length' <<< "$MATRIX")"
+          find patches -type f -name "*.patch" -size +0c | while read -r patch; do
             echo "Applying patch $patch"
-            git apply -p1 "$patch" || echo "Warning: Patch $patch failed, continuing..."
+            git apply --index "$patch"
           done
           rm -rf patches
 
@@ -272,17 +291,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add .
-
-          if [ "${{ inputs.bump_type }}" = "preserve" ] && [ -z "${{ inputs.set_version }}" ]; then
-            if ! git diff-index --quiet HEAD; then
-              echo "::error::Preserve mode produced unexpected source changes"
-              exit 1
-            fi
-            echo "checkout_ref=${{ github.sha }}" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
           DEFAULT_REF="${{ github.ref }}"
           TARGET_BRANCH="${DEFAULT_REF#refs/heads/}"
 
@@ -307,16 +315,16 @@ jobs:
               echo "Failed to push after 3 attempts."
               exit 1
             fi
-            echo "checkout_ref=${DEFAULT_REF}" >> $GITHUB_OUTPUT
+            echo "checkout_ref=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
           else
             echo "No changes to commit."
-            echo "checkout_ref=$DEFAULT_REF" >> $GITHUB_OUTPUT
+            echo "checkout_ref=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
           fi
 
   pypi_approval_gate:
     name: PyPI approval gate (batch)
     needs: set-matrix
-    if: ${{ !cancelled() && needs.set-matrix.outputs.has_members == 'true' && needs.set-matrix.outputs.approval_required == 'true' }}
+    if: ${{ !cancelled() && needs.set-matrix.result == 'success' && needs.set-matrix.outputs.has_members == 'true' && needs.set-matrix.outputs.approval_required == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
@@ -330,58 +338,34 @@ jobs:
           echo "::notice::Approval gate for ${{ needs.set-matrix.outputs.approval_count }} new package(s): ${{ needs.set-matrix.outputs.approval_members }}"
           echo "::notice::Use the 'Review deployments' banner to approve this full batch in one action."
 
-  release:
-    needs: [commit, set-matrix, pypi_approval_gate]
+  build:
+    needs: [test, commit, set-matrix, pypi_approval_gate]
+    if: ${{ !cancelled() && needs.test.result == 'success' && ((inputs.bump_type == 'preserve' && inputs.set_version == '' && needs.commit.result == 'skipped') || (needs.commit.result == 'success' && needs.commit.outputs.checkout_ref != '')) && needs.set-matrix.outputs.has_members == 'true' && (needs.set-matrix.outputs.approval_required == 'false' || needs.pypi_approval_gate.result == 'success') }}
+    permissions:
+      contents: read
     runs-on:
       group: swarmauri-trusted
       labels: sad-lewin
-    if: ${{ !cancelled() && needs.commit.result == 'success' && needs.set-matrix.outputs.has_members == 'true' && (needs.set-matrix.outputs.approval_required != 'true' || needs.pypi_approval_gate.result == 'success') }}
-    timeout-minutes: 360
-    environment:
-      name: pypi-trusted-publishing
-      url: https://pypi.org/project/${{ matrix.package_name }}/
-    permissions:
-      actions: read
-      contents: write
-      deployments: write
-      id-token: write
+    timeout-minutes: 30
     strategy:
       matrix: ${{ fromJson(needs.set-matrix.outputs.matrix) }}
       fail-fast: false
-      max-parallel: 1
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          ref: ${{ needs.commit.outputs.checkout_ref }}
-          fetch-depth: 0
+          ref: ${{ needs.commit.outputs.checkout_ref || github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v6
         with:
+          version: '0.13.6'
           python-version: '3.12'
-
-      - name: Install build tooling
-        run: pip install uv pytest toml packaging
+          enable-cache: false
 
       - name: Verify provisioned libsodium
         if: ${{ matrix.package_name == 'swarmauri_crypto_sodium' }}
         run: pkg-config --exists libsodium
-
-      - name: Enforce publication cadence
-        env:
-          CADENCE_SECONDS: ${{ github.event.inputs.cadence_seconds }}
-        run: |
-          if ! [[ "$CADENCE_SECONDS" =~ ^[0-9]+$ ]]; then
-            echo "cadence_seconds must be a non-negative integer."
-            exit 1
-          fi
-          if [ "$CADENCE_SECONDS" -gt 3600 ]; then
-            echo "cadence_seconds must not exceed 3600 seconds."
-            exit 1
-          fi
-          echo "Waiting ${CADENCE_SECONDS}s before publishing ${{ matrix.package_name }}."
-          sleep "$CADENCE_SECONDS"
 
       - name: Build
         run: |
@@ -402,6 +386,78 @@ jobs:
           fi
           mkdir -p "$MEMBER/distout/publish"
           cp "$MEMBER"/distout/*.whl "$MEMBER"/distout/*.tar.gz "$MEMBER/distout/publish/"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.package_name }}-${{ needs.commit.outputs.checkout_ref || github.sha }}
+          path: pkgs/${{ matrix.member }}/distout/publish/
+          if-no-files-found: error
+          overwrite: true
+
+  release:
+    concurrency:
+      group: sdk-batch-publication
+      queue: max
+    needs: [commit, set-matrix, build, pypi_approval_gate]
+    runs-on:
+      group: swarmauri-trusted
+      labels: sad-lewin
+    if: ${{ !cancelled() && !inputs.build_only && needs.build.result == 'success' && needs.set-matrix.outputs.has_members == 'true' && (needs.set-matrix.outputs.approval_required == 'false' || needs.pypi_approval_gate.result == 'success') }}
+    timeout-minutes: 360
+    environment:
+      name: pypi-trusted-publishing
+      url: https://pypi.org/project/${{ matrix.package_name }}/
+    permissions:
+      actions: read
+      contents: write
+      deployments: write
+      id-token: write
+    strategy:
+      matrix: ${{ fromJson(needs.set-matrix.outputs.matrix) }}
+      fail-fast: false
+      max-parallel: 1
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.commit.outputs.checkout_ref || github.sha }}
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install release tooling
+        run: pip install toml packaging
+
+      - name: Apply optional publication delay
+        if: inputs.cadence_seconds != '0' && inputs.cadence_seconds != ''
+        env:
+          CADENCE_SECONDS: ${{ inputs.cadence_seconds }}
+        run: |
+          if ! [[ "$CADENCE_SECONDS" =~ ^[0-9]+$ ]]; then
+            echo "cadence_seconds must be a non-negative integer."
+            exit 1
+          fi
+          if [ "$CADENCE_SECONDS" -gt 3600 ]; then
+            echo "cadence_seconds must not exceed 3600 seconds."
+            exit 1
+          fi
+          echo "Waiting ${CADENCE_SECONDS}s before publishing ${{ matrix.package_name }}."
+          sleep "$CADENCE_SECONDS"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist-${{ matrix.package_name }}-${{ needs.commit.outputs.checkout_ref || github.sha }}
+          path: pkgs/${{ matrix.member }}/distout/publish
+
+      - name: Require the prepared wheel and source distribution
+        working-directory: pkgs/${{ matrix.member }}/distout/publish
+        run: |
+          test -n "$(find . -maxdepth 1 -name '*.whl' -print -quit)"
+          test -n "$(find . -maxdepth 1 -name '*.tar.gz' -print -quit)"
 
       - name: Resolve PyPI authentication mode
         id: pypi_auth
@@ -511,7 +567,6 @@ jobs:
         run: |
           cd pkgs/${{ matrix.member }}
           TAG="${{ steps.prepare_release.outputs.tag }}"
-          git fetch --tags origin
           if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
             echo "Tag ${TAG} already exists; skipping tag creation."
           else
@@ -547,7 +602,7 @@ jobs:
           import zipfile
 
           zip_path = sys.argv[1]
-          artifacts = sorted(glob.glob("distout/*.whl") + glob.glob("distout/*.tar.gz"))
+          artifacts = sorted(glob.glob("distout/publish/*.whl") + glob.glob("distout/publish/*.tar.gz"))
           if not artifacts:
               raise SystemExit("No distribution artifacts found to archive.")
           with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
@@ -663,3 +718,17 @@ jobs:
               raise RuntimeError("GitHub release remained a draft after publication.")
           print(f"Published GitHub release: {release['html_url']}")
           PY
+
+  dispatch-next:
+    needs: release
+    if: ${{ !cancelled() && needs.release.result == 'success' && inputs.remaining_plan != '' }}
+    permissions:
+      actions: write
+      contents: read
+    uses: ./.github/workflows/dispatch-next-batch.yml
+    with:
+      plan: ${{ inputs.remaining_plan }}
+      bump_type: ${{ inputs.bump_type }}
+      set_version: ${{ inputs.set_version }}
+      publish_mode: ${{ inputs.publish_mode }}
+      cadence_seconds: ${{ inputs.cadence_seconds }}

@@ -12,23 +12,18 @@ permissions:
   contents: read
   pull-requests: read
 jobs:
-  runner-policy:
-    if: ${{ inputs.verify_runner }}
-    uses: ./.github/workflows/pr-runner-policy.yml
-    permissions:
-      pull-requests: read
   readme-standards:
-    needs: runner-policy
-    if: ${{ !cancelled() }}
-    runs-on: >-
-      ${{ needs.runner-policy.outputs.trusted == 'true' &&
-        fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: '3.12'
+          version: '0.13.6'
+          enable-cache: true
+          cache-dependency-glob: '.github/workflows/readme-standards.yml'
+          cache-suffix: ${{ github.job }}
       - name: Enforce every active Python package README
         run: >-
           uv run --no-project --with readme-standards==0.1.6 pytest
@@ -37,7 +32,7 @@ jobs:
           --junitxml=readme-standards-results.xml
       - name: Reject undefined inputs in maintained Python examples
         run: >-
-          uv run --no-project --with ruff==0.15.21 ruff check --isolated
+          uvx --from ruff==0.15.21 ruff check --isolated
           --select F821 --config 'include = ["**/docs/readme/*.py"]' .
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
@@ -46,17 +41,17 @@ jobs:
           path: readme-standards-results.xml
 
   tls-readme-workflow:
-    needs: runner-policy
-    if: ${{ !cancelled() }}
-    runs-on: >-
-      ${{ needs.runner-policy.outputs.trusted == 'true' &&
-        fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: '3.12'
+          version: '0.13.6'
+          enable-cache: true
+          cache-dependency-glob: '.github/workflows/readme-standards.yml'
+          cache-suffix: ${{ github.job }}
       - name: Verify documented TLS capability and certificate-verified peer exchange
         run: >-
           uv run --no-project --with "pydantic>=2.10,<3" --with "pyyaml>=6.0.2"

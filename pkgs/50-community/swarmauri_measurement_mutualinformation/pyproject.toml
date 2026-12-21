@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_mutualinformation"
-version = "0.11.0"
+version = "0.11.2"
 description = "Mutual-information feature screening measurement for Swarmauri classification datasets using scikit-learn."
 license = "Apache-2.0"
 readme = "README.md"
@@ -30,7 +30,7 @@ dependencies = [
     "scikit-learn>=1.5.2",
     "pandas>=2.2.3",
     "swarmauri_core",
-    "swarmauri_base",
+    "swarmauri_base>=0.11.7,<0.12",
 ]
 keywords = [
     "swarmauri",

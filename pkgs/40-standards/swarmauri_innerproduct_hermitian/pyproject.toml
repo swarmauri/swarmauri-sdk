@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_innerproduct_hermitian"
-version = "0.1.0"
+version = "0.1.1"
 description = "Concrete implementation of InnerProductBase for Hermitian inner products."
 readme = "README.md"
 license = "Apache-2.0"

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_similarity_cosine"
-version = "0.1.0"
+version = "0.1.1"
 description = "Cosine similarity implementation that measures the cosine of the angle between two vectors."
 readme = "README.md"
 license = "Apache-2.0"

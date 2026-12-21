@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_similarity_bhattacharyyacoefficient"
-version = "0.1.0"
+version = "0.1.1"
 description = "Bhattacharyya Coefficient Similarity metric for measuring overlap between probability distributions."
 readme = "README.md"
 license = "Apache-2.0"

@@ -6,7 +6,7 @@
 <p align="center">ML-KEM-768 key encapsulation and authenticated encryption for Swarmauri</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_crypto_mlkem/"><img alt="pypi: swarmauri_crypto_mlkem unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=swarmauri_crypto_mlkem%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_mlkem/pyproject.toml"><img alt="Source version: 0.1.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_mlkem/pyproject.toml"><img alt="Source version: 0.1.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.1&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_mlkem/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_mlkem/pyproject.toml"><img alt="Layer: standards" src="https://img.shields.io/static/v1?label=Layer&amp;message=standards&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_crypto_mlkem/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
@@ -118,6 +118,15 @@ The provider lists ML-KEM-768 for encapsulation.
 ---
 
 ## Usage
+
+Import `Exchange` and `respond` from `swarmauri_crypto_mlkem.exchange`.
+Create a fresh `client = Exchange(algorithm)` per handshake. The peer calls
+`reply, secret = respond(algorithm, client.offer())`. The client recovers
+the same secret with `client.finish(reply)`. Select `ML-KEM-768` for the
+standalone KEM, `X25519MLKEM768` for the 64-byte concatenated secret, or
+`mlkem768x25519-sha256` for the SSH SHA-256 result. SSH inputs and outputs
+are the contents of the exchange strings. The transport must authenticate
+the transcript and derive session keys before using the result.
 
 ### Common Workflows
 
