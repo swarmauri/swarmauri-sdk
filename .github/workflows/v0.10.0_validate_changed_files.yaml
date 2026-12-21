@@ -223,13 +223,36 @@ jobs:
           )
           PY
           fi
+          disk_cache="$UV_CACHE_DIR"
+          if [[ "$RUNNER_ENVIRONMENT" == self-hosted ]]; then
+            ram_cache=$(python3 ../scripts/sdk_ram.py "$PKG_PATH")
+            if [[ -n "$ram_cache" ]]; then
+              export UV_CACHE_DIR="$ram_cache"
+              echo "Using private dependency tmpfs"
+            fi
+          fi
           result=0
           for version in $PYTHON_VERSIONS; do
             echo "::group::$PACKAGE_NAME on Python $version"
             status=0
-            uv run --directory "$PKG_PATH" --package "$PACKAGE_NAME" \
-              --isolated --python "$version" python -m pytest -vvv \
-              | tee "$RUNNER_TEMP/pytest-$version.log" || status=$?
+            if [[ "$UV_CACHE_DIR" != "$disk_cache" ]]; then
+              marker="$RUNNER_TEMP/started-$version"
+              errors="$RUNNER_TEMP/prepare-$version.err"
+              uv run --directory "$PKG_PATH" --package "$PACKAGE_NAME" \
+                --isolated --python "$version" bash -c 'touch "$1" && exec python -m pytest -vvv' _ "$marker" \
+                2>"$errors" | tee "$RUNNER_TEMP/pytest-$version.log" || status=$?
+              cat "$errors" >&2
+              if [[ "$status" != 0 && ! -e "$marker" ]] && grep -qi 'No space left on device' "$errors"; then
+                echo "::notice::Dependency preparation exceeded RAM capacity, switching to disk"
+                export UV_CACHE_DIR="$disk_cache"
+                status=0
+              fi
+            fi
+            if [[ "$UV_CACHE_DIR" == "$disk_cache" ]]; then
+              uv run --directory "$PKG_PATH" --package "$PACKAGE_NAME" \
+                --isolated --python "$version" python -m pytest -vvv \
+                | tee "$RUNNER_TEMP/pytest-$version.log" || status=$?
+            fi
             echo "::endgroup::"
             summary=$(tail -n 1 "$RUNNER_TEMP/pytest-$version.log")
             echo "::notice title=pytest summary ($PACKAGE_NAME, Python $version)::$summary"
@@ -343,7 +366,7 @@ jobs:
       - *sdk-linker
       - *sdk-lock
       - name: Restore private copy of native wheels
-        if: needs.native-wheels.outputs.artifact != '' && needs.native-wheels.result == 'success'
+        if: matrix.package_tests.native && needs.native-wheels.outputs.artifact != '' && needs.native-wheels.result == 'success'
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:
@@ -352,7 +375,7 @@ jobs:
           merge-multiple: true
 
       - name: Verify native wheel bundle
-        if: needs.native-wheels.outputs.digest != '' && needs.native-wheels.result == 'success'
+        if: matrix.package_tests.native && needs.native-wheels.outputs.digest != '' && needs.native-wheels.result == 'success'
         env:
           WHEEL_DIGEST: ${{ needs.native-wheels.outputs.digest }}
         run: |
