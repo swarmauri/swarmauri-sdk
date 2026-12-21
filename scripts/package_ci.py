@@ -30,6 +30,48 @@ def select_packages(packages, changes: bytes):
     return entries
 
 
+# Median runner seconds for jobs taking at least two minutes in Actions
+# runs 50674862182, 50689058581, 50696607412 and 50755223332. Refresh
+# from completed uncached jobs. Hints affect order only, never selection.
+LONG_JOBS = {
+    "20-bases/swarmauri_base": 140,
+    "30-standard-kernel/swarmauri_standard": 268,
+    "40-standards/swarmauri_embedding_doc2vec": 367,
+    "40-standards/swarmauri_embedding_nmf": 150,
+    "40-standards/swarmauri_evaluatorpool_accessibility": 336,
+    "40-standards/swarmauri_vectorstore_doc2vec": 353,
+    "50-community/swarmauri_embedding_mlm": 426,
+    "50-community/swarmauri_measurement_mutualinformation": 154,
+    "50-community/swarmauri_parser_bertembedding": 325,
+    "50-community/swarmauri_parser_entityrecognition": 143,
+    "50-community/swarmauri_parser_textblob": 151,
+    "50-community/swarmauri_toolkit_mcpclient": 124,
+    "50-community/swarmauri_vectorstore_annoy": 438,
+    "50-community/swarmauri_vectorstore_cloudweaviate": 384,
+    "50-community/swarmauri_vectorstore_duckdb": 400,
+    "50-community/swarmauri_vectorstore_mlm": 438,
+    "50-community/swarmauri_vectorstore_persistentchromadb": 348,
+    "50-community/swarmauri_vectorstore_pinecone": 448,
+    "50-community/swarmauri_vectorstore_qdrant": 384,
+    "50-community/swarmauri_vectorstore_redis": 378,
+    "80-facades/swarmauri": 316,
+}
+
+
+def schedule(entries):
+    """Start long jobs early, interleaving lighter installs to limit I/O bursts."""
+    heavy = []
+    other = []
+    for entry in entries:
+        (heavy if entry["package_path"] in LONG_JOBS else other).append(entry)
+    heavy.sort(key=lambda entry: -LONG_JOBS[entry["package_path"]])
+    ordered = []
+    for i, entry in enumerate(heavy):
+        ordered.append(entry)
+        ordered.extend(other[3 * i : 3 * i + 3])
+    return ordered + other[3 * len(heavy) :]
+
+
 MATRICES = ("matrix", "overflow_matrix", "matrix_3", "matrix_4")
 
 
@@ -56,7 +98,7 @@ def main():
         Path("changed_files.bin").write_bytes(changes)
         return
     entries = select_packages(packages, Path("changed_files.bin").read_bytes())
-    remaining = filter_matrix(entries)
+    remaining = schedule(filter_matrix(entries))
     print(
         f"Selected {len(entries)}, reused {len(entries) - len(remaining)}, testing {len(remaining)} packages."
     )

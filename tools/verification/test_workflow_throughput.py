@@ -58,6 +58,12 @@ def test_only_package_jobs_use_trusted_capacity():
         assert "needs.runner-policy.outputs.trusted" in job["runs-on"]
         assert job["env"]["PYTHON_VERSIONS"] == "3.11 3.12 3.13 3.14 3.15"
         assert job["env"]["UV_LOCKED"] == "true"
+        assert job["env"]["UV_LINK_MODE"] == "hardlink"
+        setup = next(s for s in job["steps"] if "setup-uv@" in s.get("uses", ""))
+        assert setup["with"]["enable-cache"] == "false"
+        assert setup["with"]["cache-local-path"] == "${{ runner.temp }}/package-uv"
+        tests = next(s for s in job["steps"] if s.get("name") == "Run Pytests")
+        assert '--isolated --python "$version" python -m pytest' in tests["run"]
 
 
 def test_manual_validation_only_accepts_active_catalog_members():

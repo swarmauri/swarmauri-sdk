@@ -70,3 +70,17 @@ def test_matrix_capacity(size, monkeypatch, tmp_path):
     assert json.loads(outputs["overflow_matrix"]) == expected[256:512]
     assert json.loads(outputs["matrix_3"]) == expected[512:768]
     assert json.loads(outputs["matrix_4"]) == expected[768:]
+
+
+@pytest.mark.parametrize("ordinary", [0, 1, 3, 4, 40, 256])
+def test_schedule_keeps_all_jobs_and_spreads_heavy_installs(monkeypatch, ordinary):
+    from scripts import package_ci
+
+    monkeypatch.setattr(package_ci, "LONG_JOBS", {"long": 500, "medium": 200})
+    paths = [str(i) for i in range(ordinary)] + ["medium", "long"]
+    entries = [{"package_path": name, "tests": name} for name in paths]
+    result = package_ci.schedule(entries)
+    assert result[0] is entries[-1]
+    assert result[min(ordinary, 3) + 1] is entries[-2]
+    assert sorted(map(id, result)) == sorted(map(id, entries))
+    assert [e["package_path"] for e in entries] == paths
