@@ -54,7 +54,7 @@ jobs:
         run: python -m pip install index.toml-contracts==0.4.0 packaging pytest PyYAML
 
       - name: Validate index.toml
-        run: python -m pytest -q scripts/tests/test_index_toml.py scripts/tests/test_pypi_environment.py scripts/tests/test_package_ci.py scripts/tests/test_package_evidence.py tools/verification/test_workflow_throughput.py
+        run: python -m pytest -q tools/pytest_sdk_ci/src scripts/tests/test_index_toml.py scripts/tests/test_pypi_environment.py scripts/tests/test_package_ci.py scripts/tests/test_package_evidence.py tools/verification/test_workflow_throughput.py
 
       - name: Validate Python version declarations
         run: python scripts/verify_python_support.py
