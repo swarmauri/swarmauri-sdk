@@ -30,6 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
+      native: ${{ steps.detect.outputs.native }}
       matrix_4: ${{ steps.detect.outputs.matrix_4 }}
       matrix_3: ${{ steps.detect.outputs.matrix_3 }}
       matrix: ${{ steps.detect.outputs.matrix }}
@@ -107,7 +108,7 @@ jobs:
           members: ${{ steps.detect.outputs.lint_members }}
 
       - uses: actions/upload-artifact@v4
-        if: steps.detect.outputs.matrix != '[]'
+        if: steps.detect.outputs.matrix != '[]' || steps.detect.outputs.native != '[]'
         with:
           name: package-lock-${{ github.run_id }}
           path: pkgs/uv.lock
@@ -137,6 +138,8 @@ jobs:
       UV_LOCKED: "true"
       # Reuse compatible downloads within this job, preserving per-version isolation.
       UV_LINK_MODE: hardlink
+      # Each isolated environment runs once, then its bytecode is discarded.
+      PYTHONDONTWRITEBYTECODE: "1"
       # Avoid nested native thread pools on fractional-CPU runners.
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
@@ -152,16 +155,19 @@ jobs:
       # ────────────────────────────────────────────────────────────────────────
       # Step: Check out code ─ (uses: actions/checkout@v4)
       # ────────────────────────────────────────────────────────────────────────
-      - name: Check out code
+      - &sdk-checkout
+        name: Check out code
         uses: actions/checkout@v4
 
-      - uses: astral-sh/setup-uv@v6
+      - &sdk-uv
+        uses: astral-sh/setup-uv@v6
         with:
           version: '0.13.6'
           cache-local-path: ${{ runner.temp }}/package-uv
           enable-cache: false
 
-      - name: Provide the native linker for RustCrypto
+      - &sdk-linker
+        name: Provide the native linker for RustCrypto
         if: matrix.package_tests.package_path == '50-community/swarmauri_crypto_rust'
         run: |
           if ! command -v cc >/dev/null; then
@@ -169,15 +175,18 @@ jobs:
             sudo apt-get install -y build-essential
           fi
 
-      - uses: actions/download-artifact@v4
+      - &sdk-lock
+        uses: actions/download-artifact@v4
         with:
           name: package-lock-${{ github.run_id }}
           path: pkgs
 
-      - name: Provision supported interpreters
+      - &sdk-python
+        name: Provision supported interpreters
         run: uv python install $PYTHON_VERSIONS
 
-      - name: Run Pytests
+      - &sdk-pytest
+        name: Run Pytests
         run: |
           set -o pipefail
           cd pkgs
@@ -272,3 +281,84 @@ jobs:
         package_tests: ${{ fromJSON(needs.detect-changed-files.outputs.matrix_4) }}
     env: *package-test-env
     steps: *package-test-steps
+
+  native-wheels:
+    needs: [runner-policy, detect-changed-files]
+    if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && (github.event_name != 'pull_request' || inputs.verify_runner) && needs.detect-changed-files.outputs.native != '[]' }}
+    runs-on: >-
+      ${{ (needs.runner-policy.outputs.trusted == 'true' ||
+        (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' &&
+         github.workflow_ref == 'swarmauri/swarmauri-sdk/.github/workflows/v0.10.0_validate_changed_files.yaml@refs/heads/master')) &&
+        fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
+    timeout-minutes: 15
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+      digest: ${{ steps.pack.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.13.6'
+          cache-local-path: ${{ runner.temp }}/native-uv
+          enable-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: package-lock-${{ github.run_id }}
+          path: pkgs
+      - name: Build locked external dependencies once per native ABI
+        id: pack
+        env:
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/native-build
+        run: |
+          uv python install 3.14 3.15
+          for version in 3.14 3.15; do
+            UV_PROJECT_ENVIRONMENT="$UV_PROJECT_ENVIRONMENT-$version" uv sync --locked --directory pkgs --python "$version" --package swarmauri_embedding_doc2vec --no-install-workspace
+          done
+          python3 scripts/native_wheels.py pack "$RUNNER_TEMP/native.zip"
+      - uses: actions/upload-artifact@v4
+        id: upload
+        with:
+          name: native-wheels-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/native.zip
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
+  native-tests:
+    name: run-tests (${{ matrix.package_tests.package_path }}, ${{ matrix.package_tests.tests || 'uncached' }})
+    needs: [runner-policy, detect-changed-files, native-wheels]
+    if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && (github.event_name != 'pull_request' || inputs.verify_runner) && needs.detect-changed-files.outputs.native != '[]' }}
+    runs-on: *package-runner
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        package_tests: ${{ fromJSON(needs.detect-changed-files.outputs.native) }}
+    env: *package-test-env
+    steps:
+      - *sdk-checkout
+      - *sdk-uv
+      - *sdk-linker
+      - *sdk-lock
+      - name: Restore private copy of native wheels
+        if: needs.native-wheels.outputs.artifact != '' && needs.native-wheels.result == 'success'
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          artifact-ids: ${{ needs.native-wheels.outputs.artifact }}
+          path: ${{ runner.temp }}/wheel-input
+          merge-multiple: true
+
+      - name: Verify native wheel bundle
+        if: needs.native-wheels.outputs.digest != '' && needs.native-wheels.result == 'success'
+        env:
+          WHEEL_DIGEST: ${{ needs.native-wheels.outputs.digest }}
+        run: |
+          if test -f "$RUNNER_TEMP/wheel-input/native.zip"; then
+            python3 scripts/native_wheels.py restore "$RUNNER_TEMP/wheel-input/native.zip"
+          fi
+
+      - *sdk-python
+      - *sdk-pytest
