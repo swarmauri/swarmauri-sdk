@@ -19,7 +19,7 @@ dependencies = ["swarmauri_base>=0.11.6,<0.12"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.optional-dependencies]
-local = ["torch>=2.4","transformers>=4.47,<5","safetensors>=0.4","tokenizers>=0.20"]
+local = ["torch>=2.4","transformers>=5.10.1,<6","safetensors>=0.4","tokenizers>=0.20"]
 
 [project.urls]
 Repository = "https://github.com/swarmauri/swarmauri-sdk"
