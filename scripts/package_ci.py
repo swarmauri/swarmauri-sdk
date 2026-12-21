@@ -102,6 +102,22 @@ def partition(entries):
     return [entry for entry in entries if entry["package_path"] not in NATIVE], native
 
 
+def dispatch_groups(entries):
+    """Keep ten slots fed while the native build runs, then interleave consumers."""
+    ordinary, consumers = partition(entries)
+    if not consumers:
+        return ordinary, []
+    # Leave as many ordinary jobs as necessary outside the second matrix
+    # to respect GitHub's 256 entry ceiling, including overflow workloads.
+    boundary = max(32, len(entries) - 256)
+    tail = ordinary[boundary:]
+    gated = []
+    for index, entry in enumerate(consumers):
+        gated.append({**entry, "native": True})
+        gated.extend(tail[2 * index : 2 * index + 2])
+    return ordinary[:boundary], gated + tail[2 * len(consumers) :]
+
+
 def member_changes(packages, members):
     eligible = {
         Path(p["path"]).relative_to("pkgs").as_posix()
@@ -131,7 +147,7 @@ def main():
     )
     if len(remaining) > 256 * len(MATRICES):
         raise SystemExit("More jobs than available matrices. Add a validation matrix.")
-    remaining, native = partition(remaining)
+    remaining, native = dispatch_groups(remaining)
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
         # Prior pytest evidence never exempts a selected package from lint.
         members = [entry["package_path"] for entry in entries]
