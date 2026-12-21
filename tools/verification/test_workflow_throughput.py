@@ -274,3 +274,23 @@ def test_build_only_cannot_write_or_publish():
     assert "needs.commit.result == 'skipped'" in jobs["build"]["if"]
     assert "needs.pypi_approval_gate.result == 'success'" in jobs["build"]["if"]
     assert "needs.release.result == 'success'" in jobs["dispatch-next"]["if"]
+
+
+def test_native_matrix_keeps_runner_policy_and_locked_tests():
+    jobs = workflow("v0.10.0_validate_changed_files.yaml")["jobs"]
+    base = jobs["run-tests"]
+    native = jobs["native-tests"]
+    seed = jobs["native-wheels"]
+    assert native["env"] == base["env"]
+    assert native["runs-on"] == base["runs-on"]
+    assert native["steps"][:4] + native["steps"][-2:] == base["steps"]
+    assert native["strategy"]["fail-fast"] == "false"
+    for job in (native, seed):
+        assert "outputs.native != '[]'" in job["if"]
+        assert "inputs.verify_runner" in job["if"]
+        assert "needs.runner-policy.outputs.trusted" in job["runs-on"]
+    assert "native-wheels" not in base["needs"]
+    assert "native-wheels" in native["needs"]
+    assert "--locked" in seed["steps"][-2]["run"]
+    assert "--no-install-workspace" in seed["steps"][-2]["run"]
+    assert "outputs.native" in jobs["detect-changed-files"]["steps"][-1]["if"]
