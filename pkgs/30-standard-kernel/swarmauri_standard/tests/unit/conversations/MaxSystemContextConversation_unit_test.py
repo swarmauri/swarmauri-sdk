@@ -58,6 +58,18 @@ def test_invalid_message_type():
 
 
 @pytest.mark.unit
+def test_add_system_message_raises_value_error():
+    conversation = MaxSystemContextConversation()
+
+    with pytest.raises(
+        ValueError,
+        match="System context cannot be set through this method on "
+        "MaxSystemContextConversation.",
+    ):
+        conversation.add_message(SystemMessage(content="systest"))
+
+
+@pytest.mark.unit
 def test_consecutive_user_messages():
     conversation = MaxSystemContextConversation(
         system_context=SystemMessage(content="systest"), max_size=4
