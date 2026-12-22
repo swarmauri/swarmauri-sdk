@@ -402,6 +402,7 @@ members = [
     "50-community/swarmauri_tool_findfile",
     "50-community/swarmauri_tool_folium",
     "50-community/swarmauri_tool_getmethodsignature",
+    "50-community/swarmauri_tool_getrelevantcode",
     "50-community/swarmauri_tool_queryimagevectorstore",
     "50-community/swarmauri_tool_queryknowledgebase",
     "50-community/swarmauri_tool_gmail",
@@ -1536,6 +1537,7 @@ swarmauri_tool_downloadpdf = { workspace = true }
 swarmauri_tool_entityrecognition = { workspace = true }
 swarmauri_tool_folium = { workspace = true }
 swarmauri_tool_getmethodsignature = { workspace = true }
+swarmauri_tool_getrelevantcode = { workspace = true }
 swarmauri_tool_queryimagevectorstore = { workspace = true }
 swarmauri_tool_queryknowledgebase = { workspace = true }
 swarmauri_tool_githubloader = { workspace = true }

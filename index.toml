@@ -8325,6 +8325,19 @@ maturity = "community"
 workspace = true
 
 [[packages]]
+id = "swarmauri-tool-getrelevantcode"
+path = "pkgs/50-community/swarmauri_tool_getrelevantcode"
+layer = "50-community"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
 id = "swarmauri-tool-gmail"
 path = "pkgs/50-community/swarmauri_tool_gmail"
 layer = "50-community"
