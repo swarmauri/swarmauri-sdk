@@ -45,7 +45,7 @@ Choose `swarmauri_workflow_statedriven` when your integration needs swarmauri's 
 
 ### Features
 
-- `WorkflowBase`: File: workflows/base.py
+- `WorkflowBase` keeps an ordered conversation of agent and tool responses.
 - `Condition`: Base class for all transition and join conditions.
 - `AndCondition`: File: swarmauri/workflows/conditions/composite_condition.py
 - `OrCondition`: File: swarmauri/workflows/conditions/composite_condition.py
@@ -102,9 +102,19 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 ```python
 from swarmauri_workflow_statedriven.graph import WorkflowGraph
 
+
+class Greeter:
+    name = "greeter"
+
+    def exec(self, name: str) -> str:
+        return f"Hello, {name}!"
+
+
 workflow = WorkflowGraph()
-# Define nodes and transitions...
-result = workflow.execute(start="start", initial_input={})
+workflow.add_state("start", agent=Greeter())
+result = workflow.execute(start="start", initial_input="Ada")
+print(result["start"])
+print(workflow.conversation.history[0].name)
 ```
 <!-- readme-standards:end example.quick-start -->
 
@@ -118,15 +128,41 @@ The example demonstrates the documented `swarmauri_workflow_statedriven` source 
 
 ### Common Workflows
 
+Use `workflow.conversation.history` after `WorkflowBase.run` or
+`run_parallel` to see every accepted output, including repeated visits
+to a node. Each message names the agent or tool, falling back to the
+state name. Parallel outputs appear in the order the coordinator records
+them. A skipped node or a failed call adds no message.
+
+The result dictionary still holds the original values. The conversation
+copies agent messages and renders structured values as JSON where possible.
+It stays in memory across runs on this instance until you call
+`workflow.conversation.clear_history()`. Clear it between unrelated
+sessions. The separate checkpoint driver keeps its execution state in the
+snapshot and does not write to the shared graph's history.
+
 <!-- readme-standards:begin example.usage -->
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_statedriven/docs/readme/usage.py).
 
 ```python
 from swarmauri_workflow_statedriven.graph import WorkflowGraph
 
+
+class WordCount:
+    name = "word counter"
+
+    def call(self, text: str) -> dict[str, int]:
+        return {"words": len(text.split())}
+
+
 workflow = WorkflowGraph()
-# Define nodes and transitions...
-result = workflow.execute(start="start", initial_input={})
+workflow.add_state("count", tool=WordCount())
+for line in ("one two", "three"):
+    workflow.execute(start="count", initial_input=line)
+
+for message in workflow.conversation.history:
+    print(message.name, message.content)
+workflow.conversation.clear_history()
 ```
 <!-- readme-standards:end example.usage -->
 
