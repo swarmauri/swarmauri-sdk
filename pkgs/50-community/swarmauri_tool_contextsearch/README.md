@@ -70,6 +70,13 @@ The package is not yet published; install from a checkout.
 
 ### Installation
 
+From the repository root, change into this package before running either the uv
+or pip command below:
+
+```bash
+cd pkgs/50-community/swarmauri_tool_contextsearch
+```
+
 #### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
@@ -130,7 +137,11 @@ empty list.
 ### Common Workflows
 
 Call `tool.call(query="...", limit=3)` directly or provide the installed tool to
-your Swarmauri consumer. Rebind credentials when restoring saved configuration:
+your Swarmauri consumer. The SDK omits credentials and `guard`, `guardrails`, and
+`output_guardrails` from model dumps. Rebind the application's approved admission
+and output policies before exposing a restored tool. This example preserves the
+current tool's in-memory policies; persisted configurations need trusted policy
+bindings supplied separately:
 
 <!-- readme-standards:begin example.usage -->
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_contextsearch/docs/readme/usage.py).
@@ -143,7 +154,11 @@ from swarmauri_tool_contextsearch import ContextSearchTool
 tool = ContextSearchTool(api_key=os.environ["CONTEXT_DEV_API_KEY"])
 configuration = tool.model_dump()
 restored = ContextSearchTool(
-    **configuration, api_key=os.environ["CONTEXT_DEV_API_KEY"]
+    **configuration,
+    api_key=os.environ["CONTEXT_DEV_API_KEY"],
+    guard=tool.guard,
+    guardrails=tool.guardrails,
+    output_guardrails=tool.output_guardrails,
 )
 for result in restored.call(
     query="Python context manager documentation", limit=3
@@ -221,7 +236,7 @@ exceptions through the embedding application's existing instrumentation.
 
 Requests use a fixed HTTPS endpoint, a 60-second HTTPX timeout, and no redirects.
 The key is omitted from repr, JSON, dictionary, and YAML serialization. A restored
-configuration requires explicit credential rebinding. These measures do not
+configuration requires explicit credential and policy rebinding. These measures do not
 isolate the host process or its ambient environment from other trusted plugins.
 
 ### Compatibility

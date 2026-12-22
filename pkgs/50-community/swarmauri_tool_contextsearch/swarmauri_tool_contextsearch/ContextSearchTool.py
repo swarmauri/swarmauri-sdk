@@ -112,7 +112,10 @@ class ContextSearchTool(ToolBase):
             if (
                 parsed_url is None
                 or parsed_url.scheme not in {"http", "https"}
-                or not parsed_url.netloc
+                or not parsed_url.hostname
+                or any(
+                    c.isspace() or ord(c) < 32 or ord(c) == 127 for c in url
+                )
                 or not isinstance(title, str)
                 or not isinstance(description, str)
                 or not isinstance(highlights, list)

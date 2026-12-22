@@ -234,7 +234,17 @@ def test_secret_validation_hides_inputs():
         ContextSearchTool(api_key="")
 
 
-@pytest.mark.parametrize("url", ["http://:80", "http://user@", "http://exa mple.com", "https://example.com/a\tb", "https://example.com/\x7f", "http://exa\u2003mple.com"])
+@pytest.mark.parametrize(
+    "url",
+    [
+        "http://:80",
+        "http://user@",
+        "http://exa mple.com",
+        "https://example.com/a\tb",
+        "https://example.com/\x7f",
+        "http://exa\u2003mple.com",
+    ],
+)
 def test_provider_url_requires_host_without_whitespace(recipient, url):
     state, seen = recipient
     state["payload"] = {"results": [{**RESULT, "url": url}]}
@@ -263,8 +273,13 @@ def test_closed_connection_has_private_error(recipient):
     assert len(seen) == 1
 
 
-@pytest.mark.parametrize("policy_field, expected_wire", [("guard", 0), ("guardrails", 0), ("output_guardrails", 1)])
-def test_documented_restore_retains_explicit_policy(recipient, monkeypatch, policy_field, expected_wire):
+@pytest.mark.parametrize(
+    "policy_field, expected_wire",
+    [("guard", 0), ("guardrails", 0), ("output_guardrails", 1)],
+)
+def test_documented_restore_retains_explicit_policy(
+    recipient, monkeypatch, policy_field, expected_wire
+):
     from swarmauri_core.guards import IGuard
     from swarmauri_core.guardrails import IGuardrail, GuardrailResult
     import swarmauri_tool_contextsearch
@@ -291,11 +306,15 @@ def test_documented_restore_retains_explicit_policy(recipient, monkeypatch, poli
         created.append(tool)
         return tool
 
-    monkeypatch.setattr(swarmauri_tool_contextsearch, "ContextSearchTool", with_original_policy)
+    monkeypatch.setattr(
+        swarmauri_tool_contextsearch, "ContextSearchTool", with_original_policy
+    )
     monkeypatch.setenv("CONTEXT_DEV_API_KEY", KEY)
     example = Path(__file__).resolve().parents[2] / "docs/readme/usage.py"
     with pytest.raises(PermissionError, match="synthetic policy denial"):
         runpy.run_path(str(example))
     assert len(seen) == expected_wire
     assert len(created) == 2
-    assert getattr(created[1], policy_field) == getattr(created[0], policy_field)
+    assert getattr(created[1], policy_field) == getattr(
+        created[0], policy_field
+    )
