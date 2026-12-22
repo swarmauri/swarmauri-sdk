@@ -1,4 +1,4 @@
-"""Exercise the installed native tool against real local TLS HTTP recipients."""
+"""Exercise the native installed tool against real local TLS recipients."""
 
 import importlib.metadata
 import json
@@ -17,31 +17,68 @@ from swarmauri_tool_contextsearch import ContextSearchTool
 
 pytestmark = pytest.mark.i9n
 KEY = "synthetic-context-'\\key"
-RESULT = {"url": "https://example.com/doc", "title": "Example", "description": "A page", "highlights": ["Relevant passage"]}
+RESULT = {
+    "url": "https://example.com/doc",
+    "title": "Example",
+    "description": "A page",
+    "highlights": ["Relevant passage"],
+}
 
 
 @pytest.fixture
 def recipient(tmp_path, monkeypatch):
     cert, key = tmp_path / "cert.pem", tmp_path / "key.pem"
-    subprocess.run([
-        "openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes",
-        "-keyout", str(key), "-out", str(cert), "-days", "1",
-        "-subj", "/CN=api.context.dev", "-addext", "subjectAltName=DNS:api.context.dev",
-    ], check=True, capture_output=True)
+    subprocess.run(
+        [
+            "openssl",
+            "req",
+            "-x509",
+            "-newkey",
+            "rsa:2048",
+            "-nodes",
+            "-keyout",
+            str(key),
+            "-out",
+            str(cert),
+            "-days",
+            "1",
+            "-subj",
+            "/CN=api.context.dev",
+            "-addext",
+            "subjectAltName=DNS:api.context.dev",
+        ],
+        check=True,
+        capture_output=True,
+    )
     seen = []
     state = {"status": 200, "payload": {"results": [RESULT]}}
 
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self):
-            seen.append({"host": self.headers["Host"], "path": self.path,
-                         "auth": self.headers["Authorization"],
-                         "body": json.loads(self.rfile.read(int(self.headers["Content-Length"])))})
+            seen.append(
+                {
+                    "host": self.headers["Host"],
+                    "path": self.path,
+                    "auth": self.headers["Authorization"],
+                    "body": json.loads(
+                        self.rfile.read(int(self.headers["Content-Length"]))
+                    ),
+                }
+            )
             self.send_response(state["status"])
             if state["status"] == 302:
-                self.send_header("Location", f"https://api.context.dev:{self.server.server_port}/leak")
+                self.send_header(
+                    "Location",
+                    f"https://api.context.dev:{self.server.server_port}/leak",
+                )
             self.end_headers()
             body = state.get("raw", json.dumps(state["payload"]).encode())
             self.wfile.write(body)
+
+        def do_GET(self):
+            seen.append({"path": self.path, "method": "GET"})
+            self.send_response(400)
+            self.end_headers()
 
         def log_message(self, *args):
             pass
@@ -61,7 +98,14 @@ def recipient(tmp_path, monkeypatch):
 
     monkeypatch.setattr(socket, "getaddrinfo", local_dns)
     monkeypatch.setenv("SSL_CERT_FILE", str(cert))
-    for name in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy"):
+    for name in (
+        "HTTP_PROXY",
+        "HTTPS_PROXY",
+        "ALL_PROXY",
+        "http_proxy",
+        "https_proxy",
+        "all_proxy",
+    ):
         monkeypatch.delenv(name, raising=False)
     yield state, seen
     server.shutdown()
@@ -71,22 +115,46 @@ def recipient(tmp_path, monkeypatch):
 
 def test_native_call_registration_and_serialization(recipient):
     _, seen = recipient
-    entry = next(item for item in importlib.metadata.entry_points(group="swarmauri.tools") if item.name == "ContextSearchTool")
+    entry = next(
+        item
+        for item in importlib.metadata.entry_points(group="swarmauri.tools")
+        if item.name == "ContextSearchTool"
+    )
     tool = entry.load()(api_key=KEY)
     assert isinstance(tool, ToolBase)
     assert tool.resource == "Tool" and tool.type == "ContextSearchTool"
     assert {p.name for p in tool.parameters} == {"query", "limit"}
-    assert tool.call(query="public retrieval", limit=1) == {"results": [RESULT]}
-    assert seen == [{"host": "api.context.dev", "path": "/v1/search", "auth": f"Bearer {KEY}",
-                     "body": {"query": "public retrieval", "index": {"id": "web", "highlights": {}}, "limit": 1}}]
-    assert KEY not in repr(tool) + tool.model_dump_json() + str(tool.model_dump()) + tool.model_dump_yaml()
+    assert tool.call(query="public retrieval", limit=1) == {
+        "results": [RESULT]
+    }
+    assert seen == [
+        {
+            "host": "api.context.dev",
+            "path": "/v1/search",
+            "auth": f"Bearer {KEY}",
+            "body": {
+                "query": "public retrieval",
+                "index": {"id": "web", "highlights": {}},
+                "limit": 1,
+            },
+        }
+    ]
+    assert (
+        KEY
+        not in repr(tool)
+        + tool.model_dump_json()
+        + str(tool.model_dump())
+        + tool.model_dump_yaml()
+    )
     serialized = tool.model_dump()
     assert "api_key" not in serialized
     restored = ContextSearchTool(**serialized, api_key=KEY)
     assert restored.call(query="restored") == {"results": [RESULT]}
 
 
-@pytest.mark.parametrize("payload", [{"results": []}, {"results": [{**RESULT, "highlights": []}]}])
+@pytest.mark.parametrize(
+    "payload", [{"results": []}, {"results": [{**RESULT, "highlights": []}]}]
+)
 def test_empty_results_and_highlights_are_preserved(recipient, payload):
     state, _ = recipient
     state["payload"] = payload
@@ -105,7 +173,18 @@ def test_provider_failures_are_private_and_never_redirect(recipient, status):
     assert error.value.__context__ is None
 
 
-@pytest.mark.parametrize("payload", [None, {}, {"results": None}, {"results": [{}]}, {"results": [{**RESULT, "highlights": "bad"}]}, {"results": [{**RESULT, "highlights": [4]}]}, {"results": [{**RESULT, "url": "javascript:bad"}]}])
+@pytest.mark.parametrize(
+    "payload",
+    [
+        None,
+        {},
+        {"results": None},
+        {"results": [{}]},
+        {"results": [{**RESULT, "highlights": "bad"}]},
+        {"results": [{**RESULT, "highlights": [4]}]},
+        {"results": [{**RESULT, "url": "javascript:bad"}]},
+    ],
+)
 def test_malformed_responses_fail_closed(recipient, payload):
     state, _ = recipient
     state["payload"] = payload
@@ -122,7 +201,18 @@ def test_invalid_json_does_not_reflect_payload(recipient):
     assert error.value.__context__ is None
 
 
-@pytest.mark.parametrize("arguments", [{"query": ""}, {"query": "  "}, {"query": 4}, {"query": "x", "limit": 0}, {"query": "x", "limit": 101}, {"query": "x", "limit": True}, {"query": "x", "limit": "3"}])
+@pytest.mark.parametrize(
+    "arguments",
+    [
+        {"query": ""},
+        {"query": "  "},
+        {"query": 4},
+        {"query": "x", "limit": 0},
+        {"query": "x", "limit": 101},
+        {"query": "x", "limit": True},
+        {"query": "x", "limit": "3"},
+    ],
+)
 def test_invalid_input_never_sends(recipient, arguments):
     _, seen = recipient
     with pytest.raises(ValueError):

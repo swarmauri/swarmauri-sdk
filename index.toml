@@ -8754,6 +8754,19 @@ maturity = "community"
 workspace = true
 
 [[packages]]
+id = "swarmauri-tool-contextsearch"
+path = "pkgs/50-community/swarmauri_tool_contextsearch"
+layer = "50-community"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
 id = "swarmauri-tool-webscraping"
 path = "pkgs/50-community/swarmauri_tool_webscraping"
 layer = "50-community"

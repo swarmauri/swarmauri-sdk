@@ -1,6 +1,8 @@
-"""Check maintained example syntax; native TLS tests verify runtime behavior."""
+"""Check maintained example syntax; native TLS tests cover runtime behavior."""
+
 from pathlib import Path
 import pytest
+
 
 @pytest.mark.i9n
 def test_readme_sources():

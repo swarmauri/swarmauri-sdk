@@ -435,6 +435,7 @@ members = [
     "50-community/swarmauri_tool_sentimentanalysis",
     "50-community/swarmauri_tool_smogindex",
     "50-community/swarmauri_tool_textlength",
+    "50-community/swarmauri_tool_contextsearch",
     "50-community/swarmauri_tool_webscraping",
     "50-community/swarmauri_tool_zapierhook",
     "60-plugins/swarmauri_toolkit_review",
@@ -1572,6 +1573,7 @@ swarmauri_tool_skill_execution = { workspace = true }
 swarmauri_tool_sentimentanalysis = { workspace = true }
 swarmauri_tool_smogindex = { workspace = true }
 swarmauri_tool_textlength = { workspace = true }
+swarmauri_tool_contextsearch = { workspace = true }
 swarmauri_tool_webscraping = { workspace = true }
 swarmauri_tool_zapierhook = { workspace = true }
 swarmauri_toolkit_runtime = { workspace = true }
