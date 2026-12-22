@@ -3,6 +3,8 @@
 import importlib.metadata
 import json
 import socket
+import runpy
+from pathlib import Path
 import ssl
 import subprocess
 import threading
@@ -65,6 +67,10 @@ def recipient(tmp_path, monkeypatch):
                     ),
                 }
             )
+            if state.get("close_connection"):
+                self.connection.shutdown(socket.SHUT_RDWR)
+                self.connection.close()
+                return
             self.send_response(state["status"])
             if state["status"] == 302:
                 self.send_header(
@@ -226,3 +232,70 @@ def test_secret_validation_hides_inputs():
     assert KEY not in str(error.value) + repr(error.value)
     with pytest.raises(ValidationError):
         ContextSearchTool(api_key="")
+
+
+@pytest.mark.parametrize("url", ["http://:80", "http://user@", "http://exa mple.com", "https://example.com/a\tb", "https://example.com/\x7f", "http://exa\u2003mple.com"])
+def test_provider_url_requires_host_without_whitespace(recipient, url):
+    state, seen = recipient
+    state["payload"] = {"results": [{**RESULT, "url": url}]}
+    with pytest.raises(RuntimeError, match="invalid response"):
+        ContextSearchTool(api_key=KEY).call(query="public")
+    assert len(seen) == 1
+
+
+@pytest.mark.parametrize("limit", [1, 100])
+def test_requested_boundary_and_over_return_are_bounded(recipient, limit):
+    state, seen = recipient
+    state["payload"] = {"results": [RESULT] * (limit + 1)}
+    result = ContextSearchTool(api_key=KEY).call(query="public", limit=limit)
+    assert len(result["results"]) == limit
+    assert seen[0]["body"]["limit"] == limit
+
+
+def test_closed_connection_has_private_error(recipient):
+    state, seen = recipient
+    state["close_connection"] = True
+    with pytest.raises(RuntimeError, match="request failed") as error:
+        ContextSearchTool(api_key=KEY).call(query="public")
+    text = "".join(traceback.format_exception(error.value))
+    assert KEY not in text and repr(KEY) not in text
+    assert error.value.__context__ is None
+    assert len(seen) == 1
+
+
+@pytest.mark.parametrize("policy_field, expected_wire", [("guard", 0), ("guardrails", 0), ("output_guardrails", 1)])
+def test_documented_restore_retains_explicit_policy(recipient, monkeypatch, policy_field, expected_wire):
+    from swarmauri_core.guards import IGuard
+    from swarmauri_core.guardrails import IGuardrail, GuardrailResult
+    import swarmauri_tool_contextsearch
+
+    class DenyGuard(IGuard):
+        def evaluate(self, context):
+            return GuardrailResult(False, "synthetic policy denial")
+
+        def enforce(self, context):
+            raise PermissionError("synthetic policy denial")
+
+    class DenyRail(IGuardrail):
+        def evaluate(self, context):
+            return GuardrailResult(False, "synthetic policy denial")
+
+    _, seen = recipient
+    created = []
+    policy = DenyGuard() if policy_field == "guard" else (DenyRail(),)
+
+    def with_original_policy(*args, **kwargs):
+        if not created:
+            kwargs[policy_field] = policy
+        tool = ContextSearchTool(*args, **kwargs)
+        created.append(tool)
+        return tool
+
+    monkeypatch.setattr(swarmauri_tool_contextsearch, "ContextSearchTool", with_original_policy)
+    monkeypatch.setenv("CONTEXT_DEV_API_KEY", KEY)
+    example = Path(__file__).resolve().parents[2] / "docs/readme/usage.py"
+    with pytest.raises(PermissionError, match="synthetic policy denial"):
+        runpy.run_path(str(example))
+    assert len(seen) == expected_wire
+    assert len(created) == 2
+    assert getattr(created[1], policy_field) == getattr(created[0], policy_field)
