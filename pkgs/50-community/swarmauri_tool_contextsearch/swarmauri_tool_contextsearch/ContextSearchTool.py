@@ -111,7 +111,8 @@ class ContextSearchTool(ToolBase):
                 except ValueError:
                     parsed_url = None
             if (
-                parsed_url is None
+                not isinstance(url, str)
+                or parsed_url is None
                 or parsed_url.scheme not in {"http", "https"}
                 or not parsed_url.hostname
                 or any(
