@@ -1071,7 +1071,7 @@
     },
     {
       "name": "ptree_dag_extension_example",
-      "manifest": "pkgs/70-experimental/ptree_dag_extension_example/pyproject.toml",
+      "manifest": "pkgs/990_deprecated_unpublished/ptree_dag_extension_example/pyproject.toml",
       "before_sha256": "5254b5649ca7e1adecc1dcbcf26c7c87ab4f630890510d376666b27df9eedac4",
       "after_sha256": "be7725ad084474a08b3ac5f4824b019a5a1b5ed85063eb4e1bcb7a4e02b530cb",
       "example_origin": "source checkout test/environment workflow"

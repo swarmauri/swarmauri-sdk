@@ -6,10 +6,10 @@ authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 keywords = ["ptree_dag_extension_example", "swarmauri", "experimental"]
 license = "Apache-2.0"
 readme = "README.md"
-repository = "https://github.com/swarmauri/swarmauri-sdk/pkgs/70-experimental/ptree_dag_extension_example"
+repository = "https://github.com/swarmauri/swarmauri-sdk/pkgs/990_deprecated_unpublished/ptree_dag_extension_example"
 requires-python = ">=3.11,<3.16"
 classifiers = [
-    "Development Status :: 1 - Planning",
+    "Development Status :: 7 - Inactive",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
@@ -58,9 +58,9 @@ brand = "swarmauri"
 brand_catalog = "../../../tools/readme/brands.toml"
 repository = "https://github.com/swarmauri/swarmauri-sdk"
 ref = "master"
-package_path = "pkgs/70-experimental/ptree_dag_extension_example"
-layer = "experimental"
-lifecycle = "experimental"
+package_path = "pkgs/990_deprecated_unpublished/ptree_dag_extension_example"
+layer = "deprecated"
+lifecycle = "deprecated"
 license_file = "LICENSE"
 notice_file = "NOTICE"
 
@@ -86,11 +86,11 @@ url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-stand
 
 [tool.readme_standards.statuses.tests]
 label = "example source"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/ptree_dag_extension_example/tests/unit/test_readme_sources.py"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/ptree_dag_extension_example/tests/unit/test_readme_sources.py"
 
 [tool.readme_standards.statuses.certification]
 label = "not certified"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/ptree_dag_extension_example/README.md#certification-status"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/ptree_dag_extension_example/README.md#certification-status"
 
 [tool.readme_standards.statuses.governance]
 label = "repository policy"

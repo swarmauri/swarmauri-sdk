@@ -490,7 +490,6 @@ members = [
     # "70-experimental/layout_engine_atoms",
     "70-experimental/mto",
     "70-experimental/monotone_ops",
-    "70-experimental/ptree_dag_extension_example",
     # "70-experimental/RapidSimilarity/DistanceMetrics",
     # "70-experimental/RapidSimilarity/IndexBuilder",
     # "70-experimental/RapidSimilarity/QueryEngine",
@@ -1217,7 +1216,6 @@ swarmauri_tool_signimage = { workspace = true }
 swarmauri_toolkit_image = { workspace = true }
 swarmauri_agent_image_tool = { workspace = true }
 swarmauri_agent_image_skill = { workspace = true }
-ptree_dag_extension_example = { workspace = true }
 # QueryEngine = { workspace = true }
 # s = { workspace = true }
 # sfw = { workspace = true }
