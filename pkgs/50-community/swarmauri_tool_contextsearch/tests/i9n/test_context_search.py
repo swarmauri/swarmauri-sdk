@@ -318,3 +318,33 @@ def test_documented_restore_retains_explicit_policy(
     assert getattr(created[1], policy_field) == getattr(
         created[0], policy_field
     )
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://example.com:bad/",
+        "https://example.com:65536/",
+        "https://example.com:99999/",
+        "https://example.com:-1/",
+    ],
+)
+def test_provider_url_requires_valid_port(recipient, url):
+    state, seen = recipient
+    state["payload"] = {"results": [{**RESULT, "url": url}]}
+    with pytest.raises(RuntimeError, match="invalid response") as error:
+        ContextSearchTool(api_key=KEY).call(query="public")
+    assert error.value.__cause__ is None
+    assert error.value.__context__ is None
+    assert len(seen) == 1
+
+
+@pytest.mark.parametrize("port", [0, 1, 65535])
+def test_provider_url_preserves_valid_port_boundaries(recipient, port):
+    state, seen = recipient
+    result = {**RESULT, "url": f"https://example.com:{port}/"}
+    state["payload"] = {"results": [result]}
+    assert ContextSearchTool(api_key=KEY).call(query="public") == {
+        "results": [result]
+    }
+    assert len(seen) == 1
