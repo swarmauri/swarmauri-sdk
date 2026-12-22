@@ -107,8 +107,9 @@ class ContextSearchTool(ToolBase):
             if isinstance(url, str):
                 try:
                     parsed_url = urlsplit(url)
+                    _ = parsed_url.port
                 except ValueError:
-                    pass
+                    parsed_url = None
             if (
                 parsed_url is None
                 or parsed_url.scheme not in {"http", "https"}
