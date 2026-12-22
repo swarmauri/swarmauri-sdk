@@ -396,6 +396,7 @@ members = [
     "50-community/swarmauri_tool_addcontenttorag",
     "50-community/swarmauri_tool_captchagenerator",
     "50-community/swarmauri_tool_createfile",
+    "50-community/swarmauri_tool_createindex",
     "50-community/swarmauri_tool_dalechallreadability",
     "50-community/swarmauri_tool_downloadpdf",
     "50-community/swarmauri_tool_entityrecognition",
@@ -1531,6 +1532,7 @@ swarmauri_tool_captchagenerator = { workspace = true }
 swarmauri_tool_containerfeedchars = { workspace = true }
 swarmauri_tool_containermakepr = { workspace = true }
 swarmauri_tool_containernewsession = { workspace = true }
+swarmauri_tool_createindex = { workspace = true }
 swarmauri_tool_dalechallreadability = { workspace = true }
 swarmauri_tool_downloadpdf = { workspace = true }
 swarmauri_tool_entityrecognition = { workspace = true }
