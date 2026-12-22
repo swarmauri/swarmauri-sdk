@@ -1,0 +1,306 @@
+# swarmauri_tool_getmethodbody
+
+<!-- readme-standards:begin branding -->
+<p align="center"><a href="https://github.com/swarmauri/swarmauri-sdk"><img src="https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri.brand.theme.svg" alt="Swarmauri SDK" width="300"></a></p>
+<p align="center"><strong>swarmauri_tool_getmethodbody</strong></p>
+<p align="center">Extract the body of a Python function or method without running the source.</p>
+<p align="center">
+<a href="https://pypi.org/project/swarmauri_tool_getmethodbody/"><img alt="pypi: swarmauri_tool_getmethodbody unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=swarmauri_tool_getmethodbody%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_getmethodbody/pyproject.toml"><img alt="Source version: 0.1.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_getmethodbody/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_getmethodbody/pyproject.toml"><img alt="Layer: community" src="https://img.shields.io/static/v1?label=Layer&amp;message=community&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_getmethodbody/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_getmethodbody/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_getmethodbody/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=292421&amp;color=994525"></a>
+</p>
+<p align="center">
+<a href="https://pypi.org/project/swarmauri_tool_getmethodbody/"><img alt="pypi downloads: swarmauri_tool_getmethodbody: unpublished" src="https://img.shields.io/static/v1?label=pypi%20downloads&amp;message=swarmauri_tool_getmethodbody%3A%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_getmethodbody/README.md"><img alt="README hits: swarmauri_tool_getmethodbody" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/pkgs/50-community/swarmauri_tool_getmethodbody/README.md.svg?label=README%20hits&amp;labelColor=292421&amp;color=08704E"></a>
+</p>
+<p align="center">
+<a href="https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"><img alt="README standards: CI gate" src="https://img.shields.io/static/v1?label=README%20standards&amp;message=CI%20gate&amp;labelColor=292421&amp;color=67437E"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_getmethodbody/tests/unit/test_readme_sources.py"><img alt="Tests: example source" src="https://img.shields.io/static/v1?label=Tests&amp;message=example%20source&amp;labelColor=292421&amp;color=67437E"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_getmethodbody/README.md#certification-status"><img alt="Certification: not certified" src="https://img.shields.io/static/v1?label=Certification&amp;message=not%20certified&amp;labelColor=292421&amp;color=805500"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLICY.md"><img alt="Governance: repository policy" src="https://img.shields.io/static/v1?label=Governance&amp;message=repository%20policy&amp;labelColor=292421&amp;color=67437E"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"><img alt="Evidence: source and CI" src="https://img.shields.io/static/v1?label=Evidence&amp;message=source%20and%20CI&amp;labelColor=292421&amp;color=67437E"></a>
+</p>
+<p align="center"><a href="#overview">Overview</a> · <a href="#installation">Installation</a> · <a href="#quick-start">Quick Start</a> · <a href="#usage">Usage</a> · <a href="#public-api-and-import-surfaces">API</a> · <a href="#contributing">Contributing</a> · <a href="#governance">Governance</a> · <a href="#license">License</a></p>
+<!-- readme-standards:end branding -->
+
+---
+
+## Overview
+
+### Summary
+
+Extract the body of a Python function or method without running the source.
+
+### Why This Package
+
+Inspect code that depends on packages you do not have installed. Return structured data that a caller can serialize as JSON.
+
+### When to Use
+
+Use this tool to locate a definition before reviewing a change or generating documentation.
+
+### Features
+
+- Find synchronous and asynchronous definitions, including nested functions.
+- Preserve comments, indentation, multiline strings and original line endings.
+- Locate the definition using inclusive, one-based line numbers.
+
+### Non-Goals
+
+The tool reads one source string. It does not follow imports, select between repeated definitions, or include standalone comments after the last statement.
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+Use Python 3.11 through 3.15. This package is unpublished. Start in `pkgs/50-community/swarmauri_tool_getmethodbody` in a checkout of the SDK.
+
+### Installation
+
+#### Install with uv
+
+<!-- readme-standards:begin installation.uv -->
+`swarmauri_tool_getmethodbody` is not declared published. From the source checkout:
+
+```bash
+uv pip install .
+```
+<!-- readme-standards:end installation.uv -->
+
+#### Install with pip
+
+<!-- readme-standards:begin installation.pip -->
+`swarmauri_tool_getmethodbody` is not declared published. From the source checkout:
+
+```bash
+python -m pip install .
+```
+<!-- readme-standards:end installation.pip -->
+
+#### Install with Poetry
+
+<!-- readme-standards:begin installation.poetry -->
+`swarmauri_tool_getmethodbody` is not declared published. From a separate Poetry project, replace the path with your checkout:
+
+```bash
+poetry add /path/to/swarmauri_tool_getmethodbody
+```
+<!-- readme-standards:end installation.poetry -->
+
+### Quick Start
+
+#### Example
+
+<!-- readme-standards:begin example.quick-start -->
+Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_getmethodbody/docs/readme/quick_start.py).
+
+```python
+from swarmauri_tool_getmethodbody import GetMethodBodyTool
+
+source = "def add(x, y): return x + y"
+result = GetMethodBodyTool()(source, "add")
+print(result["body"])
+```
+<!-- readme-standards:end example.quick-start -->
+
+#### Expected Result
+
+The example prints `return x + y`.
+
+---
+
+## Usage
+
+### Common Workflows
+
+Pass a bare name for a module function or a unique nested definition.
+Pass a dotted path such as `Reader.read` or `outer.inner` for an exact lookup.
+The returned `body` starts after the header for a block, or at the first statement for an inline suite.
+The `definition` field includes decorators and the header. Both fields end on the last statement line,
+including a trailing comment on that line. Neither adds a final line break.
+
+<!-- readme-standards:begin example.usage -->
+Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_getmethodbody/docs/readme/usage.py).
+
+```python
+from swarmauri_tool_getmethodbody import GetMethodBodyTool
+
+source = """class Reader:
+    async def read(self):
+        # Keep the input intact.
+        return await fetch()
+"""
+result = GetMethodBodyTool().call(source, "Reader.read")
+if "error" in result:
+    print(result["error"])
+else:
+    print(result["start_line"], result["end_line"])
+    print(result["body"])
+```
+<!-- readme-standards:end example.usage -->
+
+### Configuration
+
+Pass the source text and a name on each call. No environment variables or credentials are required.
+
+### Error Handling
+
+Check for `error` before using the result. Invalid syntax, absent names and ambiguous definitions produce an error. For ambiguous names, inspect the candidate paths and line numbers.
+
+### Best Practices
+
+Keep the source snapshot with your results. Line numbers change after editing the module.
+
+---
+
+## Package Boundary
+
+### What It Owns
+
+This plugin locates a definition by lexical scope and slices the submitted text at its statement boundaries.
+
+### Public API and Import Surfaces
+
+Import `GetMethodBodyTool` directly from `swarmauri_tool_getmethodbody`. Call an instance with `source` and `method_name`, or use its `call` method.
+
+### Entry Points
+
+<!-- readme-standards:begin entry-points -->
+- `swarmauri.tools` → `GetMethodBodyTool` → `swarmauri_tool_getmethodbody:GetMethodBodyTool`
+<!-- readme-standards:end entry-points -->
+
+### Injected Dependencies
+
+The workflow supplies text. Swarmauri Core, Base and Standard supply the tool contract, registration and parameter models.
+
+### Protocol Consumers
+
+Agents and scripts can use the same `ToolBase` call interface. The returned dictionaries require no custom JSON encoder.
+
+### Extensions
+
+Pass source from a separate loader if you need to inspect more than one file.
+
+---
+
+## Operations and Readiness
+
+### Operational Requirements
+
+Each invocation parses one module in memory using the current Python interpreter.
+
+### Health and Observability
+
+Count returned errors by input file at the caller. Avoid logging proprietary source.
+
+### Security and Resource Limits
+
+Parsing does not execute the input. Limit the size and nesting of untrusted source before parsing. The Python parser consumes memory and stack space.
+
+### Compatibility
+
+Requires Python `>=3.11,<3.16`. Input syntax must be supported by the active interpreter.
+
+---
+
+## Verification
+
+### Tests
+
+From the repository root run `uv run --directory pkgs/50-community/swarmauri_tool_getmethodbody --package swarmauri_tool_getmethodbody pytest`.
+
+### Certification Status
+
+This community plugin has no external certification.
+
+### Evidence
+
+The [unit tests](tests/unit/) cover both README examples and the public tool contract.
+
+---
+
+## FAQ
+
+### Why
+
+**Why inspect source?** Imports can require unavailable services or trigger application startup.
+
+### How
+
+**How do I select a nested definition?** Supply the enclosing class and function names separated by dots.
+
+### When
+
+**When is a name ambiguous?** A bare name with several matches outside the module scope needs qualification. Repeated definitions at the same path require a narrower input.
+
+---
+
+## Documentation and Related Packages
+
+### More Documentation
+
+See the [Python AST documentation](https://docs.python.org/3/library/ast.html) for the syntax understood by the parser.
+
+### Related Packages
+
+[GetMethodSignatureTool](../swarmauri_tool_getmethodsignature/) describes callable parameters and return types.
+
+### Project Links
+
+<!-- readme-standards:begin project-links -->
+- [pypi: swarmauri_tool_getmethodbody](https://pypi.org/project/swarmauri_tool_getmethodbody/)
+<!-- readme-standards:end project-links -->
+
+---
+
+## Contributing
+
+### How to Contribute
+
+Read [CONTRIBUTING.md](../../../CONTRIBUTING.md). Include a minimal source sample and the expected output with bug reports.
+
+### Development Setup
+
+From this directory run `uv sync --package swarmauri_tool_getmethodbody` followed by `uv run --package swarmauri_tool_getmethodbody pytest`.
+
+### Notes for Maintainers
+
+Re-render the examples after editing files in `docs/readme/`. Keep the entry point stable.
+
+---
+
+## Governance
+
+### Ownership and Decision Making
+
+Swarmauri maintainers review changes through the SDK pull request process.
+
+### Standards and Policies
+
+Follow the [package README policy](../../../tools/readme/POLICY.md) and the [style guide](../../../STYLE_GUIDE.md).
+
+### Lifecycle and Migration
+
+This is the initial community implementation. No previous release needs migration.
+
+---
+
+## License and Attribution
+
+### License
+
+<!-- readme-standards:begin license -->
+Licensed under `Apache-2.0`. See [LICENSE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_getmethodbody/LICENSE).
+<!-- readme-standards:end license -->
+
+### Notices
+
+<!-- readme-standards:begin notices -->
+See [NOTICE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_getmethodbody/NOTICE) for attribution.
+<!-- readme-standards:end notices -->
