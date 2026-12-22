@@ -8247,6 +8247,19 @@ maturity = "community"
 workspace = true
 
 [[packages]]
+id = "swarmauri-tool-createimagevectorstore"
+path = "pkgs/50-community/swarmauri_tool_createimagevectorstore"
+layer = "50-community"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
 id = "swarmauri-tool-dalechallreadability"
 path = "pkgs/50-community/swarmauri_tool_dalechallreadability"
 layer = "50-community"
