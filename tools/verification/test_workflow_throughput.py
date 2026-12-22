@@ -63,7 +63,14 @@ def test_only_package_jobs_use_trusted_capacity():
         assert setup["with"]["enable-cache"] == "false"
         assert setup["with"]["cache-local-path"] == "${{ runner.temp }}/package-uv"
         tests = next(s for s in job["steps"] if s.get("name") == "Run Pytests")
-        assert '--isolated --python "$version" python -m pytest' in tests["run"]
+        run = tests["run"]
+        assert "command=(uv run --isolated)" in run
+        assert 'command=(python3 -I /run/gsram/ram_cache.py "$ram_cache")' in run
+        assert 'if [[ -n "$ram_cache" ]]; then' in run
+        assert (
+            '"${command[@]}" --directory "$PKG_PATH" --package "$PACKAGE_NAME" '
+            '--python "$version" -- python -m pytest -vvv'
+        ) in run
 
 
 def test_manual_validation_only_accepts_active_catalog_members():

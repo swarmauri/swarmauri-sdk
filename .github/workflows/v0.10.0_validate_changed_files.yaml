@@ -223,11 +223,12 @@ jobs:
           )
           PY
           fi
-          disk_cache="$UV_CACHE_DIR"
-          if [[ "$RUNNER_ENVIRONMENT" == self-hosted ]]; then
-            ram_cache=$(python3 ../scripts/sdk_ram.py "$PKG_PATH")
+          command=(uv run --isolated)
+          if [[ "$RUNNER_ENVIRONMENT" == self-hosted && -f /run/gsram/ram_cache.py ]] &&
+             python3 ../scripts/sdk_ram.py "$PKG_PATH"; then
+            ram_cache=$(python3 -I /run/gsram/ram_cache.py)
             if [[ -n "$ram_cache" ]]; then
-              export UV_CACHE_DIR="$ram_cache"
+              command=(python3 -I /run/gsram/ram_cache.py "$ram_cache")
               echo "Using private dependency tmpfs"
             fi
           fi
@@ -235,24 +236,7 @@ jobs:
           for version in $PYTHON_VERSIONS; do
             echo "::group::$PACKAGE_NAME on Python $version"
             status=0
-            if [[ "$UV_CACHE_DIR" != "$disk_cache" ]]; then
-              marker="$RUNNER_TEMP/started-$version"
-              errors="$RUNNER_TEMP/prepare-$version.err"
-              uv run --directory "$PKG_PATH" --package "$PACKAGE_NAME" \
-                --isolated --python "$version" bash -c 'touch "$1" && exec python -m pytest -vvv' _ "$marker" \
-                2>"$errors" | tee "$RUNNER_TEMP/pytest-$version.log" || status=$?
-              cat "$errors" >&2
-              if [[ "$status" != 0 && ! -e "$marker" ]] && grep -qi 'No space left on device' "$errors"; then
-                echo "::notice::Dependency preparation exceeded RAM capacity, switching to disk"
-                export UV_CACHE_DIR="$disk_cache"
-                status=0
-              fi
-            fi
-            if [[ "$UV_CACHE_DIR" == "$disk_cache" ]]; then
-              uv run --directory "$PKG_PATH" --package "$PACKAGE_NAME" \
-                --isolated --python "$version" python -m pytest -vvv \
-                | tee "$RUNNER_TEMP/pytest-$version.log" || status=$?
-            fi
+            "${command[@]}" --directory "$PKG_PATH" --package "$PACKAGE_NAME" --python "$version" -- python -m pytest -vvv | tee "$RUNNER_TEMP/pytest-$version.log" || status=$?
             echo "::endgroup::"
             summary=$(tail -n 1 "$RUNNER_TEMP/pytest-$version.log")
             echo "::notice title=pytest summary ($PACKAGE_NAME, Python $version)::$summary"
