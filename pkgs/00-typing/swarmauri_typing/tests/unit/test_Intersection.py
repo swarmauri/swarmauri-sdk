@@ -104,3 +104,14 @@ def test_intersection_performance_worst_case():
         timeit.repeat(lambda: Intersection[A, C], number=1000, repeat=5)
     )
     assert duration < 0.05
+
+
+def test_intersection_tracks_changes_in_base_classes():
+    class Dynamic(B):
+        pass
+
+    assert get_args(Intersection[Dynamic, B])[0] == Union[B, A, object]
+    Dynamic.__bases__ = (C,)
+    result = get_args(Intersection[Dynamic, B])
+    assert result[0] is object
+    assert result[1].classes == (Dynamic, B)
