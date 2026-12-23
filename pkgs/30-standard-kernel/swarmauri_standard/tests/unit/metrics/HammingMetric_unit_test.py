@@ -260,3 +260,17 @@ def test_serialization(hamming_metric):
     assert deserialized.distance(seq1, seq2) == hamming_metric.distance(
         seq1, seq2
     )
+
+
+@pytest.mark.unit
+def test_numpy_dimensions_are_preserved(hamming_metric):
+    x, y = np.array([0]), np.array([1])
+    result = hamming_metric.distances(x, y)
+    assert isinstance(result, float)
+    assert result == 1.0
+    assert hamming_metric.distances(x[None, :], y[None, :]) == [[1.0]]
+    assert hamming_metric.distances(np.empty((0, 1)), y[None, :]) == []
+    with pytest.raises(ValueError, match="equal length"):
+        hamming_metric.distances(x, np.array([1, 2]))
+    with pytest.raises(TypeError):
+        hamming_metric.distances(x, y[None, :])

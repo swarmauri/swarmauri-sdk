@@ -2,6 +2,7 @@
 
 from collections.abc import Sequence
 
+import numpy as np
 from swarmauri_metric_hamming.HammingMetric import (
     HammingMetric as StandaloneHamming,
 )
@@ -23,6 +24,18 @@ class HammingMetric(StandaloneHamming):
         return super().distance(x, y)
 
     def distances(self, x, y):
+        # The legacy API distinguishes vectors from single-row matrices.
+        if isinstance(x, np.ndarray) and isinstance(y, np.ndarray):
+            if x.ndim != y.ndim or x.ndim not in (1, 2):
+                raise TypeError("Unsupported input types")
+            if x.shape[-1] != y.shape[-1]:
+                raise ValueError(
+                    f"Sequences must have equal length: {x.shape[-1]} != {y.shape[-1]}"
+                )
+            if x.ndim == 1:
+                return float(np.sum(x != y))
+            return [[float(np.sum(a != b)) for b in y] for a in x]
+
         if isinstance(x, Sequence) and isinstance(y, Sequence) and x and y:
             left = isinstance(x[0], Sequence)
             right = isinstance(y[0], Sequence)
