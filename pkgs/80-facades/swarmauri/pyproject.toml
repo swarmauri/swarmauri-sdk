@@ -44,6 +44,7 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
+
     "toml>=0.10.2",
     "httpx>=0.27,<0.29",
     "pydantic>=2.9.2",
@@ -68,6 +69,31 @@ default = [
 ]
 
 full = [
+    "swarmauri_agent_qa>=0.1.0,<0.2",
+    "swarmauri_agent_rag>=0.1.0,<0.2",
+    "swarmauri_agent_simpleconversation>=0.1.0,<0.2",
+    "swarmauri_agent_tool>=0.1.0,<0.2",
+    "swarmauri_llm_default>=0.1.0,<0.2",
+    "swarmauri_schemaconverter_anthropic>=0.1.0,<0.2",
+    "swarmauri_schemaconverter_cohere>=0.1.0,<0.2",
+    "swarmauri_schemaconverter_gemini>=0.1.0,<0.2",
+    "swarmauri_schemaconverter_groq>=0.1.0,<0.2",
+    "swarmauri_schemaconverter_mistral>=0.1.0,<0.2",
+    "swarmauri_schemaconverter_openai>=0.1.0,<0.2",
+    "swarmauri_schemaconverter_shuttleai>=0.1.0,<0.2",
+    "swarmauri_stt_groq>=0.1.0,<0.2",
+    "swarmauri_stt_openai>=0.1.0,<0.2",
+    "swarmauri_stt_whisperlarge>=0.1.0,<0.2",
+    "swarmauri_tool_automatedreadabilityindex>=0.1.0,<0.2",
+    "swarmauri_tool_colemanliauindex>=0.1.0,<0.2",
+    "swarmauri_tool_fleschkincaid>=0.1.0,<0.2",
+    "swarmauri_tool_fleschreadingease>=0.1.0,<0.2",
+    "swarmauri_tool_gunningfog>=0.1.0,<0.2",
+    "swarmauri_toolkit_accessibility>=0.1.0,<0.2",
+    "swarmauri_toolllm_default>=0.1.0,<0.2",
+    "swarmauri_tracing>=0.1.0,<0.2",
+    "swarmauri_tts_hyperbolic>=0.1.0,<0.2",
+    "swarmauri_tts_playht_retired>=0.1.0,<0.2",
     "swarmauri_vectorstore_doc2vec",
     #"swarmauri_vectorstore_tfidf",
     "swarmauri_parser_keywordextractor",
@@ -80,6 +106,8 @@ full = [
 ]
 
 tts = [
+    "swarmauri_tts_hyperbolic>=0.1.0,<0.2",
+    "swarmauri_tts_playht_retired>=0.1.0,<0.2",
     "swarmauri_tts_gemini_dialogue>=0.1.0a1,<0.2",
     "swarmauri_tts_deepinfra_qwen3_voicedesign>=0.1.0a1,<0.2",
     "swarmauri_tts_deepinfra_qwen3>=0.1.0a1,<0.2",
@@ -97,6 +125,8 @@ tts = [
 ]
 
 llms = [
+    "swarmauri_llm_default>=0.1.0,<0.2",
+    "swarmauri_toolllm_default>=0.1.0,<0.2",
     "swarmauri_llm_ai21",
     "swarmauri_llm_anthropic",
     "swarmauri_llm_azureopenai",
@@ -120,6 +150,31 @@ llms = [
 ]
 
 [tool.uv.sources]
+swarmauri_agent_qa = { workspace = true }
+swarmauri_agent_rag = { workspace = true }
+swarmauri_agent_simpleconversation = { workspace = true }
+swarmauri_agent_tool = { workspace = true }
+swarmauri_llm_default = { workspace = true }
+swarmauri_schemaconverter_anthropic = { workspace = true }
+swarmauri_schemaconverter_cohere = { workspace = true }
+swarmauri_schemaconverter_gemini = { workspace = true }
+swarmauri_schemaconverter_groq = { workspace = true }
+swarmauri_schemaconverter_mistral = { workspace = true }
+swarmauri_schemaconverter_openai = { workspace = true }
+swarmauri_schemaconverter_shuttleai = { workspace = true }
+swarmauri_stt_groq = { workspace = true }
+swarmauri_stt_openai = { workspace = true }
+swarmauri_stt_whisperlarge = { workspace = true }
+swarmauri_tool_automatedreadabilityindex = { workspace = true }
+swarmauri_tool_colemanliauindex = { workspace = true }
+swarmauri_tool_fleschkincaid = { workspace = true }
+swarmauri_tool_fleschreadingease = { workspace = true }
+swarmauri_tool_gunningfog = { workspace = true }
+swarmauri_toolkit_accessibility = { workspace = true }
+swarmauri_toolllm_default = { workspace = true }
+swarmauri_tracing = { workspace = true }
+swarmauri_tts_hyperbolic = { workspace = true }
+swarmauri_tts_playht_retired = { workspace = true }
 swarmauri_chain_callable = { workspace = true }
 swarmauri_document_default = { workspace = true }
 swarmauri_tts_polly = { workspace = true }
@@ -247,7 +302,9 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "swarmauri_toolkit_accessibility",
     # Standalone classes imported by the plugin discovery benchmark.
+    "swarmauri_agent_qa",
     "swarmauri_chain_callable",
     "swarmauri_document_default",
     "swarmauri_llm_openai",

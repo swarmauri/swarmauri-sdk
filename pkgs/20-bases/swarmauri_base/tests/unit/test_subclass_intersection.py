@@ -292,3 +292,27 @@ def test_failed_outer_refresh_restores_inner_schema(monkeypatch):
     assert DynamicBase._subclass_union_getter(Parent) == [Existing]
     with pytest.raises(ValidationError):
         Consumer(item={"type": "Candidate"})
+
+
+@pytest.mark.unit
+def test_registration_respects_explicit_override_and_inherited_union():
+    @register_model()
+    class Model(DynamicBase): ...
+
+    @register_model()
+    class Parent(DynamicBase):
+        model: SubclassUnion[Model]
+        other: SubclassUnion[Model]
+
+    @register_type()
+    class Child(Parent):
+        model: str
+
+    @register_type()
+    class Text(Model): ...
+
+    child = Child(model="custom", other={"type": "Text"})
+    assert child.model == "custom"
+    assert isinstance(child.other, Text)
+    with pytest.raises(ValidationError):
+        Child(model=Text(), other=Text())

@@ -2,7 +2,7 @@ import httpx
 from swarmauri_agent_runner import AgentRunner, ApprovalDecision
 from swarmauri_base.tools.ToolBase import ToolBase
 from swarmauri_runstore_sqlite import SqliteRunStore
-from swarmauri_standard.tool_llms.GeminiToolModel import GeminiToolModel
+from swarmauri_llm_gemini.GeminiToolModel import GeminiToolModel
 
 
 class Record(ToolBase):

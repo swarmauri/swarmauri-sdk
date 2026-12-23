@@ -35,7 +35,7 @@
 
 `swarmauri_llm_llamacpp` provides the provider-specific Swarmauri import package for `LlamaCppModel`. It is intended for local or self-hosted `llama.cpp` deployments that expose an OpenAI-compatible API, not a hosted SaaS provider.
 
-The runtime delegates to `swarmauri_standard.llms.LlamaCppModel`, which talks to a local `llama.cpp` server at `http://localhost:8080/v1` by default, discovers models from `/models`, and sends chat completion requests to `/chat/completions`.
+The runtime delegates to `swarmauri_llm_llamacpp.LlamaCppModel`, which talks to a local `llama.cpp` server at `http://localhost:8080/v1` by default, discovers models from `/models`, and sends chat completion requests to `/chat/completions`.
 
 ### Why This Package
 

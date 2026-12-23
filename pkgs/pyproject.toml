@@ -650,6 +650,31 @@ members = [
     "40-standards/swarmauri_pseudometric_wasserstein",
     "997_deprecated_pending_migration/swamauri_metric_wasserstein",
     "40-standards/swarmauri_embedding_doc2vec",
+    "40-standards/swarmauri_agent_qa",
+    "40-standards/swarmauri_agent_rag",
+    "40-standards/swarmauri_agent_simpleconversation",
+    "40-standards/swarmauri_agent_tool",
+    "40-standards/swarmauri_llm_default",
+    "40-standards/swarmauri_schemaconverter_anthropic",
+    "40-standards/swarmauri_schemaconverter_cohere",
+    "40-standards/swarmauri_schemaconverter_gemini",
+    "40-standards/swarmauri_schemaconverter_groq",
+    "40-standards/swarmauri_schemaconverter_mistral",
+    "40-standards/swarmauri_schemaconverter_openai",
+    "40-standards/swarmauri_schemaconverter_shuttleai",
+    "40-standards/swarmauri_stt_groq",
+    "40-standards/swarmauri_stt_openai",
+    "40-standards/swarmauri_stt_whisperlarge",
+    "40-standards/swarmauri_tool_automatedreadabilityindex",
+    "40-standards/swarmauri_tool_colemanliauindex",
+    "40-standards/swarmauri_tool_fleschkincaid",
+    "40-standards/swarmauri_tool_fleschreadingease",
+    "40-standards/swarmauri_tool_gunningfog",
+    "40-standards/swarmauri_toolkit_accessibility",
+    "40-standards/swarmauri_toolllm_default",
+    "40-standards/swarmauri_tracing",
+    "40-standards/swarmauri_tts_hyperbolic",
+    "40-standards/swarmauri_tts_playht_retired",
     "30-standard-kernel/swarmauri_utils_image",
     "40-standards/swarmauri_embedding_nmf",
     "40-standards/swarmauri_evaluator_abstractmethods",
@@ -1378,6 +1403,31 @@ swarmauri_metric_wasserstein = { workspace = true }
 swarmauri_pseudometric_wasserstein = { workspace = true }
 swamauri_metric_wasserstein = { workspace = true }
 swarmauri_embedding_doc2vec = { workspace = true }
+swarmauri_agent_qa = { workspace = true }
+swarmauri_agent_rag = { workspace = true }
+swarmauri_agent_simpleconversation = { workspace = true }
+swarmauri_agent_tool = { workspace = true }
+swarmauri_llm_default = { workspace = true }
+swarmauri_schemaconverter_anthropic = { workspace = true }
+swarmauri_schemaconverter_cohere = { workspace = true }
+swarmauri_schemaconverter_gemini = { workspace = true }
+swarmauri_schemaconverter_groq = { workspace = true }
+swarmauri_schemaconverter_mistral = { workspace = true }
+swarmauri_schemaconverter_openai = { workspace = true }
+swarmauri_schemaconverter_shuttleai = { workspace = true }
+swarmauri_stt_groq = { workspace = true }
+swarmauri_stt_openai = { workspace = true }
+swarmauri_stt_whisperlarge = { workspace = true }
+swarmauri_tool_automatedreadabilityindex = { workspace = true }
+swarmauri_tool_colemanliauindex = { workspace = true }
+swarmauri_tool_fleschkincaid = { workspace = true }
+swarmauri_tool_fleschreadingease = { workspace = true }
+swarmauri_tool_gunningfog = { workspace = true }
+swarmauri_toolkit_accessibility = { workspace = true }
+swarmauri_toolllm_default = { workspace = true }
+swarmauri_tracing = { workspace = true }
+swarmauri_tts_hyperbolic = { workspace = true }
+swarmauri_tts_playht_retired = { workspace = true }
 swarmauri_utils_image = { workspace = true }
 swarmauri_embedding_mlm = { workspace = true }
 swarmauri_embedding_nmf = { workspace = true }

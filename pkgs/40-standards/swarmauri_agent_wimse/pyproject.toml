@@ -17,6 +17,8 @@ classifiers = [
     "License :: OSI Approved :: Apache Software License",
 ]
 dependencies = [
+    "swarmauri_agent_tool>=0.1.0,<0.2",
+
     "swarmauri_base",
     "swarmauri_standard",
     "pydantic>=2",
@@ -36,6 +38,9 @@ WimseResearchAgent = "swarmauri_agent_wimse:WimseResearchAgent"
 WimseFileTool = "swarmauri_agent_wimse:WimseFileTool"
 
 [tool.uv.sources]
+swarmauri_agent_simpleconversation = { workspace = true }
+swarmauri_agent_tool = { workspace = true }
+swarmauri_llm_openai = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_standard = { workspace = true }
 
@@ -44,7 +49,10 @@ requires = ["poetry-core>=1.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
-dev = ["pytest>=8.0", "ruff>=0.9.9"]
+dev = [
+    "swarmauri_agent_simpleconversation>=0.1.0,<0.2",
+    "swarmauri_llm_openai",
+"pytest>=8.0", "ruff>=0.9.9"]
 
 [tool.readme_standards]
 policy = "package-guide-v1"

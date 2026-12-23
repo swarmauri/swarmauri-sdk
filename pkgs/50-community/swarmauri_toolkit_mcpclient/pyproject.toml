@@ -37,6 +37,8 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 MCPToolkit = "swarmauri_toolkit_mcpclient:MCPToolkit"
 
 [tool.uv.sources]
+swarmauri_agent_tool = { workspace = true }
+swarmauri_llm_openai = { workspace = true }
 swarmauri_toolkit_client = { workspace = true }
 swarmauri_client_mcp = { workspace = true }
 swarmauri_base = { workspace = true }
@@ -51,6 +53,9 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "swarmauri_agent_tool>=0.1.0,<0.2",
+    "swarmauri_llm_openai",
+
     "pytest>=8.0",
     "ruff>=0.9.9",
     "swarmauri_standard; python_version >= '3.11'",

@@ -97,7 +97,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 from swarmauri_agent_package_maintenance import PackageMaintenanceAgent
 from swarmauri_runstore_sqlite import SqliteRunStore
 from swarmauri_base.skills.SkillCatalog import SkillCatalog
-from swarmauri_standard.tool_llms.OpenAIToolModel import OpenAIToolModel
+from swarmauri_llm_openai.OpenAIToolModel import OpenAIToolModel
 from swarmauri_toolkit_containertoolkit import ContainerToolkit
 
 agent = PackageMaintenanceAgent(
@@ -130,7 +130,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 from swarmauri_agent_package_maintenance import PackageMaintenanceAgent
 from swarmauri_runstore_sqlite import SqliteRunStore
 from swarmauri_base.skills.SkillCatalog import SkillCatalog
-from swarmauri_standard.tool_llms.OpenAIToolModel import OpenAIToolModel
+from swarmauri_llm_openai.OpenAIToolModel import OpenAIToolModel
 from swarmauri_toolkit_containertoolkit import ContainerToolkit
 
 agent = PackageMaintenanceAgent(

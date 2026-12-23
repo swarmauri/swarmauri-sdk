@@ -8,8 +8,9 @@ dependencies = [
     "swarmauri_agent_package_maintenance==0.1.1",
     "swarmauri_runstore_sqlite==0.1.0",
     "swarmauri_agent_runner==0.1.1",
-    "swarmauri_base==0.11.0.dev7",
-    "swarmauri_standard==0.11.0.dev9",
+    "swarmauri_base>=0.11.0,<0.12",
+    "swarmauri_standard>=0.11.1,<0.12",
+    "swarmauri_llm_openai",
     "swarmauri_toolkit_containertoolkit==0.11.0.dev4",
 ]
 license = "Apache-2.0"

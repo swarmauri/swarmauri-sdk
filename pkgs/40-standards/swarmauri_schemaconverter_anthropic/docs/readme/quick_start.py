@@ -1,0 +1,3 @@
+from swarmauri_schemaconverter_anthropic import AnthropicSchemaConverter
+
+print(AnthropicSchemaConverter.__name__)

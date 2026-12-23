@@ -3,7 +3,7 @@
 <!-- readme-standards:begin branding -->
 <p align="center"><a href="https://github.com/swarmauri/swarmauri-sdk"><img src="https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri.brand.theme.svg" alt="Swarmauri SDK" width="300"></a></p>
 <p align="center"><strong>swarmauri_standard</strong></p>
-<p align="center">First-party Swarmauri kernel for agents, conversations, tools, model adapters and tracing.</p>
+<p align="center">First-party Swarmauri kernel for conversations, messages, tools and utilities.</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_standard/"><img alt="pypi: swarmauri_standard" src="https://img.shields.io/pypi/v/swarmauri_standard?labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/pyproject.toml"><img alt="Source version: 0.11.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.1&amp;labelColor=292421&amp;color=994525"></a>
@@ -33,7 +33,7 @@
 
 ### Summary
 
-The Swarmauri kernel contains agents, conversations, messages, tools, model adapters, tracing and legacy distance classes. Install the [extracted components](COMPONENTS.md) directly. Their previous import paths have been removed.
+The Swarmauri kernel contains conversations, messages, tools and utilities. See the [breaking changes and import map](../../../docs/migrations/standard-components.md) before upgrading.
 
 ### Why This Package
 
@@ -45,19 +45,18 @@ Use `swarmauri_standard` when you want maintained first-party implementations th
 
 ### Features
 
-- Standard agents including question-answering, RAG, simple conversation, and tool-using agent patterns.
-- Tool and toolkit components such as calculator, HTTP request, readability, code extraction, temperature conversion, weather, and accessibility utilities.
+- Tool and toolkit components such as calculator, HTTP request, code extraction, temperature conversion, and weather.
 
-- Conversation state, messages, schema conversion and tracing.
+- Conversation state and messages.
 - Legacy distance adapters and the Hamming metric.
-- Language, speech and vision model adapters.
+
 - Signing and key-provider components that align with Swarmauri's security-oriented interfaces.
 - Dynamic JSON, YAML, and TOML serialization through `ComponentBase`, `DynamicBase`, and `SubclassUnion`.
 - Python 3.11 through 3.15 support.
 
 ### Non-Goals
 
-`swarmauri_standard` owns first-party Swarmauri standard components for agents, conversations, tools, model adapters and tracing. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
+`swarmauri_standard` owns first-party Swarmauri standard components for conversations, messages, tools and utilities. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
 
 ---
 
@@ -135,7 +134,6 @@ assert result == {"operation": "add", "calculated_result": "8.0"}
 
 Use standard components directly from their implementation modules:
 
-
 Create documents and serialize them as Swarmauri components:
 
 ```python
@@ -158,10 +156,8 @@ from swarmauri_base.DynamicBase import SubclassUnion
 from swarmauri_base.toolkits.ToolkitBase import ToolkitBase
 from swarmauri_standard.toolkits.Toolkit import Toolkit
 
-
 class ToolkitEnvelope(BaseModel):
     toolkit: SubclassUnion[ToolkitBase]
-
 
 payload = ToolkitEnvelope(toolkit=Toolkit()).model_dump_json()
 restored = ToolkitEnvelope.model_validate_json(payload)
@@ -179,7 +175,7 @@ The inspected `swarmauri_standard` source raises `AttributeError`, `Exception`, 
 
 ### Best Practices
 
-Use the explicit `swarmauri_standard` imports documented below and keep collaborator configuration with the caller. Run the package’s relevant tests after changing `QAAgent`, `RagAgent`, `SimpleConversationAgent`, `ToolAgent`; an import or successful installation alone does not establish its runtime guarantees.
+Use direct imports and supply configuration at the call site.
 
 ---
 
@@ -187,15 +183,13 @@ Use the explicit `swarmauri_standard` imports documented below and keep collabor
 
 ### What It Owns
 
-`swarmauri_standard` is located in `swarmauri_standard` and owns first-party Swarmauri standard components for agents, conversations, tools, model adapters and tracing. Source-declared APIs include `QAAgent`, `RagAgent`, `SimpleConversationAgent`, `ToolAgent`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/pyproject.toml) records its direct dependency boundary.
+Standard owns conversation state, messages, general-purpose tools and utilities.
 
 ### Public API and Import Surfaces
 
 Import namespace: `swarmauri_standard`.
 
-Source-declared exports or types: `QAAgent`, `RagAgent`, `SimpleConversationAgent`, `ToolAgent`.
-
-Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/swarmauri_standard/llms/HyperbolicAudioTTS.py) for exact signatures; this inventory does not designate every internal module as stable.
+See the [migration guide](../../../docs/migrations/standard-components.md) for standalone agents.
 
 ### Entry Points
 
@@ -213,7 +207,7 @@ Direct consumers in this checkout’s package manifests include `swarmauri-demo-
 
 ### Extensions
 
-For `swarmauri_standard`, use the source-declared public interfaces (`QAAgent`, `RagAgent`, `SimpleConversationAgent`, `ToolAgent`) when composing or extending behavior. Its entry-point section below is authoritative for registered plugins; no additional extension loader is inferred from the package name.
+Use direct imports and supply configuration at the call site.
 
 ---
 
@@ -244,10 +238,6 @@ This source version of `swarmauri_standard` declares Python `>=3.11,<3.16`. Cons
 Run `python -m pytest tests/unit/test_readme_sources.py` from the `swarmauri_standard` package directory for the maintained example source checks (Python compilation and non-Python file presence). Existing package tests include:
 
 - [tests/unit/key_providers/test_inmemory_provider_unit.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/tests/unit/key_providers/test_inmemory_provider_unit.py)
-- [tests/unit/tool_llms/test_gemini_tool_step.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/tests/unit/tool_llms/test_gemini_tool_step.py)
-- [tests/unit/tool_llms/test_openai_tool_step.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/tests/unit/tool_llms/test_openai_tool_step.py)
-- [tests/unit/tts/test_openai_tts_offline.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/tests/unit/tts/test_openai_tts_offline.py)
-- [tests/unit/tts/test_playht_tts_model_selection.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/tests/unit/tts/test_playht_tts_model_selection.py)
 
 The repository README gate also checks the required heading tree, metadata, managed fragments, and referenced files.
 
@@ -267,7 +257,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 **Q: What kinds of components are included?**
 
-A: The kernel includes agents, tools, conversations and model adapters. See the [component migration guide](COMPONENTS.md) for separate installations.
+A: See the [component migration guide](COMPONENTS.md) for separate installations.
 
 **Q: Is this package the same as swarmauri?**
 
@@ -334,13 +324,9 @@ Work from the `pkgs/30-standard-kernel/swarmauri_standard` checkout. Synchronize
 
 The package includes these standard component families:
 
-- Agents: `QAAgent`, `RagAgent`, `SimpleConversationAgent`, and `ToolAgent`.
+- Tools and toolkits: calculator, arithmetic, HTTP requests, JSON requests, code extraction, code interpretation, weather, temperature conversion, parameters, and generic toolkit support.
 
-
-- Tools and toolkits: calculator, arithmetic, HTTP requests, JSON requests, code extraction, code interpretation, readability scoring, weather, temperature conversion, parameters, accessibility toolkit, and generic toolkit support.
-
-- AI model surfaces include LLM, tool LLM, STT, TTS and VLM classes.
-- Runtime support includes decorators, tracing and utility classes.
+- Runtime support includes decorators and utilities.
 - Trust and security surfaces: signing and key-provider components that align with Swarmauri's core interfaces.
 
 **Distance Migration**

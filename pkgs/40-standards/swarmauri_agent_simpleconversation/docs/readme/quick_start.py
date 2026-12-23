@@ -1,0 +1,3 @@
+from swarmauri_agent_simpleconversation import SimpleConversationAgent
+
+print(SimpleConversationAgent.__name__)

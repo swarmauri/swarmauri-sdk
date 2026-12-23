@@ -282,6 +282,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 - `swarmauri.llms` → `GroqModel` → `swarmauri_llm_groq.GroqModel:GroqModel`
 - `swarmauri.llms` → `GroqVisionModel` → `swarmauri_llm_groq.GroqVisionModel:GroqVisionModel`
 - `swarmauri.tool_llms` → `GroqToolModel` → `swarmauri_llm_groq.GroqToolModel:GroqToolModel`
+- `swarmauri.vlms` → `GroqVLM` → `swarmauri_llm_groq.GroqVLM:GroqVLM`
 <!-- readme-standards:end entry-points -->
 
 ### Injected Dependencies
