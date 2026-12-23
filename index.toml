@@ -107,6 +107,32 @@ maturity = "foundation"
 workspace = true
 
 [[packages]]
+id = "swarmauri-utils-image"
+path = "pkgs/30-standard-kernel/swarmauri_utils_image"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "shared dependency of swarmauri-standard"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "utils"
+role = "atomic-concrete"
+maturity = "standard-kernel"
+workspace = true
+
+[[packages]]
+id = "swarmauri-metric-hamming"
+path = "pkgs/30-standard-kernel/swarmauri_metric_hamming"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "shared dependency of swarmauri-standard"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "metric"
+role = "atomic-concrete"
+maturity = "standard-kernel"
+workspace = true
+
+[[packages]]
 id = "swarmauri-standard"
 path = "pkgs/30-standard-kernel/swarmauri_standard"
 layer = "30-standard-kernel"
@@ -7935,19 +7961,6 @@ maturity = "community"
 workspace = true
 
 [[packages]]
-id = "swarmauri-metric-hamming"
-path = "pkgs/50-community/swarmauri_metric_hamming"
-layer = "50-community"
-order_reason = "single-capability package by default"
-order = 0
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "metric"
-role = "atomic-concrete"
-maturity = "community"
-workspace = true
-
-[[packages]]
 id = "swarmauri-middleware-circuitbreaker"
 path = "pkgs/50-community/swarmauri_middleware_circuitbreaker"
 layer = "50-community"
@@ -8947,8 +8960,8 @@ composes = ["swarmauri_provider_openrouter", "swarmauri_transport_httpx", "swarm
 id = "swarmauri-matrix-hamming74"
 path = "pkgs/50-community/swarmauri_matrix_hamming74"
 layer = "50-community"
-order = 1
-order_reason = "raised to order 1 because it depends on same-layer package swarmauri_metric_hamming at 50.0"
+order = 0
+order_reason = "Hamming metric is provided by the standard kernel"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "matrix"

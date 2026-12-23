@@ -290,7 +290,21 @@ def test_native_matrix_keeps_runner_policy_and_locked_tests():
     seed = jobs["native-wheels"]
     assert native["env"] == base["env"]
     assert native["runs-on"] == base["runs-on"]
-    assert native["steps"][:4] + native["steps"][-2:] == base["steps"]
+    assert native["steps"][:4] + native["steps"][-3:] == base["steps"]
+    cache, python, tests = base["steps"][-3:]
+    assert cache["uses"] == "actions/cache@v4"
+    assert "github.ref == 'refs/heads/master'" in cache["if"]
+    assert "github.event_name == 'workflow_dispatch'" in cache["if"]
+    assert "runner.environment == 'self-hosted'" in cache["if"]
+    assert "hashFiles('pkgs/uv.lock')" in cache["with"]["key"]
+    assert "restore-keys" not in cache["with"]
+    assert "PYTHON_VERSIONS" in python["run"]
+    assert "SDK_FULL_REGISTRY=0" in tests["run"]
+    benchmark = jobs["registry-benchmark"]
+    assert benchmark["runs-on"] == base["runs-on"]
+    assert benchmark["env"] == base["env"]
+    assert benchmark["steps"][-1]["env"]["SDK_FULL_REGISTRY"] == "1"
+    assert "for version in $PYTHON_VERSIONS" in benchmark["steps"][-1]["run"]
     assert native["strategy"]["fail-fast"] == "false"
     for job in (native, seed):
         assert "outputs.native != '[]'" in job["if"]

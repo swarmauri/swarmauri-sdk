@@ -1,7 +1,6 @@
 from typing import List, Union, Literal
 from pydantic import PrivateAttr
 from swarmauri_document_default import Document
-from swarmauri_embedding_mlm.MlmEmbedding import MlmEmbedding
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
     VectorStoreRetrieveMixin,
@@ -23,9 +22,13 @@ class MlmVectorStore(
         default_factory=CosineSimilarity
     )
 
-    def __init__(self, **kwargs):
+    def __init__(self, *, embedder=None, **kwargs):
         super().__init__(**kwargs)
-        self._embedder = MlmEmbedding()
+        if embedder is None:
+            from swarmauri_embedding_mlm.MlmEmbedding import MlmEmbedding
+
+            embedder = MlmEmbedding()
+        self._embedder = embedder
         self.documents: List[Document] = []
 
     def add_document(self, document: Document) -> None:

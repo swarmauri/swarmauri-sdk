@@ -9,9 +9,6 @@ from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
 from swarmauri_base.vector_stores.VectorStoreSaveLoadMixin import (
     VectorStoreSaveLoadMixin,
 )
-from swarmauri_embedding_doc2vec.Doc2VecEmbedding import (
-    Doc2VecEmbedding,
-)
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_similarity_cosine import CosineSimilarity
 
@@ -26,9 +23,15 @@ class Doc2VecVectorStore(
         default_factory=CosineSimilarity
     )
 
-    def __init__(self, **kwargs):
+    def __init__(self, *, embedder=None, **kwargs):
         super().__init__(**kwargs)
-        self._embedder = Doc2VecEmbedding()
+        if embedder is None:
+            from swarmauri_embedding_doc2vec.Doc2VecEmbedding import (
+                Doc2VecEmbedding,
+            )
+
+            embedder = Doc2VecEmbedding()
+        self._embedder = embedder
 
     def add_document(self, document: Document) -> None:
         self._embedder.fit([document.content])

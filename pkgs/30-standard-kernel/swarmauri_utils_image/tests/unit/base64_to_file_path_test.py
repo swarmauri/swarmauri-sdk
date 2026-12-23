@@ -5,7 +5,7 @@ import pytest
 from PIL import Image
 
 # Import the function to be tested
-from swarmauri_standard.utils.base64_to_file_path import base64_to_file_path
+from swarmauri_utils_image.base64_to_file_path import base64_to_file_path
 
 
 @pytest.fixture

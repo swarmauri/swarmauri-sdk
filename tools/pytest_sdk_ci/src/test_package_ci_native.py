@@ -73,3 +73,20 @@ def test_small_dependency_family_selection():
     assert eligible("40-standards/swarmauri_metric_small")
     assert not eligible("40-standards/swarmauri_metric_mutualinformation")
     assert not eligible("50-community/swarmauri_embedding_mlm")
+
+
+def test_ram_capacity_boundary():
+    from scripts.sdk_ram import eligible
+
+    member = "30-standard-kernel/swarmauri_utils_image"
+    assert not eligible(member, 96 * 1024**2 - 1)
+    assert eligible(member, 96 * 1024**2)
+
+
+def test_vector_stores_reuse_the_job_cache():
+    from scripts.sdk_ram import eligible
+
+    # The runner discards the RAM cache after each interpreter. Keep
+    # large shared downloads reusable for the rest of the job.
+    assert not eligible("50-community/swarmauri_vectorstore_fs", 512 * 1024**2)
+    assert not eligible("50-community/swarmauri_vectorstore_mlm", 512 * 1024**2)

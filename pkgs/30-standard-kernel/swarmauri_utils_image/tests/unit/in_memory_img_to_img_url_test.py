@@ -4,8 +4,11 @@ from pathlib import Path
 import httpx
 import pytest
 from dotenv import load_dotenv
+from PIL import Image
 
-from swarmauri_standard.utils.file_path_to_img_url import file_path_to_img_url
+from swarmauri_utils_image.in_memory_img_to_img_url import (
+    in_memory_img_to_img_url,
+)
 
 # Load environment variables
 load_dotenv()
@@ -15,7 +18,7 @@ API_KEY = os.getenv("IMGBB_API_KEY")
 
 # Path to the test image
 TEST_IMAGE_PATH = str(
-    Path(__file__).resolve().parents[2] / "static/cityscape.png"
+    Path(__file__).resolve().parents[1] / "static/cityscape.png"
 )
 
 
@@ -23,17 +26,19 @@ TEST_IMAGE_PATH = str(
     not API_KEY, reason="IMGBB_API_KEY is not set in the environment variables"
 )
 @pytest.mark.unit
-def test_file_path_to_img_url():
+def test_in_memory_img_to_img_url():
     # Ensure the test image file exists
     assert os.path.exists(TEST_IMAGE_PATH), (
         f"Test image not found at {TEST_IMAGE_PATH}"
     )
 
-    # Call the function with the real API key and image file
-    image_url = file_path_to_img_url(
-        file_path=TEST_IMAGE_PATH,
-        api_key=API_KEY,
-    )
+    # Open the image file as a PIL Image
+    with Image.open(TEST_IMAGE_PATH) as img:
+        # Call the function with the PIL Image and API key
+        image_url = in_memory_img_to_img_url(
+            image=img,
+            api_key=API_KEY,
+        )
 
     # Assert that we got a URL back
     assert isinstance(image_url, str), (
@@ -42,7 +47,8 @@ def test_file_path_to_img_url():
     assert image_url.startswith("http"), "Expected URL to start with 'http'"
 
     # Optionally, check if the URL is accessible
-    response = httpx.get(image_url)
+    with httpx.Client() as client:
+        response = client.get(image_url)
     assert response.status_code == 200, (
         f"Failed to access the uploaded image at {image_url}"
     )

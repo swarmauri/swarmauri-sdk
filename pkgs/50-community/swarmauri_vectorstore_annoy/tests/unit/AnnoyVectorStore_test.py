@@ -3,12 +3,29 @@ from swarmauri_document_default import Document
 from swarmauri_vectorstore_annoy.AnnoyVectorStore import AnnoyVectorStore
 
 
-# Fixture for creating an AnnoyVectorStore instance
+class ContractEmbedding:
+    resource = "Embedding"
+
+    def fit(self, texts):
+        return self
+
+    def transform(self, texts):
+        return [self.infer_vector(text) for text in texts]
+
+    def infer_vector(self, text):
+        from swarmauri_vector_default import Vector
+
+        return Vector(
+            value=[1.0, float(len(text)), float(sum(text.encode()) % 97)]
+        )
+
+
 @pytest.fixture
 def vector_store():
     vs = AnnoyVectorStore(
         collection_name="test_annoy",
-        vector_size=100,
+        vector_size=3,
+        embedder=ContractEmbedding(),
     )
     vs.connect()
     yield vs
@@ -70,3 +87,14 @@ def test_get_document(vector_store):
     retrieved_doc = vector_store.get_document(doc.id)
     assert retrieved_doc.id == doc.id
     assert retrieved_doc.content == doc.content
+
+
+@pytest.mark.i9n
+def test_default_embedding_round_trip():
+    store = AnnoyVectorStore(collection_name="test_default", vector_size=100)
+    store.connect()
+    try:
+        store.add_documents([Document(content="round trip")])
+        assert store.retrieve("round trip", top_k=1)[0].content == "round trip"
+    finally:
+        store.delete()

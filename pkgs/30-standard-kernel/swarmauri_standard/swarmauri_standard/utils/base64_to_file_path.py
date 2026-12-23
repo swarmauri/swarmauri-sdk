@@ -1,10 +1,5 @@
-import base64
-from io import BytesIO
+"""Compatibility import for swarmauri_utils_image."""
 
-from PIL import Image
+from swarmauri_utils_image.base64_to_file_path import base64_to_file_path
 
-
-def base64_to_file_path(base64_str: str, file_path: str) -> None:
-    image_data = base64.b64decode(base64_str)
-    image = Image.open(BytesIO(image_data))
-    image.save(file_path)
+__all__ = ["base64_to_file_path"]

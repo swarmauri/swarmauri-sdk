@@ -6,7 +6,7 @@ import httpx
 import pytest
 from dotenv import load_dotenv
 
-from swarmauri_standard.utils.base64_to_img_url import base64_to_img_url
+from swarmauri_utils_image.base64_to_img_url import base64_to_img_url
 
 # Load environment variables
 load_dotenv()
@@ -16,7 +16,7 @@ API_KEY = os.getenv("IMGBB_API_KEY")
 
 # Path to the test image
 TEST_IMAGE_PATH = str(
-    Path(__file__).resolve().parents[2] / "static/cityscape.png"
+    Path(__file__).resolve().parents[1] / "static/cityscape.png"
 )
 
 

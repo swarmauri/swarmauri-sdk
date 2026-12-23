@@ -24,7 +24,6 @@ dependencies = [
     "swarmauri_core",
     "swarmauri_base>=0.11.3,<0.12",
     "swarmauri_embedding_doc2vec",
-    "swarmauri_standard",
 ]
 keywords = [
     'swarmauri',
@@ -42,7 +41,6 @@ swarmauri_similarity_cosine = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_embedding_doc2vec = { workspace = true }
-swarmauri_standard = { workspace = true }
 
 [tool.pytest.ini_options]
 norecursedirs = ["combined", "scripts"]

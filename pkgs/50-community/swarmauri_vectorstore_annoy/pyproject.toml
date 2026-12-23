@@ -27,7 +27,6 @@ dependencies = [
     "annoy>=1.17.3",
     "swarmauri_core",
     "swarmauri_base",
-    "swarmauri_standard",
     "swarmauri_embedding_doc2vec",
 ]
 keywords = [
@@ -40,10 +39,10 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_vector_default = { workspace = true }
 swarmauri_document_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 swarmauri_embedding_doc2vec = { workspace = true }
 
 [tool.pytest.ini_options]
@@ -123,6 +122,7 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "swarmauri_vector_default>=0.1.0,<0.2",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "pytest-xdist>=3.6.1",

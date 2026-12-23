@@ -1,13 +1,5 @@
-import base64
-from io import BytesIO
+"""Compatibility import for swarmauri_utils_image."""
 
-import httpx
-from PIL import Image
+from swarmauri_utils_image.img_url_to_base64 import img_url_to_base64
 
-
-def img_url_to_base64(img_url: str) -> str:
-    response = httpx.get(img_url)
-    image = Image.open(BytesIO(response.content))
-    buffered = BytesIO()
-    image.save(buffered, format="PNG")
-    return base64.b64encode(buffered.getvalue()).decode("utf-8")
+__all__ = ["img_url_to_base64"]
