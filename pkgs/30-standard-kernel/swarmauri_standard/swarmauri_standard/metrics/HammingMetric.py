@@ -30,7 +30,8 @@ class HammingMetric(StandaloneHamming):
                 raise TypeError("Unsupported input types")
             if x.shape[-1] != y.shape[-1]:
                 raise ValueError(
-                    f"Sequences must have equal length: {x.shape[-1]} != {y.shape[-1]}"
+                    "Sequences must have equal length: "
+                    f"{x.shape[-1]} != {y.shape[-1]}"
                 )
             if x.ndim == 1:
                 return float(np.sum(x != y))
