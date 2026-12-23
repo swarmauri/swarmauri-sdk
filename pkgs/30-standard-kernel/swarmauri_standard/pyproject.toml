@@ -55,8 +55,8 @@ dependencies = [
 "pydantic>=2.9.2",
 "h11>=0.16.0",
 "httpx>=0.27,<0.29",
-"numpy",
-"pillow>=13.0.0",
+"swarmauri_utils_image>=0.1.0,<0.2",
+"swarmauri_metric_hamming>=0.11.0,<0.12",
 "aiofiles",
 "typing_extensions",
 "swarmauri_core>=0.11.0,<0.12",
@@ -66,6 +66,8 @@ license-files = ["LICENSE", "NOTICE"]
 
 
 [tool.uv.sources]
+swarmauri_utils_image = { workspace = true }
+swarmauri_metric_hamming = { workspace = true }
 swarmauri_document_default = { workspace = true }
 swarmauri_parser_htmltagstrip = { workspace = true }
 swarmauri_retry_http = { workspace = true }
@@ -126,6 +128,7 @@ label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
 dev = [
+    "numpy",
     "swarmauri_parser_htmltagstrip>=0.1.0,<0.2",
     "swarmauri_vectorstore_local_tfidf>=0.1.0,<0.2",
 

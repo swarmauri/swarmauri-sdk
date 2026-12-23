@@ -3,16 +3,36 @@ import os
 import json
 from swarmauri_document_default import Document
 from swarmauri_vectorstore_duckdb.DuckDBVectorStore import DuckDBVectorStore
+from swarmauri_vector_default import Vector
+
+
+class ContractEmbedding:
+    resource = "Embedding"
+
+    def fit(self, texts):
+        return self
+
+    def transform(self, texts):
+        return [
+            Vector(
+                value=[1.0, float(len(text)), float(sum(text.encode()) % 97)]
+            )
+            for text in texts
+        ]
 
 
 @pytest.fixture(params=[":memory:", "test_db.db"])
 def vector_store(request, tmp_path):
     if request.param == ":memory:":
-        vs = DuckDBVectorStore(database_name=":memory:")
+        vs = DuckDBVectorStore(
+            embedder=ContractEmbedding(), database_name=":memory:"
+        )
     else:
         db_path = tmp_path / request.param
         vs = DuckDBVectorStore(
-            database_name=str(db_path), persist_dir=str(tmp_path)
+            embedder=ContractEmbedding(),
+            database_name=str(db_path),
+            persist_dir=str(tmp_path),
         )
     vs.connect()
     yield vs
@@ -160,3 +180,17 @@ def test_model_dump_json(vector_store, sample_documents):
 
     # Ensure the connection is closed during serialization
     assert vector_store._conn is None
+
+
+@pytest.mark.i9n
+def test_real_doc2vec_roundtrip(sample_documents):
+    store = DuckDBVectorStore(database_name=":memory:")
+    store.connect()
+    try:
+        store.add_documents(sample_documents)
+        assert (
+            len(store.retrieve(query=sample_documents[0].content, top_k=1))
+            == 1
+        )
+    finally:
+        store.disconnect()

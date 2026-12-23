@@ -4,10 +4,10 @@ from io import BytesIO
 from pathlib import Path
 
 from PIL import Image
-from swarmauri_standard.utils.file_path_to_base64 import file_path_to_base64
+from swarmauri_utils_image.file_path_to_base64 import file_path_to_base64
 
 # Get the current working directory
-root_dir = Path(__file__).resolve().parents[2]
+root_dir = Path(__file__).resolve().parents[1]
 
 test_image_path = os.path.join(root_dir, "static", "cityscape.png")
 

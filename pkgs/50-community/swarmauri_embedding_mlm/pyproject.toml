@@ -30,7 +30,6 @@ dependencies = [
 
     "swarmauri_core",
     "swarmauri_base",
-    "swarmauri_standard",
     "torch>=2.6.0",
     "transformers>=4.49.0",
 ]
@@ -59,7 +58,6 @@ torch = { index = "pytorch-cpu", marker = "sys_platform == 'linux' and platform_
 swarmauri_tests_pylicense = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 
 [tool.pytest.ini_options]
 addopts = "--pylicense-accept-deps=huggingface-hub,nvidia-cublas-cu12,nvidia-cuda-cupti-cu12,nvidia-cuda-nvrtc-cu12,nvidia-cuda-runtime-cu12,nvidia-cudnn-cu12,nvidia-cufft-cu12,nvidia-cufile-cu12,nvidia-curand-cu12,nvidia-cusolver-cu12,nvidia-cusparse-cu12,nvidia-cusparselt-cu12,nvidia-nccl-cu12,nvidia-nvjitlink-cu12,nvidia-nvtx-cu12,tqdm"

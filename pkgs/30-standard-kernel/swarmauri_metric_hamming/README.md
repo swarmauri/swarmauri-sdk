@@ -6,21 +6,21 @@
 <p align="center">Hamming-distance metric for Swarmauri with raw mismatch counts, batched comparisons, and metric-axiom helpers.</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_metric_hamming/"><img alt="pypi: swarmauri_metric_hamming" src="https://img.shields.io/pypi/v/swarmauri_metric_hamming?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/pyproject.toml"><img alt="Layer: community" src="https://img.shields.io/static/v1?label=Layer&amp;message=community&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/pyproject.toml"><img alt="Layer: swarmauri_standard" src="https://img.shields.io/static/v1?label=Layer&amp;message=swarmauri_standard&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=292421&amp;color=994525"></a>
 </p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_metric_hamming/"><img alt="Monthly PyPI downloads: swarmauri_metric_hamming" src="https://img.shields.io/pypi/dm/swarmauri_metric_hamming?labelColor=292421&amp;color=08704E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/README.md"><img alt="README hits: swarmauri_metric_hamming" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/pkgs/50-community/swarmauri_metric_hamming/README.md.svg?label=README%20hits&amp;labelColor=292421&amp;color=08704E"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/README.md"><img alt="README hits: swarmauri_metric_hamming" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/pkgs/30-standard-kernel/swarmauri_metric_hamming/README.md.svg?label=README%20hits&amp;labelColor=292421&amp;color=08704E"></a>
 </p>
 <p align="center">
 <a href="https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"><img alt="README standards: CI gate" src="https://img.shields.io/static/v1?label=README%20standards&amp;message=CI%20gate&amp;labelColor=292421&amp;color=67437E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/tests/unit/test_readme_sources.py"><img alt="Tests: example source" src="https://img.shields.io/static/v1?label=Tests&amp;message=example%20source&amp;labelColor=292421&amp;color=67437E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/README.md#certification-status"><img alt="Certification: not certified" src="https://img.shields.io/static/v1?label=Certification&amp;message=not%20certified&amp;labelColor=292421&amp;color=805500"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/tests/unit/test_readme_sources.py"><img alt="Tests: example source" src="https://img.shields.io/static/v1?label=Tests&amp;message=example%20source&amp;labelColor=292421&amp;color=67437E"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/README.md#certification-status"><img alt="Certification: not certified" src="https://img.shields.io/static/v1?label=Certification&amp;message=not%20certified&amp;labelColor=292421&amp;color=805500"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLICY.md"><img alt="Governance: repository policy" src="https://img.shields.io/static/v1?label=Governance&amp;message=repository%20policy&amp;labelColor=292421&amp;color=67437E"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"><img alt="Evidence: source and CI" src="https://img.shields.io/static/v1?label=Evidence&amp;message=source%20and%20CI&amp;labelColor=292421&amp;color=67437E"></a>
 </p>
@@ -73,7 +73,7 @@ Choose `swarmauri_metric_hamming` when your integration needs hamming-distance m
 
 ### Prerequisites
 
-Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/pyproject.toml) declares runtime dependencies including `numpy`, `swarmauri-core`, `swarmauri-base`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/pyproject.toml) declares runtime dependencies including `numpy`, `swarmauri-core`, `swarmauri-base`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -106,7 +106,7 @@ poetry add swarmauri_metric_hamming
 #### Example
 
 <!-- readme-standards:begin example.quick-start -->
-Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/docs/readme/quick_start.py).
+Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/docs/readme/quick_start.py).
 
 ```python
 from swarmauri_metric_hamming import HammingMetric
@@ -130,7 +130,7 @@ The example demonstrates the documented `swarmauri_metric_hamming` source bounda
 ### Common Workflows
 
 <!-- readme-standards:begin example.usage -->
-Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/docs/readme/usage.py).
+Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/docs/readme/usage.py).
 
 ```python
 from swarmauri_metric_hamming import HammingMetric
@@ -194,7 +194,7 @@ assert metric.check_triangle_inequality(x, y, z)
 
 ### Configuration
 
-Configure `swarmauri_metric_hamming` through the APIs in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/swarmauri_metric_hamming/__init__.py); its [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/pyproject.toml) describes installation requirements, not an implicit service configuration. No additional package-global configuration contract is inferred from dependencies.
+Configure `swarmauri_metric_hamming` through the APIs in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/swarmauri_metric_hamming/__init__.py); its [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/pyproject.toml) describes installation requirements, not an implicit service configuration. No additional package-global configuration contract is inferred from dependencies.
 
 ### Error Handling
 
@@ -217,7 +217,7 @@ The inspected `swarmauri_metric_hamming` source raises `TypeError`, `ValueError`
 
 ### What It Owns
 
-`swarmauri_metric_hamming` is located in `community` and owns hamming-distance metric for Swarmauri with raw mismatch counts, batched comparisons, and metric-axiom helpers. Source-declared APIs include `HammingMetric`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/pyproject.toml) records its direct dependency boundary.
+`swarmauri_metric_hamming` is located in `community` and owns hamming-distance metric for Swarmauri with raw mismatch counts, batched comparisons, and metric-axiom helpers. Source-declared APIs include `HammingMetric`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/pyproject.toml) records its direct dependency boundary.
 
 ### Public API and Import Surfaces
 
@@ -225,7 +225,7 @@ Import namespace: `swarmauri_metric_hamming`.
 
 Source-declared exports or types: `HammingMetric`.
 
-Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/swarmauri_metric_hamming/__init__.py) for exact signatures; this inventory does not designate every internal module as stable.
+Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/swarmauri_metric_hamming/__init__.py) for exact signatures; this inventory does not designate every internal module as stable.
 
 ### Entry Points
 
@@ -235,7 +235,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_metric_hamming` are `numpy`, `swarmauri-core`, `swarmauri-base`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/swarmauri_metric_hamming/__init__.py).
+The direct installation dependencies of `swarmauri_metric_hamming` are `numpy`, `swarmauri-core`, `swarmauri-base`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/swarmauri_metric_hamming/__init__.py).
 
 ### Protocol Consumers
 
@@ -251,7 +251,7 @@ For `swarmauri_metric_hamming`, use the source-declared public interfaces (`Hamm
 
 ### Operational Requirements
 
-Operate `swarmauri_metric_hamming` according to its actual entry points and collaborators. The dependency and Python requirements in the [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/pyproject.toml) are prerequisites; deployment topology, credentials, and readiness remain the responsibility of the consuming application unless explicitly documented above.
+Operate `swarmauri_metric_hamming` according to its actual entry points and collaborators. The dependency and Python requirements in the [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/pyproject.toml) are prerequisites; deployment topology, credentials, and readiness remain the responsibility of the consuming application unless explicitly documented above.
 
 ### Health and Observability
 
@@ -259,7 +259,7 @@ This README does not establish a standalone health endpoint for `swarmauri_metri
 
 ### Security and Resource Limits
 
-Apply the input, credential, and resource constraints implemented in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/swarmauri_metric_hamming/__init__.py). The `swarmauri_metric_hamming` README gate is a documentation check, not a security review or a substitute for the implementation’s limits and caller authorization.
+Apply the input, credential, and resource constraints implemented in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/swarmauri_metric_hamming/__init__.py). The `swarmauri_metric_hamming` README gate is a documentation check, not a security review or a substitute for the implementation’s limits and caller authorization.
 
 ### Compatibility
 
@@ -273,7 +273,7 @@ This source version of `swarmauri_metric_hamming` declares Python `>=3.11,<3.16`
 
 Run `python -m pytest tests/unit/test_readme_sources.py` from the `swarmauri_metric_hamming` package directory for the maintained example source checks (Python compilation and non-Python file presence). Existing package tests include:
 
-- [tests/test_hamming_metric.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/tests/test_hamming_metric.py)
+- [tests/test_hamming_metric.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/tests/test_hamming_metric.py)
 
 The repository README gate also checks the required heading tree, metadata, managed fragments, and referenced files.
 
@@ -283,7 +283,7 @@ No external certification is asserted for `swarmauri_metric_hamming` by this doc
 
 ### Evidence
 
-The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml) records mechanical documentation results for its tested commit. The [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/swarmauri_metric_hamming/__init__.py) and example sources support the package-boundary description; external runtime behavior requires its own test evidence.
+The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml) records mechanical documentation results for its tested commit. The [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/swarmauri_metric_hamming/__init__.py) and example sources support the package-boundary description; external runtime behavior requires its own test evidence.
 
 ---
 
@@ -309,7 +309,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 ### How
 
-**How do I start?** Install or synchronize the environment under Getting Started, follow the maintained example for `swarmauri_metric_hamming`, and consult [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/swarmauri_metric_hamming/__init__.py) for the exact types and signatures involved.
+**How do I start?** Install or synchronize the environment under Getting Started, follow the maintained example for `swarmauri_metric_hamming`, and consult [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/swarmauri_metric_hamming/__init__.py) for the exact types and signatures involved.
 
 ### When
 
@@ -346,7 +346,7 @@ Follow the [contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/
 
 ### Development Setup
 
-Work from the `pkgs/50-community/swarmauri_metric_hamming` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.6` without resolving unrelated runtime packages.
+Work from the `pkgs/30-standard-kernel/swarmauri_metric_hamming` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.6` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 
@@ -362,7 +362,7 @@ Work from the `pkgs/50-community/swarmauri_metric_hamming` checkout. Synchronize
 
 ### Ownership and Decision Making
 
-Changes to `swarmauri_metric_hamming` follow the maintainer review process of [swarmauri/swarmauri-sdk](https://github.com/swarmauri/swarmauri-sdk) and its contribution guide. Author attribution remains in the [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/pyproject.toml); this README does not assign new publishing or administrative authority.
+Changes to `swarmauri_metric_hamming` follow the maintainer review process of [swarmauri/swarmauri-sdk](https://github.com/swarmauri/swarmauri-sdk) and its contribution guide. Author attribution remains in the [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/pyproject.toml); this README does not assign new publishing or administrative authority.
 
 ### Standards and Policies
 
@@ -379,7 +379,7 @@ The `swarmauri_metric_hamming` source version is `0.11.0`.
 ### License
 
 <!-- readme-standards:begin license -->
-Licensed under `Apache-2.0`. See [LICENSE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/LICENSE).
+Licensed under `Apache-2.0`. See [LICENSE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/LICENSE).
 <!-- readme-standards:end license -->
 
 This project is licensed under the Apache-2.0 License.
@@ -387,5 +387,5 @@ This project is licensed under the Apache-2.0 License.
 ### Notices
 
 <!-- readme-standards:begin notices -->
-See [NOTICE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/NOTICE) for attribution.
+See [NOTICE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/NOTICE) for attribution.
 <!-- readme-standards:end notices -->

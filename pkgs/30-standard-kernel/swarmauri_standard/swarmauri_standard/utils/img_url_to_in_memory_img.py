@@ -1,11 +1,7 @@
-from io import BytesIO
+"""Compatibility import for swarmauri_utils_image."""
 
-import httpx
-from PIL import Image
+from swarmauri_utils_image.img_url_to_in_memory_img import (
+    img_url_to_in_memory_img,
+)
 
-
-def img_url_to_in_memory_img(img_url: str) -> Image.Image:
-    """Fetch an image with an explicit five-second inactivity timeout."""
-    response = httpx.get(img_url, timeout=5.0)
-    image = Image.open(BytesIO(response.content))
-    return image
+__all__ = ["img_url_to_in_memory_img"]

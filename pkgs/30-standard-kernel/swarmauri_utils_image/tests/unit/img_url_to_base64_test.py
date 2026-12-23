@@ -5,7 +5,7 @@ from unittest.mock import patch
 import httpx
 from PIL import Image
 
-from swarmauri_standard.utils.img_url_to_base64 import img_url_to_base64
+from swarmauri_utils_image.img_url_to_base64 import img_url_to_base64
 
 
 def test_img_url_to_base64():
@@ -22,7 +22,7 @@ def test_img_url_to_base64():
     mock_response = httpx.Response(200, content=img_data)
 
     with patch(
-        "swarmauri_standard.utils.img_url_to_base64.httpx.get"
+        "swarmauri_utils_image.img_url_to_base64.httpx.get"
     ) as mock_get:
         mock_get.return_value = mock_response
 

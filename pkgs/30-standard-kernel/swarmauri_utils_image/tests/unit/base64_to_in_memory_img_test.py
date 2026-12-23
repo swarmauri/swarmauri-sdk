@@ -1,7 +1,7 @@
 import pytest
 from PIL import Image
 
-from swarmauri_standard.utils.base64_to_in_memory_img import (
+from swarmauri_utils_image.base64_to_in_memory_img import (
     base64_to_in_memory_img,
 )  # Adjust the path
 

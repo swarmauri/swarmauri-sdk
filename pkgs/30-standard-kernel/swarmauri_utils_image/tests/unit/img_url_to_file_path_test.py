@@ -5,7 +5,7 @@ from unittest.mock import patch
 import httpx
 from PIL import Image
 
-from swarmauri_standard.utils.img_url_to_file_path import img_url_to_file_path
+from swarmauri_utils_image.img_url_to_file_path import img_url_to_file_path
 
 
 def test_img_url_to_file_path(tmp_path):
@@ -19,7 +19,7 @@ def test_img_url_to_file_path(tmp_path):
     mock_response = httpx.Response(200, content=img_data)
 
     with patch(
-        "swarmauri_standard.utils.img_url_to_file_path.httpx.get"
+        "swarmauri_utils_image.img_url_to_file_path.httpx.get"
     ) as mock_get:
         mock_get.return_value = mock_response
 

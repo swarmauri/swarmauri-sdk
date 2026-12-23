@@ -76,8 +76,8 @@ brand = "swarmauri"
 brand_catalog = "../../../tools/readme/brands.toml"
 repository = "https://github.com/swarmauri/swarmauri-sdk"
 ref = "master"
-package_path = "pkgs/50-community/swarmauri_metric_hamming"
-layer = "community"
+package_path = "pkgs/30-standard-kernel/swarmauri_metric_hamming"
+layer = "swarmauri_standard"
 lifecycle = "active"
 license_file = "LICENSE"
 notice_file = "NOTICE"
@@ -104,11 +104,11 @@ url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-stand
 
 [tool.readme_standards.statuses.tests]
 label = "example source"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/tests/unit/test_readme_sources.py"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/tests/unit/test_readme_sources.py"
 
 [tool.readme_standards.statuses.certification]
 label = "not certified"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/README.md#certification-status"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/README.md#certification-status"
 
 [tool.readme_standards.statuses.governance]
 label = "repository policy"

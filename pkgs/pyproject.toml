@@ -378,7 +378,7 @@ members = [
     "50-community/swarmauri_matrix_hamming74",
     "50-community/swarmauri_measurement_mutualinformation",
     "50-community/swarmauri_measurement_tokencountestimator",
-    "50-community/swarmauri_metric_hamming",
+    "30-standard-kernel/swarmauri_metric_hamming",
     "50-community/swarmauri_middleware_circuitbreaker",
     "50-community/swarmauri_middleware_ratepolicy",
     "50-community/swarmauri_ocr_pytesseract",
@@ -650,6 +650,7 @@ members = [
     "40-standards/swarmauri_pseudometric_wasserstein",
     "997_deprecated_pending_migration/swamauri_metric_wasserstein",
     "40-standards/swarmauri_embedding_doc2vec",
+    "30-standard-kernel/swarmauri_utils_image",
     "40-standards/swarmauri_embedding_nmf",
     "40-standards/swarmauri_evaluator_abstractmethods",
     "40-standards/swarmauri_evaluator_anyusage",
@@ -1377,6 +1378,7 @@ swarmauri_metric_wasserstein = { workspace = true }
 swarmauri_pseudometric_wasserstein = { workspace = true }
 swamauri_metric_wasserstein = { workspace = true }
 swarmauri_embedding_doc2vec = { workspace = true }
+swarmauri_utils_image = { workspace = true }
 swarmauri_embedding_mlm = { workspace = true }
 swarmauri_embedding_nmf = { workspace = true }
 swarmauri_evaluator_abstractmethods = { workspace = true }

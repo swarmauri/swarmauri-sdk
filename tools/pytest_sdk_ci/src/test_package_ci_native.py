@@ -73,3 +73,18 @@ def test_small_dependency_family_selection():
     assert eligible("40-standards/swarmauri_metric_small")
     assert not eligible("40-standards/swarmauri_metric_mutualinformation")
     assert not eligible("50-community/swarmauri_embedding_mlm")
+
+
+@pytest.mark.parametrize(
+    ("member", "minimum"),
+    [
+        ("30-standard-kernel/swarmauri_utils_image", 96),
+        ("50-community/swarmauri_vectorstore_fs", 160),
+    ],
+)
+def test_ram_capacity_boundary(member, minimum):
+    from scripts.sdk_ram import eligible
+
+    assert not eligible(member, minimum * 1024**2 - 1)
+    assert eligible(member, minimum * 1024**2)
+    assert not eligible("50-community/swarmauri_vectorstore_mlm", 512 * 1024**2)
