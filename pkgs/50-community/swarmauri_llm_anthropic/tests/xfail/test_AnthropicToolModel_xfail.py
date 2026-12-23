@@ -8,7 +8,7 @@ from swarmauri_standard.tools.AdditionTool import AdditionTool
 from swarmauri_standard.toolkits.Toolkit import Toolkit
 from dotenv import load_dotenv
 from swarmauri_standard.utils.timeout_wrapper import timeout
-from swarmauri_standard.agents.ToolAgent import ToolAgent
+from swarmauri_agent_tool.ToolAgent import ToolAgent
 
 failing_llms = ["claude-3-haiku-20240307", "claude-3-5-sonnet-20240620"]
 

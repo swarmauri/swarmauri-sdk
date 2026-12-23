@@ -12,7 +12,6 @@ from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.middlewares.MiddlewareBase import MiddlewareBase
 
 from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.llms.GroqModel import GroqModel
 from swarmauri_standard.messages.HumanMessage import HumanMessage
 from swarmauri_standard.messages.SystemMessage import SystemMessage
 
@@ -24,7 +23,7 @@ class LlamaGuardMiddleware(MiddlewareBase, ComponentBase):
     """Middleware for inspecting and filtering unsafe content using Groq's
     ``llama-guard-3-8b`` model.
 
-    This middleware integrates the :class:`~swarmauri_standard.llms.GroqModel`
+    This middleware integrates the :class:`~swarmauri_llm_groq.GroqModel`
     running the ``llama-guard-3-8b`` model to ensure that both incoming
     requests
     and outgoing responses are free from unsafe or malicious content. It
@@ -33,16 +32,16 @@ class LlamaGuardMiddleware(MiddlewareBase, ComponentBase):
 
     Attributes:
         type: Literal["LlamaGuardMiddleware"] = "LlamaGuardMiddleware"
-        llm: Optional[GroqModel] -- Instance of GroqModel for content
+        llm: Optional[Any] -- Instance of GroqModel for content
         inspection
     """
 
     type: Literal["LlamaGuardMiddleware"] = "LlamaGuardMiddleware"
-    llm: Optional[GroqModel] = None
+    llm: Optional[Any] = None
 
     def __init__(
         self,
-        llm: Optional[GroqModel] = None,
+        llm: Optional[Any] = None,
         api_key: Optional[str] = None,
         **kwargs: Any,
     ) -> None:
@@ -55,6 +54,14 @@ class LlamaGuardMiddleware(MiddlewareBase, ComponentBase):
         if llm is not None:
             self.llm = llm
         elif key:
+            try:
+                from swarmauri_llm_groq import GroqModel
+            except ImportError as exc:
+                raise ImportError(
+                    "Install swarmauri_middleware_llamaguard[groq] "
+                    "for API key authentication or supply an llm."
+                ) from exc
+
             self.llm = GroqModel(
                 api_key=key,
                 allowed_models=["llama-guard-3-8b"],

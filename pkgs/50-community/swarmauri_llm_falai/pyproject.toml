@@ -27,6 +27,9 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
+    "httpx>=0.27,<0.29",
+    "pydantic>=2.9.2",
+
     "swarmauri_retry_http>=0.1.0,<0.2",
 
     "swarmauri_core",
@@ -150,3 +153,6 @@ dev = [
     "pytest-benchmark>=4.0.0",
     "readme-standards==0.1.6; python_version >= \"3.11\"",
 ]
+
+[project.entry-points."swarmauri.vlms"]
+FalVLM = "swarmauri_llm_falai.FalVLM:FalVLM"

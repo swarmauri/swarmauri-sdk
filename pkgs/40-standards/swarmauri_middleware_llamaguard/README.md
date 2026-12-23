@@ -46,7 +46,7 @@ Choose `swarmauri_middleware_llamaguard` when your integration needs middleware 
 ### Features
 
 - Real-time scanning of incoming request bodies and outgoing responses (including streaming responses).
-- Configurable language model injection ? provide your own :class:`~swarmauri_standard.llms.GroqModel` or let the middleware create one for you.
+- Configurable language model injection ? provide your own :class:`~swarmauri_llm_groq.GroqModel` or let the middleware create one for you.
 - Graceful degradation when no model is configured (traffic is allowed but logged).
 
 ### Non-Goals
@@ -156,6 +156,8 @@ app.add_route("/health", health_check)
 <!-- readme-standards:end example.usage -->
 
 ### Configuration
+
+Install `swarmauri_middleware_llamaguard[groq]` for API key authentication. Callers that inject an LLM can omit this extra. A configured key with a missing provider raises an import error.
 
 Configure `swarmauri_middleware_llamaguard` through the APIs in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_llamaguard/swarmauri_middleware_llamaguard/__init__.py); its [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_llamaguard/pyproject.toml) describes installation requirements, not an implicit service configuration. No additional package-global configuration contract is inferred from dependencies.
 

@@ -466,8 +466,8 @@ class PluginCitizenshipRegistry:
             "swarmauri_storage_webdav.WebDAVStorageAdapter"
         ),
         "swarmauri.agents.ExampleAgent": "swm_example_package.ExampleAgent",
-        "swarmauri.agents.QAAgent": "swarmauri_standard.agents.QAAgent",
-        "swarmauri.agents.RagAgent": "swarmauri_standard.agents.RagAgent",
+        "swarmauri.agents.QAAgent": "swarmauri_agent_qa.QAAgent",
+        "swarmauri.agents.RagAgent": "swarmauri_agent_rag.RagAgent",
         "swarmauri.agents.SkillAgent": "swarmauri_agent_skill.SkillAgent",
         "swarmauri.agents.TextToSpeechAgent": (
             "swarmauri_agent_texttospeech.TextToSpeechAgent"
@@ -476,9 +476,9 @@ class PluginCitizenshipRegistry:
             "swarmauri_agent_compacting.CompactingAgent"
         ),
         "swarmauri.agents.SimpleConversationAgent": (
-            "swarmauri_standard.agents.SimpleConversationAgent"
+            "swarmauri_agent_simpleconversation.SimpleConversationAgent"
         ),
-        "swarmauri.agents.ToolAgent": "swarmauri_standard.agents.ToolAgent",
+        "swarmauri.agents.ToolAgent": "swarmauri_agent_tool.ToolAgent",
         "swarmauri.chains.CallableChain": (
             "swarmauri_chain_callable.CallableChain"
         ),
@@ -590,13 +590,16 @@ class PluginCitizenshipRegistry:
         ###
         # Tool LLMS
         ###
-        "swarmauri.tool_llms.ToolLLM": "swarmauri_standard.tool_llms.ToolLLM",
+        "swarmauri.llms.LLM": ("swarmauri_llm_default.LLM"),
+        "swarmauri.tool_llms.ToolLLM": "swarmauri_toolllm_default.ToolLLM",
         "swarmauri.stt.WhisperLargeSTT": (
-            "swarmauri_standard.stt.WhisperLargeSTT"
+            "swarmauri_stt_whisperlarge.WhisperLargeSTT"
         ),
-        "swarmauri.stt.GroqSTT": "swarmauri_standard.stt.GroqSTT",
-        "swarmauri.stt.OpenaiSTT": "swarmauri_standard.stt.OpenaiSTT",
-        "swarmauri.tts.HyperbolicTTS": "swarmauri_standard.tts.HyperbolicTTS",
+        "swarmauri.stt.GroqSTT": "swarmauri_stt_groq.GroqSTT",
+        "swarmauri.stt.OpenaiSTT": "swarmauri_stt_openai.OpenaiSTT",
+        "swarmauri.tts.HyperbolicTTS": (
+            "swarmauri_tts_hyperbolic.HyperbolicTTS"
+        ),
         "swarmauri.tts.ElevenLabsDialogueTTS": (
             "swarmauri_tts_elevenlabs_dialogue.ElevenLabsDialogueTTS"
         ),
@@ -626,8 +629,10 @@ class PluginCitizenshipRegistry:
         "swarmauri.tts.DeepInfraTTS": "swarmauri_tts_deepinfra.DeepInfraTTS",
         "swarmauri.tts.TogetherTTS": "swarmauri_tts_together.TogetherTTS",
         # Deprecated import compatibility; constructors explain migration.
-        "swarmauri.tts.PlayHTModel": "swarmauri_tts_playht.PlayHTModel",
-        "swarmauri.tts.PlayhtTTS": "swarmauri_standard.tts.PlayhtTTS",
+        "swarmauri.tts.PlayHTModel": (
+            "swarmauri_tts_playht_retired.PlayHTModel"
+        ),
+        "swarmauri.tts.PlayhtTTS": "swarmauri_tts_playht_retired.PlayhtTTS",
         "swarmauri.vlms.OpenAIVLM": "swarmauri_llm_openai.OpenAIVLM",
         "swarmauri.vlms.GeminiVLM": "swarmauri_llm_gemini.GeminiVLM",
         "swarmauri.vlms.AnthropicVLM": "swarmauri_llm_anthropic.AnthropicVLM",
@@ -1019,25 +1024,25 @@ class PluginCitizenshipRegistry:
             "swarmauri_prompttemplate_default.PromptTemplate"
         ),
         "swarmauri.schema_converters.AnthropicSchemaConverter": (
-            "swarmauri_standard.schema_converters.AnthropicSchemaConverter"
+            "swarmauri_schemaconverter_anthropic.AnthropicSchemaConverter"
         ),
         "swarmauri.schema_converters.CohereSchemaConverter": (
-            "swarmauri_standard.schema_converters.CohereSchemaConverter"
+            "swarmauri_schemaconverter_cohere.CohereSchemaConverter"
         ),
         "swarmauri.schema_converters.GeminiSchemaConverter": (
-            "swarmauri_standard.schema_converters.GeminiSchemaConverter"
+            "swarmauri_schemaconverter_gemini.GeminiSchemaConverter"
         ),
         "swarmauri.schema_converters.GroqSchemaConverter": (
-            "swarmauri_standard.schema_converters.GroqSchemaConverter"
+            "swarmauri_schemaconverter_groq.GroqSchemaConverter"
         ),
         "swarmauri.schema_converters.MistralSchemaConverter": (
-            "swarmauri_standard.schema_converters.MistralSchemaConverter"
+            "swarmauri_schemaconverter_mistral.MistralSchemaConverter"
         ),
         "swarmauri.schema_converters.OpenAISchemaConverter": (
-            "swarmauri_standard.schema_converters.OpenAISchemaConverter"
+            "swarmauri_schemaconverter_openai.OpenAISchemaConverter"
         ),
         "swarmauri.schema_converters.ShuttleAISchemaConverter": (
-            "swarmauri_standard.schema_converters.ShuttleAISchemaConverter"
+            "swarmauri_schemaconverter_shuttleai.ShuttleAISchemaConverter"
         ),
         "swarmauri.service_registries.ServiceRegistry": (
             "swarmauri_serviceregistry_default.ServiceRegistry"
@@ -1048,14 +1053,14 @@ class PluginCitizenshipRegistry:
             "swarmauri_taskstrategy_roundrobin.RoundRobinStrategy"
         ),
         "swarmauri.toolkits.AccessibilityToolkit": (
-            "swarmauri_standard.toolkits.AccessibilityToolkit"
+            "swarmauri_toolkit_accessibility.AccessibilityToolkit"
         ),
         "swarmauri.toolkits.Toolkit": "swarmauri_standard.toolkits.Toolkit",
         "swarmauri.tools.AdditionTool": (
             "swarmauri_standard.tools.AdditionTool"
         ),
         "swarmauri.tools.AutomatedReadabilityIndexTool": (
-            "swarmauri_standard.tools.AutomatedReadabilityIndexTool"
+            "swarmauri_tool_automatedreadabilityindex.AutomatedReadabilityIndexTool"
         ),
         "swarmauri.tools.CalculatorTool": (
             "swarmauri_standard.tools.CalculatorTool"
@@ -1067,16 +1072,16 @@ class PluginCitizenshipRegistry:
             "swarmauri_standard.tools.CodeInterpreterTool"
         ),
         "swarmauri.tools.ColemanLiauIndexTool": (
-            "swarmauri_standard.tools.ColemanLiauIndexTool"
+            "swarmauri_tool_colemanliauindex.ColemanLiauIndexTool"
         ),
         "swarmauri.tools.FleschKincaidTool": (
-            "swarmauri_standard.tools.FleschKincaidTool"
+            "swarmauri_tool_fleschkincaid.FleschKincaidTool"
         ),
         "swarmauri.tools.FleschReadingEaseTool": (
-            "swarmauri_standard.tools.FleschReadingEaseTool"
+            "swarmauri_tool_fleschreadingease.FleschReadingEaseTool"
         ),
         "swarmauri.tools.GunningFogTool": (
-            "swarmauri_standard.tools.GunningFogTool"
+            "swarmauri_tool_gunningfog.GunningFogTool"
         ),
         "swarmauri.tools.ImportMemoryModuleTool": (
             "swarmauri_standard.tools.ImportMemoryModuleTool"
@@ -1104,22 +1109,18 @@ class PluginCitizenshipRegistry:
         "swarmauri.tools.TestTool": "swarmauri_standard.tools.TestTool",
         "swarmauri.tools.WeatherTool": "swarmauri_standard.tools.WeatherTool",
         "swarmauri.tracing.CallableTracer": (
-            "swarmauri_standard.tracing.CallableTracer"
+            "swarmauri_tracing.CallableTracer"
         ),
-        "swarmauri.tracing.ChainTracer": (
-            "swarmauri_standard.tracing.ChainTracer"
-        ),
+        "swarmauri.tracing.ChainTracer": ("swarmauri_tracing.ChainTracer"),
         "swarmauri.tracing.SimpleTraceContext": (
-            "swarmauri_standard.tracing.SimpleTraceContext"
+            "swarmauri_tracing.SimpleTraceContext"
         ),
-        "swarmauri.tracing.SimpleTracer": (
-            "swarmauri_standard.tracing.SimpleTracer"
-        ),
+        "swarmauri.tracing.SimpleTracer": ("swarmauri_tracing.SimpleTracer"),
         "swarmauri.tracing.TracedVariable": (
-            "swarmauri_standard.tracing.TracedVariable"
+            "swarmauri_tracing.TracedVariable"
         ),
         "swarmauri.tracing.VariableTracer": (
-            "swarmauri_standard.tracing.VariableTracer"
+            "swarmauri_tracing.VariableTracer"
         ),
         "swarmauri.transports.HttpsUnicastTransport": (
             "swarmauri_transport_https_unicast.HttpsUnicastTransport"
@@ -1607,6 +1608,9 @@ class PluginCitizenshipRegistry:
         ),
         "swarmauri.llms.OpenAIAudio": "swarmauri_llm_openai.OpenAIAudio",
         "swarmauri.llms.OpenAIAudioTTS": "swarmauri_llm_openai.OpenAIAudioTTS",
+        "swarmauri.llms.OpenAIReasonModel": (
+            "swarmauri_llm_openai.OpenAIReasonModel"
+        ),
         "swarmauri.llms.OpenAIModel": "swarmauri_llm_openai.OpenAIModel",
         "swarmauri.llms.OpenRouterModel": (
             "swarmauri_llm_openrouter.OpenRouterModel"
@@ -1622,6 +1626,9 @@ class PluginCitizenshipRegistry:
         ),
         "swarmauri.llms.XAIModel": "swarmauri_llm_xai.XAIModel",
         "swarmauri.llms.XAIToolModel": "swarmauri_llm_xai.XAIToolModel",
+        "swarmauri.tool_llms.DeepInfraToolModel": (
+            "swarmauri_llm_deepinfra.DeepInfraToolModel"
+        ),
         "swarmauri.tool_llms.OpenAIToolModel": (
             "swarmauri_llm_openai.OpenAIToolModel"
         ),

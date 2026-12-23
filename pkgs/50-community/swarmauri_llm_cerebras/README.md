@@ -322,7 +322,7 @@ A: The current configured list includes `llama-4-scout-17b-16e-instruct`, `llama
 
 **Q: Does this package contain a separate Cerebras implementation?**
 
-A: No. It re-exports `CerebrasModel` from `swarmauri_standard.llms.CerebrasModel` so applications can depend on this provider package while sharing the common implementation.
+A: No. It re-exports `CerebrasModel` from `swarmauri_llm_cerebras.CerebrasModel` so applications can depend on this provider package while sharing the common implementation.
 
 ### How
 

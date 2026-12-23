@@ -322,7 +322,7 @@ A: The current allowed model list is `jamba-large`, `jamba-mini`, `jamba-large-1
 
 **Q: Does this package contain a separate AI21 implementation?**
 
-A: No. It re-exports `AI21StudioModel` from `swarmauri_standard.llms.AI21StudioModel` so applications can depend on the provider package while using the shared implementation.
+A: No. It re-exports `AI21StudioModel` from `swarmauri_llm_ai21.AI21StudioModel` so applications can depend on the provider package while using the shared implementation.
 
 **Q: What credential is required?**
 

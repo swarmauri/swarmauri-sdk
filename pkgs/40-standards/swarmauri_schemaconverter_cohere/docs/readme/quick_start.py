@@ -1,0 +1,3 @@
+from swarmauri_schemaconverter_cohere import CohereSchemaConverter
+
+print(CohereSchemaConverter.__name__)

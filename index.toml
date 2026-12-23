@@ -185,6 +185,331 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-tts-playht-retired"
+path = "pkgs/40-standards/swarmauri_tts_playht_retired"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tts"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tts-hyperbolic"
+path = "pkgs/40-standards/swarmauri_tts_hyperbolic"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tts"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tracing"
+path = "pkgs/40-standards/swarmauri_tracing"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tracing"
+role = "composite-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-toolllm-default"
+path = "pkgs/40-standards/swarmauri_toolllm_default"
+layer = "40-standards"
+order = 1
+order_reason = "standalone component, after component dependencies"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "toolllm"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-toolkit-accessibility"
+path = "pkgs/40-standards/swarmauri_toolkit_accessibility"
+layer = "40-standards"
+order = 1
+order_reason = "standalone component, after component dependencies"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "toolkit"
+role = "composite-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-gunningfog"
+path = "pkgs/40-standards/swarmauri_tool_gunningfog"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-fleschreadingease"
+path = "pkgs/40-standards/swarmauri_tool_fleschreadingease"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-fleschkincaid"
+path = "pkgs/40-standards/swarmauri_tool_fleschkincaid"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-colemanliauindex"
+path = "pkgs/40-standards/swarmauri_tool_colemanliauindex"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-automatedreadabilityindex"
+path = "pkgs/40-standards/swarmauri_tool_automatedreadabilityindex"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-stt-whisperlarge"
+path = "pkgs/40-standards/swarmauri_stt_whisperlarge"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "stt"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-stt-openai"
+path = "pkgs/40-standards/swarmauri_stt_openai"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "stt"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-stt-groq"
+path = "pkgs/40-standards/swarmauri_stt_groq"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "stt"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-schemaconverter-shuttleai"
+path = "pkgs/40-standards/swarmauri_schemaconverter_shuttleai"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "schemaconverter"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-schemaconverter-openai"
+path = "pkgs/40-standards/swarmauri_schemaconverter_openai"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "schemaconverter"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-schemaconverter-mistral"
+path = "pkgs/40-standards/swarmauri_schemaconverter_mistral"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "schemaconverter"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-schemaconverter-groq"
+path = "pkgs/40-standards/swarmauri_schemaconverter_groq"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "schemaconverter"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-schemaconverter-gemini"
+path = "pkgs/40-standards/swarmauri_schemaconverter_gemini"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "schemaconverter"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-schemaconverter-cohere"
+path = "pkgs/40-standards/swarmauri_schemaconverter_cohere"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "schemaconverter"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-schemaconverter-anthropic"
+path = "pkgs/40-standards/swarmauri_schemaconverter_anthropic"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "schemaconverter"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-llm-default"
+path = "pkgs/40-standards/swarmauri_llm_default"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "llm"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-agent-tool"
+path = "pkgs/40-standards/swarmauri_agent_tool"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "agent"
+role = "orchestrator"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-agent-simpleconversation"
+path = "pkgs/40-standards/swarmauri_agent_simpleconversation"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "agent"
+role = "orchestrator"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-agent-rag"
+path = "pkgs/40-standards/swarmauri_agent_rag"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "agent"
+role = "orchestrator"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-agent-qa"
+path = "pkgs/40-standards/swarmauri_agent_qa"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "agent"
+role = "orchestrator"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-agent-compacting"
 path = "pkgs/40-standards/swarmauri_agent_compacting"
 layer = "40-standards"
@@ -461,8 +786,8 @@ workspace = true
 id = "swarmauri-agent-wimse"
 path = "pkgs/40-standards/swarmauri_agent_wimse"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "after swarmauri-agent-tool"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "agent"

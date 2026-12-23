@@ -243,6 +243,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 <!-- readme-standards:begin entry-points -->
 - `swarmauri.llms` → `DeepInfraModel` → `swarmauri_llm_deepinfra.DeepInfraModel:DeepInfraModel`
+- `swarmauri.tool_llms` → `DeepInfraToolModel` → `swarmauri_llm_deepinfra.DeepInfraToolModel:DeepInfraToolModel`
 <!-- readme-standards:end entry-points -->
 
 ### Injected Dependencies
@@ -315,7 +316,7 @@ A: The local allowed-model list includes models such as `Qwen/Qwen2-72B-Instruct
 
 **Q: Does this package contain a separate DeepInfra implementation?**
 
-A: No. It re-exports `DeepInfraModel` from `swarmauri_standard.llms.DeepInfraModel` so applications can depend on this provider package while sharing the common implementation.
+A: No. It re-exports `DeepInfraModel` from `swarmauri_llm_deepinfra.DeepInfraModel` so applications can depend on this provider package while sharing the common implementation.
 
 ### How
 

@@ -8,7 +8,7 @@ from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase, SubclassUnion
 from swarmauri_base.agents.AgentBase import AgentBase
 from swarmauri_base.conversations.ConversationBase import ConversationBase
-from swarmauri_standard.agents.ToolAgent import ToolAgent
+from swarmauri_agent_tool.ToolAgent import ToolAgent
 from swarmauri_standard.conversations.Conversation import Conversation
 
 

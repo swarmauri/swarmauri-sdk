@@ -1,0 +1,3 @@
+from swarmauri_tool_fleschkincaid import FleschKincaidTool
+
+print(FleschKincaidTool.__name__)

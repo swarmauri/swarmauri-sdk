@@ -309,7 +309,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 **What does swarmauri_llm_deepseek install?**
 
 It installs a provider package that exports `DeepSeekModel` from
-`swarmauri_standard.llms.DeepSeekModel` and registers the same model entry point
+`swarmauri_llm_deepseek.DeepSeekModel` and registers the same model entry point
 for Swarmauri plugin discovery.
 
 **Which DeepSeek endpoint does the adapter call?**

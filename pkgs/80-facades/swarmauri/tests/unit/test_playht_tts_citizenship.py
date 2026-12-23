@@ -10,7 +10,7 @@ def test_playht_model_is_first_class_tts() -> None:
         PluginCitizenshipRegistry.FIRST_CLASS_REGISTRY[
             "swarmauri.tts.PlayHTModel"
         ]
-        == "swarmauri_tts_playht.PlayHTModel"
+        == "swarmauri_tts_playht_retired.PlayHTModel"
     )
 
 

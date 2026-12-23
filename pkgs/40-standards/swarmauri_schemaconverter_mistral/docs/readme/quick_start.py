@@ -1,0 +1,3 @@
+from swarmauri_schemaconverter_mistral import MistralSchemaConverter
+
+print(MistralSchemaConverter.__name__)

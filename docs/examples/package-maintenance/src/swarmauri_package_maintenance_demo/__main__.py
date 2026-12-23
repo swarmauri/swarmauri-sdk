@@ -11,7 +11,7 @@ from swarmauri_agent_package_maintenance import PackageMaintenanceAgent
 from swarmauri_agent_runner import ApprovalDecision, RunState
 from swarmauri_base.skills.SkillCatalog import SkillCatalog
 from swarmauri_runstore_sqlite import SqliteRunStore
-from swarmauri_standard.tool_llms.OpenAIToolModel import OpenAIToolModel
+from swarmauri_llm_openai.OpenAIToolModel import OpenAIToolModel
 from swarmauri_toolkit_containertoolkit import ContainerToolkit
 
 PACKAGE = "maintenance-demo"

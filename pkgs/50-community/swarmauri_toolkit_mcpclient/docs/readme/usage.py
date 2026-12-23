@@ -1,6 +1,6 @@
 """Give a Swarmauri agent access to a remote weather tool."""
 
-from swarmauri_standard.agents.ToolAgent import ToolAgent
+from swarmauri_agent_tool.ToolAgent import ToolAgent
 
 from swarmauri_toolkit_mcpclient import MCPToolkit
 
