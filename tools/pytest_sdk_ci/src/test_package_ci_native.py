@@ -70,17 +70,19 @@ def test_bounded_native_priority(size):
 def test_small_dependency_family_selection():
     from scripts.sdk_ram import eligible
 
-    assert eligible("40-standards/swarmauri_metric_small")
-    assert not eligible("40-standards/swarmauri_metric_mutualinformation")
-    assert not eligible("50-community/swarmauri_embedding_mlm")
+    assert eligible("40-standards/swarmauri_metric_small", versions=["3.12"])
+    assert not eligible(
+        "40-standards/swarmauri_metric_mutualinformation", versions=["3.12"]
+    )
+    assert not eligible("50-community/swarmauri_embedding_mlm", versions=["3.12"])
 
 
 def test_ram_capacity_boundary():
     from scripts.sdk_ram import eligible
 
     member = "30-standard-kernel/swarmauri_utils_image"
-    assert not eligible(member, 96 * 1024**2 - 1)
-    assert eligible(member, 96 * 1024**2)
+    assert not eligible(member, 96 * 1024**2 - 1, versions=["3.12"])
+    assert eligible(member, 96 * 1024**2, versions=["3.12"])
 
 
 def test_vector_stores_reuse_the_job_cache():
@@ -88,5 +90,26 @@ def test_vector_stores_reuse_the_job_cache():
 
     # The runner discards the RAM cache after each interpreter. Keep
     # large shared downloads reusable for the rest of the job.
-    assert not eligible("50-community/swarmauri_vectorstore_fs", 512 * 1024**2)
-    assert not eligible("50-community/swarmauri_vectorstore_mlm", 512 * 1024**2)
+    assert not eligible(
+        "50-community/swarmauri_vectorstore_fs", 512 * 1024**2, versions=["3.12"]
+    )
+    assert not eligible(
+        "50-community/swarmauri_vectorstore_mlm", 512 * 1024**2, versions=["3.12"]
+    )
+
+
+@pytest.mark.parametrize(
+    "member",
+    [
+        "40-standards/swarmauri_middleware_session",
+        "40-standards/swarmauri_measurement_coverage",
+        "30-standard-kernel/swarmauri_utils_image",
+    ],
+)
+def test_multiple_versions_keep_one_job_cache(member):
+    from scripts.sdk_ram import eligible
+
+    versions = "3.11 3.12 3.13 3.14 3.15".split()
+    assert not eligible(member, 240 * 1024**2, versions=versions)
+    assert not eligible(member, 240 * 1024**2, versions=[])
+    assert eligible(member, 240 * 1024**2, versions=versions[:1])

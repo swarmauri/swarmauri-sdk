@@ -64,6 +64,20 @@ def test_only_package_jobs_use_trusted_capacity():
         assert setup["with"]["cache-local-path"] == "${{ runner.temp }}/package-uv"
         tests = next(s for s in job["steps"] if s.get("name") == "Run Pytests")
         run = tests["run"]
+        assert job["env"]["UV_CONCURRENT_BUILDS"] == "2"
+        assert job["env"]["UV_CONCURRENT_INSTALLS"] == "2"
+        assert job["env"]["PYTHON_VERSIONS"].split() == [
+            "3.11",
+            "3.12",
+            "3.13",
+            "3.14",
+            "3.15",
+        ]
+        assert 'read -r -a versions <<< "$PYTHON_VERSIONS"' in run
+        assert 'python3 ../scripts/sdk_ram.py "$PKG_PATH" "${versions[@]}"' in run
+        assert 'for version in "${versions[@]}"' in run
+        assert "set -o pipefail" in run
+        assert "|| status=$?" in run
         assert "command=(uv run --isolated)" in run
         assert 'command=(python3 -I /run/gsram/ram_cache.py "$ram_cache")' in run
         assert 'if [[ -n "$ram_cache" ]]; then' in run
@@ -312,6 +326,14 @@ def test_native_matrix_keeps_runner_policy_and_locked_tests():
         assert "needs.runner-policy.outputs.trusted" in job["runs-on"]
     assert "native-wheels" not in base["needs"]
     assert "native-wheels" in native["needs"]
+    compiled = seed["steps"][-3]
+    assert compiled["uses"] == "actions/cache@v4"
+    assert "github.ref == 'refs/heads/master'" in compiled["if"]
+    assert "github.event_name == 'workflow_dispatch'" in compiled["if"]
+    assert "runner.environment == 'self-hosted'" in compiled["if"]
+    assert compiled["with"]["path"].endswith("/git/*/*/gensim-*.whl")
+    assert "hashFiles('pkgs/uv.lock')" in compiled["with"]["key"]
+    assert "restore-keys" not in compiled["with"]
     assert "--locked" in seed["steps"][-2]["run"]
     assert "--no-install-workspace" in seed["steps"][-2]["run"]
     assert "outputs.native" in jobs["detect-changed-files"]["steps"][-1]["if"]

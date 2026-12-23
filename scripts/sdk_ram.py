@@ -10,7 +10,15 @@ MIN_FREE_MIB = {
 }
 
 
-def eligible(member, free_bytes=None):
+def eligible(member, free_bytes=None, *, versions):
+    """Use the disposable RAM cache only for a single interpreter.
+
+    The infrastructure helper removes its uv cache after each invocation.
+    Multiple interpreters need the job-private cache to reuse wheels. The
+    runner still controls bounded scratch allocation through TMPDIR.
+    """
+    if len(versions) != 1:
+        return False
     if member in MIN_FREE_MIB:
         if free_bytes is None:
             try:
@@ -32,4 +40,4 @@ def eligible(member, free_bytes=None):
 
 
 if __name__ == "__main__":
-    sys.exit(0 if eligible(sys.argv[1]) else 1)
+    sys.exit(0 if eligible(sys.argv[1], versions=sys.argv[2:]) else 1)
