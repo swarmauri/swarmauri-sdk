@@ -3,11 +3,10 @@
 import sys
 from shutil import disk_usage
 
-# Allow room above sampled installed sizes (58 and 94 MiB). The controller
+# Allow room above the sampled 58 MiB image environment. The controller
 # independently checks cgroup headroom, mount safety and host memory.
 MIN_FREE_MIB = {
     "30-standard-kernel/swarmauri_utils_image": 96,
-    "50-community/swarmauri_vectorstore_fs": 160,
 }
 
 

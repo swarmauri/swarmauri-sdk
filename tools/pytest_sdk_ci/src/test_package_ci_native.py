@@ -75,16 +75,18 @@ def test_small_dependency_family_selection():
     assert not eligible("50-community/swarmauri_embedding_mlm")
 
 
-@pytest.mark.parametrize(
-    ("member", "minimum"),
-    [
-        ("30-standard-kernel/swarmauri_utils_image", 96),
-        ("50-community/swarmauri_vectorstore_fs", 160),
-    ],
-)
-def test_ram_capacity_boundary(member, minimum):
+def test_ram_capacity_boundary():
     from scripts.sdk_ram import eligible
 
-    assert not eligible(member, minimum * 1024**2 - 1)
-    assert eligible(member, minimum * 1024**2)
+    member = "30-standard-kernel/swarmauri_utils_image"
+    assert not eligible(member, 96 * 1024**2 - 1)
+    assert eligible(member, 96 * 1024**2)
+
+
+def test_vector_stores_reuse_the_job_cache():
+    from scripts.sdk_ram import eligible
+
+    # The runner discards the RAM cache after each interpreter. Keep
+    # large shared downloads reusable for the rest of the job.
+    assert not eligible("50-community/swarmauri_vectorstore_fs", 512 * 1024**2)
     assert not eligible("50-community/swarmauri_vectorstore_mlm", 512 * 1024**2)
