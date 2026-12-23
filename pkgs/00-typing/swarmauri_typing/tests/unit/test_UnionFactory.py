@@ -177,3 +177,15 @@ def test_union_factory_performance_worst_case():
         timeit.repeat(lambda: factory["empty"], number=1000, repeat=5)
     )
     assert duration < 0.05
+
+
+@pytest.mark.unit
+def test_repeated_lookup_observes_registration_and_rollback():
+    members = [A]
+    factory = UnionFactory(lambda _: members)
+    assert get_args(factory[A])[0] is A
+    members.append(B)
+    assert get_args(factory[A])[0] == Union[A, B]
+    members.clear()
+    assert get_args(factory[A])[0] is Any
+    assert get_args(factory[B])[1].data == "B"

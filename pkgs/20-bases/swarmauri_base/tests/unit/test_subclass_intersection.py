@@ -316,3 +316,23 @@ def test_registration_respects_explicit_override_and_inherited_union():
     assert isinstance(child.other, Text)
     with pytest.raises(ValidationError):
         Child(model=Text(), other=Text())
+
+
+@pytest.mark.unit
+def test_postponed_union_override_tracks_late_registration():
+    @register_model()
+    class Model(DynamicBase): ...
+
+    @register_model()
+    class Parent(DynamicBase):
+        model: SubclassUnion[Model]
+
+    @register_type()
+    class Child(Parent):
+        model: "SubclassUnion[Model]"
+
+    @register_type()
+    class Text(Model): ...
+
+    child = Child.model_validate_json('{"model": {"type": "Text"}}')
+    assert isinstance(child.model, Text)
