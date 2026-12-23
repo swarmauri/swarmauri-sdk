@@ -304,6 +304,7 @@ build-backend = "poetry.core.masonry.api"
 dev = [
     "swarmauri_toolkit_accessibility",
     # Standalone classes imported by the plugin discovery benchmark.
+    "swarmauri_agent_qa",
     "swarmauri_chain_callable",
     "swarmauri_document_default",
     "swarmauri_llm_openai",
