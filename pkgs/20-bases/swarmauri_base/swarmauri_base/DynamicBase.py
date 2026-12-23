@@ -228,6 +228,9 @@ class DynamicBase(BaseModel):
                     union_fields[field_name] = (
                         cls._update_annotation_recursively(field_annotation)
                     )
+                else:
+                    # A concrete field or protocol shadows the parent union.
+                    union_fields.pop(field_name, None)
         return union_fields
 
     @classmethod
