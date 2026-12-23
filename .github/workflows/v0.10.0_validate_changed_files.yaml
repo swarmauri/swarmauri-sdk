@@ -147,6 +147,14 @@ jobs:
       MKL_NUM_THREADS: "1"
       NUMEXPR_NUM_THREADS: "1"
       RAYON_NUM_THREADS: "1"
+      # Keep the five isolated invocations on one per-job cache. Limit
+      # nested build pools without reducing the package matrix width.
+      UV_CONCURRENT_BUILDS: "2"
+      UV_CONCURRENT_INSTALLS: "2"
+      UV_CONCURRENT_DOWNLOADS: "4"
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      CARGO_BUILD_JOBS: "1"
+      MAKEFLAGS: "-j1"
       PKG_PATH: ${{ matrix.package_tests.package_path }}
       PYTHON_VERSIONS: "3.11 3.12 3.13 3.14 3.15"
       # Meson editable installs refer to the temporary isolated build tools.
@@ -243,21 +251,29 @@ jobs:
           )
           PY
           fi
+          # setup-uv owns a fresh job-local cache. Never share an environment
+          # or overwrite the cache for each Python in the same matrix job.
+          read -r -a versions <<< "$PYTHON_VERSIONS"
           command=(uv run --isolated)
           if [[ "$RUNNER_ENVIRONMENT" == self-hosted && -f /run/gsram/ram_cache.py ]] &&
-             python3 ../scripts/sdk_ram.py "$PKG_PATH"; then
+             python3 ../scripts/sdk_ram.py "$PKG_PATH" "${versions[@]}"; then
             ram_cache=$(python3 -I /run/gsram/ram_cache.py)
             if [[ -n "$ram_cache" ]]; then
               command=(python3 -I /run/gsram/ram_cache.py "$ram_cache")
               echo "Using private dependency tmpfs"
             fi
           fi
+          if (( ${#versions[@]} > 1 )); then
+            echo "Reusing job-local uv artifacts across ${#versions[@]} isolated environments"
+          fi
+          # Bash accounts for uv, its build children, pytest and tee.
+          TIMEFORMAT='SDK timing wall=%3R user=%3U sys=%3S'
           export SDK_FULL_REGISTRY=0
           result=0
-          for version in $PYTHON_VERSIONS; do
+          for version in "${versions[@]}"; do
             echo "::group::$PACKAGE_NAME on Python $version"
             status=0
-            "${command[@]}" --directory "$PKG_PATH" --package "$PACKAGE_NAME" --python "$version" -- python -m pytest -vvv | tee "$RUNNER_TEMP/pytest-$version.log" || status=$?
+            time "${command[@]}" --directory "$PKG_PATH" --package "$PACKAGE_NAME" --python "$version" -- python -m pytest -vvv | tee "$RUNNER_TEMP/pytest-$version.log" || status=$?
             echo "::endgroup::"
             summary=$(tail -n 1 "$RUNNER_TEMP/pytest-$version.log")
             echo "::notice title=pytest summary ($PACKAGE_NAME, Python $version)::$summary"
@@ -335,9 +351,28 @@ jobs:
         with:
           name: package-lock-${{ github.run_id }}
           path: pkgs
+      # Only the protected dispatch may write or read shared native wheels.
+      # uv still checks the lock, Git revision and compatibility per ABI.
+      - name: Reuse compiled Gensim wheels on trusted master
+        if: >-
+          github.repository == 'swarmauri/swarmauri-sdk' &&
+          github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' &&
+          runner.environment == 'self-hosted'
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/native-uv/sdists-v10/git/*/*/gensim-*.whl
+          key: sdk-master-gensim-v1-uv0136-${{ runner.os }}-${{ runner.arch }}-cp314-cp315-${{ hashFiles('pkgs/uv.lock') }}
       - name: Build locked external dependencies once per native ABI
         id: pack
         env:
+          UV_CONCURRENT_BUILDS: "2"
+          UV_CONCURRENT_INSTALLS: "2"
+          UV_CONCURRENT_DOWNLOADS: "4"
+          RAYON_NUM_THREADS: "1"
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+          CMAKE_BUILD_PARALLEL_LEVEL: "1"
+          MAKEFLAGS: "-j1"
           UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/native-build
         run: |
           uv python install 3.14 3.15
