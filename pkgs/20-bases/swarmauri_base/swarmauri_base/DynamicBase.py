@@ -271,8 +271,8 @@ class DynamicBase(BaseModel):
         return origin[updated]
 
     @classmethod
-    def _recreate_models(cls):
-        """Refresh each model once, even if several bases registered it."""
+    def _registered_models(cls):
+        """Keep insertion order and deduplicate multiple registrations."""
         models = {}
         for entry in cls._registry.values():
             if entry.get("mixin"):
@@ -282,8 +282,74 @@ class DynamicBase(BaseModel):
                 models[base] = None
             for subtype in entry["subtypes"].values():
                 models[subtype] = None
+        return models
 
+    @staticmethod
+    def _schema_dependencies(model):
+        """Read resolved fields, including metadata lifted out of Annotated."""
+        parents = set()
+        nested = set()
+        intersection = False
+        pending = []
+        for field in model.model_fields.values():
+            pending.append(field.annotation)
+            pending.extend(field.metadata)
+        while pending:
+            item = pending.pop()
+            if isinstance(item, UnionFactoryMetadata):
+                parents.add(item.data)
+            elif isinstance(item, IntersectionFactoryMetadata):
+                intersection = True
+            elif isinstance(item, type) and issubclass(item, BaseModel):
+                nested.add(item)
+            else:
+                pending.extend(get_args(item))
+        return parents, nested, intersection
+
+    @classmethod
+    def _recreate_models(cls, previous=None, changed=None):
+        """Rebuild affected schemas before the models that embed them.
+
+        Registrations only append. No dependency cache survives a rollback,
+        a registry replacement or resolution of a forward reference.
+        """
+        models = cls._registered_models()
+        dirty = set()
+        dependencies = {}
+        consumers = {}
         for model in models:
+            parents, nested, intersection = cls._schema_dependencies(model)
+            # Resolved annotations still contain the old union. Include
+            # newly registered members before building the enclosing schema.
+            for name in parents:
+                entry = cls._registry.get(name)
+                if entry:
+                    nested.update(entry["subtypes"].values())
+            dependencies[model] = nested
+            for child in nested:
+                consumers.setdefault(child, set()).add(model)
+            if (
+                previous is None
+                or model not in previous
+                or not model.__pydantic_complete__
+                or parents.intersection(changed)
+                or (intersection and changed)
+            ):
+                dirty.add(model)
+
+        pending = list(dirty)
+        while pending:
+            for consumer in consumers.get(pending.pop(), ()):
+                if consumer not in dirty:
+                    dirty.add(consumer)
+                    pending.append(consumer)
+
+        def refresh(model):
+            if model not in dirty:
+                return
+            dirty.remove(model)  # Break recursive model cycles.
+            for child in dependencies[model]:
+                refresh(child)
             for name, updated in cls._collect_union_field_updates(
                 model
             ).items():
@@ -292,14 +358,28 @@ class DynamicBase(BaseModel):
             # Forward references can remain unresolved until later imports.
             model.model_rebuild(force=True, raise_errors=False)
 
+        for model in models:
+            refresh(model)
+
     @classmethod
     @contextmanager
     def _registration(cls):
         """Undo new entries before restoring schemas on a failed rebuild."""
         with cls._lock, ExitStack() as rollback:
+            previous = cls._registered_models()
+            # A new namespace or appended subtype invalidates its unions.
+            sizes = {
+                key: len(entry["subtypes"])
+                for key, entry in cls._registry.items()
+            }
             yield rollback
             try:
-                cls._recreate_models()
+                changed = {
+                    key
+                    for key, entry in cls._registry.items()
+                    if sizes.get(key) != len(entry["subtypes"])
+                }
+                cls._recreate_models(previous, changed)
             except Exception:
                 rollback.close()
                 try:

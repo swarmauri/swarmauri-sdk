@@ -1,6 +1,6 @@
 """Registration and validation across inherited capabilities."""
 
-from typing import Annotated
+from typing import TYPE_CHECKING, Annotated
 
 import pytest
 from pydantic import ValidationError
@@ -13,6 +13,10 @@ from swarmauri_base import (
     register_type,
 )
 from swarmauri_base.DynamicBase import DynamicBase
+
+
+if TYPE_CHECKING:
+    LaterModel = int
 
 
 @pytest.fixture(autouse=True)
@@ -180,3 +184,111 @@ def test_failed_rebuild_rolls_back_registrations(monkeypatch):
     assert isinstance(Consumer(item={"type": "Candidate"}).item, Candidate)
     assert DynamicBase._subclass_union_getter(Parent) == [Existing, Candidate]
     assert DynamicBase._subclass_union_getter(Other) == [Candidate]
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("factory", [SubclassUnion, FullUnion])
+def test_refresh_is_selective_and_transitive(factory, monkeypatch):
+    @register_model()
+    class Parent(DynamicBase): ...
+
+    @register_type()
+    class Existing(Parent): ...
+
+    @register_model()
+    class Consumer(DynamicBase):
+        items: list[factory[Parent]]
+
+    @register_model()
+    class Envelope(DynamicBase):
+        child: Consumer
+
+    @register_model()
+    class Wrapper(DynamicBase):
+        envelopes: dict[str, Envelope]
+
+    @register_model()
+    class Unrelated(DynamicBase): ...
+
+    calls = []
+    original = DynamicBase.model_rebuild.__func__
+
+    def track(cls, **kwargs):
+        calls.append(cls)
+        return original(cls, **kwargs)
+
+    monkeypatch.setattr(DynamicBase, "model_rebuild", classmethod(track))
+
+    @register_type()
+    class Added(Parent): ...
+
+    assert calls.count(Added) == 1
+    assert (
+        calls.count(Consumer)
+        == calls.count(Envelope)
+        == calls.count(Wrapper)
+        == 1
+    )
+    assert calls.index(Consumer) < calls.index(Envelope) < calls.index(Wrapper)
+    assert not {Unrelated, Existing, Parent}.intersection(calls)
+    request = Wrapper(
+        envelopes={"a": {"child": {"items": [{"type": "Added"}]}}}
+    )
+    assert isinstance(request.envelopes["a"].child.items[0], Added)
+    assert Wrapper.model_validate_json(request.model_dump_json()) == request
+    calls.clear()
+    register_type()(Added)
+    assert calls == []
+
+
+@pytest.mark.unit
+def test_incomplete_schema_is_retried(monkeypatch):
+    @register_model()
+    class Pending(DynamicBase):
+        value: "LaterModel"
+
+    assert not Pending.__pydantic_complete__
+    monkeypatch.setitem(globals(), "LaterModel", int)
+
+    @register_model()
+    class Trigger(DynamicBase): ...
+
+    assert Pending(value="42").value == 42
+
+
+@pytest.mark.unit
+def test_failed_outer_refresh_restores_inner_schema(monkeypatch):
+    @register_model()
+    class Parent(DynamicBase): ...
+
+    @register_type()
+    class Existing(Parent): ...
+
+    @register_model()
+    class Consumer(DynamicBase):
+        item: SubclassUnion[Parent]
+
+    @register_model()
+    class Wrapper(DynamicBase):
+        child: Consumer
+
+    class Candidate(Parent): ...
+
+    before = Wrapper.model_json_schema()
+    original = Wrapper.model_rebuild
+
+    def fail_once(**kwargs):
+        if Candidate in DynamicBase._subclass_union_getter(Parent):
+            assert isinstance(
+                Consumer(item={"type": "Candidate"}).item, Candidate
+            )
+            raise RuntimeError("outer rebuild failed")
+        return original(**kwargs)
+
+    monkeypatch.setattr(Wrapper, "model_rebuild", staticmethod(fail_once))
+    with pytest.raises(RuntimeError, match="outer rebuild failed"):
+        register_type()(Candidate)
+    assert Wrapper.model_json_schema() == before
+    assert DynamicBase._subclass_union_getter(Parent) == [Existing]
+    with pytest.raises(ValidationError):
+        Consumer(item={"type": "Candidate"})
