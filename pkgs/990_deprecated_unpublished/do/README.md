@@ -1,5 +1,3 @@
-> **Retired before publication.** The PyPI name `do` is already claimed by another project. Keep this source for reference only. Do not publish it.
-
 # do
 
 <!-- readme-standards:begin branding -->
@@ -7,14 +5,16 @@
 <p align="center"><strong>do</strong></p>
 <p align="center">Archived Swarmauri placeholder retired before publication.</p>
 <p align="center">
+<a href="https://pypi.org/project/do/"><img alt="pypi: do unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=do%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/do/pyproject.toml"><img alt="Source version: 0.0.1.dev1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.0.1.dev1&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/do/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/do/pyproject.toml"><img alt="Layer: deprecated" src="https://img.shields.io/static/v1?label=Layer&amp;message=deprecated&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/do/README.md#lifecycle-and-migration"><img alt="Lifecycle: deprecated" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=deprecated&amp;labelColor=292421&amp;color=24654A"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/do/README.md#lifecycle-and-migration"><img alt="Lifecycle: deprecated" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=deprecated&amp;labelColor=292421&amp;color=805500"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/do/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/do/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=292421&amp;color=994525"></a>
 </p>
 <p align="center">
+<a href="https://pypi.org/project/do/"><img alt="pypi downloads: do: unpublished" src="https://img.shields.io/static/v1?label=pypi%20downloads&amp;message=do%3A%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/do/README.md"><img alt="README hits: do" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/pkgs/990_deprecated_unpublished/do/README.md.svg?label=README%20hits&amp;labelColor=292421&amp;color=08704E"></a>
 </p>
 <p align="center">
@@ -30,6 +30,8 @@
 ---
 
 ## Overview
+
+> **Retired before publication.** The PyPI name `do` is already claimed by another project. Keep this source for reference only. Do not publish it.
 
 ### Summary
 
@@ -238,6 +240,7 @@ The SDK workspace lists implemented components separately from its experimental 
 <!-- readme-standards:begin project-links -->
 - [Homepage](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/990_deprecated_unpublished/do)
 - [Repository](https://github.com/swarmauri/swarmauri-sdk)
+- [pypi: do](https://pypi.org/project/do/)
 <!-- readme-standards:end project-links -->
 
 ---
