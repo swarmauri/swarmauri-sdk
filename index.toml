@@ -9860,19 +9860,6 @@ maturity = "experimental"
 workspace = false
 
 [[packages]]
-id = "do"
-path = "pkgs/70-experimental/do"
-layer = "70-experimental"
-order_reason = "single-capability package by default"
-order = 0
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "do"
-role = "experimental-atomic"
-maturity = "experimental"
-workspace = false
-
-[[packages]]
 id = "swarmauri-rust-tokenizer"
 path = "pkgs/70-experimental/swarmauri_rust_tokenizer"
 layer = "70-experimental"
@@ -9894,19 +9881,6 @@ order = 0
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "g9"
-role = "experimental-atomic"
-maturity = "experimental"
-workspace = false
-
-[[packages]]
-id = "gk"
-path = "pkgs/70-experimental/gk"
-layer = "70-experimental"
-order_reason = "single-capability package by default"
-order = 0
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "gk"
 role = "experimental-atomic"
 maturity = "experimental"
 workspace = false
@@ -10014,19 +9988,6 @@ family = "parser"
 role = "experimental-atomic"
 maturity = "experimental"
 workspace = true
-
-[[packages]]
-id = "pj"
-path = "pkgs/70-experimental/pj"
-layer = "70-experimental"
-order_reason = "single-capability package by default"
-order = 0
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "pj"
-role = "experimental-atomic"
-maturity = "experimental"
-workspace = false
 
 [[packages]]
 id = "ptree-dag-extension-example"
@@ -10157,71 +10118,6 @@ family = "tigr"
 role = "experimental-atomic"
 maturity = "experimental"
 workspace = true
-
-[[packages]]
-id = "uu"
-path = "pkgs/70-experimental/uu"
-layer = "70-experimental"
-order_reason = "single-capability package by default"
-order = 0
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "uu"
-role = "experimental-atomic"
-maturity = "experimental"
-workspace = false
-
-[[packages]]
-id = "vb"
-path = "pkgs/70-experimental/vb"
-layer = "70-experimental"
-order_reason = "single-capability package by default"
-order = 0
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "vb"
-role = "experimental-atomic"
-maturity = "experimental"
-workspace = false
-
-[[packages]]
-id = "xj"
-path = "pkgs/70-experimental/xj"
-layer = "70-experimental"
-order_reason = "single-capability package by default"
-order = 0
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "xj"
-role = "experimental-atomic"
-maturity = "experimental"
-workspace = false
-
-[[packages]]
-id = "xk"
-path = "pkgs/70-experimental/xk"
-layer = "70-experimental"
-order_reason = "single-capability package by default"
-order = 0
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "xk"
-role = "experimental-atomic"
-maturity = "experimental"
-workspace = false
-
-[[packages]]
-id = "xz"
-path = "pkgs/70-experimental/xz"
-layer = "70-experimental"
-order_reason = "single-capability package by default"
-order = 0
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "xz"
-role = "experimental-atomic"
-maturity = "experimental"
-workspace = false
 
 [[packages]]
 id = "ye"
@@ -10470,6 +10366,110 @@ family = "tests"
 role = "pytest-plugin"
 maturity = "experimental"
 workspace = true
+
+[[packages]]
+id = "do"
+path = "pkgs/990_deprecated_unpublished/do"
+layer = "990_deprecated_unpublished"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "do"
+role = "compat"
+maturity = "deprecated"
+workspace = false
+
+[[packages]]
+id = "gk"
+path = "pkgs/990_deprecated_unpublished/gk"
+layer = "990_deprecated_unpublished"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "gk"
+role = "compat"
+maturity = "deprecated"
+workspace = false
+
+[[packages]]
+id = "pj"
+path = "pkgs/990_deprecated_unpublished/pj"
+layer = "990_deprecated_unpublished"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "pj"
+role = "compat"
+maturity = "deprecated"
+workspace = false
+
+[[packages]]
+id = "uu"
+path = "pkgs/990_deprecated_unpublished/uu"
+layer = "990_deprecated_unpublished"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "uu"
+role = "compat"
+maturity = "deprecated"
+workspace = false
+
+[[packages]]
+id = "vb"
+path = "pkgs/990_deprecated_unpublished/vb"
+layer = "990_deprecated_unpublished"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "vb"
+role = "compat"
+maturity = "deprecated"
+workspace = false
+
+[[packages]]
+id = "xj"
+path = "pkgs/990_deprecated_unpublished/xj"
+layer = "990_deprecated_unpublished"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "xj"
+role = "compat"
+maturity = "deprecated"
+workspace = false
+
+[[packages]]
+id = "xk"
+path = "pkgs/990_deprecated_unpublished/xk"
+layer = "990_deprecated_unpublished"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "xk"
+role = "compat"
+maturity = "deprecated"
+workspace = false
+
+[[packages]]
+id = "xz"
+path = "pkgs/990_deprecated_unpublished/xz"
+layer = "990_deprecated_unpublished"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "xz"
+role = "compat"
+maturity = "deprecated"
+workspace = false
 
 [[packages]]
 id = "swarmauri-documentstore-redis"
