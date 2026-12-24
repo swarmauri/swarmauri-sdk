@@ -1,14 +1,14 @@
 [project]
-name = "do"
+name = "pj"
 version = "0.0.1.dev1"
-description = "Experimental Swarmauri placeholder package; no functional API is provided yet."
+description = "Archived Swarmauri placeholder retired before publication."
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
 license = "Apache-2.0"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
-keywords = ["do", "swarmauri", "experimental", "placeholder"]
+keywords = ["pj", "swarmauri", "experimental", "placeholder"]
 classifiers = [
-    "Development Status :: 1 - Planning",
+    "Development Status :: 7 - Inactive",
     "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.11",
@@ -19,7 +19,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/70-experimental/do"
+Homepage = "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/990_deprecated_unpublished/pj"
 Repository = "https://github.com/swarmauri/swarmauri-sdk"
 
 [build-system]
@@ -39,14 +39,14 @@ brand = "swarmauri"
 brand_catalog = "../../../tools/readme/brands.toml"
 repository = "https://github.com/swarmauri/swarmauri-sdk"
 ref = "master"
-package_path = "pkgs/70-experimental/do"
-layer = "experimental"
-lifecycle = "active"
+package_path = "pkgs/990_deprecated_unpublished/pj"
+layer = "deprecated"
+lifecycle = "deprecated"
 license_file = "LICENSE"
 notice_file = "NOTICE"
 
 [tool.readme_standards.distributions.pypi]
-name = "do"
+name = "pj"
 published = false
 
 [tool.readme_standards.examples.quick_start]
@@ -67,11 +67,11 @@ url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-stand
 
 [tool.readme_standards.statuses.tests]
 label = "package tests"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/do/tests/unit/test_package.py"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/pj/tests/unit/test_package.py"
 
 [tool.readme_standards.statuses.certification]
 label = "not certified"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/do/README.md#certification-status"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/pj/README.md#certification-status"
 
 [tool.readme_standards.statuses.governance]
 label = "repository policy"
