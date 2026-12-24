@@ -10029,19 +10029,6 @@ maturity = "experimental"
 workspace = false
 
 [[packages]]
-id = "ptree-dag-extension-example"
-path = "pkgs/70-experimental/ptree_dag_extension_example"
-layer = "70-experimental"
-order_reason = "single-capability package by default"
-order = 0
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "ptree"
-role = "experimental-atomic"
-maturity = "experimental"
-workspace = true
-
-[[packages]]
 id = "queryengine"
 path = "pkgs/70-experimental/RapidSimilarity/QueryEngine"
 layer = "70-experimental"
@@ -10480,6 +10467,19 @@ order = 0
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "documentstore"
+role = "compat"
+maturity = "deprecated"
+workspace = false
+
+[[packages]]
+id = "ptree-dag-extension-example"
+path = "pkgs/990_deprecated_unpublished/ptree_dag_extension_example"
+layer = "990_deprecated_unpublished"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "ptree"
 role = "compat"
 maturity = "deprecated"
 workspace = false
