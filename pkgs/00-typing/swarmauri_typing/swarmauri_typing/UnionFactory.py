@@ -55,6 +55,7 @@ class UnionFactory:
         self.name = name or self.__class__.__name__
         self._union_types_getter = bound
         self._annotation_extenders = annotation_extenders or []
+        self._last_metadata: Optional[UnionFactoryMetadata] = None
 
     def _add_metadata(self, annotated_type: Any, new_metadata: Any) -> Any:
         """
@@ -93,17 +94,26 @@ class UnionFactory:
 
         union_members = self._union_types_getter(model_name)
 
+        # Reuse only the label so typing.Annotated can reuse equal types.
+        # Always query current members, including after registry rollback.
+        metadata = self._last_metadata
+        if (
+            metadata is None
+            or metadata.data != model_name
+            or metadata.name != self.name
+        ):
+            metadata = UnionFactoryMetadata(data=model_name, name=self.name)
+            self._last_metadata = metadata
+
         # If no types are returned, fall back to Annotated[Any,
         # UnionFactoryMetadata]
         if not union_members:
-            final_annotated = Annotated[
-                Any, UnionFactoryMetadata(data=model_name, name=self.name)
-            ]
+            final_annotated = Annotated[Any, metadata]
         else:
             union_type = Union[tuple(union_members)]
             final_annotated = Annotated[
                 union_type,
-                UnionFactoryMetadata(data=model_name, name=self.name),
+                metadata,
             ]
 
             # Add any additional metadata

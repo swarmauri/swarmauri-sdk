@@ -224,6 +224,12 @@ class DynamicBase(BaseModel):
                 continue
             annotations = getattr(base, "__annotations__", {})
             for field_name, field_annotation in annotations.items():
+                if isinstance(field_annotation, str):
+                    # Pydantic resolves postponed annotations and lifts
+                    # Annotated metadata onto the field during construction.
+                    field = model_class.model_fields.get(field_name)
+                    if field is not None:
+                        field_annotation = field.rebuild_annotation()
                 if cls._field_contains_subclass_union(field_annotation):
                     union_fields[field_name] = (
                         cls._update_annotation_recursively(field_annotation)
