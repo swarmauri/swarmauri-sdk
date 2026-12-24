@@ -1,26 +1,26 @@
+> **Retired before publication.** The PyPI name `gk` is already claimed by another project. Keep this source for reference only. Do not publish it.
+
 # gk
 
 <!-- readme-standards:begin branding -->
 <p align="center"><a href="https://github.com/swarmauri/swarmauri-sdk"><img src="https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri.brand.theme.svg" alt="Swarmauri SDK" width="300"></a></p>
 <p align="center"><strong>gk</strong></p>
-<p align="center">Experimental Swarmauri placeholder package; no functional API is provided yet.</p>
+<p align="center">Archived Swarmauri placeholder retired before publication.</p>
 <p align="center">
-<a href="https://pypi.org/project/gk/"><img alt="pypi: gk unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=gk%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/gk/pyproject.toml"><img alt="Source version: 0.0.1.dev1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.0.1.dev1&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/gk/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/gk/pyproject.toml"><img alt="Layer: experimental" src="https://img.shields.io/static/v1?label=Layer&amp;message=experimental&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/gk/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/gk/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/gk/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/gk/pyproject.toml"><img alt="Source version: 0.0.1.dev1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.0.1.dev1&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/gk/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/gk/pyproject.toml"><img alt="Layer: deprecated" src="https://img.shields.io/static/v1?label=Layer&amp;message=deprecated&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/gk/README.md#lifecycle-and-migration"><img alt="Lifecycle: deprecated" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=deprecated&amp;labelColor=292421&amp;color=24654A"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/gk/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/gk/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=292421&amp;color=994525"></a>
 </p>
 <p align="center">
-<a href="https://pypi.org/project/gk/"><img alt="pypi downloads: gk: unpublished" src="https://img.shields.io/static/v1?label=pypi%20downloads&amp;message=gk%3A%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/gk/README.md"><img alt="README hits: gk" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/pkgs/70-experimental/gk/README.md.svg?label=README%20hits&amp;labelColor=292421&amp;color=08704E"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/gk/README.md"><img alt="README hits: gk" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/pkgs/990_deprecated_unpublished/gk/README.md.svg?label=README%20hits&amp;labelColor=292421&amp;color=08704E"></a>
 </p>
 <p align="center">
 <a href="https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"><img alt="README standards: CI gate" src="https://img.shields.io/static/v1?label=README%20standards&amp;message=CI%20gate&amp;labelColor=292421&amp;color=67437E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/gk/tests/unit/test_package.py"><img alt="Tests: package tests" src="https://img.shields.io/static/v1?label=Tests&amp;message=package%20tests&amp;labelColor=292421&amp;color=67437E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/gk/README.md#certification-status"><img alt="Certification: not certified" src="https://img.shields.io/static/v1?label=Certification&amp;message=not%20certified&amp;labelColor=292421&amp;color=805500"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/gk/tests/unit/test_package.py"><img alt="Tests: package tests" src="https://img.shields.io/static/v1?label=Tests&amp;message=package%20tests&amp;labelColor=292421&amp;color=67437E"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/gk/README.md#certification-status"><img alt="Certification: not certified" src="https://img.shields.io/static/v1?label=Certification&amp;message=not%20certified&amp;labelColor=292421&amp;color=805500"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLICY.md"><img alt="Governance: repository policy" src="https://img.shields.io/static/v1?label=Governance&amp;message=repository%20policy&amp;labelColor=292421&amp;color=67437E"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"><img alt="Evidence: source and CI" src="https://img.shields.io/static/v1?label=Evidence&amp;message=source%20and%20CI&amp;labelColor=292421&amp;color=67437E"></a>
 </p>
@@ -37,7 +37,7 @@ An experimental Swarmauri placeholder distribution with version metadata.
 
 ### Why This Package
 
-The distribution reserves a package boundary for future development.
+This archive preserves the original placeholder for reference.
 
 ### When to Use
 
@@ -98,7 +98,7 @@ poetry add /path/to/gk
 #### Example
 
 <!-- readme-standards:begin example.quick-start -->
-Source: [docs/readme/version.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/gk/docs/readme/version.py).
+Source: [docs/readme/version.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/gk/docs/readme/version.py).
 
 ```python
 from importlib.metadata import version
@@ -118,7 +118,7 @@ The installed distribution version appears on standard output.
 ### Common Workflows
 
 <!-- readme-standards:begin example.usage -->
-Source: [docs/readme/version.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/gk/docs/readme/version.py).
+Source: [docs/readme/version.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/gk/docs/readme/version.py).
 
 ```python
 from importlib.metadata import version
@@ -211,7 +211,7 @@ Use the declared package tests and README CI results as packaging evidence.
 
 ### Why
 
-The placeholder supports installation and metadata checks while its functional scope is being defined.
+The archived source supports local metadata checks only.
 
 ### How
 
@@ -219,7 +219,7 @@ Install the selected distribution version, then run the quick-start metadata que
 
 ### When
 
-Use it during package development. Choose an implemented SDK package for runtime features.
+Choose an implemented SDK package for runtime features.
 
 ---
 
@@ -236,9 +236,8 @@ The SDK workspace lists implemented components separately from its experimental 
 ### Project Links
 
 <!-- readme-standards:begin project-links -->
-- [Homepage](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/70-experimental/gk)
+- [Homepage](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/990_deprecated_unpublished/gk)
 - [Repository](https://github.com/swarmauri/swarmauri-sdk)
-- [pypi: gk](https://pypi.org/project/gk/)
 <!-- readme-standards:end project-links -->
 
 ---
@@ -271,7 +270,7 @@ See the [repository README policy](../../../tools/readme/POLICY.md) for document
 
 ### Lifecycle and Migration
 
-This release is in planning. Future versions may introduce a public API.
+This placeholder was retired before publication. There is no release to migrate.
 
 ---
 
@@ -280,11 +279,11 @@ This release is in planning. Future versions may introduce a public API.
 ### License
 
 <!-- readme-standards:begin license -->
-Licensed under `Apache-2.0`. See [LICENSE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/gk/LICENSE).
+Licensed under `Apache-2.0`. See [LICENSE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/gk/LICENSE).
 <!-- readme-standards:end license -->
 
 ### Notices
 
 <!-- readme-standards:begin notices -->
-See [NOTICE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/gk/NOTICE) for attribution.
+See [NOTICE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/gk/NOTICE) for attribution.
 <!-- readme-standards:end notices -->
