@@ -99,7 +99,8 @@ from swarmauri_tool_runpackagechecks import RunPackageChecks
 
 def checks_tool(backend):
     return RunPackageChecks(
-        backend=backend, members={"swarmauri_core": "pkgs/10-interfaces/swarmauri_core"}
+        backend=backend,
+        members={"swarmauri_core": "pkgs/10-interfaces/swarmauri_core"},
     )
 ```
 <!-- readme-standards:end example.quick-start -->
@@ -123,7 +124,8 @@ from swarmauri_tool_runpackagechecks import RunPackageChecks
 
 def checks_tool(backend):
     return RunPackageChecks(
-        backend=backend, members={"swarmauri_core": "pkgs/10-interfaces/swarmauri_core"}
+        backend=backend,
+        members={"swarmauri_core": "pkgs/10-interfaces/swarmauri_core"},
     )
 ```
 <!-- readme-standards:end example.usage -->
