@@ -13,7 +13,61 @@ from swarmauri_core.crypto.types import (
     PermissionDenied,
     UnsupportedAlgorithm,
 )
-from swarmauri_crypto_openssl.native import generate, signature
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import mldsa
+from swarmauri_crypto_openssl import native
+
+
+_KEY_TYPES = {
+    "ML-DSA-44": (mldsa.MLDSA44PrivateKey, mldsa.MLDSA44PublicKey),
+    "ML-DSA-65": (mldsa.MLDSA65PrivateKey, mldsa.MLDSA65PublicKey),
+    "ML-DSA-87": (mldsa.MLDSA87PrivateKey, mldsa.MLDSA87PublicKey),
+}
+
+
+def _generate(algorithm):
+    if native.library().OpenSSL_version_num() >= 0x30500000:
+        return native.generate(algorithm)
+    # Older system libcrypto lacks ML-DSA. Use cryptography's ML-DSA
+    # implementation, as for composite signatures, without changing algorithms.
+    key = _KEY_TYPES[algorithm][0].generate()
+    return (
+        key.public_key().public_bytes(
+            serialization.Encoding.DER,
+            serialization.PublicFormat.SubjectPublicKeyInfo,
+        ),
+        key.private_bytes(
+            serialization.Encoding.DER,
+            serialization.PrivateFormat.PKCS8,
+            serialization.NoEncryption(),
+        ),
+    )
+
+
+def _signature(algorithm, der, payload, sig=None):
+    if native.library().OpenSSL_version_num() >= 0x30500000:
+        return native.signature(algorithm, der, payload, sig)
+    if not isinstance(der, bytes) or not 0 < len(der) <= 65536:
+        raise ValueError("invalid DER")
+    if not isinstance(payload, bytes) or (
+        sig is not None and not isinstance(sig, bytes)
+    ):
+        raise ValueError("bytes required")
+    private, public = _KEY_TYPES[algorithm]
+    if sig is None:
+        key = serialization.load_der_private_key(der, password=None)
+        if not isinstance(key, private):
+            raise ValueError("wrong ML-DSA private key type")
+        return key.sign(payload)
+    try:
+        key = serialization.load_der_public_key(der)
+        if not isinstance(key, public):
+            return False
+        key.verify(sig, payload)
+    except InvalidSignature:
+        return False
+    return True
 
 
 @ComponentBase.register_type(SigningBase, "MlDsaSigner")
@@ -38,7 +92,7 @@ class MlDsaSigner(SigningBase):
         public, private = (
             composite.generate()
             if self.algorithm in composite.ALIASES
-            else generate(self.algorithm)
+            else _generate(self.algorithm)
         )
         return KeyRef(
             kid,
@@ -58,7 +112,7 @@ class MlDsaSigner(SigningBase):
         result = (
             composite.sign(key.material, payload)
             if self.algorithm in composite.ALIASES
-            else signature(self.algorithm, key.material, payload)
+            else _signature(self.algorithm, key.material, payload)
         )
         return (
             Signature(
@@ -99,7 +153,7 @@ class MlDsaSigner(SigningBase):
                     if isinstance(record.artifact, bytes) and (
                         composite.verify(der, payload, record.artifact)
                         if self.algorithm in composite.ALIASES
-                        else signature(
+                        else _signature(
                             self.algorithm, der, payload, record.artifact
                         )
                     ):

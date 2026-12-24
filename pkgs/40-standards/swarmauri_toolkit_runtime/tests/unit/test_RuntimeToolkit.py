@@ -9,7 +9,7 @@ from swarmauri_toolkit_runtime.ReplaceRuntimeTool import ReplaceRuntimeTool
 from swarmauri_toolkit_runtime.UnregisterRuntimeTool import (
     UnregisterRuntimeTool,
 )
-from swarmauri_toolkit_runtime._dynamic_runtime_tool import DynamicRuntimeTool
+from swarmauri_standard.tools._dynamic_runtime_tool import SAFE_BUILTINS
 from swarmauri_toolkit_runtime._tool_factory import build_tool_from_spec
 
 
@@ -241,7 +241,7 @@ def test_runtime_returns_safe_error_for_base_exception(
         raise SystemExit("blocked exit")
 
     monkeypatch.setitem(
-        DynamicRuntimeTool.__call__.__globals__["SAFE_BUILTINS"],
+        SAFE_BUILTINS,
         "crash",
         crash,
     )

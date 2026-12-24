@@ -148,7 +148,7 @@ asyncio.run(main())
 ```
 <!-- readme-standards:end example.usage -->
 
-Requires OpenSSL 3.5 with ML-DSA enabled. Use trusted DER public keys for verification. Keep generated private DER in protected storage.
+Requires OpenSSL 3.5 or later with ML-DSA enabled, either through system libcrypto or through cryptography when system OpenSSL 3 predates 3.5. Use trusted DER public keys for verification. Keep generated private DER in protected storage.
 
 ### Configuration
 

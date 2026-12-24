@@ -39,6 +39,24 @@ def test_documented_tls_exchange_verifies_a_real_peer(tmp_path, monkeypatch):
         .add_extension(
             x509.BasicConstraints(ca=True, path_length=0), critical=True
         )
+        .add_extension(
+            x509.SubjectKeyIdentifier.from_public_key(ca_key.public_key()),
+            critical=False,
+        )
+        .add_extension(
+            x509.KeyUsage(
+                digital_signature=False,
+                content_commitment=False,
+                key_encipherment=False,
+                data_encipherment=False,
+                key_agreement=False,
+                key_cert_sign=True,
+                crl_sign=True,
+                encipher_only=False,
+                decipher_only=False,
+            ),
+            critical=True,
+        )
         .sign(ca_key, hashes.SHA256())
     )
     server_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
@@ -54,6 +72,12 @@ def test_documented_tls_exchange_verifies_a_real_peer(tmp_path, monkeypatch):
         .not_valid_after(now + timedelta(days=1))
         .add_extension(
             x509.BasicConstraints(ca=False, path_length=None), critical=True
+        )
+        .add_extension(
+            x509.AuthorityKeyIdentifier.from_issuer_public_key(
+                ca_key.public_key()
+            ),
+            critical=False,
         )
         .add_extension(
             x509.SubjectAlternativeName(
