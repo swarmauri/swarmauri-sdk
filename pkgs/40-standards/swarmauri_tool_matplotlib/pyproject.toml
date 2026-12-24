@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_tool_matplotlib"
-version = "0.11.0"
+version = "0.11.1"
 description = "Matplotlib tool for Swarmauri."
 license = "Apache-2.0"
 readme = "README.md"
@@ -21,8 +21,8 @@ dependencies = [
     "matplotlib>=3.9.2",
     "pandas>=2.2",
     "swarmauri_core",
-    "swarmauri_base",
-    "swarmauri_standard",
+    "swarmauri_base>=0.11.8,<0.12",
+    "swarmauri_standard>=0.11.2,<0.12",
 ]
 keywords = [
     'swarmauri',

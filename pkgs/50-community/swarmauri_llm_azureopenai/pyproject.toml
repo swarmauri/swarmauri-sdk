@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_llm_azureopenai"
-version = "0.11.0"
+version = "0.11.1"
 description = "Provider-native Swarmauri chat and tool-calling adapters for Azure OpenAI."
 license = "Apache-2.0"
 readme = "README.md"
@@ -18,9 +18,9 @@ classifiers = [
 dependencies = [
     "swarmauri_schemaconverter_openai>=0.1.0,<0.2",
 
-  "swarmauri_base<0.12,>=0.11.0",
+  "swarmauri_base>=0.11.8,<0.12",
   "swarmauri_core<0.12,>=0.11.0",
-  "swarmauri_standard<0.12,>=0.11.0",
+  "swarmauri_standard>=0.11.2,<0.12",
   "swarmauri_transport_httpx>=0.1.0",
   "swarmauri_transport_retry>=0.1.0",
 ]

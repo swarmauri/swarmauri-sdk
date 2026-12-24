@@ -21,7 +21,7 @@ authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
     "httpx>=0.27,<0.29",
     "pydantic>=2.9.2",
-    "swarmauri_base",
+    "swarmauri_base>=0.11.8,<0.12",
     "swarmauri_retry_http",
 ]
 keywords = ["swarmauri", "stt", "whisperlargestt", "whisperlarge", "python sdk", "ai components"]
