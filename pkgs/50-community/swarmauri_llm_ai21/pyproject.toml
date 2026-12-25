@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_llm_ai21"
-version = "0.11.0"
+version = "0.11.1"
 description = "Provider-specific Swarmauri import package for AI21 Studio Jamba chat completions with sync, async, streaming, batch, and usage workflows."
 license = "Apache-2.0"
 readme = "README.md"
@@ -31,8 +31,8 @@ dependencies = [
     "swarmauri_retry_http",
 
     "swarmauri_core",
-    "swarmauri_base",
-    "swarmauri_standard",
+    "swarmauri_base>=0.11.8,<0.12",
+    "swarmauri_standard>=0.11.2,<0.12",
 ]
 keywords = [
     "swarmauri",

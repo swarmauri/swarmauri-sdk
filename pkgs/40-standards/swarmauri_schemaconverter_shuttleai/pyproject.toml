@@ -19,7 +19,7 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
-    "swarmauri_base",
+    "swarmauri_base>=0.11.8,<0.12",
 ]
 keywords = ["swarmauri", "schema_converters", "shuttleaischemaconverter", "shuttleai", "python sdk", "ai components"]
 license-files = ["LICENSE", "NOTICE"]
