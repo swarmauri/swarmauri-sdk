@@ -1,3 +1,4 @@
+import tomllib
 import pytest
 from pathlib import Path
 from importlib.metadata import distribution
@@ -8,7 +9,9 @@ from swarmauri_model_qwencoder import QwenCoderModel
 @pytest.mark.unit
 def test_registration():
     dist = distribution("swarmauri_model_qwencoder")
-    assert dist.version == "0.1.0"
+    manifest = Path(__file__).resolve().parents[2] / "pyproject.toml"
+    with manifest.open("rb") as stream:
+        assert dist.version == tomllib.load(stream)["project"]["version"]
     (entry,) = dist.entry_points.select(
         group="swarmauri.models", name="QwenCoderModel"
     )
