@@ -55,9 +55,7 @@ class Node:
             ValueError if neither or both of agent/tool are provided.
         """
         if (agent is None) == (tool is None):
-            raise ValueError(
-                f"Node '{name}' requires exactly one of agent or tool"
-            )
+            raise ValueError(f"Node '{name}' requires exactly one of agent or tool")
 
         self.name = name
         self.agent = agent
@@ -90,17 +88,13 @@ class Node:
             if isinstance(input_data, (dict, list)):
                 try:
                     input_data = json.dumps(input_data)
-                    res = self.agent.exec(input_data)
-                    print(res)
-                    return res
-                except Exception:
-                    res = self.agent.exec(input_data)
-                    print(res)
-                    return res
-            else:
-                res = self.agent.exec(input_data)
-                print(res)
-                return res
+                except (TypeError, ValueError, OverflowError, RecursionError):
+                    # Some agents accept Python objects directly. Only
+                    # conversion can fall back: exec may have side effects.
+                    pass
+            res = self.agent.exec(input_data)
+            print(res)
+            return res
         if self.tool:
             res = self.tool.call(input_data)
             print(res)
