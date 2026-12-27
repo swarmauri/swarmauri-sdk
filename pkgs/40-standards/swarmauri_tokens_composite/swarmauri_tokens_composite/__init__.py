@@ -44,6 +44,22 @@ def _peek_jwt_parts(token: str) -> Tuple[Optional[dict], Optional[dict]]:
         return None, None
 
 
+def _is_public_discovery_jwk(jwk: Mapping[str, Any]) -> bool:
+    """Return whether a JWK is safe to expose through public discovery."""
+
+    if not isinstance(jwk, Mapping) or jwk.get("kty") not in (
+        "RSA",
+        "EC",
+        "OKP",
+        "AKP",
+    ):
+        return False
+    return not any(
+        name in jwk
+        for name in ("k", "d", "p", "q", "dp", "dq", "qi", "oth", "priv")
+    )
+
+
 class CompositeTokenService(TokenServiceBase):
     """
     Route token mint/verify to one of several ITokenService implementations.
@@ -294,6 +310,8 @@ class CompositeTokenService(TokenServiceBase):
 
     # ---------- jwks ----------
     async def jwks(self) -> dict:
+        """Merge child JWKS documents without publishing symmetric keys."""
+
         merged: Dict[str, Any] = {"keys": []}
         seen_kids: set[str] = set()
         for svc in self._services:
@@ -302,6 +320,8 @@ class CompositeTokenService(TokenServiceBase):
             except Exception:
                 continue
             for jwk in ks.get("keys", []):
+                if not _is_public_discovery_jwk(jwk):
+                    continue
                 kid = str(jwk.get("kid", ""))
                 if not kid or kid in seen_kids:
                     continue

@@ -58,8 +58,31 @@ class DummyKeyProvider(IKeyProvider):
         k = base64.urlsafe_b64encode(self.secret).rstrip(b"=").decode()
         return {
             "keys": [
-                {"kty": "oct", "kid": f"{self.kid}.{self.version}", "k": k}
-            ]
+                {
+                    "kty": "oct",
+                    "kid": f"{self.kid}.{self.version}",
+                    "k": k,
+                },
+                {"kty": "OCT", "kid": "uppercase", "k": k},
+                {"kty": "OKP", "kid": "private", "d": "private"},
+                {"kty": "RSA", "kid": "prime", "p": "private"},
+                {"kid": "missing-type"},
+                None,
+                {
+                    "kty": "RSA",
+                    "kid": "mislabelled",
+                    "n": "public-modulus",
+                    "e": "AQAB",
+                    "k": k,
+                },
+                {
+                    "kty": "RSA",
+                    "kid": "asymmetric.1",
+                    "n": "public-modulus",
+                    "e": "AQAB",
+                },
+            ],
+            "issuer": "https://issuer.example",
         }
 
     async def list_versions(self, kid: str):  # pragma: no cover - unused
@@ -81,7 +104,17 @@ class DummyKeyProvider(IKeyProvider):
 
 @pytest.mark.unit
 @pytest.mark.asyncio
-async def test_rfc7517_jwks_structure() -> None:
+async def test_rfc7517_jwks_excludes_symmetric_key_material() -> None:
     svc = JWTTokenService(DummyKeyProvider())
     jwks = await svc.jwks()
-    assert "keys" in jwks and isinstance(jwks["keys"], list)
+    assert jwks == {
+        "keys": [
+            {
+                "kty": "RSA",
+                "kid": "asymmetric.1",
+                "n": "public-modulus",
+                "e": "AQAB",
+            }
+        ],
+        "issuer": "https://issuer.example",
+    }
