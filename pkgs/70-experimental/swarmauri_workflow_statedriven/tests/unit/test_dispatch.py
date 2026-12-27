@@ -32,7 +32,8 @@ def test_unserializable_payload_is_passed_through_once() -> None:
 
 def test_batch_stops_at_the_failed_item_without_replaying_it() -> None:
     agent = Mock(spec=["exec"])
-    agent.exec.side_effect = ["ok", ValueError("rejected"), "duplicate", "later"]
+    failure = ValueError("rejected")
+    agent.exec.side_effect = ["ok", failure, "duplicate", "later"]
     with pytest.raises(ValueError, match="rejected"):
         Node("submit", agent=agent).batch([{"n": 1}, {"n": 2}, {"n": 3}])
     assert [call.args[0] for call in agent.exec.call_args_list] == [

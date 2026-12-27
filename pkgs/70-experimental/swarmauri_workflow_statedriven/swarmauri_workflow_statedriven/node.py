@@ -55,7 +55,8 @@ class Node:
             ValueError if neither or both of agent/tool are provided.
         """
         if (agent is None) == (tool is None):
-            raise ValueError(f"Node '{name}' requires exactly one of agent or tool")
+            message = f"Node '{name}' requires exactly one of agent or tool"
+            raise ValueError(message)
 
         self.name = name
         self.agent = agent
