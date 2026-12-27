@@ -2,9 +2,11 @@
 
 Do not use `scripts/tests/` for new tests or validation scripts.
 
-Write tests as pytest test modules. Place them in one of these locations:
+Write new tests as pytest modules. Either of these approaches is valid.
 
-- For package-specific behavior, use the owning package’s `tests/` directory.
-- For checks shared across packages, use the `src/` tree of a standalone pytest plugin.
+- Add a test to the owning package’s `tests/` directory.
+- Create or extend a standalone pytest plugin and place the test in its `src/` tree.
+
+A plugin is useful when several packages share the same checks.
 
 Do not create ad hoc scripts to run test assertions.
