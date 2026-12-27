@@ -71,7 +71,7 @@ CredentialProviderBase, CredentialBrokerBase, AuthenticatorBase and VaultBase st
 
 ### Prerequisites
 
-Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/pyproject.toml) declares runtime dependencies including `pyyaml`, `httpx`, `numpy`, `pydantic`, `starlette`, `swarmauri-core`, `swarmauri-typing`, `toml`, `tomli`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/pyproject.toml) declares runtime dependencies including `pyyaml`, `httpx`, `numpy`, `pydantic`, `swarmauri-core`, `swarmauri-typing`, `toml`, `tomli`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -294,7 +294,7 @@ This package declares no command-line, GUI, or plugin entry points in its manife
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_base` are `pyyaml`, `httpx`, `numpy`, `pydantic`, `starlette`, `swarmauri-core`, `swarmauri-typing`, `toml`, `tomli`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/swarmauri_base/__init__.py).
+The direct installation dependencies of `swarmauri_base` are `pyyaml`, `httpx`, `numpy`, `pydantic`, `swarmauri-core`, `swarmauri-typing`, `toml`, `tomli`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/swarmauri_base/__init__.py).
 
 ### Protocol Consumers
 
