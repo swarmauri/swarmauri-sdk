@@ -1,5 +1,7 @@
 import fnmatch
 import json
+import os
+import stat
 from pathlib import Path
 from typing import Dict, Iterable, List, Literal, Optional, Tuple, Union
 
@@ -102,7 +104,7 @@ class FsVectorStore(VectorStoreRetrieveMixin, VectorStoreBase):
             self._iter_indexable_files(root, skip_counts)
         ):
             relative_path = path.relative_to(root).as_posix()
-            text = self._read_text(path, skip_counts)
+            text = self._read_text(root, path, skip_counts)
             if text is None:
                 continue
 
@@ -253,12 +255,15 @@ class FsVectorStore(VectorStoreRetrieveMixin, VectorStoreBase):
             raise ValueError("chunk_overlap must be zero or greater")
         if self.chunk_overlap >= self.chunk_size:
             raise ValueError("chunk_overlap must be smaller than chunk_size")
-        return root
+        return root.resolve(strict=True)
 
     def _iter_indexable_files(
         self, root: Path, skip_counts: Dict[str, int]
     ) -> Iterable[Path]:
         for path in sorted(root.rglob("*")):
+            if path.is_symlink():
+                skip_counts["unreadable"] += 1
+                continue
             if not path.is_file():
                 continue
             relative_path = path.relative_to(root).as_posix()
@@ -275,16 +280,57 @@ class FsVectorStore(VectorStoreRetrieveMixin, VectorStoreBase):
             yield path
 
     def _read_text(
-        self, path: Path, skip_counts: Dict[str, int]
+        self, root: Path, path: Path, skip_counts: Dict[str, int]
     ) -> Optional[str]:
+        descriptor = -1
         try:
-            size = path.stat().st_size
-            if size > self.max_file_size:
+            path_stat = path.lstat()
+            resolved_path = path.resolve(strict=True)
+            if (
+                stat.S_ISLNK(path_stat.st_mode)
+                or not stat.S_ISREG(path_stat.st_mode)
+                or not resolved_path.is_relative_to(root)
+            ):
+                skip_counts["unreadable"] += 1
+                return None
+
+            flags = (
+                os.O_RDONLY
+                | getattr(os, "O_BINARY", 0)
+                | getattr(os, "O_NONBLOCK", 0)
+                | getattr(os, "O_CLOEXEC", 0)
+            )
+            if hasattr(os, "O_NOFOLLOW"):
+                flags |= os.O_NOFOLLOW
+            descriptor = os.open(path, flags)
+            opened_stat = os.fstat(descriptor)
+            current_stat = path.lstat()
+            current_path = path.resolve(strict=True)
+            if (
+                not stat.S_ISREG(opened_stat.st_mode)
+                or stat.S_ISLNK(current_stat.st_mode)
+                or not os.path.samestat(opened_stat, current_stat)
+                or not current_path.is_relative_to(root)
+            ):
+                skip_counts["unreadable"] += 1
+                return None
+
+            if opened_stat.st_size > self.max_file_size:
                 skip_counts["oversized"] += 1
                 return None
-            data = path.read_bytes()
+
+            with os.fdopen(descriptor, "rb") as file:
+                descriptor = -1
+                data = file.read(self.max_file_size + 1)
         except OSError:
             skip_counts["unreadable"] += 1
+            return None
+        finally:
+            if descriptor >= 0:
+                os.close(descriptor)
+
+        if len(data) > self.max_file_size:
+            skip_counts["oversized"] += 1
             return None
 
         if b"\x00" in data:

@@ -76,13 +76,7 @@ class FileStorageAdapter(StorageAdapterBase):
     # upload_dir
     def upload_dir(self, src: str | os.PathLike, *, prefix: str = "") -> None:
         """Recursively upload files from *src* under ``prefix``."""
-        base = Path(src)
-        for path in base.rglob("*"):
-            if path.is_file():
-                rel = path.relative_to(base)
-                key = self.compose_key(prefix, rel.as_posix())
-                with path.open("rb") as fh:
-                    self.upload(key, fh)
+        super().upload_dir(src, prefix=prefix)
 
     # ----------------------------------------------------------------
     # iter_prefix

@@ -114,13 +114,7 @@ class S3StorageAdapter(StorageAdapterBase):
 
     def upload_dir(self, src: str | os.PathLike, *, prefix: str = "") -> None:
         """Recursively upload files from *src* under ``prefix``."""
-        base = Path(src)
-        for path in base.rglob("*"):
-            if path.is_file():
-                rel = path.relative_to(base).as_posix()
-                key = self.compose_key(prefix, rel)
-                with path.open("rb") as handle:
-                    self.upload(key, handle)
+        super().upload_dir(src, prefix=prefix)
 
     def iter_prefix(self, prefix: str):
         """Yield stored keys below ``prefix`` relative to the adapter root."""

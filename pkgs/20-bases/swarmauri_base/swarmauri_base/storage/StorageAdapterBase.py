@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import errno
 import io
 import mmap
 import os
 import re
+import stat
 import tempfile
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -143,10 +145,217 @@ class StorageAdapterBase(IStorageAdapter, ComponentBase):
                 yield mapped
 
     # ------------------------------------------------------------------
-    def upload_dir(self, src: str | os.PathLike, *, prefix: str = "") -> None:
-        raise NotImplementedError(
-            "upload_dir() must be implemented by subclass"
+    @staticmethod
+    def _upload_directory_flags() -> int:
+        """Return flags for secure descriptor-relative directory traversal."""
+        if (
+            os.open not in os.supports_dir_fd
+            or os.scandir not in os.supports_fd
+            or not hasattr(os, "O_DIRECTORY")
+            or not hasattr(os, "O_NOFOLLOW")
+            or not hasattr(os, "O_CLOEXEC")
+        ):
+            raise OSError(
+                errno.ENOTSUP,
+                "This platform lacks secure directory-relative file reads",
+            )
+        return os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
+
+    # ------------------------------------------------------------------
+    @staticmethod
+    def _open_upload_directory(path: Path, flags: int) -> int:
+        """Open an absolute directory path without following any symlink."""
+        descriptor = os.open(path.anchor, flags)
+        try:
+            for part in path.parts[1:]:
+                child = os.open(part, flags, dir_fd=descriptor)
+                os.close(descriptor)
+                descriptor = child
+            return descriptor
+        except BaseException:
+            os.close(descriptor)
+            raise
+
+    # ------------------------------------------------------------------
+    @contextmanager
+    def _open_upload_root(
+        self, src: str | os.PathLike
+    ) -> Iterator[tuple[Path, int]]:
+        """Anchor *src* to a held directory descriptor without symlinks."""
+        source = Path(src).expanduser()
+        if ".." in source.parts:
+            raise ValueError("upload source must not contain parent traversal")
+        if not source.is_absolute():
+            source = Path.cwd() / source
+
+        metadata = source.lstat()
+        if stat.S_ISLNK(metadata.st_mode):
+            raise ValueError("upload source directory must not be a symlink")
+        if not stat.S_ISDIR(metadata.st_mode):
+            raise NotADirectoryError(source)
+
+        resolved = source.resolve(strict=True)
+        if resolved != source:
+            raise ValueError("upload source path must not contain symlinks")
+
+        flags = self._upload_directory_flags()
+        descriptor = self._open_upload_directory(source, flags)
+        try:
+            if not os.path.samestat(metadata, os.fstat(descriptor)):
+                raise PermissionError("upload source changed while opening")
+            yield resolved, descriptor
+        finally:
+            os.close(descriptor)
+
+    # ------------------------------------------------------------------
+    @staticmethod
+    def _validate_upload_entry(
+        root: Path,
+        relative: Path,
+        metadata: os.stat_result,
+    ) -> None:
+        """Confirm an entry still resolves to the held source tree."""
+        resolved = (root / relative).resolve(strict=True)
+        if not resolved.is_relative_to(root):
+            raise ValueError(
+                f"upload source escapes root: {relative.as_posix()}"
+            )
+        if not os.path.samestat(metadata, resolved.stat()):
+            raise PermissionError(
+                "upload source changed during traversal: "
+                f"{relative.as_posix()}"
+            )
+
+    # ------------------------------------------------------------------
+    def _walk_upload_tree(
+        self,
+        root: Path,
+        descriptor: int,
+        relative_dir: Path,
+        prefix: str,
+        *,
+        upload: bool,
+    ) -> None:
+        """Validate or upload a tree through held directory descriptors."""
+        directory_flags = self._upload_directory_flags()
+        file_flags = (
+            os.O_RDONLY
+            | os.O_NOFOLLOW
+            | os.O_CLOEXEC
+            | getattr(os, "O_BINARY", 0)
+            | getattr(os, "O_NONBLOCK", 0)
         )
+
+        with os.scandir(descriptor) as entries:
+            for entry in entries:
+                relative = relative_dir / entry.name
+                metadata = entry.stat(follow_symlinks=False)
+
+                if stat.S_ISLNK(metadata.st_mode):
+                    raise ValueError(
+                        "upload source contains a symlink: "
+                        f"{relative.as_posix()}"
+                    )
+                if not (
+                    stat.S_ISDIR(metadata.st_mode)
+                    or stat.S_ISREG(metadata.st_mode)
+                ):
+                    raise ValueError(
+                        "upload source contains a non-regular entry: "
+                        f"{relative.as_posix()}"
+                    )
+
+                self._validate_upload_entry(root, relative, metadata)
+
+                if stat.S_ISDIR(metadata.st_mode):
+                    child = os.open(
+                        entry.name,
+                        directory_flags,
+                        dir_fd=descriptor,
+                    )
+                    try:
+                        if not os.path.samestat(metadata, os.fstat(child)):
+                            raise PermissionError(
+                                "upload directory changed during traversal: "
+                                f"{relative.as_posix()}"
+                            )
+                        self._walk_upload_tree(
+                            root,
+                            child,
+                            relative,
+                            prefix,
+                            upload=upload,
+                        )
+                    finally:
+                        os.close(child)
+                    continue
+
+                if not upload:
+                    continue
+
+                source = os.open(
+                    entry.name,
+                    file_flags,
+                    dir_fd=descriptor,
+                )
+                try:
+                    opened_metadata = os.fstat(source)
+                    if not stat.S_ISREG(opened_metadata.st_mode):
+                        raise ValueError(
+                            "upload source is not a regular file: "
+                            f"{relative.as_posix()}"
+                        )
+                    if not os.path.samestat(metadata, opened_metadata):
+                        raise PermissionError(
+                            "upload source changed while opening: "
+                            f"{relative.as_posix()}"
+                        )
+
+                    with os.fdopen(source, "rb") as handle:
+                        source = -1
+                        key = self.compose_key(prefix, relative.as_posix())
+                        self.upload(key, handle)
+                finally:
+                    if source >= 0:
+                        os.close(source)
+
+    # ------------------------------------------------------------------
+    def _prepare_upload_dir(self, prefix: str) -> None:
+        """Prepare backend state after the source tree is validated."""
+        del prefix
+
+    # ------------------------------------------------------------------
+    def upload_dir(self, src: str | os.PathLike, *, prefix: str = "") -> None:
+        """Recursively upload regular files without following symlinks."""
+        normalized_prefix = self.normalize_prefix(prefix)
+        if os.name == "nt":
+            from ._windows_upload import iter_files
+
+            root = Path(src).expanduser().absolute()
+            for relative, _ in iter_files(root):
+                self.compose_key(normalized_prefix, relative.as_posix())
+            self._prepare_upload_dir(normalized_prefix)
+            for relative, stream in iter_files(root):
+                key = self.compose_key(normalized_prefix, relative.as_posix())
+                self.upload(key, stream)
+            return
+        with self._open_upload_root(src) as (root, descriptor):
+            self._walk_upload_tree(
+                root,
+                descriptor,
+                Path(),
+                normalized_prefix,
+                upload=False,
+            )
+        with self._open_upload_root(src) as (root, descriptor):
+            self._prepare_upload_dir(normalized_prefix)
+            self._walk_upload_tree(
+                root,
+                descriptor,
+                Path(),
+                normalized_prefix,
+                upload=True,
+            )
 
     # ------------------------------------------------------------------
     def push(self, src: str | os.PathLike, *, prefix: str = "") -> None:

@@ -6,6 +6,7 @@ import hmac
 import ssl
 from dataclasses import dataclass
 from typing import Any, Literal, Mapping
+from urllib.parse import unquote
 
 import httpx
 from pydantic import Field, PrivateAttr
@@ -68,6 +69,12 @@ def http_signature(secret: str | bytes, body: bytes) -> str:
     return base64.b64encode(
         hmac.new(_secret_bytes(secret), body, hashlib.sha256).digest()
     ).decode("ascii")
+
+
+def _origin(url: httpx.URL) -> tuple[str, bytes, int | None]:
+    """Return the normalized network origin for an HTTPX URL."""
+
+    return url.scheme, url.raw_host, url.port
 
 
 @ComponentBase.register_type(TransportBase, "HttpsUnicastTransport")
@@ -243,9 +250,14 @@ class HttpsUnicastTransport(TransportBase):
         body: Bytes = b"",
         **kwargs: Any,
     ) -> tuple[int, Headers, Bytes]:
+        client = self._client
+        self._validate_request_target(path, client)
+        if kwargs.get("follow_redirects", False) is not False:
+            raise ValueError("redirect following is not allowed")
+        kwargs["follow_redirects"] = False
+
         request_headers = await self.prepare_headers(body, headers)
         response_jws_verified = False
-        client = self._client
 
         if client is None:
             async with httpx.AsyncClient(
@@ -285,6 +297,34 @@ class HttpsUnicastTransport(TransportBase):
             cipher_alg=descriptor["alg"],
         )
         return response.status_code, dict(response.headers), response.content
+
+    def _validate_request_target(
+        self, path: str, client: httpx.AsyncClient | None
+    ) -> None:
+        request_url = httpx.URL(path)
+        decoded_url = httpx.URL(unquote(path))
+        if any(
+            url.scheme or url.netloc or url.userinfo
+            for url in (request_url, decoded_url)
+        ):
+            raise ValueError(
+                "path must be relative to the configured base_url"
+            )
+
+        configured_url = httpx.URL(self.base_url)
+        dispatch_base = (
+            client.base_url if client is not None else configured_url
+        )
+        if not self.base_url and client is not None:
+            configured_url = dispatch_base
+
+        for url in (configured_url, dispatch_base):
+            if url.scheme != "https" or not url.host:
+                raise ValueError("base_url must be an absolute HTTPS URL")
+
+        resolved_url = dispatch_base.join(request_url)
+        if _origin(resolved_url) != _origin(configured_url):
+            raise ValueError("request target must match the configured origin")
 
     def _client_kwargs(self, overrides: Mapping[str, Any]) -> dict[str, Any]:
         kwargs: dict[str, Any] = {
