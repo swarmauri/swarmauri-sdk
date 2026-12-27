@@ -29,10 +29,10 @@
       "category": "Developer Tools"
     },
     {
-      "name": "swarmauri-image-provenance",
+      "name": "image-provenance",
       "source": {
         "source": "local",
-        "path": "./plugins/swarmauri-image-provenance"
+        "path": "./pkgs/60-plugins/swarmauri_plugin_image_provenance"
       },
       "policy": {
         "installation": "AVAILABLE",

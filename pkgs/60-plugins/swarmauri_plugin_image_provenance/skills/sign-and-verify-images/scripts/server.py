@@ -10,19 +10,31 @@ from mcp import types
 from mcp.server.lowlevel import Server
 from mcp.server.stdio import stdio_server
 
-# Isolated Python (-I) omits the script directory. Import only trusted siblings.
+# Isolated Python omits the script directory. Import trusted siblings.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import provenance
 
 server = Server("image_provenance")
-formats = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tif", ".tiff", ".avif"}
+formats = {
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp",
+    ".gif",
+    ".bmp",
+    ".tif",
+    ".tiff",
+    ".avif",
+}
 schema = {
     "type": "object",
     "properties": {
         "image": {
             "type": "string",
             "minLength": 1,
-            "description": "Optional filename in the workspace. Omit for the only image.",
+            "description": (
+                "Optional filename in the workspace. Omit for the only image."
+            ),
         }
     },
     "additionalProperties": False,
@@ -35,7 +47,10 @@ async def list_tools():
         types.Tool(
             name=name,
             description=description
-            + " Omit image to select the sole workspace image. No shell or file listing needed.",
+            + (
+                " Omit image to select the sole workspace image. No"
+                " shell or file listing needed."
+            ),
             inputSchema=schema,
             annotations=types.ToolAnnotations(
                 readOnlyHint=read_only,
@@ -48,17 +63,23 @@ async def list_tools():
             (
                 "sign_image",
                 (
-                    "Sign this image with the configured Ed25519 identity on explicit request. "
-                    "Writes a new signed directory. For signing alone, call once and report "
-                    "the signed receipt immediately. Do not call verify_image afterward."
+                    "Sign this image with the configured Ed25519"
+                    " identity on explicit request. "
+                    "Writes a new signed directory. For signing alone,"
+                    " call once and report "
+                    "the signed receipt immediately. Do not call"
+                    " verify_image afterward."
                 ),
                 False,
             ),
             (
                 "verify_image",
                 (
-                    "Only for user-requested verification. Never use as a post-signing self-check. "
-                    "Verify this image and its detached signature against the independently trusted key. Finds the sidecar automatically."
+                    "Only for user-requested verification. Never use as"
+                    " a post-signing self-check. "
+                    "Verify this image and its detached signature"
+                    " against the independently trusted key. Finds the"
+                    " sidecar automatically."
                 ),
                 True,
             ),
@@ -76,7 +97,9 @@ def execute(name, image=None):
     )
     if image is None:
         candidates = [
-            p for p in root.iterdir() if p.suffix.lower() in formats and local_file(p)
+            p
+            for p in root.iterdir()
+            if p.suffix.lower() in formats and local_file(p)
         ]
         if len(candidates) != 1:
             return {"status": "image_required", "count": len(candidates)}
@@ -92,7 +115,11 @@ def execute(name, image=None):
         key = os.getenv("IMAGE_SIGNING_KEY_PATH")
         if not key or not Path(key).is_absolute():
             return {"status": "signing_key_required"}
-        if (root / "signature.json").exists() or output.exists() or output.is_symlink():
+        if (
+            (root / "signature.json").exists()
+            or output.exists()
+            or output.is_symlink()
+        ):
             return {"status": "output_exists"}
         result = provenance.sign(
             SimpleNamespace(image=path, output=output, key=Path(key))
@@ -122,7 +149,9 @@ def execute(name, image=None):
         return {"status": "bundle_required", "count": len(pairs)}
     sidecar, public = pairs[0]
     result = provenance.verify(
-        SimpleNamespace(image=path, sidecar=sidecar, public_key=public, fingerprint=pin)
+        SimpleNamespace(
+            image=path, sidecar=sidecar, public_key=public, fingerprint=pin
+        )
     )
     return {**result, "image": path.name}
 
@@ -132,13 +161,15 @@ async def call_tool(name, arguments):
     try:
         # SDK sync entry points own their event loops.
         return await asyncio.to_thread(execute, name, **arguments)
-    except Exception as exc:  # noqa: BLE001 - redact backend errors at the MCP boundary
+    except Exception as exc:  # noqa: BLE001 - redact backend errors
         return {"status": "error", "reason": type(exc).__name__}
 
 
 async def main():
     async with stdio_server() as (reader, writer):
-        await server.run(reader, writer, server.create_initialization_options())
+        await server.run(
+            reader, writer, server.create_initialization_options()
+        )
 
 
 if __name__ == "__main__":

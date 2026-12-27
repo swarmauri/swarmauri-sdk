@@ -1,5 +1,5 @@
 {
-  "name": "swarmauri-image-provenance",
+  "name": "image-provenance",
   "version": "0.2.1",
   "description": "Sign this image or verify this image using a local digital signature.",
   "author": {"name": "Swarmauri"},
@@ -7,7 +7,7 @@
   "mcpServers": "./.mcp.json",
   "skills": "./skills/",
   "interface": {
-    "displayName": "Swarmauri Image Provenance",
+    "displayName": "Image Provenance",
     "shortDescription": "Sign images or verify them against a pinned key.",
     "category": "Developer Tools",
     "capabilities": ["Interactive", "Read", "Write"],

@@ -15,7 +15,7 @@ from cryptography.hazmat.primitives.serialization import (
 )
 
 PLUGIN = Path(__file__).resolve().parents[1]
-ROOT = PLUGIN.parents[1]
+ROOT = PLUGIN.parents[2]
 SCRIPT = PLUGIN / "skills/sign-and-verify-images/scripts/provenance.py"
 
 
@@ -39,7 +39,9 @@ def test_round_trip(monkeypatch):
         key = Ed25519PrivateKey.generate()
         pin = sha256(key.public_key().public_bytes_raw()).hexdigest()
         pem.write_bytes(
-            key.private_bytes(Encoding.PEM, PrivateFormat.PKCS8, NoEncryption())
+            key.private_bytes(
+                Encoding.PEM, PrivateFormat.PKCS8, NoEncryption()
+            )
         )
         monkeypatch.setenv("IMAGE_SIGNING_KEY_PATH", str(pem))
         signed = run("sign", image, output)
@@ -52,7 +54,11 @@ def test_round_trip(monkeypatch):
             == "output_exists"
         )
         pem.unlink()
-        args = [output / "signature.json", output / "public.ed25519", "--fingerprint"]
+        args = [
+            output / "signature.json",
+            output / "public.ed25519",
+            "--fingerprint",
+        ]
         monkeypatch.setenv("IMAGE_TRUSTED_KEY_SHA256", pin)
         valid = run("verify", image, *args[:-1])
         assert valid["tool"] == "VerifyImageTool"

@@ -34,7 +34,7 @@ path = "pkgs/50-community"
 
 [[layers]]
 id = "60-plugins"
-description = "plugin packages and plugin examples"
+description = "Standalone plugins without a ComponentBase-compatible top-level export, including Codex plugins except swarmauri-sdk-authoring. First-class tools belong in 40-standards and second-class tools in 50-community."
 path = "pkgs/60-plugins"
 
 [[layers]]
@@ -6718,6 +6718,46 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "mediasigner"
+path = "pkgs/40-standards/media_signer"
+layer = "40-standards"
+order = 2
+order_reason = "Composes signing providers including swarmauri_signing_pdf."
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "mediasigner"
+role = "composite-concrete"
+maturity = "standard"
+workspace = true
+composes = ["swarmauri_keyprovider_inmemory", "swarmauri_signing_cms", "swarmauri_signing_jws", "swarmauri_signing_openpgp", "swarmauri_signing_pdf", "swarmauri_signing_xmld"]
+
+[[packages]]
+id = "swarmauri-tool-signimage"
+path = "pkgs/40-standards/swarmauri_tool_signimage"
+layer = "40-standards"
+order = 3
+order_reason = "Depends on MediaSigner."
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-verifyimage"
+path = "pkgs/40-standards/swarmauri_tool_verifyimage"
+layer = "40-standards"
+order = 4
+order_reason = "Depends on swarmauri_tool_signimage."
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-tool-generateimage"
 path = "pkgs/40-standards/swarmauri_tool_generateimage"
 layer = "40-standards"
@@ -9836,32 +9876,6 @@ maturity = "plugin"
 workspace = true
 
 [[packages]]
-id = "swarmauri-tool-signimage"
-path = "pkgs/60-plugins/swarmauri_tool_signimage"
-layer = "60-plugins"
-order = 2
-order_reason = "Follows mediasigner within the layer."
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "tool"
-role = "plugin"
-maturity = "plugin"
-workspace = true
-
-[[packages]]
-id = "swarmauri-tool-verifyimage"
-path = "pkgs/60-plugins/swarmauri_tool_verifyimage"
-layer = "60-plugins"
-order = 3
-order_reason = "Follows swarmauri-tool-signimage within the layer."
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "tool"
-role = "plugin"
-maturity = "plugin"
-workspace = true
-
-[[packages]]
 id = "zdx"
 path = "pkgs/60-plugins/zdx"
 layer = "60-plugins"
@@ -9875,25 +9889,11 @@ maturity = "plugin"
 workspace = true
 
 [[packages]]
-id = "mediasigner"
-path = "pkgs/60-plugins/media_signer"
-layer = "60-plugins"
-order = 1
-order_reason = "depends on 6 internal concrete packages"
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "mediasigner"
-role = "plugin-composite"
-maturity = "plugin"
-workspace = true
-composes = ["swarmauri_keyprovider_inmemory", "swarmauri_signing_cms", "swarmauri_signing_jws", "swarmauri_signing_openpgp", "swarmauri_signing_pdf", "swarmauri_signing_xmld"]
-
-[[packages]]
 id = "embeddedsigner"
 path = "pkgs/60-plugins/embedded_signer"
 layer = "60-plugins"
 order = 2
-order_reason = "raised to order 2 because it depends on same-layer package MediaSigner at 60.1"
+order_reason = "Composes EmbedXMP and the standard MediaSigner package."
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "embeddedsigner"
@@ -9907,7 +9907,7 @@ id = "swarmauri-toolkit-image"
 path = "pkgs/60-plugins/swarmauri_toolkit_image"
 layer = "60-plugins"
 order = 3
-order_reason = "Follows swarmauri-tool-signimage within the layer."
+order_reason = "Composes the standard image generation and signing tools."
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "toolkit"

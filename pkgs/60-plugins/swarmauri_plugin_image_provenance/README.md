@@ -1,4 +1,6 @@
-# Swarmauri Image Provenance
+# Image Provenance
+
+Use the Codex plugin ID `image-provenance` from the `swarmauri-sdk` marketplace. The SDK signing and verification tools live in `pkgs/40-standards`.
 
 Codex calls the local image_provenance MCP server over stdio. Its sign_image
 and verify_image tools load the SDK skills and run SignImageTool and
@@ -12,11 +14,11 @@ checkout once from the repository root, then run the bootstrap script.
 
 ~~~text
 codex plugin marketplace add .
-python plugins/swarmauri-image-provenance/bootstrap.py
+python pkgs/60-plugins/swarmauri_plugin_image_provenance/bootstrap.py
 ~~~
 
 Bootstrap provisions a dedicated Python 3.12 environment in the Codex home
-under runtimes/swarmauri-image-provenance/<version>. It installs the SDK
+under runtimes/image-provenance/<version>. It installs the SDK
 packages and MCP, checks dependencies, then runs install.py to bind the
 installed MCP configuration to that interpreter and server script.
 Run bootstrap again after a marketplace refresh replaces those local paths.
@@ -60,8 +62,8 @@ From the repository root, with the same environment settings, run either
 command independently.
 
 ~~~text
-python -I plugins/swarmauri-image-provenance/skills/sign-and-verify-images/scripts/provenance.py sign photo.png signed
-python -I plugins/swarmauri-image-provenance/skills/sign-and-verify-images/scripts/provenance.py verify photo.png signed/signature.json signed/public.ed25519
+python -I pkgs/60-plugins/swarmauri_plugin_image_provenance/skills/sign-and-verify-images/scripts/provenance.py sign photo.png signed
+python -I pkgs/60-plugins/swarmauri_plugin_image_provenance/skills/sign-and-verify-images/scripts/provenance.py verify photo.png signed/signature.json signed/public.ed25519
 ~~~
 
 Explicit --key and --fingerprint arguments override the corresponding

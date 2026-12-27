@@ -1,4 +1,4 @@
-"""Local Codex binding for the SDK image skills. No network or key discovery."""
+"""Codex binding for the SDK image skills. No network or key discovery."""
 
 import argparse
 import asyncio
@@ -36,9 +36,16 @@ def verify(args):
 def sign(args):
     from dataclasses import asdict
 
-    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-    from cryptography.hazmat.primitives.serialization import load_pem_private_key
-    from swarmauri_core.image_gens.types import ImageArtifact, image_artifact_key
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import (
+        Ed25519PrivateKey,
+    )
+    from cryptography.hazmat.primitives.serialization import (
+        load_pem_private_key,
+    )
+    from swarmauri_core.image_gens.types import (
+        ImageArtifact,
+        image_artifact_key,
+    )
     from swarmauri_core.key_providers.types import (
         ExportPolicy,
         KeyAlg,
@@ -80,7 +87,9 @@ def sign(args):
     record = ImageArtifact(artifact_id, media, len(image))
     prefix = image_artifact_key(scope, artifact_id)
     store.put_blob(prefix + "/image", image)
-    store.put_blob(prefix + "/artifact.json", json.dumps(asdict(record)).encode())
+    store.put_blob(
+        prefix + "/artifact.json", json.dumps(asdict(record)).encode()
+    )
     store.put_blob(prefix.rpartition("/")[0] + "/published", b"1")
     tool = SignImageTool(
         storage=store,
@@ -95,7 +104,9 @@ def sign(args):
         (args.output / "signature.json").write_bytes(sidecar)
         (args.output / "public.ed25519").write_bytes(public)
         result["key_sha256"] = sha256(public).hexdigest()
-        (args.output / "receipt.json").write_text(json.dumps(result), encoding="utf8")
+        (args.output / "receipt.json").write_text(
+            json.dumps(result), encoding="utf8"
+        )
     return result
 
 
@@ -107,12 +118,16 @@ def main():
     check.add_argument("image", type=Path)
     check.add_argument("sidecar", type=Path)
     check.add_argument("public_key", type=Path)
-    check.add_argument("--fingerprint", default=os.getenv("IMAGE_TRUSTED_KEY_SHA256"))
+    check.add_argument(
+        "--fingerprint", default=os.getenv("IMAGE_TRUSTED_KEY_SHA256")
+    )
     check.set_defaults(run=verify)
     create = commands.add_parser("sign")
     create.add_argument("image", type=Path)
     create.add_argument("output", type=Path)
-    create.add_argument("--key", type=Path, default=os.getenv("IMAGE_SIGNING_KEY_PATH"))
+    create.add_argument(
+        "--key", type=Path, default=os.getenv("IMAGE_SIGNING_KEY_PATH")
+    )
     create.set_defaults(run=sign)
     args = parser.parse_args()
     if args.run is verify and not args.fingerprint:

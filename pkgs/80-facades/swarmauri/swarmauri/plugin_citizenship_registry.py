@@ -240,6 +240,12 @@ class PluginCitizenshipRegistry:
         "swarmauri.tools.ReadSkillResource": (
             "swarmauri_tool_readskillresource.ReadSkillResource"
         ),
+        "swarmauri.tools.SignImageTool": (
+            "swarmauri_tool_signimage.SignImageTool"
+        ),
+        "swarmauri.tools.VerifyImageTool": (
+            "swarmauri_tool_verifyimage.VerifyImageTool"
+        ),
         "swarmauri.tools.GenerateImageTool": (
             "swarmauri_tool_generateimage.GenerateImageTool"
         ),
@@ -277,6 +283,9 @@ class PluginCitizenshipRegistry:
         ),
         "swarmauri.skills.ImageGenerationSkill": (
             "swarmauri_skill_image_generation.ImageGenerationSkill"
+        ),
+        "swarmauri.skills.ImageVerificationSkill": (
+            "swarmauri_skill_image_verification.ImageVerificationSkill"
         ),
         "swarmauri.skills.ImageSigningSkill": (
             "swarmauri_skill_image_signing.ImageSigningSkill"

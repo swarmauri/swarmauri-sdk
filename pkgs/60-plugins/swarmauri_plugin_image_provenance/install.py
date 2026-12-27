@@ -1,4 +1,4 @@
-"""Install the marketplace plugin and bind this interpreter to its MCP server."""
+"""Install the plugin and bind this interpreter to its MCP server."""
 
 import json
 import os
@@ -19,7 +19,9 @@ def main():
     version = manifest["version"]
     target = home / "plugins/cache/swarmauri-sdk" / name / version
     script = Path("skills/sign-and-verify-images/scripts/server.py")
-    subprocess.run([sys.executable, "-I", "-B", plugin / script, "--check"], check=True)
+    subprocess.run(
+        [sys.executable, "-I", "-B", plugin / script, "--check"], check=True
+    )
     subprocess.run([cli, "plugin", "add", name + "@swarmauri-sdk"], check=True)
     for path in (
         script,
@@ -36,7 +38,9 @@ def main():
     server["args"][-1] = str(target / script)
     config = target / ".mcp.json"
     temporary = config.with_suffix(".json.tmp")
-    temporary.write_text(json.dumps(descriptor, indent=2) + "\n", encoding="utf8")
+    temporary.write_text(
+        json.dumps(descriptor, indent=2) + "\n", encoding="utf8"
+    )
     temporary.replace(config)
     print("MCP interpreter:", sys.executable)
 

@@ -9,9 +9,13 @@ from pathlib import Path
 def main():
     plugin = Path(__file__).resolve().parent
     meta = json.loads((plugin / ".codex-plugin/plugin.json").read_bytes())
-    home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex").resolve()
+    home = Path(
+        os.environ.get("CODEX_HOME") or Path.home() / ".codex"
+    ).resolve()
     runtime = home / "runtimes" / meta["name"] / meta["version"]
-    python = runtime / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    python = runtime / (
+        "Scripts/python.exe" if os.name == "nt" else "bin/python"
+    )
     packages = [
         "swarmauri_tool_verifyimage",
         "swarmauri_skill_image_verification",
@@ -23,7 +27,7 @@ def main():
         "uv",
         "sync",
         "--directory",
-        plugin.parents[1] / "pkgs",
+        plugin.parents[1],
         "--python",
         "3.12",
         "--no-editable",
@@ -32,7 +36,9 @@ def main():
     for package in packages:
         sync.extend(["--package", package])
     subprocess.run(
-        sync, env=dict(os.environ, UV_PROJECT_ENVIRONMENT=str(runtime)), check=True
+        sync,
+        env=dict(os.environ, UV_PROJECT_ENVIRONMENT=str(runtime)),
+        check=True,
     )
     subprocess.run(
         ["uv", "pip", "install", "--python", python, "mcp==1.30.0"], check=True
