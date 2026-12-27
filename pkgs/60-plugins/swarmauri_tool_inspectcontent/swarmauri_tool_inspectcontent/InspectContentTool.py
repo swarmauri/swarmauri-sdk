@@ -19,10 +19,18 @@ class InspectContentTool(ToolBase):
     provider: InstanceOf[IProvenance] = Field(exclude=True, repr=False)
     evidence: bytes | None = Field(default=None, exclude=True, repr=False)
 
+    _guard_operations = {
+        **ToolBase._guard_operations,
+        "ainspect": "tool.execute",
+    }
+
     def __call__(self) -> dict[str, Any]:
-        return asyncio.run(self.ainspect())
+        return asyncio.run(self._execute())
 
     async def ainspect(self) -> dict[str, Any]:
+        return await self._execute()
+
+    async def _execute(self) -> dict[str, Any]:
         manifest = await self.provider.inspect(
             self.artifact, evidence=self.evidence
         )

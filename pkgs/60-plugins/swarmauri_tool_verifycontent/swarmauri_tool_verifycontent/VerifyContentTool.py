@@ -21,10 +21,18 @@ class VerifyContentTool(ToolBase):
     evidence: bytes | None = Field(default=None, exclude=True, repr=False)
     policy: VerificationPolicy = Field(exclude=True, repr=False)
 
+    _guard_operations = {
+        **ToolBase._guard_operations,
+        "averify": "tool.execute",
+    }
+
     def __call__(self) -> dict[str, Any]:
-        return asyncio.run(self.averify())
+        return asyncio.run(self._execute())
 
     async def averify(self) -> dict[str, Any]:
+        return await self._execute()
+
+    async def _execute(self) -> dict[str, Any]:
         result = await self.provider.verify(
             self.artifact, evidence=self.evidence, policy=self.policy
         )

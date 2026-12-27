@@ -22,10 +22,15 @@ class SignContentTool(ToolBase):
     resolve_key: Callable[[], KeyRef] = Field(exclude=True, repr=False)
     store: Callable[[SignedArtifact], str] = Field(exclude=True, repr=False)
 
+    _guard_operations = {**ToolBase._guard_operations, "asign": "tool.execute"}
+
     def __call__(self) -> dict[str, Any]:
-        return asyncio.run(self.asign())
+        return asyncio.run(self._execute())
 
     async def asign(self) -> dict[str, Any]:
+        return await self._execute()
+
+    async def _execute(self) -> dict[str, Any]:
         manifest = await self.provider.create(self.artifact, self.claims)
         signed = await self.provider.sign(
             self.artifact, manifest, self.resolve_key()
