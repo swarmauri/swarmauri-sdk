@@ -1,6 +1,6 @@
 # Image Provenance
 
-Use the Codex plugin ID `image-provenance` from the `swarmauri-sdk` marketplace. The SDK signing and verification tools live in `pkgs/40-standards`.
+Use the Codex plugin ID `image-provenance` from the `swarmauri-sdk` marketplace. The SDK signing and verification tools live in `pkgs/50-community`.
 
 Codex calls the local image_provenance MCP server over stdio. Its sign_image
 and verify_image tools load the SDK skills and run SignImageTool and

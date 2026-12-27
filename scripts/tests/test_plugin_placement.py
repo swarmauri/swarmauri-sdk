@@ -29,19 +29,20 @@ def test_codex_plugin_locations():
 def test_image_tools_follow_signing_providers():
     with (ROOT / "index.toml").open("rb") as stream:
         entries = {row["id"]: row for row in tomllib.load(stream)["packages"]}
-    previous = -1
-    for package in (
-        "swarmauri-signing-pdf",
-        "mediasigner",
-        "swarmauri-tool-signimage",
-        "swarmauri-tool-verifyimage",
+    assert entries["embedxmp"]["layer"] == "60-plugins"
+    previous = ("", -1)
+    for package, layer in (
+        ("swarmauri-signing-pdf", "40-standards"),
+        ("mediasigner", "40-standards"),
+        ("swarmauri-tool-signimage", "50-community"),
+        ("swarmauri-tool-verifyimage", "50-community"),
     ):
         row = entries[package]
-        assert row["layer"] == "40-standards"
-        assert row["order"] > previous
-        previous = row["order"]
+        assert row["layer"] == layer
+        assert (layer, row["order"]) > previous
+        previous = (layer, row["order"])
         path = ROOT / row["path"] / "pyproject.toml"
         with path.open("rb") as stream:
             metadata = tomllib.load(stream)["tool"]["readme_standards"]
         assert metadata["package_path"] == row["path"]
-        assert metadata["layer"] == "standards"
+        assert metadata["layer"] == layer.split("-", 1)[1]

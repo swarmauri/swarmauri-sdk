@@ -34,7 +34,7 @@ path = "pkgs/50-community"
 
 [[layers]]
 id = "60-plugins"
-description = "Standalone plugins without a ComponentBase-compatible top-level export, including Codex plugins except swarmauri-sdk-authoring. First-class tools belong in 40-standards and second-class tools in 50-community."
+description = "Standalone plugins without a ComponentBase-compatible top-level export, plus EmbedXMP. Codex plugins belong here except swarmauri-sdk-authoring. Tools, agents and toolkits belong in 40-standards or 50-community. Required third-party dependencies beyond swarmauri_core and swarmauri_base imply layer 50."
 path = "pkgs/60-plugins"
 
 [[layers]]
@@ -6732,32 +6732,6 @@ workspace = true
 composes = ["swarmauri_keyprovider_inmemory", "swarmauri_signing_cms", "swarmauri_signing_jws", "swarmauri_signing_openpgp", "swarmauri_signing_pdf", "swarmauri_signing_xmld"]
 
 [[packages]]
-id = "swarmauri-tool-signimage"
-path = "pkgs/40-standards/swarmauri_tool_signimage"
-layer = "40-standards"
-order = 3
-order_reason = "Depends on MediaSigner."
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "tool"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-tool-verifyimage"
-path = "pkgs/40-standards/swarmauri_tool_verifyimage"
-layer = "40-standards"
-order = 4
-order_reason = "Depends on swarmauri_tool_signimage."
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "tool"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
 id = "swarmauri-tool-generateimage"
 path = "pkgs/40-standards/swarmauri_tool_generateimage"
 layer = "40-standards"
@@ -8824,6 +8798,32 @@ maturity = "community"
 workspace = true
 
 [[packages]]
+id = "swarmauri-tool-signimage"
+path = "pkgs/50-community/swarmauri_tool_signimage"
+layer = "50-community"
+order = 0
+order_reason = "Depends on MediaSigner."
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-verifyimage"
+path = "pkgs/50-community/swarmauri_tool_verifyimage"
+layer = "50-community"
+order = 1
+order_reason = "Depends on swarmauri_tool_signimage."
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
 id = "swarmauri-tool-getclassinfo"
 path = "pkgs/50-community/swarmauri_tool_getclassinfo"
 layer = "50-community"
@@ -9907,7 +9907,7 @@ id = "swarmauri-toolkit-image"
 path = "pkgs/60-plugins/swarmauri_toolkit_image"
 layer = "60-plugins"
 order = 3
-order_reason = "Composes the standard image generation and signing tools."
+order_reason = "Composes the image generation and signing tools."
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "toolkit"

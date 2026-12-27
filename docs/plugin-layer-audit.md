@@ -4,18 +4,20 @@ Reviewed against master `837eade751` and the original #6533 head `e33daeb68f`.
 The baseline contains 15 Python distributions and one documentation-only
 directory. The PR originally added a sixteenth distribution here.
 
-The test for component citizenship is the public package export, including
-indirect inheritance. A console command, plugin entry point or consumer of a
-tool does not, by itself, establish component citizenship. This audit checks
-package roots, exported classes, base definitions and workspace registrations.
+Keep `EmbedXMP` in 60 by explicit exception. Classify tools, agents and
+toolkits using their required runtime dependencies, including those reached
+through workspace packages. Exclude test and optional dependencies unless
+required by the consumer. The core/base runtime manifests include Pydantic,
+HTTPX, NumPy, PyYAML, TOML and a conditional tomli dependency. Additional
+required third-party dependencies place a component in 50.
 
 ## Image provenance changes in #6533
 
 | Original package or bundle | Evidence | Result |
 | --- | --- | --- |
 | `media_signer` | `MediaSigner._signer.MediaVerifier` inherits `ComponentBase`. `MediaSigner` extends it. | Moved to 40, order 2, after its signing providers |
-| `swarmauri_tool_signimage` | Exports `SignImageTool(ToolBase)` and imports `MediaSigner` | Moved to 40, order 3 |
-| `swarmauri_tool_verifyimage` | Exports `VerifyImageTool(ToolBase)` and uses the signing tool package | Moved to 40, order 4 |
+| `swarmauri_tool_signimage` | Exports `SignImageTool(ToolBase)` and imports `MediaSigner` | Moved to 50, order 0. Requires cryptography |
+| `swarmauri_tool_verifyimage` | Exports `VerifyImageTool(ToolBase)` and uses the signing tool package | Moved to 50, order 1. Inherits the signing dependency |
 | Codex image provenance bundle | Manifest, skills, installer and MCP scripts with no SDK component export | Moved to `pkgs/60-plugins/swarmauri_plugin_image_provenance` with marketplace ID `image-provenance` |
 
 The three Python distribution and import names are unchanged. The Codex
@@ -23,27 +25,29 @@ bundle is a marketplace directory without a Python distribution. The repo
 review bundle already lives in layer 60. The SDK authoring plugin remains in
 `plugins/swarmauri-sdk-authoring` by explicit exception.
 
-## Eight remaining component packages
+## Seven remaining component packages
 
-These are migration recommendations. Keep the first-class and second-class
-choice aligned with the owner of each component. Verify dependencies and
-update facade registrations in each migration.
+These are migration recommendations for existing layer 60 packages.
+Move their facade registrations with the packages and preserve dependency order.
 
-| Package | Export and base | Recommended action |
+| Package | Required runtime dependency evidence | Target |
 | --- | --- | --- |
-| `EmbedXMP` | `EmbedXMP(EmbedXmpBase)` inherits `ComponentBase` | Move to 40 and check the EmbeddedSigner consumer |
-| `swarmauri_tool_inspectcontent` | `InspectContentTool(ToolBase)` | Move to 40 with the content tools |
-| `swarmauri_tool_signcontent` | `SignContentTool(ToolBase)` | Move to 40 after its provenance provider |
-| `swarmauri_tool_verifycontent` | `VerifyContentTool(ToolBase)` | Move to 40 after its provenance provider |
-| `swarmauri_toolkit_image` | `ImageToolkit(ToolkitBase)` | Move to 40 after the generation and signing tools |
-| `swarmauri_agent_image_tool` | `ImageToolAgent(AgentBase)` | Move to 40 after ImageToolkit |
-| `swarmauri_agent_image_skill` | `ImageSkillAgent(ImageToolAgent)` | Move to 40 after ImageToolAgent |
-| `swarmauri_toolkit_review` | `ReviewToolkit(ToolkitBase)` | Move to 40 or 50 after checking its tool dependencies. Replace its third-class registry row. Keep the consuming Codex integration in 60. |
+| `swarmauri_tool_inspectcontent` | Core, base and Pydantic | 40 |
+| `swarmauri_tool_signcontent` | Core, base and Pydantic. The provider is caller-supplied. | 40 |
+| `swarmauri_tool_verifycontent` | Core, base and Pydantic. The provider is caller-supplied. | 40 |
+| `swarmauri_toolkit_image` | Generation requires Pillow and signing requires cryptography | 50 |
+| `swarmauri_agent_image_tool` | Requires ImageToolkit | 50 |
+| `swarmauri_agent_image_skill` | Requires ImageToolAgent | 50 |
+| `swarmauri_toolkit_review` | Requires `swarmauri_evaluator_missingness`, which requires pandas. MCP alone is optional. Replace the third-class facade entry with second-class membership. | 50 |
+
+The existing `swarmauri_tool_generateimage` in 40 also needs review for a
+move to 50 because it requires Pillow. It is outside this layer 60 inventory.
 
 ## Other layer 60 directories
 
 | Directory | Finding |
 | --- | --- |
+| `EmbedXMP` | Keep in 60 as an explicit exception despite its `EmbedXmpBase` inheritance. |
 | `embedded_signer` | Exports plain `EmbedSigner`. It consumes component packages. Keep in 60. |
 | `example_plugin` | Standalone example with a generic plugin entry point and no component export. Keep in 60. |
 | `swarmauri_plugin_repo_review` | Plain `RepoReviewPlugin` wraps the Codex bundle. Keep in 60. |

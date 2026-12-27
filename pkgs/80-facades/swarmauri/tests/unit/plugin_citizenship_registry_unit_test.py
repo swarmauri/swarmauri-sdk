@@ -194,9 +194,14 @@ def test_bounded_models_are_community_providers(model):
         ),
     ],
 )
-def test_image_components_are_first_class(namespace, name, package):
+def test_image_component_citizenship(namespace, name, package):
     key = f"swarmauri.{namespace}.{name}"
     registry = PluginCitizenshipRegistry
-    assert registry.FIRST_CLASS_REGISTRY[key] == f"{package}.{name}"
-    assert key not in registry.SECOND_CLASS_REGISTRY
+    first = registry.FIRST_CLASS_REGISTRY
+    second = registry.SECOND_CLASS_REGISTRY
+    expected, other = (
+        (second, first) if namespace == "tools" else (first, second)
+    )
+    assert expected[key] == f"{package}.{name}"
+    assert key not in other
     assert key not in registry.THIRD_CLASS_REGISTRY

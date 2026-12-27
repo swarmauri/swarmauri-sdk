@@ -1,32 +1,35 @@
 # Plugin placement
 
-Use `pkgs/60-plugins/` for standalone packages that have no
-`ComponentBase`-compatible top-level export. These packages have neither
-first-class nor second-class SDK citizenship.
+Keep standalone plugins in `pkgs/60-plugins/` when they have no
+`ComponentBase`-compatible top-level export. They have neither first-class
+nor second-class SDK citizenship. **Keep EmbedXMP in layer 60** even though
+its exported class inherits from `EmbedXmpBase`.
 
-## Classify the public export
+## Classify tools, agents and toolkits
 
-Check what a caller can import from the package root. Inspect re-exports in
-`__init__.py` and follow the exported classes' base types. A tool that inherits
-from `ToolBase` qualifies through its base class, even when a plugin uses it.
+Inspect package-root exports, including re-exports and inherited base classes.
+A tool, agent or toolkit belongs in layer 40 or 50 even if a plugin calls it.
 
-| Package | Location |
-| --- | --- |
-| First-class SDK component, including a standard tool | `pkgs/40-standards/` |
-| Second-class SDK component, including a community tool | `pkgs/50-community/` |
-| Standalone plugin without a compatible component export | `pkgs/60-plugins/` |
-| Codex plugin | `pkgs/60-plugins/` |
-| SDK authoring plugin (the sole Codex exception) | `plugins/swarmauri-sdk-authoring/` |
+1. Trace required runtime dependencies from `[project].dependencies` through
+   workspace packages, including any extras the dependency explicitly requires.
+2. Compare required third-party packages with the runtime dependencies of
+   `swarmauri_core` and `swarmauri_base`. Exclude development dependencies,
+   test fixtures, optional integrations and providers supplied only by callers.
+3. Use `pkgs/50-community/` (second class) if any required third-party plugin
+   or library falls outside that baseline. Otherwise use `pkgs/40-standards/`
+   for first-class SDK components.
 
-## Keep tools separate from Codex plugins
+For example, Pydantic is already required by base. An injected provider in
+a test does not make it a runtime dependency. A tool requiring cryptography
+belongs in 50, as does a toolkit that requires that tool.
 
-For example, a Codex plugin for image provenance can call a signing tool.
-Keep the plugin manifest, skills and integration code in the layer 60 package.
-Put the package exporting the signing tool in layer 40 or 50 according to its
-citizenship. Depend on that package from the plugin. Use the same rule for
-agents, toolkits and other SDK components.
+## Codex plugins
+
+Keep the manifest, skills and integration code under `pkgs/60-plugins/`.
+The sole exception is `plugins/swarmauri-sdk-authoring/`. The image provenance
+plugin depends on the signing and verification tools in layer 50.
 
 When moving a package, update its `index.toml` entry, workspace membership,
-package paths and applicable facade registry entries. For a Codex plugin,
-also check the source path in `.agents/plugins/marketplace.json`. Follow
-this placement rule even if an older package is still in the wrong layer.
+package paths and applicable facade registry entries. Check the marketplace
+source in `.agents/plugins/marketplace.json` for Codex plugins. Existing
+misplacements do not set a precedent.

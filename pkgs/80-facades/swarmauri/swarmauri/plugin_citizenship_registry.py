@@ -240,12 +240,6 @@ class PluginCitizenshipRegistry:
         "swarmauri.tools.ReadSkillResource": (
             "swarmauri_tool_readskillresource.ReadSkillResource"
         ),
-        "swarmauri.tools.SignImageTool": (
-            "swarmauri_tool_signimage.SignImageTool"
-        ),
-        "swarmauri.tools.VerifyImageTool": (
-            "swarmauri_tool_verifyimage.VerifyImageTool"
-        ),
         "swarmauri.tools.GenerateImageTool": (
             "swarmauri_tool_generateimage.GenerateImageTool"
         ),
@@ -1346,6 +1340,12 @@ class PluginCitizenshipRegistry:
     }
     _KNOWN_GROUPS_CACHE: set[str] | None = None
     SECOND_CLASS_REGISTRY: dict[str, str] = {
+        "swarmauri.tools.SignImageTool": (
+            "swarmauri_tool_signimage.SignImageTool"
+        ),
+        "swarmauri.tools.VerifyImageTool": (
+            "swarmauri_tool_verifyimage.VerifyImageTool"
+        ),
         "swarmauri.benchmarks.RepositoryDevelopmentBenchmark": (
             "swarmauri_benchmark_repositorydevelopment"
             ".RepositoryDevelopmentBenchmark"
