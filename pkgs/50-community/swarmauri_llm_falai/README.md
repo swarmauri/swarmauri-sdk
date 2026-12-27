@@ -41,7 +41,7 @@ output string.
 
 This package preserves the legacy LLM-package import path for fal.ai vision
 workloads while keeping implementation parity with
-`swarmauri_standard.llms.FalAIVisionModel`. New VLM-oriented code should also
+`swarmauri_llm_falai.FalAIVisionModel`. New VLM-oriented code should also
 review the newer Swarmauri VLM imports mentioned by the runtime deprecation
 warning.
 
@@ -233,6 +233,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 <!-- readme-standards:begin entry-points -->
 - `swarmauri.llms` → `FalAIVisionModel` → `swarmauri_llm_falai.FalAIVisionModel:FalAIVisionModel`
+- `swarmauri.vlms` → `FalVLM` → `swarmauri_llm_falai.FalVLM:FalVLM`
 <!-- readme-standards:end entry-points -->
 
 ### Injected Dependencies
@@ -296,7 +297,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 **What does swarmauri_llm_falai install?**
 
 It installs a provider package that exports `FalAIVisionModel` from
-`swarmauri_standard.llms.FalAIVisionModel` and registers it under the Swarmauri
+`swarmauri_llm_falai.FalAIVisionModel` and registers it under the Swarmauri
 LLM entry point group.
 
 **Is this a text-only LLM package?**

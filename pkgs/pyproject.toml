@@ -378,7 +378,7 @@ members = [
     "50-community/swarmauri_matrix_hamming74",
     "50-community/swarmauri_measurement_mutualinformation",
     "50-community/swarmauri_measurement_tokencountestimator",
-    "50-community/swarmauri_metric_hamming",
+    "30-standard-kernel/swarmauri_metric_hamming",
     "50-community/swarmauri_middleware_circuitbreaker",
     "50-community/swarmauri_middleware_ratepolicy",
     "50-community/swarmauri_ocr_pytesseract",
@@ -396,11 +396,14 @@ members = [
     "50-community/swarmauri_tool_addcontenttorag",
     "50-community/swarmauri_tool_captchagenerator",
     "50-community/swarmauri_tool_createfile",
+    "50-community/swarmauri_tool_createimagevectorstore",
+    "50-community/swarmauri_tool_createindex",
     "50-community/swarmauri_tool_dalechallreadability",
     "50-community/swarmauri_tool_downloadpdf",
     "50-community/swarmauri_tool_entityrecognition",
     "50-community/swarmauri_tool_findfile",
     "50-community/swarmauri_tool_folium",
+    "50-community/swarmauri_tool_getclassinfo",
     "50-community/swarmauri_tool_getmethodsignature",
     "50-community/swarmauri_tool_queryimagevectorstore",
     "50-community/swarmauri_tool_queryknowledgebase",
@@ -435,6 +438,7 @@ members = [
     "50-community/swarmauri_tool_sentimentanalysis",
     "50-community/swarmauri_tool_smogindex",
     "50-community/swarmauri_tool_textlength",
+    "50-community/swarmauri_tool_contextdevsearch",
     "50-community/swarmauri_tool_webscraping",
     "50-community/swarmauri_tool_zapierhook",
     "60-plugins/swarmauri_toolkit_review",
@@ -490,7 +494,6 @@ members = [
     # "70-experimental/layout_engine_atoms",
     "70-experimental/mto",
     "70-experimental/monotone_ops",
-    "70-experimental/ptree_dag_extension_example",
     # "70-experimental/RapidSimilarity/DistanceMetrics",
     # "70-experimental/RapidSimilarity/IndexBuilder",
     # "70-experimental/RapidSimilarity/QueryEngine",
@@ -514,6 +517,9 @@ members = [
     "60-plugins/EmbedXMP",
     "60-plugins/example_plugin",
     "60-plugins/media_signer",
+    "60-plugins/swarmauri_tool_inspectcontent",
+    "60-plugins/swarmauri_tool_signcontent",
+    "60-plugins/swarmauri_tool_verifycontent",
     "60-plugins/swarmauri_tool_signimage",
     "60-plugins/swarmauri_toolkit_image",
     "60-plugins/swarmauri_agent_image_tool",
@@ -650,6 +656,32 @@ members = [
     "40-standards/swarmauri_pseudometric_wasserstein",
     "997_deprecated_pending_migration/swamauri_metric_wasserstein",
     "40-standards/swarmauri_embedding_doc2vec",
+    "40-standards/swarmauri_agent_qa",
+    "40-standards/swarmauri_agent_rag",
+    "40-standards/swarmauri_agent_simpleconversation",
+    "40-standards/swarmauri_agent_tool",
+    "40-standards/swarmauri_llm_default",
+    "40-standards/swarmauri_schemaconverter_anthropic",
+    "40-standards/swarmauri_schemaconverter_cohere",
+    "40-standards/swarmauri_schemaconverter_gemini",
+    "40-standards/swarmauri_schemaconverter_groq",
+    "40-standards/swarmauri_schemaconverter_mistral",
+    "40-standards/swarmauri_schemaconverter_openai",
+    "40-standards/swarmauri_schemaconverter_shuttleai",
+    "40-standards/swarmauri_stt_groq",
+    "40-standards/swarmauri_stt_openai",
+    "40-standards/swarmauri_stt_whisperlarge",
+    "40-standards/swarmauri_tool_automatedreadabilityindex",
+    "40-standards/swarmauri_tool_colemanliauindex",
+    "40-standards/swarmauri_tool_fleschkincaid",
+    "40-standards/swarmauri_tool_fleschreadingease",
+    "40-standards/swarmauri_tool_gunningfog",
+    "40-standards/swarmauri_toolkit_accessibility",
+    "40-standards/swarmauri_toolllm_default",
+    "40-standards/swarmauri_tracing",
+    "40-standards/swarmauri_tts_hyperbolic",
+    "40-standards/swarmauri_tts_playht_retired",
+    "30-standard-kernel/swarmauri_utils_image",
     "40-standards/swarmauri_embedding_nmf",
     "40-standards/swarmauri_evaluator_abstractmethods",
     "40-standards/swarmauri_evaluator_anyusage",
@@ -759,6 +791,13 @@ members = [
     "40-standards/swarmauri_signing_cms",
     "40-standards/swarmauri_signing_dpop",
     "40-standards/swarmauri_signing_ecdsa",
+    "40-standards/swarmauri_provenance_c2pa",
+    "40-standards/swarmauri_provenance_intoto",
+    "40-standards/swarmauri_provenance_jws",
+    "40-standards/swarmauri_provenance_slsa",
+    "40-standards/swarmauri_provenance_solid",
+    "40-standards/swarmauri_provenance_vc",
+    "40-standards/swarmauri_provenance_w3c",
     "40-standards/swarmauri_signing_ed25519",
     "40-standards/swarmauri_signing_hmac",
     "40-standards/swarmauri_signing_jws",
@@ -1213,11 +1252,13 @@ EmbedXMP = { workspace = true }
 mto = { workspace = true }
 monotone_ops = { workspace = true }
 MediaSigner = { workspace = true }
+swarmauri_tool_inspectcontent = { workspace = true }
+swarmauri_tool_signcontent = { workspace = true }
+swarmauri_tool_verifycontent = { workspace = true }
 swarmauri_tool_signimage = { workspace = true }
 swarmauri_toolkit_image = { workspace = true }
 swarmauri_agent_image_tool = { workspace = true }
 swarmauri_agent_image_skill = { workspace = true }
-ptree_dag_extension_example = { workspace = true }
 # QueryEngine = { workspace = true }
 # s = { workspace = true }
 # sfw = { workspace = true }
@@ -1377,6 +1418,32 @@ swarmauri_metric_wasserstein = { workspace = true }
 swarmauri_pseudometric_wasserstein = { workspace = true }
 swamauri_metric_wasserstein = { workspace = true }
 swarmauri_embedding_doc2vec = { workspace = true }
+swarmauri_agent_qa = { workspace = true }
+swarmauri_agent_rag = { workspace = true }
+swarmauri_agent_simpleconversation = { workspace = true }
+swarmauri_agent_tool = { workspace = true }
+swarmauri_llm_default = { workspace = true }
+swarmauri_schemaconverter_anthropic = { workspace = true }
+swarmauri_schemaconverter_cohere = { workspace = true }
+swarmauri_schemaconverter_gemini = { workspace = true }
+swarmauri_schemaconverter_groq = { workspace = true }
+swarmauri_schemaconverter_mistral = { workspace = true }
+swarmauri_schemaconverter_openai = { workspace = true }
+swarmauri_schemaconverter_shuttleai = { workspace = true }
+swarmauri_stt_groq = { workspace = true }
+swarmauri_stt_openai = { workspace = true }
+swarmauri_stt_whisperlarge = { workspace = true }
+swarmauri_tool_automatedreadabilityindex = { workspace = true }
+swarmauri_tool_colemanliauindex = { workspace = true }
+swarmauri_tool_fleschkincaid = { workspace = true }
+swarmauri_tool_fleschreadingease = { workspace = true }
+swarmauri_tool_gunningfog = { workspace = true }
+swarmauri_toolkit_accessibility = { workspace = true }
+swarmauri_toolllm_default = { workspace = true }
+swarmauri_tracing = { workspace = true }
+swarmauri_tts_hyperbolic = { workspace = true }
+swarmauri_tts_playht_retired = { workspace = true }
+swarmauri_utils_image = { workspace = true }
 swarmauri_embedding_mlm = { workspace = true }
 swarmauri_embedding_nmf = { workspace = true }
 swarmauri_evaluator_abstractmethods = { workspace = true }
@@ -1488,6 +1555,13 @@ swarmauri_signing_cms = { workspace = true }
 swarmauri_signing_dpop = { workspace = true }
 swarmauri_signing_dsse = { workspace = true }
 swarmauri_signing_ecdsa = { workspace = true }
+swarmauri_provenance_c2pa = { workspace = true }
+swarmauri_provenance_intoto = { workspace = true }
+swarmauri_provenance_jws = { workspace = true }
+swarmauri_provenance_slsa = { workspace = true }
+swarmauri_provenance_solid = { workspace = true }
+swarmauri_provenance_vc = { workspace = true }
+swarmauri_provenance_w3c = { workspace = true }
 swarmauri_signing_ed25519 = { workspace = true }
 swarmauri_signing_hmac = { workspace = true }
 swarmauri_signing_jws = { workspace = true }
@@ -1531,10 +1605,13 @@ swarmauri_tool_captchagenerator = { workspace = true }
 swarmauri_tool_containerfeedchars = { workspace = true }
 swarmauri_tool_containermakepr = { workspace = true }
 swarmauri_tool_containernewsession = { workspace = true }
+swarmauri_tool_createimagevectorstore = { workspace = true }
+swarmauri_tool_createindex = { workspace = true }
 swarmauri_tool_dalechallreadability = { workspace = true }
 swarmauri_tool_downloadpdf = { workspace = true }
 swarmauri_tool_entityrecognition = { workspace = true }
 swarmauri_tool_folium = { workspace = true }
+swarmauri_tool_getclassinfo = { workspace = true }
 swarmauri_tool_getmethodsignature = { workspace = true }
 swarmauri_tool_queryimagevectorstore = { workspace = true }
 swarmauri_tool_queryknowledgebase = { workspace = true }
@@ -1572,6 +1649,7 @@ swarmauri_tool_skill_execution = { workspace = true }
 swarmauri_tool_sentimentanalysis = { workspace = true }
 swarmauri_tool_smogindex = { workspace = true }
 swarmauri_tool_textlength = { workspace = true }
+swarmauri_tool_contextdevsearch = { workspace = true }
 swarmauri_tool_webscraping = { workspace = true }
 swarmauri_tool_zapierhook = { workspace = true }
 swarmauri_toolkit_runtime = { workspace = true }

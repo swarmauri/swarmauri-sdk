@@ -1,0 +1,3 @@
+from swarmauri_schemaconverter_gemini import GeminiSchemaConverter
+
+print(GeminiSchemaConverter.__name__)

@@ -1,0 +1,3 @@
+from swarmauri_tool_colemanliauindex import ColemanLiauIndexTool
+
+print(ColemanLiauIndexTool.__name__)

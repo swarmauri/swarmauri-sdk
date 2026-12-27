@@ -267,9 +267,14 @@ class RemoteOIDCTokenService(TokenServiceBase):
         if max_age_s is not None:
             auth_time = claims.get("auth_time")
             now = int(_now())
-            if isinstance(auth_time, int):
-                if now > (auth_time + int(max_age_s) + int(leeway_s)):
-                    raise jwt.ExpiredSignatureError("OIDC max_age exceeded")
+            if not isinstance(auth_time, int) or isinstance(auth_time, bool):
+                raise jwt.InvalidTokenError(
+                    "OIDC auth_time must be an integer with max_age"
+                )
+            if auth_time > now + int(leeway_s):
+                raise jwt.InvalidTokenError("OIDC auth_time is in the future")
+            if now > (auth_time + int(max_age_s) + int(leeway_s)):
+                raise jwt.ExpiredSignatureError("OIDC max_age exceeded")
 
         return claims
 

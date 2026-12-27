@@ -1,7 +1,7 @@
 [project]
 name = "swarmauri_evaluator_subprocess"
 version = "0.11.0"
-description = "A subprocess-based evaluator for executing and measuring program performance in isolated subprocesses"
+description = "Evaluate trusted programs in resource-limited host subprocesses"
 license = "Apache-2.0"
 readme = "README.md"
 repository = "https://github.com/swarmauri/swarmauri-sdk/pkgs/40-standards/swarmauri_evaluator_subprocess/"
@@ -26,12 +26,12 @@ authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 keywords = [
     "subprocess",
     "evaluation",
-    "sandboxing",
+    "resource control",
     "program execution",
     "resource limits",
     "performance measurement",
     "testing",
-    "security",
+    "host execution",
     "swarm",
     "ai",
     "swarmauri",

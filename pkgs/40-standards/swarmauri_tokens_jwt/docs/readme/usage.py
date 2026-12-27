@@ -1,5 +1,7 @@
 import asyncio
 import base64
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from swarmauri_tokens_jwt import JWTTokenService
 from swarmauri_core.key_providers import (
     ExportPolicy,
@@ -10,10 +12,23 @@ from swarmauri_core.key_providers import (
 from swarmauri_core.crypto.types import JWAAlg, KeyType
 
 
+def _b64url(data: bytes) -> str:
+    return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
+
+
 class InMemoryKeyProvider(IKeyProvider):
     def __init__(self) -> None:
-        self.secret = b"secret"
-        self.kid = "sym"
+        private_key = Ed25519PrivateKey.generate()
+        self.private_material = private_key.private_bytes(
+            serialization.Encoding.Raw,
+            serialization.PrivateFormat.Raw,
+            serialization.NoEncryption(),
+        )
+        self.public_material = private_key.public_key().public_bytes(
+            serialization.Encoding.Raw,
+            serialization.PublicFormat.Raw,
+        )
+        self.kid = "signing"
         self.version = 1
 
     def supports(self) -> dict[str, list[str]]:
@@ -34,29 +49,30 @@ class InMemoryKeyProvider(IKeyProvider):
     async def get_key(
         self, kid, version=None, *, include_secret=False
     ) -> KeyRef:
-        material = self.secret if include_secret else None
+        material = self.private_material if include_secret else None
         return KeyRef(
             kid=self.kid,
             version=self.version,
-            type=KeyType.OPAQUE,
+            type=KeyType.ED25519,
             uses=(KeyUse.SIGN,),
             export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
             material=material,
+            public=self.public_material,
         )
 
     async def list_versions(self, kid):
         return (self.version,)
 
     async def get_public_jwk(self, kid, version=None):
-        return {}
+        return {
+            "kty": "OKP",
+            "crv": "Ed25519",
+            "kid": f"{self.kid}.{self.version}",
+            "x": _b64url(self.public_material),
+        }
 
     async def jwks(self) -> dict:
-        k = base64.urlsafe_b64encode(self.secret).rstrip(b"=").decode()
-        return {
-            "keys": [
-                {"kty": "oct", "kid": f"{self.kid}.{self.version}", "k": k}
-            ]
-        }
+        return {"keys": [await self.get_public_jwk(self.kid, self.version)]}
 
     async def random_bytes(self, n: int) -> bytes:
         return b"\x00" * n
@@ -71,8 +87,8 @@ async def main() -> None:
     svc = JWTTokenService(InMemoryKeyProvider(), default_issuer="issuer")
     token = await svc.mint(
         {"sub": "alice"},
-        alg=JWAAlg.HS256,
-        kid="sym",
+        alg=JWAAlg.EDDSA,
+        kid="signing",
         lifetime_s=600,  # override the default one-hour lifetime if needed
     )
     claims = await svc.verify(token, issuer="issuer")

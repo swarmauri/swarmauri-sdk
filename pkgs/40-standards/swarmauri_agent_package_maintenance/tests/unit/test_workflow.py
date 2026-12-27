@@ -12,7 +12,7 @@ from swarmauri_core.processes import (
 )
 from swarmauri_runstore_sqlite import SqliteRunStore
 from swarmauri_standard.messages.AnswerMessage import AnswerMessage
-from swarmauri_standard.tool_llms.OpenAIToolModel import OpenAIToolModel
+from swarmauri_llm_openai.OpenAIToolModel import OpenAIToolModel
 from swarmauri_toolkit_containertoolkit import ContainerToolkit
 
 

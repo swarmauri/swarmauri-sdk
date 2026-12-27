@@ -1,0 +1,3 @@
+from swarmauri_schemaconverter_shuttleai import ShuttleAISchemaConverter
+
+print(ShuttleAISchemaConverter.__name__)

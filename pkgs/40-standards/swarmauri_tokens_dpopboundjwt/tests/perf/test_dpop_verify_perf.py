@@ -1,7 +1,9 @@
 import asyncio
 import base64
+import hashlib
 import time
-from typing import Dict, Optional
+from threading import Lock
+from typing import Callable, Dict, Optional
 from uuid import uuid4
 
 import jwt
@@ -22,6 +24,24 @@ from swarmauri_tokens_dpopboundjwt import DPoPBoundJWTTokenService
 
 def _b64u(b: bytes) -> str:
     return base64.urlsafe_b64encode(b).rstrip(b"=").decode("ascii")
+
+
+def _ath(token: str) -> str:
+    return _b64u(hashlib.sha256(token.encode("ascii")).digest())
+
+
+def _new_replay_checker() -> Callable[[str], bool]:
+    seen_jtis: set[str] = set()
+    lock = Lock()
+
+    def check_and_store(jti: str) -> bool:
+        with lock:
+            if jti in seen_jtis:
+                return False
+            seen_jtis.add(jti)
+            return True
+
+    return check_and_store
 
 
 class StaticKeyProvider(IKeyProvider):
@@ -87,7 +107,11 @@ class StaticKeyProvider(IKeyProvider):
 def test_verify_perf(benchmark) -> None:
     ctx: Dict[str, object] = {}
     provider = StaticKeyProvider(b"secret")
-    svc = DPoPBoundJWTTokenService(provider, dpop_ctx_getter=lambda: ctx)
+    svc = DPoPBoundJWTTokenService(
+        provider,
+        dpop_ctx_getter=lambda: ctx,
+        replay_check=_new_replay_checker(),
+    )
 
     sk = ed25519.Ed25519PrivateKey.generate()
     pk = sk.public_key()
@@ -101,28 +125,27 @@ def test_verify_perf(benchmark) -> None:
     token = asyncio.run(svc.mint({}, alg=JWAAlg.HS256))
     del ctx["jwk"]
 
-    now = int(time.time())
-    proof_payload = {
-        "htu": "https://api.example.com/resource",
-        "htm": "GET",
-        "iat": now,
-        "jti": str(uuid4()),
-    }
-    proof = jwt.encode(
-        proof_payload,
-        sk,
-        algorithm="EdDSA",
-        headers={"jwk": jwk, "typ": "dpop+jwt"},
-    )
     ctx.update(
         {
-            "proof": proof,
             "htm": "GET",
             "htu": "https://api.example.com/resource",
         }
     )
 
     def _verify() -> None:
+        proof_payload = {
+            "htu": "https://api.example.com/resource",
+            "htm": "GET",
+            "iat": int(time.time()),
+            "jti": str(uuid4()),
+            "ath": _ath(token),
+        }
+        ctx["proof"] = jwt.encode(
+            proof_payload,
+            sk,
+            algorithm="EdDSA",
+            headers={"jwk": jwk, "typ": "dpop+jwt"},
+        )
         asyncio.run(svc.verify(token))
 
     benchmark(_verify)
