@@ -14,6 +14,8 @@ The wheels cover the SDK changes. Installation also resolves third-party depende
 
 The [offline example](round_trip.py) discovers seven providers, signs SLSA build evidence through the signing tool and stores it in a simulated Solid pod. It checks that inspection reports unverified claims before the verification tool authenticates them. Expect the final line to read `Build evidence trusted`.
 
+See the [C2PA audit](c2pa-audit.md) for remote signing, trust-list maintenance and production boundaries.
+
 ## Choose a provider
 
 | Provider | What to retain | Verification policy |
