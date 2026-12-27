@@ -125,7 +125,10 @@ def test_override_and_dynamic_uncertainty():
 
 
 def test_job_is_advisory_and_separate():
-    workflow = Path(__file__).parents[2] / ".github/workflows/pr-change-validation.yml"
+    workflow = (
+        Path(__file__).resolve().parents[3]
+        / ".github/workflows/pr-change-validation.yml"
+    )
     jobs = yaml.load(workflow.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)[
         "jobs"
     ]
