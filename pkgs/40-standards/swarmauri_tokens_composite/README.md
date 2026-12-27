@@ -47,7 +47,7 @@ Choose `swarmauri_tokens_composite` when your integration needs algorithm-routin
 
 - Compose multiple asynchronous `ITokenService` implementations behind a single `CompositeTokenService` facade.
 - Dispatch mint requests by explicit service hints (`headers["svc"]`), token type headers (`headers["typ"]`), confirmation claims (`claims["cnf"]`), or requested algorithms.
-- Detect verification routes from SSH certificate prefixes, JWT-style tokens (including DPoP and mTLS-bound variants), or fall back through each service until one succeeds.
+- Detect verification routes from SSH certificate prefixes and JWT-style tokens; DPoP and mTLS-bound variants fail closed, while unbound or unclassified tokens can fall back through registered services.
 - Merge child capability metadata and JWKS responses, de-duplicating keys by `kid` so downstream clients can rely on a single aggregated feed.
 
 ### Non-Goals

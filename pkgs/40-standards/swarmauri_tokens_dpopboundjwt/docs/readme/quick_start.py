@@ -1,9 +1,12 @@
 # README example: mint and verify a DPoP-bound JWT
 import asyncio
+import base64
+import hashlib
 import json
 import os
 import time
 import uuid
+from threading import Lock
 from typing import Any, Iterable, Mapping, Optional
 
 import jwt
@@ -19,6 +22,11 @@ from swarmauri_core.crypto.types import (
 )
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
 from swarmauri_tokens_dpopboundjwt import DPoPBoundJWTTokenService
+
+
+def _ath(access_token: str) -> str:
+    digest = hashlib.sha256(access_token.encode("ascii")).digest()
+    return base64.urlsafe_b64encode(digest).rstrip(b"=").decode("ascii")
 
 
 class StaticKeyProvider(IKeyProvider):
@@ -99,11 +107,22 @@ async def main() -> None:
     def get_ctx() -> dict[str, object]:
         return request_context
 
+    seen_jtis: set[str] = set()
+    replay_lock = Lock()
+
+    def check_and_store_jti(jti: str) -> bool:
+        with replay_lock:
+            if jti in seen_jtis:
+                return False
+            seen_jtis.add(jti)
+            return True
+
     service = DPoPBoundJWTTokenService(
         key_provider,
         default_issuer="https://issuer.test",
         dpop_ctx_getter=get_ctx,
         proof_max_age_s=300,
+        replay_check=check_and_store_jti,
     )
 
     # Bind cnf.jkt to the client public key at issuance.
@@ -131,6 +150,7 @@ async def main() -> None:
         "iat": int(time.time()),
         "jti": str(uuid.uuid4()),
         "nonce": nonce,
+        "ath": _ath(access_token),
     }
     proof_headers = {"typ": "dpop+jwt", "jwk": jwk_public}
     proof_jwt = jwt.encode(
