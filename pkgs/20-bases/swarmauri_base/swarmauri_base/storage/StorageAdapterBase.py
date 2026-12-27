@@ -222,7 +222,8 @@ class StorageAdapterBase(IStorageAdapter, ComponentBase):
             )
         if not os.path.samestat(metadata, resolved.stat()):
             raise PermissionError(
-                f"upload source changed during traversal: {relative.as_posix()}"
+                "upload source changed during traversal: "
+                f"{relative.as_posix()}"
             )
 
     # ------------------------------------------------------------------
