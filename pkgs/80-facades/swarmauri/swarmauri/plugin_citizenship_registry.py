@@ -288,6 +288,15 @@ class PluginCitizenshipRegistry:
             "swarmauri_skill_filesystem.FileSystemSkill"
         ),
         "swarmauri.skills.LocalSkill": "swarmauri_skill_local.LocalSkill",
+        "swarmauri.provenance.C2paProvenance": (
+            "swarmauri_provenance_c2pa.C2paProvenance"
+        ),
+        "swarmauri.provenance.InTotoProvenance": (
+            "swarmauri_provenance_intoto.InTotoProvenance"
+        ),
+        "swarmauri.provenance.JwsProvenance": (
+            "swarmauri_provenance_jws.JwsProvenance"
+        ),
         "swarmauri.signings.Ed25519EnvelopeSigner": (
             "swarmauri_signing_ed25519.Ed25519EnvelopeSigner"
         ),
