@@ -30,8 +30,8 @@ license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
 Homepage = "https://github.com/swarmauri/swarmauri-sdk"
-Source = "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/60-plugins/swarmauri_tool_inspectcontent"
-Documentation = "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/60-plugins/swarmauri_tool_inspectcontent#readme"
+Source = "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_tool_inspectcontent"
+Documentation = "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_tool_inspectcontent#readme"
 
 [tool.uv.sources]
 swarmauri_provenance_jws = { workspace = true }
@@ -63,8 +63,8 @@ brand = "swarmauri"
 brand_catalog = "../../../tools/readme/brands.toml"
 repository = "https://github.com/swarmauri/swarmauri-sdk"
 ref = "master"
-package_path = "pkgs/60-plugins/swarmauri_tool_inspectcontent"
-layer = "plugins"
+package_path = "pkgs/40-standards/swarmauri_tool_inspectcontent"
+layer = "standards"
 lifecycle = "active"
 license_file = "LICENSE"
 notice_file = "NOTICE"
@@ -91,11 +91,11 @@ url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-stand
 
 [tool.readme_standards.statuses.tests]
 label = "example source"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_tool_inspectcontent/tests/unit/test_readme_sources.py"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_inspectcontent/tests/unit/test_readme_sources.py"
 
 [tool.readme_standards.statuses.certification]
 label = "not certified"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_tool_inspectcontent/README.md#certification-status"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_inspectcontent/README.md#certification-status"
 
 [tool.readme_standards.statuses.governance]
 label = "repository policy"

@@ -3124,15 +3124,15 @@ workspace = true
 
 [[packages]]
 id = "swarmauri-toolkit-review"
-path = "pkgs/60-plugins/swarmauri_toolkit_review"
+path = "pkgs/50-community/swarmauri_toolkit_review"
 ecosystem = "pypi"
-layer = "60-plugins"
+layer = "50-community"
 order = 3
-order_reason = "orchestrator signal from metadata for swarmauri_toolkit_review"
+order_reason = "Composes the review evaluators and evaluator pool."
 [packages.metadata.swarmauri]
 family = "toolkit"
-role = "plugin-orchestrator"
-maturity = "plugin"
+role = "composite-concrete"
+maturity = "community"
 workspace = true
 
 
@@ -6733,15 +6733,15 @@ composes = ["swarmauri_keyprovider_inmemory", "swarmauri_signing_cms", "swarmaur
 
 [[packages]]
 id = "swarmauri-tool-generateimage"
-path = "pkgs/40-standards/swarmauri_tool_generateimage"
-layer = "40-standards"
+path = "pkgs/50-community/swarmauri_tool_generateimage"
+layer = "50-community"
 order_reason = "single-capability package by default"
 order = 0
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
 role = "atomic-concrete"
-maturity = "standard"
+maturity = "community"
 workspace = true
 
 [[packages]]
@@ -9785,28 +9785,28 @@ workspace = true
 
 [[packages]]
 id = "swarmauri-agent-image-skill"
-path = "pkgs/60-plugins/swarmauri_agent_image_skill"
-layer = "60-plugins"
+path = "pkgs/50-community/swarmauri_agent_image_skill"
+layer = "50-community"
 order = 5
 order_reason = "Follows swarmauri-agent-image-tool within the layer."
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "agent"
-role = "plugin"
-maturity = "plugin"
+role = "orchestrator"
+maturity = "community"
 workspace = true
 
 [[packages]]
 id = "swarmauri-agent-image-tool"
-path = "pkgs/60-plugins/swarmauri_agent_image_tool"
-layer = "60-plugins"
+path = "pkgs/50-community/swarmauri_agent_image_tool"
+layer = "50-community"
 order = 4
 order_reason = "Follows swarmauri-toolkit-image within the layer."
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "agent"
-role = "plugin"
-maturity = "plugin"
+role = "orchestrator"
+maturity = "community"
 workspace = true
 
 [[packages]]
@@ -9838,41 +9838,41 @@ workspace = true
 
 [[packages]]
 id = "swarmauri-tool-inspectcontent"
-path = "pkgs/60-plugins/swarmauri_tool_inspectcontent"
-layer = "60-plugins"
+path = "pkgs/40-standards/swarmauri_tool_inspectcontent"
+layer = "40-standards"
 order = 0
 order_reason = "Uses the shared provenance contracts"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
-role = "plugin"
-maturity = "plugin"
+role = "atomic-concrete"
+maturity = "standard"
 workspace = true
 
 [[packages]]
 id = "swarmauri-tool-signcontent"
-path = "pkgs/60-plugins/swarmauri_tool_signcontent"
-layer = "60-plugins"
+path = "pkgs/40-standards/swarmauri_tool_signcontent"
+layer = "40-standards"
 order = 0
 order_reason = "Uses the shared provenance contracts"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
-role = "plugin"
-maturity = "plugin"
+role = "atomic-concrete"
+maturity = "standard"
 workspace = true
 
 [[packages]]
 id = "swarmauri-tool-verifycontent"
-path = "pkgs/60-plugins/swarmauri_tool_verifycontent"
-layer = "60-plugins"
+path = "pkgs/40-standards/swarmauri_tool_verifycontent"
+layer = "40-standards"
 order = 0
 order_reason = "Uses the shared provenance contracts"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
-role = "plugin"
-maturity = "plugin"
+role = "atomic-concrete"
+maturity = "standard"
 workspace = true
 
 [[packages]]
@@ -9904,15 +9904,15 @@ composes = ["EmbedXMP", "MediaSigner"]
 
 [[packages]]
 id = "swarmauri-toolkit-image"
-path = "pkgs/60-plugins/swarmauri_toolkit_image"
-layer = "60-plugins"
+path = "pkgs/50-community/swarmauri_toolkit_image"
+layer = "50-community"
 order = 3
 order_reason = "Composes the image generation and signing tools."
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "toolkit"
-role = "plugin-orchestrator"
-maturity = "plugin"
+role = "composite-concrete"
+maturity = "community"
 workspace = true
 
 [[packages]]

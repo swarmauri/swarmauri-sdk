@@ -104,7 +104,7 @@ First demonstration: remove the registration of an otherwise working agent in an
 
 ### PR 5 — Expose one tool service through SDK, CLI and MCP
 
-Add `pkgs/60-plugins/swarmauri_toolkit_review` with `service.py`, `tools.py`, `cli.py`, `mcp_server.py` and versioned JSON schemas inside its import package. Use existing toolkit contracts after verifying their discovery path. Keep MCP transport dependencies in the adapter. Use the same typed operations for CLI and tool calls, with JSON on stdout and diagnostics on stderr. The first demonstration uses the CLI before plugin installation.
+Add `pkgs/50-community/swarmauri_toolkit_review` with `service.py`, `tools.py`, `cli.py`, `mcp_server.py` and versioned JSON schemas inside its import package. Use existing toolkit contracts after verifying their discovery path. Keep MCP transport dependencies in the adapter. Use the same typed operations for CLI and tool calls, with JSON on stdout and diagnostics on stderr. The first demonstration uses the CLI before plugin installation.
 
 | Operation | Inputs | Output |
 |---|---|---|
