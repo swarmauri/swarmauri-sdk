@@ -62,6 +62,27 @@ async def test_verify_fallback():
 @pytest.mark.test
 @pytest.mark.acceptance
 @pytest.mark.asyncio
+@pytest.mark.parametrize("purpose", ["public", "local"])
+@pytest.mark.parametrize("suffix", ["", ".Zm9vdGVy"])
+async def test_verify_paseto_routes_before_jwt(purpose, suffix):
+    bearer = DummyService("bearer", ["JWT"], ["HS256"])
+    paseto = DummyService(
+        "paseto",
+        ["PASETO"],
+        ["v4.public", "v4.local"],
+        service_type="PasetoV4TokenService",
+    )
+    comp = CompositeTokenService([bearer, paseto])
+    token = f"v4.{purpose}.cGF5bG9hZA{suffix}"
+
+    result = await comp.verify(token)
+    assert result == {"token": token, "service": "paseto"}
+    assert bearer.verify_calls == 0
+
+
+@pytest.mark.test
+@pytest.mark.acceptance
+@pytest.mark.asyncio
 @pytest.mark.parametrize(
     ("cnf", "service_type"),
     [

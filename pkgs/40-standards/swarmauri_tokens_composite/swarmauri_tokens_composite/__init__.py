@@ -287,6 +287,12 @@ class CompositeTokenService(TokenServiceBase):
             if byfmt:
                 return byfmt[0], False
 
+        # Footerless PASETO v4 has the same segment count as a JWT.
+        if t0.startswith(("v4.public.", "v4.local.")):
+            byfmt = self._by_format.get("PASETO")
+            if byfmt:
+                return byfmt[0], False
+
         if token.count(".") == 2:
             hdr, body = _peek_jwt_parts(t0)
             if not isinstance(hdr, dict) or not isinstance(body, dict):

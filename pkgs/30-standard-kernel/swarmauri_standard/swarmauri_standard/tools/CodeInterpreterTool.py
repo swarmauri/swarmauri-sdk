@@ -15,6 +15,10 @@ _CONTAINER_TIMEOUT_SECONDS = 5
 _WORKER_TIMEOUT_SECONDS = 3
 _MAX_SOURCE_BYTES = 64 * 1024
 _MAX_OUTPUT_BYTES = 64 * 1024
+# The worker's ASCII JSON can expand each control byte to six characters.
+_MAX_RESPONSE_BYTES = 6 * _MAX_OUTPUT_BYTES + len(
+    json.dumps({"status": "error", "output": ""})
+)
 
 _ISOLATED_WORKER = r"""
 import json
@@ -126,7 +130,7 @@ class CodeInterpreterTool(ToolBase):
                 self._container_command(container_name),
                 input=user_code,
                 capture_output=True,
-                text=True,
+                encoding="utf-8",
                 timeout=_CONTAINER_TIMEOUT_SECONDS,
                 check=False,
                 shell=False,
@@ -134,12 +138,14 @@ class CodeInterpreterTool(ToolBase):
         except subprocess.TimeoutExpired:
             self._remove_container(container_name)
             return "An error occurred: execution timed out"
+        except UnicodeDecodeError:
+            return "An error occurred: invalid worker response"
         except OSError:
             return "An error occurred: isolated runtime is unavailable"
 
         if completed.returncode != 0:
             return "An error occurred: isolated worker failed"
-        if len(completed.stdout.encode("utf-8")) > _MAX_OUTPUT_BYTES * 2:
+        if len(completed.stdout.encode("utf-8")) > _MAX_RESPONSE_BYTES:
             return "An error occurred: invalid worker response"
 
         try:
@@ -150,10 +156,19 @@ class CodeInterpreterTool(ToolBase):
         if (
             not isinstance(response, dict)
             or set(response) != {"status", "output"}
-            or response.get("status") not in {"ok", "error"}
+            or response.get("status") not in ("ok", "error")
             or not isinstance(response.get("output"), str)
         ):
             return "An error occurred: invalid worker response"
+
+        try:
+            output_bytes = len(response["output"].encode("utf-8"))
+        except UnicodeEncodeError:
+            return "An error occurred: invalid worker response"
+        if output_bytes > _MAX_OUTPUT_BYTES:
+            return (
+                "An error occurred: execution output exceeds the result limit"
+            )
 
         if response["status"] == "error":
             return f"An error occurred: {response['output']}"

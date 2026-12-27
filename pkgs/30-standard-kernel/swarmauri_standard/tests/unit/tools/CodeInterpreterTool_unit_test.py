@@ -126,6 +126,44 @@ def test_worker_error_preserves_result_contract(monkeypatch):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize(
+    "output",
+    [
+        "\U0001f600" * 11000 + "\n",
+        "\x00" * tool_module._MAX_OUTPUT_BYTES,
+    ],
+)
+def test_worker_result_limit_allows_escaped_output(monkeypatch, output):
+    def isolated_result(command, **kwargs):
+        return subprocess.CompletedProcess(
+            command, 0, stdout=json.dumps({"status": "ok", "output": output})
+        )
+
+    monkeypatch.setattr(tool_module.subprocess, "run", isolated_result)
+    assert Tool().execute_code("pass") == output
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("status", ["ok", "error"])
+def test_worker_result_limit_counts_decoded_utf8(monkeypatch, status):
+    output = "\u00e9" * (tool_module._MAX_OUTPUT_BYTES // 2) + "x"
+
+    def isolated_result(command, **kwargs):
+        return subprocess.CompletedProcess(
+            command,
+            0,
+            stdout=json.dumps(
+                {"status": status, "output": output}, ensure_ascii=False
+            ),
+        )
+
+    monkeypatch.setattr(tool_module.subprocess, "run", isolated_result)
+    assert Tool().execute_code("pass") == (
+        "An error occurred: execution output exceeds the result limit"
+    )
+
+
+@pytest.mark.unit
 def test_host_timeout_forcibly_removes_worker(monkeypatch):
     calls = []
 
