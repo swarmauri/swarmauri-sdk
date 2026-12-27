@@ -100,11 +100,20 @@ poetry add swarmauri_workflow_statedriven
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_statedriven/docs/readme/quick_start.py).
 
 ```python
+import json
+
 from swarmauri_workflow_statedriven.graph import WorkflowGraph
 
+
+class Greeter:
+    def exec(self, payload: str) -> str:
+        return f"Hello, {json.loads(payload)['name']}!"
+
+
 workflow = WorkflowGraph()
-# Define nodes and transitions...
-result = workflow.execute(start="start", initial_input={})
+workflow.add_state("start", agent=Greeter())
+result = workflow.execute(start="start", initial_input={"name": "Ada"})
+print(result["start"])
 ```
 <!-- readme-standards:end example.quick-start -->
 
@@ -124,9 +133,24 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 ```python
 from swarmauri_workflow_statedriven.graph import WorkflowGraph
 
+
+class Writer:
+    def __init__(self) -> None:
+        self.written: list[str] = []
+
+    def exec(self, payload: str) -> None:
+        self.written.append(payload)
+        raise TimeoutError("No acknowledgement")
+
+
+writer = Writer()
 workflow = WorkflowGraph()
-# Define nodes and transitions...
-result = workflow.execute(start="start", initial_input={})
+workflow.add_state("write", agent=writer)
+try:
+    workflow.execute(start="write", initial_input={"item": 42})
+except TimeoutError:
+    # The write completed. Reconcile it before considering a retry.
+    print(writer.written)
 ```
 <!-- readme-standards:end example.usage -->
 
@@ -137,6 +161,11 @@ For more details, see the `docs` directory.
 Configure `swarmauri_workflow_statedriven` through the APIs in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_statedriven/swarmauri_workflow_statedriven/__init__.py); its [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_statedriven/pyproject.toml) describes installation requirements, not an implicit service configuration. No additional package-global configuration contract is inferred from dependencies.
 
 ### Error Handling
+
+For a single agent call, `Node.execute` encodes dictionaries and lists as
+JSON when possible. If encoding fails, the agent receives the original
+value. An exception from the agent itself propagates to the caller. Check
+what the agent completed before retrying a failed workflow.
 
 The inspected `swarmauri_workflow_statedriven` source raises `InvalidTransitionError`, `ValueError`, `WorkflowError`. Handle these at the calling boundary and consult the implementation for the triggering conditions.
 
