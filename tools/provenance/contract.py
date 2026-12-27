@@ -47,9 +47,22 @@ async def exercise(provider, artifact, key, policy, wrong_policy, tamper):
         import base64
         import json
 
+        if provider.supports().format == "vc+jwt":
+            header, body, signature = signed.evidence.split(b".")
+            decoded = base64.urlsafe_b64decode(body + b"===")
+            body = base64.urlsafe_b64encode(
+                decoded.replace(b"Studio", b"Forged")
+            ).rstrip(b"=")
+            forged = b".".join([header, body, signature])
+            assert (
+                await provider.verify(artifact, evidence=forged, policy=policy)
+            ).status == Status.INVALID
+            return signed
         record = json.loads(signed.evidence)
         if "manifest" in record:
-            record["manifest"]["metadata"]["issuer"] = "Forged"
+            record["manifest"]["metadata"] = json.loads(
+                json.dumps(record["manifest"]["metadata"]).replace("Studio", "Forged")
+            )
         else:
             record["payload"] = base64.b64encode(
                 base64.b64decode(record["payload"]).replace(b"Studio", b"Forged")

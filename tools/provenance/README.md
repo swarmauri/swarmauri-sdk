@@ -1,15 +1,18 @@
 # Swarmauri content provenance
 
-Install the nine wheels together in a fresh Python 3.12 environment. From the extracted bundle in PowerShell, run
+Install the thirteen wheels together in a fresh Python 3.12 environment. From the extracted bundle in PowerShell, run
 
 ```powershell
 uv venv --python 3.12
 $wheels = (Get-ChildItem ./wheels/*.whl).FullName
 uv pip install $wheels
 uv pip check
+.\.venv\Scripts\python.exe -I tools/provenance/round_trip.py
 ```
 
 The wheels cover the SDK changes. Installation also resolves third-party dependencies and existing Swarmauri packages from the configured index.
+
+The [offline example](round_trip.py) discovers seven providers, signs SLSA build evidence through the signing tool and stores it in a simulated Solid pod. It checks that inspection reports unverified claims before the verification tool authenticates them. Expect the final line to read `Build evidence trusted`.
 
 ## Choose a provider
 
@@ -18,6 +21,10 @@ The wheels cover the SDK changes. Installation also resolves third-party depende
 | [JwsProvenance](../../pkgs/40-standards/swarmauri_provenance_jws/README.md) | Original bytes, artifact ID, MIME type and v1 sidecar | Raw Ed25519 public keys |
 | [InTotoProvenance](../../pkgs/40-standards/swarmauri_provenance_intoto/README.md) | Original bytes, subject name and DSSE envelope | Raw Ed25519 public keys and a configured predicate URI |
 | [C2paProvenance](../../pkgs/40-standards/swarmauri_provenance_c2pa/README.md) | Returned media with embedded credentials | PEM trust anchors |
+| [SlsaProvenance](../../pkgs/40-standards/swarmauri_provenance_slsa/README.md) | Build output, subject name and DSSE envelope | Ed25519 keys, builder ID, build type and expected external parameters |
+| [W3cProvenance](../../pkgs/40-standards/swarmauri_provenance_w3c/README.md) | Artifact and JWS sidecar with a PROV-O JSON-LD graph | Ed25519 keys, agent, activity and optional source IRI |
+| [VcProvenance](../../pkgs/40-standards/swarmauri_provenance_vc/README.md) | Artifact and compact VC JWT | Issuer URI and Ed25519 keys authorized for that issuer |
+| [SolidProvenance](../../pkgs/40-standards/swarmauri_provenance_solid/README.md) | Container and resource digest plus the original artifact for detached evidence | The wrapped provider handles verification |
 
 JWS supports the EdDSA profile of the existing image workflow. The original image tool remains available for other signing algorithms. The in-toto provider expects one named subject and one signature. Its default predicate describes application claims. Applications using other predicates must check their semantics.
 
@@ -37,7 +44,11 @@ async def publish():
     source = Artifact(Path("source.png").read_bytes(), "image/png", "source.png")
     provider = C2paProvenance(certificate_chain=Path("chain.pem").read_bytes())
     key = KeyRef(
-        "publisher", 1, KeyType.EC, (KeyUse.SIGN,), ExportPolicy.NONE,
+        "publisher",
+        1,
+        KeyType.EC,
+        (KeyUse.SIGN,),
+        ExportPolicy.NONE,
         material=Path("private.pem").read_bytes(),
     )
     manifest = await provider.create(source, {"publisher": "Example Studio"})

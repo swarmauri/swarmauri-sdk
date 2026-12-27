@@ -13,6 +13,10 @@ def test_provenance_registry():
     for name, provider in [
         ("jws", "JwsProvenance"),
         ("intoto", "InTotoProvenance"),
+        ("slsa", "SlsaProvenance"),
+        ("solid", "SolidProvenance"),
+        ("vc", "VcProvenance"),
+        ("w3c", "W3cProvenance"),
         ("c2pa", "C2paProvenance"),
     ]:
         assert (

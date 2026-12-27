@@ -297,6 +297,18 @@ class PluginCitizenshipRegistry:
         "swarmauri.provenance.JwsProvenance": (
             "swarmauri_provenance_jws.JwsProvenance"
         ),
+        "swarmauri.provenance.SlsaProvenance": (
+            "swarmauri_provenance_slsa.SlsaProvenance"
+        ),
+        "swarmauri.provenance.SolidProvenance": (
+            "swarmauri_provenance_solid.SolidProvenance"
+        ),
+        "swarmauri.provenance.VcProvenance": (
+            "swarmauri_provenance_vc.VcProvenance"
+        ),
+        "swarmauri.provenance.W3cProvenance": (
+            "swarmauri_provenance_w3c.W3cProvenance"
+        ),
         "swarmauri.signings.Ed25519EnvelopeSigner": (
             "swarmauri_signing_ed25519.Ed25519EnvelopeSigner"
         ),
