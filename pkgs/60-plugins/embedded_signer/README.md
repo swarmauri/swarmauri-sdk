@@ -278,7 +278,7 @@ The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/b
 - [swarmauri_base](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/README.md): Reusable Swarmauri base classes, mixins, and dynamic Pydantic component models for composable intelligence infrastructure.
 - [swarmauri_core](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/README.md): Core interface contracts and shared types for Swarmauri composable intelligence infrastructure components.
 - [EmbedXMP](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/EmbedXMP/README.md): Dynamic XMP embed/read/remove orchestration for Swarmauri handlers.
-- [MediaSigner](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/README.md): Swarmauri signing facade plugin that aggregates registered SigningBase providers.
+- [MediaSigner](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/README.md): Sign and verify media through registered SigningBase providers.
 
 ### Project Links
 

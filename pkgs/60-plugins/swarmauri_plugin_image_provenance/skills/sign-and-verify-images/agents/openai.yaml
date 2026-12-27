@@ -1,0 +1,6 @@
+interface:
+  display_name: "Sign or Verify an Image"
+  short_description: "Digitally sign images and verify image signatures"
+  default_prompt: "Use $sign-and-verify-images to verify this image."
+policy:
+  allow_implicit_invocation: true
