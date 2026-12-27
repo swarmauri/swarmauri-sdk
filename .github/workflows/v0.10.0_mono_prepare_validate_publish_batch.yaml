@@ -343,9 +343,7 @@ jobs:
     if: ${{ !cancelled() && needs.test.result == 'success' && ((inputs.bump_type == 'preserve' && inputs.set_version == '' && needs.commit.result == 'skipped') || (needs.commit.result == 'success' && needs.commit.outputs.checkout_ref != '')) && needs.set-matrix.outputs.has_members == 'true' && (needs.set-matrix.outputs.approval_required == 'false' || needs.pypi_approval_gate.result == 'success') }}
     permissions:
       contents: read
-    runs-on:
-      group: swarmauri-trusted
-      labels: sad-lewin
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       matrix: ${{ fromJson(needs.set-matrix.outputs.matrix) }}
@@ -363,9 +361,12 @@ jobs:
           python-version: '3.12'
           enable-cache: false
 
-      - name: Verify provisioned libsodium
+      - name: Install and verify libsodium for the sodium build
         if: ${{ matrix.package_name == 'swarmauri_crypto_sodium' }}
-        run: pkg-config --exists libsodium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsodium-dev
+          pkg-config --exists libsodium
 
       - name: Build
         run: |
@@ -399,9 +400,7 @@ jobs:
       group: sdk-batch-publication
       queue: max
     needs: [commit, set-matrix, build, pypi_approval_gate]
-    runs-on:
-      group: swarmauri-trusted
-      labels: sad-lewin
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() && !inputs.build_only && needs.build.result == 'success' && needs.set-matrix.outputs.has_members == 'true' && (needs.set-matrix.outputs.approval_required == 'false' || needs.pypi_approval_gate.result == 'success') }}
     timeout-minutes: 360
     environment:

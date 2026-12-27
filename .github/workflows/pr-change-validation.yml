@@ -67,3 +67,32 @@ jobs:
   metadata:
     needs: current-head
     uses: swarmauri/swarmauri-sdk/.github/workflows/v0.10.0_package-metadata.yaml@master
+
+  impact-report:
+    needs: current-head
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Estimate module and symbol impact (report only)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python -m scripts.impact --base "$BASE" --head "$HEAD_SHA" \
+            --json sdk-impact.json --summary "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdk-impact-${{ github.run_attempt }}
+          path: sdk-impact.json
+          retention-days: 14
+          if-no-files-found: error
