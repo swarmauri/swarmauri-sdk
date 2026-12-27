@@ -283,6 +283,29 @@ def test_from_uri_removes_credentials(monkeypatch: pytest.MonkeyPatch) -> None:
     assert isinstance(clients[0]["auth"], httpx.BasicAuth)
 
 
+def test_redirects_are_disabled_by_default(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    clients: list[dict] = []
+
+    class DummyClient:
+        def __init__(self, **kwargs) -> None:
+            clients.append(kwargs)
+
+        def close(self) -> None:
+            return None
+
+    monkeypatch.setattr(
+        "swarmauri_storage_webdav.webdav_storage_adapter.httpx.Client",
+        DummyClient,
+    )
+
+    with WebDAVStorageAdapter(base_url="https://dav.example.test/dav/"):
+        pass
+
+    assert clients[0]["follow_redirects"] is False
+
+
 def test_invalid_auth_combinations(server: WebDAVFixture) -> None:
     client = httpx.Client(transport=httpx.MockTransport(server))
     with pytest.raises(ValueError, match="bearer_token"):
