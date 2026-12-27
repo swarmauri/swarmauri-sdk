@@ -1,27 +1,37 @@
 """C2PA manifests with explicit, per-operation trust settings."""
 
 import asyncio
+from collections.abc import Callable
 from dataclasses import replace
+from datetime import datetime, timezone
 from io import BytesIO
 from typing import Any, Literal, Mapping
+
 import c2pa
+from cryptography import x509
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import ec
+from pydantic import Field, InstanceOf
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.provenance import ProvenanceBase
-from swarmauri_core.crypto.types import KeyRef, KeyType
+from swarmauri_core.crypto.types import KeyRef, KeyType, KeyUse
 from swarmauri_core.provenance import (
     Artifact,
     IEmbeddedProvenance,
     IProvenanceHistory,
-    ProvenanceManifest,
     ProvenanceCapabilities,
+    ProvenanceManifest,
     SignedArtifact,
+    Status,
     VerificationPolicy,
     VerificationResult,
-    Status,
 )
+from swarmauri_core.signing import ISigning
+
+from .trust import C2paVerificationPolicy
 
 
-def _settings(anchors: str = "") -> c2pa.Settings:
+def _settings(anchors: str = "", tsa: str = "") -> c2pa.Settings:
     config = {
         "verify": {
             "verify_trust": True,
@@ -29,7 +39,15 @@ def _settings(anchors: str = "") -> c2pa.Settings:
             "ocsp_fetch": False,
         }
     }
-    if anchors:
+    if tsa:
+        config["trust"] = {
+            "anchors": [
+                {"trust_kind": "manifest", "trust_anchors": anchors},
+                {"trust_kind": "tsa", "trust_anchors": tsa},
+            ]
+        }
+        config["verify"]["verify_timestamp_trust"] = True
+    elif anchors:
         config["trust"] = {"trust_anchors": anchors}
     return c2pa.Settings.from_dict(config)
 
@@ -42,6 +60,11 @@ class C2paProvenance(ProvenanceBase, IEmbeddedProvenance, IProvenanceHistory):
     certificate_chain: bytes = b""
     source_type: str | None = None
     timestamp_url: str | None = None
+
+    signer: InstanceOf[ISigning] | None = Field(
+        default=None, exclude=True, repr=False
+    )
+    signing_timeout: float = Field(default=30, gt=0, allow_inf_nan=False)
 
     def supports(self) -> ProvenanceCapabilities:
         return ProvenanceCapabilities(
@@ -114,33 +137,86 @@ class C2paProvenance(ProvenanceBase, IEmbeddedProvenance, IProvenanceHistory):
         key: KeyRef,
         parent: Artifact | None,
     ) -> Artifact:
-        material = self.signing_material(manifest, key)
         if key.type != KeyType.EC or not self.certificate_chain:
-            raise ValueError(
-                "ES256 requires a PEM EC key and certificate chain"
-            )
+            raise ValueError("ES256 requires an EC key and certificate chain")
+        if self.signer is None:
+            material = self.signing_material(manifest, key)
+
+            def factory():
+                return c2pa.Signer.from_info(
+                    c2pa.C2paSignerInfo(
+                        b"es256",
+                        self.certificate_chain,
+                        material,
+                        self.timestamp_url.encode()
+                        if self.timestamp_url
+                        else None,
+                    )
+                )
+        else:
+            if (
+                manifest.format != "c2pa"
+                or KeyUse.SIGN not in key.uses
+                or key.material is not None
+            ):
+                raise ValueError(
+                    "Expected C2PA, SIGN usage and no local key material"
+                )
+            factory = self._remote_factory(key, self.signer)
         return await asyncio.to_thread(
-            self._embed, artifact, manifest, material, parent
+            self._embed, artifact, manifest, factory, parent
+        )
+
+    def _remote_factory(
+        self, key: KeyRef, signer: ISigning
+    ) -> Callable[[], c2pa.Signer]:
+        chain = self.certificate_chain.decode("ascii")
+        public = x509.load_pem_x509_certificate(
+            self.certificate_chain
+        ).public_key()
+        if not isinstance(public, ec.EllipticCurvePublicKey) or not isinstance(
+            public.curve, ec.SECP256R1
+        ):
+            raise ValueError("Expected a P-256 signing certificate")
+        loop = asyncio.get_running_loop()
+
+        def callback(payload: bytes) -> bytes:
+            # Keep the signer on its original event loop.
+            pending = asyncio.run_coroutine_threadsafe(
+                signer.sign_bytes(key, payload, alg="ES256"), loop
+            )
+            try:
+                signatures = pending.result(timeout=self.signing_timeout)
+            except TimeoutError:
+                pending.cancel()
+                raise
+            if len(signatures) != 1 or signatures[0]["alg"] not in (
+                "ES256",
+                "ECDSA-P256-SHA256",
+            ):
+                raise ValueError("Expected exactly one ES256 signature")
+            signature = signatures[0]["sig"]
+            if not isinstance(signature, bytes):
+                raise ValueError("Expected a DER signature")
+            public.verify(signature, payload, ec.ECDSA(hashes.SHA256()))
+            return signature
+
+        return lambda: c2pa.Signer.from_callback(
+            callback, c2pa.C2paSigningAlg.ES256, chain, self.timestamp_url
         )
 
     def _embed(
         self,
         artifact: Artifact,
         manifest: ProvenanceManifest,
-        material: bytes,
+        factory: Callable[[], c2pa.Signer],
         parent: Artifact | None,
     ) -> Artifact:
-        info = c2pa.C2paSignerInfo(
-            b"es256",
-            self.certificate_chain,
-            material,
-            self.timestamp_url.encode() if self.timestamp_url else None,
-        )
         dest = BytesIO()
         with (
             _settings() as settings,
             c2pa.Context(settings) as context,
-            c2pa.Signer.from_info(info) as signer,
+            factory() as signer,
             c2pa.Builder(manifest.data, context=context) as builder,
         ):
             if parent is None:
@@ -172,10 +248,10 @@ class C2paProvenance(ProvenanceBase, IEmbeddedProvenance, IProvenanceHistory):
         return replace(artifact, content=dest.getvalue())
 
     def _read(
-        self, artifact: Artifact, anchors: str
+        self, artifact: Artifact, anchors: str, tsa: str = ""
     ) -> tuple[dict, str | None, dict]:
         with (
-            _settings(anchors) as settings,
+            _settings(anchors, tsa) as settings,
             c2pa.Context(settings) as context,
             c2pa.Reader(
                 artifact.media_type, BytesIO(artifact.content), context=context
@@ -208,9 +284,16 @@ class C2paProvenance(ProvenanceBase, IEmbeddedProvenance, IProvenanceHistory):
         ):
             return VerificationResult(Status.UNSUPPORTED)
         anchors = policy.trust_anchors if policy else ""
+        tsa = ""
+        if isinstance(policy, C2paVerificationPolicy):
+            if datetime.now(timezone.utc) >= policy.expires:
+                return VerificationResult(
+                    Status.INDETERMINATE, ("expired trust list",)
+                )
+            tsa = policy.tsa_anchors
         try:
             _, state, results = await asyncio.to_thread(
-                self._read, artifact, anchors
+                self._read, artifact, anchors, tsa
             )
         except c2pa.C2paError.ManifestNotFound:
             return VerificationResult(Status.ABSENT)
