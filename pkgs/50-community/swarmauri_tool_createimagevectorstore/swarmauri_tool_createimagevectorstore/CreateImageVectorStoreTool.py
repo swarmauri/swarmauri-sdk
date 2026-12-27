@@ -49,6 +49,16 @@ class ImageMatch(TypedDict):
     uri: NotRequired[str]
 
 
+_MAX_RECORDS = 10_000
+_MAX_DIMENSIONS = 8_192
+_MAX_COORDINATES = 4_000_000
+_MAX_METADATA_BYTES = 64 * 1024
+_MAX_TOTAL_METADATA_BYTES = 16 * 1024 * 1024
+_MAX_ID_LENGTH = 512
+_MAX_URI_LENGTH = 4_096
+_MAX_TOP_K = 500
+
+
 def _normalize(value: object) -> tuple[float, ...]:
     """Normalize without squaring unscaled, potentially large values."""
     if (
@@ -57,6 +67,8 @@ def _normalize(value: object) -> tuple[float, ...]:
         or not value
     ):
         raise ValueError("expected a nonempty numeric vector")
+    if len(value) > _MAX_DIMENSIONS:
+        raise ValueError("too many embedding dimensions")
     if any(type(item) not in (int, float) for item in value):
         raise ValueError("expected numeric coordinates")
     try:
@@ -73,24 +85,51 @@ def _normalize(value: object) -> tuple[float, ...]:
     return tuple(item / length for item in scaled)
 
 
-def _metadata(value: object) -> str:
-    """Preserve the JSON representation without silently changing keys."""
+def _metadata(value: object) -> bytes:
+    """Bound compact UTF-8 JSON and reject lossy conversions."""
     if not isinstance(value, dict):
         raise ValueError("metadata must be a JSON object")
+    encoder = json.JSONEncoder(
+        allow_nan=False, ensure_ascii=False, separators=(",", ":")
+    )
+    encoded = bytearray()
     try:
-        encoded = json.dumps(value, allow_nan=False)
-        if json.loads(encoded) == value:
-            return encoded
+        for part in encoder.iterencode(value):
+            if len(part) > _MAX_METADATA_BYTES - len(encoded):
+                break
+            encoded.extend(part.encode("utf-8"))
+            if len(encoded) > _MAX_METADATA_BYTES:
+                break
+        else:
+            if json.loads(encoded) == value:
+                return bytes(encoded)
+            raise ValueError("lossy conversion")
     except (TypeError, ValueError, RecursionError) as exc:
-        raise ValueError("metadata must be JSON compatible") from exc
-    raise ValueError("metadata must round-trip through JSON")
+        raise ValueError("metadata must round-trip through JSON") from exc
+    raise ValueError("metadata exceeds the per-record byte limit")
+
+
+def _check_width(width: int, expected: int | None, count: int) -> None:
+    if expected is not None and width != expected:
+        raise ValueError("all embeddings must have equal dimensions")
+    if count * width > _MAX_COORDINATES:
+        raise ValueError("collection exceeds the coordinate limit")
+
+
+@dataclass(frozen=True, slots=True)
+class _Prepared:
+    identifier: str
+    image: object
+    vector: tuple[float, ...] | None
+    metadata: bytes
+    uri: str | None
 
 
 @dataclass(frozen=True, slots=True)
 class _Entry:
     identifier: str
     vector: tuple[float, ...]
-    metadata: str
+    metadata: bytes
     uri: str | None
 
 
@@ -107,10 +146,10 @@ class ImageVectorStore:
 
         Args:
             vector: Nonzero embedding in the collection's feature space.
-            top_k: Maximum number of results to return.
+            top_k: Maximum results to return (1 to 500).
         """
-        if type(top_k) is not int or top_k < 1:
-            raise ValueError("top_k must be a positive integer")
+        if type(top_k) is not int or not 1 <= top_k <= _MAX_TOP_K:
+            raise ValueError("top_k must be an integer from 1 to 500")
         query = _normalize(vector)
         if len(query) != len(self._entries[0].vector):
             raise ValueError("query dimensions do not match the collection")
@@ -182,36 +221,75 @@ class CreateImageVectorStoreTool(ToolBase):
     def __call__(self, records: list[ImageRecord]) -> dict[str, int]:
         """Replace the current store and return its size and vector width.
 
+        Validate the entire batch before calling the configured embedder.
+        The first available vector determines the full coordinate budget.
+        A failed call leaves the previous snapshot unchanged.
+
         Args:
             records: Images or embeddings identified by distinct string IDs.
         """
         if not isinstance(records, list) or not records:
             raise ValueError("records must be a nonempty list")
-        entries: list[_Entry] = []
+        count = len(records)
+        if count > _MAX_RECORDS:
+            raise ValueError("too many image records")
+        prepared: list[_Prepared] = []
+        width: int | None = None
+        total_bytes = 0
         seen: set[str] = set()
         for record in records:
             if not isinstance(record, dict):
                 raise ValueError("each record must be an object")
             identifier = record.get("id")
-            if not isinstance(identifier, str) or not identifier.strip():
-                raise ValueError("a nonempty string id is required")
+            if (
+                not isinstance(identifier, str)
+                or len(identifier) > _MAX_ID_LENGTH
+                or not identifier.strip()
+            ):
+                raise ValueError(
+                    "id must be a nonblank string of at most 512 characters"
+                )
             if identifier in seen:
                 raise ValueError("duplicate image id")
             seen.add(identifier)
             uri = record.get("uri")
-            if uri is not None and not isinstance(uri, str):
-                raise ValueError("uri must be a string")
+            if uri is not None and (
+                not isinstance(uri, str) or len(uri) > _MAX_URI_LENGTH
+            ):
+                raise ValueError(
+                    "uri must be a string of at most 4096 characters"
+                )
             metadata = _metadata(record.get("metadata", {}))
+            total_bytes += len(metadata)
+            if total_bytes > _MAX_TOTAL_METADATA_BYTES:
+                raise ValueError("collection exceeds the metadata byte limit")
             if ("image" in record) == ("embedding" in record):
                 raise ValueError("provide exactly one of image or embedding")
+            supplied = None
             if "image" in record:
                 if record["image"] is None:
                     raise ValueError("image cannot be null")
-                vector = _normalize(self._embed(record["image"]))
+                if self.image_embedder is None:
+                    raise ValueError("image input requires an image_embedder")
             else:
-                vector = _normalize(record["embedding"])
-            if entries and len(vector) != len(entries[0].vector):
-                raise ValueError("all embeddings must have equal dimensions")
-            entries.append(_Entry(identifier, vector, metadata, uri))
+                supplied = _normalize(record["embedding"])
+                _check_width(len(supplied), width, count)
+                width = len(supplied)
+            prepared.append(
+                _Prepared(
+                    identifier, record.get("image"), supplied, metadata, uri
+                )
+            )
+
+        entries: list[_Entry] = []
+        for row in prepared:
+            vector = row.vector
+            if vector is None:
+                vector = _normalize(self._embed(row.image))
+                _check_width(len(vector), width, count)
+                width = len(vector)
+            entries.append(
+                _Entry(row.identifier, vector, row.metadata, row.uri)
+            )
         self._store = ImageVectorStore(tuple(entries))
-        return {"count": len(entries), "dimensions": len(entries[0].vector)}
+        return {"count": count, "dimensions": len(entries[0].vector)}

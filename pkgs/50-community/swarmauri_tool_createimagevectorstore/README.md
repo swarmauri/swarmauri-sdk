@@ -182,7 +182,10 @@ Supply an optional image embedder. It may return a numeric sequence, an object w
 
 ### Protocol Consumers
 
-The SDK query tool reads `id`, `metadata`, optional `uri` and `score`, and adds its own rank. The query tool applies metadata filters to the retrieved candidates.
+The SDK query tool reads `id`, `metadata`, optional `uri` and `score`, and adds its own rank. When a metadata filter is present, the query tool retrieves up to five times
+the requested number of candidates (at most 500), then filters those candidates.
+It can return fewer matches than requested even when other matches exist
+farther down the ranking. The query tool accepts `top_k` from 1 to 100.
 
 ### Extensions
 
@@ -202,7 +205,37 @@ Track the returned count and dimensions. Avoid logging raw images or sensitive m
 
 ### Security and Resource Limits
 
-Bound input sizes before ingestion. Supply finite, nonzero vectors and JSON objects for metadata. The plugin never fetches a URI. An injected embedder runs in your process.
+The creator checks every record, including all supplied vectors, before it
+calls the embedder. Each record needs a unique, nonblank ID and exactly one
+image or embedding. Use finite, nonzero vectors of the same width.
+
+| Resource | Inclusive limit |
+| --- | ---: |
+| Records per collection | 10,000 |
+| Dimensions per stored or query vector | 8,192 |
+| Coordinates across all stored vectors | 4,000,000 |
+| Metadata per record | 64 KiB |
+| Metadata across the collection | 16 MiB |
+| ID | 512 characters |
+| URI | 4,096 characters |
+| Direct `retrieve_by_vector` result count | 1 to 500 |
+
+The coordinate budget is the record count multiplied by the vector width.
+For example, 2,000 records with 2,000 coordinates each fit exactly. In a
+mixed batch, a supplied vector establishes the width before any image is
+embedded. For images alone, the first generated vector establishes it.
+The tool stops at the first invalid embedding. Work already performed by
+an embedder can still incur costs.
+
+Metadata counts the UTF-8 bytes of compact JSON, including keys, quotes,
+punctuation and escaping. An omitted object counts as `{}` (two bytes).
+IDs and URIs count Unicode characters separately. Exceeding a limit raises
+`ValueError` and leaves the previous snapshot available.
+
+The plugin never fetches a URI. Choose a trusted embedder and bound raw
+image bytes and decoded image sizes in your application. The embedder
+controls image decoding and any external requests. These collection limits
+do not cap the embedder's own memory use.
 
 ### Compatibility
 

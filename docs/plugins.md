@@ -23,6 +23,11 @@ Capability tags include `python`, `static-analysis` and `class-inspection`.
 ## Image vector storage
 
 [CreateImageVectorStoreTool](../pkgs/50-community/swarmauri_tool_createimagevectorstore/README.md) is a community plugin registered under `swarmauri.tools`.
-Build an in-memory image collection for cosine similarity search. Pass `records` to the creator and use `vector_store` with `QueryImageVectorStoreTool`.
+Pass `records` to build an in-memory collection for cosine similarity search.
+The creator validates the batch before embedding images. A failed replacement
+preserves the previous collection. Pass the resulting `vector_store` to
+[QueryImageVectorStoreTool](../pkgs/50-community/swarmauri_tool_queryimagevectorstore/README.md)
+for ranked matches. See the [collection limits](../pkgs/50-community/swarmauri_tool_createimagevectorstore/README.md#security-and-resource-limits)
+before preparing a batch.
 
 Capability tags include `images`, `embeddings` and `cosine-similarity`.
