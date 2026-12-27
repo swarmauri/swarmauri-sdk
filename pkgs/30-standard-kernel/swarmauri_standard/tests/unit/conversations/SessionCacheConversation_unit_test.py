@@ -261,3 +261,15 @@ def test_history_includes_function_messages():
     assert function_message in conversation.history
     assert function_message in conversation.session
     assert conversation.history[-1].content == "The answer is three"
+
+
+@pytest.mark.unit
+def test_add_system_message_raises_value_error():
+    conversation = SessionCacheConversation(max_size=4)
+
+    with pytest.raises(
+        ValueError,
+        match="System context cannot be set through this method on "
+        "SessionCacheConversation.",
+    ):
+        conversation.add_message(SystemMessage(content="systest"))

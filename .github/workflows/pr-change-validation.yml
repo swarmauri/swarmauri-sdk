@@ -12,8 +12,11 @@ permissions:
   actions: read
 
 concurrency:
-  group: sdk-pr-validation
-  queue: max
+  group: >-
+    ${{ github.event_name == 'pull_request' && github.run_attempt == 1 &&
+      format('pr-pr-change-validation.yml-{0}', github.event.pull_request.number) ||
+      format('run-pr-change-validation.yml-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.run_attempt == 1 }}
 
 jobs:
   current-head:
@@ -56,17 +59,40 @@ jobs:
     needs: current-head
     if: github.base_ref == 'master' || github.base_ref == 'mono/dev'
     uses: swarmauri/swarmauri-sdk/.github/workflows/v0.10.0_license-scan.yml@master
-    with:
-      verify_runner: true
 
   readme:
     needs: current-head
     uses: swarmauri/swarmauri-sdk/.github/workflows/readme-standards.yml@master
-    with:
-      verify_runner: true
 
   metadata:
     needs: current-head
     uses: swarmauri/swarmauri-sdk/.github/workflows/v0.10.0_package-metadata.yaml@master
-    with:
-      verify_runner: true
+
+  impact-report:
+    needs: current-head
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Estimate module and symbol impact (report only)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python -m scripts.impact --base "$BASE" --head "$HEAD_SHA" \
+            --json sdk-impact.json --summary "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdk-impact-${{ github.run_attempt }}
+          path: sdk-impact.json
+          retention-days: 14
+          if-no-files-found: error

@@ -43,7 +43,7 @@ class WebDAVStorageAdapter(StorageAdapterBase):
         verify: bool | str = True,
         cert: str | tuple[str, str] | None = None,
         timeout: float = 30.0,
-        follow_redirects: bool = True,
+        follow_redirects: bool = False,
         headers: dict[str, str] | None = None,
         client: httpx.Client | None = None,
         **kwargs,
@@ -302,6 +302,11 @@ class WebDAVStorageAdapter(StorageAdapterBase):
                 else:
                     yield key
 
+    def _prepare_upload_dir(self, prefix: str) -> None:
+        """Create the requested collection before uploading its files."""
+        if prefix:
+            self.mkdir(prefix, parents=True)
+
     def upload_dir(
         self,
         src: str | os.PathLike,
@@ -309,17 +314,7 @@ class WebDAVStorageAdapter(StorageAdapterBase):
         prefix: str = "",
     ) -> None:
         """Recursively upload files beneath prefix."""
-        base = Path(src)
-        if not base.is_dir():
-            raise NotADirectoryError(base)
-        if prefix:
-            self.mkdir(prefix, parents=True)
-        for path in base.rglob("*"):
-            if path.is_file():
-                relative = path.relative_to(base).as_posix()
-                key = self.compose_key(prefix, relative)
-                with path.open("rb") as handle:
-                    self.upload(key, handle)
+        super().upload_dir(src, prefix=prefix)
 
     def download_dir(
         self,

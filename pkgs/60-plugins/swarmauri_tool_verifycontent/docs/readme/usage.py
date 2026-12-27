@@ -1,0 +1,36 @@
+from swarmauri_tool_verifycontent import VerifyContentTool
+from swarmauri_provenance_jws import JwsProvenance
+
+import asyncio
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from swarmauri_core.crypto.types import KeyRef, KeyType, KeyUse, ExportPolicy
+from swarmauri_core.provenance import Artifact, VerificationPolicy
+
+private = Ed25519PrivateKey.generate()
+key = KeyRef(
+    "demo",
+    1,
+    KeyType.ED25519,
+    (KeyUse.SIGN,),
+    ExportPolicy.NONE,
+    material=private.private_bytes_raw(),
+)
+artifact = Artifact(b"example", "text/plain", "example.txt")
+provider = JwsProvenance()
+claims = {"issuer": "Example"}
+policy = VerificationPolicy(
+    trusted_keys=(private.public_key().public_bytes_raw(),)
+)
+
+manifest = asyncio.run(provider.create(artifact, claims))
+signed = asyncio.run(provider.sign(artifact, manifest, key))
+
+tool = VerifyContentTool(
+    provider=provider,
+    artifact=artifact,
+    evidence=signed.evidence,
+    policy=policy,
+)
+result = tool()
+assert result["trusted"]
+print(result["status"])

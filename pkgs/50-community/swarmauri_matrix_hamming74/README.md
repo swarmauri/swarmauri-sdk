@@ -261,7 +261,7 @@ The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/b
 ### Related Packages
 
 - [swarmauri_base](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/README.md): Reusable Swarmauri base classes, mixins, and dynamic Pydantic component models for composable intelligence infrastructure.
-- [swarmauri_metric_hamming](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_metric_hamming/README.md): Hamming-distance metric for Swarmauri with raw mismatch counts, batched comparisons, and metric-axiom helpers.
+- [swarmauri_metric_hamming](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_metric_hamming/README.md): Hamming-distance metric for Swarmauri with raw mismatch counts, batched comparisons, and metric-axiom helpers.
 - [swarmauri_core](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/README.md): Core interface contracts and shared types for Swarmauri composable intelligence infrastructure components.
 
 ### Project Links

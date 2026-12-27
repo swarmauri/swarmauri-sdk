@@ -27,7 +27,6 @@ dependencies = [
     "rich>=13.9.4",
     "swarmauri_core",
     "swarmauri_base",
-    "swarmauri_standard",
 ]
 keywords = [
     "swarmauri",
@@ -43,7 +42,6 @@ license-files = ["LICENSE", "NOTICE"]
 swarmauri_document_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 
 [tool.pytest.ini_options]
 norecursedirs = ["combined", "scripts"]

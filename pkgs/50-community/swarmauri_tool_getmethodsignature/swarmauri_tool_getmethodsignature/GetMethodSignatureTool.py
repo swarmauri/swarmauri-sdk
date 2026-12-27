@@ -97,6 +97,37 @@ def _extract_signature(
     }
 
 
+_Function = ast.FunctionDef | ast.AsyncFunctionDef
+
+
+def _find_methods(tree: ast.Module, name: str) -> list[_Function] | str:
+    """Group matching definitions by their enclosing scope."""
+    groups: dict[ast.AST, list[_Function]] = {}
+    names: dict[ast.AST, str] = {}
+    pending: list[tuple[ast.AST, ast.AST, str]] = [(tree, tree, "")]
+    while pending:
+        node, scope, prefix = pending.pop()
+        if isinstance(node, (_Function, ast.ClassDef)):
+            qualified = prefix + node.name
+            if isinstance(node, _Function) and name in (qualified, node.name):
+                groups.setdefault(scope, []).append(node)
+                names[scope] = qualified
+            scope, prefix = node, qualified + "."
+
+        # Branches, loops and exception handlers do not introduce scopes.
+        # Visit their statements in source order, skipping expression trees.
+        for child in reversed(list(ast.iter_child_nodes(node))):
+            if not isinstance(child, ast.expr):
+                pending.append((child, scope, prefix))
+
+    if tree in groups:
+        return groups[tree]
+    if len(groups) > 1:
+        choices = ", ".join(names.values())
+        return f"Ambiguous function or method '{name}' in source: {choices}."
+    return next(iter(groups.values()), [])
+
+
 @ComponentBase.register_type(ToolBase, "GetMethodSignatureTool")
 class GetMethodSignatureTool(ToolBase):
     """
@@ -122,7 +153,7 @@ class GetMethodSignatureTool(ToolBase):
             Parameter(
                 name="method_name",
                 input_type="string",
-                description=("Name of the function or method to inspect."),
+                description="Bare or dotted name, e.g. Client.send.",
                 required=True,
             ),
         ]
@@ -133,20 +164,18 @@ class GetMethodSignatureTool(ToolBase):
         Parse ``source`` and return the signature of ``method_name``.
 
         Returns a single signature dict, an ``overloads`` list when
-        multiple definitions share the name, or an ``error`` dict.
+        multiple definitions share a name in one scope, or an ``error`` dict.
+        Dotted names select an exact path through classes and functions.
+        Bare names prefer the module, then a unique enclosing scope.
         """
         try:
             tree = ast.parse(source)
         except SyntaxError as exc:
             return {"error": f"Failed to parse source: {exc}"}
 
-        matches: List[ast.FunctionDef | ast.AsyncFunctionDef] = [
-            n
-            for n in ast.walk(tree)
-            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
-            and n.name == method_name
-        ]
-
+        matches = _find_methods(tree, method_name)
+        if isinstance(matches, str):
+            return {"error": matches}
         if not matches:
             return {
                 "error": (

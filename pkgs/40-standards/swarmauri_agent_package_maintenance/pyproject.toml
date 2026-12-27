@@ -25,6 +25,7 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 PackageMaintenanceAgent = "swarmauri_agent_package_maintenance:PackageMaintenanceAgent"
 
 [tool.uv.sources]
+swarmauri_llm_openai = { workspace = true }
 swarmauri_runstore_sqlite = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
@@ -91,4 +92,6 @@ requires = ["poetry-core>=1.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
-dev = ["swarmauri_runstore_sqlite", "pytest>=8.0", "ruff>=0.9.9", "readme-standards==0.1.6; python_version >= \"3.11\""]
+dev = [
+    "swarmauri_llm_openai",
+"swarmauri_runstore_sqlite", "pytest>=8.0", "ruff>=0.9.9", "readme-standards==0.1.6; python_version >= \"3.11\""]

@@ -1,17 +1,14 @@
 [project]
 name = "swarmauri_standard"
-version = "0.11.1"
-description = "First-party Swarmauri kernel for agents, conversations, tools, model adapters and tracing."
+version = "0.11.2"
+description = "First-party Swarmauri kernel for conversations, messages, tools and utilities."
 keywords = [
     "swarmauri",
     "standard-components",
     "ai-sdk",
-    "agents",
     "tools",
     "toolkits",
-    "llms",
     "embeddings",
-    "schema-converters",
     "composable-intelligence",
     "dynamic-json-schema",
     "discriminated-unions",
@@ -55,17 +52,20 @@ dependencies = [
 "pydantic>=2.9.2",
 "h11>=0.16.0",
 "httpx>=0.27,<0.29",
-"numpy",
-"pillow>=13.0.0",
+"swarmauri_utils_image>=0.1.0,<0.2",
+"swarmauri_metric_hamming>=0.11.0,<0.12",
+"numpy>=1.26",
 "aiofiles",
 "typing_extensions",
 "swarmauri_core>=0.11.0,<0.12",
-"swarmauri_base>=0.11.0,<0.12",
+"swarmauri_base>=0.11.8,<0.12",
 ]
 license-files = ["LICENSE", "NOTICE"]
 
 
 [tool.uv.sources]
+swarmauri_utils_image = { workspace = true }
+swarmauri_metric_hamming = { workspace = true }
 swarmauri_document_default = { workspace = true }
 swarmauri_parser_htmltagstrip = { workspace = true }
 swarmauri_retry_http = { workspace = true }

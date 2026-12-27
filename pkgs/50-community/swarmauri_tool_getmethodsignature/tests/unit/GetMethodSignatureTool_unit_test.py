@@ -1,3 +1,5 @@
+import sys
+
 import pytest
 
 from swarmauri_tool_getmethodsignature.GetMethodSignatureTool import (
@@ -139,3 +141,97 @@ def test_call_complex_default():
     param = result["parameters"][0]
     assert param["name"] == "x"
     assert param["default"] is not None
+
+
+@pytest.mark.unit
+def test_qualified_methods_keep_only_their_own_overloads() -> None:
+    source = """
+class Left:
+    def read(self, x: int): ...
+    def read(self, x: str): ...
+class Right:
+    class Inner:
+        async def read(self, key): ...
+"""
+    tool = GetMethodSignatureTool()
+    error = tool(source, "read")["error"]
+    assert "Left.read" in error and "Right.Inner.read" in error
+    left = tool(source, "Left.read")
+    assert [item["signature"] for item in left["overloads"]] == [
+        "def read(self, x: int)",
+        "def read(self, x: str)",
+    ]
+    assert tool(source, "Right.Inner.read")["is_async"] is True
+    assert "error" in tool(source, "Inner.read")
+
+
+@pytest.mark.unit
+def test_module_function_and_nested_functions() -> None:
+    source = """
+def run(): ...
+def outer():
+    if enabled:
+        def run(arg): ...
+    async def inner():
+        def run(other): ...
+"""
+    tool = GetMethodSignatureTool()
+    assert tool(source, "run")["signature"] == "def run()"
+    assert tool(source, "outer.run")["signature"] == "def run(arg)"
+    assert tool(source, "outer.inner.run")["signature"] == "def run(other)"
+    assert tool(source, "inner")["is_async"] is True
+
+
+@pytest.mark.unit
+def test_redefined_parent_does_not_create_false_overloads() -> None:
+    source = """
+class A:
+    def run(self): ...
+class A:
+    def run(self, data): ...
+"""
+    tool = GetMethodSignatureTool()
+    assert "error" in tool(source, "A.run")
+    assert "error" in tool(source, "run")
+
+
+@pytest.mark.unit
+def test_qualified_parameter_kinds() -> None:
+    source = "class A:\n    def f(self, /, x=1, *args, y, **kwargs): ..."
+    params = GetMethodSignatureTool()(source, "A.f")["parameters"]
+    assert [p["kind"] for p in params] == [
+        "POSITIONAL_ONLY",
+        "POSITIONAL_OR_KEYWORD",
+        "VAR_POSITIONAL",
+        "KEYWORD_ONLY",
+        "VAR_KEYWORD",
+    ]
+
+
+@pytest.mark.unit
+@pytest.mark.skipif(
+    sys.version_info < (3, 12), reason="PEP 695 requires Python 3.12"
+)
+def test_qualified_generic_method() -> None:
+    source = "class A:\n    def first[T](self, items: list[T]) -> T: ..."
+    result = GetMethodSignatureTool()(source, "A.first")
+    assert result["signature"] == "def first[T](self, items: list[T]) -> T"
+
+
+@pytest.mark.unit
+def test_source_checkout_uses_the_package_version() -> None:
+    import runpy
+    import tomllib
+    from importlib.metadata import PackageNotFoundError
+    from pathlib import Path
+    from unittest.mock import patch
+
+    import swarmauri_tool_getmethodsignature as package
+
+    with (Path(package.__file__).resolve().parents[1] / "pyproject.toml").open(
+        "rb"
+    ) as f:
+        expected = tomllib.load(f)["project"]["version"]
+    with patch("importlib.metadata.version", side_effect=PackageNotFoundError):
+        source = runpy.run_module(f"{package.__name__}.__init__")
+    assert source["__version__"] == expected

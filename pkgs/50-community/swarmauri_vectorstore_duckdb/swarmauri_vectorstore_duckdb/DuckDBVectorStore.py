@@ -1,12 +1,13 @@
-from typing import List, Literal, Dict, Any, Optional
-import os
 import json
+import os
+import re
+from typing import Any, Dict, List, Literal, Optional
+
 import duckdb
-from pydantic import Field, PrivateAttr
+from pydantic import Field, PrivateAttr, field_validator
 
 from swarmauri_vector_default import Vector
 from swarmauri_document_default import Document
-from swarmauri_embedding_doc2vec.Doc2VecEmbedding import Doc2VecEmbedding
 from swarmauri_similarity_cosine import CosineSimilarity
 
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
@@ -17,6 +18,9 @@ from swarmauri_base.vector_stores.VectorStoreSaveLoadMixin import (
     VectorStoreSaveLoadMixin,
 )
 from swarmauri_base.ComponentBase import ComponentBase
+
+
+_TABLE_NAME_PATTERN = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 
 
 @ComponentBase.register_type(VectorStoreBase, "DuckDBVectorStore")
@@ -47,9 +51,30 @@ class DuckDBVectorStore(
         default_factory=CosineSimilarity
     )
 
-    def __init__(self, **data):
+    @field_validator("table_name")
+    @classmethod
+    def _validate_table_name(cls, table_name: str) -> str:
+        if _TABLE_NAME_PATTERN.fullmatch(table_name) is None:
+            raise ValueError(
+                "table_name must start with an ASCII letter or underscore "
+                "and contain only ASCII letters, digits, or underscores"
+            )
+        return table_name
+
+    @property
+    def _table_identifier(self) -> str:
+        escaped_table_name = self.table_name.replace('"', '""')
+        return f'"{escaped_table_name}"'
+
+    def __init__(self, *, embedder=None, **data):
         super().__init__(**data)
-        self._embedder = Doc2VecEmbedding()
+        if embedder is None:
+            from swarmauri_embedding_doc2vec.Doc2VecEmbedding import (
+                Doc2VecEmbedding,
+            )
+
+            embedder = Doc2VecEmbedding()
+        self._embedder = embedder
 
         if not os.path.exists(self.persist_dir):
             os.makedirs(self.persist_dir)
@@ -88,7 +113,7 @@ class DuckDBVectorStore(
         embed_dim_str = f"[{self.embed_dim}]" if self.embed_dim else "[]"
         conn.execute(
             f"""
-            CREATE TABLE IF NOT EXISTS {self.table_name} (
+            CREATE TABLE IF NOT EXISTS {self._table_identifier} (
                 id VARCHAR PRIMARY KEY,
                 content TEXT,
                 embedding FLOAT{embed_dim_str},
@@ -129,7 +154,7 @@ class DuckDBVectorStore(
         # Ensure the document is properly prepared before insertion
         data = self._prepare_document(document)
         query = f"""
-            INSERT OR REPLACE INTO {self.table_name}
+            INSERT OR REPLACE INTO {self._table_identifier}
                 (id, content, embedding, metadata)
             VALUES (?, ?, ?, ?)
         """
@@ -170,7 +195,7 @@ class DuckDBVectorStore(
         data_list = list(zip(ids, contents, embeddings, metadatas))
 
         query = f"""
-            INSERT OR REPLACE INTO {self.table_name}
+            INSERT OR REPLACE INTO {self._table_identifier}
                 (id, content, embedding, metadata)
             VALUES (?, ?, ?, ?)
         """
@@ -183,7 +208,8 @@ class DuckDBVectorStore(
 
     def get_document(self, id: str) -> Optional[Document]:
         query = (
-            f"SELECT id, content, metadata FROM {self.table_name} WHERE id = ?"
+            f"SELECT id, content, metadata FROM {self._table_identifier} "
+            "WHERE id = ?"
         )
         if self.database_name == ":memory:":
             result = self._conn.execute(query, [id]).fetchone()
@@ -203,7 +229,7 @@ class DuckDBVectorStore(
         )
         select_query = f"""
             SELECT id, content, metadata, embedding
-            FROM {self.table_name}
+            FROM {self._table_identifier}
         """
 
         if self.database_name == ":memory:":
@@ -231,7 +257,7 @@ class DuckDBVectorStore(
         ]
 
     def delete_document(self, id: str) -> None:
-        query = f"DELETE FROM {self.table_name} WHERE id = ?"
+        query = f"DELETE FROM {self._table_identifier} WHERE id = ?"
         if self.database_name == ":memory:":
             self._conn.execute(query, [id])
         else:
@@ -239,7 +265,7 @@ class DuckDBVectorStore(
                 conn.execute(query, [id])
 
     def get_all_documents(self) -> List[Document]:
-        query = f"SELECT id, content, metadata FROM {self.table_name}"
+        query = f"SELECT id, content, metadata FROM {self._table_identifier}"
         if self.database_name == ":memory:":
             results = self._conn.execute(query).fetchall()
         else:
@@ -256,7 +282,7 @@ class DuckDBVectorStore(
         try:
             data = self._prepare_document(new_document)
             query = f"""
-                UPDATE {self.table_name}
+                UPDATE {self._table_identifier}
                 SET content = ?, embedding = ?, metadata = ?
                 WHERE id = ?
             """
