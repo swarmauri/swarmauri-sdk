@@ -25,7 +25,6 @@ dependencies = [
     "swarmauri_core>=0.11.9,<0.12",
     "swarmauri_base>=0.11.9,<0.12",
     "cryptography>=42",
-    "swarmauri_signing_dsse>=0.11.0,<0.12",
 ]
 license-files = ["LICENSE", "NOTICE"]
 
@@ -35,7 +34,6 @@ Source = "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standar
 Documentation = "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_provenance_intoto#readme"
 
 [tool.uv.sources]
-swarmauri_signing_dsse = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 

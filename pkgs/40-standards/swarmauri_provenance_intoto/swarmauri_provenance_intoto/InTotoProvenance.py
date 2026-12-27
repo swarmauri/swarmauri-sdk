@@ -18,11 +18,24 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
     Ed25519PrivateKey,
     Ed25519PublicKey,
 )
-from swarmauri_signing_dsse import dsse_pae
 
 STATEMENT = "https://in-toto.io/Statement/v1"
 PAYLOAD = "application/vnd.in-toto+json"
 PREDICATE = "https://swarmauri.com/provenance/v1"
+
+
+def _pae(payload: bytes) -> bytes:
+    """DSSE v1 pre-authentication encoding for this fixed payload type."""
+    media_type = PAYLOAD.encode("ascii")
+    return b" ".join(
+        (
+            b"DSSEv1",
+            str(len(media_type)).encode("ascii"),
+            media_type,
+            str(len(payload)).encode("ascii"),
+            payload,
+        )
+    )
 
 
 @ComponentBase.register_type(ProvenanceBase, "InTotoProvenance")
@@ -78,7 +91,7 @@ class InTotoProvenance(DetachedProvenanceBase):
             raise ValueError("Expected Ed25519 and a matching artifact")
         payload = self.encode(manifest.data)
         signature = Ed25519PrivateKey.from_private_bytes(material).sign(
-            dsse_pae(PAYLOAD, payload)
+            _pae(payload)
         )
         return SignedArtifact(
             artifact,
@@ -116,7 +129,7 @@ class InTotoProvenance(DetachedProvenanceBase):
     ) -> bool:
         try:
             Ed25519PublicKey.from_public_bytes(public_key).verify(
-                proof[:64], dsse_pae(PAYLOAD, proof[64:])
+                proof[:64], _pae(proof[64:])
             )
             return True
         except InvalidSignature:
