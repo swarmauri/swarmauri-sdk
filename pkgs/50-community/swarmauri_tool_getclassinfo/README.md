@@ -204,7 +204,18 @@ Count returned errors by input file at the caller. Avoid logging proprietary sou
 
 ### Security and Resource Limits
 
-Parsing does not execute the input. Limit the size and nesting of untrusted source before parsing. The Python parser consumes memory and stack space.
+The tool checks the UTF-8 size of one module before parsing. It accepts up to
+2 MiB (2,097,152 bytes), including comments and whitespace. A character can
+occupy more than one byte.
+
+The tool returns up to 10,000 candidate references in source order. On the
+10,001st match it stops before sorting or rendering the references. Invalid
+UTF-8, oversized source and excess matches each return only an `error`
+message, without source text or partial class data. For example, an oversized
+module returns `{"error": "Source exceeds 2 MiB."}`.
+
+Parsing does not execute the input. Limit nesting in untrusted input because
+the Python parser also consumes stack space.
 
 ### Compatibility
 

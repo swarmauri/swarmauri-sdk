@@ -9,6 +9,10 @@ from swarmauri_base.tools.ToolBase import ToolBase
 from swarmauri_standard.tools.Parameter import Parameter
 
 
+_MAX_BYTES = 2 * 1024 * 1024
+_MAX_REFERENCES = 10_000
+
+
 class _ClassIndex(ast.NodeVisitor):
     """Index class paths without importing bases or evaluating decorators."""
 
@@ -83,19 +87,19 @@ class _Members(ast.NodeVisitor):
     visit_FunctionDef = visit_AsyncFunctionDef = _method
 
 
-def _references(tree: ast.Module, name: str) -> list[dict[str, Any]]:
-    """Return possible reads in source order, without claiming resolution."""
-    nodes = [
-        n
-        for n in ast.walk(tree)
-        if (
-            isinstance(n, ast.Name)
-            and n.id == name
-            or isinstance(n, ast.Attribute)
-            and n.attr == name
-        )
-        and isinstance(n.ctx, ast.Load)
-    ]
+def _references(tree: ast.Module, name: str) -> list[dict[str, Any]] | None:
+    """Return possible reads in source order, or None on overflow."""
+    nodes: list[ast.Name | ast.Attribute] = []
+    for n in ast.walk(tree):
+        if not isinstance(n, (ast.Name, ast.Attribute)):
+            continue
+        if not isinstance(n.ctx, ast.Load):
+            continue
+        if (n.id if isinstance(n, ast.Name) else n.attr) != name:
+            continue
+        if len(nodes) >= _MAX_REFERENCES:
+            return None
+        nodes.append(n)
     nodes.sort(key=lambda n: (n.lineno, n.col_offset))
     return [{"line": n.lineno, "expression": ast.unparse(n)} for n in nodes]
 
@@ -103,6 +107,9 @@ def _references(tree: ast.Module, name: str) -> list[dict[str, Any]]:
 def _describe(
     tree: ast.Module, path: str, node: ast.ClassDef
 ) -> dict[str, Any]:
+    references = _references(tree, node.name)
+    if references is None:
+        return {"error": "Too many reference candidates."}
     members = _Members()
     for statement in node.body:
         members.visit(statement)
@@ -117,7 +124,7 @@ def _describe(
         "attributes": members.attributes,
         "methods": members.methods,
         "nested_classes": members.nested,
-        "references": _references(tree, node.name),
+        "references": references,
     }
 
 
@@ -154,10 +161,23 @@ class GetClassInfoTool(ToolBase):
     def __call__(self, source: str, class_name: str) -> dict[str, Any]:
         """Return class metadata or an error for an invalid lookup.
 
+        The source must fit in 2 MiB of UTF-8. More than 10,000 candidate
+        references also returns an error without partial results.
+
         Args:
             source: Text of one Python module.
             class_name: Bare or dotted name. Module classes win ties.
         """
+        if not isinstance(source, str):
+            return {"error": "Supply valid UTF-8 source text."}
+        if len(source) > _MAX_BYTES:
+            return {"error": "Source exceeds 2 MiB."}
+        try:
+            size = len(source.encode("utf-8"))
+        except UnicodeEncodeError:
+            return {"error": "Supply valid UTF-8 source text."}
+        if size > _MAX_BYTES:
+            return {"error": "Source exceeds 2 MiB."}
         try:
             tree = ast.parse(source)
             index = _ClassIndex()

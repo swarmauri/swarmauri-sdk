@@ -1,7 +1,10 @@
 """Exercise registration, persistence and source inspection."""
 
+import ast
+import importlib
 import json
 from importlib.metadata import entry_points
+from unittest.mock import Mock
 
 import pytest
 
@@ -118,3 +121,57 @@ class Items:
     assert tool(source + "class Row: pass", "Row")["line"] == 5
     assert "error" in tool(source * 2, "Items.Row")
     assert "error" in tool(source, "other.Items.Row")
+
+
+_UTF8_SOURCE = "class Row: pass  # \u00e9"
+_BYTE_BUDGET = len(_UTF8_SOURCE.encode("utf-8"))
+
+
+def test_exact_utf8_budget(monkeypatch) -> None:
+    module = importlib.import_module(GetClassInfoTool.__module__)
+    monkeypatch.setattr(module, "_MAX_BYTES", _BYTE_BUDGET)
+    assert GetClassInfoTool()(_UTF8_SOURCE, "Row")["name"] == "Row"
+
+
+@pytest.mark.parametrize(
+    "invalid, message",
+    [
+        (_UTF8_SOURCE + "\n", "Source exceeds 2 MiB."),
+        ("\ud800", "Supply valid UTF-8 source text."),
+    ],
+)
+def test_invalid_source_never_parsed(monkeypatch, invalid, message) -> None:
+    module = importlib.import_module(GetClassInfoTool.__module__)
+    monkeypatch.setattr(module, "_MAX_BYTES", _BYTE_BUDGET)
+    parser = Mock()
+    monkeypatch.setattr(module, "ast", parser)
+    assert GetClassInfoTool()(invalid, "Row") == {"error": message}
+    parser.parse.assert_not_called()
+
+
+def test_exact_reference_limit_preserves_source_order(monkeypatch) -> None:
+    module = importlib.import_module(GetClassInfoTool.__module__)
+    monkeypatch.setattr(module, "_MAX_REFERENCES", 2)
+    source = "class Row: pass\nif flag:\n    other.Row()\nRow()"
+    assert GetClassInfoTool()(source, "Row")["references"] == [
+        {"line": 3, "expression": "other.Row"},
+        {"line": 4, "expression": "Row"},
+    ]
+
+
+def test_excess_reference_stops_before_rendering(monkeypatch) -> None:
+    module = importlib.import_module(GetClassInfoTool.__module__)
+    monkeypatch.setattr(module, "_MAX_REFERENCES", 2)
+    walk = ast.walk
+
+    def checked_walk(tree):
+        yield from walk(tree)
+        pytest.fail("Traversal continued past the third match")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(ast, "walk", checked_walk)
+        patch.setattr(ast, "unparse", Mock(side_effect=AssertionError))
+        result = GetClassInfoTool()(
+            "class Row: pass\nRow, other.Row, Row", "Row"
+        )
+    assert result == {"error": "Too many reference candidates."}
