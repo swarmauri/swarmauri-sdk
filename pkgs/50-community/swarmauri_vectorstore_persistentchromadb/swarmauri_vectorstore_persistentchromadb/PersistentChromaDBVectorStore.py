@@ -7,7 +7,6 @@ from pydantic import AnyHttpUrl
 from typing import List, Union, Literal
 
 from swarmauri_document_default import Document
-from swarmauri_embedding_doc2vec.Doc2VecEmbedding import Doc2VecEmbedding
 
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
@@ -35,7 +34,7 @@ class PersistentChromaDBVectorStore(
 
     server_url: AnyHttpUrl | None = None
 
-    def __init__(self, **kwargs):
+    def __init__(self, *, embedder=None, **kwargs):
         """
         Initialize the PersistentChromaDBVectorStore.
 
@@ -45,7 +44,13 @@ class PersistentChromaDBVectorStore(
         """
         super().__init__(**kwargs)
 
-        self._embedder = Doc2VecEmbedding(vector_size=self.vector_size)
+        if embedder is None:
+            from swarmauri_embedding_doc2vec.Doc2VecEmbedding import (
+                Doc2VecEmbedding,
+            )
+
+            embedder = Doc2VecEmbedding(vector_size=self.vector_size)
+        self._embedder = embedder
 
     def connect(self) -> None:
         """

@@ -1,18 +1,40 @@
-import pytest
-import os
 import json
+import os
+
+import duckdb
+import pytest
 from swarmauri_document_default import Document
 from swarmauri_vectorstore_duckdb.DuckDBVectorStore import DuckDBVectorStore
+from swarmauri_vector_default import Vector
+
+
+class ContractEmbedding:
+    resource = "Embedding"
+
+    def fit(self, texts):
+        return self
+
+    def transform(self, texts):
+        return [
+            Vector(
+                value=[1.0, float(len(text)), float(sum(text.encode()) % 97)]
+            )
+            for text in texts
+        ]
 
 
 @pytest.fixture(params=[":memory:", "test_db.db"])
 def vector_store(request, tmp_path):
     if request.param == ":memory:":
-        vs = DuckDBVectorStore(database_name=":memory:")
+        vs = DuckDBVectorStore(
+            embedder=ContractEmbedding(), database_name=":memory:"
+        )
     else:
         db_path = tmp_path / request.param
         vs = DuckDBVectorStore(
-            database_name=str(db_path), persist_dir=str(tmp_path)
+            embedder=ContractEmbedding(),
+            database_name=str(db_path),
+            persist_dir=str(tmp_path),
         )
     vs.connect()
     yield vs
@@ -59,6 +81,64 @@ def test_serialization(vector_store):
         vector_store.id
         == vector_store.model_validate_json(vector_store.model_dump_json()).id
     )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "table_name",
+    [
+        'documents"',
+        "documents; DROP TABLE protected",
+        "documents -- comment",
+        "tenant documents",
+        "tenant.documents",
+    ],
+)
+def test_rejects_unsafe_table_names(table_name):
+    with pytest.raises(ValueError, match="table_name must start"):
+        DuckDBVectorStore(
+            embedder=ContractEmbedding(),
+            database_name=":memory:",
+            table_name=table_name,
+        )
+
+
+@pytest.mark.unit
+def test_custom_table_name_roundtrip():
+    store = DuckDBVectorStore(
+        embedder=ContractEmbedding(),
+        database_name=":memory:",
+        table_name="tenant_42_documents",
+    )
+    try:
+        document = Document(id="custom", content="Custom table document")
+        store.add_document(document)
+
+        retrieved_document = store.get_document(document.id)
+
+        assert retrieved_document is not None
+        assert retrieved_document.content == document.content
+    finally:
+        store.disconnect()
+
+
+@pytest.mark.unit
+def test_reassigned_table_name_cannot_inject_sql():
+    store = DuckDBVectorStore(
+        embedder=ContractEmbedding(), database_name=":memory:"
+    )
+    document = Document(id="protected", content="Protected document")
+    try:
+        store.add_document(document)
+        store.table_name = 'documents"; DELETE FROM documents; --'
+
+        with pytest.raises(duckdb.CatalogException):
+            store.get_all_documents()
+
+        store.table_name = "documents"
+        assert store.get_document(document.id) is not None
+    finally:
+        store.disconnect()
 
 
 def test_add_and_get_document(vector_store):
@@ -160,3 +240,17 @@ def test_model_dump_json(vector_store, sample_documents):
 
     # Ensure the connection is closed during serialization
     assert vector_store._conn is None
+
+
+@pytest.mark.i9n
+def test_real_doc2vec_roundtrip(sample_documents):
+    store = DuckDBVectorStore(database_name=":memory:")
+    store.connect()
+    try:
+        store.add_documents(sample_documents)
+        assert (
+            len(store.retrieve(query=sample_documents[0].content, top_k=1))
+            == 1
+        )
+    finally:
+        store.disconnect()

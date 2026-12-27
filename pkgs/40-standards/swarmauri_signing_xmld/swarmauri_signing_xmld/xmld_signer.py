@@ -35,6 +35,10 @@ except Exception:  # pragma: no cover
     _CRYPTO_OK = False
 
 
+_MAX_XML_DOCUMENT_BYTES = 10 * 1024 * 1024
+_MAX_XML_DEPTH = 256
+
+
 def _ensure_deps() -> None:
     if not _LXML_OK:
         raise RuntimeError(
@@ -60,19 +64,44 @@ async def _stream_to_bytes(stream: StreamLike) -> bytes:
     raise TypeError("Unsupported stream payload for XMLDSigner")
 
 
+def _parse_xml(data: Any) -> Any:
+    _ensure_deps()
+    if isinstance(data, (bytes, bytearray)):
+        xml_data = bytes(data)
+    elif isinstance(data, str):
+        xml_data = data.encode("utf-8")
+    else:
+        raise TypeError("XML canonicalization expects bytes or str input")
+
+    if len(xml_data) > _MAX_XML_DOCUMENT_BYTES:
+        raise ValueError("XML document exceeds the maximum allowed size")
+
+    parser = etree.XMLParser(
+        resolve_entities=False,
+        load_dtd=False,
+        no_network=True,
+        huge_tree=False,
+    )
+    document = etree.fromstring(xml_data, parser=parser)
+    if document.getroottree().docinfo.doctype:
+        raise ValueError("XML DOCTYPE declarations are not allowed")
+
+    pending = [(document, 1)]
+    while pending:
+        element, depth = pending.pop()
+        if depth > _MAX_XML_DEPTH:
+            raise ValueError("XML document exceeds the maximum allowed depth")
+        pending.extend((child, depth + 1) for child in element)
+    return document
+
+
 def _canon_xml(
     data: Any,
     *,
     canon: str = "c14n",
     inclusive_ns: Optional[Sequence[str]] = None,
 ) -> bytes:
-    _ensure_deps()
-    if isinstance(data, (bytes, bytearray)):
-        document = etree.fromstring(bytes(data))
-    elif isinstance(data, str):
-        document = etree.fromstring(data.encode("utf-8"))
-    else:
-        raise TypeError("XML canonicalization expects bytes or str input")
+    document = _parse_xml(data)
     if canon in (None, "c14n"):
         return etree.tostring(
             document,

@@ -350,7 +350,7 @@ Foundational packages:
 
 - [swarmauri_core](https://pypi.org/project/swarmauri_core/) defines embedding interfaces.
 - [swarmauri_base](https://pypi.org/project/swarmauri_base/) provides `EmbeddingBase`.
-- [swarmauri_standard](https://pypi.org/project/swarmauri_standard/) provides `Vector`.
+- [swarmauri_vector_default](https://pypi.org/project/swarmauri_vector_default/) provides `Vector`.
 - [swarmauri](https://pypi.org/project/swarmauri/) provides namespace imports and plugin discovery.
 
 ### Project Links

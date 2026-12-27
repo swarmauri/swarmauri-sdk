@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       bump_type:
-        description: "Bump type {major,minor,patch,finalize}"
+        description: "Bump type {major,minor,patch,finalize,preserve}"
         required: false
         default: "patch"
       set_version:
@@ -65,7 +65,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/pypi_environment.py
 
+      - name: Check package formatting and lint
+        uses: ./.github/actions/lint-members
+        with:
+          members: '[${{ toJSON(inputs.member) }}]'
+
   test:
+    outputs:
+      changed: ${{ steps.patch.outputs.changed }}
     needs: package-info
     if: ${{ !cancelled() && needs.package-info.result == 'success' }}
     runs-on: ubuntu-latest
@@ -79,9 +86,10 @@ jobs:
           python-version: '3.12'
 
       - name: Install dependencies for testing
-        run: pip install uv pytest toml packaging
+        run: pip install uv==0.13.6 toml packaging
 
       - name: Bump Version Placeholder
+        if: inputs.bump_type != 'preserve' || inputs.set_version != ''
         env:
           SET_VERSION: ${{ inputs.set_version }}
           BUMP_TYPE: ${{ inputs.bump_type }}
@@ -99,22 +107,6 @@ jobs:
 
           uv run --active scripts/bump_pyproject_version.py "${VERSION_ARG[@]}" "$GITHUB_WORKSPACE/pkgs/$MEMBER/pyproject.toml"
 
-      - name: Ruff format
-        run: |
-          cd pkgs
-          MEMBER="${{ github.event.inputs.member }}"
-          PACKAGE_NAME="${{ needs.package-info.outputs.package_name }}"
-          echo "::notice::Running Ruff format on $MEMBER"
-          uv run --directory "$MEMBER" --package "$PACKAGE_NAME" --isolated --active --with "ruff==0.15.21" ruff format --check . --config "${{ github.workspace }}/pkgs/pyproject.toml"
-
-      - name: Ruff lint check
-        run: |
-          cd pkgs
-          MEMBER="${{ github.event.inputs.member }}"
-          PACKAGE_NAME="${{ needs.package-info.outputs.package_name }}"
-          echo "::notice::Running Ruff lint check on $MEMBER"
-          uv run --directory "$MEMBER" --package "$PACKAGE_NAME" --isolated --active --with "ruff==0.15.21" ruff check . --config "${{ github.workspace }}/pkgs/pyproject.toml"
-
       - name: Run tests
         run: |
           cd pkgs
@@ -123,32 +115,29 @@ jobs:
           echo "::notice::Running pytest for package: $PACKAGE_NAME"
           uv run --directory "$MEMBER" --package "$PACKAGE_NAME" --isolated --active pytest -vvv
 
-      - name: Create patch for changes
-        if: always()
+      - name: Record tested member changes
+        id: patch
+        env:
+          PRESERVE: ${{ inputs.bump_type == 'preserve' && inputs.set_version == '' }}
+          MEMBER: ${{ inputs.member }}
         run: |
-          mkdir -p patches
-          MEMBER="${{ github.event.inputs.member }}"
-          SAFE_MEMBER=$(echo "$MEMBER" | tr '/' '-')
-          echo "::notice::Creating patch file for changed files in $MEMBER..."
-          git diff HEAD -- pkgs/"$MEMBER" > patches/patch_${SAFE_MEMBER}.patch
-          if [ ! -s "patches/patch_${SAFE_MEMBER}.patch" ]; then
-            echo "::warning::No changes detected for $MEMBER, the patch file is empty."
+          git diff --binary HEAD -- "pkgs/$MEMBER" > member.patch
+          if test -s member.patch; then
+            if [[ "$PRESERVE" == true ]]; then
+              echo "::error::Preserve mode produced unexpected changes"
+              exit 1
+            fi
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Set safe member variable
-        if: always()
-        id: set_safe_member
-        run: |
-          echo "SAFE_MEMBER=$(echo '${{ github.event.inputs.member }}' | tr '/' '-')" >> $GITHUB_OUTPUT
-          echo "::notice::Safe member name set to $SAFE_MEMBER"
-
-      - name: Upload patch artifact
-        if: always()
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
+        if: steps.patch.outputs.changed == 'true'
         with:
-          name: patch-${{ steps.set_safe_member.outputs.SAFE_MEMBER }}
-          path: patches/patch_${{ steps.set_safe_member.outputs.SAFE_MEMBER }}.patch
-          if-no-files-found: warn
+          name: tested-patch
+          path: member.patch
+          if-no-files-found: error
 
   commit:
     name: Commit Changes
@@ -156,33 +145,19 @@ jobs:
       release_sha: ${{ steps.commit.outputs.release_sha }}
     needs: test
     runs-on: ubuntu-latest
-    if: ${{ !cancelled() && needs.test.result == 'success' }}
+    if: ${{ !cancelled() && needs.test.result == 'success' && needs.test.outputs.changed == 'true' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/download-artifact@v4
         with:
-          python-version: '3.12'
-
-      - name: Download patch artifacts
-        uses: actions/download-artifact@v4
-        with:
+          name: tested-patch
           path: patches
-
-      - name: List downloaded artifacts
-        run: ls -R patches || true
-
-      - name: Apply patches
-        run: |
-          find patches -type f -name "*.patch" -size +0c | while read -r patch; do
-            echo "Applying patch $patch"
-            git apply -p1 "$patch"
-          done
-          rm -rf patches
+      - name: Apply tested changes
+        run: git apply --index patches/member.patch
 
       - name: Configure SSH for deploy key
         run: |
@@ -197,7 +172,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add .
           if ! git diff-index --quiet HEAD; then
             echo "::notice::Changes detected; committing and pushing..."
             git commit -m "chore: apply automatic formatting and lint fixes"
@@ -210,7 +184,7 @@ jobs:
 
   pypi_approval_gate:
     needs: [test, commit, package-info]
-    if: ${{ !cancelled() && needs.test.result == 'success' && needs.commit.result == 'success' && needs.package-info.outputs.requires_approval == 'true' }}
+    if: ${{ !cancelled() && needs.test.result == 'success' && ((needs.test.outputs.changed == 'false' && needs.commit.result == 'skipped') || (needs.commit.result == 'success' && needs.commit.outputs.release_sha != '')) && needs.package-info.outputs.requires_approval == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
@@ -222,9 +196,9 @@ jobs:
           echo "::notice::Approval gate for '${{ needs.package-info.outputs.package_name }}'. Use the 'Review deployments' banner to Approve and deploy."
 
   release:
-    needs: [commit, package-info, pypi_approval_gate]
+    needs: [test, commit, package-info, pypi_approval_gate]
     runs-on: ubuntu-latest
-    if: ${{ !cancelled() && needs.commit.result == 'success' && needs.commit.outputs.release_sha != '' && ((needs.package-info.outputs.requires_approval == 'false' && needs.pypi_approval_gate.result == 'skipped') || needs.pypi_approval_gate.result == 'success') }}
+    if: ${{ !cancelled() && needs.test.result == 'success' && ((needs.test.outputs.changed == 'false' && needs.commit.result == 'skipped') || (needs.commit.result == 'success' && needs.commit.outputs.release_sha != '')) && ((needs.package-info.outputs.requires_approval == 'false' && needs.pypi_approval_gate.result == 'skipped') || needs.pypi_approval_gate.result == 'success') }}
     environment:
       name: ${{ needs.package-info.outputs.publish_environment }}
       url: https://pypi.org/project/${{ needs.package-info.outputs.package_name }}/
@@ -237,8 +211,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          ref: ${{ needs.commit.outputs.release_sha }}
+          ref: ${{ needs.commit.outputs.release_sha || github.sha }}
           fetch-depth: 0
+          filter: blob:none
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -246,7 +221,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install build tooling
-        run: pip install uv pytest toml packaging
+        run: pip install uv==0.13.6 toml packaging
 
       - name: Build
         run: |

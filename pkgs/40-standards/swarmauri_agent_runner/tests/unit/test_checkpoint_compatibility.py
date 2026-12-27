@@ -70,11 +70,13 @@ def test_old_database_resumes_and_concurrent_decisions_dispatch_once(tmp_path):
     )
 
     class CompetingRunner(AgentRunner):
-        def load(self, run_id):
-            state = super().load(run_id)
+        def _approval(self, state, tool, arguments):
+            # Both contenders must fingerprint the same invocation before
+            # dispatch can mutate the shared call log.
+            request = super()._approval(state, tool, arguments)
             if state.status == "approval_required":
                 barrier.wait(timeout=5)
-            return state
+            return request
 
     def decide(_):
         runner = CompetingRunner(model, SqliteRunStore(path=path), **settings)

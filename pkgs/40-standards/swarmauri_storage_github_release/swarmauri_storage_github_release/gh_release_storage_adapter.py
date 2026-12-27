@@ -131,13 +131,7 @@ class GithubReleaseStorageAdapter(StorageAdapterBase):
     # convenience
     def upload_dir(self, src: str | os.PathLike, *, prefix: str = "") -> None:
         """Upload all files under *src* using an optional *prefix*."""
-        base = Path(src)
-        for path in base.rglob("*"):
-            if path.is_file():
-                rel = path.relative_to(base).as_posix()
-                key = self.compose_key(prefix, rel)
-                with path.open("rb") as fh:
-                    self.upload(key, fh)
+        super().upload_dir(src, prefix=prefix)
 
     def iter_prefix(self, prefix: str):
         """Yield asset keys under *prefix*."""

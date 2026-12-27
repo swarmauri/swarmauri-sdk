@@ -168,6 +168,7 @@ class ResourceTypes(Enum):
     MATRIX = "Matrix"
     MRE_CRYPTO = "MreCrypto"
     PROMPT_TEMPLATE = "PromptTemplate"
+    PROVENANCE = "Provenance"
     SIGNING = "Signing"
     CIPHER_SUITE = "CipherSuite"
     TRACER = "Tracer"

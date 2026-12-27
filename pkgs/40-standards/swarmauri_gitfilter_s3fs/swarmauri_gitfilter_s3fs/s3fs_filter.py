@@ -75,13 +75,7 @@ class S3FSFilter(StorageAdapterBase, GitFilterBase):
         return self._fs.open(src, "rb")
 
     def upload_dir(self, src: str | os.PathLike, *, prefix: str = "") -> None:
-        base = Path(src)
-        for path in base.rglob("*"):
-            if path.is_file():
-                rel = path.relative_to(base).as_posix()
-                key = self.compose_key(prefix, rel)
-                with path.open("rb") as fh:
-                    self.upload(key, fh)
+        super().upload_dir(src, prefix=prefix)
 
     def iter_prefix(self, prefix: str):
         base = self._full_key(prefix)

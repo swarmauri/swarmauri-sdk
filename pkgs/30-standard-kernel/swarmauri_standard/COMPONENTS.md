@@ -1,5 +1,7 @@
 # Migrating standalone components
 
+See the [agent, readability, speech, model, tracing and schema converter import map](../../../docs/migrations/standard-components.md) for the latest breaking changes.
+
 Install each distribution you use and replace old imports. The kernel no longer re-exports these components. Update configuration strings, mock targets and serialized Python module paths too. Existing pickles that refer to removed modules need migration in their original environment before upgrading.
 
 ## From a checkout

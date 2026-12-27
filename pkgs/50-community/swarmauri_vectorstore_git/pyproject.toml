@@ -29,7 +29,6 @@ dependencies = [
     "rich>=13.9.4",
     "swarmauri_core",
     "swarmauri_base>=0.11.3,<0.12",
-    "swarmauri_standard",
 ]
 keywords = [
     "swarmauri",
@@ -46,7 +45,6 @@ swarmauri_embedding_local_tfidf = { workspace = true }
 swarmauri_similarity_cosine = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 
 [tool.pytest.ini_options]
 norecursedirs = ["combined", "scripts"]

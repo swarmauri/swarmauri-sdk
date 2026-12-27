@@ -133,6 +133,57 @@ def test_canon_xml_default_from_bytes() -> None:
     assert canonical == b"<root><child/></root>"
 
 
+@pytest.mark.parametrize(
+    "xml",
+    [
+        (
+            b'<!DOCTYPE root [<!ENTITY xxe SYSTEM "file:///etc/passwd">]>'
+            b"<root>&xxe;</root>"
+        ),
+        (
+            b'<!DOCTYPE root SYSTEM "https://attacker.invalid/external.dtd">'
+            b"<root/>"
+        ),
+        (
+            '<?xml version="1.0" encoding="UTF-16"?>'
+            '<!DOCTYPE root [<!ENTITY xxe SYSTEM "file:///etc/passwd">]>'
+            "<root>&xxe;</root>"
+        ).encode("utf-16"),
+    ],
+)
+def test_canon_xml_rejects_external_doctype(xml: bytes) -> None:
+    with pytest.raises(ValueError, match="DOCTYPE declarations"):
+        _canon_xml(xml)
+
+
+def test_canon_xml_allows_doctype_text_in_cdata() -> None:
+    canonical = _canon_xml("<root><![CDATA[<!DOCTYPE root>]]></root>")
+
+    assert b"DOCTYPE root" in canonical
+
+
+def test_canon_xml_rejects_oversized_input(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from swarmauri_signing_xmld import xmld_signer
+
+    monkeypatch.setattr(xmld_signer, "_MAX_XML_DOCUMENT_BYTES", 6)
+
+    with pytest.raises(ValueError, match="maximum allowed size"):
+        _canon_xml(b"<root/>")
+
+
+def test_canon_xml_rejects_excessive_depth(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from swarmauri_signing_xmld import xmld_signer
+
+    monkeypatch.setattr(xmld_signer, "_MAX_XML_DEPTH", 2)
+
+    with pytest.raises(ValueError, match="maximum allowed depth"):
+        _canon_xml("<root><child><grandchild/></child></root>")
+
+
 def test_canon_xml_c14n11_from_str() -> None:
     xml = "<root><child attr='1'/></root>"
 

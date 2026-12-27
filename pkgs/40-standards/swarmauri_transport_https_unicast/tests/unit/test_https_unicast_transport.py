@@ -207,6 +207,7 @@ async def test_request_applies_security_headers_and_verifies_response_jws() -> (
 
     async def handler(request: httpx.Request) -> httpx.Response:
         request_body = await request.aread()
+        assert request.url == httpx.URL("https://example.test/orders")
         assert request.headers["Authorization"] == "Bearer test-token"
         assert request.headers["X-Signature"] == http_signature(
             "shared-secret", request_body
@@ -246,6 +247,67 @@ async def test_request_applies_security_headers_and_verifies_response_jws() -> (
     assert headers["x-response-jws"] == response_jws
     assert transport.last_evidence.response_jws_verified is True
     assert transport.last_evidence.cipher_alg == "TLS_AES_256_GCM_SHA384"
+
+
+@pytest.mark.unit
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "path",
+    [
+        "https://attacker.test/collect",
+        "//attacker.test/collect",
+        "https://user@attacker.test/collect",
+        "%68%74%74%70%73%3A%2F%2Fattacker.test/collect",
+        "https://example.test:444/collect",
+    ],
+)
+async def test_request_rejects_non_relative_targets(path: str) -> None:
+    async def handler(request: httpx.Request) -> httpx.Response:
+        pytest.fail(f"unsafe request reached {request.url}")
+
+    transport = HttpsUnicastTransport(
+        base_url="https://example.test",
+        security_policy=HttpsSecurityPolicy(bearer_token="test-token"),
+        httpx_transport=httpx.MockTransport(handler),
+    )
+
+    with pytest.raises(ValueError, match="path must be relative"):
+        await transport.request("POST", path, body=b"secret")
+
+
+@pytest.mark.unit
+@pytest.mark.asyncio
+async def test_request_rejects_redirect_following() -> None:
+    async def handler(request: httpx.Request) -> httpx.Response:
+        pytest.fail(f"redirecting request reached {request.url}")
+
+    transport = HttpsUnicastTransport(
+        base_url="https://example.test",
+        security_policy=HttpsSecurityPolicy(bearer_token="test-token"),
+        httpx_transport=httpx.MockTransport(handler),
+    )
+
+    with pytest.raises(ValueError, match="redirect following"):
+        await transport.request(
+            "POST", "/orders", body=b"secret", follow_redirects=True
+        )
+
+
+@pytest.mark.unit
+@pytest.mark.asyncio
+async def test_request_rejects_client_origin_override() -> None:
+    async def handler(request: httpx.Request) -> httpx.Response:
+        pytest.fail(f"overridden origin reached {request.url}")
+
+    transport = HttpsUnicastTransport(
+        base_url="https://example.test",
+        security_policy=HttpsSecurityPolicy(bearer_token="test-token"),
+        httpx_transport=httpx.MockTransport(handler),
+    )
+
+    async with transport.client(base_url="https://attacker.test"):
+        with pytest.raises(ValueError, match="configured origin"):
+            await transport.request("POST", "/orders", body=b"secret")
 
 
 @pytest.mark.unit
