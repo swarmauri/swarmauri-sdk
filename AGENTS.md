@@ -11,6 +11,15 @@ Follow these high-level steps when updating this repository:
 Plugins should be instantiated directly;
 avoid using the ``PluginManager`` unless explicitly directed otherwise.
 
+## Test placement
+
+Write new tests as pytest modules. Either of these approaches is valid.
+
+- Add a test to the owning package’s `tests/` directory.
+- Create or extend a standalone pytest plugin and place the test in its `src/` tree.
+
+A plugin is useful when several packages share the same checks.
+
 ## Swarmauri Package Requirements
 
 - Every active Python package must declare `"readme-standards==0.1.6; python_version >= '3.11'"`
