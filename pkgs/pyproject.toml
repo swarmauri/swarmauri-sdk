@@ -521,6 +521,7 @@ members = [
     "60-plugins/swarmauri_tool_signcontent",
     "60-plugins/swarmauri_tool_verifycontent",
     "60-plugins/swarmauri_tool_signimage",
+    "60-plugins/swarmauri_tool_verifyimage",
     "60-plugins/swarmauri_toolkit_image",
     "60-plugins/swarmauri_agent_image_tool",
     "60-plugins/swarmauri_agent_image_skill",
@@ -785,6 +786,7 @@ members = [
     "40-standards/swarmauri_skill_dummy_local",
     "40-standards/swarmauri_skill_image_generation",
     "40-standards/swarmauri_skill_image_signing",
+    "40-standards/swarmauri_skill_image_verification",
     "40-standards/swarmauri_skill_filesystem",
     "40-standards/swarmauri_skill_local",
     "40-standards/swarmauri_signing_ca",
@@ -1256,6 +1258,7 @@ swarmauri_tool_inspectcontent = { workspace = true }
 swarmauri_tool_signcontent = { workspace = true }
 swarmauri_tool_verifycontent = { workspace = true }
 swarmauri_tool_signimage = { workspace = true }
+swarmauri_tool_verifyimage = { workspace = true }
 swarmauri_toolkit_image = { workspace = true }
 swarmauri_agent_image_tool = { workspace = true }
 swarmauri_agent_image_skill = { workspace = true }
@@ -1548,6 +1551,7 @@ swarmauri_skill_dummy_filesystem = { workspace = true }
 swarmauri_skill_dummy_local = { workspace = true }
 swarmauri_skill_image_generation = { workspace = true }
 swarmauri_skill_image_signing = { workspace = true }
+swarmauri_skill_image_verification = { workspace = true }
 swarmauri_skill_filesystem = { workspace = true }
 swarmauri_skill_local = { workspace = true }
 swarmauri_signing_ca = { workspace = true }
