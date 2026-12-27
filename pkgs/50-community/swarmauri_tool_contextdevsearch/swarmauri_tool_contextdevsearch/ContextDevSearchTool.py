@@ -1,5 +1,6 @@
 """Third-party community adapter for Context.dev's hosted search API."""
 
+import json
 from typing import Any, Literal
 from urllib.parse import urlsplit
 
@@ -8,6 +9,9 @@ from pydantic import ConfigDict, Field, SecretStr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.tools.ToolBase import ToolBase
 from swarmauri_standard.tools.Parameter import Parameter
+
+# Largest decoded response body accepted from the provider (2 MiB).
+MAX_RESPONSE_BYTES = 2 * 1024 * 1024
 
 
 @ComponentBase.register_type(ToolBase, "ContextDevSearchTool")
@@ -53,6 +57,7 @@ class ContextDevSearchTool(ToolBase):
         The provider receives the query, limit and web index settings.
         Treat returned links and excerpts as untrusted web content. This
         tool preserves provider order and does not verify the linked pages.
+        Responses are limited to 2 MiB after decompression.
 
         Args:
             query (str): Nonempty public-web query, up to 500 characters.
@@ -63,7 +68,8 @@ class ContextDevSearchTool(ToolBase):
 
         Raises:
             ValueError: If the query, limit, or credential is invalid.
-            RuntimeError: If the provider request or response fails.
+            RuntimeError: If the provider request or response fails, or the
+                decoded response is larger than 2 MiB.
         """
         if not isinstance(query, str) or not query.strip() or len(query) > 500:
             raise ValueError("query must contain between 1 and 500 characters")
@@ -73,10 +79,14 @@ class ContextDevSearchTool(ToolBase):
         if not key or "${" in key or any(not 33 <= ord(c) <= 126 for c in key):
             raise ValueError("api_key must be a bound, nonblank credential")
 
-        response = None
+        status = None
+        body = bytearray()
+        too_large = False
         try:
-            with httpx.Client(timeout=60.0, follow_redirects=False) as client:
-                response = client.post(
+            with (
+                httpx.Client(timeout=60.0, follow_redirects=False) as client,
+                client.stream(
+                    "POST",
                     "https://api.context.dev/v1/search",
                     headers={
                         "Authorization": "Bearer "
@@ -87,19 +97,27 @@ class ContextDevSearchTool(ToolBase):
                         "index": {"id": "web", "highlights": {}},
                         "limit": limit,
                     },
-                )
+                ) as response,
+            ):
+                if response.status_code == 200:
+                    for chunk in response.iter_bytes():
+                        if len(body) + len(chunk) > MAX_RESPONSE_BYTES:
+                            too_large = True
+                            break
+                        body += chunk
+                status = response.status_code
         except httpx.HTTPError:
             pass
-        if response is None:
+        if status is None:
             raise RuntimeError("Context search request failed.")
-        if response.status_code != 200:
-            raise RuntimeError(
-                f"Context search failed (HTTP {response.status_code})."
-            )
+        if status != 200:
+            raise RuntimeError(f"Context search failed (HTTP {status}).")
+        if too_large:
+            raise RuntimeError("Context search response is too large.")
 
         payload = None
         try:
-            payload = response.json()
+            payload = json.loads(body)
         except ValueError:
             pass
         if not isinstance(payload, dict) or not isinstance(
