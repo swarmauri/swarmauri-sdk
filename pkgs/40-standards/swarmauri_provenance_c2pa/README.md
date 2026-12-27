@@ -5,8 +5,8 @@
 <p align="center"><strong>swarmauri_provenance_c2pa</strong></p>
 <p align="center">Embed, inspect and verify C2PA Content Credentials in media with X.509 trust policies.</p>
 <p align="center">
-<a href="https://pypi.org/project/swarmauri_provenance_c2pa/"><img alt="pypi: swarmauri_provenance_c2pa unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=swarmauri_provenance_c2pa%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_provenance_c2pa/pyproject.toml"><img alt="Source version: 0.1.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://pypi.org/project/swarmauri_provenance_c2pa/"><img alt="pypi: swarmauri_provenance_c2pa" src="https://img.shields.io/pypi/v/swarmauri_provenance_c2pa?labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_provenance_c2pa/pyproject.toml"><img alt="Source version: 0.2.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.2.0&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_provenance_c2pa/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_provenance_c2pa/pyproject.toml"><img alt="Layer: standards" src="https://img.shields.io/static/v1?label=Layer&amp;message=standards&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_provenance_c2pa/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
@@ -14,7 +14,7 @@
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_provenance_c2pa/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=292421&amp;color=994525"></a>
 </p>
 <p align="center">
-<a href="https://pypi.org/project/swarmauri_provenance_c2pa/"><img alt="pypi downloads: swarmauri_provenance_c2pa: unpublished" src="https://img.shields.io/static/v1?label=pypi%20downloads&amp;message=swarmauri_provenance_c2pa%3A%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
+<a href="https://pypi.org/project/swarmauri_provenance_c2pa/"><img alt="Monthly PyPI downloads: swarmauri_provenance_c2pa" src="https://img.shields.io/pypi/dm/swarmauri_provenance_c2pa?labelColor=292421&amp;color=08704E"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_provenance_c2pa/README.md"><img alt="README hits: swarmauri_provenance_c2pa" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/pkgs/40-standards/swarmauri_provenance_c2pa/README.md.svg?label=README%20hits&amp;labelColor=292421&amp;color=08704E"></a>
 </p>
 <p align="center">
@@ -46,6 +46,8 @@ Use C2paProvenance in an application that handles signed content.
 ### Features
 
 - Embed, inspect and verify C2PA Content Credentials in media with X.509 trust policies.
+- Sign through an async SDK signer without exposing the private key.
+- Verify manifest and timestamp trust independently, including offline.
 - Works with the shared Swarmauri Artifact model.
 
 ### Non-Goals
@@ -65,30 +67,24 @@ Python 3.11 through 3.15. Use a workspace checkout until the package is released
 #### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
-`swarmauri_provenance_c2pa` is not declared published. From the source checkout:
-
 ```bash
-uv pip install .
+uv add swarmauri_provenance_c2pa
 ```
 <!-- readme-standards:end installation.uv -->
 
 #### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
-`swarmauri_provenance_c2pa` is not declared published. From the source checkout:
-
 ```bash
-python -m pip install .
+python -m pip install swarmauri_provenance_c2pa
 ```
 <!-- readme-standards:end installation.pip -->
 
 #### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
-`swarmauri_provenance_c2pa` is not declared published. From a separate Poetry project, replace the path with your checkout:
-
 ```bash
-poetry add /path/to/swarmauri_provenance_c2pa
+poetry add swarmauri_provenance_c2pa
 ```
 <!-- readme-standards:end installation.poetry -->
 
@@ -145,7 +141,40 @@ print(result.status.value)
 
 ### Configuration
 
-Supply a PEM P-256 signing key in KeyRef and a PEM certificate_chain. Only configure timestamp_url for an approved timestamp service. Pass PEM roots as VerificationPolicy.trust_anchors.
+For local signing, supply a PEM P-256 key in `KeyRef.material` and a leaf-first PEM certificate chain in `certificate_chain`. For remote signing, pass an SDK `ISigning` instance and leave key material unset. Both modes support an approved RFC 3161 `timestamp_url`. The remote and managed trust examples require version 0.2.0 or later.
+
+```python
+from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_provenance_c2pa import C2paProvenance
+
+
+async def publish(image, chain, signer):
+    key = KeyRef("images", 2, KeyType.EC, (KeyUse.SIGN,), ExportPolicy.NONE)
+    provider = C2paProvenance(certificate_chain=chain, signer=signer)
+    manifest = await provider.create(image, {"operation": "publication"})
+    return (await provider.sign(image, manifest, key)).artifact
+```
+
+The signer implements `sign_bytes(key, payload, alg="ES256")` and returns one detached DER ECDSA signature over the exact payload using SHA-256. The provider verifies it with the leaf key. Signing has a 30-second callback timeout by default and never falls back to local signing on failure. Use the asynchronous tools with loop-bound clients.
+
+See the [Vault Transit example](docs/examples/vault_transit.py). Supply a dedicated authenticated `IHttpClient`, an HTTPS Vault origin, a P-256 key name and a pinned positive version. Restrict the credential to signing with that key. Configure authentication externally and keep the client open until signing completes.
+
+For private trust, pass PEM roots as `VerificationPolicy.trust_anchors`. For the [official lists](https://github.com/c2pa-org/conformance-public/tree/main/trust-list), install `swarmauri_transport_httpx` or supply another SDK streaming client. Keep signing credentials off this client.
+
+```python
+from pathlib import Path
+from swarmauri_provenance_c2pa import C2paProvenance, C2paTrustStore
+from swarmauri_transport_httpx import HttpxClient
+
+
+async def verify_public(image):
+    async with HttpxClient() as client:
+        store = C2paTrustStore(Path(".c2pa-cache"), client=client)
+        policy = await store.verification_policy()
+    return await C2paProvenance().verify(image, policy=policy)
+```
+
+The store checks cached bytes against SHA-256 pins on every read. It refreshes on access after 24 hours. Use `refresh=True` to force a download or `offline=True` to read only the approved cache until expiry. Never derive trust from the image. The bundled December 2026 snapshot expires March 21, 2027 at 14:59:47 UTC. On a list change, independently review both official PEM files and their JSON issue, sequence and next-update fields. Pass replacement `C2paTrustPins(manifest=..., tsa=..., expires=...)` as `pins`, using lowercase SHA-256 digests of the exact PEM bytes and the earlier next-update time in UTC. A changed list requires explicit approval. No background process refreshes a retained policy.
 
 ### Error Handling
 
