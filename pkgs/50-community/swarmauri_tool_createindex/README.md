@@ -149,7 +149,7 @@ Pass `sources` and optionally `include_locals` to each call. The default include
 
 ### Error Handling
 
-Check for `error` before reading `index`. An invalid request or an exceeded limit fails the whole call. A module that cannot be parsed appears in `errors`. All valid modules remain searchable.
+Check for `error` before reading `index`. An invalid request or an exceeded limit fails the whole call. A declaration nested too deeply to traverse also fails the whole call with a top-level `error`, and no partial index is returned. A module that cannot be parsed appears in `errors`. All valid modules remain searchable.
 
 ### Best Practices
 

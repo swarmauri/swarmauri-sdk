@@ -1,7 +1,9 @@
 """Exercise registration, persistence and the tool contract."""
 
+import importlib
 import json
 from importlib.metadata import entry_points
+from unittest.mock import Mock
 
 import pytest
 
@@ -119,6 +121,52 @@ def test_keeps_all_methods_at_same_path() -> None:
 def test_rejects_invalid_or_oversized_inputs(sources) -> None:
     result = CreateIndexTool()(sources)
     assert "error" in result and "index" not in result
+
+
+def test_accepts_exact_utf8_budget_across_files(monkeypatch) -> None:
+    module = importlib.import_module(CreateIndexTool.__module__)
+    # UTF-8 bytes: 4 + 8 for the first file, 5 + 5 for the second.
+    monkeypatch.setattr(module, "_MAX_BYTES", 22)
+    result = CreateIndexTool()({"a.py": "x = '\u00e9'", "\u00e9.py": "y = 2"})
+
+    assert result["errors"] == {}
+    assert set(result["index"]) == {"x", "y"}
+
+
+def test_one_byte_over_rejected_before_parsing(monkeypatch) -> None:
+    module = importlib.import_module(CreateIndexTool.__module__)
+    monkeypatch.setattr(module, "_MAX_BYTES", 22)
+    # Replace only the tool's AST binding, leaving pytest's parser intact.
+    parser = Mock()
+    parser.parse.side_effect = AssertionError("Unexpected parse")
+    monkeypatch.setattr(module, "ast", parser)
+
+    # A single trailing newline takes the same two files to 23 bytes.
+    result = CreateIndexTool()(
+        {"a.py": "x = '\u00e9'", "\u00e9.py": "y = 2\n"}
+    )
+
+    parser.parse.assert_not_called()
+    assert result == {"error": "The input exceeds 2 MiB."}
+
+
+def test_traversal_recursion_error_returns_request_error(monkeypatch) -> None:
+    module = importlib.import_module(CreateIndexTool.__module__)
+    original = module._declarations
+    completed = []
+
+    def fail_second(tree, include_locals):
+        if completed:
+            raise RecursionError("simulated traversal depth")
+        for declaration in original(tree, include_locals):
+            yield declaration
+            completed.append(declaration[0])
+
+    monkeypatch.setattr(module, "_declarations", fail_second)
+    result = CreateIndexTool()({"ok.py": "x = 1", "bad.py": "y = 2"})
+
+    assert completed == ["x"]
+    assert result == {"error": "Declaration nesting is too deep to index."}
 
 
 def test_empty_and_invalid_options() -> None:

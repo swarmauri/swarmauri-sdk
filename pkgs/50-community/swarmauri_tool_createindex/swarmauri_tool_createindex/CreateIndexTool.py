@@ -122,23 +122,29 @@ class CreateIndexTool(ToolBase):
         index: dict[str, list[dict[str, Any]]] = {}
         errors: dict[str, str] = {}
         count = 0
-        for label, source in sources.items():
-            try:
-                tree = ast.parse(source)
-            except (SyntaxError, ValueError, RecursionError) as exc:
-                errors[label] = str(exc)
-                continue
-            for path, kind, node in _declarations(tree, include_locals):
-                count += 1
-                if count > _MAX_ENTRIES or len(path) > _MAX_NAME:
-                    return {"error": "Too many entries or name too long."}
-                site: dict[str, Any] = {
-                    "file": label,
-                    "kind": kind,
-                    "line": node.lineno,
-                    "end_line": node.end_lineno,
-                }
-                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                    site["async"] = isinstance(node, ast.AsyncFunctionDef)
-                index.setdefault(path, []).append(site)
+        try:
+            for label, source in sources.items():
+                try:
+                    tree = ast.parse(source)
+                except (SyntaxError, ValueError, RecursionError) as exc:
+                    errors[label] = str(exc)
+                    continue
+                for path, kind, node in _declarations(tree, include_locals):
+                    count += 1
+                    if count > _MAX_ENTRIES or len(path) > _MAX_NAME:
+                        return {"error": "Too many entries or name too long."}
+                    site: dict[str, Any] = {
+                        "file": label,
+                        "kind": kind,
+                        "line": node.lineno,
+                        "end_line": node.end_lineno,
+                    }
+                    if isinstance(
+                        node, (ast.FunctionDef, ast.AsyncFunctionDef)
+                    ):
+                        site["async"] = isinstance(node, ast.AsyncFunctionDef)
+                    index.setdefault(path, []).append(site)
+        except RecursionError:
+            # Fail the whole request: no partial index or source text.
+            return {"error": "Declaration nesting is too deep to index."}
         return {"index": index, "errors": errors}
