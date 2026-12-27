@@ -247,6 +247,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 - `swarmauri.llms` → `HyperbolicAudioTTS` → `swarmauri_llm_hyperbolic.HyperbolicAudioTTS:HyperbolicAudioTTS`
 - `swarmauri.llms` → `HyperbolicModel` → `swarmauri_llm_hyperbolic.HyperbolicModel:HyperbolicModel`
 - `swarmauri.llms` → `HyperbolicVisionModel` → `swarmauri_llm_hyperbolic.HyperbolicVisionModel:HyperbolicVisionModel`
+- `swarmauri.vlms` → `HyperbolicVLM` → `swarmauri_llm_hyperbolic.HyperbolicVLM:HyperbolicVLM`
 <!-- readme-standards:end entry-points -->
 
 ### Injected Dependencies

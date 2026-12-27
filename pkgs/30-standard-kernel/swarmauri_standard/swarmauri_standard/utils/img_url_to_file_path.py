@@ -1,10 +1,5 @@
-from io import BytesIO
+"""Compatibility import for swarmauri_utils_image."""
 
-import httpx
-from PIL import Image
+from swarmauri_utils_image.img_url_to_file_path import img_url_to_file_path
 
-
-def img_url_to_file_path(img_url: str, file_path: str) -> None:
-    response = httpx.get(img_url)
-    image = Image.open(BytesIO(response.content))
-    image.save(file_path)
+__all__ = ["img_url_to_file_path"]

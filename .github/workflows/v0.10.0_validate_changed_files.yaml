@@ -30,6 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
+      registry_benchmark: ${{ steps.detect.outputs.registry_benchmark }}
       native: ${{ steps.detect.outputs.native }}
       matrix_4: ${{ steps.detect.outputs.matrix_4 }}
       matrix_3: ${{ steps.detect.outputs.matrix_3 }}
@@ -146,6 +147,14 @@ jobs:
       MKL_NUM_THREADS: "1"
       NUMEXPR_NUM_THREADS: "1"
       RAYON_NUM_THREADS: "1"
+      # Keep the five isolated invocations on one per-job cache. Limit
+      # nested build pools without reducing the package matrix width.
+      UV_CONCURRENT_BUILDS: "2"
+      UV_CONCURRENT_INSTALLS: "2"
+      UV_CONCURRENT_DOWNLOADS: "4"
+      CMAKE_BUILD_PARALLEL_LEVEL: "1"
+      CARGO_BUILD_JOBS: "1"
+      MAKEFLAGS: "-j1"
       PKG_PATH: ${{ matrix.package_tests.package_path }}
       PYTHON_VERSIONS: "3.11 3.12 3.13 3.14 3.15"
       # Meson editable installs refer to the temporary isolated build tools.
@@ -180,6 +189,25 @@ jobs:
         with:
           name: package-lock-${{ github.run_id }}
           path: pkgs
+
+      # Only master may consume or populate compiled artifacts. The pinned
+      # uv revision record locates each version's ABI-tagged wheels.
+      - &sdk-compiled
+        name: Reuse locked native builds on trusted master
+        if: >-
+          github.repository == 'swarmauri/swarmauri-sdk' &&
+          github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' &&
+          runner.environment == 'self-hosted' &&
+          (env.PKG_PATH == '50-community/swarmauri_vectorstore_annoy' ||
+           env.PKG_PATH == '50-community/swarmauri_vectorstore_pinecone')
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ runner.temp }}/package-uv/sdists-v10/pypi/annoy/*/revision.http
+            ${{ runner.temp }}/package-uv/sdists-v10/pypi/annoy/*/*/annoy-*.whl
+            ${{ runner.temp }}/package-uv/sdists-v10/pypi/lz4/*/revision.http
+            ${{ runner.temp }}/package-uv/sdists-v10/pypi/lz4/*/*/lz4-*.whl
+          key: sdk-master-native-v1-uv0136-${{ runner.os }}-${{ runner.arch }}-${{ env.PYTHON_VERSIONS }}-${{ env.PKG_PATH }}-${{ hashFiles('pkgs/uv.lock') }}
 
       - &sdk-python
         name: Provision supported interpreters
@@ -223,36 +251,29 @@ jobs:
           )
           PY
           fi
-          disk_cache="$UV_CACHE_DIR"
-          if [[ "$RUNNER_ENVIRONMENT" == self-hosted ]]; then
-            ram_cache=$(python3 ../scripts/sdk_ram.py "$PKG_PATH")
+          # setup-uv owns a fresh job-local cache. Never share an environment
+          # or overwrite the cache for each Python in the same matrix job.
+          read -r -a versions <<< "$PYTHON_VERSIONS"
+          command=(uv run --isolated)
+          if [[ "$RUNNER_ENVIRONMENT" == self-hosted && -f /run/gsram/ram_cache.py ]] &&
+             python3 ../scripts/sdk_ram.py "$PKG_PATH" "${versions[@]}"; then
+            ram_cache=$(python3 -I /run/gsram/ram_cache.py)
             if [[ -n "$ram_cache" ]]; then
-              export UV_CACHE_DIR="$ram_cache"
+              command=(python3 -I /run/gsram/ram_cache.py "$ram_cache")
               echo "Using private dependency tmpfs"
             fi
           fi
+          if (( ${#versions[@]} > 1 )); then
+            echo "Reusing job-local uv artifacts across ${#versions[@]} isolated environments"
+          fi
+          # Bash accounts for uv, its build children, pytest and tee.
+          TIMEFORMAT='SDK timing wall=%3R user=%3U sys=%3S'
+          export SDK_FULL_REGISTRY=0
           result=0
-          for version in $PYTHON_VERSIONS; do
+          for version in "${versions[@]}"; do
             echo "::group::$PACKAGE_NAME on Python $version"
             status=0
-            if [[ "$UV_CACHE_DIR" != "$disk_cache" ]]; then
-              marker="$RUNNER_TEMP/started-$version"
-              errors="$RUNNER_TEMP/prepare-$version.err"
-              uv run --directory "$PKG_PATH" --package "$PACKAGE_NAME" \
-                --isolated --python "$version" bash -c 'touch "$1" && exec python -m pytest -vvv' _ "$marker" \
-                2>"$errors" | tee "$RUNNER_TEMP/pytest-$version.log" || status=$?
-              cat "$errors" >&2
-              if [[ "$status" != 0 && ! -e "$marker" ]] && grep -qi 'No space left on device' "$errors"; then
-                echo "::notice::Dependency preparation exceeded RAM capacity, switching to disk"
-                export UV_CACHE_DIR="$disk_cache"
-                status=0
-              fi
-            fi
-            if [[ "$UV_CACHE_DIR" == "$disk_cache" ]]; then
-              uv run --directory "$PKG_PATH" --package "$PACKAGE_NAME" \
-                --isolated --python "$version" python -m pytest -vvv \
-                | tee "$RUNNER_TEMP/pytest-$version.log" || status=$?
-            fi
+            time "${command[@]}" --directory "$PKG_PATH" --package "$PACKAGE_NAME" --python "$version" -- python -m pytest -vvv | tee "$RUNNER_TEMP/pytest-$version.log" || status=$?
             echo "::endgroup::"
             summary=$(tail -n 1 "$RUNNER_TEMP/pytest-$version.log")
             echo "::notice title=pytest summary ($PACKAGE_NAME, Python $version)::$summary"
@@ -330,9 +351,28 @@ jobs:
         with:
           name: package-lock-${{ github.run_id }}
           path: pkgs
+      # Only the protected dispatch may write or read shared native wheels.
+      # uv still checks the lock, Git revision and compatibility per ABI.
+      - name: Reuse compiled Gensim wheels on trusted master
+        if: >-
+          github.repository == 'swarmauri/swarmauri-sdk' &&
+          github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' &&
+          runner.environment == 'self-hosted'
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/native-uv/sdists-v10/git/*/*/gensim-*.whl
+          key: sdk-master-gensim-v1-uv0136-${{ runner.os }}-${{ runner.arch }}-cp314-cp315-${{ hashFiles('pkgs/uv.lock') }}
       - name: Build locked external dependencies once per native ABI
         id: pack
         env:
+          UV_CONCURRENT_BUILDS: "2"
+          UV_CONCURRENT_INSTALLS: "2"
+          UV_CONCURRENT_DOWNLOADS: "4"
+          RAYON_NUM_THREADS: "1"
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+          CMAKE_BUILD_PARALLEL_LEVEL: "1"
+          MAKEFLAGS: "-j1"
           UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/native-build
         run: |
           uv python install 3.14 3.15
@@ -383,5 +423,35 @@ jobs:
             python3 scripts/native_wheels.py restore "$RUNNER_TEMP/wheel-input/native.zip"
           fi
 
+      - *sdk-compiled
       - *sdk-python
       - *sdk-pytest
+
+  registry-benchmark:
+    name: Full facade registration benchmark
+    needs: [runner-policy, detect-changed-files]
+    if: >-
+      !cancelled() && needs.detect-changed-files.result == 'success' &&
+      (github.event_name != 'pull_request' || inputs.verify_runner) &&
+      needs.detect-changed-files.outputs.registry_benchmark == 'true'
+    runs-on: *package-runner
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        package_tests:
+          - package_path: 80-facades/swarmauri
+    env: *package-test-env
+    steps:
+      - *sdk-checkout
+      - *sdk-uv
+      - *sdk-lock
+      - *sdk-python
+      - name: Exercise installed providers on every supported interpreter
+        env:
+          SDK_FULL_REGISTRY: "1"
+        run: |
+          result=0
+          for version in $PYTHON_VERSIONS; do
+            uv run --isolated --directory "pkgs/$PKG_PATH" --package swarmauri --python "$version" -- python -m pytest -s --durations=1 tests/test_performance.py::test_startup_and_first_class_registration_performance || result=$?
+          done
+          exit "$result"

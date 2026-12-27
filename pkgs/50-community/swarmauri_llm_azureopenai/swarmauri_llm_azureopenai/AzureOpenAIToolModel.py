@@ -6,7 +6,7 @@ from swarmauri_base.tool_llms.ToolLLMBase import ToolLLMBase
 from swarmauri_core.transports.i_http_client import IHttpClient
 from swarmauri_core.transports.i_http_retry_policy import IHttpRetryPolicy
 from swarmauri_core.transports.i_managed_http_client import IManagedHttpClient
-from swarmauri_standard.schema_converters.OpenAISchemaConverter import (
+from swarmauri_schemaconverter_openai.OpenAISchemaConverter import (
     OpenAISchemaConverter,
 )
 

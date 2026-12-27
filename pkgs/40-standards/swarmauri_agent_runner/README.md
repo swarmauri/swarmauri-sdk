@@ -99,7 +99,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 ```python
 from swarmauri_agent_runner import AgentRunner
 from swarmauri_runstore_sqlite import SqliteRunStore
-from swarmauri_standard.tool_llms.OpenAIToolModel import OpenAIToolModel
+from swarmauri_llm_openai.OpenAIToolModel import OpenAIToolModel
 
 model = OpenAIToolModel(api_key="your-api-key")
 runner = AgentRunner(model, SqliteRunStore(path="runs.db"))
@@ -131,7 +131,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 ```python
 from swarmauri_agent_runner import AgentRunner
 from swarmauri_runstore_sqlite import SqliteRunStore
-from swarmauri_standard.tool_llms.OpenAIToolModel import OpenAIToolModel
+from swarmauri_llm_openai.OpenAIToolModel import OpenAIToolModel
 
 model = OpenAIToolModel(api_key="your-api-key")
 runner = AgentRunner(model, SqliteRunStore(path="runs.db"))

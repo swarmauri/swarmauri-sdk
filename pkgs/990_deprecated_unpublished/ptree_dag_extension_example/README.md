@@ -1,5 +1,3 @@
-> **Retired before publication.** This source is retained for reference only. The instructions below describe the archived example.
-
 # ptree_dag_extension_example
 
 <!-- readme-standards:begin branding -->
@@ -11,7 +9,7 @@
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/ptree_dag_extension_example/pyproject.toml"><img alt="Source version: 0.11.0.dev3" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0.dev3&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/ptree_dag_extension_example/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/ptree_dag_extension_example/pyproject.toml"><img alt="Layer: deprecated" src="https://img.shields.io/static/v1?label=Layer&amp;message=deprecated&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/ptree_dag_extension_example/README.md#lifecycle-and-migration"><img alt="Lifecycle: deprecated" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=deprecated&amp;labelColor=292421&amp;color=67437E"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/ptree_dag_extension_example/README.md#lifecycle-and-migration"><img alt="Lifecycle: deprecated" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=deprecated&amp;labelColor=292421&amp;color=805500"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/ptree_dag_extension_example/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/990_deprecated_unpublished/ptree_dag_extension_example/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=292421&amp;color=994525"></a>
 </p>
@@ -26,7 +24,7 @@
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLICY.md"><img alt="Governance: repository policy" src="https://img.shields.io/static/v1?label=Governance&amp;message=repository%20policy&amp;labelColor=292421&amp;color=67437E"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"><img alt="Evidence: source and CI" src="https://img.shields.io/static/v1?label=Evidence&amp;message=source%20and%20CI&amp;labelColor=292421&amp;color=67437E"></a>
 </p>
-<p align="center"><a href="#overview">Overview</a> Â· <a href="#installation">Installation</a> Â· <a href="#quick-start">Quick Start</a> Â· <a href="#usage">Usage</a> Â· <a href="#public-api-and-import-surfaces">API</a> Â· <a href="#contributing">Contributing</a> Â· <a href="#governance">Governance</a> Â· <a href="#license">License</a></p>
+<p align="center"><a href="#overview">Overview</a> · <a href="#installation">Installation</a> · <a href="#quick-start">Quick Start</a> · <a href="#usage">Usage</a> · <a href="#public-api-and-import-surfaces">API</a> · <a href="#contributing">Contributing</a> · <a href="#governance">Governance</a> · <a href="#license">License</a></p>
 <!-- readme-standards:end branding -->
 
 ---
@@ -34,6 +32,8 @@
 ## Overview
 
 ### Summary
+
+> **Retired before publication.** This source is retained for reference only. The instructions below describe the archived example.
 
 `ptree_dag_extension_example`: Swarmauri's Ptree Dag
 

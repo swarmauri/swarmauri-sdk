@@ -6,7 +6,6 @@ from pydantic import Field, PrivateAttr
 
 from swarmauri_vector_default import Vector
 from swarmauri_document_default import Document
-from swarmauri_embedding_doc2vec.Doc2VecEmbedding import Doc2VecEmbedding
 from swarmauri_similarity_cosine import CosineSimilarity
 
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
@@ -47,9 +46,15 @@ class DuckDBVectorStore(
         default_factory=CosineSimilarity
     )
 
-    def __init__(self, **data):
+    def __init__(self, *, embedder=None, **data):
         super().__init__(**data)
-        self._embedder = Doc2VecEmbedding()
+        if embedder is None:
+            from swarmauri_embedding_doc2vec.Doc2VecEmbedding import (
+                Doc2VecEmbedding,
+            )
+
+            embedder = Doc2VecEmbedding()
+        self._embedder = embedder
 
         if not os.path.exists(self.persist_dir):
             os.makedirs(self.persist_dir)

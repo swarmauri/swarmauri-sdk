@@ -26,7 +26,6 @@ from swarmauri_base.vector_stores.VectorStoreSaveLoadMixin import (
     VectorStoreSaveLoadMixin,
 )
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_embedding_doc2vec.Doc2VecEmbedding import Doc2VecEmbedding
 from swarmauri_document_default import Document
 from swarmauri_similarity_cosine import CosineSimilarity
 from swarmauri_vector_default import Vector
@@ -44,7 +43,6 @@ class RedisVectorStore(
     _similarity: CosineSimilarity = PrivateAttr(
         default_factory=CosineSimilarity
     )
-    _embedder: Doc2VecEmbedding = PrivateAttr()
     _redis_client: Optional[redis.Redis] = PrivateAttr(default=None)
 
     # Configuration attributes with default values
@@ -52,9 +50,15 @@ class RedisVectorStore(
     redis_port: int = 6379
     redis_password: Optional[str] = None
 
-    def __init__(self, **kwargs):
+    def __init__(self, *, embedder=None, **kwargs):
         super().__init__(**kwargs)
-        self._embedder = Doc2VecEmbedding(vector_size=self.embedding_dimension)
+        if embedder is None:
+            from swarmauri_embedding_doc2vec.Doc2VecEmbedding import (
+                Doc2VecEmbedding,
+            )
+
+            embedder = Doc2VecEmbedding(vector_size=self.embedding_dimension)
+        self._embedder = embedder
 
         # Initialize Redis client using class attributes
         self.connect()

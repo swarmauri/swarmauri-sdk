@@ -1,16 +1,32 @@
-"""Select a private bounded dependency cache only for small SDK jobs."""
+"""SDK-specific package eligibility. The runner owns resource checks."""
 
-import os
-import shutil
 import sys
-import tempfile
-from pathlib import Path
+from shutil import disk_usage
 
-MIB = 1024**2
-TARGET = Path("/run/gsdeps")
+# Allow room above the sampled 58 MiB image environment. The controller
+# independently checks cgroup headroom, mount safety and host memory.
+MIN_FREE_MIB = {
+    "30-standard-kernel/swarmauri_utils_image": 96,
+}
 
 
-def eligible(member, mounts, available, limit, used, free):
+def eligible(member, free_bytes=None, *, versions):
+    """Use the disposable RAM cache only for a single interpreter.
+
+    The infrastructure helper removes its uv cache after each invocation.
+    Multiple interpreters need the job-private cache to reuse wheels. The
+    runner still controls bounded scratch allocation through TMPDIR.
+    """
+    if len(versions) != 1:
+        return False
+    if member in MIN_FREE_MIB:
+        if free_bytes is None:
+            try:
+                free_bytes = disk_usage("/run/gsdeps").free
+            except OSError:
+                return False
+        return free_bytes >= MIN_FREE_MIB[member] * 1024**2
+
     family = member.split("/")[-1].split("_")
     if len(family) < 3 or family[1] not in {
         "measurement",
@@ -20,52 +36,8 @@ def eligible(member, mounts, available, limit, used, free):
         "middleware",
     }:
         return False
-    if (
-        "mutualinformation" in member
-        or available < 10 * 1024 * MIB
-        or limit - used < 2048 * MIB
-        or free < 480 * MIB
-    ):
-        return False
-    for line in mounts.splitlines():
-        _, path, kind, options, *_ = line.split()
-        if path == TARGET.as_posix():
-            return kind == "tmpfs" and {
-                "rw",
-                "nodev",
-                "nosuid",
-                "noswap",
-                "size=524288k",
-            } <= set(options.split(","))
-    return False
-
-
-def select(member):
-    try:
-        if (
-            not TARGET.is_mount()
-            or TARGET.is_symlink()
-            or TARGET.stat().st_uid != os.getuid()
-        ):
-            return ""
-        root = Path("/sys/fs/cgroup")
-        available = (
-            int(Path("/proc/meminfo").read_text().split("MemAvailable:")[1].split()[0])
-            * 1024
-        )
-        if eligible(
-            member,
-            Path("/proc/self/mounts").read_text(),
-            available,
-            int((root / "memory.max").read_text()),
-            int((root / "memory.current").read_text()),
-            shutil.disk_usage(TARGET).free,
-        ):
-            return tempfile.mkdtemp(dir=TARGET, prefix="uv-")
-    except (OSError, ValueError, IndexError):
-        pass
-    return ""
+    return "mutualinformation" not in member
 
 
 if __name__ == "__main__":
-    print(select(sys.argv[1]))
+    sys.exit(0 if eligible(sys.argv[1], versions=sys.argv[2:]) else 1)

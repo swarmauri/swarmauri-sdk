@@ -1,6 +1,7 @@
-from PIL import Image
+"""Compatibility import for swarmauri_utils_image."""
 
+from swarmauri_utils_image.file_path_to_in_memory_img import (
+    file_path_to_in_memory_img,
+)
 
-def file_path_to_in_memory_img(file_path: str) -> Image.Image:
-    image = Image.open(file_path)
-    return image
+__all__ = ["file_path_to_in_memory_img"]
