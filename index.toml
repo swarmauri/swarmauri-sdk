@@ -6051,6 +6051,101 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-provenance-c2pa"
+path = "pkgs/40-standards/swarmauri_provenance_c2pa"
+layer = "40-standards"
+order = 0
+order_reason = "Uses the shared provenance contracts"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "provenance"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-provenance-intoto"
+path = "pkgs/40-standards/swarmauri_provenance_intoto"
+layer = "40-standards"
+order = 0
+order_reason = "Signs in-toto statements with the fixed DSSE profile"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "provenance"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-provenance-jws"
+path = "pkgs/40-standards/swarmauri_provenance_jws"
+layer = "40-standards"
+order = 2
+order_reason = "Composes swarmauri_signing_jws"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "provenance"
+role = "composite-concrete"
+maturity = "standard"
+workspace = true
+composes = ["swarmauri_signing_jws"]
+
+[[packages]]
+id = "swarmauri-provenance-slsa"
+path = "pkgs/40-standards/swarmauri_provenance_slsa"
+layer = "40-standards"
+order = 1
+order_reason = "Composes swarmauri_provenance_intoto"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "provenance"
+role = "composite-concrete"
+maturity = "standard"
+workspace = true
+composes = ["swarmauri_provenance_intoto"]
+
+[[packages]]
+id = "swarmauri-provenance-solid"
+path = "pkgs/40-standards/swarmauri_provenance_solid"
+layer = "40-standards"
+order = 3
+order_reason = "Composes swarmauri_provenance_jws"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "provenance"
+role = "composite-concrete"
+maturity = "standard"
+workspace = true
+composes = ["swarmauri_provenance_jws"]
+
+[[packages]]
+id = "swarmauri-provenance-vc"
+path = "pkgs/40-standards/swarmauri_provenance_vc"
+layer = "40-standards"
+order = 0
+order_reason = "Uses the shared provenance contracts"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "provenance"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-provenance-w3c"
+path = "pkgs/40-standards/swarmauri_provenance_w3c"
+layer = "40-standards"
+order = 3
+order_reason = "Composes swarmauri_provenance_jws"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "provenance"
+role = "composite-concrete"
+maturity = "standard"
+workspace = true
+composes = ["swarmauri_provenance_jws"]
+
+[[packages]]
 id = "swarmauri-signing-ed25519"
 path = "pkgs/40-standards/swarmauri_signing_ed25519"
 layer = "40-standards"
@@ -9632,6 +9727,45 @@ order = 0
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "example"
+role = "plugin"
+maturity = "plugin"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-inspectcontent"
+path = "pkgs/60-plugins/swarmauri_tool_inspectcontent"
+layer = "60-plugins"
+order = 0
+order_reason = "Uses the shared provenance contracts"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "plugin"
+maturity = "plugin"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-signcontent"
+path = "pkgs/60-plugins/swarmauri_tool_signcontent"
+layer = "60-plugins"
+order = 0
+order_reason = "Uses the shared provenance contracts"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "plugin"
+maturity = "plugin"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-verifycontent"
+path = "pkgs/60-plugins/swarmauri_tool_verifycontent"
+layer = "60-plugins"
+order = 0
+order_reason = "Uses the shared provenance contracts"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
 role = "plugin"
 maturity = "plugin"
 workspace = true
