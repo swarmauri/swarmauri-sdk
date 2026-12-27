@@ -35,7 +35,10 @@ class ScriptProgram(IProgram):
 
 
 def run_example(expected_output: str = "hello from subprocess\n"):
-    evaluator = SubprocessEvaluator(timeout=5)
+    # Run only trusted code. This evaluator uses the host directly.
+    evaluator = SubprocessEvaluator(
+        timeout=5, allow_unsafe_host_execution=True
+    )
 
     with tempfile.TemporaryDirectory() as tmpdir:
         script_path = Path(tmpdir) / "echo.py"

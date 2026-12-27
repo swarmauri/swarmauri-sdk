@@ -24,16 +24,12 @@ except ImportError:  # Windows does not implement POSIX resource limits.
 @ComponentBase.register_model()
 class SubprocessEvaluator(EvaluatorBase):
     """
-    Evaluator that runs programs in isolated subprocesses and measures their
-    performance.
+    Evaluator that runs trusted programs in host subprocesses.
 
-    This evaluator executes programs in sandboxed subprocesses, capturing
-    stdout, stderr,
-    exit code, and runtime metrics. It provides security through resource
-    limits and
-    timeout constraints to prevent malicious or poorly written code from
-    affecting
-    the host system.
+    This evaluator captures stdout, stderr, exit codes, and runtime metrics.
+    Its resource limits constrain consumption but do not isolate the host
+    filesystem, environment, credentials, processes, or network. It is not a
+    security sandbox and must not execute untrusted programs.
     """
 
     type: Literal["SubprocessEvaluator"] = "SubprocessEvaluator"
@@ -58,6 +54,13 @@ class SubprocessEvaluator(EvaluatorBase):
         default_factory=dict,
         description="Environment variables for the subprocess",
     )
+    allow_unsafe_host_execution: bool = Field(
+        default=False,
+        description=(
+            "Allow trusted programs to use the host filesystem, "
+            "environment, and network access"
+        ),
+    )
 
     # Scoring parameters
     success_exit_codes: List[int] = Field(
@@ -74,11 +77,10 @@ class SubprocessEvaluator(EvaluatorBase):
         self, program: Program, **kwargs
     ) -> Tuple[float, Dict[str, Any]]:
         """
-        Execute the program in a subprocess and compute a score based on its
-        performance.
+        Execute a trusted program in a host subprocess and compute its score.
 
         Args:
-            program: The program to evaluate
+            program: The trusted program to evaluate
             **kwargs: Additional parameters that may include:
                 - args: List of command-line arguments to pass to the program
                 - input_data: String to provide as stdin to the program
@@ -93,6 +95,8 @@ class SubprocessEvaluator(EvaluatorBase):
                   stdout, stderr,
                   exit code, and runtime information
         """
+        self._require_host_execution()
+
         # Extract additional parameters
         args = kwargs.get("args", [])
         input_data = kwargs.get("input_data", "")
@@ -154,6 +158,14 @@ class SubprocessEvaluator(EvaluatorBase):
                     f"Cleaned up temporary working directory: {working_dir}"
                 )
 
+    def _require_host_execution(self) -> None:
+        """Require opt-in for trusted host execution."""
+        if not self.allow_unsafe_host_execution:
+            raise PermissionError(
+                "SubprocessEvaluator is not a sandbox; set "
+                "allow_unsafe_host_execution=True only for trusted programs"
+            )
+
     def _prepare_command(self, program: Program, args: List[str]) -> List[str]:
         """
         Prepare the command to execute based on the program type.
@@ -204,7 +216,10 @@ class SubprocessEvaluator(EvaluatorBase):
         working_dir: str = None,
     ) -> Dict[str, Any]:
         """
-        Execute a command in a sandboxed subprocess with resource limits.
+        Execute a trusted command in a host subprocess with resource limits.
+
+        Resource limits do not isolate the command from the host filesystem,
+        inherited environment, credentials, processes, or network.
 
         Args:
             cmd: Command to execute as a list of strings
@@ -216,6 +231,8 @@ class SubprocessEvaluator(EvaluatorBase):
             Dictionary containing execution results including stdout, stderr,
             and exit code
         """
+
+        self._require_host_execution()
 
         if resource is None:
             raise NotImplementedError(
