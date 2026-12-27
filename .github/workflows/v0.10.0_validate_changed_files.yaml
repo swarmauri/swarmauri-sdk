@@ -123,12 +123,7 @@ jobs:
     name: run-tests (${{ matrix.package_tests.package_path }}, ${{ matrix.package_tests.tests || 'uncached' }})
     needs: [runner-policy, detect-changed-files]
     if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && (github.event_name != 'pull_request' || inputs.verify_runner) && needs.detect-changed-files.outputs.matrix != '[]' }}
-    runs-on: &package-runner >-
-      ${{ (needs.runner-policy.outputs.trusted == 'true' ||
-        (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' &&
-         github.workflow_ref == 'swarmauri/swarmauri-sdk/.github/workflows/v0.10.0_validate_changed_files.yaml@refs/heads/master')) &&
-        matrix.package_tests.package_path != '70-experimental/swarmauri_rust_tokenizer' &&
-        fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
+    runs-on: &package-runner ubuntu-latest
     timeout-minutes: 25
     strategy:
       fail-fast: false
@@ -141,7 +136,7 @@ jobs:
       UV_LINK_MODE: hardlink
       # Each isolated environment runs once, then its bytecode is discarded.
       PYTHONDONTWRITEBYTECODE: "1"
-      # Avoid nested native thread pools on fractional-CPU runners.
+      # Avoid nested native thread pools in each package job.
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
       MKL_NUM_THREADS: "1"
@@ -176,10 +171,16 @@ jobs:
           enable-cache: false
 
       - &sdk-linker
-        name: Provide the native linker for RustCrypto
-        if: matrix.package_tests.package_path == '50-community/swarmauri_crypto_rust'
+        name: Provide the native build dependencies
+        if: >-
+          matrix.package_tests.package_path == '50-community/swarmauri_crypto_rust' ||
+          matrix.package_tests.package_path == '70-experimental/swarmauri_crypto_sodium'
         run: |
-          if ! command -v cc >/dev/null; then
+          if [[ "$PKG_PATH" == "70-experimental/swarmauri_crypto_sodium" ]]; then
+            sudo apt-get update
+            sudo apt-get install -y libsodium-dev
+            pkg-config --exists libsodium
+          elif ! command -v cc >/dev/null; then
             sudo apt-get update
             sudo apt-get install -y build-essential
           fi
@@ -197,7 +198,7 @@ jobs:
         if: >-
           github.repository == 'swarmauri/swarmauri-sdk' &&
           github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' &&
-          runner.environment == 'self-hosted' &&
+          runner.environment == 'github-hosted' &&
           (env.PKG_PATH == '50-community/swarmauri_vectorstore_annoy' ||
            env.PKG_PATH == '50-community/swarmauri_vectorstore_pinecone')
         uses: actions/cache@v4
@@ -207,7 +208,7 @@ jobs:
             ${{ runner.temp }}/package-uv/sdists-v10/pypi/annoy/*/*/annoy-*.whl
             ${{ runner.temp }}/package-uv/sdists-v10/pypi/lz4/*/revision.http
             ${{ runner.temp }}/package-uv/sdists-v10/pypi/lz4/*/*/lz4-*.whl
-          key: sdk-master-native-v1-uv0136-${{ runner.os }}-${{ runner.arch }}-${{ env.PYTHON_VERSIONS }}-${{ env.PKG_PATH }}-${{ hashFiles('pkgs/uv.lock') }}
+          key: sdk-hosted-master-native-v1-uv0136-${{ runner.os }}-${{ runner.arch }}-${{ env.PYTHON_VERSIONS }}-${{ env.PKG_PATH }}-${{ hashFiles('pkgs/uv.lock') }}
 
       - &sdk-python
         name: Provision supported interpreters
@@ -254,15 +255,6 @@ jobs:
           # setup-uv owns a fresh job-local cache. Never share an environment
           # or overwrite the cache for each Python in the same matrix job.
           read -r -a versions <<< "$PYTHON_VERSIONS"
-          command=(uv run --isolated)
-          if [[ "$RUNNER_ENVIRONMENT" == self-hosted && -f /run/gsram/ram_cache.py ]] &&
-             python3 ../scripts/sdk_ram.py "$PKG_PATH" "${versions[@]}"; then
-            ram_cache=$(python3 -I /run/gsram/ram_cache.py)
-            if [[ -n "$ram_cache" ]]; then
-              command=(python3 -I /run/gsram/ram_cache.py "$ram_cache")
-              echo "Using private dependency tmpfs"
-            fi
-          fi
           if (( ${#versions[@]} > 1 )); then
             echo "Reusing job-local uv artifacts across ${#versions[@]} isolated environments"
           fi
@@ -273,7 +265,7 @@ jobs:
           for version in "${versions[@]}"; do
             echo "::group::$PACKAGE_NAME on Python $version"
             status=0
-            time "${command[@]}" --directory "$PKG_PATH" --package "$PACKAGE_NAME" --python "$version" -- python -m pytest -vvv | tee "$RUNNER_TEMP/pytest-$version.log" || status=$?
+            time uv run --isolated --directory "$PKG_PATH" --package "$PACKAGE_NAME" --python "$version" -- python -m pytest -vvv | tee "$RUNNER_TEMP/pytest-$version.log" || status=$?
             echo "::endgroup::"
             summary=$(tail -n 1 "$RUNNER_TEMP/pytest-$version.log")
             echo "::notice title=pytest summary ($PACKAGE_NAME, Python $version)::$summary"
@@ -329,11 +321,7 @@ jobs:
   native-wheels:
     needs: [runner-policy, detect-changed-files]
     if: ${{ !cancelled() && needs.detect-changed-files.result == 'success' && (github.event_name != 'pull_request' || inputs.verify_runner) && needs.detect-changed-files.outputs.native != '[]' }}
-    runs-on: >-
-      ${{ (needs.runner-policy.outputs.trusted == 'true' ||
-        (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' &&
-         github.workflow_ref == 'swarmauri/swarmauri-sdk/.github/workflows/v0.10.0_validate_changed_files.yaml@refs/heads/master')) &&
-        fromJSON('{"group":"swarmauri-trusted","labels":"sad-lewin"}') || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
       artifact: ${{ steps.upload.outputs.artifact-id }}
@@ -357,11 +345,11 @@ jobs:
         if: >-
           github.repository == 'swarmauri/swarmauri-sdk' &&
           github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' &&
-          runner.environment == 'self-hosted'
+          runner.environment == 'github-hosted'
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/native-uv/sdists-v10/git/*/*/gensim-*.whl
-          key: sdk-master-gensim-v1-uv0136-${{ runner.os }}-${{ runner.arch }}-cp314-cp315-${{ hashFiles('pkgs/uv.lock') }}
+          key: sdk-hosted-master-gensim-v1-uv0136-${{ runner.os }}-${{ runner.arch }}-cp314-cp315-${{ hashFiles('pkgs/uv.lock') }}
       - name: Build locked external dependencies once per native ABI
         id: pack
         env:

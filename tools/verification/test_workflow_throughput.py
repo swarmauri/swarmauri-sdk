@@ -36,7 +36,14 @@ def test_batch_publication_delay_is_opt_in():
             assert "inputs.cadence_seconds != '0'" in step.get("if", "")
 
 
-def test_only_package_jobs_use_trusted_capacity():
+def test_all_sdk_jobs_run_on_github_hosted_ubuntu():
+    for path in WORKFLOWS.glob("*.y*ml"):
+        for name, job in workflow(path.name)["jobs"].items():
+            if "uses" not in job:
+                assert job["runs-on"] == "ubuntu-latest", (path.name, name)
+
+
+def test_package_matrices_preserve_test_isolation():
     validation = workflow("v0.10.0_validate_changed_files.yaml")["jobs"]
     assert validation["detect-changed-files"]["runs-on"] == "ubuntu-latest"
     for name in (
@@ -55,7 +62,7 @@ def test_only_package_jobs_use_trusted_capacity():
     for job, key in zip(matrices, MATRICES):
         assert f"outputs.{key})" in job["strategy"]["matrix"]["package_tests"]
         assert "max-parallel" not in job["strategy"]
-        assert "needs.runner-policy.outputs.trusted" in job["runs-on"]
+        assert job["runs-on"] == "ubuntu-latest"
         assert job["env"]["PYTHON_VERSIONS"] == "3.11 3.12 3.13 3.14 3.15"
         assert job["env"]["UV_LOCKED"] == "true"
         assert job["env"]["UV_LINK_MODE"] == "hardlink"
@@ -74,15 +81,11 @@ def test_only_package_jobs_use_trusted_capacity():
             "3.15",
         ]
         assert 'read -r -a versions <<< "$PYTHON_VERSIONS"' in run
-        assert 'python3 ../scripts/sdk_ram.py "$PKG_PATH" "${versions[@]}"' in run
         assert 'for version in "${versions[@]}"' in run
         assert "set -o pipefail" in run
         assert "|| status=$?" in run
-        assert "command=(uv run --isolated)" in run
-        assert 'command=(python3 -I /run/gsram/ram_cache.py "$ram_cache")' in run
-        assert 'if [[ -n "$ram_cache" ]]; then' in run
         assert (
-            '"${command[@]}" --directory "$PKG_PATH" --package "$PACKAGE_NAME" '
+            'uv run --isolated --directory "$PKG_PATH" --package "$PACKAGE_NAME" '
             '--python "$version" -- python -m pytest -vvv'
         ) in run
 
@@ -309,8 +312,9 @@ def test_native_matrix_keeps_runner_policy_and_locked_tests():
     assert cache["uses"] == "actions/cache@v4"
     assert "github.ref == 'refs/heads/master'" in cache["if"]
     assert "github.event_name == 'workflow_dispatch'" in cache["if"]
-    assert "runner.environment == 'self-hosted'" in cache["if"]
+    assert "runner.environment == 'github-hosted'" in cache["if"]
     assert "hashFiles('pkgs/uv.lock')" in cache["with"]["key"]
+    assert cache["with"]["key"].startswith("sdk-hosted-master-native-")
     assert "restore-keys" not in cache["with"]
     assert "PYTHON_VERSIONS" in python["run"]
     assert "SDK_FULL_REGISTRY=0" in tests["run"]
@@ -323,16 +327,17 @@ def test_native_matrix_keeps_runner_policy_and_locked_tests():
     for job in (native, seed):
         assert "outputs.native != '[]'" in job["if"]
         assert "inputs.verify_runner" in job["if"]
-        assert "needs.runner-policy.outputs.trusted" in job["runs-on"]
+        assert job["runs-on"] == "ubuntu-latest"
     assert "native-wheels" not in base["needs"]
     assert "native-wheels" in native["needs"]
     compiled = seed["steps"][-3]
     assert compiled["uses"] == "actions/cache@v4"
     assert "github.ref == 'refs/heads/master'" in compiled["if"]
     assert "github.event_name == 'workflow_dispatch'" in compiled["if"]
-    assert "runner.environment == 'self-hosted'" in compiled["if"]
+    assert "runner.environment == 'github-hosted'" in compiled["if"]
     assert compiled["with"]["path"].endswith("/git/*/*/gensim-*.whl")
     assert "hashFiles('pkgs/uv.lock')" in compiled["with"]["key"]
+    assert compiled["with"]["key"].startswith("sdk-hosted-master-gensim-")
     assert "restore-keys" not in compiled["with"]
     assert "--locked" in seed["steps"][-2]["run"]
     assert "--no-install-workspace" in seed["steps"][-2]["run"]
