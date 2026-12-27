@@ -2,6 +2,7 @@
 from __future__ import annotations
 from typing import Any, Dict, List, Optional
 import json
+import logging
 from swarmauri_workflow_statedriven.input_modes.base import InputMode
 from swarmauri_workflow_statedriven.input_modes.first import FirstInputMode
 from swarmauri_workflow_statedriven.join_strategies.base import JoinStrategy
@@ -14,6 +15,8 @@ from swarmauri_workflow_statedriven.merge_strategies.list_merge import (
 )
 from swarmauri_workflow_statedriven.state_manager import StateManager
 from swarmauri_workflow_statedriven.exceptions import WorkflowError
+
+logger = logging.getLogger(__name__)
 
 
 class Node:
@@ -94,11 +97,11 @@ class Node:
                     # conversion can fall back: exec may have side effects.
                     pass
             res = self.agent.exec(input_data)
-            print(res)
+            logger.debug("node.execute.complete node=%s backend=agent", self.name)
             return res
         if self.tool:
             res = self.tool.call(input_data)
-            print(res)
+            logger.debug("node.execute.complete node=%s backend=tool", self.name)
             return res
         raise WorkflowError(f"No execution backend for node '{self.name}'")
 
@@ -113,14 +116,27 @@ class Node:
         """
         if self.agent and hasattr(self.agent, "batch"):
             res = self.agent.batch(inputs)
-            print(res)
+            logger.debug(
+                "node.batch.complete node=%s backend=agent mode=native input_count=%d",
+                self.name,
+                len(inputs),
+            )
             return res
         if self.tool and hasattr(self.tool, "batch"):
             res = self.tool.batch(inputs)
-            print(res)
+            logger.debug(
+                "node.batch.complete node=%s backend=tool mode=native input_count=%d",
+                self.name,
+                len(inputs),
+            )
             return res
         res = [self.execute(item) for item in inputs]
-        print(res)
+        logger.debug(
+            "node.batch.complete node=%s backend=%s mode=per_item input_count=%d",
+            self.name,
+            "agent" if self.agent else "tool",
+            len(inputs),
+        )
         return res
 
     def run(

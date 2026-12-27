@@ -167,6 +167,12 @@ JSON when possible. If encoding fails, the agent receives the original
 value. An exception from the agent itself propagates to the caller. Check
 what the agent completed before retrying a failed workflow.
 
+By default, `WorkflowBase.run`, `Node.execute`, and `Node.batch` do not write
+workflow inputs, accumulated state results, or node outputs to `stdout` or
+`stderr`. Opt-in `DEBUG` logging on `swarmauri_workflow_statedriven` loggers
+emits fixed event names and item or state counts only, without formatting
+payloads or exception text.
+
 The inspected `swarmauri_workflow_statedriven` source raises `InvalidTransitionError`, `ValueError`, `WorkflowError`. Handle these at the calling boundary and consult the implementation for the triggering conditions.
 
 ### Best Practices
