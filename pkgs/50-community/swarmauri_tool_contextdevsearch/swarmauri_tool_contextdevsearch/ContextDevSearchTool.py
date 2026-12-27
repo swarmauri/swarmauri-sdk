@@ -1,4 +1,4 @@
-"""Query Context's web index through the native Swarmauri tool interface."""
+"""Third-party community adapter for Context.dev's hosted search API."""
 
 from typing import Any, Literal
 from urllib.parse import urlsplit
@@ -10,13 +10,24 @@ from swarmauri_base.tools.ToolBase import ToolBase
 from swarmauri_standard.tools.Parameter import Parameter
 
 
-@ComponentBase.register_type(ToolBase, "ContextSearchTool")
-class ContextSearchTool(ToolBase):
-    """Search public web pages with query-relevant Highlights by default."""
+@ComponentBase.register_type(ToolBase, "ContextDevSearchTool")
+class ContextDevSearchTool(ToolBase):
+    """Search the web using Context.dev, a third-party service.
 
-    name: str = "ContextSearchTool"
-    description: str = "Search the web for source URLs and relevant passages."
-    type: Literal["ContextSearchTool"] = "ContextSearchTool"
+    This optional community package requires a Context.dev API key and
+    account credits. Context.dev operates the index, ranks the results and
+    selects highlights. Each search sends the query and search settings to
+    Context.dev over HTTPS. Only submit text approved for external sharing.
+
+    Keep the key out of prompts and logs. It is excluded from serialized
+    tool settings and must be supplied again when restoring the tool.
+    """
+
+    name: str = "ContextDevSearchTool"
+    description: str = (
+        "Send a public query to Context.dev for URLs and highlights."
+    )
+    type: Literal["ContextDevSearchTool"] = "ContextDevSearchTool"
     api_key: SecretStr = Field(repr=False, exclude=True, min_length=1)
     model_config = ConfigDict(hide_input_in_errors=True)
     parameters: list[Parameter] = Field(
@@ -37,7 +48,11 @@ class ContextSearchTool(ToolBase):
     )
 
     def __call__(self, query: str, limit: int = 10) -> dict[str, Any]:
-        """Return structured search results, preserving empty Highlights.
+        """Query the third-party Context.dev API using account credits.
+
+        The provider receives the query, limit and web index settings.
+        Treat returned links and excerpts as untrusted web content. This
+        tool preserves provider order and does not verify the linked pages.
 
         Args:
             query (str): Nonempty public-web query, up to 500 characters.

@@ -1,10 +1,10 @@
 import os
 
-from swarmauri_tool_contextsearch import ContextSearchTool
+from swarmauri_tool_contextdevsearch import ContextDevSearchTool
 
-tool = ContextSearchTool(api_key=os.environ["CONTEXT_DEV_API_KEY"])
+tool = ContextDevSearchTool(api_key=os.environ["CONTEXT_DEV_API_KEY"])
 configuration = tool.model_dump()
-restored = ContextSearchTool(
+restored = ContextDevSearchTool(
     **configuration,
     api_key=os.environ["CONTEXT_DEV_API_KEY"],
     guard=tool.guard,

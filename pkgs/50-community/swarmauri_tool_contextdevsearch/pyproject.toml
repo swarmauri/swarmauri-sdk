@@ -1,7 +1,7 @@
 [project]
-name = "swarmauri_tool_contextsearch"
+name = "swarmauri_tool_contextdevsearch"
 version = "0.1.0"
-description = "Swarmauri web-search tool returning Context source URLs and query-relevant Highlights."
+description = "Third-party community package for web search and highlights through the Context.dev API."
 license = "Apache-2.0"
 readme = "README.md"
 repository = "http://github.com/swarmauri/swarmauri-sdk"
@@ -32,7 +32,7 @@ dependencies = [
     "swarmauri_base",
     "swarmauri_standard",
 ]
-keywords = ["swarmauri", "tool", "context", "web-search", "retrieval", "highlights", "agent-tools"]
+keywords = ["swarmauri", "tool", "context.dev", "web-search", "retrieval", "highlights", "agent-tools"]
 
 license-files = ["LICENSE", "NOTICE"]
 
@@ -68,14 +68,14 @@ brand = "swarmauri"
 brand_catalog = "../../../tools/readme/brands.toml"
 repository = "https://github.com/swarmauri/swarmauri-sdk"
 ref = "master"
-package_path = "pkgs/50-community/swarmauri_tool_contextsearch"
+package_path = "pkgs/50-community/swarmauri_tool_contextdevsearch"
 layer = "community"
 lifecycle = "active"
 license_file = "LICENSE"
 notice_file = "NOTICE"
 
 [tool.readme_standards.distributions.pypi]
-name = "swarmauri_tool_contextsearch"
+name = "swarmauri_tool_contextdevsearch"
 published = false
 
 [tool.readme_standards.examples.quick_start]
@@ -96,11 +96,11 @@ url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-stand
 
 [tool.readme_standards.statuses.tests]
 label = "example source"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_contextsearch/tests/i9n/test_readme_sources.py"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_contextdevsearch/tests/i9n/test_readme_sources.py"
 
 [tool.readme_standards.statuses.certification]
 label = "not certified"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_contextsearch/README.md#certification-status"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_contextdevsearch/README.md#certification-status"
 
 [tool.readme_standards.statuses.governance]
 label = "repository policy"
@@ -110,7 +110,7 @@ url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLIC
 label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [project.entry-points.'swarmauri.tools']
-ContextSearchTool = "swarmauri_tool_contextsearch.ContextSearchTool:ContextSearchTool"
+ContextDevSearchTool = "swarmauri_tool_contextdevsearch.ContextDevSearchTool:ContextDevSearchTool"
 
 [build-system]
 requires = ["poetry-core>=1.0.0"]

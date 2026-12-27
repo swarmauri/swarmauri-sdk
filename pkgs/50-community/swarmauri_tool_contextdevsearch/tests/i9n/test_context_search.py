@@ -15,7 +15,7 @@ import pytest
 from pydantic import ValidationError
 from swarmauri_base.tools.ToolBase import ToolBase
 
-from swarmauri_tool_contextsearch import ContextSearchTool
+from swarmauri_tool_contextdevsearch import ContextDevSearchTool
 
 pytestmark = pytest.mark.i9n
 KEY = "synthetic-context-'\\key"
@@ -124,11 +124,13 @@ def test_native_call_registration_and_serialization(recipient):
     entry = next(
         item
         for item in importlib.metadata.entry_points(group="swarmauri.tools")
-        if item.name == "ContextSearchTool"
+        if item.name == "ContextDevSearchTool"
     )
     tool = entry.load()(api_key=KEY)
+    assert entry.load() is ContextDevSearchTool
+    assert tool.name == tool.type == "ContextDevSearchTool"
     assert isinstance(tool, ToolBase)
-    assert tool.resource == "Tool" and tool.type == "ContextSearchTool"
+    assert tool.resource == "Tool" and tool.type == "ContextDevSearchTool"
     assert {p.name for p in tool.parameters} == {"query", "limit"}
     assert tool.call(query="public retrieval", limit=1) == {
         "results": [RESULT]
@@ -154,7 +156,7 @@ def test_native_call_registration_and_serialization(recipient):
     )
     serialized = tool.model_dump()
     assert "api_key" not in serialized
-    restored = ContextSearchTool(**serialized, api_key=KEY)
+    restored = ContextDevSearchTool(**serialized, api_key=KEY)
     assert restored.call(query="restored") == {"results": [RESULT]}
 
 
@@ -164,7 +166,7 @@ def test_native_call_registration_and_serialization(recipient):
 def test_empty_results_and_highlights_are_preserved(recipient, payload):
     state, _ = recipient
     state["payload"] = payload
-    assert ContextSearchTool(api_key=KEY)(query="empty") == payload
+    assert ContextDevSearchTool(api_key=KEY)(query="empty") == payload
 
 
 @pytest.mark.parametrize("status", [302, 401, 429, 500])
@@ -172,7 +174,7 @@ def test_provider_failures_are_private_and_never_redirect(recipient, status):
     state, seen = recipient
     state.update(status=status, payload={"error": KEY + repr(KEY)})
     with pytest.raises(RuntimeError) as error:
-        ContextSearchTool(api_key=KEY)(query="public")
+        ContextDevSearchTool(api_key=KEY)(query="public")
     text = "".join(traceback.format_exception(error.value))
     assert KEY not in text and repr(KEY) not in text
     assert len(seen) == 1 and seen[0]["path"] == "/v1/search"
@@ -195,14 +197,14 @@ def test_malformed_responses_fail_closed(recipient, payload):
     state, _ = recipient
     state["payload"] = payload
     with pytest.raises(RuntimeError, match="invalid response"):
-        ContextSearchTool(api_key=KEY)(query="public")
+        ContextDevSearchTool(api_key=KEY)(query="public")
 
 
 def test_invalid_json_does_not_reflect_payload(recipient):
     state, _ = recipient
     state["raw"] = (KEY + repr(KEY)).encode()
     with pytest.raises(RuntimeError) as error:
-        ContextSearchTool(api_key=KEY)(query="public")
+        ContextDevSearchTool(api_key=KEY)(query="public")
     assert KEY not in "".join(traceback.format_exception(error.value))
     assert error.value.__context__ is None
 
@@ -222,16 +224,16 @@ def test_invalid_json_does_not_reflect_payload(recipient):
 def test_invalid_input_never_sends(recipient, arguments):
     _, seen = recipient
     with pytest.raises(ValueError):
-        ContextSearchTool(api_key=KEY)(**arguments)
+        ContextDevSearchTool(api_key=KEY)(**arguments)
     assert not seen
 
 
 def test_secret_validation_hides_inputs():
     with pytest.raises(ValidationError) as error:
-        ContextSearchTool(api_key=KEY, parameters=KEY)
+        ContextDevSearchTool(api_key=KEY, parameters=KEY)
     assert KEY not in str(error.value) + repr(error.value)
     with pytest.raises(ValidationError):
-        ContextSearchTool(api_key="")
+        ContextDevSearchTool(api_key="")
 
 
 @pytest.mark.parametrize(
@@ -249,7 +251,7 @@ def test_provider_url_requires_host_without_whitespace(recipient, url):
     state, seen = recipient
     state["payload"] = {"results": [{**RESULT, "url": url}]}
     with pytest.raises(RuntimeError, match="invalid response"):
-        ContextSearchTool(api_key=KEY).call(query="public")
+        ContextDevSearchTool(api_key=KEY).call(query="public")
     assert len(seen) == 1
 
 
@@ -257,7 +259,9 @@ def test_provider_url_requires_host_without_whitespace(recipient, url):
 def test_requested_boundary_and_over_return_are_bounded(recipient, limit):
     state, seen = recipient
     state["payload"] = {"results": [RESULT] * (limit + 1)}
-    result = ContextSearchTool(api_key=KEY).call(query="public", limit=limit)
+    result = ContextDevSearchTool(api_key=KEY).call(
+        query="public", limit=limit
+    )
     assert len(result["results"]) == limit
     assert seen[0]["body"]["limit"] == limit
 
@@ -266,7 +270,7 @@ def test_closed_connection_has_private_error(recipient):
     state, seen = recipient
     state["close_connection"] = True
     with pytest.raises(RuntimeError, match="request failed") as error:
-        ContextSearchTool(api_key=KEY).call(query="public")
+        ContextDevSearchTool(api_key=KEY).call(query="public")
     text = "".join(traceback.format_exception(error.value))
     assert KEY not in text and repr(KEY) not in text
     assert error.value.__context__ is None
@@ -282,7 +286,7 @@ def test_documented_restore_retains_explicit_policy(
 ):
     from swarmauri_core.guards import IGuard
     from swarmauri_core.guardrails import IGuardrail, GuardrailResult
-    import swarmauri_tool_contextsearch
+    import swarmauri_tool_contextdevsearch
 
     class DenyGuard(IGuard):
         def evaluate(self, context):
@@ -302,12 +306,14 @@ def test_documented_restore_retains_explicit_policy(
     def with_original_policy(*args, **kwargs):
         if not created:
             kwargs[policy_field] = policy
-        tool = ContextSearchTool(*args, **kwargs)
+        tool = ContextDevSearchTool(*args, **kwargs)
         created.append(tool)
         return tool
 
     monkeypatch.setattr(
-        swarmauri_tool_contextsearch, "ContextSearchTool", with_original_policy
+        swarmauri_tool_contextdevsearch,
+        "ContextDevSearchTool",
+        with_original_policy,
     )
     monkeypatch.setenv("CONTEXT_DEV_API_KEY", KEY)
     example = Path(__file__).resolve().parents[2] / "docs/readme/usage.py"
@@ -333,7 +339,7 @@ def test_provider_url_requires_valid_port(recipient, url):
     state, seen = recipient
     state["payload"] = {"results": [{**RESULT, "url": url}]}
     with pytest.raises(RuntimeError, match="invalid response") as error:
-        ContextSearchTool(api_key=KEY).call(query="public")
+        ContextDevSearchTool(api_key=KEY).call(query="public")
     assert error.value.__cause__ is None
     assert error.value.__context__ is None
     assert len(seen) == 1
@@ -344,7 +350,7 @@ def test_provider_url_preserves_valid_port_boundaries(recipient, port):
     state, seen = recipient
     result = {**RESULT, "url": f"https://example.com:{port}/"}
     state["payload"] = {"results": [result]}
-    assert ContextSearchTool(api_key=KEY).call(query="public") == {
+    assert ContextDevSearchTool(api_key=KEY).call(query="public") == {
         "results": [result]
     }
     assert len(seen) == 1
