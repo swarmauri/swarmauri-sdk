@@ -171,6 +171,7 @@ class InterfaceRegistry:
         ),
         "swarmauri.pop_signers": "swarmauri_base.pop.PopSigningBase",
         "swarmauri.pop_verifiers": "swarmauri_base.pop.PopVerifierBase",
+        "swarmauri.provenance": "swarmauri_base.provenance.ProvenanceBase",
         "swarmauri.signings": "swarmauri_base.signing.SigningBase",
         "swarmauri.key_providers": (
             "swarmauri_base.key_providers.KeyProviderBase"
