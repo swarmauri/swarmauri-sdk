@@ -27,7 +27,6 @@ dependencies = [
     "qdrant-client>=1.12.0",
     "swarmauri_core",
     "swarmauri_base",
-    "swarmauri_standard",
     "swarmauri_embedding_doc2vec",
 ]
 keywords = [
@@ -44,7 +43,6 @@ license-files = ["LICENSE", "NOTICE"]
 swarmauri_document_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 swarmauri_embedding_doc2vec = { workspace = true }
 
 [tool.pytest.ini_options]

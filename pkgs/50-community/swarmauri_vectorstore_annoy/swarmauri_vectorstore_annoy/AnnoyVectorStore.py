@@ -1,8 +1,11 @@
 import os
+import re
+from pathlib import Path
 from typing import List, Literal, Optional, Union
 
 import numpy as np
 from annoy import AnnoyIndex
+from pydantic import PrivateAttr
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
 from swarmauri_base.vector_stores.VectorStoreCloudMixin import (
     VectorStoreCloudMixin,
@@ -14,8 +17,10 @@ from swarmauri_base.vector_stores.VectorStoreSaveLoadMixin import (
     VectorStoreSaveLoadMixin,
 )
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_embedding_doc2vec.Doc2VecEmbedding import Doc2VecEmbedding
 from swarmauri_document_default import Document
+
+
+_COLLECTION_NAME_PATTERN = re.compile(r"[A-Za-z0-9._-]{1,128}")
 
 
 @ComponentBase.register_type(VectorStoreBase, "AnnoyVectorStore")
@@ -34,8 +39,11 @@ class AnnoyVectorStore(
     """
 
     type: Literal["AnnoyVectorStore"] = "AnnoyVectorStore"
+    _persistence_root: Path = PrivateAttr(
+        default_factory=lambda: Path.cwd().resolve()
+    )
 
-    def __init__(self, **kwargs):
+    def __init__(self, *, embedder=None, **kwargs):
         """
         Initialize the AnnoyVectorStore.
         Args:
@@ -43,7 +51,13 @@ class AnnoyVectorStore(
         """
 
         super().__init__(**kwargs)
-        self._embedder = Doc2VecEmbedding(vector_size=self.vector_size)
+        if embedder is None:
+            from swarmauri_embedding_doc2vec.Doc2VecEmbedding import (
+                Doc2VecEmbedding,
+            )
+
+            embedder = Doc2VecEmbedding(vector_size=self.vector_size)
+        self._embedder = embedder
         self.client = None
         # Store documents in memory since Annoy only stores vectors
         self._documents = {}
@@ -51,16 +65,37 @@ class AnnoyVectorStore(
         self._id_to_index = {}  # Map document IDs to Annoy indices
         self._index_to_id = {}  # Map Annoy indices to document IDs
 
+    def _index_path(self) -> str:
+        """Return the collection's index path beneath the persistence root."""
+        collection_name = self.collection_name
+        if (
+            not isinstance(collection_name, str)
+            or collection_name in {".", ".."}
+            or _COLLECTION_NAME_PATTERN.fullmatch(collection_name) is None
+        ):
+            raise ValueError(
+                "collection_name must contain 1-128 ASCII letters, digits, "
+                "periods, underscores, or hyphens"
+            )
+
+        persistence_root = self._persistence_root.resolve()
+        index_path = persistence_root / f"{collection_name}.ann"
+        resolved_index_path = index_path.resolve()
+        if not resolved_index_path.is_relative_to(persistence_root):
+            raise ValueError("Annoy index path escapes the persistence root")
+        return str(index_path)
+
     def delete(self):
         """
         Delete the Annoy index if it exists.
         """
         try:
+            index_path = self._index_path()
             if self.client is not None:
                 self.client.unload()
                 self.client = None
-            if os.path.exists(f"{self.collection_name}.ann"):
-                os.remove(f"{self.collection_name}.ann")
+            if os.path.exists(index_path):
+                os.remove(index_path)
             self.client = None
             self._documents = {}
             self._current_index = 0
@@ -82,9 +117,10 @@ class AnnoyVectorStore(
             better accuracy but larger index.
         """
         try:
+            index_path = self._index_path()
             self.client = AnnoyIndex(self.vector_size, metric)
-            if os.path.exists(f"{self.collection_name}.ann"):
-                self.client.load(f"{self.collection_name}.ann")
+            if os.path.exists(index_path):
+                self.client.load(index_path)
         except Exception as e:
             raise RuntimeError(
                 (
@@ -165,10 +201,11 @@ class AnnoyVectorStore(
             batch_size (int): Not used in Annoy but kept for compatibility.
         """
         try:
+            index_path = self._index_path()
             for document in documents:
                 self.add_document(document, namespace)
             self.client.build(10)  # Build with default 10 trees
-            self.client.save(f"{self.collection_name}.ann")
+            self.client.save(index_path)
         except Exception as e:
             raise RuntimeError(f"Failed to add documents: {str(e)}")
 
@@ -216,6 +253,7 @@ class AnnoyVectorStore(
         """
         try:
             if id in self._documents:
+                index_path = self._index_path()
                 del self._documents[id]
                 index = self._id_to_index[id]
                 del self._id_to_index[id]
@@ -226,7 +264,7 @@ class AnnoyVectorStore(
                     vector = self._prepare_vector(doc)
                     self.client.add_item(self._id_to_index[doc_id], vector)
                 self.client.build(10)
-                self.client.save(f"{self.collection_name}.ann")
+                self.client.save(index_path)
         except Exception as e:
             raise RuntimeError(f"Failed to delete document {id}: {str(e)}")
 

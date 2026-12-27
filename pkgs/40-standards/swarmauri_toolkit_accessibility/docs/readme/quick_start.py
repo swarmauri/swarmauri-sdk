@@ -1,0 +1,3 @@
+from swarmauri_toolkit_accessibility import AccessibilityToolkit
+
+print(AccessibilityToolkit.__name__)

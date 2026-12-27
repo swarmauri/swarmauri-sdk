@@ -1,4 +1,6 @@
+import os
 import sys
+import time
 
 import pytest
 from swarmauri_core.processes import ProcessRequest
@@ -18,6 +20,40 @@ def collect(backend, handle):
             backend.release(handle)
             return events
     pytest.fail("No terminal process event")
+
+
+def process_tree(marker):
+    child = """
+import pathlib
+import signal
+import sys
+import time
+
+marker = pathlib.Path(sys.argv[1])
+
+def stop(*_):
+    marker.write_text("stopped")
+    raise SystemExit(0)
+
+signal.signal(signal.SIGTERM, stop)
+marker.with_suffix(".ready").write_text("ready")
+time.sleep(60)
+"""
+    parent = """
+import subprocess
+import sys
+
+subprocess.run([sys.executable, "-c", sys.argv[1], sys.argv[2]])
+"""
+    return (sys.executable, "-c", parent, child, str(marker))
+
+
+def wait_for_file(path):
+    for _ in range(500):
+        if path.exists():
+            return
+        time.sleep(0.01)
+    pytest.fail(f"{path.name} was not created")
 
 
 def test_streams_stdin_stdout_and_stderr():
@@ -66,3 +102,42 @@ def test_timeout_terminates_process():
         )
     )
     assert collect(backend, handle)[-1].outcome == "timed_out"
+
+
+@pytest.mark.skipif(os.name == "nt", reason="requires POSIX process groups")
+def test_cancellation_terminates_descendants(tmp_path):
+    marker = tmp_path / "descendant-stopped"
+    backend = SubprocessBackend()
+    handle = backend.start(ProcessRequest(process_tree(marker)))
+    wait_for_file(marker.with_suffix(".ready"))
+
+    assert backend.cancel(handle)
+    assert collect(backend, handle)[-1].outcome == "cancelled"
+    assert marker.read_text() == "stopped"
+
+
+@pytest.mark.skipif(os.name == "nt", reason="requires POSIX process groups")
+def test_timeout_terminates_descendants(tmp_path):
+    marker = tmp_path / "descendant-stopped"
+    backend = SubprocessBackend()
+    handle = backend.start(ProcessRequest(process_tree(marker), timeout=2))
+
+    assert collect(backend, handle)[-1].outcome == "timed_out"
+    assert marker.read_text() == "stopped"
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows job objects")
+@pytest.mark.parametrize("cancel", [True, False])
+def test_windows_descendants_release_output_pipes(tmp_path, cancel):
+    marker = tmp_path / "descendant-stopped"
+    backend = SubprocessBackend()
+    handle = backend.start(
+        ProcessRequest(process_tree(marker), timeout=5 if cancel else 2)
+    )
+    wait_for_file(marker.with_suffix(".ready"))
+    if cancel:
+        assert backend.cancel(handle)
+    # Reader threads cannot finish while the descendant owns the pipes.
+    assert collect(backend, handle)[-1].outcome == (
+        "cancelled" if cancel else "timed_out"
+    )

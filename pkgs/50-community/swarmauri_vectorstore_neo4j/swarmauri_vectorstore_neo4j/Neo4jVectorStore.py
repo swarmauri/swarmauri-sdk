@@ -196,19 +196,22 @@ class Neo4jVectorStore(
         input_text = query
 
         with self._driver.session() as session:
-            cypher_query = f"""
+            cypher_query = """
                 MATCH (d:Document)
                 RETURN d.id AS id,
                        d.content AS content,
                        d.metadata AS metadata,
                        apoc.text.distance(
-                           d.{string_field}, $input_text
+                           d[$string_field], $input_text
                        ) AS distance
                 ORDER BY distance ASC
                 LIMIT $top_k
             """
             results = session.run(
-                cypher_query, input_text=input_text, top_k=top_k
+                cypher_query,
+                input_text=input_text,
+                top_k=top_k,
+                string_field=string_field,
             )
 
             documents = []

@@ -1,10 +1,7 @@
-import base64
-from io import BytesIO
+"""Compatibility import for swarmauri_utils_image."""
 
-from PIL import Image
+from swarmauri_utils_image.in_memory_img_to_base64 import (
+    in_memory_img_to_base64,
+)
 
-
-def in_memory_img_to_base64(image: Image.Image) -> str:
-    buffered = BytesIO()
-    image.save(buffered, format="PNG")
-    return base64.b64encode(buffered.getvalue()).decode("utf-8")
+__all__ = ["in_memory_img_to_base64"]

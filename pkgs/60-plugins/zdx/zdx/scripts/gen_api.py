@@ -363,8 +363,11 @@ def process_target(
         if not file_entries:
             continue
 
-        if len(file_entries) > 1:
-            with ProcessPoolExecutor() as executor:
+        # Small batches cost less to parse locally than to spawn workers
+        # and serialize AST analysis inputs on shared runners.
+        if len(file_entries) >= 128:
+            workers = min(4, len(file_entries) // 64, os.cpu_count() or 1)
+            with ProcessPoolExecutor(max_workers=workers) as executor:
                 results = list(executor.map(_analyze_file, file_entries))
         else:
             results = list(map(_analyze_file, file_entries))

@@ -6,7 +6,7 @@ from swarmauri_standard.conversations.Conversation import Conversation
 from swarmauri_standard.messages.HumanMessage import HumanMessage
 from swarmauri_standard.tools.AdditionTool import AdditionTool
 from swarmauri_standard.toolkits.Toolkit import Toolkit
-from swarmauri_standard.agents.ToolAgent import ToolAgent
+from swarmauri_agent_tool.ToolAgent import ToolAgent
 from swarmauri_standard.utils.timeout_wrapper import timeout
 
 load_dotenv()

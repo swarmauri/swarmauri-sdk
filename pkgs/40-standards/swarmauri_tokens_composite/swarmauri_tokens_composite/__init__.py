@@ -22,7 +22,7 @@ except Exception:  # pragma: no cover
 
 def _b64u_decode(s: str) -> bytes:
     # base64url without padding
-    s = s + "==="[(4 - len(s) % 4) % 4 :]
+    s = s + "=" * (-len(s) % 4)
     return base64.urlsafe_b64decode(s.encode("ascii"))
 
 
@@ -42,6 +42,22 @@ def _peek_jwt_parts(token: str) -> Tuple[Optional[dict], Optional[dict]]:
         return hdr, body
     except Exception:
         return None, None
+
+
+def _is_public_discovery_jwk(jwk: Mapping[str, Any]) -> bool:
+    """Return whether a JWK is safe to expose through public discovery."""
+
+    if not isinstance(jwk, Mapping) or jwk.get("kty") not in (
+        "RSA",
+        "EC",
+        "OKP",
+        "AKP",
+    ):
+        return False
+    return not any(
+        name in jwk
+        for name in ("k", "d", "p", "q", "dp", "dq", "qi", "oth", "priv")
+    )
 
 
 class CompositeTokenService(TokenServiceBase):
@@ -74,6 +90,9 @@ class CompositeTokenService(TokenServiceBase):
           - If cnf.jkt present -> DPoP-bound service.
           - Else -> plain JWT service.
       3) Otherwise, try each service in order until one succeeds (last resort).
+
+      Proof-bound JWT routing is authoritative: a missing or rejecting bound
+      service fails verification without falling back to a bearer verifier.
 
     JWKS:
       - Union of all child services' JWKS; de-duplicate by 'kid'.
@@ -233,12 +252,14 @@ class CompositeTokenService(TokenServiceBase):
         audience: Optional[str | List[str]] = None,
         leeway_s: int = 60,
     ) -> Dict[str, Any]:
-        svc = self._select_service_for_verify(token)
+        svc, proof_bound = self._select_verification_route(token)
         try:
             return await svc.verify(
                 token, issuer=issuer, audience=audience, leeway_s=leeway_s
             )
         except Exception:
+            if proof_bound:
+                raise
             for alt in self._services:
                 if alt is svc:
                     continue
@@ -254,15 +275,34 @@ class CompositeTokenService(TokenServiceBase):
             raise
 
     def _select_service_for_verify(self, token: str) -> ITokenService:
+        svc, _ = self._select_verification_route(token)
+        return svc
+
+    def _select_verification_route(
+        self, token: str
+    ) -> Tuple[ITokenService, bool]:
         t0 = token.strip()
         if t0.startswith("ssh-") and "-cert-" in t0.split()[0]:
             byfmt = self._by_format.get(self._fmt_ssh)
             if byfmt:
-                return byfmt[0]
+                return byfmt[0], False
+
+        # Footerless PASETO v4 has the same segment count as a JWT.
+        if t0.startswith(("v4.public.", "v4.local.")):
+            byfmt = self._by_format.get("PASETO")
+            if byfmt:
+                return byfmt[0], False
 
         if token.count(".") == 2:
-            hdr, body = _peek_jwt_parts(token)
-            cnf = (body or {}).get("cnf") if isinstance(body, dict) else None
+            hdr, body = _peek_jwt_parts(t0)
+            if not isinstance(hdr, dict) or not isinstance(body, dict):
+                raise ValueError("Malformed JWT header or claims")
+            cnf = body.get("cnf")
+            if "cnf" in body and (
+                not isinstance(cnf, dict)
+                or len({"x5t#S256", "jkt"}.intersection(cnf)) != 1
+            ):
+                raise ValueError("Unsupported or ambiguous confirmation claim")
             if isinstance(cnf, dict):
                 if "x5t#S256" in cnf:
                     byfmt = self._by_format.get(self._fmt_jwt)
@@ -270,30 +310,40 @@ class CompositeTokenService(TokenServiceBase):
                         byfmt or [], ("TlsBoundJWTTokenService",)
                     )
                     if svc:
-                        return svc
+                        return svc, True
+                    raise ValueError(
+                        "mTLS-bound token requires a registered "
+                        "TlsBoundJWTTokenService"
+                    )
                 if "jkt" in cnf:
                     byfmt = self._by_format.get(self._fmt_jwt)
                     svc = self._prefer_named(
                         byfmt or [], ("DPoPBoundJWTTokenService",)
                     )
                     if svc:
-                        return svc
+                        return svc, True
+                    raise ValueError(
+                        "DPoP-bound token requires a registered "
+                        "DPoPBoundJWTTokenService"
+                    )
             typ = (hdr or {}).get("typ")
             if isinstance(typ, str):
                 byfmt = self._by_format.get(typ.upper())
                 if byfmt:
-                    return byfmt[0]
+                    return byfmt[0], False
             byfmt = self._by_format.get(self._fmt_jwt)
             if byfmt:
                 svc = self._prefer_named(byfmt, ("JWTTokenService",))
                 if svc:
-                    return svc
-                return byfmt[0]
+                    return svc, False
+                return byfmt[0], False
 
-        return self._services[0]
+        return self._services[0], False
 
     # ---------- jwks ----------
     async def jwks(self) -> dict:
+        """Merge child JWKS documents without publishing symmetric keys."""
+
         merged: Dict[str, Any] = {"keys": []}
         seen_kids: set[str] = set()
         for svc in self._services:
@@ -302,6 +352,8 @@ class CompositeTokenService(TokenServiceBase):
             except Exception:
                 continue
             for jwk in ks.get("keys", []):
+                if not _is_public_discovery_jwk(jwk):
+                    continue
                 kid = str(jwk.get("kid", ""))
                 if not kid or kid in seen_kids:
                     continue

@@ -151,6 +151,11 @@ def main():
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
         # Prior pytest evidence never exempts a selected package from lint.
         members = [entry["package_path"] for entry in entries]
+        facade = any(
+            entry["package_path"] == "80-facades/swarmauri"
+            for entry in remaining + native
+        )
+        print(f"registry_benchmark={str(facade).lower()}", file=output)
         print(f"lint_members={json.dumps(members)}", file=output)
         print(f"native={json.dumps(native, separators=(',', ':'))}", file=output)
         for i, name in enumerate(MATRICES):

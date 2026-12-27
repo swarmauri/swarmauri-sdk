@@ -8,7 +8,6 @@ from weaviate.util import generate_uuid5
 from weaviate.classes.query import MetadataQuery
 
 from swarmauri_document_default import Document
-from swarmauri_embedding_doc2vec.Doc2VecEmbedding import Doc2VecEmbedding
 from swarmauri_vector_default import Vector
 
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
@@ -34,14 +33,19 @@ class CloudWeaviateVectorStore(
 
     # Private attributes
     _client: Optional[weaviate.Client] = PrivateAttr(default=None)
-    _embedder: Doc2VecEmbedding = PrivateAttr(default=None)
     _namespace_uuid: ud.UUID = PrivateAttr(default_factory=ud.uuid4)
 
-    def __init__(self, **data):
+    def __init__(self, *, embedder=None, **data):
         super().__init__(**data)
 
         # Initialize the vectorizer and Weaviate client
-        self._embedder = Doc2VecEmbedding(vector_size=self.vector_size)
+        if embedder is None:
+            from swarmauri_embedding_doc2vec.Doc2VecEmbedding import (
+                Doc2VecEmbedding,
+            )
+
+            embedder = Doc2VecEmbedding(vector_size=self.vector_size)
+        self._embedder = embedder
         # self._initialize_client()
 
     def connect(self, **kwargs):

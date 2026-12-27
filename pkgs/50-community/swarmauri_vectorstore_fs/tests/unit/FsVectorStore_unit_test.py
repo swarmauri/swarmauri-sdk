@@ -1,3 +1,5 @@
+import importlib
+import os
 from pathlib import Path
 
 import pytest
@@ -6,6 +8,11 @@ from swarmauri_base.vectors.VectorBase import VectorBase
 
 from swarmauri_vectorstore_fs import FsVectorStore
 from swarmauri_vectorstore_fs.cli import main as cli_main
+
+
+fs_vector_store_module = importlib.import_module(
+    "swarmauri_vectorstore_fs.FsVectorStore"
+)
 
 
 @pytest.fixture
@@ -34,6 +41,67 @@ def sample_tree(tmp_path: Path) -> Path:
     )
     (root / "image.bin").write_bytes(b"\x00\x01binary")
     return root
+
+
+def _require_symlink(source: Path, target: Path) -> None:
+    try:
+        source.symlink_to(target)
+    except OSError:
+        pytest.skip("symlink creation is unavailable")
+
+
+@pytest.mark.unit
+def test_build_index_rejects_file_symlink_outside_root(tmp_path: Path):
+    root = tmp_path / "repo"
+    root.mkdir()
+    (root / "ordinary.txt").write_text("ordinary content", encoding="utf-8")
+    secret = tmp_path / "secret.txt"
+    secret.write_text("outside secret", encoding="utf-8")
+    _require_symlink(root / "linked.txt", secret)
+
+    store = FsVectorStore(root_path=root.as_posix(), mode="file")
+    store.build_index()
+
+    assert [
+        document.metadata["relative_path"] for document in store.documents
+    ] == ["ordinary.txt"]
+    assert all(
+        "outside secret" not in document.content
+        for document in store.documents
+    )
+    assert store.index_metadata["unreadable"] == 1
+
+
+@pytest.mark.unit
+def test_build_index_rejects_file_swapped_to_symlink(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    root = tmp_path / "repo"
+    root.mkdir()
+    indexed = root / "indexed.txt"
+    indexed.write_text("ordinary content", encoding="utf-8")
+    secret = tmp_path / "secret.txt"
+    secret.write_text("outside secret", encoding="utf-8")
+    probe = root / "probe"
+    _require_symlink(probe, secret)
+    probe.unlink()
+    real_open = os.open
+    swapped = False
+
+    def swap_before_open(path: Path, flags: int) -> int:
+        nonlocal swapped
+        if Path(path) == indexed and not swapped:
+            indexed.unlink()
+            indexed.symlink_to(secret)
+            swapped = True
+        return real_open(path, flags)
+
+    monkeypatch.setattr(fs_vector_store_module.os, "open", swap_before_open)
+    store = FsVectorStore(root_path=root.as_posix(), mode="file")
+    store.build_index()
+
+    assert store.documents == []
+    assert store.index_metadata["unreadable"] == 1
 
 
 @pytest.mark.unit

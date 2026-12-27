@@ -267,9 +267,7 @@ def test_signed_files_are_readable_after_reopening_storage(
 def test_standard_openai_tool_step_model_dispatches_image_tool(
     signing_context, monkeypatch
 ):
-    module = pytest.importorskip(
-        "swarmauri_standard.tool_llms.OpenAIToolModel"
-    )
+    module = pytest.importorskip("swarmauri_llm_openai.OpenAIToolModel")
     calls = []
 
     def post(url, *, headers, json, timeout):

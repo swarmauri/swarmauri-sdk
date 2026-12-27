@@ -1,3 +1,4 @@
+import ast
 import logging
 from typing import Literal
 
@@ -14,6 +15,24 @@ from swarmauri_base.norms.NormBase import (
 
 # Configure logging
 logger = logging.getLogger(__name__)
+
+_MAX_STRING_LENGTH = 10_000
+_MAX_LITERAL_NODES = 4_096
+_MAX_LITERAL_DEPTH = 16
+_MAX_SEQUENCE_LENGTH = 1_000
+_MAX_SEQUENCE_DEPTH = 1
+_ALLOWED_LITERAL_NODES = (
+    ast.List,
+    ast.Tuple,
+    ast.Constant,
+    ast.BinOp,
+    ast.UnaryOp,
+    ast.Add,
+    ast.Sub,
+    ast.UAdd,
+    ast.USub,
+    ast.Load,
+)
 
 
 @ComponentBase.register_type(NormBase, "SupremumComplexNorm")
@@ -33,6 +52,72 @@ class SupremumComplexNorm(NormBase):
     """
 
     type: Literal["SupremumComplexNorm"] = "SupremumComplexNorm"
+
+    @staticmethod
+    def _validate_numeric_sequence(
+        values: list | tuple, depth: int = 0
+    ) -> None:
+        """Validate a bounded, flat sequence of numeric literals."""
+        if depth >= _MAX_SEQUENCE_DEPTH:
+            raise ValueError("Nested sequences are not supported")
+        if len(values) > _MAX_SEQUENCE_LENGTH:
+            raise ValueError("Sequence literal is too large")
+
+        for value in values:
+            if isinstance(value, (list, tuple)):
+                SupremumComplexNorm._validate_numeric_sequence(
+                    value, depth + 1
+                )
+            elif type(value) not in (int, float, complex):
+                raise ValueError("Sequence values must be numeric literals")
+
+    @staticmethod
+    def _parse_complex_sequence(value: str) -> list | tuple:
+        """Parse a bounded list or tuple without executing Python code."""
+        if len(value) > _MAX_STRING_LENGTH:
+            raise ValueError("String input is too large")
+
+        try:
+            tree = ast.parse(value.lstrip(" \t"), mode="eval")
+        except (MemoryError, RecursionError, SyntaxError) as exc:
+            raise ValueError("Invalid sequence literal") from exc
+
+        if not isinstance(tree.body, (ast.List, ast.Tuple)):
+            raise ValueError(
+                "String must contain a complex number or sequence"
+            )
+
+        pending = [(tree.body, 0)]
+        node_count = 0
+        while pending:
+            node, depth = pending.pop()
+            node_count += 1
+            if node_count > _MAX_LITERAL_NODES:
+                raise ValueError("Sequence literal is too complex")
+            if depth > _MAX_LITERAL_DEPTH:
+                raise ValueError("Sequence literal is nested too deeply")
+            if not isinstance(node, _ALLOWED_LITERAL_NODES):
+                raise ValueError("Sequence contains unsupported syntax")
+            if isinstance(node, ast.Constant) and type(node.value) not in (
+                int,
+                float,
+                complex,
+            ):
+                raise ValueError("Sequence values must be numeric literals")
+
+            pending.extend(
+                (child, depth + 1) for child in ast.iter_child_nodes(node)
+            )
+
+        try:
+            values = ast.literal_eval(tree)
+        except (MemoryError, RecursionError, TypeError, ValueError) as exc:
+            raise ValueError("Invalid numeric sequence literal") from exc
+
+        if not isinstance(values, (list, tuple)):
+            raise ValueError("String must contain a list or tuple")
+        SupremumComplexNorm._validate_numeric_sequence(values)
+        return values
 
     def compute(
         self,
@@ -99,20 +184,15 @@ class SupremumComplexNorm(NormBase):
 
             elif isinstance(x, str):
                 # For string types, convert to complex numbers if possible
+                if len(x) > _MAX_STRING_LENGTH:
+                    raise ValueError("String input is too large")
                 try:
                     # Try to interpret the string as a complex number
                     return complex(x)
                 except ValueError:
-                    # If not a single complex number, try to parse as a list
-                    try:
-                        values = eval(x)
-                        if isinstance(values, (list, tuple)):
-                            return self.compute(values)
-                    except Exception:
-                        raise ValueError(
-                            f"Cannot interpret string '{x}' as complex "
-                            f"value(s)"
-                        )
+                    # Parse sequence literals as data without executing them
+                    values = self._parse_complex_sequence(x)
+                    return self.compute(values)
 
             else:
                 # For single values

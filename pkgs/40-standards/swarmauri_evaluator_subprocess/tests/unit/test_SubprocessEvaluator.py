@@ -16,12 +16,12 @@ logger = logging.getLogger(__name__)
 @pytest.fixture
 def evaluator():
     """
-    Fixture that provides a SubprocessEvaluator instance with default settings.
+    Provide an evaluator explicitly enabled for trusted host execution.
 
     Returns:
         SubprocessEvaluator: A configured evaluator instance
     """
-    return SubprocessEvaluator()
+    return SubprocessEvaluator(allow_unsafe_host_execution=True)
 
 
 @pytest.fixture
@@ -50,6 +50,7 @@ def test_initialization():
     assert evaluator.max_file_size_mb == 10
     assert evaluator.working_dir is None
     assert evaluator.env_vars == {}
+    assert evaluator.allow_unsafe_host_execution is False
     assert evaluator.success_exit_codes == [0]
     assert evaluator.score_on_timeout == 0.0
     assert evaluator.score_on_error == 0.0
@@ -65,6 +66,7 @@ def test_initialization_with_custom_values():
         max_file_size_mb=5,
         working_dir="/tmp",
         env_vars={"TEST": "VALUE"},
+        allow_unsafe_host_execution=True,
         success_exit_codes=[0, 1],
         score_on_timeout=0.1,
         score_on_error=0.2,
@@ -76,6 +78,7 @@ def test_initialization_with_custom_values():
     assert evaluator.max_file_size_mb == 5
     assert evaluator.working_dir == "/tmp"
     assert evaluator.env_vars == {"TEST": "VALUE"}
+    assert evaluator.allow_unsafe_host_execution is True
     assert evaluator.success_exit_codes == [0, 1]
     assert evaluator.score_on_timeout == 0.1
     assert evaluator.score_on_error == 0.2
@@ -243,6 +246,18 @@ def test_calculate_score_output_match(evaluator):
 
 @pytest.mark.unit
 @patch("subprocess.Popen")
+def test_execute_subprocess_requires_host_execution_opt_in(mock_popen):
+    """Test that host execution is denied by default."""
+    evaluator = SubprocessEvaluator()
+
+    with pytest.raises(PermissionError, match="not a sandbox"):
+        evaluator._execute_subprocess(["echo", "test"])
+
+    mock_popen.assert_not_called()
+
+
+@pytest.mark.unit
+@patch("subprocess.Popen")
 @pytest.mark.skipif(
     os.name == "nt", reason="Execution requires POSIX resource limits"
 )
@@ -336,6 +351,25 @@ def test_compute_score_success(
     mock_prepare.assert_called_once_with(mock_program, ["arg"])
     mock_execute.assert_called_once()
     mock_calculate.assert_called_once()
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("kwargs", ({}, {"allow_unsafe_host_execution": True}))
+def test_compute_score_requires_host_execution_opt_in(mock_program, kwargs):
+    """Test that evaluation refuses unacknowledged host execution."""
+    evaluator = SubprocessEvaluator()
+
+    with (
+        patch.object(SubprocessEvaluator, "_prepare_command") as mock_prepare,
+        patch.object(
+            SubprocessEvaluator, "_execute_subprocess"
+        ) as mock_execute,
+        pytest.raises(PermissionError, match="not a sandbox"),
+    ):
+        evaluator._compute_score(mock_program, **kwargs)
+
+    mock_prepare.assert_not_called()
+    mock_execute.assert_not_called()
 
 
 @pytest.mark.unit
@@ -444,7 +478,10 @@ def test_compute_score_custom_timeout(custom_timeout, evaluator, mock_program):
 def test_evaluator_serialization():
     """Test that the evaluator can be serialized and deserialized correctly."""
     evaluator = SubprocessEvaluator(
-        timeout=15.0, max_memory_mb=256, env_vars={"TEST": "VALUE"}
+        timeout=15.0,
+        max_memory_mb=256,
+        env_vars={"TEST": "VALUE"},
+        allow_unsafe_host_execution=True,
     )
 
     # Serialize to JSON
@@ -457,4 +494,5 @@ def test_evaluator_serialization():
     assert deserialized.timeout == 15.0
     assert deserialized.max_memory_mb == 256
     assert deserialized.env_vars == {"TEST": "VALUE"}
+    assert deserialized.allow_unsafe_host_execution is True
     assert deserialized.type == "SubprocessEvaluator"
