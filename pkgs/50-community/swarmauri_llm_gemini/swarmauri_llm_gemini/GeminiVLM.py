@@ -4,7 +4,7 @@ from pydantic import SecretStr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.vlms.VLMBase import VLMBase
 from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.llms.GeminiProModel import GeminiProModel
+from swarmauri_llm_gemini.GeminiProModel import GeminiProModel
 
 
 @ComponentBase.register_type(VLMBase, "GeminiVLM")

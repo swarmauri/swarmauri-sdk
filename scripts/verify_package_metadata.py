@@ -4,7 +4,7 @@
 The script checks each package under ``pkgs/`` for:
 - Apache 2.0 ``LICENSE`` file
 - ``NOTICE`` file
-- ``README.md`` with Swarmauri SVG header and standard badges
+- ``README.md`` for legacy packages with Swarmauri SVG header and standard badges
 - ``pyproject.toml`` listing Jacob Stewart as author
 - ``pyproject.toml`` declaring Apache 2.0 license
 
@@ -54,15 +54,14 @@ def has_notice(pkg_dir: Path) -> bool:
 
 def readme_has_header_and_badges(
     repo_root: Path, pkg_dir: Path, project_name: str
-) -> bool:
+) -> bool | None:
     readme = pkg_dir / "README.md"
     if not readme.is_file():
         return False
     text = readme.read_text(encoding="utf-8", errors="ignore")
     if "<!-- readme-standards:begin branding -->" in text:
-        from readme_standards.check import check_package
-
-        return not check_package(pkg_dir)
+        # The shared README workflow owns migrated packages.
+        return None
     header_ok = "assets/swarmauri.brand.theme.svg" in text
     rel_path = pkg_dir.relative_to(repo_root).as_posix()
     badge_patterns = [
@@ -114,7 +113,9 @@ def build_report(rows: list[dict]) -> str:
     lines = []
     for r in rows:
 
-        def mark(ok: bool) -> str:
+        def mark(ok: bool | None) -> str:
+            if ok is None:
+                return "README standards"
             return "✅" if ok else "❌"
 
         lines.append(

@@ -1,0 +1,3 @@
+from swarmauri_schemaconverter_openai import OpenAISchemaConverter
+
+print(OpenAISchemaConverter.__name__)

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_signing_mldsa"
-version = "0.1.0"
+version = "0.1.1"
 description = "Detached ML-DSA and SSH composite signatures"
 license = "Apache-2.0"
 readme = "README.md"
@@ -23,7 +23,7 @@ classifiers = [
 dependencies = [
     "cryptography>=49",
     "swarmauri_core",
-    "swarmauri_base",
+    "swarmauri_base>=0.11.8,<0.12",
     "swarmauri_crypto_openssl",
 ]
 keywords = [

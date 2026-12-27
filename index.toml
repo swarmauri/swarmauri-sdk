@@ -107,6 +107,32 @@ maturity = "foundation"
 workspace = true
 
 [[packages]]
+id = "swarmauri-utils-image"
+path = "pkgs/30-standard-kernel/swarmauri_utils_image"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "shared dependency of swarmauri-standard"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "utils"
+role = "atomic-concrete"
+maturity = "standard-kernel"
+workspace = true
+
+[[packages]]
+id = "swarmauri-metric-hamming"
+path = "pkgs/30-standard-kernel/swarmauri_metric_hamming"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "shared dependency of swarmauri-standard"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "metric"
+role = "atomic-concrete"
+maturity = "standard-kernel"
+workspace = true
+
+[[packages]]
 id = "swarmauri-standard"
 path = "pkgs/30-standard-kernel/swarmauri_standard"
 layer = "30-standard-kernel"
@@ -155,6 +181,331 @@ ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "vector"
 role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tts-playht-retired"
+path = "pkgs/40-standards/swarmauri_tts_playht_retired"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tts"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tts-hyperbolic"
+path = "pkgs/40-standards/swarmauri_tts_hyperbolic"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tts"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tracing"
+path = "pkgs/40-standards/swarmauri_tracing"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tracing"
+role = "composite-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-toolllm-default"
+path = "pkgs/40-standards/swarmauri_toolllm_default"
+layer = "40-standards"
+order = 1
+order_reason = "standalone component, after component dependencies"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "toolllm"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-toolkit-accessibility"
+path = "pkgs/40-standards/swarmauri_toolkit_accessibility"
+layer = "40-standards"
+order = 1
+order_reason = "standalone component, after component dependencies"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "toolkit"
+role = "composite-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-gunningfog"
+path = "pkgs/40-standards/swarmauri_tool_gunningfog"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-fleschreadingease"
+path = "pkgs/40-standards/swarmauri_tool_fleschreadingease"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-fleschkincaid"
+path = "pkgs/40-standards/swarmauri_tool_fleschkincaid"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-colemanliauindex"
+path = "pkgs/40-standards/swarmauri_tool_colemanliauindex"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-automatedreadabilityindex"
+path = "pkgs/40-standards/swarmauri_tool_automatedreadabilityindex"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-stt-whisperlarge"
+path = "pkgs/40-standards/swarmauri_stt_whisperlarge"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "stt"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-stt-openai"
+path = "pkgs/40-standards/swarmauri_stt_openai"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "stt"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-stt-groq"
+path = "pkgs/40-standards/swarmauri_stt_groq"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "stt"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-schemaconverter-shuttleai"
+path = "pkgs/40-standards/swarmauri_schemaconverter_shuttleai"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "schemaconverter"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-schemaconverter-openai"
+path = "pkgs/40-standards/swarmauri_schemaconverter_openai"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "schemaconverter"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-schemaconverter-mistral"
+path = "pkgs/40-standards/swarmauri_schemaconverter_mistral"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "schemaconverter"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-schemaconverter-groq"
+path = "pkgs/40-standards/swarmauri_schemaconverter_groq"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "schemaconverter"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-schemaconverter-gemini"
+path = "pkgs/40-standards/swarmauri_schemaconverter_gemini"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "schemaconverter"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-schemaconverter-cohere"
+path = "pkgs/40-standards/swarmauri_schemaconverter_cohere"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "schemaconverter"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-schemaconverter-anthropic"
+path = "pkgs/40-standards/swarmauri_schemaconverter_anthropic"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "schemaconverter"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-llm-default"
+path = "pkgs/40-standards/swarmauri_llm_default"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "llm"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-agent-tool"
+path = "pkgs/40-standards/swarmauri_agent_tool"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "agent"
+role = "orchestrator"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-agent-simpleconversation"
+path = "pkgs/40-standards/swarmauri_agent_simpleconversation"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "agent"
+role = "orchestrator"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-agent-rag"
+path = "pkgs/40-standards/swarmauri_agent_rag"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "agent"
+role = "orchestrator"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-agent-qa"
+path = "pkgs/40-standards/swarmauri_agent_qa"
+layer = "40-standards"
+order = 0
+order_reason = "standalone component"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "agent"
+role = "orchestrator"
 maturity = "standard"
 workspace = true
 
@@ -435,8 +786,8 @@ workspace = true
 id = "swarmauri-agent-wimse"
 path = "pkgs/40-standards/swarmauri_agent_wimse"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "after swarmauri-agent-tool"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "agent"
@@ -5700,6 +6051,101 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-provenance-c2pa"
+path = "pkgs/40-standards/swarmauri_provenance_c2pa"
+layer = "40-standards"
+order = 0
+order_reason = "Uses the shared provenance contracts"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "provenance"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-provenance-intoto"
+path = "pkgs/40-standards/swarmauri_provenance_intoto"
+layer = "40-standards"
+order = 0
+order_reason = "Signs in-toto statements with the fixed DSSE profile"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "provenance"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-provenance-jws"
+path = "pkgs/40-standards/swarmauri_provenance_jws"
+layer = "40-standards"
+order = 2
+order_reason = "Composes swarmauri_signing_jws"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "provenance"
+role = "composite-concrete"
+maturity = "standard"
+workspace = true
+composes = ["swarmauri_signing_jws"]
+
+[[packages]]
+id = "swarmauri-provenance-slsa"
+path = "pkgs/40-standards/swarmauri_provenance_slsa"
+layer = "40-standards"
+order = 1
+order_reason = "Composes swarmauri_provenance_intoto"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "provenance"
+role = "composite-concrete"
+maturity = "standard"
+workspace = true
+composes = ["swarmauri_provenance_intoto"]
+
+[[packages]]
+id = "swarmauri-provenance-solid"
+path = "pkgs/40-standards/swarmauri_provenance_solid"
+layer = "40-standards"
+order = 3
+order_reason = "Composes swarmauri_provenance_jws"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "provenance"
+role = "composite-concrete"
+maturity = "standard"
+workspace = true
+composes = ["swarmauri_provenance_jws"]
+
+[[packages]]
+id = "swarmauri-provenance-vc"
+path = "pkgs/40-standards/swarmauri_provenance_vc"
+layer = "40-standards"
+order = 0
+order_reason = "Uses the shared provenance contracts"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "provenance"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-provenance-w3c"
+path = "pkgs/40-standards/swarmauri_provenance_w3c"
+layer = "40-standards"
+order = 3
+order_reason = "Composes swarmauri_provenance_jws"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "provenance"
+role = "composite-concrete"
+maturity = "standard"
+workspace = true
+composes = ["swarmauri_provenance_jws"]
+
+[[packages]]
 id = "swarmauri-signing-ed25519"
 path = "pkgs/40-standards/swarmauri_signing_ed25519"
 layer = "40-standards"
@@ -7935,19 +8381,6 @@ maturity = "community"
 workspace = true
 
 [[packages]]
-id = "swarmauri-metric-hamming"
-path = "pkgs/50-community/swarmauri_metric_hamming"
-layer = "50-community"
-order_reason = "single-capability package by default"
-order = 0
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "metric"
-role = "atomic-concrete"
-maturity = "community"
-workspace = true
-
-[[packages]]
 id = "swarmauri-middleware-circuitbreaker"
 path = "pkgs/50-community/swarmauri_middleware_circuitbreaker"
 layer = "50-community"
@@ -8947,8 +9380,8 @@ composes = ["swarmauri_provider_openrouter", "swarmauri_transport_httpx", "swarm
 id = "swarmauri-matrix-hamming74"
 path = "pkgs/50-community/swarmauri_matrix_hamming74"
 layer = "50-community"
-order = 1
-order_reason = "raised to order 1 because it depends on same-layer package swarmauri_metric_hamming at 50.0"
+order = 0
+order_reason = "Hamming metric is provided by the standard kernel"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "matrix"
@@ -9299,6 +9732,45 @@ maturity = "plugin"
 workspace = true
 
 [[packages]]
+id = "swarmauri-tool-inspectcontent"
+path = "pkgs/60-plugins/swarmauri_tool_inspectcontent"
+layer = "60-plugins"
+order = 0
+order_reason = "Uses the shared provenance contracts"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "plugin"
+maturity = "plugin"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-signcontent"
+path = "pkgs/60-plugins/swarmauri_tool_signcontent"
+layer = "60-plugins"
+order = 0
+order_reason = "Uses the shared provenance contracts"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "plugin"
+maturity = "plugin"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-verifycontent"
+path = "pkgs/60-plugins/swarmauri_tool_verifycontent"
+layer = "60-plugins"
+order = 0
+order_reason = "Uses the shared provenance contracts"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "plugin"
+maturity = "plugin"
+workspace = true
+
+[[packages]]
 id = "swarmauri-tool-signimage"
 path = "pkgs/60-plugins/swarmauri_tool_signimage"
 layer = "60-plugins"
@@ -9522,19 +9994,6 @@ maturity = "experimental"
 workspace = false
 
 [[packages]]
-id = "do"
-path = "pkgs/70-experimental/do"
-layer = "70-experimental"
-order_reason = "single-capability package by default"
-order = 0
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "do"
-role = "experimental-atomic"
-maturity = "experimental"
-workspace = false
-
-[[packages]]
 id = "swarmauri-rust-tokenizer"
 path = "pkgs/70-experimental/swarmauri_rust_tokenizer"
 layer = "70-experimental"
@@ -9556,19 +10015,6 @@ order = 0
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "g9"
-role = "experimental-atomic"
-maturity = "experimental"
-workspace = false
-
-[[packages]]
-id = "gk"
-path = "pkgs/70-experimental/gk"
-layer = "70-experimental"
-order_reason = "single-capability package by default"
-order = 0
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "gk"
 role = "experimental-atomic"
 maturity = "experimental"
 workspace = false
@@ -9673,32 +10119,6 @@ order = 0
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "parser"
-role = "experimental-atomic"
-maturity = "experimental"
-workspace = true
-
-[[packages]]
-id = "pj"
-path = "pkgs/70-experimental/pj"
-layer = "70-experimental"
-order_reason = "single-capability package by default"
-order = 0
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "pj"
-role = "experimental-atomic"
-maturity = "experimental"
-workspace = false
-
-[[packages]]
-id = "ptree-dag-extension-example"
-path = "pkgs/70-experimental/ptree_dag_extension_example"
-layer = "70-experimental"
-order_reason = "single-capability package by default"
-order = 0
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "ptree"
 role = "experimental-atomic"
 maturity = "experimental"
 workspace = true
@@ -9819,71 +10239,6 @@ family = "tigr"
 role = "experimental-atomic"
 maturity = "experimental"
 workspace = true
-
-[[packages]]
-id = "uu"
-path = "pkgs/70-experimental/uu"
-layer = "70-experimental"
-order_reason = "single-capability package by default"
-order = 0
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "uu"
-role = "experimental-atomic"
-maturity = "experimental"
-workspace = false
-
-[[packages]]
-id = "vb"
-path = "pkgs/70-experimental/vb"
-layer = "70-experimental"
-order_reason = "single-capability package by default"
-order = 0
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "vb"
-role = "experimental-atomic"
-maturity = "experimental"
-workspace = false
-
-[[packages]]
-id = "xj"
-path = "pkgs/70-experimental/xj"
-layer = "70-experimental"
-order_reason = "single-capability package by default"
-order = 0
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "xj"
-role = "experimental-atomic"
-maturity = "experimental"
-workspace = false
-
-[[packages]]
-id = "xk"
-path = "pkgs/70-experimental/xk"
-layer = "70-experimental"
-order_reason = "single-capability package by default"
-order = 0
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "xk"
-role = "experimental-atomic"
-maturity = "experimental"
-workspace = false
-
-[[packages]]
-id = "xz"
-path = "pkgs/70-experimental/xz"
-layer = "70-experimental"
-order_reason = "single-capability package by default"
-order = 0
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "xz"
-role = "experimental-atomic"
-maturity = "experimental"
-workspace = false
 
 [[packages]]
 id = "ye"
@@ -10134,6 +10489,110 @@ maturity = "experimental"
 workspace = true
 
 [[packages]]
+id = "do"
+path = "pkgs/990_deprecated_unpublished/do"
+layer = "990_deprecated_unpublished"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "do"
+role = "compat"
+maturity = "deprecated"
+workspace = false
+
+[[packages]]
+id = "gk"
+path = "pkgs/990_deprecated_unpublished/gk"
+layer = "990_deprecated_unpublished"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "gk"
+role = "compat"
+maturity = "deprecated"
+workspace = false
+
+[[packages]]
+id = "pj"
+path = "pkgs/990_deprecated_unpublished/pj"
+layer = "990_deprecated_unpublished"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "pj"
+role = "compat"
+maturity = "deprecated"
+workspace = false
+
+[[packages]]
+id = "uu"
+path = "pkgs/990_deprecated_unpublished/uu"
+layer = "990_deprecated_unpublished"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "uu"
+role = "compat"
+maturity = "deprecated"
+workspace = false
+
+[[packages]]
+id = "vb"
+path = "pkgs/990_deprecated_unpublished/vb"
+layer = "990_deprecated_unpublished"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "vb"
+role = "compat"
+maturity = "deprecated"
+workspace = false
+
+[[packages]]
+id = "xj"
+path = "pkgs/990_deprecated_unpublished/xj"
+layer = "990_deprecated_unpublished"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "xj"
+role = "compat"
+maturity = "deprecated"
+workspace = false
+
+[[packages]]
+id = "xk"
+path = "pkgs/990_deprecated_unpublished/xk"
+layer = "990_deprecated_unpublished"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "xk"
+role = "compat"
+maturity = "deprecated"
+workspace = false
+
+[[packages]]
+id = "xz"
+path = "pkgs/990_deprecated_unpublished/xz"
+layer = "990_deprecated_unpublished"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "xz"
+role = "compat"
+maturity = "deprecated"
+workspace = false
+
+[[packages]]
 id = "swarmauri-documentstore-redis"
 path = "pkgs/990_deprecated_unpublished/swarmauri_documentstore_redis"
 layer = "990_deprecated_unpublished"
@@ -10142,6 +10601,19 @@ order = 0
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "documentstore"
+role = "compat"
+maturity = "deprecated"
+workspace = false
+
+[[packages]]
+id = "ptree-dag-extension-example"
+path = "pkgs/990_deprecated_unpublished/ptree_dag_extension_example"
+layer = "990_deprecated_unpublished"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "ptree"
 role = "compat"
 maturity = "deprecated"
 workspace = false

@@ -14,7 +14,6 @@ from swarmauri_base.vector_stores.VectorStoreSaveLoadMixin import (
     VectorStoreSaveLoadMixin,
 )
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_embedding_doc2vec.Doc2VecEmbedding import Doc2VecEmbedding
 from swarmauri_document_default import Document
 
 
@@ -35,7 +34,7 @@ class AnnoyVectorStore(
 
     type: Literal["AnnoyVectorStore"] = "AnnoyVectorStore"
 
-    def __init__(self, **kwargs):
+    def __init__(self, *, embedder=None, **kwargs):
         """
         Initialize the AnnoyVectorStore.
         Args:
@@ -43,7 +42,13 @@ class AnnoyVectorStore(
         """
 
         super().__init__(**kwargs)
-        self._embedder = Doc2VecEmbedding(vector_size=self.vector_size)
+        if embedder is None:
+            from swarmauri_embedding_doc2vec.Doc2VecEmbedding import (
+                Doc2VecEmbedding,
+            )
+
+            embedder = Doc2VecEmbedding(vector_size=self.vector_size)
+        self._embedder = embedder
         self.client = None
         # Store documents in memory since Annoy only stores vectors
         self._documents = {}

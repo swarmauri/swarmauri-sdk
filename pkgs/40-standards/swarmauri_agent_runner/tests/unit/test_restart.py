@@ -2,7 +2,7 @@ import pytest
 from jsonschema import ValidationError
 from swarmauri_agent_runner import AgentRunner, SqliteRunStore
 from swarmauri_standard.messages.AnswerMessage import AnswerMessage
-from swarmauri_standard.tool_llms.OpenAIToolModel import OpenAIToolModel
+from swarmauri_llm_openai.OpenAIToolModel import OpenAIToolModel
 
 
 @pytest.mark.unit

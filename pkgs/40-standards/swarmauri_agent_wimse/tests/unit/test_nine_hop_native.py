@@ -12,13 +12,13 @@ from uuid import uuid4
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 import pytest
-from swarmauri_standard.agents.SimpleConversationAgent import (
+from swarmauri_agent_simpleconversation.SimpleConversationAgent import (
     SimpleConversationAgent,
 )
 from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.llms.OpenAIModel import OpenAIModel
+from swarmauri_llm_openai.OpenAIModel import OpenAIModel
 from swarmauri_standard.messages.AgentMessage import AgentMessage
-from swarmauri_standard.tool_llms.OpenAIToolModel import OpenAIToolModel
+from swarmauri_llm_openai.OpenAIToolModel import OpenAIToolModel
 from tba_concrete_jwt import decode_jwt_unverified
 from tba_profile_workload_credential_wimse_wit import issue_wit
 from tba_profile_workload_proof_wimse_http_signature.request import (
