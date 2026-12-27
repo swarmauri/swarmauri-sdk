@@ -1218,7 +1218,7 @@
     },
     {
       "name": "MediaSigner",
-      "manifest": "pkgs/60-plugins/media_signer/pyproject.toml",
+      "manifest": "pkgs/40-standards/media_signer/pyproject.toml",
       "before_sha256": "7f6ad47878ac83ae09cb79fd13a956229ce9f695cf87651eba0fc5bf8e1d41ca",
       "after_sha256": "5deac5106a7f5b84cd26d9afb5c14dd1ea4e68dcb7250ba2bcf4e2d86e0b50de",
       "example_origin": "existing README Python example"

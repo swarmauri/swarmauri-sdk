@@ -1,7 +1,7 @@
 [project]
 name = "MediaSigner"
 version = "0.11.1"
-description = "Swarmauri signing facade plugin that aggregates registered SigningBase providers."
+description = "Sign and verify media through registered SigningBase providers."
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 license = "Apache-2.0"
 readme = { file = "README.md", content-type = "text/markdown" }
@@ -63,8 +63,8 @@ license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
 Homepage = "https://github.com/swarmauri/swarmauri-sdk"
-Source = "https://github.com/swarmauri/swarmauri-sdk/tree/main/pkgs/60-plugins/media_signer"
-Documentation = "https://github.com/swarmauri/swarmauri-sdk/tree/main/pkgs/60-plugins/media_signer#readme"
+Source = "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/media_signer"
+Documentation = "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/media_signer#readme"
 Issues = "https://github.com/swarmauri/swarmauri-sdk/issues"
 Changelog = "https://github.com/swarmauri/swarmauri-sdk/releases"
 Discussions = "https://github.com/orgs/swarmauri/discussions"
@@ -102,8 +102,8 @@ brand = "swarmauri"
 brand_catalog = "../../../tools/readme/brands.toml"
 repository = "https://github.com/swarmauri/swarmauri-sdk"
 ref = "master"
-package_path = "pkgs/60-plugins/media_signer"
-layer = "plugins"
+package_path = "pkgs/40-standards/media_signer"
+layer = "standards"
 lifecycle = "active"
 license_file = "LICENSE"
 notice_file = "NOTICE"
@@ -130,11 +130,11 @@ url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-stand
 
 [tool.readme_standards.statuses.tests]
 label = "example source"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/tests/unit/test_readme_sources.py"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/tests/unit/test_readme_sources.py"
 
 [tool.readme_standards.statuses.certification]
 label = "not certified"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/README.md#certification-status"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/README.md#certification-status"
 
 [tool.readme_standards.statuses.governance]
 label = "repository policy"
