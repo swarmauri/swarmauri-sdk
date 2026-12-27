@@ -1,6 +1,7 @@
 """Third-party community adapter for Context.dev's hosted search API."""
 
 import json
+import zlib
 from typing import Any, Literal
 from urllib.parse import urlsplit
 
@@ -12,6 +13,25 @@ from swarmauri_standard.tools.Parameter import Parameter
 
 # Largest decoded response body accepted from the provider (2 MiB).
 MAX_RESPONSE_BYTES = 2 * 1024 * 1024
+
+
+def _read_body(response: httpx.Response) -> bytes | None:
+    """Read a streamed body, or return None once it exceeds the limit.
+
+    ``Response.iter_bytes`` decompresses a whole network chunk at once, so a
+    small gzip response could expand far beyond the limit before a check.
+    """
+    encoding = response.headers.get("Content-Encoding", "").strip().lower()
+    if encoding not in ("", "identity", "gzip"):
+        raise httpx.DecodingError("Unsupported content encoding.")
+    decoder = zlib.decompressobj(wbits=31) if encoding == "gzip" else None
+    body = bytearray()
+    for chunk in response.iter_raw():
+        room = MAX_RESPONSE_BYTES + 1 - len(body)
+        body += decoder.decompress(chunk, room) if decoder else chunk[:room]
+        if len(body) > MAX_RESPONSE_BYTES:
+            return None
+    return bytes(body)
 
 
 @ComponentBase.register_type(ToolBase, "ContextDevSearchTool")
@@ -80,8 +100,7 @@ class ContextDevSearchTool(ToolBase):
             raise ValueError("api_key must be a bound, nonblank credential")
 
         status = None
-        body = bytearray()
-        too_large = False
+        body = None
         try:
             with (
                 httpx.Client(timeout=60.0, follow_redirects=False) as client,
@@ -90,7 +109,8 @@ class ContextDevSearchTool(ToolBase):
                     "https://api.context.dev/v1/search",
                     headers={
                         "Authorization": "Bearer "
-                        + self.api_key.get_secret_value()
+                        + self.api_key.get_secret_value(),
+                        "Accept-Encoding": "gzip",
                     },
                     json={
                         "query": query,
@@ -100,19 +120,15 @@ class ContextDevSearchTool(ToolBase):
                 ) as response,
             ):
                 if response.status_code == 200:
-                    for chunk in response.iter_bytes():
-                        if len(body) + len(chunk) > MAX_RESPONSE_BYTES:
-                            too_large = True
-                            break
-                        body += chunk
+                    body = _read_body(response)
                 status = response.status_code
-        except httpx.HTTPError:
+        except (httpx.HTTPError, zlib.error):
             pass
         if status is None:
             raise RuntimeError("Context search request failed.")
         if status != 200:
             raise RuntimeError(f"Context search failed (HTTP {status}).")
-        if too_large:
+        if body is None:
             raise RuntimeError("Context search response is too large.")
 
         payload = None
