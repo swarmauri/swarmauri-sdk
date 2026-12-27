@@ -1,5 +1,6 @@
 """Exercise registration, persistence and the tool contract."""
 
+import importlib
 import json
 from importlib.metadata import entry_points
 
@@ -119,6 +120,20 @@ def test_keeps_all_methods_at_same_path() -> None:
 def test_rejects_invalid_or_oversized_inputs(sources) -> None:
     result = CreateIndexTool()(sources)
     assert "error" in result and "index" not in result
+
+
+def test_traversal_recursion_error_returns_request_error(monkeypatch) -> None:
+    module = importlib.import_module(CreateIndexTool.__module__)
+
+    def too_deep(tree, include_locals):
+        raise RecursionError("simulated traversal depth")
+        yield  # pragma: no cover
+
+    monkeypatch.setattr(module, "_declarations", too_deep)
+    result = CreateIndexTool()({"ok.py": "x = 1", "bad.py": "y = 2"})
+    assert set(result) == {"error"}
+    assert "index" not in result and "errors" not in result
+    assert "ok.py" not in str(result) and "x = 1" not in str(result)
 
 
 def test_empty_and_invalid_options() -> None:
