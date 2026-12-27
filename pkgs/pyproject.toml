@@ -513,6 +513,9 @@ members = [
     "60-plugins/EmbedXMP",
     "60-plugins/example_plugin",
     "60-plugins/media_signer",
+    "60-plugins/swarmauri_tool_inspectcontent",
+    "60-plugins/swarmauri_tool_signcontent",
+    "60-plugins/swarmauri_tool_verifycontent",
     "60-plugins/swarmauri_tool_signimage",
     "60-plugins/swarmauri_toolkit_image",
     "60-plugins/swarmauri_agent_image_tool",
@@ -784,6 +787,13 @@ members = [
     "40-standards/swarmauri_signing_cms",
     "40-standards/swarmauri_signing_dpop",
     "40-standards/swarmauri_signing_ecdsa",
+    "40-standards/swarmauri_provenance_c2pa",
+    "40-standards/swarmauri_provenance_intoto",
+    "40-standards/swarmauri_provenance_jws",
+    "40-standards/swarmauri_provenance_slsa",
+    "40-standards/swarmauri_provenance_solid",
+    "40-standards/swarmauri_provenance_vc",
+    "40-standards/swarmauri_provenance_w3c",
     "40-standards/swarmauri_signing_ed25519",
     "40-standards/swarmauri_signing_hmac",
     "40-standards/swarmauri_signing_jws",
@@ -1238,6 +1248,9 @@ EmbedXMP = { workspace = true }
 mto = { workspace = true }
 monotone_ops = { workspace = true }
 MediaSigner = { workspace = true }
+swarmauri_tool_inspectcontent = { workspace = true }
+swarmauri_tool_signcontent = { workspace = true }
+swarmauri_tool_verifycontent = { workspace = true }
 swarmauri_tool_signimage = { workspace = true }
 swarmauri_toolkit_image = { workspace = true }
 swarmauri_agent_image_tool = { workspace = true }
@@ -1538,6 +1551,13 @@ swarmauri_signing_cms = { workspace = true }
 swarmauri_signing_dpop = { workspace = true }
 swarmauri_signing_dsse = { workspace = true }
 swarmauri_signing_ecdsa = { workspace = true }
+swarmauri_provenance_c2pa = { workspace = true }
+swarmauri_provenance_intoto = { workspace = true }
+swarmauri_provenance_jws = { workspace = true }
+swarmauri_provenance_slsa = { workspace = true }
+swarmauri_provenance_solid = { workspace = true }
+swarmauri_provenance_vc = { workspace = true }
+swarmauri_provenance_w3c = { workspace = true }
 swarmauri_signing_ed25519 = { workspace = true }
 swarmauri_signing_hmac = { workspace = true }
 swarmauri_signing_jws = { workspace = true }
