@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pytest
 from swarmauri_document_default import Document
 from swarmauri_vectorstore_annoy.AnnoyVectorStore import AnnoyVectorStore
@@ -51,6 +53,51 @@ def test_serialization(vector_store):
         == AnnoyVectorStore.model_validate_json(
             vector_store.model_dump_json()
         ).id
+    )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "collection_name",
+    [
+        "",
+        ".",
+        "..",
+        "../outside",
+        "/tmp/outside",
+        "nested/name",
+        r"..\outside",
+        r"C:\outside",
+        r"\\server\share",
+        "a" * 129,
+    ],
+)
+def test_index_path_rejects_unsafe_collection_names(
+    tmp_path, monkeypatch, collection_name
+):
+    monkeypatch.chdir(tmp_path)
+    store = AnnoyVectorStore(
+        collection_name=collection_name,
+        vector_size=3,
+        embedder=ContractEmbedding(),
+    )
+
+    with pytest.raises(ValueError, match="collection_name"):
+        store._index_path()
+
+
+@pytest.mark.unit
+def test_index_path_keeps_valid_collection_in_root(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    store = AnnoyVectorStore(
+        collection_name="tenant-1.index_2",
+        vector_size=3,
+        embedder=ContractEmbedding(),
+    )
+
+    assert (
+        Path(store._index_path())
+        == (tmp_path / "tenant-1.index_2.ann").resolve()
     )
 
 

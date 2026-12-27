@@ -102,6 +102,38 @@ def test_compute_with_string(supremum_norm):
     """
     assert supremum_norm.compute("3+4j") == 3 + 4j
     assert supremum_norm.compute("[1+2j, 3+4j]") == 3 + 4j
+    assert supremum_norm.compute("(-1-2j, 3+4j)") == 3 + 4j
+    assert supremum_norm.compute("  [1+2j, 3+4j]") == 3 + 4j
+
+
+@pytest.mark.unit
+def test_compute_rejects_executable_string(supremum_norm, tmp_path):
+    """Reject executable syntax without allowing its side effect."""
+    marker = tmp_path / "executed"
+    payload = (
+        f"[__import__('pathlib').Path({str(marker)!r}).write_text('executed')]"
+    )
+
+    with pytest.raises(ValueError):
+        supremum_norm.compute(payload)
+
+    assert not marker.exists()
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "payload",
+    [
+        "['1+2j']",
+        "[[1+2j]]",
+        "[" * 18 + "1" + "]" * 18,
+        "1" * 10_001,
+    ],
+)
+def test_compute_rejects_unsafe_string_structures(supremum_norm, payload):
+    """Reject non-numeric, nested, deeply parsed, and oversized strings."""
+    with pytest.raises(ValueError):
+        supremum_norm.compute(payload)
 
 
 @pytest.mark.unit

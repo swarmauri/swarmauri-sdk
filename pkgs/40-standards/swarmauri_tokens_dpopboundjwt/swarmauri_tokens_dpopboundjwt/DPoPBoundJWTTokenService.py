@@ -18,6 +18,11 @@ def _b64u(b: bytes) -> str:
     return base64.urlsafe_b64encode(b).rstrip(b"=").decode("ascii")
 
 
+def _access_token_hash_sha256(token: str) -> str:
+    """Return the RFC 9449 hash binding for an access token."""
+    return _b64u(hashlib.sha256(token.encode("ascii")).digest())
+
+
 def jwk_thumbprint_sha256(jwk: Dict[str, object]) -> str:
     """
     RFC 7638 JWK Thumbprint (SHA-256, base64url). We serialize the "required
@@ -58,6 +63,9 @@ class DPoPBoundJWTTokenService(JWTTokenService):
           "htu": "https://api.example.com/resource",
           "nonce": "<optional server-provided nonce>"
         }
+
+    Protected verification also requires a replay callback that atomically
+    records each fresh proof JTI and returns whether it was newly accepted.
     """
 
     type: Literal["DPoPBoundJWTTokenService"] = "DPoPBoundJWTTokenService"
@@ -77,9 +85,9 @@ class DPoPBoundJWTTokenService(JWTTokenService):
         super().__init__(key_provider, default_issuer=default_issuer)
         self._get_ctx = dpop_ctx_getter
         self._max_age = int(proof_max_age_s)
-        # replay_check(jti) should return True if JTI is fresh (i.e., not seen
-        # before).
-        # If None, replay protection is skipped.
+        # replay_check(jti) must atomically record the JTI and return True only
+        # when it has not been seen before. Protected verification fails closed
+        # when no replay checker is configured.
         self._replay_check = replay_check
         # Toggle strict RFC 9449 verification of the DPoP proof.
         self._enforce = enforce_proof
@@ -158,6 +166,9 @@ class DPoPBoundJWTTokenService(JWTTokenService):
             or not isinstance(htu, str)
         ):
             raise ValueError("Missing DPoP context (proof, htm, htu)")
+        replay_check = self._replay_check
+        if replay_check is None:
+            raise ValueError("DPoP verification requires a replay checker")
 
         # 1) Extract JWK from the DPoP proof header and verify the proof
         # signature
@@ -199,11 +210,14 @@ class DPoPBoundJWTTokenService(JWTTokenService):
                 "DPoP binding mismatch (cnf.jkt != proof JWK thumbprint)"
             )
 
-        # 3) Validate method, URL, iat, nonce (if present)
+        # 3) Validate method, URL, access-token hash, iat, nonce (if present)
         if proof_claims.get("htm") != htm:
             raise ValueError("DPoP proof 'htm' mismatch")
         if proof_claims.get("htu") != htu:
             raise ValueError("DPoP proof 'htu' mismatch")
+        ath = proof_claims.get("ath")
+        if not isinstance(ath, str) or ath != _access_token_hash_sha256(token):
+            raise ValueError("DPoP proof 'ath' mismatch")
         iat = int(proof_claims.get("iat", 0))
         now = int(time.time())
         if not (now - self._max_age <= iat <= now + leeway_s):
@@ -214,8 +228,8 @@ class DPoPBoundJWTTokenService(JWTTokenService):
         if not isinstance(jti, str):
             raise ValueError("DPoP proof missing 'jti'")
 
-        # 4) Replay protection (optional but recommended): require fresh JTI
-        if self._replay_check and not self._replay_check(jti):
+        # 4) Atomically reserve the JTI and reject proofs already accepted.
+        if not replay_check(jti):
             raise ValueError("DPoP proof replay detected")
 
         return claims
