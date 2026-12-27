@@ -1,10 +1,11 @@
 import io
 import logging
+import shutil
 
 import pytest
+import pytesseract
 from PIL import Image
 from swarmauri_ocr_pytesseract.PytesseractOCR import PytesseractOCR
-from swarmauri_standard.utils.timeout_wrapper import timeout
 
 
 # Helper function to create a simple test image with text
@@ -22,16 +23,35 @@ def create_test_image(
 
 
 @pytest.fixture(scope="module")
-def pytesseract_ocr_model():
-    try:
-        model = PytesseractOCR()
-        # Test if tesseract is installed and accessible
-        model.extract_text(create_test_image())
-        return model
-    except Exception as e:
+def model():
+    return PytesseractOCR()
+
+
+@pytest.fixture(scope="module")
+def pytesseract_ocr_model(model):
+    if shutil.which(model.tesseract_cmd) is None:
         pytest.skip(
-            f"Skipping tests due to Tesseract installation issues: {str(e)}"
+            f"Tesseract executable unavailable at {model.tesseract_cmd}"
         )
+    return model
+
+
+@pytest.mark.asyncio
+async def test_prediction_contract(model, sample_image_bytes, monkeypatch):
+    def recognize(image, lang, config):
+        assert isinstance(image, Image.Image)
+        assert lang == "fra"
+        assert config == "--psm 6"
+        return " Bonjour\n"
+
+    monkeypatch.setattr(pytesseract, "image_to_string", recognize)
+    options = {"language": "fra", "config": "--psm 6"}
+    assert model.predict(sample_image_bytes, **options) == "Bonjour"
+    assert await model.apredict(sample_image_bytes, **options) == "Bonjour"
+    assert list(model.stream(sample_image_bytes, **options)) == ["Bonjour"]
+    assert [
+        text async for text in model.astream(sample_image_bytes, **options)
+    ] == ["Bonjour"]
 
 
 @pytest.fixture
@@ -48,16 +68,14 @@ def sample_image_path(tmp_path):
     return str(image_path)
 
 
-def test_model_type(pytesseract_ocr_model):
-    assert pytesseract_ocr_model.type == "PytesseractImg2TextModel"
+def test_model_type(model):
+    assert model.type == "PytesseractOCR"
 
 
-def test_serialization(pytesseract_ocr_model):
+def test_serialization(model):
     assert (
-        pytesseract_ocr_model.id
-        == PytesseractOCR.model_validate_json(
-            pytesseract_ocr_model.model_dump_json()
-        ).id
+        model.id
+        == PytesseractOCR.model_validate_json(model.model_dump_json()).id
     )
 
 
@@ -67,7 +85,7 @@ def test_supported_languages(pytesseract_ocr_model):
     assert "eng" in languages  # English should be available by default
 
 
-@timeout(5)
+@pytest.mark.timeout(5)
 def test_extract_text_from_bytes(pytesseract_ocr_model, sample_image_bytes):
     text = pytesseract_ocr_model.extract_text(image=sample_image_bytes)
     logging.info(f"Extracted text: {text}")
@@ -75,14 +93,14 @@ def test_extract_text_from_bytes(pytesseract_ocr_model, sample_image_bytes):
     assert "Hello" in text
 
 
-@timeout(5)
+@pytest.mark.timeout(5)
 def test_extract_text_from_path(pytesseract_ocr_model, sample_image_path):
     text = pytesseract_ocr_model.extract_text(image=sample_image_path)
     assert isinstance(text, str)
     assert "Hello" in text
 
 
-@timeout(5)
+@pytest.mark.timeout(5)
 def test_extract_text_from_pil(pytesseract_ocr_model, sample_image_bytes):
     pil_image = Image.open(io.BytesIO(sample_image_bytes))
     text = pytesseract_ocr_model.extract_text(image=pil_image)
@@ -90,7 +108,7 @@ def test_extract_text_from_pil(pytesseract_ocr_model, sample_image_bytes):
     assert "Hello" in text
 
 
-@timeout(5)
+@pytest.mark.timeout(5)
 @pytest.mark.asyncio
 async def test_aextract_text(pytesseract_ocr_model, sample_image_bytes):
     text = await pytesseract_ocr_model.aextract_text(image=sample_image_bytes)
@@ -98,7 +116,7 @@ async def test_aextract_text(pytesseract_ocr_model, sample_image_bytes):
     assert "Hello" in text
 
 
-@timeout(5)
+@pytest.mark.timeout(5)
 def test_batch(pytesseract_ocr_model, sample_image_bytes):
     # Create a list of three identical test images
     images = [sample_image_bytes] * 3
@@ -110,7 +128,7 @@ def test_batch(pytesseract_ocr_model, sample_image_bytes):
         assert "Hello" in text
 
 
-@timeout(5)
+@pytest.mark.timeout(5)
 @pytest.mark.asyncio
 async def test_abatch(pytesseract_ocr_model, sample_image_bytes):
     # Create a list of three identical test images
@@ -123,14 +141,14 @@ async def test_abatch(pytesseract_ocr_model, sample_image_bytes):
         assert "Hello" in text
 
 
-def test_invalid_image_path(pytesseract_ocr_model):
+def test_invalid_image_path(model):
     with pytest.raises(Exception):
-        pytesseract_ocr_model.extract_text("nonexistent_image.png")
+        model.extract_text("nonexistent_image.png")
 
 
-def test_invalid_image_format(pytesseract_ocr_model):
+def test_invalid_image_format(model):
     with pytest.raises(Exception):
-        pytesseract_ocr_model.extract_text(b"invalid image data")
+        model.extract_text(b"invalid image data")
 
 
 def test_custom_language(pytesseract_ocr_model, sample_image_bytes):
