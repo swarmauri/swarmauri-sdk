@@ -17,7 +17,7 @@ from swarmauri_core.transports import IHttpClient
 
 @ComponentBase.register_type(SigningBase, "OpenBaoSigner")
 class OpenBaoSigner(SigningBase):
-    """Pin one Transit P-256 key and use an authenticated, caller-owned client."""
+    """Pin one Transit P-256 key with an authenticated client."""
 
     type: Literal["OpenBaoSigner"] = "OpenBaoSigner"
     client: InstanceOf[IHttpClient] = Field(
@@ -42,7 +42,12 @@ class OpenBaoSigner(SigningBase):
         return value
 
     def supports(self) -> Mapping[str, tuple[str, ...]]:
-        return {"sign_bytes": ("ES256",), "verify_bytes": ("ES256",)}
+        return {
+            "algs": ("ES256",),
+            "signs": ("bytes",),
+            "verifies": ("bytes",),
+            "features": ("detached_only",),
+        }
 
     @property
     def _prefix(self) -> str:
@@ -78,7 +83,7 @@ class OpenBaoSigner(SigningBase):
         alg: str | None = None,
         opts: Mapping[str, object] | None = None,
     ) -> Sequence[Signature]:
-        """Sign raw bytes using the configured key without exporting private material."""
+        """Sign raw bytes without exporting the private key."""
         if (
             key.kid != self.name
             or key.version != self.version_number
@@ -107,7 +112,7 @@ class OpenBaoSigner(SigningBase):
         require: Mapping[str, object] | None = None,
         opts: Mapping[str, object] | None = None,
     ) -> bool:
-        """Ask Transit to validate one detached signature under the pinned version."""
+        """Verify a detached signature with the pinned key version."""
         if opts or require:
             raise ValueError("Unsupported verification policy")
         if len(signatures) != 1:

@@ -21,6 +21,15 @@ def make(url="https://bao.test"):
     )
 
 
+def test_capabilities():
+    assert make().supports() == {
+        "algs": ("ES256",),
+        "signs": ("bytes",),
+        "verifies": ("bytes",),
+        "features": ("detached_only",),
+    }
+
+
 def test_discovery():
     dist = distribution("swarmauri_signing_openbao")
     assert dist.version == __version__
