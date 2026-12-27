@@ -27,6 +27,22 @@ ALG_MAP_SIGN = {
 }
 
 
+def _is_public_discovery_jwk(jwk: Mapping[str, Any]) -> bool:
+    """Return whether a JWK is safe to expose through public discovery."""
+
+    if not isinstance(jwk, Mapping) or jwk.get("kty") not in (
+        "RSA",
+        "EC",
+        "OKP",
+        "AKP",
+    ):
+        return False
+    return not any(
+        name in jwk
+        for name in ("k", "d", "p", "q", "dp", "dq", "qi", "oth", "priv")
+    )
+
+
 def _ref_to_signing_key(ref: KeyRef, alg: JWAAlg) -> Mapping[str, Any]:
     """Convert a key reference into a signer/verifier mapping.
 
@@ -207,7 +223,19 @@ class JWTTokenService(TokenServiceBase):
     async def jwks(self) -> dict:
         """Return the JSON Web Key Set for public key discovery.
 
-        RETURNS (dict): JWKS document containing available public keys.
+        Symmetric and secret-bearing JWKs are omitted because their key
+        material cannot be published safely.
+
+        RETURNS (dict): JWKS document containing available asymmetric public
+            keys.
         """
 
-        return await self._kp.jwks()
+        jwks = await self._kp.jwks()
+        return {
+            **jwks,
+            "keys": [
+                jwk
+                for jwk in jwks.get("keys", [])
+                if _is_public_discovery_jwk(jwk)
+            ],
+        }
