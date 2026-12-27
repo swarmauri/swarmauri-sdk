@@ -176,3 +176,94 @@ async def test_hybrid_storage_requires_key_and_authenticates_file(tmp_path):
 def test_invalid_hybrid_storage_key_is_rejected(tmp_path):
     with pytest.raises(ValueError, match="32 bytes"):
         FileKeyProvider(tmp_path, hybrid_storage_key=b"too short")
+
+
+@pytest.mark.asyncio
+@pytest.mark.unit
+async def test_unsafe_key_ids_cannot_escape_key_store(tmp_path):
+    provider = FileKeyProvider(tmp_path)
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    marker = outside / "marker"
+    marker.write_text("preserve")
+    unsafe_kids = (
+        "../outside",
+        str(outside),
+        r"..\outside",
+        "%2e%2e%2foutside",
+        "A" * 32,
+        "a" * 31,
+    )
+
+    for kid in unsafe_kids:
+        for operation in (
+            provider.destroy_key,
+            provider.get_key,
+            provider.rotate_key,
+            provider.list_versions,
+            provider.get_public_jwk,
+        ):
+            with pytest.raises(ValueError, match="32-character lowercase"):
+                await operation(kid)
+            assert marker.read_text() == "preserve"
+
+
+@pytest.mark.asyncio
+@pytest.mark.unit
+async def test_symlink_key_directory_is_rejected(tmp_path):
+    provider = FileKeyProvider(tmp_path)
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    marker = outside / "marker"
+    marker.write_text("preserve")
+    kid = "a" * 32
+    key_dir = tmp_path / "keys" / kid
+    try:
+        key_dir.symlink_to(outside, target_is_directory=True)
+    except OSError as exc:
+        pytest.skip(f"symlinks unavailable: {exc}")
+
+    for operation in (provider.destroy_key, provider.get_key):
+        with pytest.raises(ValueError, match="must not be a symlink"):
+            await operation(kid)
+        assert marker.read_text() == "preserve"
+
+
+@pytest.mark.asyncio
+@pytest.mark.unit
+async def test_unsafe_version_cannot_escape_key_store(tmp_path):
+    provider = FileKeyProvider(tmp_path)
+    spec = KeySpec(
+        klass=KeyClass.symmetric,
+        alg=KeyAlg.AES256_GCM,
+        uses=(KeyUse.ENCRYPT,),
+        export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
+    )
+    ref = await provider.create_key(spec)
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    marker = outside / "marker"
+    marker.write_text("preserve")
+
+    for operation in (provider.destroy_key, provider.get_key):
+        with pytest.raises(ValueError, match="positive integer"):
+            await operation(ref.kid, "1/../../../outside")
+        assert marker.read_text() == "preserve"
+
+
+@pytest.mark.asyncio
+@pytest.mark.unit
+async def test_generated_key_id_remains_usable(tmp_path):
+    provider = FileKeyProvider(tmp_path)
+    spec = KeySpec(
+        klass=KeyClass.symmetric,
+        alg=KeyAlg.AES256_GCM,
+        uses=(KeyUse.ENCRYPT,),
+        export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
+    )
+
+    ref = await provider.create_key(spec)
+
+    assert len(ref.kid) == 32
+    assert set(ref.kid) <= set("0123456789abcdef")
+    assert (await provider.get_key(ref.kid)).kid == ref.kid

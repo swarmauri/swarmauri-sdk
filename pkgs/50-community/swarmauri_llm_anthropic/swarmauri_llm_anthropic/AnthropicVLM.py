@@ -4,7 +4,7 @@ from pydantic import SecretStr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.vlms.VLMBase import VLMBase
 from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.llms.AnthropicModel import AnthropicModel
+from swarmauri_llm_anthropic.AnthropicModel import AnthropicModel
 
 
 @ComponentBase.register_type(VLMBase, "AnthropicVLM")

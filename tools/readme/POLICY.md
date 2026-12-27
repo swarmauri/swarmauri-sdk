@@ -4,7 +4,7 @@ swarmauri/swarmauri-sdk adopts package-guide-v1 from readme-standards==0.1.6. Ev
 
 The gate checks structure, declared inputs, examples’ syntax, and referenced files. It does not confer external certification or claim that credentials, remote APIs, or every runtime workflow were exercised. Source-only harnesses use checkout instructions rather than fictitious wheel installs.
 
-Retired packages, historical archives, and nested demonstration fixtures are explicit inventory exclusions. They are not reactivated or republished by this migration. Existing deprecation and migration instructions remain authoritative.
+Retired packages, historical archives, and nested demonstration fixtures are explicit inventory exclusions. They are not reactivated or republished by this migration. Existing deprecation and migration instructions remain authoritative. The README suite also checks packages in excluded layers that already carry the generated branding marker. Package metadata checks only legacy README badges and missing files.
 
 Keep package badges and the standard uv, pip, and Poetry commands in their generated regions. Put package-specific installation guidance alongside the relevant “Install with” heading.
 

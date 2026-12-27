@@ -12,7 +12,7 @@ def test_rfc7517_jwks_usage(tmp_path):
     pk = sk.public_key()
     jwk = json.loads(algorithms.RSAAlgorithm.to_jwk(pk))
     jwk["kid"] = "kid1"
-    jwks_path = tmp_path / "jwks.json"
+    jwks_path = tmp_path / "issuer keys #1.json"
     jwks_path.write_text(json.dumps({"keys": [jwk]}))
     service = RemoteOIDCTokenService(
         "https://issuer", jwks_url=jwks_path.as_uri()

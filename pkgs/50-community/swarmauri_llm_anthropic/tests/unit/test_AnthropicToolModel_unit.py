@@ -4,7 +4,7 @@ import os
 import pytest
 from dotenv import load_dotenv
 
-from swarmauri_standard.agents.ToolAgent import ToolAgent
+from swarmauri_agent_tool.ToolAgent import ToolAgent
 from swarmauri_standard.conversations.Conversation import Conversation
 from swarmauri_standard.messages.HumanMessage import HumanMessage
 from swarmauri_llm_anthropic import AnthropicToolModel as LLM

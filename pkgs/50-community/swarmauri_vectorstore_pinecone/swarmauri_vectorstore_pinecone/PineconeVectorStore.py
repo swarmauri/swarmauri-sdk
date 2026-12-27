@@ -5,7 +5,6 @@ from pinecone.grpc import PineconeGRPC as Pinecone
 from pinecone import ServerlessSpec
 
 from swarmauri_document_default import Document
-from swarmauri_embedding_doc2vec.Doc2VecEmbedding import Doc2VecEmbedding
 
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
@@ -37,14 +36,20 @@ class PineconeVectorStore(
 
     type: Literal["PineconeVectorStore"] = "PineconeVectorStore"
 
-    def __init__(self, **kwargs):
+    def __init__(self, *, embedder=None, **kwargs):
         """
         Initialize the PineconeVectorStore.
         Args:
             **kwargs: Additional keyword arguments.
         """
         super().__init__(**kwargs)
-        self._embedder = Doc2VecEmbedding(vector_size=self.vector_size)
+        if embedder is None:
+            from swarmauri_embedding_doc2vec.Doc2VecEmbedding import (
+                Doc2VecEmbedding,
+            )
+
+            embedder = Doc2VecEmbedding(vector_size=self.vector_size)
+        self._embedder = embedder
 
     def delete(self):
         """

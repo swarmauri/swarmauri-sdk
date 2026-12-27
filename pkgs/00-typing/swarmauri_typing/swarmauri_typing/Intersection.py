@@ -1,3 +1,4 @@
+from functools import lru_cache
 from typing import Type, TypeVar, Union, Any, Annotated, Tuple
 
 T = TypeVar("T")
@@ -27,13 +28,21 @@ class Intersection(type):
         if not isinstance(classes, tuple):
             classes = (classes,)
 
+        # Key on the current hierarchies so changes to __bases__ invalidate
+        # the result. Bound retention of dynamically generated classes.
+        return cls._intersection(tuple(c.__mro__ for c in classes))
+
+    @staticmethod
+    @lru_cache(maxsize=64)
+    def _intersection(mros):
+        classes = tuple(mro[0] for mro in mros)
         # Compute the intersection of all MRO sets.
-        common = set(classes[0].__mro__)
-        for c in classes[1:]:
-            common.intersection_update(c.__mro__)
+        common = set(mros[0])
+        for mro in mros[1:]:
+            common.intersection_update(mro)
 
         # Order the common classes as they appear in the first class's MRO.
-        ordered_common = [c for c in classes[0].__mro__ if c in common]
+        ordered_common = [c for c in mros[0] if c in common]
 
         if not ordered_common:
             # Fallback to Any (should not happen as 'object' is always common)

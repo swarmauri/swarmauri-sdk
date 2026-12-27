@@ -10,8 +10,8 @@ def test_usage():
     from swarmauri_vectorstore_local_tfidf import (
         TfidfVectorStore,
     )
-    from swarmauri_standard.llms.OpenAIModel import OpenAIModel
-    from swarmauri_standard.agents.RagAgent import RagAgent
+    from swarmauri_llm_openai.OpenAIModel import OpenAIModel
+    from swarmauri_agent_rag.RagAgent import RagAgent
 
     from swarmauri_workflow_statedriven.base import WorkflowBase
     from swarmauri_workflow_statedriven.input_modes.identity import (
@@ -52,8 +52,8 @@ def test_usage():
             "Non-functional requirements include performance and scalability.",
         ],
         "System Designer": [
-            "System architecture includes client-server and microservices "
-            "models.",
+            "System architecture includes client-server "
+            "and microservices models.",
             "ER diagrams are essential for database design.",
             "UML diagrams help visualize system workflows.",
             "Scalability must be a core focus of the design process.",
@@ -71,10 +71,10 @@ def test_usage():
             "Accessibility (WCAG) compliance is essential for a good UI.",
         ],
         "QA Engineer": [
-            "Test cases should cover both functional and non-functional "
-            "requirements.",
-            "Integration tests validate interactions between system "
-            "components.",
+            "Test cases should cover both functional and "
+            "non-functional requirements.",
+            "Integration tests validate interactions "
+            "between system components.",
             "Use tools like Selenium for automated UI testing.",
             "Load testing ensures the system handles concurrent users.",
         ],

@@ -3,7 +3,7 @@
 <!-- readme-standards:begin branding -->
 <p align="center"><a href="https://github.com/swarmauri/swarmauri-sdk"><img src="https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri.brand.theme.svg" alt="Swarmauri SDK" width="300"></a></p>
 <p align="center"><strong>swarmauri_evaluator_subprocess</strong></p>
-<p align="center">A subprocess-based evaluator for executing and measuring program performance in isolated subprocesses</p>
+<p align="center">Evaluate trusted programs in resource-limited host subprocesses</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_evaluator_subprocess/"><img alt="pypi: swarmauri_evaluator_subprocess" src="https://img.shields.io/pypi/v/swarmauri_evaluator_subprocess?labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_evaluator_subprocess/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -33,23 +33,26 @@
 
 ### Summary
 
-`SubprocessEvaluator` executes programs inside sandboxed subprocesses while
-enforcing CPU, memory, and file size quotas. It captures stdout/stderr, tracks
-exit codes, and returns a normalized score plus structured metadata describing
-each run.
+`SubprocessEvaluator` executes trusted programs in host subprocesses while
+enforcing CPU, memory, file size, and process-count quotas. It captures
+stdout/stderr, tracks exit codes, and returns a normalized score plus structured
+metadata describing each run. Execution is disabled by default and requires an
+explicit host-execution opt-in.
 
 ### Why This Package
 
-`swarmauri_evaluator_subprocess` isolates this responsibility: A subprocess-based evaluator for executing and measuring program performance in isolated subprocesses. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_evaluator_subprocess/swarmauri_evaluator_subprocess/__init__.py) exposes `SubprocessEvaluator`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
+`swarmauri_evaluator_subprocess` owns the responsibility of executing and measuring trusted programs in resource-limited host subprocesses. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_evaluator_subprocess/swarmauri_evaluator_subprocess/__init__.py) exposes `SubprocessEvaluator`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
 
 ### When to Use
 
-Choose `swarmauri_evaluator_subprocess` when your integration needs a subprocess-based evaluator for executing and measuring program performance in isolated subprocesses. Match the imports below to your application boundary and install its declared dependencies before using the example.
+Choose `swarmauri_evaluator_subprocess` when your integration needs to execute and measure programs already trusted to have the application's host authority. Match the imports below to your application boundary and install its declared dependencies before using the example.
 
 ### Features
 
+- Require an explicit `allow_unsafe_host_execution=True` acknowledgement before
+  inspecting or executing a program.
 - Apply CPU timeouts, memory ceilings, file size limits, and process count caps
-  before user code starts (`resource.setrlimit`).
+  before trusted code starts (`resource.setrlimit`).
 - Automatically choose the appropriate command: launch executables directly or
   wrap Python and shell scripts with the correct interpreter.
 - Compare stdout against an `expected_output` string and annotate mismatches in
@@ -61,7 +64,11 @@ Choose `swarmauri_evaluator_subprocess` when your integration needs a subprocess
 
 ### Non-Goals
 
-`swarmauri_evaluator_subprocess` owns a subprocess-based evaluator for executing and measuring program performance in isolated subprocesses. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
+`swarmauri_evaluator_subprocess` is not a security sandbox. Resource limits do
+not isolate the host filesystem, inherited environment and credentials,
+processes, or network. Use a locked-down container or microVM instead when a
+program is untrusted. Dependencies and neighboring packages retain their own
+documented responsibilities.
 
 ---
 
@@ -101,10 +108,15 @@ poetry add swarmauri_evaluator_subprocess
 
 ### Quick Start
 
-The example below writes a temporary Python script to disk, wraps it in a small
-`IProgram` implementation, and evaluates it inside a subprocess. The evaluator
-returns `1.0` when the exit code is in `success_exit_codes` and, when provided,
-stdout matches `expected_output`.
+The example below writes a trusted temporary Python script to disk, wraps it in
+a small `IProgram` implementation, explicitly allows host execution, and
+evaluates it inside a subprocess. The evaluator returns `1.0` when the exit code
+is in `success_exit_codes` and, when provided, stdout matches
+`expected_output`.
+
+Only trusted application configuration may set
+`allow_unsafe_host_execution=True`; never derive this acknowledgement from the
+program or another untrusted request field.
 
 
 **Evaluation options**
@@ -176,7 +188,10 @@ class ScriptProgram(IProgram):
 
 
 def run_example(expected_output: str = "hello from subprocess\n"):
-    evaluator = SubprocessEvaluator(timeout=5)
+    # Run only trusted code. This evaluator uses the host directly.
+    evaluator = SubprocessEvaluator(
+        timeout=5, allow_unsafe_host_execution=True
+    )
 
     with tempfile.TemporaryDirectory() as tmpdir:
         script_path = Path(tmpdir) / "echo.py"
@@ -257,7 +272,10 @@ class ScriptProgram(IProgram):
 
 
 def run_example(expected_output: str = "hello from subprocess\n"):
-    evaluator = SubprocessEvaluator(timeout=5)
+    # Run only trusted code. This evaluator uses the host directly.
+    evaluator = SubprocessEvaluator(
+        timeout=5, allow_unsafe_host_execution=True
+    )
 
     with tempfile.TemporaryDirectory() as tmpdir:
         script_path = Path(tmpdir) / "echo.py"
@@ -289,15 +307,15 @@ if __name__ == "__main__":
 
 ### Configuration
 
-Configure `swarmauri_evaluator_subprocess` through the APIs in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_evaluator_subprocess/swarmauri_evaluator_subprocess/__init__.py); its [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_evaluator_subprocess/pyproject.toml) describes installation requirements, not an implicit service configuration. No additional package-global configuration contract is inferred from dependencies.
+Configure `swarmauri_evaluator_subprocess` through the APIs in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_evaluator_subprocess/swarmauri_evaluator_subprocess/__init__.py). `allow_unsafe_host_execution` defaults to `False`; trusted application code must set it to `True` before evaluation. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_evaluator_subprocess/pyproject.toml) describes installation requirements, not an implicit service configuration.
 
 ### Error Handling
 
-The inspected `swarmauri_evaluator_subprocess` source raises `FileNotFoundError`, `ValueError`. Handle these at the calling boundary and consult the implementation for the triggering conditions.
+The inspected `swarmauri_evaluator_subprocess` source refuses execution with `PermissionError` until trusted host execution is explicitly enabled. It also raises `FileNotFoundError` and `ValueError` for invalid program paths. `EvaluatorBase.evaluate` wraps evaluation failures in `EvaluationError`.
 
 ### Best Practices
 
-Use the explicit `swarmauri_evaluator_subprocess` imports documented below and keep collaborator configuration with the caller. Run the package’s relevant tests after changing `SubprocessEvaluator`; an import or successful installation alone does not establish its runtime guarantees.
+Admit only trusted programs and keep `allow_unsafe_host_execution` under trusted application control. Use an external container or microVM boundary for lower-trust code. Run the package’s relevant tests after changing `SubprocessEvaluator`; an import or successful installation alone does not establish its runtime guarantees.
 
 ---
 
@@ -305,7 +323,7 @@ Use the explicit `swarmauri_evaluator_subprocess` imports documented below and k
 
 ### What It Owns
 
-`swarmauri_evaluator_subprocess` is located in `standards` and owns a subprocess-based evaluator for executing and measuring program performance in isolated subprocesses. Source-declared APIs include `SubprocessEvaluator`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_evaluator_subprocess/pyproject.toml) records its direct dependency boundary.
+`swarmauri_evaluator_subprocess` is located in `standards` and owns a subprocess-based evaluator for executing and measuring trusted programs on the host. Source-declared APIs include `SubprocessEvaluator`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_evaluator_subprocess/pyproject.toml) records its direct dependency boundary.
 
 ### Public API and Import Surfaces
 
@@ -347,7 +365,11 @@ This README does not establish a standalone health endpoint for `swarmauri_evalu
 
 ### Security and Resource Limits
 
-Apply the input, credential, and resource constraints implemented in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_evaluator_subprocess/swarmauri_evaluator_subprocess/__init__.py). The `swarmauri_evaluator_subprocess` README gate is a documentation check, not a security review or a substitute for the implementation’s limits and caller authorization.
+This evaluator launches opted-in programs directly on the host with the caller's
+environment and authority. POSIX resource limits constrain consumption but do
+not deny filesystem, credential, process, or network access. Keep
+`allow_unsafe_host_execution=False` for untrusted programs and run them through
+a separate locked-down container or microVM instead.
 
 ### Compatibility
 
@@ -381,7 +403,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 ### Why
 
-**Why select this package?** `swarmauri_evaluator_subprocess` provides a subprocess-based evaluator for executing and measuring program performance in isolated subprocesses; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
+**Why select this package?** `swarmauri_evaluator_subprocess` provides a subprocess-based evaluator for executing and measuring trusted programs with host authority; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
 
 ### How
 

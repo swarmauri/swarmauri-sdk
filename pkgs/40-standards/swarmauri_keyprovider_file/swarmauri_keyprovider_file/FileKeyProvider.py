@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import re
 import secrets
 import shutil
 import tempfile
@@ -92,6 +93,7 @@ def _ensure_dir(p: Path) -> None:
 
 
 _HYBRID_HEADER = b"SW-HYBRID-1:"
+_KID_PATTERN = re.compile(r"[0-9a-f]{32}")
 
 
 def _hybrid_aad(vdir: Path, public: bytes) -> bytes:
@@ -134,7 +136,11 @@ class FileKeyProvider(KeyProviderBase):
         object.__setattr__(self, "_hybrid_cipher", cipher)
         self.root = Path(root_dir)
         _ensure_dir(self.root)
-        _ensure_dir(self.root / "keys")
+        keys_root = self.root / "keys"
+        if keys_root.is_symlink():
+            raise ValueError("key store directory must not be a symlink")
+        _ensure_dir(keys_root)
+        object.__setattr__(self, "_keys_root", keys_root.resolve())
         object.__setattr__(self, "_lock", threading.RLock())
 
     def _storage_cipher(self) -> AESGCM:
@@ -188,11 +194,51 @@ class FileKeyProvider(KeyProviderBase):
             ),
         }
 
+    def _keys_dir(self) -> Path:
+        keys_root = self._keys_root
+        if keys_root.is_symlink() or keys_root.resolve() != keys_root:
+            raise ValueError("key store directory must not be a symlink")
+        return keys_root
+
     def _key_dir(self, kid: str) -> Path:
-        return self.root / "keys" / kid
+        if not isinstance(kid, str) or _KID_PATTERN.fullmatch(kid) is None:
+            raise ValueError(
+                "kid must be a 32-character lowercase hexadecimal identifier"
+            )
+
+        keys_root = self._keys_dir()
+        candidate = keys_root / kid
+        if candidate.is_symlink():
+            raise ValueError("key directory must not be a symlink")
+
+        resolved = candidate.resolve(strict=False)
+        try:
+            resolved.relative_to(keys_root)
+        except ValueError as exc:
+            raise ValueError("kid resolves outside the key store") from exc
+        return resolved
 
     def _ver_dir(self, kid: str, version: int) -> Path:
-        return self._key_dir(kid) / f"v{version}"
+        if (
+            not isinstance(version, int)
+            or isinstance(version, bool)
+            or version < 1
+        ):
+            raise ValueError("version must be a positive integer")
+
+        key_dir = self._key_dir(kid)
+        candidate = key_dir / f"v{version}"
+        if candidate.is_symlink():
+            raise ValueError("key version directory must not be a symlink")
+
+        resolved = candidate.resolve(strict=False)
+        try:
+            resolved.relative_to(key_dir)
+        except ValueError as exc:
+            raise ValueError(
+                "version resolves outside the key directory"
+            ) from exc
+        return resolved
 
     def _meta_path(self, kid: str) -> Path:
         return self._key_dir(kid) / "meta.json"
@@ -714,7 +760,7 @@ class FileKeyProvider(KeyProviderBase):
     async def jwks(self, *, prefix_kids: Optional[str] = None) -> dict:
         with self._lock:
             out = []
-            kroot = self.root / "keys"
+            kroot = self._keys_dir()
             for kid_dir in kroot.iterdir():
                 if not kid_dir.is_dir():
                     continue
