@@ -1407,31 +1407,77 @@ class PluginCitizenshipRegistry:
         "swarmauri.signings.MlDsaSigner": (
             "swarmauri_signing_mldsa.MlDsaSigner"
         ),
-        "swarmauri.cert_services.AwsKmsCertService": "swarmauri_certservice_aws_kms.AwsKmsCertService.AwsKmsCertService",
-        "swarmauri.cert_services.AzureKeyVaultCertService": "swarmauri_certs_azure.certs.AzureKeyVaultCertService.AzureKeyVaultCertService",
-        "swarmauri.cert_services.CfsslCertService": "swarmauri_certs_cfssl.CfsslCertService.CfsslCertService",
-        "swarmauri.cert_services.CrlVerifyService": "swarmauri_certs_crlverifyservice.CrlVerifyService.CrlVerifyService",
-        "swarmauri.cert_services.GcpKmsCertService": "swarmauri_certservice_gcpkms.GcpKmsCertService.GcpKmsCertService",
-        "swarmauri.cert_services.LocalCaCertService": "swarmauri_certs_local_ca.LocalCaCertService",
-        "swarmauri.cert_services.MsAdcsCertService": "swarmauri_certservice_ms_adcs.MsAdcsCertService.MsAdcsCertService",
-        "swarmauri.cert_services.Pkcs11CertService": "swarmauri_certs_pkcs11.Pkcs11CertService",
-        "swarmauri.cert_services.ScepCertService": "swarmauri_certservice_scep.ScepCertService.ScepCertService",
-        "swarmauri.cert_services.SelfSignedCertificate": "swarmauri_certs_self_signed.SelfSignedCertificate",
-        "swarmauri.cert_services.StepCaCertService": "swarmauri_certservice_stepca.StepCaCertService.StepCaCertService",
-        "swarmauri.certs.AcmeCertService": "swarmauri_certs_acme.AcmeCertService.AcmeCertService",
-        "swarmauri.certs.CompositeCertService": "swarmauri_certs_composite.CompositeCertService",
-        "swarmauri.certs.CsrOnlyService": "swarmauri_certs_csronly.CsrOnlyService",
-        "swarmauri.certs.OcspVerifyService": "swarmauri_certs_ocspverify.OcspVerifyService.OcspVerifyService",
-        "swarmauri.certs.RemoteCaCertService": "swarmauri_certs_remote_ca.RemoteCaCertService",
-        "swarmauri.certs.X509CertService": "swarmauri_certs_x509.X509CertService",
-        "swarmauri.certs.X509VerifyService": "swarmauri_certs_x509verify.X509VerifyService",
+        "swarmauri.cert_services.AwsKmsCertService": (
+            "swarmauri_certservice_aws_kms.AwsKmsCertService.AwsKmsCertService"
+        ),
+        "swarmauri.cert_services.AzureKeyVaultCertService": (
+            "swarmauri_certs_azure."
+            "certs.AzureKeyVaultCertService.AzureKeyVaultCertService"
+        ),
+        "swarmauri.cert_services.CfsslCertService": (
+            "swarmauri_certs_cfssl.CfsslCertService.CfsslCertService"
+        ),
+        "swarmauri.cert_services.CrlVerifyService": (
+            "swarmauri_certs_crlverifyservice."
+            "CrlVerifyService.CrlVerifyService"
+        ),
+        "swarmauri.cert_services.GcpKmsCertService": (
+            "swarmauri_certservice_gcpkms.GcpKmsCertService.GcpKmsCertService"
+        ),
+        "swarmauri.cert_services.LocalCaCertService": (
+            "swarmauri_certs_local_ca.LocalCaCertService"
+        ),
+        "swarmauri.cert_services.MsAdcsCertService": (
+            "swarmauri_certservice_ms_adcs.MsAdcsCertService.MsAdcsCertService"
+        ),
+        "swarmauri.cert_services.Pkcs11CertService": (
+            "swarmauri_certs_pkcs11.Pkcs11CertService"
+        ),
+        "swarmauri.cert_services.ScepCertService": (
+            "swarmauri_certservice_scep.ScepCertService.ScepCertService"
+        ),
+        "swarmauri.cert_services.SelfSignedCertificate": (
+            "swarmauri_certs_self_signed.SelfSignedCertificate"
+        ),
+        "swarmauri.cert_services.StepCaCertService": (
+            "swarmauri_certservice_stepca.StepCaCertService.StepCaCertService"
+        ),
+        "swarmauri.certs.AcmeCertService": (
+            "swarmauri_certs_acme.AcmeCertService.AcmeCertService"
+        ),
+        "swarmauri.certs.CompositeCertService": (
+            "swarmauri_certs_composite.CompositeCertService"
+        ),
+        "swarmauri.certs.CsrOnlyService": (
+            "swarmauri_certs_csronly.CsrOnlyService"
+        ),
+        "swarmauri.certs.OcspVerifyService": (
+            "swarmauri_certs_ocspverify.OcspVerifyService.OcspVerifyService"
+        ),
+        "swarmauri.certs.RemoteCaCertService": (
+            "swarmauri_certs_remote_ca.RemoteCaCertService"
+        ),
+        "swarmauri.certs.X509CertService": (
+            "swarmauri_certs_x509.X509CertService"
+        ),
+        "swarmauri.certs.X509VerifyService": (
+            "swarmauri_certs_x509verify.X509VerifyService"
+        ),
         "swarmauri.cert_services.OpenBaoCertService": (
             "swarmauri_certservice_openbao.OpenBaoCertService"
         ),
-        "swarmauri.cert_services.TrufoCertService": "swarmauri_certservice_trufo.TrufoCertService",
-        "swarmauri.cert_services.SslComCertService": "swarmauri_certservice_sslcom.SslComCertService",
-        "swarmauri.cert_services.DigiCertCertService": "swarmauri_certservice_digicert.DigiCertCertService",
-        "swarmauri.cert_services.TrustAsiaCertService": "swarmauri_certservice_trustasia.TrustAsiaCertService",
+        "swarmauri.cert_services.TrufoCertService": (
+            "swarmauri_certservice_trufo.TrufoCertService"
+        ),
+        "swarmauri.cert_services.SslComCertService": (
+            "swarmauri_certservice_sslcom.SslComCertService"
+        ),
+        "swarmauri.cert_services.DigiCertCertService": (
+            "swarmauri_certservice_digicert.DigiCertCertService"
+        ),
+        "swarmauri.cert_services.TrustAsiaCertService": (
+            "swarmauri_certservice_trustasia.TrustAsiaCertService"
+        ),
         "swarmauri.cert_services.EstCertService": (
             "swarmauri_certservice_est.EstCertService"
         ),

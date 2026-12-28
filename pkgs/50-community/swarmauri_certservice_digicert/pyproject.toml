@@ -24,8 +24,8 @@ classifiers = [
 ]
 dependencies = [
     "swarmauri_certservice_est>=0.1.0",
-    "swarmauri_core>=0.11.10",
-    "swarmauri_base>=0.11.10",
+    "swarmauri_core>=0.11.10,<0.12",
+    "swarmauri_base>=0.11.10,<0.12",
     "cryptography>=46",
     "pydantic>=2,<3",
 ]
