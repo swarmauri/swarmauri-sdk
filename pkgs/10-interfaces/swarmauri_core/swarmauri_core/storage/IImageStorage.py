@@ -30,5 +30,5 @@ class IImageStorage(ABC):
         name: str | None = None,
         expiration: int | None = None,
     ) -> IImageUpload:
-        """Host encoded image bytes with an optional name and lifetime in seconds."""
+        """Host image bytes with an optional name and lifetime in seconds."""
         pass

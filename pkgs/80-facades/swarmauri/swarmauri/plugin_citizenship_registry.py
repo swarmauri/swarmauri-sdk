@@ -1343,7 +1343,9 @@ class PluginCitizenshipRegistry:
         "swarmauri.storage_adapters.GithubReleaseStorageAdapter": (
             "swarmauri_storage_github_release.GithubReleaseStorageAdapter"
         ),
-        "swarmauri.image_storage.ImgBBStorage": "swarmauri_storage_imgbb.ImgBBStorage",
+        "swarmauri.image_storage.ImgBBStorage": (
+            "swarmauri_storage_imgbb.ImgBBStorage"
+        ),
         "swarmauri.toolkits.ImageToolkit": (
             "swarmauri_toolkit_image.ImageToolkit"
         ),
