@@ -1,3 +1,4 @@
+from swarmauri_base.ComponentBase import ComponentBase
 from typing import Literal
 
 from swarmauri_base.model_providers.ProviderEndpointBase import (
@@ -5,6 +6,7 @@ from swarmauri_base.model_providers.ProviderEndpointBase import (
 )
 
 
+@ComponentBase.register_type(ProviderEndpointBase, "OpenRouterEndpoints")
 class OpenRouterEndpoints(ProviderEndpointBase):
     base_url: str = "https://openrouter.ai/api/v1"
     chat_completions_path: str = "/chat/completions"

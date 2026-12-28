@@ -48,3 +48,15 @@ certificate, key, MRE or token service.
 EmbedXMP keeps its existing tag. Agent and document store resources remain
 strings during validation. Observer resources stay excluded from dumps.
 Use the registered subtype name for type and reject arbitrary discriminators.
+
+## Nested component restoration
+
+Import provider packages before loading models. FullUnion includes the
+registered parent as well as its variants when historical configurations
+can contain that parent. SubclassUnion constrains members to concrete
+registered variants for language models, live models and tool executors.
+Fields requiring both a family and extra capabilities should use
+SubclassIntersection. Never import a class named by untrusted payload data.
+
+Provider secrets and live sessions remain local. Rebind credentials and
+start a new session after restoring public configuration.

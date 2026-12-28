@@ -1,6 +1,7 @@
+from swarmauri_base.DynamicBase import SubclassUnion
 from typing import Any, Literal
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from swarmauri_core.ensembles.IEnsemble import IEnsemble
 
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
@@ -14,7 +15,14 @@ class EnsembleBase(IEnsemble, ComponentBase):
     resource: str | None = Field(default=ResourceTypes.ENSEMBLE.value)
     type: Literal["EnsembleBase"] = "EnsembleBase"
 
-    llms: dict[str, LLMBase] = Field(default_factory=dict)
+    llms: dict[str, SubclassUnion[LLMBase]] = Field(default_factory=dict)
+
+    @field_validator("llms")
+    @classmethod
+    def _validate_models(cls, value):
+        if not all(isinstance(model, LLMBase) for model in value.values()):
+            raise ValueError("Expected registered language models")
+        return value
 
     def add_model(self, name: str, model: LLMBase) -> None:
         if name in self.llms:

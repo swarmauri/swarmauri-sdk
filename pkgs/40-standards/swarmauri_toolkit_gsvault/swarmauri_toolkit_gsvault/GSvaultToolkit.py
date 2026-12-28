@@ -6,7 +6,7 @@ from swarmauri_base.toolkits.ToolkitBase import ToolkitBase
 from .tools import ACTIONS
 
 
-@ComponentBase.register_model()
+@ComponentBase.register_type(ToolkitBase, "GSvaultToolkit")
 class GSvaultToolkit(ToolkitBase):
     """Compose tools with trusted host request factories."""
 

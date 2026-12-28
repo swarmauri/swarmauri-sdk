@@ -1,9 +1,11 @@
+from swarmauri_base.ComponentBase import ComponentBase
 from collections.abc import Iterable
 from typing import Any, Literal
 
 from swarmauri_base.model_providers.ModelCatalogBase import ModelCatalogBase
 
 
+@ComponentBase.register_type(ModelCatalogBase, "OpenRouterModelCatalog")
 class OpenRouterModelCatalog(ModelCatalogBase):
     models: dict[str, Any] = {
         "openrouter/auto": {

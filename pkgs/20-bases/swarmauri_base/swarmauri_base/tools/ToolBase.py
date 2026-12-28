@@ -1,5 +1,6 @@
 # File: swarmauri_core/tools/ToolBase.py
 
+from swarmauri_base.DynamicBase import FullUnion
 from abc import abstractmethod
 from typing import Any, Literal
 
@@ -23,7 +24,7 @@ class ToolBase(GuardrailMixin, ITool, ComponentBase):
 
     name: str
     description: str | None = None
-    parameters: list[ParameterBase] = Field(default_factory=list)
+    parameters: list[FullUnion[ParameterBase]] = Field(default_factory=list)
     _guard_operations = {"__call__": "tool.execute"}
     resource: str | None = Field(default=ResourceTypes.TOOL.value)
     type: Literal["ToolBase"] = "ToolBase"

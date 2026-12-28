@@ -1,3 +1,4 @@
+from swarmauri_base.ComponentBase import ComponentBase
 from typing import Any, Literal
 
 from pydantic import Field, model_validator
@@ -12,6 +13,7 @@ from .OpenRouterErrorMapper import OpenRouterErrorMapper
 from .OpenRouterModelCatalog import OpenRouterModelCatalog
 
 
+@ComponentBase.register_type(ModelProviderBase, "OpenRouterProvider")
 class OpenRouterProvider(ModelProviderBase):
     provider_name: Literal["openrouter"] = "openrouter"
     endpoints: OpenRouterEndpoints = Field(default_factory=OpenRouterEndpoints)

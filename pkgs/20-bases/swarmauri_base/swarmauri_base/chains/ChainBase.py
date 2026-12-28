@@ -1,3 +1,4 @@
+from swarmauri_base.DynamicBase import FullUnion
 from copy import copy
 from abc import abstractmethod
 from typing import Any, Literal
@@ -16,7 +17,7 @@ class ChainBase(IChain, ComponentBase):
     A base implementation of the IChain interface.
     """
 
-    steps: list[ChainStepBase] = []
+    steps: list[FullUnion[ChainStepBase]] = []
     resource: str | None = Field(default=ResourceTypes.CHAIN.value)
     model_config = ConfigDict(extra="forbid", arbitrary_types_allowed=True)
     type: Literal["ChainBase"] = "ChainBase"
