@@ -142,8 +142,30 @@ def index_example(store: WorkspaceVectorStore):
 ```
 <!-- readme-standards:end example.usage -->
 
-Pass the store to `AgentRunner` to persist a conversation. Use `runner.load(run_id)`
-to read the typed run state.
+**Workspace CLI**
+
+Run from the same workspace root each time. Choose a private database path
+outside version control and use a separate database for each workspace.
+
+```sh
+workspace-vectorstore --db local.sqlite index README.md CONTRIBUTING.md
+workspace-vectorstore --db local.sqlite index-packages pkgs/pyproject.toml
+workspace-vectorstore --db local.sqlite search "workspace vector retrieval" --top-k 3
+workspace-vectorstore --db local.sqlite search "agent" --path pkgs/50-community --json
+workspace-vectorstore --db local.sqlite remove CONTRIBUTING.md
+```
+
+The CLI uses SQLite and deterministic hashed token counts for offline ranking.
+It needs no API key or model download. Search opens the database read-only.
+The default is five hits. Use `--top-k` from 1 to 100 and `--path` for a file
+or directory. JSON includes the full matching chunks and source metadata.
+
+`index` replaces each named file in 40-line chunks. `index-packages` reads
+explicit member directories in the uv workspace manifest, without importing
+the packages or expanding globs. It indexes each project's name, version,
+description and keywords as one record. Reindex changed paths and use
+`remove` for deleted files or retired members. Removal leaves source files
+intact. Each write command commits as a single transaction.
 
 ### Configuration
 
@@ -172,6 +194,7 @@ Import `WorkspaceVectorStore` from `swarmauri_vectorstore_workspace`.
 ### Entry Points
 
 <!-- readme-standards:begin entry-points -->
+- `console_scripts` → `workspace-vectorstore` → `swarmauri_vectorstore_workspace.cli:main`
 - `swarmauri.vector_stores` → `WorkspaceVectorStore` → `swarmauri_vectorstore_workspace:WorkspaceVectorStore`
 <!-- readme-standards:end entry-points -->
 
@@ -201,11 +224,14 @@ Use package tests and inspect exceptions from component calls.
 
 ### Security and Resource Limits
 
-Supply application-appropriate input sizes and access controls for your use case.
+Index only trusted, workspace-relative UTF-8 files up to 1 MiB each.
+Text indexing accepts at most 40,960 lines per file. Keep secrets out of
+the index. The SQLite file contains plaintext content, paths and vectors.
+Protect it like the source files. Search scans the selected documents.
 
 ### Compatibility
 
-Version 0.1.0 declares Python 3.11 through 3.15.
+The package supports Python 3.11 through 3.15.
 
 ---
 
@@ -288,7 +314,7 @@ See the [README policy](https://github.com/swarmauri/swarmauri-sdk/blob/master/t
 
 ### Lifecycle and Migration
 
-Planning version 0.1.0. Install from a checkout while the package is unpublished.
+Planning stage. Install from a checkout while the package is unpublished.
 
 ---
 

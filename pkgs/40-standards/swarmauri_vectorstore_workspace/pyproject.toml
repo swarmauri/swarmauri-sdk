@@ -21,6 +21,9 @@ dependencies = [
 "swarmauri_core>=0.11.2,<0.12", "swarmauri_base>=0.11.3,<0.12", "swarmauri_embedding_workspace>=0.1.0,<0.2"]
 license-files = ["LICENSE", "NOTICE"]
 
+[project.scripts]
+workspace-vectorstore = "swarmauri_vectorstore_workspace.cli:main"
+
 [project.urls]
 Repository = "https://github.com/swarmauri/swarmauri-sdk"
 
