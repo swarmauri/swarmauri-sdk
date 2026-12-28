@@ -3,38 +3,40 @@
 from __future__ import annotations
 
 import ctypes
-import msvcrt
 import os
 import stat
 from collections.abc import Iterator
 from contextlib import ExitStack, contextmanager
-from ctypes import wintypes
 from pathlib import Path
 from typing import BinaryIO
 
-_kernel = ctypes.WinDLL("kernel32", use_last_error=True)
-_create = _kernel.CreateFileW
-_create.argtypes = [
-    wintypes.LPCWSTR,
-    wintypes.DWORD,
-    wintypes.DWORD,
-    wintypes.LPVOID,
-    wintypes.DWORD,
-    wintypes.DWORD,
-    wintypes.HANDLE,
-]
-_create.restype = wintypes.HANDLE
-_info = _kernel.GetFileInformationByHandleEx
-_info.argtypes = [
-    wintypes.HANDLE,
-    ctypes.c_int,
-    wintypes.LPVOID,
-    wintypes.DWORD,
-]
-_info.restype = wintypes.BOOL
-_close = _kernel.CloseHandle
-_close.argtypes = [wintypes.HANDLE]
-_close.restype = wintypes.BOOL
+if os.name == "nt":
+    import msvcrt
+    from ctypes import wintypes
+
+    _kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    _create = _kernel.CreateFileW
+    _create.argtypes = [
+        wintypes.LPCWSTR,
+        wintypes.DWORD,
+        wintypes.DWORD,
+        wintypes.LPVOID,
+        wintypes.DWORD,
+        wintypes.DWORD,
+        wintypes.HANDLE,
+    ]
+    _create.restype = wintypes.HANDLE
+    _info = _kernel.GetFileInformationByHandleEx
+    _info.argtypes = [
+        wintypes.HANDLE,
+        ctypes.c_int,
+        wintypes.LPVOID,
+        wintypes.DWORD,
+    ]
+    _info.restype = wintypes.BOOL
+    _close = _kernel.CloseHandle
+    _close.argtypes = [wintypes.HANDLE]
+    _close.restype = wintypes.BOOL
 
 _OPEN_EXISTING = 3
 _SHARE_READ = 1
@@ -110,6 +112,8 @@ def _walk(root: Path, parent: Path) -> Iterator[tuple[Path, BinaryIO]]:
 
 def iter_files(root: Path) -> Iterator[tuple[Path, BinaryIO]]:
     """Hold each parent open until the last descendant is consumed."""
+    if os.name != "nt":
+        raise OSError("Windows upload traversal requires Windows")
     if ".." in root.parts or not root.is_absolute() or len(root.drive) != 2:
         raise ValueError("a local source without parent traversal is required")
     with ExitStack() as stack:
