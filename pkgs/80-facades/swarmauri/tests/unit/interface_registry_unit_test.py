@@ -72,3 +72,20 @@ def test_run_store_interface():
         InterfaceRegistry.get_interface_for_resource("swarmauri.run_stores")
         is RunStoreBase
     )
+
+
+@pytest.mark.unit
+def test_image_storage_registry():
+    from swarmauri_base.storage import ImageStorageBase
+    from swarmauri.plugin_citizenship_registry import PluginCitizenshipRegistry
+
+    assert (
+        InterfaceRegistry.get_interface_for_resource("swarmauri.image_storage")
+        is ImageStorageBase
+    )
+    assert (
+        PluginCitizenshipRegistry.SECOND_CLASS_REGISTRY[
+            "swarmauri.image_storage.ImgBBStorage"
+        ]
+        == "swarmauri_storage_imgbb.ImgBBStorage"
+    )

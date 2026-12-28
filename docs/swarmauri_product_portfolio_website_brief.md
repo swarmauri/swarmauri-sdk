@@ -405,7 +405,7 @@ Packages to showcase:
 - `swarmauri_storage_file`
 - `swarmauri_storage_s3`
 - `swarmauri_storage_minio`
-- `swarmauri_storage_github`
+- `swarmauri_storage_github_release`
 
 Developer relations examples:
 

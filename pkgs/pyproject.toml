@@ -394,6 +394,11 @@ members = [
     "50-community/swarmauri_signing_openbao",
     "50-community/swarmauri_state_clipboard",
     "50-community/swarmauri_storage_floo",
+    "50-community/swarmauri_storage_github_release",
+    "50-community/swarmauri_storage_imgbb",
+    "50-community/swarmauri_storage_minio",
+    "50-community/swarmauri_storage_s3",
+    "50-community/swarmauri_storage_s3fs",
     "50-community/swarmauri_tests_griffe",
     "50-community/swarmauri_tool_addcontenttorag",
     "50-community/swarmauri_tool_captchagenerator",
@@ -815,13 +820,8 @@ members = [
     "40-standards/swarmauri_signing_xmld",
     "40-standards/swarmauri_similarity_gzip",
     "40-standards/swarmauri_storage_file",
-    "40-standards/swarmauri_storage_github",
-    "40-standards/swarmauri_storage_github_release",
     "40-standards/swarmauri_storage_memory",
-    "40-standards/swarmauri_storage_minio",
-    "40-standards/swarmauri_storage_s3",
     "40-standards/swarmauri_storage_s3_over_sftp",
-    "40-standards/swarmauri_storage_s3fs",
     "40-standards/swarmauri_storage_webdav",
     "40-standards/swarmauri_taskmanager_default",
     "40-standards/swarmauri_taskstore_sqlite",
@@ -1583,7 +1583,7 @@ swarmauri_signing_xmld = { workspace = true }
 swarmauri_state_clipboard = { workspace = true }
 swarmauri_storage_floo = { workspace = true }
 swarmauri_storage_file = { workspace = true }
-swarmauri_storage_github = { workspace = true }
+swarmauri_storage_imgbb = { workspace = true }
 swarmauri_storage_github_release = { workspace = true }
 swarmauri_storage_memory = { workspace = true }
 swarmauri_storage_minio = { workspace = true }

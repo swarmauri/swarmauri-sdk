@@ -212,3 +212,58 @@ def test_custom_ca_is_forwarded(fake_boto3):
         verify="/etc/floo-ca.pem",
     )
     assert DummyClient.instances[0].kwargs["verify"] == "/etc/floo-ca.pem"
+
+
+@pytest.mark.unit
+@pytest.mark.asyncio
+async def test_inherited_s3_operations_with_installed_client():
+    from importlib.metadata import distribution
+
+    from botocore.stub import Stubber
+    from swarmauri_storage_s3 import S3StorageAdapter
+
+    (entry,) = distribution("swarmauri_storage_s3").entry_points.select(
+        group="swarmauri.storage_adapters", name="S3StorageAdapter"
+    )
+    assert entry.load() is S3StorageAdapter
+    assert issubclass(FlooStorageAdapter, S3StorageAdapter)
+
+    adapter = FlooStorageAdapter(
+        bucket="demo-bucket",
+        prefix="runs",
+        access_key="test",
+        secret_key="test",
+        endpoint_url="https://storage.example.test",
+    )
+    assert adapter.root_uri == "floo://demo-bucket/runs/"
+    obj = {"Bucket": "demo-bucket", "Key": "runs/item.bin"}
+    payload = b"abcdef"
+    with Stubber(adapter._client) as s3:
+        s3.add_response(
+            "put_object",
+            {},
+            dict(obj, Body=payload, ContentType="application/octet-stream"),
+        )
+        s3.add_response("get_object", {"Body": io.BytesIO(payload)}, obj)
+        s3.add_response("head_object", {"ContentLength": len(payload)}, obj)
+        s3.add_response(
+            "get_object",
+            {"Body": io.BytesIO(payload[1:4])},
+            dict(obj, Range="bytes=1-3"),
+        )
+        s3.add_response("delete_object", {}, obj)
+        s3.add_client_error(
+            "get_object",
+            "NoSuchKey",
+            http_status_code=404,
+            expected_params=obj,
+        )
+        await adapter.put_bytes(
+            "item.bin", payload, "application/octet-stream"
+        )
+        assert await adapter.get_bytes("item.bin") == payload
+        assert await adapter.get_range("item.bin", 1, 3) == b"bcd"
+        await adapter.remove_object("item.bin")
+        with pytest.raises(FileNotFoundError):
+            await adapter.get_bytes("item.bin")
+        s3.assert_no_pending_responses()
