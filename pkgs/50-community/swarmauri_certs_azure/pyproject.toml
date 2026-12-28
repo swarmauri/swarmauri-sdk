@@ -60,6 +60,9 @@ license-files = ["LICENSE", "NOTICE"]
 azure = ["azure-identity", "azure-keyvault-keys"]
 crypto = ["cryptography", "asn1crypto"]
 
+[project.entry-points."swarmauri.cert_services"]
+AzureKeyVaultCertService = "swarmauri_certs_azure.certs.AzureKeyVaultCertService:AzureKeyVaultCertService"
+
 [tool.uv.sources]
 swarmauri_cryptorecords_default = { workspace = true }
 swarmauri_core = { workspace = true }

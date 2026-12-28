@@ -150,18 +150,6 @@ class VaultTransitKeyProvider(KeyProviderBase):
             return "ed25519", "signing"
         raise ValueError(f"Unsupported alg: {alg}")
 
-    def _export_type_for_purpose(self, purpose: str) -> str:
-        """Resolve Vault export type for a given key purpose.
-
-        purpose (str): Either ``"encryption"`` or ``"signing"``.
-        RETURNS (str): The corresponding export type.
-        """
-        if purpose == "encryption":
-            return "encryption-key"
-        if purpose == "signing":
-            return "signing-key"
-        raise ValueError("Unknown purpose")
-
     def _key_status(self, name: str) -> dict:
         """Fetch metadata for a key from Vault.
 
@@ -179,38 +167,16 @@ class VaultTransitKeyProvider(KeyProviderBase):
         res = self._transit.list_keys(mount_point=self._mount)
         return (res.get("data") or {}).get("keys", []) or []
 
-    def _export_public_pem(
+    def _read_public_pem(
         self, name: str, version: Optional[int], purpose: str
     ) -> Optional[bytes]:
-        """Export the PEM-encoded public key from Vault.
+        """Read only public metadata, never request a key export.
 
         name (str): The Vault key name.
         version (int or None): Specific key version or latest.
         purpose (str): Key purpose, ``"signing"`` or ``"encryption"``.
         RETURNS (bytes or None): The PEM public key if available.
         """
-        export_type = self._export_type_for_purpose(purpose)
-        try:
-            res = self._transit.export_key(
-                name=name,
-                key_type=export_type,
-                version=None if version is None else str(int(version)),
-                mount_point=self._mount,
-            )
-            data = res.get("data") or {}
-            keys = data.get("keys") or {}
-            if version is None:
-                if keys:
-                    ver = max(int(v) for v in keys.keys())
-                    val = keys.get(str(ver))
-                else:
-                    val = None
-            else:
-                val = keys.get(str(int(version)))
-            if isinstance(val, str) and "BEGIN PUBLIC KEY" in val:
-                return val.encode("utf-8")
-        except Exception:  # pragma: no cover - soft failure
-            pass
         try:
             status = self._key_status(name)
             keys = status.get("keys") or {}
@@ -249,7 +215,7 @@ class VaultTransitKeyProvider(KeyProviderBase):
             purpose in ("signing", "encryption")
             and spec.alg != KeyAlg.AES256_GCM
         ):
-            public_pem = self._export_public_pem(name, latest, purpose)
+            public_pem = self._read_public_pem(name, latest, purpose)
         return CryptoKeyRef(
             kid=name,
             version=latest,
@@ -303,7 +269,7 @@ class VaultTransitKeyProvider(KeyProviderBase):
         purpose = "signing"
         public_pem = None
         for p in ("signing", "encryption"):
-            public_pem = self._export_public_pem(kid, latest, p)
+            public_pem = self._read_public_pem(kid, latest, p)
             if public_pem:
                 purpose = p
                 break
@@ -359,7 +325,7 @@ class VaultTransitKeyProvider(KeyProviderBase):
         public_pem = None
         purpose_detected = None
         for p in ("signing", "encryption"):
-            public_pem = self._export_public_pem(kid, ver, p)
+            public_pem = self._read_public_pem(kid, ver, p)
             if public_pem:
                 purpose_detected = p
                 break

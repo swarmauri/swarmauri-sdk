@@ -60,3 +60,27 @@ async def test_verify_cert_without_ocsp_returns_reason() -> None:
     result = await svc.verify_cert(cert_pem, intermediates=[cert_pem])
     assert result["valid"] is False
     assert result["reason"] == "no_ocsp_url"
+
+
+@pytest.mark.acceptance
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "options", [{}, {"responder_url": "https://unlisted.test"}]
+)
+async def test_no_implicit_network_access(options):
+    pem = _make_cert()
+    with pytest.raises(ValueError, match="Explicit trusted"):
+        await OcspVerifyService().verify_cert(
+            pem, intermediates=[pem], opts=options
+        )
+
+
+@pytest.mark.acceptance
+@pytest.mark.asyncio
+async def test_malformed_offline_response_fails_closed():
+    pem = _make_cert()
+    result = await OcspVerifyService().verify_cert(
+        pem, intermediates=[pem], opts={"response_der": b"malformed"}
+    )
+    assert not result["valid"]
+    assert not result["ocsp_checked"]
