@@ -2,6 +2,7 @@
 
 import asyncio
 import inspect
+import os
 import pkgutil
 from importlib import import_module
 from importlib.util import find_spec
@@ -50,6 +51,9 @@ def verify_component_bases():
     """Check registration and MRO in the isolated base-only installation."""
     seen = set()
     for info in pkgutil.walk_packages(swarmauri_base.__path__, "swarmauri_base."):
+        # Match StorageAdapterBase's platform guard for the Win32 helper.
+        if os.name != "nt" and info.name == "swarmauri_base.storage._windows_upload":
+            continue
         module = import_module(info.name)
         for name, cls in vars(module).items():
             if not (
@@ -68,7 +72,12 @@ def verify_component_bases():
                     assert cls.__mro__.index(parent) < cls.__mro__.index(
                         ComponentBase
                     ), name
-    assert {"ToolExecutorBase", "ModelCapabilitiesBase", "LiveCapabilitiesBase"} <= seen
+    assert {
+        "ToolExecutorBase",
+        "ModelCapabilitiesBase",
+        "LiveCapabilitiesBase",
+        "StorageAdapterBase",
+    } <= seen
 
     print(f"Verified registration and inheritance for {len(seen)} component bases")
 
