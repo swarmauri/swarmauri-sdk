@@ -81,7 +81,7 @@ class DelegatedResearchWorkflow(DocumentAssistantWorkflow):
         )
 
         async def read(request, context):
-            return workflow.documents[request.permission.resource]
+            return workflow.documents[request.permission.target]
 
         async def research(request, context):
             return await workflow.run_child(
@@ -125,7 +125,7 @@ class DelegatedResearchWorkflow(DocumentAssistantWorkflow):
         driver = self.bind_runner(
             context.task_id,
             context.grant_id,
-            request.permission.resource,
+            request.permission.target,
             context.actor,
             edge,
         )
@@ -133,9 +133,9 @@ class DelegatedResearchWorkflow(DocumentAssistantWorkflow):
             context.task_id,
             driver,
             {
-                "prompt": request.permission.resource,
+                "prompt": request.permission.target,
                 "grant_id": context.grant_id,
-                "resource": request.permission.resource,
+                "resource": request.permission.target,
             },
             parent_id=context.execution_id,
         )
@@ -200,9 +200,9 @@ class DelegatedResearchWorkflow(DocumentAssistantWorkflow):
             driver,
             {
                 "start": "coordinator",
-                "input": self.permission.resource,
+                "input": self.permission.target,
                 "grant_id": root.grant_id,
-                "resource": self.permission.resource,
+                "resource": self.permission.target,
             },
         )
 

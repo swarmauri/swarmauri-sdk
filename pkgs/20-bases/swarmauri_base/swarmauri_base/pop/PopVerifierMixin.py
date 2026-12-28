@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from datetime import datetime, timezone
+from typing import Type
 from typing import ClassVar
 
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
@@ -38,8 +39,8 @@ class PopVerifierMixin(IPopVerifier, BaseModel):
 
     model_config = ConfigDict(arbitrary_types_allowed=True)
 
-    binding_factory: ClassVar[type[ICnfBinding]]
-    policy_factory: ClassVar[type[IPoPVerifyPolicy]]
+    binding_factory: ClassVar[Type[ICnfBinding]]
+    policy_factory: ClassVar[Type[IPoPVerifyPolicy]]
 
     _kind: PoPKind = PrivateAttr()
     _header_name: str = PrivateAttr()

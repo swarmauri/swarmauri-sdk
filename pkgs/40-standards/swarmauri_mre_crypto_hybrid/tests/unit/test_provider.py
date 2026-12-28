@@ -18,12 +18,11 @@ async def test_provider():
     assert await provider.open_for(key, env, aad=b"record-1") == b"example"
     assert await provider.open_for(other, env) == b"example"
     from swarmauri_base.crypto.errors import IntegrityError
-    from dataclasses import replace
 
     with pytest.raises(IntegrityError):
         await provider.open_for(key, env, aad=b"wrong")
     with pytest.raises(IntegrityError):
-        await provider.open_for(other, replace(env, tag=bytes(16)))
+        await provider.open_for(other, env.revised(tag=bytes(16)))
     new = provider.generate_key("new")
     added = await provider.rewrap(env, add=[new], opts={"identities": [key]})
     assert (

@@ -1,4 +1,5 @@
 import re
+from typing import Type
 from typing import Any, ClassVar, Literal
 
 import numpy as np
@@ -22,8 +23,8 @@ from swarmauri_base.prompts.PromptMatrixBase import PromptMatrixBase
 class PromptContextChainBase(
     IChainDependencyResolver, ChainContextBase, ComponentBase
 ):
-    matrix_factory: ClassVar[type[PromptMatrixBase]]
-    step_factory: ClassVar[type[ChainStepBase]]
+    matrix_factory: ClassVar[Type[PromptMatrixBase]]
+    step_factory: ClassVar[Type[ChainStepBase]]
     prompt_matrix: PromptMatrixBase
     agents: list[SubclassUnion[AgentBase]] = Field(default_factory=list)
     context: dict[str, Any] = Field(default_factory=dict)

@@ -88,6 +88,10 @@ WIRE_VALUES = {
         "opaque": "opaque",
     },
     "key_providers.enums.KeyAlg": {
+        "CHACHA20_POLY1305": "CHACHA20_POLY1305",
+        "MLKEM512": "ML-KEM-512",
+        "MLKEM768": "ML-KEM-768",
+        "MLKEM1024": "ML-KEM-1024",
         "AES256_GCM": "AES256_GCM",
         "ED25519": "ED25519",
         "X25519MLKEM768": "X25519MLKEM768",
@@ -110,6 +114,7 @@ WIRE_VALUES = {
         "STOPPED": "stopped",
     },
     "pop.enums.PoPKind": {
+        "WIMSE": "wimse",
         "JWT_DPoP": "jwtpop",
         "CWT": "cwtpop",
         "X509": "x509pop",

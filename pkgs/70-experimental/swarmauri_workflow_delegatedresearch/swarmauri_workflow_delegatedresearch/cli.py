@@ -4,7 +4,6 @@ import argparse
 import asyncio
 import json
 import tempfile
-from dataclasses import asdict
 
 from swarmauri_permission_default import Permission
 from swarmauri_workflow_documentassistant.demo import (
@@ -37,7 +36,11 @@ def main():
     parser.parse_args()
     with tempfile.TemporaryDirectory() as directory:
         result, trace = asyncio.run(run(directory))
-    print(json.dumps({"execution": asdict(result), "trace": trace}, indent=2))
+    print(
+        json.dumps(
+            {"execution": result.to_payload(), "trace": trace}, indent=2
+        )
+    )
     if result.status != "completed":
         raise SystemExit(1)
 

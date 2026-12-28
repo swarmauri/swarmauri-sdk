@@ -1,4 +1,5 @@
 from abc import abstractmethod
+from typing import Type
 from typing import ClassVar, Literal
 
 from pydantic import ConfigDict, Field
@@ -17,7 +18,7 @@ from swarmauri_base.guardrails.enforcement import enforce_all, evaluate_all
 class GuardBase(IGuard, ComponentBase):
     """Select policies once per check and deny missing bindings."""
 
-    result_factory: ClassVar[type[IGuardrailResult]]
+    result_factory: ClassVar[Type[IGuardrailResult]]
     model_config = ConfigDict(extra="forbid")
     resource: Literal["Guard"] = Field(
         default=ResourceTypes.GUARD.value, frozen=True

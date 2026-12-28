@@ -1,7 +1,5 @@
 """Static review of an explicit package scope. No imports from the target."""
 
-import swarmauri_evaluationrecords_default as default_records
-
 import ast
 import json
 import os
@@ -18,6 +16,7 @@ from swarmauri_base.evaluators import (
     CompositeEvaluatorBase,
     StructuredEvaluatorBase,
 )
+import swarmauri_evaluationrecords_default as default_records
 from swarmauri_evaluationrecords_default import (
     CheckResult,
     EvaluationContext,
@@ -35,6 +34,10 @@ IGNORE = {
     ".venv",
     ".uv-cache",
     ".pytest_cache",
+    ".mypy_cache",
+    ".tox",
+    ".nox",
+    ".benchmarks",
     ".ruff_cache",
     "__pycache__",
     "node_modules",
@@ -102,25 +105,14 @@ class Snapshot:
                 self.errors[name] = type(exc).__name__
 
         for directory, dirs, files in os.walk(folder, onerror=_raise):
-            dirs[:] = sorted(
-                d for d in dirs if d not in IGNORE and not d.startswith(".")
-            )
+            dirs[:] = sorted(d for d in dirs if d not in IGNORE)
             for d in dirs:
                 path = Path(directory) / d
                 if path.resolve() != path:
                     raise ValueError("Linked directory in package")
             for name in sorted(files):
                 path = Path(directory) / name
-                if path.suffix in {
-                    ".py",
-                    ".toml",
-                    ".md",
-                    ".json",
-                    ".rst",
-                    ".yaml",
-                    ".yml",
-                } or name in {"LICENSE", "NOTICE"}:
-                    collect(path.relative_to(root).as_posix())
+                collect(path.relative_to(root).as_posix())
         if review.sdk:
             for name in (REGISTRY, WORKSPACE, "index.toml", "AGENTS.md"):
                 collect(name)
@@ -141,6 +133,67 @@ class Snapshot:
 
     def text(self, name):
         return self.files[name].decode("utf-8-sig")
+
+
+def resolve_export(snap, module, attr, seen=frozenset()):
+    """Follow local from-imports without executing the reviewed package."""
+    stem = module.replace(".", "/")
+    candidates = [
+        snap.local(prefix + stem + suffix)
+        for prefix in ("", "src/")
+        for suffix in ("/__init__.py", ".py")
+    ]
+    path = next((p for p in candidates if p in snap.files), candidates[0])
+    key = (module, attr)
+    if key in seen or len(seen) >= 32:
+        return path, None
+    try:
+        tree = ast.parse(snap.text(path))
+    except KeyError:
+        return path, None
+    except (SyntaxError, UnicodeError):
+        return path, False
+    for node in reversed(tree.body):
+        if isinstance(
+            node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)
+        ):
+            if node.name == attr:
+                return path, True
+        # Later bindings invalidate an earlier definition or import.
+        if isinstance(
+            node, (ast.Assign, ast.AnnAssign, ast.AugAssign, ast.Delete)
+        ):
+            if any(
+                isinstance(n, ast.Name)
+                and n.id == attr
+                and isinstance(n.ctx, (ast.Store, ast.Del))
+                for n in ast.walk(node)
+            ):
+                return path, None
+        if not isinstance(node, (ast.ImportFrom, ast.Import)):
+            continue
+        for alias in node.names:
+            if alias.name == "*":
+                return path, None
+            if (alias.asname or alias.name) != attr:
+                continue
+            if isinstance(node, ast.Import) or not node.module:
+                return path, None
+            target = node.module
+            if node.level:
+                package = (
+                    module
+                    if path.endswith("/__init__.py")
+                    else module.rpartition(".")[0]
+                )
+                parts = package.split(".")
+                if not package or node.level > len(parts):
+                    return path, None
+                target = ".".join(
+                    parts[: len(parts) + 1 - node.level] + [target]
+                )
+            return resolve_export(snap, target, alias.name, seen | {key})
+    return path, None
 
 
 class PresenceCheck(CheckBase):
@@ -387,37 +440,7 @@ class PackageReadinessEvaluator(CompositeEvaluatorBase):
             if not valid:
                 continue
             module, attr = target.split(":")
-            stem = module.replace(".", "/")
-            candidates = [
-                snap.local(prefix + stem + suffix)
-                for prefix in ("", "src/")
-                for suffix in ("/__init__.py", ".py")
-            ]
-            path = next(
-                (p for p in candidates if p in snap.files), candidates[0]
-            )
-            exported = False
-            try:
-                tree = ast.parse(snap.text(path))
-                symbols = {
-                    n.name
-                    for n in tree.body
-                    if isinstance(
-                        n,
-                        (ast.FunctionDef, ast.ClassDef, ast.AsyncFunctionDef),
-                    )
-                }
-                symbols.update(
-                    a.asname or a.name
-                    for n in tree.body
-                    if isinstance(n, (ast.Import, ast.ImportFrom))
-                    for a in n.names
-                )
-                exported = True if attr in symbols else None
-            except KeyError:
-                exported = None
-            except (SyntaxError, UnicodeError):
-                exported = False
+            path, exported = resolve_export(snap, module, attr)
             record(
                 "export:" + key,
                 path,
@@ -476,6 +499,7 @@ class PackageReadinessEvaluator(CompositeEvaluatorBase):
                 fresh = (
                     report.get("revision") == snap.revision
                     and report.get("package") == snap.package
+                    and not snap.errors
                     and report.get("location")
                 )
                 status = report.get("status")

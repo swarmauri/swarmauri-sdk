@@ -162,6 +162,9 @@ def test_all_abc_members_are_enforced():
             ):
                 continue
             for member, value in vars(cls).items():
+                # Python 3.14+ generates a function for deferred annotations.
+                if member in {"__annotate_func__", "__annotate__"}:
+                    continue
                 if isinstance(
                     value, (property, classmethod, staticmethod)
                 ) or inspect.isfunction(value):
