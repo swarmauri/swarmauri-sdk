@@ -105,7 +105,11 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from swarmauri_billing_razorpay import RazorpayBillingProvider
-from swarmauri_base.billing import CheckoutRequest, PriceSpec, ProductSpec
+from swarmauri_billingrecords_default import (
+    CheckoutRequest,
+    PriceSpec,
+    ProductSpec,
+)
 
 provider = RazorpayBillingProvider(
     api_key="razorpay",
@@ -153,7 +157,11 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from swarmauri_billing_razorpay import RazorpayBillingProvider
-from swarmauri_base.billing import CheckoutRequest, PriceSpec, ProductSpec
+from swarmauri_billingrecords_default import (
+    CheckoutRequest,
+    PriceSpec,
+    ProductSpec,
+)
 
 provider = RazorpayBillingProvider(
     api_key="razorpay",

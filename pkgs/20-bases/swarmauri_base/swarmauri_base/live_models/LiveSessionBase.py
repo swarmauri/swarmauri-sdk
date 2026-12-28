@@ -16,6 +16,7 @@ from .LiveEventBase import LiveEventBase
 from .LiveSessionState import LiveSessionState
 
 
+@ComponentBase.register_model()
 class LiveSessionBase(ILiveSession, ComponentBase):
     session_id: str = Field(default_factory=lambda: str(uuid4()))
     state: str = LiveSessionState.NEW.value

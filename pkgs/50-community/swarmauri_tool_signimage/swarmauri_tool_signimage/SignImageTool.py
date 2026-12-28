@@ -2,7 +2,6 @@
 
 import asyncio
 import json
-from dataclasses import asdict
 from hashlib import sha256
 from threading import Lock
 from typing import Any, Literal
@@ -18,12 +17,13 @@ from pydantic import (
     field_validator,
 )
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.tools.ParameterBase import ParameterBase
+from swarmauri_standard.tools.Parameter import Parameter
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_core.crypto.types import KeyUse
-from swarmauri_core.image_gens.types import ImageArtifact, image_artifact_key
+from swarmauri_base.crypto.enums import KeyUse
+from swarmauri_imageartifact_default import ImageArtifact
+from swarmauri_base.image_gens.keys import image_artifact_key
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
-from swarmauri_core.signing.types import Signature
+from swarmauri_signingrecords_default import Signature
 from swarmauri_core.storage.IStorageAdapter import IStorageAdapter
 
 _FORMAT = "JWSSigner"
@@ -121,9 +121,9 @@ class SignImageTool(ToolBase):
     scope: str = Field(min_length=1, exclude=True)
     key_provider: IKeyProvider = Field(exclude=True)
     config: ImageSigningConfig = Field(exclude=True)
-    parameters: list[ParameterBase] = Field(
+    parameters: list[Parameter] = Field(
         default_factory=lambda: [
-            ParameterBase(
+            Parameter(
                 name="artifact_id",
                 description="ID returned by GenerateImageTool.",
                 input_type="string",
@@ -191,7 +191,7 @@ class SignImageTool(ToolBase):
         metadata = ImageSigningConfig.validate_metadata(self.config.metadata)
         manifest = {
             "schema_version": 1,
-            **asdict(artifact),
+            **artifact.to_payload(),
             "sha256": sha256(image).hexdigest(),
             "metadata": metadata,
         }

@@ -2,4 +2,6 @@
 
 from .KeyProviderBase import KeyProviderBase
 
-__all__ = ["KeyProviderBase"]
+from .KeySpecBase import KeySpecBase
+
+__all__ = ["KeySpecBase", "KeyProviderBase"]

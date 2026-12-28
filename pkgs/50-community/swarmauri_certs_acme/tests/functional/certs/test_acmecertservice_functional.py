@@ -8,7 +8,8 @@ from cryptography.x509.oid import NameOID
 
 from swarmauri_certs_acme import AcmeCertService
 from swarmauri_core.certs.ICertService import SubjectSpec
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 @pytest.mark.acceptance
@@ -20,10 +21,10 @@ async def test_create_csr_and_verify_cert() -> None:
         serialization.PrivateFormat.TraditionalOpenSSL,
         serialization.NoEncryption(),
     )
-    account = KeyRef(
+    account = CryptoKeyRef(
         kid="acc",
         version=1,
-        type=KeyType.RSA,
+        key_type=KeyType.RSA,
         uses=(KeyUse.SIGN,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=priv_pem,

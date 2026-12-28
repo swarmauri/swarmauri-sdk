@@ -18,7 +18,7 @@ from swarmauri_core.certs.ICertService import (
     CsrBytes,
     SubjectSpec,
 )
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_core.crypto import ICryptoKeyRef
 
 
 @ComponentBase.register_type(CertServiceBase, "RemoteCaCertService")
@@ -106,7 +106,7 @@ class RemoteCaCertService(CertServiceBase):
 
     async def create_csr(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         subject: SubjectSpec,
         *,
         san: Optional[Dict[str, Any]] = None,
@@ -142,7 +142,7 @@ class RemoteCaCertService(CertServiceBase):
     async def sign_cert(
         self,
         csr: CsrBytes,
-        ca_key: KeyRef,
+        ca_key: ICryptoKeyRef,
         *,
         issuer: Optional[SubjectSpec] = None,
         ca_cert: Optional[CertBytes] = None,
@@ -158,7 +158,7 @@ class RemoteCaCertService(CertServiceBase):
 
         Args:
             csr (CsrBytes): CSR bytes to forward to the remote CA.
-            ca_key (KeyRef): Ignored; present for interface compatibility.
+            ca_key (key): Ignored; present for interface compatibility.
             issuer (SubjectSpec, optional): Ignored.
             ca_cert (CertBytes, optional): Ignored.
             serial (int, optional): Ignored.

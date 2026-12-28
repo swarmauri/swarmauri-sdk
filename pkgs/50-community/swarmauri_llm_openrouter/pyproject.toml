@@ -25,6 +25,7 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
+    "swarmauri_modelcapabilities_default",
     "swarmauri_core<0.12,>=0.11.0",
     "swarmauri_base<0.12,>=0.11.0",
     "swarmauri_provider_openrouter>=0.1.0",
@@ -47,6 +48,7 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_modelcapabilities_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_provider_openrouter = { workspace = true }

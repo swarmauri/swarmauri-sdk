@@ -21,6 +21,8 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
+    "swarmauri_keyspec_default>=0.1.0,<0.2",
+    "swarmauri_cryptorecords_default>=0.1.0,<0.2",
     "swarmauri_crypto_mlkem",
     "swarmauri_core",
     "swarmauri_base",
@@ -37,6 +39,8 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_cryptorecords_default = { workspace = true }
+swarmauri_keyspec_default = { workspace = true }
 swarmauri_mre_crypto_age = { workspace = true }
 swarmauri_crypto_jwe = { workspace = true }
 swarmauri_crypto_mlkem = { workspace = true }

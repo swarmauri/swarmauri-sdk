@@ -5,7 +5,7 @@ from swarmauri_core.agents.IAgentCompaction import (
     IAgentCompaction,
 )
 from swarmauri_core.conversations.ICompactingConversation import (
-    CompactionPlan,
+    ICompactionPlan,
     ICompactingConversation,
 )
 
@@ -16,11 +16,11 @@ class AgentCompactionMixin(IAgentCompaction, AgentConversationMixin):
     """Orchestrate compaction with summarization supplied by the agent."""
 
     @abstractmethod
-    def _summarize_compaction(self, plan: CompactionPlan) -> str:
+    def _summarize_compaction(self, plan: ICompactionPlan) -> str:
         """Summarize the previous summary and eligible older messages."""
 
     @abstractmethod
-    async def _asummarize_compaction(self, plan: CompactionPlan) -> str:
+    async def _asummarize_compaction(self, plan: ICompactionPlan) -> str:
         """Asynchronously summarize the earlier conversation."""
 
     def compact(self, *, count_input_tokens: CountInputTokens) -> bool:
@@ -76,7 +76,7 @@ class AgentCompactionMixin(IAgentCompaction, AgentConversationMixin):
     def _apply_summary(
         self,
         conversation: ICompactingConversation,
-        plan: CompactionPlan,
+        plan: ICompactionPlan,
         summary: str,
         original_tokens: int,
         count_input_tokens: CountInputTokens,

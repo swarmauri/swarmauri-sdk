@@ -20,6 +20,8 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
+    "swarmauri_workflowrecords_default>=0.1.0,<0.2",
+    "swarmauri_executionrecords_default>=0.1.0,<0.2",
     "swarmauri_core>=0.11.0.dev8,<0.12",
     "swarmauri_base>=0.11.0.dev13,<0.12",
     "swarmauri_standard>=0.11.0.dev13,<0.12",
@@ -31,6 +33,8 @@ license-files = ["LICENSE", "NOTICE"]
 StateDrivenExecutionDriver = "swarmauri_workflow_statedriven:StateDrivenExecutionDriver"
 
 [tool.uv.sources]
+swarmauri_executionrecords_default = { workspace = true }
+swarmauri_workflowrecords_default = { workspace = true }
 swarmauri_agent_rag = { workspace = true }
 swarmauri_llm_openai = { workspace = true }
 swarmauri_vectorstore_local_tfidf = { workspace = true }

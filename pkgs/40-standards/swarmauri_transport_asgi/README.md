@@ -157,11 +157,11 @@ asyncio.run(main())
 ```
 <!-- readme-standards:end example.usage -->
 
-Configure Uvicorn parameters such as TLS context or worker count through the `server(...)` context manager arguments.
+Use one HTTP/1.1 server per transport. Bind port 0 and read `bound_port` inside the running context for an ephemeral port.
 
 ### Configuration
 
-Configure `swarmauri_transport_asgi` through the APIs in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_transport_asgi/swarmauri_transport_asgi/__init__.py); its [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_transport_asgi/pyproject.toml) describes installation requirements, not an implicit service configuration. No additional package-global configuration contract is inferred from dependencies.
+Pass ssl_ctx to server() to use an existing server SSLContext. For mTLS set verify_mode to ssl.CERT_REQUIRED and load trusted client roots. The ASGI scope exposes the verified peer certificate dictionary at scope["extensions"]["swarmauri.tls"]["verified_peer"]. Plain HTTP lacks this extension. Reject absent identities on protected routes.
 
 ### Error Handling
 

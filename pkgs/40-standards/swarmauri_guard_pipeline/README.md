@@ -100,9 +100,9 @@ poetry add /path/to/swarmauri_guard_pipeline
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guard_pipeline/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_core.guardrails import (
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_guardrailrecords_default import (
     GuardrailResult,
-    IGuardrail,
     PipelineGuardrailContext,
 )
 from swarmauri_guard_pipeline import PipelineGuard
@@ -138,9 +138,9 @@ Use pipeline_ids to restrict the guard by pipeline_id. Omit the filter to accept
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guard_pipeline/docs/readme/usage.py).
 
 ```python
-from swarmauri_core.guardrails import (
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_guardrailrecords_default import (
     GuardrailResult,
-    IGuardrail,
     PipelineGuardrailContext,
 )
 from swarmauri_guard_pipeline import PipelineGuard

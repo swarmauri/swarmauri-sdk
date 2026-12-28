@@ -19,10 +19,18 @@ ROOT = Path(__file__).resolve().parents[2]
 for relative in (
     "pkgs/10-interfaces/swarmauri_core",
     "pkgs/20-bases/swarmauri_base",
+    "pkgs/30-standard-kernel/swarmauri_cryptorecords_default",
+    "pkgs/30-standard-kernel/swarmauri_keyspec_default",
+    "pkgs/30-standard-kernel/swarmauri_signingrecords_default",
+    "pkgs/30-standard-kernel/swarmauri_transportcapabilities_default",
     "pkgs/40-standards/swarmauri_certs_self_signed",
     "pkgs/40-standards/swarmauri_certs_x509verify",
     "pkgs/40-standards/swarmauri_cipher_suite_tls13",
     "pkgs/40-standards/swarmauri_middleware_httpsig",
+    "pkgs/40-standards/swarmauri_signing_hmac",
+    "pkgs/40-standards/swarmauri_signing_rsa",
+    "pkgs/40-standards/swarmauri_signing_ecdsa",
+    "pkgs/40-standards/swarmauri_signing_ed25519",
     "pkgs/40-standards/swarmauri_signing_jws",
     "pkgs/40-standards/swarmauri_tokens_jwt",
 ):
@@ -36,9 +44,11 @@ from cryptography.x509.oid import ExtensionOID
 from swarmauri_certs_self_signed import SelfSignedCertificate
 from swarmauri_certs_x509verify import X509VerifyService
 from swarmauri_cipher_suite_tls13 import Tls13CipherSuite
-from swarmauri_core.crypto.types import ExportPolicy, JWAAlg, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, JWAAlg, KeyType, KeyUse
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
-from swarmauri_core.key_providers.types import KeySpec
+from swarmauri_core.key_providers import IKeySpec
 from swarmauri_middleware_httpsig import HttpSigMiddleware
 from swarmauri_signing_jws import JwsSignerVerifier
 from swarmauri_tokens_jwt import JWTTokenService
@@ -58,17 +68,17 @@ class DemoKeyProvider(IKeyProvider):
     def supports(self) -> dict[str, list[str]]:
         return {"algs": ["HS256"], "features": ["jwks", "sign", "verify"]}
 
-    async def create_key(self, spec: KeySpec) -> KeyRef:
+    async def create_key(self, spec: IKeySpec) -> ICryptoKeyRef:
         raise NotImplementedError
 
     async def import_key(
-        self, spec: KeySpec, material: bytes, *, public: bytes | None = None
-    ) -> KeyRef:
+        self, spec: IKeySpec, material: bytes, *, public: bytes | None = None
+    ) -> ICryptoKeyRef:
         raise NotImplementedError
 
     async def rotate_key(
         self, kid: str, *, spec_overrides: dict | None = None
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         raise NotImplementedError
 
     async def destroy_key(self, kid: str, version: int | None = None) -> bool:
@@ -76,13 +86,13 @@ class DemoKeyProvider(IKeyProvider):
 
     async def get_key(
         self, kid: str, version: int | None = None, *, include_secret: bool = False
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         if kid != self.kid:
             raise KeyError(kid)
-        return KeyRef(
+        return CryptoKeyRef(
             kid=self.kid,
             version=version or self.version,
-            type=KeyType.OPAQUE,
+            key_type=KeyType.OPAQUE,
             uses=(KeyUse.SIGN, KeyUse.VERIFY),
             export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
             material=self.secret if include_secret else None,
@@ -245,10 +255,10 @@ def issue_loopback_ip_certificate(tmp_dir: Path) -> tuple[Path, Path, bytes, lis
         serialization.PrivateFormat.PKCS8,
         serialization.NoEncryption(),
     )
-    key_ref = KeyRef(
+    key_ref = CryptoKeyRef(
         kid="loopback-ip-tls",
         version=1,
-        type=KeyType.RSA,
+        key_type=KeyType.RSA,
         uses=(KeyUse.SIGN,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=private_pem,

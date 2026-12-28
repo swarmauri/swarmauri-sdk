@@ -6,7 +6,7 @@ from typing import Any, Literal
 from pydantic import Field, PrivateAttr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.toolkits.ToolkitBase import ToolkitBase
-from swarmauri_core.image_gens.types import ImageArtifact
+from swarmauri_core.image_gens import IImageArtifact
 from swarmauri_tool_generateimage import GenerateImageTool
 from swarmauri_tool_signimage import SignImageTool
 
@@ -45,7 +45,7 @@ class ImageToolkit(ToolkitBase):
         }
 
     def _sign_and_publish(
-        self, batch_id: str, artifacts: list[ImageArtifact]
+        self, batch_id: str, artifacts: list[IImageArtifact]
     ) -> dict[str, Any]:
         with self._publication_lock:
             try:

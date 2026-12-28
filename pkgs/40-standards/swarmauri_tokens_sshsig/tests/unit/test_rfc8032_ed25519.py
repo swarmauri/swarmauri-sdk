@@ -6,7 +6,9 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from swarmauri_tokens_sshsig import SshSigTokenService
 from swarmauri_core.key_providers import IKeyProvider
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 class DummyKeyProvider(IKeyProvider):
@@ -39,7 +41,7 @@ class DummyKeyProvider(IKeyProvider):
         version: int | None = None,
         *,
         include_secret: bool = False,
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         priv = (
             self.sk.private_bytes(
                 serialization.Encoding.PEM,
@@ -53,10 +55,10 @@ class DummyKeyProvider(IKeyProvider):
             serialization.Encoding.PEM,
             serialization.PublicFormat.SubjectPublicKeyInfo,
         )
-        return KeyRef(
+        return CryptoKeyRef(
             kid=self.kid,
             version=self.version,
-            type=KeyType.ED25519,
+            key_type=KeyType.ED25519,
             uses=(KeyUse.SIGN,),
             export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
             material=priv,

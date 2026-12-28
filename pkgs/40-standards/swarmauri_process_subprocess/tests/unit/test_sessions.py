@@ -3,7 +3,7 @@ import sys
 import time
 
 import pytest
-from swarmauri_core.processes import ProcessRequest
+from swarmauri_processrecords_default import ProcessRequest
 from swarmauri_process_subprocess import SubprocessBackend
 
 pytestmark = pytest.mark.unit

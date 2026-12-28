@@ -1,3 +1,5 @@
+from pydantic import Field
+from swarmauri_modelcapabilities_default import ModelCapabilities
 from typing import List, Literal
 
 from pydantic import SecretStr
@@ -13,6 +15,8 @@ class GeminiVLM(VLMBase):
     GeminiVLM is a compatibility VLM facade over ``GeminiProModel`` for
     multimodal image-first workflows.
     """
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     api_key: SecretStr
     allowed_models: List[str] = [

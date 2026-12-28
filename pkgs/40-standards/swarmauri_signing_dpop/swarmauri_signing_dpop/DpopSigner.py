@@ -16,7 +16,7 @@ Key points:
   access token.
 - supports 'ES256', 'RS256', 'EdDSA' for practicality; extend as needed.
 
-KeyRef support:
+CryptoKeyRef support:
 - {"kind": "pem", "priv": <PEM bytes|str>} — loads private key; derives JWK.
 - {"kind": "jwk", "priv": <private JWK dict>} — uses provided JWK (must include
   private fields); derives public JWK for header embedding.
@@ -63,12 +63,11 @@ from swarmauri_signing_jws import JwsSignerVerifier
 
 # Align with your base / interfaces
 from swarmauri_base.signing.SigningBase import SigningBase
-from swarmauri_core.signing.ISigning import (
-    Signature,
-    Envelope,
-    Canon,
-)  # types only
-from swarmauri_core.crypto.types import Alg, KeyRef, JWAAlg
+from swarmauri_core.signing import ISignature
+from swarmauri_core.signing.ISigning import Envelope, Canon  # types only
+from swarmauri_core.crypto.types import Alg
+from swarmauri_base.crypto.enums import JWAAlg
+from swarmauri_core.crypto import ICryptoKeyRef
 
 from ._utils import (
     _ath_from_access_token,
@@ -126,12 +125,12 @@ class DpopSigner(SigningBase):
 
     async def sign_bytes(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: t.Optional[str] = None,
         opts: t.Optional[dict[str, t.Any]] = None,
-    ) -> t.Sequence[Signature]:
+    ) -> t.Sequence[ISignature]:
         o = opts or {}
         htm = (o.get("htm") or "").upper()
         htu = o.get("htu") or ""
@@ -180,7 +179,7 @@ class DpopSigner(SigningBase):
     async def verify_bytes(
         self,
         payload: bytes,
-        signatures: t.Sequence[Signature],
+        signatures: t.Sequence[ISignature],
         *,
         require: t.Optional[dict[str, t.Any]] = None,
         opts: t.Optional[dict[str, t.Any]] = None,
@@ -269,18 +268,18 @@ class DpopSigner(SigningBase):
 
     async def sign_digest(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         digest: bytes,
         *,
         alg: t.Optional[Alg] = None,
         opts: t.Optional[t.Mapping[str, t.Any]] = None,
-    ) -> t.Sequence[Signature]:
+    ) -> t.Sequence[ISignature]:
         return await self.sign_bytes(key, digest, alg=alg, opts=opts)
 
     async def verify_digest(
         self,
         digest: bytes,
-        signatures: t.Sequence[Signature],
+        signatures: t.Sequence[ISignature],
         *,
         require: t.Optional[t.Mapping[str, t.Any]] = None,
         opts: t.Optional[t.Mapping[str, t.Any]] = None,
@@ -291,20 +290,20 @@ class DpopSigner(SigningBase):
 
     async def sign_envelope(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         env: Envelope,
         *,
         alg: t.Optional[str] = None,
         canon: t.Optional[Canon] = None,
         opts: t.Optional[dict[str, t.Any]] = None,
-    ) -> t.Sequence[Signature]:
+    ) -> t.Sequence[ISignature]:
         _ = await self.canonicalize_envelope(env, canon=canon, opts=opts)
         return await self.sign_bytes(key, b"", alg=alg, opts=opts)
 
     async def verify_envelope(
         self,
         env: Envelope,
-        signatures: t.Sequence[Signature],
+        signatures: t.Sequence[ISignature],
         *,
         canon: t.Optional[Canon] = None,
         require: t.Optional[dict[str, t.Any]] = None,

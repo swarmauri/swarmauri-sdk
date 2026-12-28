@@ -14,7 +14,8 @@ from pydantic import (
 )
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails import GuardrailBase
-from swarmauri_core.guardrails import GuardrailContext, GuardrailResult
+from swarmauri_core.guardrails import IGuardrailContext, IGuardrailResult
+from swarmauri_guardrailrecords_default import GuardrailResult
 
 
 def _amount(value: object, *, digits: int = 27) -> Decimal:
@@ -90,7 +91,7 @@ class CostGuardrail(GuardrailBase):
         with self._lock:
             return self._remaining(self._window())
 
-    def evaluate(self, context: GuardrailContext) -> GuardrailResult:
+    def evaluate(self, context: IGuardrailContext) -> IGuardrailResult:
         """Check currency and estimated_cost without reserving any funds."""
         if context.metadata.get("currency") != self.currency:
             return GuardrailResult(False, "Missing or mismatched currency")

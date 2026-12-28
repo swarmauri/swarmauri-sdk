@@ -7,8 +7,7 @@ from collections.abc import Mapping
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict
-from swarmauri_core.billing import IMarketplace
-from swarmauri_core.billing.protos import SplitSpecProto
+from swarmauri_core.billing import IMarketplace, ISplitSpec
 
 from .utils import require_idempotency
 
@@ -19,7 +18,7 @@ class MarketplaceMixin(IMarketplace, BaseModel):
     model_config = ConfigDict(arbitrary_types_allowed=True, extra="allow")
 
     def create_split(
-        self, spec: SplitSpecProto, *, idempotency_key: str
+        self, spec: ISplitSpec, *, idempotency_key: str
     ) -> Mapping[str, Any]:
         require_idempotency(idempotency_key)
         return self._create_split(spec, idempotency_key=idempotency_key)
@@ -42,7 +41,7 @@ class MarketplaceMixin(IMarketplace, BaseModel):
 
     @abstractmethod
     def _create_split(
-        self, spec: SplitSpecProto, *, idempotency_key: str
+        self, spec: ISplitSpec, *, idempotency_key: str
     ) -> Mapping[str, Any]:
         """Create a split configuration with the provider."""
 

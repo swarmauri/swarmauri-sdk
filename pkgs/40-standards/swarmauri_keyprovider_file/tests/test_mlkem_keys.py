@@ -1,11 +1,7 @@
 import pytest
-from swarmauri_core.key_providers.types import (
-    KeySpec,
-    KeyClass,
-    KeyAlg,
-    ExportPolicy,
-    KeyUse,
-)
+from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers.enums import KeyClass, KeyAlg
+from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
 from swarmauri_keyprovider_file import FileKeyProvider
 
 

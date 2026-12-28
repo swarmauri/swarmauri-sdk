@@ -1,7 +1,7 @@
 import asyncio
 import pytest
 
-from swarmauri_core.crypto.types import JWAAlg
+from swarmauri_base.crypto.enums import JWAAlg
 from swarmauri_tokens_tlsboundjwt import TlsBoundJWTTokenService
 
 

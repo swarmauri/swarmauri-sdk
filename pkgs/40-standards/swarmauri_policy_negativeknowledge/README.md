@@ -101,7 +101,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from swarmauri_policy_negativeknowledge import NegativeKnowledgePolicy
-from swarmauri_core.guardrails import GuardrailContext
+from swarmauri_guardrailrecords_default import GuardrailContext
 
 policy = NegativeKnowledgePolicy(scope="v1", rejected=frozenset({"bad"}))
 print(
@@ -129,7 +129,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from swarmauri_policy_negativeknowledge import NegativeKnowledgePolicy
-from swarmauri_core.guardrails import GuardrailContext
+from swarmauri_guardrailrecords_default import GuardrailContext
 
 policy = NegativeKnowledgePolicy(scope="v1", rejected=frozenset({"bad"}))
 print(

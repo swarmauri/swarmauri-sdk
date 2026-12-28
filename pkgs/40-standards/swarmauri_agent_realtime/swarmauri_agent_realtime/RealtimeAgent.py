@@ -1,3 +1,7 @@
+from swarmauri_base.tools.ToolExecutorBase import ToolExecutorBase
+from swarmauri_standard.tools.ToolExecutor import ToolExecutor
+from pydantic import Field
+from swarmauri_liveconfig_default import LiveConfig
 from typing import Any, Literal
 
 from swarmauri_base.agents.RealtimeAgentBase import RealtimeAgentBase
@@ -18,6 +22,8 @@ from .RealtimeAgentRunResult import RealtimeAgentRunResult
 
 
 class RealtimeAgent(RealtimeAgentBase):
+    config: LiveConfig = Field(default_factory=LiveConfig)
+    tool_executor: ToolExecutorBase = Field(default_factory=ToolExecutor)
     type: Literal["RealtimeAgent"] = "RealtimeAgent"
 
     def run(self, input_data: Any, **kwargs: Any) -> RealtimeAgentRunResult:

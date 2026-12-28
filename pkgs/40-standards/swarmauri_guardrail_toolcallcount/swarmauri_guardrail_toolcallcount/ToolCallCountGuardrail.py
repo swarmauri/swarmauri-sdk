@@ -3,10 +3,8 @@ from typing import Literal
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails import GuardrailBase
-from swarmauri_core.guardrails import (
-    GuardrailContext,
-    GuardrailResult,
-)
+from swarmauri_core.guardrails import IGuardrailContext, IGuardrailResult
+from swarmauri_guardrailrecords_default import GuardrailResult
 
 
 @ComponentBase.register_type(GuardrailBase, "ToolCallCountGuardrail")
@@ -17,7 +15,7 @@ class ToolCallCountGuardrail(GuardrailBase):
 
     max_calls: int = Field(ge=0, strict=True)
 
-    def evaluate(self, context: GuardrailContext) -> GuardrailResult:
+    def evaluate(self, context: IGuardrailContext) -> IGuardrailResult:
         count = context.metadata.get("tool_call_count")
         if (
             context.operation != "tool.execute"

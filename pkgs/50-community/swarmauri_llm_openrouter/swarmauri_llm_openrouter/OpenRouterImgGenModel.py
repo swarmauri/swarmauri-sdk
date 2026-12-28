@@ -1,5 +1,6 @@
 """Provide OpenRouter image-generation support."""
 
+from swarmauri_modelcapabilities_default import ModelCapabilities
 import asyncio
 import base64
 from typing import Any, Literal
@@ -28,6 +29,8 @@ from ._internal.common import compact
 @ComponentBase.register_type(ImageGenBase, "OpenRouterImgGenModel")
 class OpenRouterImgGenModel(ImageGenBase):
     """Generate images through OpenRouter's dedicated image API."""
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     api_key: SecretStr | None = Field(default=None, exclude=True)
     name: str = "openai/gpt-image-1"

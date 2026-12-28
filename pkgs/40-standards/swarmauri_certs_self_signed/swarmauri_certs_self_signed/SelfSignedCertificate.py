@@ -29,7 +29,7 @@ from swarmauri_core.certs.ICertService import (
     KeyUsageSpec,
     SubjectSpec,
 )
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_core.crypto import ICryptoKeyRef
 
 
 def _pydantic_spec(spec):
@@ -190,7 +190,7 @@ class SelfSignedCertificate(CertServiceBase):
 
     def issue(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         *,
         subject: Optional[SubjectSpec] = None,
         san: Optional[AltNameSpec] = None,
@@ -364,7 +364,7 @@ class SelfSignedCertificate(CertServiceBase):
 
     async def create_self_signed(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         subject: SubjectSpec,
         *,
         serial: Optional[int] = None,

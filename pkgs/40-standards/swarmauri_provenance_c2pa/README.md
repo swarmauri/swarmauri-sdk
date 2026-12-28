@@ -122,7 +122,8 @@ from swarmauri_provenance_c2pa import C2paProvenance
 
 import asyncio
 from base64 import b64decode
-from swarmauri_core.provenance import Artifact, Status
+from swarmauri_provenancerecords_default import Artifact
+from swarmauri_base.provenance.enums import Status
 
 image = Artifact(
     b64decode(

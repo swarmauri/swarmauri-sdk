@@ -48,7 +48,7 @@ Choose `swarmauri_certservice_ms_adcs` when your integration needs microsoft AD 
 - `MsAdcsCertService` class registered under the `swarmauri.cert_services` entry point.
 - HTTP session setup for AD CS-style endpoints with configurable TLS verification.
 - NTLM, Kerberos/SPNEGO, HTTP Basic, and anonymous authentication modes.
-- PKCS#10 CSR creation from PEM private keys in `KeyRef.material`.
+- PKCS#10 CSR creation from PEM private keys in `CryptoKeyRef.material`.
 - Subject support for standard X.509 distinguished-name fields and custom RDNs.
 - SAN support for DNS, IP, URI, email, and UPN entries.
 - Key usage and extended key usage CSR extension support.
@@ -110,7 +110,7 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certservice_ms_adcs import MsAdcsCertService, _AuthCfg
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
@@ -119,7 +119,14 @@ async def main() -> None:
         default_template="WebServer",
         auth=_AuthCfg(mode="none"),
     )
-    key_ref = KeyRef(material=Path("webserver.key.pem").read_bytes())
+    key_ref = CryptoKeyRef(
+        kid="example",
+        version=1,
+        key_type="opaque",
+        uses=("sign",),
+        export_policy="public_only",
+        material=Path("webserver.key.pem").read_bytes(),
+    )
 
     csr = await service.create_csr(
         key=key_ref,
@@ -151,7 +158,7 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certservice_ms_adcs import MsAdcsCertService, _AuthCfg
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
@@ -160,7 +167,14 @@ async def main() -> None:
         default_template="WebServer",
         auth=_AuthCfg(mode="none"),
     )
-    key_ref = KeyRef(material=Path("webserver.key.pem").read_bytes())
+    key_ref = CryptoKeyRef(
+        kid="example",
+        version=1,
+        key_type="opaque",
+        uses=("sign",),
+        export_policy="public_only",
+        material=Path("webserver.key.pem").read_bytes(),
+    )
 
     csr = await service.create_csr(
         key=key_ref,
@@ -184,7 +198,7 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certservice_ms_adcs import MsAdcsCertService, _AuthCfg
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
@@ -192,7 +206,7 @@ async def main() -> None:
         base_url="https://ca.example.com/certsrv",
         auth=_AuthCfg(mode="none"),
     )
-    key_ref = KeyRef(material=Path("dev.key.pem").read_bytes())
+    key_ref = CryptoKeyRef(kid="example", version=1, key_type="opaque", uses=("sign",), export_policy="public_only", material=Path("dev.key.pem").read_bytes())
 
     cert = await service.create_self_signed(
         key=key_ref,
@@ -351,7 +365,7 @@ Certificate service packages:
 
 Foundational packages:
 
-- [swarmauri_core](https://pypi.org/project/swarmauri_core/) defines certificate interfaces and `KeyRef`.
+- [swarmauri_core](https://pypi.org/project/swarmauri_core/) defines certificate interfaces and `ICryptoKeyRef`.
 - [swarmauri_base](https://pypi.org/project/swarmauri_base/) provides `CertServiceBase`.
 - [swarmauri_standard](https://pypi.org/project/swarmauri_standard/) provides standard Swarmauri components for certificate-adjacent workflows.
 - [swarmauri](https://pypi.org/project/swarmauri/) provides namespace imports and plugin discovery.

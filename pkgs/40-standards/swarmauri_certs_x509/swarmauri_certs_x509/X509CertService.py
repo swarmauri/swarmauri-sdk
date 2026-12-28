@@ -36,7 +36,7 @@ from swarmauri_core.certs.ICertService import (
     NameConstraintsSpec,
     SubjectSpec,
 )
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_core.crypto import ICryptoKeyRef
 
 # helpers: names & algorithms
 
@@ -93,7 +93,9 @@ class _SigPlan:
     ec_curve: Optional[Any]
 
 
-def _plan_from_inputs(key_ref: KeyRef, sig_alg: Optional[str]) -> _SigPlan:
+def _plan_from_inputs(
+    key_ref: ICryptoKeyRef, sig_alg: Optional[str]
+) -> _SigPlan:
     tok = (
         sig_alg
         or str(key_ref.tags.get("sig_alg") or key_ref.tags.get("alg") or "")
@@ -256,7 +258,7 @@ def _sign(
     raise ValueError("Unsupported private key type for signing")
 
 
-def _pub_from_keyref(key: KeyRef):
+def _pub_from_keyref(key: ICryptoKeyRef):
     if key.public:
         return serialization.load_pem_public_key(
             key.public
@@ -329,7 +331,7 @@ class X509CertService(CertServiceBase):
 
     async def create_csr(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         subject: SubjectSpec,
         *,
         san: Optional[AltNameSpec] = None,
@@ -363,7 +365,7 @@ class X509CertService(CertServiceBase):
 
     async def create_self_signed(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         subject: SubjectSpec,
         *,
         serial: Optional[int] = None,
@@ -409,7 +411,7 @@ class X509CertService(CertServiceBase):
     async def sign_cert(
         self,
         csr: CsrBytes,
-        ca_key: KeyRef,
+        ca_key: ICryptoKeyRef,
         *,
         issuer: Optional[SubjectSpec] = None,
         ca_cert: Optional[CertBytes] = None,

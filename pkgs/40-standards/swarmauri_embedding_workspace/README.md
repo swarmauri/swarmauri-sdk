@@ -100,7 +100,7 @@ poetry add /path/to/swarmauri_embedding_workspace
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_embedding_workspace/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_base.vectors.VectorBase import VectorBase
+from swarmauri_vector_default import Vector
 from swarmauri_embedding_workspace.WorkspaceEmbedding import (
     WorkspaceChunk,
     WorkspaceEmbedding,
@@ -108,7 +108,7 @@ from swarmauri_embedding_workspace.WorkspaceEmbedding import (
 
 
 def encode(text):
-    return VectorBase(value=[float(len(text)), 1.0])
+    return Vector(value=[float(len(text)), 1.0])
 
 
 embedding = WorkspaceEmbedding(
@@ -133,7 +133,7 @@ The example demonstrates the documented `swarmauri_embedding_workspace` source b
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_embedding_workspace/docs/readme/usage.py).
 
 ```python
-from swarmauri_base.vectors.VectorBase import VectorBase
+from swarmauri_vector_default import Vector
 from swarmauri_embedding_workspace.WorkspaceEmbedding import (
     WorkspaceChunk,
     WorkspaceEmbedding,
@@ -141,7 +141,7 @@ from swarmauri_embedding_workspace.WorkspaceEmbedding import (
 
 
 def encode(text):
-    return VectorBase(value=[float(len(text)), 1.0])
+    return Vector(value=[float(len(text)), 1.0])
 
 
 embedding = WorkspaceEmbedding(

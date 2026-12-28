@@ -3,7 +3,7 @@ from unittest.mock import AsyncMock, Mock
 import pytest
 from swarmauri_base.middlewares.http import HTTPException
 from swarmauri_base.middlewares.http import JSONResponse, Request
-from swarmauri_core.crypto.types import JWAAlg
+from swarmauri_base.crypto.enums import JWAAlg
 from swarmauri_middleware_jwt import BearerTokenExtractor, JWTMiddleware
 from swarmauri_signing_jws import JwsSignerVerifier
 

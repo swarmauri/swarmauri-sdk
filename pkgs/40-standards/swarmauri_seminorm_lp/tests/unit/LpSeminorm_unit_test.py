@@ -22,6 +22,9 @@ class MockVector(IVector):
     def dimension(self) -> int:
         return len(self._data)
 
+    def __len__(self) -> int:
+        return len(self._data)
+
 
 class MockMatrix(IMatrix):
     def __init__(self, data):

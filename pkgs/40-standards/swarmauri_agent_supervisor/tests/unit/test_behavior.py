@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from swarmauri_agent_supervisor import AgentWorkerDriver
 from swarmauri_base.agents.AgentBase import AgentBase
-from swarmauri_core.executions import ExecutionSnapshot
+from swarmauri_executionrecords_default import ExecutionSnapshot
 
 
 class Worker(AgentBase):

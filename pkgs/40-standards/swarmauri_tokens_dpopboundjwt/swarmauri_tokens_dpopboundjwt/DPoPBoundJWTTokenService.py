@@ -10,7 +10,7 @@ import jwt
 from jwt import algorithms
 
 from .JWTTokenService import JWTTokenService
-from swarmauri_core.crypto.types import JWAAlg
+from swarmauri_base.crypto.enums import JWAAlg
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
 
 

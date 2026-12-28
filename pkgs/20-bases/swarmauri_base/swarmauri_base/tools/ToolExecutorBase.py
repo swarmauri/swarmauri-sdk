@@ -1,19 +1,21 @@
 """Policy-aware sync and async tool execution."""
 
+from typing import Literal
 import asyncio
 import inspect
 import threading
 from collections.abc import Mapping
 from concurrent.futures import Future, ThreadPoolExecutor, TimeoutError
 from contextvars import copy_context
-from dataclasses import replace
 from typing import Any
 
 from pydantic import ConfigDict, Field, PrivateAttr
-from swarmauri_core.guardrails import ToolGuardrailContext
+from swarmauri_base.guardrails.ToolGuardrailContextBase import (
+    ToolGuardrailContextBase,
+)
 from swarmauri_core.tools.IToolExecutor import IToolExecutor
 
-from swarmauri_base.ComponentBase import ComponentBase
+from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 from swarmauri_base.guardrails import GuardrailDenied
 from swarmauri_base.guardrails.enforcement import (
     RUNNER_APPROVAL,
@@ -32,7 +34,12 @@ from .ToolExecutionRequest import ToolExecutionRequest
 from .ToolExecutionResult import ToolExecutionResult
 
 
+@ComponentBase.register_model()
 class ToolExecutorBase(IToolExecutor, ComponentBase):
+    resource: str = Field(
+        default=ResourceTypes.TOOL_EXECUTOR.value, frozen=True
+    )
+    type: Literal["ToolExecutorBase"] = "ToolExecutorBase"
     policy: ToolExecutionPolicy = Field(default_factory=ToolExecutionPolicy)
     model_config = ConfigDict(arbitrary_types_allowed=True, extra="allow")
     _running: dict[str, Future[Any] | asyncio.Task[Any]] = PrivateAttr(
@@ -136,6 +143,21 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
             error=str(error),
         )
 
+    def _needs_input_context(self, *, asynchronous: bool) -> bool:
+        """Skip only the default no-op hooks, never custom enforcement."""
+        policy = self.policy
+        return (
+            policy.guard is not None
+            or bool(policy.guardrails)
+            or type(policy).enforce_guardrails
+            is not ToolExecutionPolicy.enforce_guardrails
+            or (
+                asynchronous
+                and type(policy).aenforce_guardrails
+                is not ToolExecutionPolicy.aenforce_guardrails
+            )
+        )
+
     def _guard_context(self, request, context):
         metadata = dict(context or {})
         metadata["human_approved"] = metadata.pop(
@@ -144,7 +166,9 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
             self.policy.require_approval
             and self.policy.approval_callback is not None
         )
-        return ToolGuardrailContext(
+        return self.policy.guardrail_factory(
+            ToolGuardrailContextBase, "swarmauri.tool_guardrail_contexts"
+        )(
             "tool.execute",
             input=request.arguments,
             tool_name=request.tool_name,
@@ -185,9 +209,10 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
 
         def invoke() -> Any:
             with tool_scope():
-                self.policy.enforce_guardrails(
-                    self._guard_context(request, context)
-                )
+                if self._needs_input_context(asynchronous=False):
+                    self.policy.enforce_guardrails(
+                        self._guard_context(request, context)
+                    )
                 result = self._target(tool)(**request.arguments)
                 return (
                     asyncio.run(result)
@@ -212,8 +237,8 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
             if self.policy.output_guardrails:
                 enforce_all(
                     self.policy.output_guardrails,
-                    replace(
-                        self._guard_context(request, context), output=value
+                    self._guard_context(request, context).revised(
+                        output=value
                     ),
                 )
             return ToolExecutionResult(
@@ -269,9 +294,10 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
 
         async def invoke() -> Any:
             with tool_scope() as cleanup:
-                await self.policy.aenforce_guardrails(
-                    self._guard_context(request, context)
-                )
+                if self._needs_input_context(asynchronous=True):
+                    await self.policy.aenforce_guardrails(
+                        self._guard_context(request, context)
+                    )
                 target = self._target(tool)
                 if inspect.iscoroutinefunction(target):
                     return await target(**request.arguments)
@@ -309,8 +335,8 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
             if self.policy.output_guardrails:
                 enforce_all(
                     self.policy.output_guardrails,
-                    replace(
-                        self._guard_context(request, context), output=value
+                    self._guard_context(request, context).revised(
+                        output=value
                     ),
                 )
             return ToolExecutionResult(

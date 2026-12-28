@@ -14,16 +14,12 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 import pkcs11
 from pkcs11 import Attribute, KeyType as PKKeyType, Mechanism
 
-from swarmauri_core.crypto.types import (
-    AEADCiphertext,
-    Alg,
-    KeyRef,
-    MultiRecipientEnvelope,
-    RecipientInfo,
-    WrappedKey,
-    UnsupportedAlgorithm,
-)
-from swarmauri_core.crypto.types import KeyType
+from swarmauri_core.crypto import IAEADCiphertext, ICryptoKeyRef, IWrappedKey
+from swarmauri_cryptorecords_default import AEADCiphertext, WrappedKey
+from swarmauri_core.crypto.types import Alg
+from swarmauri_base.crypto.errors import UnsupportedAlgorithm
+from swarmauri_mrerecords_default import MultiRecipientEnvelope, RecipientInfo
+from swarmauri_base.crypto.enums import KeyType
 from swarmauri_base.crypto.CryptoBase import CryptoBase
 from swarmauri_base.ComponentBase import ComponentBase
 
@@ -34,8 +30,8 @@ class _Resolved:
     material: bytes | Any
 
 
-def _resolve_keyref_for_aead(key: KeyRef) -> _Resolved:
-    if key.type == KeyType.SYMMETRIC and key.material:
+def _resolve_keyref_for_aead(key: ICryptoKeyRef) -> _Resolved:
+    if key.key_type == KeyType.SYMMETRIC and key.material:
         kb = key.material
         if len(kb) not in (16, 24, 32):
             raise ValueError("AES key must be 128/192/256 bits")
@@ -44,19 +40,19 @@ def _resolve_keyref_for_aead(key: KeyRef) -> _Resolved:
 
 
 def _resolve_keyref_for_sealed_box(
-    key: KeyRef, private: bool = False
+    key: ICryptoKeyRef, private: bool = False
 ) -> _Resolved:
     if not private:
-        if key.type == KeyType.X25519 and key.public:
+        if key.key_type == KeyType.X25519 and key.public:
             return _Resolved(kind="x25519_pub", material=key.public)
     else:
-        if key.type == KeyType.X25519 and key.material:
+        if key.key_type == KeyType.X25519 and key.material:
             return _Resolved(kind="x25519_priv", material=key.material)
     raise ValueError("Unsupported KeyRef for sealed-box")
 
 
 def _resolve_keyref_for_hsm_kek(
-    kek: KeyRef,
+    kek: ICryptoKeyRef,
 ) -> Tuple[pkcs11.Session, pkcs11.SecretKey]:
     tags = kek.tags or {}
     module_path = tags.get("module") or os.environ.get("PKCS11_MODULE")
@@ -108,13 +104,13 @@ class NaClPkcs11Crypto(CryptoBase):
     # ────────────────────────── AEAD ──────────────────────────
     async def encrypt(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         pt: bytes,
         *,
         alg: Optional[Alg] = None,
         aad: Optional[bytes] = None,
         nonce: Optional[bytes] = None,
-    ) -> AEADCiphertext:
+    ) -> IAEADCiphertext:
         alg = alg or _AEAD_ALG
         if alg != _AEAD_ALG:
             raise UnsupportedAlgorithm(f"Unsupported AEAD algorithm: {alg}")
@@ -135,8 +131,8 @@ class NaClPkcs11Crypto(CryptoBase):
 
     async def decrypt(
         self,
-        key: KeyRef,
-        ct: AEADCiphertext,
+        key: ICryptoKeyRef,
+        ct: IAEADCiphertext,
         *,
         aad: Optional[bytes] = None,
     ) -> bytes:
@@ -151,12 +147,12 @@ class NaClPkcs11Crypto(CryptoBase):
     # ────────────────────────── Wrap / Unwrap ──────────────────────────
     async def wrap(
         self,
-        kek: KeyRef,
+        kek: ICryptoKeyRef,
         *,
         dek: Optional[bytes] = None,
         wrap_alg: Optional[Alg] = None,
         nonce: Optional[bytes] = None,
-    ) -> WrappedKey:
+    ) -> IWrappedKey:
         alg = wrap_alg or _WRAP_ALG
         if alg != _WRAP_ALG:
             raise UnsupportedAlgorithm(f"Unsupported wrap algorithm: {alg}")
@@ -173,7 +169,7 @@ class NaClPkcs11Crypto(CryptoBase):
             wrapped=wrapped,
         )
 
-    async def unwrap(self, kek: KeyRef, wrapped: WrappedKey) -> bytes:
+    async def unwrap(self, kek: ICryptoKeyRef, wrapped: IWrappedKey) -> bytes:
         if wrapped.wrap_alg != _WRAP_ALG:
             raise UnsupportedAlgorithm(
                 f"Unsupported wrapped key algorithm: {wrapped.wrap_alg}"
@@ -192,7 +188,7 @@ class NaClPkcs11Crypto(CryptoBase):
     # ────────────────── Multi-recipient (Sealed Box) ──────────────────
     async def encrypt_for_many(
         self,
-        recipients: Iterable[KeyRef],
+        recipients: Iterable[ICryptoKeyRef],
         pt: bytes,
         *,
         enc_alg: Optional[Alg] = None,
@@ -255,7 +251,7 @@ class NaClPkcs11Crypto(CryptoBase):
     # ───────────────────────────── seal / unseal ─────────────────────────────
     async def seal(
         self,
-        recipient: KeyRef,
+        recipient: ICryptoKeyRef,
         pt: bytes,
         *,
         alg: Optional[Alg] = None,
@@ -268,7 +264,7 @@ class NaClPkcs11Crypto(CryptoBase):
 
     async def unseal(
         self,
-        recipient_priv: KeyRef,
+        recipient_priv: ICryptoKeyRef,
         sealed: bytes,
         *,
         alg: Optional[Alg] = None,

@@ -6,8 +6,8 @@ from contextlib import AbstractAsyncContextManager
 from typing import Any, Literal
 
 from pydantic import ConfigDict, Field, PrivateAttr
-from swarmauri_core.transports.capabilities import TransportCapabilities
-from swarmauri_core.transports.enums import Cast, Feature
+from swarmauri_core.transports.capabilities import ITransportCapabilities
+from swarmauri_base.transports.enums import Cast, Feature
 from swarmauri_core.transports.ITransport import ITransport
 
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
@@ -18,7 +18,7 @@ class CapabilityError(RuntimeError):
 
 
 def _require_caps(
-    caps: TransportCapabilities,
+    caps: ITransportCapabilities,
     casts: set[Cast] | None = None,
     features: set[Feature] | None = None,
 ) -> None:
@@ -52,7 +52,7 @@ class TransportBase(ITransport, ComponentBase):
     # ------------------------------------------------------------------
     # Core capability advertisement
     # ------------------------------------------------------------------
-    def supports(self) -> TransportCapabilities:
+    def supports(self) -> ITransportCapabilities:
         """Advertise the capabilities of the concrete transport."""
 
         raise NotImplementedError

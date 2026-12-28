@@ -2,25 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 
-from .enums import (
-    AddressScheme,
-    Cast,
-    Feature,
-    IOModel,
-    Protocol,
-    SecurityMode,
+from .ITransportCapabilities import (
+    ITransportCapabilities as ITransportCapabilities,
 )
-
-
-@dataclass(frozen=True, slots=True)
-class TransportCapabilities:
-    """Advertised properties for a transport implementation."""
-
-    protocols: frozenset[Protocol]
-    io: IOModel
-    casts: frozenset[Cast]
-    features: frozenset[Feature]
-    security: SecurityMode
-    schemes: frozenset[AddressScheme]

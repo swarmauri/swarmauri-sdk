@@ -1,7 +1,7 @@
+from swarmauri_core.measurements.types import IConfusionMatrix
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.measurements.MeasurementBase import MeasurementBase
-from swarmauri_base.measurements.classification import ConfusionMatrix
 from swarmauri_base.measurements.contracts import (
     ConfusionMatrixMeasurementBase,
 )
@@ -15,7 +15,7 @@ class F1Measurement(ConfusionMatrixMeasurementBase):
     type: Literal["F1Measurement"] = "F1Measurement"
     unit: str = "fraction"
 
-    def evaluate(self, matrix: ConfusionMatrix) -> float | None:
+    def evaluate(self, matrix: IConfusionMatrix) -> float | None:
         tp = matrix.true_positive
         total = 2 * tp + matrix.false_negative + matrix.false_positive
         self.value = 2 * tp / total if total else None

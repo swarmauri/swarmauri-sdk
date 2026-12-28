@@ -1,6 +1,7 @@
 import asyncio
 import pytest
-from swarmauri_core.crypto.types import KeyRef, KeyType, KeyUse, ExportPolicy
+from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 
 from swarmauri_mre_crypto_shamir import ShamirMreCrypto
 
@@ -9,21 +10,21 @@ from swarmauri_mre_crypto_shamir import ShamirMreCrypto
 def test_encrypt_perf(benchmark):
     crypto = ShamirMreCrypto()
     recips = [
-        KeyRef(
+        CryptoKeyRef(
             "r1",
             1,
             KeyType.SYMMETRIC,
             (KeyUse.ENCRYPT,),
             ExportPolicy.PUBLIC_ONLY,
         ),
-        KeyRef(
+        CryptoKeyRef(
             "r2",
             1,
             KeyType.SYMMETRIC,
             (KeyUse.ENCRYPT,),
             ExportPolicy.PUBLIC_ONLY,
         ),
-        KeyRef(
+        CryptoKeyRef(
             "r3",
             1,
             KeyType.SYMMETRIC,

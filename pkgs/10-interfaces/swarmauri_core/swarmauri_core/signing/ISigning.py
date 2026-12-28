@@ -19,7 +19,7 @@ Conventions
   "OpenPGP").
 - Canonicalization MUST be deterministic. Implementations should document which
   canonical form(s) they support (e.g., JSON‑canonical, CBOR‑canonical).
-- Key material is referenced via KeyRef (HSM handle, KMS id, in‑memory key,
+- ICryptoKeyRef points to key material (HSM handle, KMS id, in‑memory key,
   etc.).
 
 Typical flows
@@ -53,15 +53,13 @@ from abc import ABC, abstractmethod
 from collections.abc import AsyncIterable, Iterable
 from typing import Mapping, Sequence, Union
 
-from ..crypto.types import (
-    AEADCiphertext,  # single‑recipient envelope
-    Alg,
-    KeyRef,
-)
+from swarmauri_core.crypto.IAEADCiphertext import IAEADCiphertext
+from swarmauri_core.crypto.ICryptoKeyRef import ICryptoKeyRef
+from ..crypto.types import Alg
 from ..mre_crypto.types import (
-    MultiRecipientEnvelope,
+    IMultiRecipientEnvelope,
 )  # multi‑recipient envelope
-from .types import Signature
+from .types import ISignature
 
 # --------- Canonicalization tokens (stringly‑typed to avoid a hard dep)
 # ---------
@@ -69,7 +67,9 @@ from .types import Signature
 # canonicalization)
 Canon = str
 
-Envelope = Union[AEADCiphertext, MultiRecipientEnvelope, Mapping[str, object]]
+Envelope = Union[
+    IAEADCiphertext, IMultiRecipientEnvelope, Mapping[str, object]
+]
 StreamLike = Union[Iterable[bytes], AsyncIterable[bytes]]
 
 ByteStream = Union[bytes, bytearray, Iterable[bytes], AsyncIterable[bytes]]
@@ -101,7 +101,7 @@ class ISigning(ABC):
                 • "multi"          → optimized for multi‑signature sets
                 • "detached_only"  → only detached signatures (default)
                 • "attest"         → can include attestation chains in
-                Signature["chain"]
+                ISignature["chain"]
         """
         ...
 
@@ -111,17 +111,17 @@ class ISigning(ABC):
     @abstractmethod
     async def sign_bytes(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: Alg | None = None,
         opts: Mapping[str, object] | None = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         """
         Produce one or more detached signatures over raw bytes.
 
         Returns:
-          Sequence[Signature] (typically length 1). Multiple signatures MAY be
+          Sequence[ISignature] (typically length 1). Multiple signatures MAY be
           returned if the provider is configured to co‑sign (e.g., hardware +
           software).
         """
@@ -130,12 +130,12 @@ class ISigning(ABC):
     @abstractmethod
     async def sign_digest(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         digest: bytes,
         *,
         alg: Alg | None = None,
         opts: Mapping[str, object] | None = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         """Produce detached signatures over a pre-computed message digest."""
         ...
 
@@ -143,7 +143,7 @@ class ISigning(ABC):
     async def verify_bytes(
         self,
         payload: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Mapping[str, object] | None = None,
         opts: Mapping[str, object] | None = None,
@@ -152,7 +152,7 @@ class ISigning(ABC):
         Verify detached signatures over raw bytes.
 
         Parameters:
-          signatures : sequence of Signature mappings.
+          signatures : sequence of ISignature mappings.
           require    : optional policy hints, e.g. {"min_signers": 1, "algs":
           ["Ed25519"]}
 
@@ -167,12 +167,12 @@ class ISigning(ABC):
     @abstractmethod
     async def sign_stream(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: ByteStream,
         *,
         alg: Alg | None = None,
         opts: Mapping[str, object] | None = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         """
         Produce detached signatures over streaming byte payloads.
 
@@ -184,7 +184,7 @@ class ISigning(ABC):
     async def verify_stream(
         self,
         payload: ByteStream,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Mapping[str, object] | None = None,
         opts: Mapping[str, object] | None = None,
@@ -215,13 +215,13 @@ class ISigning(ABC):
     @abstractmethod
     async def sign_envelope(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         env: Envelope,
         *,
         alg: Alg | None = None,
         canon: Canon | None = None,
         opts: Mapping[str, object] | None = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         """
         Produce one or more detached signatures over a canonicalized envelope.
         """
@@ -231,7 +231,7 @@ class ISigning(ABC):
     async def verify_envelope(
         self,
         env: Envelope,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         canon: Canon | None = None,
         require: Mapping[str, object] | None = None,
@@ -253,7 +253,7 @@ class ISigning(ABC):
     async def verify_digest(
         self,
         digest: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Mapping[str, object] | None = None,
         opts: Mapping[str, object] | None = None,

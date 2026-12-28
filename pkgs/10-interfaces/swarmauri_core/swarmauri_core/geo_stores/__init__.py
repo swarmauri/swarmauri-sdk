@@ -1,3 +1,3 @@
-from .IGeoStore import GeoBounds, GeoHit, GeoPoint, GeoRecord, IGeoStore
+from .IGeoStore import IGeoBounds, IGeoHit, IGeoPoint, IGeoRecord, IGeoStore
 
-__all__ = ["GeoBounds", "GeoHit", "GeoPoint", "GeoRecord", "IGeoStore"]
+__all__ = ["IGeoBounds", "IGeoHit", "IGeoPoint", "IGeoRecord", "IGeoStore"]

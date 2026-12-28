@@ -16,7 +16,7 @@ from swarmauri_core.certs.ICertService import (
     CertBytes,
     CsrBytes,
 )
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_core.crypto import ICryptoKeyRef
 
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
@@ -193,10 +193,10 @@ def _make_kms_private_key(
     raise NotImplementedError
 
 
-def _key_version_from_keyref(ref: KeyRef) -> str:
+def _key_version_from_keyref(ref: ICryptoKeyRef) -> str:
     """Extract the KMS key version from a key reference.
 
-    ref (KeyRef): Key reference containing tagging metadata.
+    ref (CryptoKeyRef): Key reference containing tagging metadata.
 
     RETURNS (str): The fully-qualified key version name.
     """
@@ -258,7 +258,7 @@ class GcpKmsCertService(CertServiceBase):
 
     async def create_csr(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         subject: SubjectSpec,
         *,
         san: Optional[AltNameSpec] = None,
@@ -270,7 +270,7 @@ class GcpKmsCertService(CertServiceBase):
     ) -> CsrBytes:
         """Create a certificate signing request.
 
-        key (KeyRef): Reference to the private key in KMS.
+        key (CryptoKeyRef): Reference to the private key in KMS.
         subject (SubjectSpec): Subject specification for the CSR.
         san (Optional[AltNameSpec]): Subject alternative names.
         extensions (Optional[CertExtensionSpec]): Additional certificate
@@ -303,7 +303,7 @@ class GcpKmsCertService(CertServiceBase):
 
     async def create_self_signed(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         subject: SubjectSpec,
         *,
         serial: Optional[int] = None,
@@ -316,7 +316,7 @@ class GcpKmsCertService(CertServiceBase):
     ) -> CertBytes:
         """Create a self-signed certificate.
 
-        key (KeyRef): Reference to the private key in KMS.
+        key (CryptoKeyRef): Reference to the private key in KMS.
         subject (SubjectSpec): Subject specification for the certificate.
         serial (Optional[int]): Serial number of the certificate.
         not_before (Optional[int]): Validity start time as a Unix timestamp.
@@ -362,7 +362,7 @@ class GcpKmsCertService(CertServiceBase):
     async def sign_cert(
         self,
         csr: CsrBytes,
-        ca_key: KeyRef,
+        ca_key: ICryptoKeyRef,
         *,
         issuer: Optional[SubjectSpec] = None,
         ca_cert: Optional[CertBytes] = None,
@@ -377,7 +377,7 @@ class GcpKmsCertService(CertServiceBase):
         """Sign a certificate from a CSR.
 
         csr (CsrBytes): CSR to sign.
-        ca_key (KeyRef): Reference to the CA key in KMS.
+        ca_key (CryptoKeyRef): Reference to the CA key in KMS.
         issuer (Optional[SubjectSpec]): Issuer subject specification.
         ca_cert (Optional[CertBytes]): CA certificate used for extension
         defaults.

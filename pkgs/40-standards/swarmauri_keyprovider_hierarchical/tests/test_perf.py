@@ -3,13 +3,9 @@ import pytest
 
 from swarmauri_keyprovider_hierarchical import HierarchicalKeyProvider
 from swarmauri_keyprovider_local import LocalKeyProvider
-from swarmauri_core.key_providers.types import (
-    KeySpec,
-    KeyAlg,
-    KeyClass,
-    ExportPolicy,
-    KeyUse,
-)
+from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
 
 
 @pytest.mark.test

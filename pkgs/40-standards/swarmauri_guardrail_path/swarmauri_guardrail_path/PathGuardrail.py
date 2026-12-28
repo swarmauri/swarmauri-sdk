@@ -5,10 +5,8 @@ from typing import Literal
 from pydantic import Field, field_validator
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails import GuardrailBase
-from swarmauri_core.guardrails import (
-    GuardrailContext,
-    GuardrailResult,
-)
+from swarmauri_core.guardrails import IGuardrailContext, IGuardrailResult
+from swarmauri_guardrailrecords_default import GuardrailResult
 
 
 @ComponentBase.register_type(GuardrailBase, "PathGuardrail")
@@ -27,7 +25,7 @@ class PathGuardrail(GuardrailBase):
             raise ValueError("Roots must be absolute")
         return tuple(p.resolve(strict=True) for p in roots)
 
-    def evaluate(self, context: GuardrailContext) -> GuardrailResult:
+    def evaluate(self, context: IGuardrailContext) -> IGuardrailResult:
         data = context.input
         raw = data.get(self.argument) if isinstance(data, Mapping) else data
         if not isinstance(raw, (str, Path)) or not str(raw).strip():

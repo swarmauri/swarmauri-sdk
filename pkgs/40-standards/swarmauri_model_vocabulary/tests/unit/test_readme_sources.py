@@ -30,7 +30,7 @@ def test_examples(script, expected, capsys):
 
 @pytest.mark.unit
 def test_contract():
-    from swarmauri_core.models.IEmbeddingModel import EmbeddingRequest
+    from swarmauri_modelrecords_default import EmbeddingRequest
 
     model = VocabularyModel(vocabulary=("a", "b"))
     assert model.embed(EmbeddingRequest(("a", "b"))).vectors == (

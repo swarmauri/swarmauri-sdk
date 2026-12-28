@@ -48,7 +48,7 @@ Use `swarmauri_core` when you are designing or implementing a Swarmauri-compatib
 The credential_use module defines opaque references and request outcomes for credential_providers, credential_brokers, authenticators and vaults. Never put secret material into request fields.
 
 - IGuard separates advisory evaluation from admission. Agent, tool, model and provider contexts carry typed operation details.
-- IGuardrail evaluates a GuardrailContext and reports a GuardrailResult.
+- IGuardrail evaluates an IGuardrailContext and reports an IGuardrailResult. Construct these records with `swarmauri_guardrailrecords_default`.
 - IPromptSampler defines single and batch selection from stored or per-call candidates.
 The package is intentionally implementation-light. It defines contracts, protocol shapes, enums, and shared types so implementation packages can interoperate without depending on each other directly.
 
@@ -406,10 +406,11 @@ See the [composition guide](../../../docs/examples/composable-execution/README.m
 
 **Run checkpoints and tool steps**
 
-`swarmauri_core.run_stores` defines `IRunStore`, `RunCheckpoint`, and
+`swarmauri_core.run_stores` defines `IRunStore`, `IRunCheckpoint`, and
 `RunConflictError`. Checkpoints have an opaque text payload and a revision
 guarded by an atomic save. `swarmauri_core.tool_llms.IToolStepModel` is the
 opt-in contract for proposing tool calls and formatting their results.
+Construct calls, steps and results with `swarmauri_toolstep_default`.
 
 ---
 

@@ -46,7 +46,7 @@ Choose `swarmauri_certservice_scep` when your integration needs sCEP-oriented Sw
 ### Features
 
 - `ScepCertService` class registered under the `swarmauri.cert_services` entry point.
-- PKCS#10 CSR creation from PEM private keys in `KeyRef.material`.
+- PKCS#10 CSR creation from PEM private keys in `CryptoKeyRef.material`.
 - DNS subject alternative name support.
 - Challenge password support through the constructor or per-call argument.
 - SCEP `PKIOperation` HTTP submission through `httpx`.
@@ -107,7 +107,7 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certservice_scep import ScepCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
@@ -115,7 +115,14 @@ async def main() -> None:
         "https://scep.example.test",
         challenge_password="enroll-secret",
     )
-    key_ref = KeyRef(material=Path("device.key.pem").read_bytes())
+    key_ref = CryptoKeyRef(
+        kid="example",
+        version=1,
+        key_type="opaque",
+        uses=("sign",),
+        export_policy="public_only",
+        material=Path("device.key.pem").read_bytes(),
+    )
 
     csr = await service.create_csr(
         key=key_ref,
@@ -147,7 +154,7 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certservice_scep import ScepCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
@@ -155,7 +162,14 @@ async def main() -> None:
         "https://scep.example.test",
         challenge_password="enroll-secret",
     )
-    key_ref = KeyRef(material=Path("device.key.pem").read_bytes())
+    key_ref = CryptoKeyRef(
+        kid="example",
+        version=1,
+        key_type="opaque",
+        uses=("sign",),
+        export_policy="public_only",
+        material=Path("device.key.pem").read_bytes(),
+    )
 
     csr = await service.create_csr(
         key=key_ref,
@@ -179,14 +193,14 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certservice_scep import ScepCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
     service = ScepCertService("https://scep.example.test")
     response_bytes = await service.sign_cert(
         Path("device.csr").read_bytes(),
-        ca_key=KeyRef(kid="scep-ca"),
+        ca_key=CryptoKeyRef(version=1, key_type="opaque", uses=("sign",), export_policy="none", kid="scep-ca"),
     )
     Path("device-response.bin").write_bytes(response_bytes)
 
@@ -358,7 +372,7 @@ Certificate service packages:
 
 Foundational packages:
 
-- [swarmauri_core](https://pypi.org/project/swarmauri_core/) defines certificate interfaces and `KeyRef`.
+- [swarmauri_core](https://pypi.org/project/swarmauri_core/) defines certificate interfaces and `ICryptoKeyRef`.
 - [swarmauri_base](https://pypi.org/project/swarmauri_base/) provides `CertServiceBase`.
 - [swarmauri](https://pypi.org/project/swarmauri/) provides namespace imports and plugin discovery.
 

@@ -2,7 +2,6 @@
 
 import asyncio
 from collections.abc import Callable
-from dataclasses import replace
 from datetime import datetime, timezone
 from io import BytesIO
 from typing import Any, Literal, Mapping
@@ -14,18 +13,18 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from pydantic import Field, InstanceOf
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.provenance import ProvenanceBase
-from swarmauri_core.crypto.types import KeyRef, KeyType, KeyUse
-from swarmauri_core.provenance import (
+from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_base.crypto.enums import KeyType, KeyUse
+from swarmauri_provenancerecords_default import (
     Artifact,
-    IEmbeddedProvenance,
-    IProvenanceHistory,
     ProvenanceCapabilities,
     ProvenanceManifest,
     SignedArtifact,
-    Status,
     VerificationPolicy,
     VerificationResult,
 )
+from swarmauri_core.provenance import IEmbeddedProvenance, IProvenanceHistory
+from swarmauri_base.provenance.enums import Status
 from swarmauri_core.signing import ISigning
 
 from .trust import C2paVerificationPolicy
@@ -137,7 +136,7 @@ class C2paProvenance(ProvenanceBase, IEmbeddedProvenance, IProvenanceHistory):
         key: KeyRef,
         parent: Artifact | None,
     ) -> Artifact:
-        if key.type != KeyType.EC or not self.certificate_chain:
+        if key.key_type != KeyType.EC or not self.certificate_chain:
             raise ValueError("ES256 requires an EC key and certificate chain")
         if self.signer is None:
             material = self.signing_material(manifest, key)
@@ -245,7 +244,7 @@ class C2paProvenance(ProvenanceBase, IEmbeddedProvenance, IProvenanceHistory):
             builder.sign(
                 signer, artifact.media_type, BytesIO(artifact.content), dest
             )
-        return replace(artifact, content=dest.getvalue())
+        return artifact.revised(content=dest.getvalue())
 
     def _read(
         self, artifact: Artifact, anchors: str, tsa: str = ""

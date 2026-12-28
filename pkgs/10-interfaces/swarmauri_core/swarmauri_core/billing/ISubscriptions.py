@@ -5,7 +5,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Any, Mapping
 
-from .protos import SubscriptionSpecProto
+from .ISubscriptionSpec import ISubscriptionSpec
 
 
 class ISubscriptions(ABC):
@@ -13,7 +13,7 @@ class ISubscriptions(ABC):
 
     @abstractmethod
     def create_subscription(
-        self, spec: SubscriptionSpecProto, *, idempotency_key: str
+        self, spec: ISubscriptionSpec, *, idempotency_key: str
     ) -> Mapping[str, Any]:
         """Create a subscription."""
 

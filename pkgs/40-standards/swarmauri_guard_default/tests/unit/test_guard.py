@@ -1,9 +1,11 @@
+from pydantic import Field
+from swarmauri_modelcapabilities_default import ModelCapabilities
 import pytest
 from swarmauri_base.guardrails import GuardrailDenied
-from swarmauri_core.guardrails import (
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_guardrailrecords_default import (
     GuardrailContext,
     GuardrailResult,
-    IGuardrail,
 )
 from swarmauri_guard_default import Guard
 
@@ -31,19 +33,23 @@ async def test_decisions():
 def test_override_claims_once_and_keeps_model_identity():
     from swarmauri_base.guardrails import GuardrailBase
     from swarmauri_base.models.ModelBase import ModelBase
-    from swarmauri_core.guardrails import ModelGuardrailContext
+    from swarmauri_core.guardrails import IModelGuardrailContext
 
     claims = []
 
     class Counting(GuardrailBase):
         def evaluate(self, context):
-            assert isinstance(context, ModelGuardrailContext)
+            assert isinstance(context, IModelGuardrailContext)
             return GuardrailResult(True)
 
         def claim(self, context):
             claims.append(context.model_name)
 
     class Parent(ModelBase):
+        capabilities: ModelCapabilities = Field(
+            default_factory=ModelCapabilities
+        )
+
         def predict(self, text):
             return text
 

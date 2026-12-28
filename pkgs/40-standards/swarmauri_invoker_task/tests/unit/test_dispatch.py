@@ -1,16 +1,15 @@
 """Exercise task dispatch through the public invocation contract."""
 
-from dataclasses import replace
 from unittest.mock import create_autospec
 
 import pytest
 from swarmauri_core.executions import IExecutionController
-from swarmauri_core.invocations import (
+from swarmauri_invocationrecords_default import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 from swarmauri_invoker_task import TaskInvoker
 
 permission = Permission("read", "brief", "studio")
@@ -28,7 +27,7 @@ async def test_parent_and_driver_are_host_owned():
     controller = create_autospec(IExecutionController, instance=True)
     invoker = TaskInvoker(edge=edge, controller=controller, driver="reader")
     result = await invoker.invoke(
-        replace(request, parent_execution_id="spoof"), context
+        request.revised(parent_execution_id="spoof"), context
     )
     controller.start.assert_called_once_with(
         task_id="task",

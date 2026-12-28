@@ -1,3 +1,4 @@
+from swarmauri_modelcapabilities_default import ModelCapabilities
 import asyncio
 import httpx
 from io import BytesIO
@@ -16,6 +17,8 @@ class LeptonAIImgGenModel(ImageGenBase):
     It returns the image as bytes.
     Get your API KEY from Lepton AI.
     """
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     api_key: SecretStr
     model_name: str = Field(default="sdxl")

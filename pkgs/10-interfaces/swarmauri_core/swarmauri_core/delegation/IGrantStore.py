@@ -2,17 +2,17 @@
 
 from abc import ABC, abstractmethod
 
-from .models import Grant
+from .IGrant import IGrant
 
 
 class IGrantStore(ABC):
     """Define the interchangeable GrantStore contract."""
 
     @abstractmethod
-    def create(self, grant: Grant) -> None: ...
+    def create(self, grant: IGrant) -> None: ...
 
     @abstractmethod
-    def load(self, grant_id: str) -> Grant: ...
+    def load(self, grant_id: str) -> IGrant: ...
 
     @abstractmethod
-    def save(self, grant: Grant) -> Grant: ...
+    def save(self, grant: IGrant) -> IGrant: ...

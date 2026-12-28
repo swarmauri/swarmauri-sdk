@@ -6,7 +6,7 @@ from typing import Literal
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.decisions import DecisionProviderBase
-from swarmauri_core.decisions import Decision, Observation
+from swarmauri_decisionrecords_default import Decision, DecisionObservation
 
 
 @ComponentBase.register_type(DecisionProviderBase, "RuleDecisionProvider")
@@ -14,8 +14,8 @@ class RuleDecisionProvider(DecisionProviderBase):
     """Apply ordered rules with deterministic fallback."""
 
     type: Literal["RuleDecisionProvider"] = "RuleDecisionProvider"
-    rules: tuple[Callable[[Observation], Decision | None], ...] = Field(
-        default=(), exclude=True, repr=False
+    rules: tuple[Callable[[DecisionObservation], Decision | None], ...] = (
+        Field(default=(), exclude=True, repr=False)
     )
     fallback: bool = True
 

@@ -1,11 +1,11 @@
 """Only trusted host code supplies the operation parameters."""
 
-from dataclasses import replace
 from typing import ClassVar
 
 from pydantic import ConfigDict, PrivateAttr
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_core.credential_use import CredentialRequest, Outcome
+from swarmauri_credentialrecords_default import CredentialRequest
+from swarmauri_base.credential_use.enums import Outcome
 
 
 class ScopedTool(ToolBase):
@@ -58,7 +58,7 @@ class ScopedTool(ToolBase):
                     ref = await self._provider.resolve(request)
                 except LookupError:
                     return {"outcome": "selection_required"}
-                request = replace(request, reference=ref)
+                request = request.revised(reference=ref)
                 result = await self._broker.authorize(request)
                 if result.outcome == Outcome.COMPLETED:
                     try:

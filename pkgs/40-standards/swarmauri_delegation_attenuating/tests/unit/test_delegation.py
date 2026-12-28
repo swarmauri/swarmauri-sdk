@@ -1,8 +1,7 @@
 import time
-from dataclasses import replace
 import pytest
-from swarmauri_core.permissions import Permission
-from swarmauri_core.tasks import TaskRecord
+from swarmauri_permission_default import Permission
+from swarmauri_taskrecord_default import TaskRecord
 from swarmauri_taskstore_sqlite import SqliteTaskStore
 from swarmauri_grantstore_sqlite import SqliteGrantStore
 from swarmauri_permission_explicit import ExplicitPermissionPolicy
@@ -66,7 +65,7 @@ async def test_narrowing_depth_actor_tenant_and_task_state(tmp_path):
     with pytest.raises(PermissionError):
         service.delegate(child.grant_id, "B", "C", (permission,))
     task = service.tasks.load("task")
-    service.tasks.save(replace(task, status="paused"))
+    service.tasks.save(task.revised(status="paused"))
     with pytest.raises(PermissionError):
         service.validate(child.grant_id, "B", permission)
 
@@ -74,10 +73,10 @@ async def test_narrowing_depth_actor_tenant_and_task_state(tmp_path):
 async def test_expired_and_cyclic_grants_fail_closed(tmp_path):
     service, permission = await setup_service(tmp_path)
     root = service.root("task", "A", (permission,), 2)
-    service.grants.save(replace(root, parent_id=root.grant_id))
+    service.grants.save(root.revised(parent_id=root.grant_id))
     with pytest.raises(PermissionError):
         service.validate(root.grant_id, "A", permission)
     expired = service.root("task", "A", (permission,), 1)
-    service.grants.save(replace(expired, expires_at=int(time.time()) - 1))
+    service.grants.save(expired.revised(expires_at=int(time.time()) - 1))
     with pytest.raises(PermissionError):
         service.validate(expired.grant_id, "A", permission)

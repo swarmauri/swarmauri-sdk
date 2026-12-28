@@ -6,7 +6,9 @@ from swarmauri_base.conversations.ConversationBase import ConversationBase
 from swarmauri_base.conversations.ConversationSystemContextMixin import (
     ConversationSystemContextMixin,
 )
-from swarmauri_core.conversations.IMaxSize import IMaxSize
+from swarmauri_base.conversations.ConversationMaxSizeMixin import (
+    ConversationMaxSizeMixin,
+)
 from swarmauri_core.messages.IMessage import IMessage
 
 from swarmauri_standard.messages.AgentMessage import AgentMessage
@@ -17,9 +19,8 @@ from swarmauri_standard.messages.SystemMessage import SystemMessage
 
 @ComponentBase.register_type(ConversationBase, "SessionCacheConversation")
 class SessionCacheConversation(
-    IMaxSize, ConversationSystemContextMixin, ConversationBase
+    ConversationMaxSizeMixin, ConversationSystemContextMixin, ConversationBase
 ):
-    max_size: int = Field(default=2, gt=1)
     system_context: Optional[SystemMessage] = None
     session_max_size: int = Field(default=-1, ge=-1)
     model_config = ConfigDict(extra="forbid", arbitrary_types_allowed=True)

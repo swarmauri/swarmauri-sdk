@@ -1,21 +1,23 @@
 from abc import ABC, abstractmethod
 
-from swarmauri_core.guardrails import GuardrailContext, GuardrailResult
+from swarmauri_core.guardrails import IGuardrailContext, IGuardrailResult
 
 
 class IGuard(ABC):
     """Coordinate policies for a single operation."""
 
     @abstractmethod
-    def evaluate(self, context: GuardrailContext) -> GuardrailResult:
+    def evaluate(self, context: IGuardrailContext) -> IGuardrailResult:
         """Evaluate without consuming quotas."""
 
     @abstractmethod
-    def enforce(self, context: GuardrailContext) -> None:
+    def enforce(self, context: IGuardrailContext) -> None:
         """Claim admission or raise on rejection."""
 
-    async def aevaluate(self, context: GuardrailContext) -> GuardrailResult:
-        return self.evaluate(context)
+    @abstractmethod
+    async def aevaluate(self, context: IGuardrailContext) -> IGuardrailResult:
+        pass
 
-    async def aenforce(self, context: GuardrailContext) -> None:
-        self.enforce(context)
+    @abstractmethod
+    async def aenforce(self, context: IGuardrailContext) -> None:
+        pass

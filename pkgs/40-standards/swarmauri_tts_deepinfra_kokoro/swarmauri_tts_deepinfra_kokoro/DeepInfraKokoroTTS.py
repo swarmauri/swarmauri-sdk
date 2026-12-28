@@ -1,5 +1,6 @@
 """Native DeepInfra synthesis, isolated from OpenAI speech."""
 
+from swarmauri_modelcapabilities_default import ModelCapabilities
 from typing import Any, ClassVar, Literal
 import httpx
 from pydantic import Field, SecretStr
@@ -11,6 +12,8 @@ from swarmauri_base.tts.TTSBase import TTSBase
 @ComponentBase.register_type(TTSBase, "DeepInfraKokoroTTS")
 class DeepInfraKokoroTTS(JsonAudioTTSMixin, TTSBase):
     """Decode native JSON audio; streaming is intentionally unsupported."""
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     _speech_url: ClassVar[str] = (
         "https://api.deepinfra.com/v1/inference/hexgrad/Kokoro-82M"

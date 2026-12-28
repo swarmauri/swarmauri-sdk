@@ -2,7 +2,7 @@ from pydantic import PrivateAttr
 from swarmauri_base.clients import ClientBase
 from swarmauri_core.tools.IToolDiscovery import IToolDiscovery
 from swarmauri_core.tools.IToolInvocation import IToolInvocation
-from swarmauri_core.tools.discovery import ToolDefinition
+from swarmauri_tooldefinition_default import ToolDefinition
 
 
 from collections.abc import AsyncIterator, Mapping

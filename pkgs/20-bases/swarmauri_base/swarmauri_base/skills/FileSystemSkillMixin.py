@@ -94,6 +94,13 @@ class FileSystemSkillMixin(ISkillLoader, BaseModel):
         return skill
 
     @classmethod
+    def activate(
+        cls, source: str | Path, skill_name: str | None = None
+    ) -> SkillBase:
+        """Allow activation through a loader class or a skill instance."""
+        return cls.load(source, skill_name=skill_name)
+
+    @classmethod
     def from_path(cls, path: str | Path, **overrides: Any):
         """Compatibility alias for activating a filesystem skill."""
         return cls.load(path, **overrides)

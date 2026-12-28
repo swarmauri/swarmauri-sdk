@@ -1,3 +1,5 @@
+from swarmauri_modelcapabilities_default import ModelCapabilities
+from pydantic import Field
 from typing import Literal
 from swarmauri_base.models.TextGenerationModelBase import (
     TextGenerationModelBase,
@@ -10,6 +12,8 @@ from swarmauri_base.models.ModelBase import ModelBase
 class SimulatedModel(TextGenerationModelBase):
     """Simulate generation with a start token and one synthetic
     token per byte."""
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     type: Literal["SimulatedModel"] = "SimulatedModel"
 

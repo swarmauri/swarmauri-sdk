@@ -1,5 +1,7 @@
+from pydantic import Field
+from swarmauri_modelcapabilities_default import ModelCapabilities
 import pytest
-from swarmauri_core.guardrails import GuardrailContext
+from swarmauri_guardrailrecords_default import GuardrailContext
 from swarmauri_guardrail_content import ContentGuardrail
 
 pytestmark = pytest.mark.unit
@@ -29,6 +31,10 @@ def test_stream_output():
     from swarmauri_base.models.ModelBase import ModelBase
 
     class Provider(ModelBase):
+        capabilities: ModelCapabilities = Field(
+            default_factory=ModelCapabilities
+        )
+
         def stream(self, prompt):
             yield "priv"
             yield "ate"

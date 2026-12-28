@@ -1,11 +1,8 @@
 import pytest
 
-from swarmauri_core.key_providers.types import (
-    ExportPolicy,
-    KeyAlg,
-    KeyClass,
-    KeySpec,
-)
+from swarmauri_base.crypto.enums import ExportPolicy
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_keyspec_default import KeySpec
 import asyncio
 from swarmauri_keyprovider_local import LocalKeyProvider
 from swarmauri_keyproviders_mirrored import MirroredKeyProvider

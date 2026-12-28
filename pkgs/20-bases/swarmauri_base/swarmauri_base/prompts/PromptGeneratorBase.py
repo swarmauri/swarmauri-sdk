@@ -8,6 +8,7 @@ from swarmauri_core.prompts.ITemplate import ITemplate
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
+@ComponentBase.register_model()
 class PromptGeneratorBase(IPrompt, ITemplate, ComponentBase):
     """
     A class that generates prompts based on a template and a list of variable

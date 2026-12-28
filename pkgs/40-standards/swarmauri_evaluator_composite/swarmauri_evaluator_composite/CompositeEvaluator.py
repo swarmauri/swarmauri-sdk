@@ -1,6 +1,7 @@
 """Compose independent dimension reports through the structured pool."""
 
-from dataclasses import replace
+import swarmauri_evaluationrecords_default as default_records
+
 from typing import Literal
 
 from pydantic import Field
@@ -10,11 +11,11 @@ from swarmauri_base.evaluators.dimensions import (
     Assessment,
     DimensionEvaluatorBase,
 )
-from swarmauri_core.evaluator_results import (
+from swarmauri_evaluationrecords_default import (
     CheckResult,
     Evidence,
     Expectation,
-    Observation,
+    EvaluationObservation,
     Finding,
 )
 from swarmauri_evaluatorpool_default import EvaluatorPool
@@ -31,6 +32,8 @@ from swarmauri_evaluator_verifiability import VerifiabilityEvaluator
 
 class _Presence(DimensionEvaluatorBase):
     """Map observed presence flags onto the existing work checklist."""
+
+    records = default_records
 
     dimension = "missingness"
     measurement = MissingnessEvaluator
@@ -65,6 +68,8 @@ PROVIDERS = {
 @ComponentBase.register_type(CompositeEvaluatorBase, "CompositeEvaluator")
 class CompositeEvaluator(CompositeEvaluatorBase):
     """Dispatch selected dimensions and apply noncompensatory quality gates."""
+
+    records = default_records
 
     type: Literal["CompositeEvaluator"] = "CompositeEvaluator"
     thresholds: dict[str, float] = Field(default_factory=dict)
@@ -124,7 +129,7 @@ class CompositeEvaluator(CompositeEvaluatorBase):
                     Expectation(key, f"Quality >= {minimum}", context.policy),
                     outcome,
                     "Minimum quality with full evidence",
-                    Observation(
+                    EvaluationObservation(
                         str(score),
                         Evidence(
                             name,
@@ -147,8 +152,7 @@ class CompositeEvaluator(CompositeEvaluatorBase):
             score = sum(
                 reports[d].score * w for d, w in self.weights.items()
             ) / sum(self.weights.values())
-        return replace(
-            report,
+        return report.revised(
             coverage=scope.coverage,
             measurements=raw,
             units={k: "fraction" for k in raw},

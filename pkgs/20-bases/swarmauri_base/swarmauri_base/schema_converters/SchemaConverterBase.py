@@ -1,3 +1,4 @@
+from copy import deepcopy
 from abc import abstractmethod
 from typing import Any, Literal
 
@@ -21,3 +22,33 @@ class SchemaConverterBase(ISchemaConvert, ComponentBase):
         raise NotImplementedError(
             "Subclasses must implement the convert method."
         )
+
+    @staticmethod
+    def function_definition(tool: ITool) -> dict[str, Any]:
+        """Preserve an explicit schema or derive one from tool parameters."""
+        schema = getattr(tool, "input_schema", None)
+        if schema is None:
+            properties = {}
+            required = []
+            for param in tool.parameters:
+                field = {
+                    "type": param.input_type,
+                    "description": param.description,
+                }
+                if param.enum:
+                    field["enum"] = param.enum
+                if param.input_type == "array":
+                    field["items"] = param.items or {}
+                properties[param.name] = field
+                if param.required:
+                    required.append(param.name)
+            schema = {
+                "type": "object",
+                "properties": properties,
+                "required": required,
+            }
+        return {
+            "name": tool.name,
+            "description": tool.description,
+            "parameters": deepcopy(schema),
+        }

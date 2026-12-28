@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from typing import Mapping
 
 try:  # pragma: no cover - typing upgrade path
     from typing import Literal
@@ -15,26 +13,4 @@ Mode = Literal["detached", "attached"]
 Format = Literal["jws", "cms", "openpgp", "pades"]
 
 
-@dataclass(frozen=True)
-class SignIntent:
-    """Description of how a payload should be signed."""
-
-    format: Format
-    mode: Mode
-    alg: str
-    key_ref: str | None = None
-    key_id: str | None = None
-    hash_alg: str = "sha256"
-    options: Mapping[str, object] = field(default_factory=dict)
-
-
-@dataclass(frozen=True)
-class VerifyIntent:
-    """Description of how a payload or artifact should be verified."""
-
-    format: Format
-    mode: Mode
-    options: Mapping[str, object] = field(default_factory=dict)
-
-
-__all__ = ["SignIntent", "VerifyIntent", "Mode", "Format"]
+__all__ = ["Mode", "Format"]

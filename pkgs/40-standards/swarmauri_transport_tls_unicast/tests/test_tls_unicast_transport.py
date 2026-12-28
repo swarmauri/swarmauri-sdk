@@ -1,6 +1,6 @@
 import ssl
 
-from swarmauri_core.transports import Feature, SecurityMode
+from swarmauri_base.transports.enums import Feature, SecurityMode
 from swarmauri_transport_tls_unicast import TlsUnicastTransport
 
 

@@ -106,12 +106,12 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 import asyncio
 
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_core.invocations import (
+from swarmauri_invocationrecords_default import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 from swarmauri_invoker_tool import ToolInvoker
 
 
@@ -170,15 +170,14 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 """Run the tool invocation example locally."""
 
 import asyncio
-from dataclasses import replace
 
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_core.invocations import (
+from swarmauri_invocationrecords_default import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 from swarmauri_invoker_tool import ToolInvoker
 
 
@@ -213,8 +212,7 @@ async def main():
     print(result.value.status, result.value.value)
 
     failed = await invoker.invoke(
-        replace(
-            request,
+        request.revised(
             invocation_id="call-2",
             arguments={"resource": "brief", "unexpected": True},
         ),
@@ -332,7 +330,7 @@ Read the [implementation](swarmauri_invoker_tool/ToolInvoker.py) for dispatch de
 
 ### Related Packages
 
-See `swarmauri_core.invocations` for envelopes and `swarmauri_base.invocations` for component bases.
+See `swarmauri_invocationrecords_default` for envelopes and `swarmauri_base.invocations` for component bases.
 
 ### Project Links
 

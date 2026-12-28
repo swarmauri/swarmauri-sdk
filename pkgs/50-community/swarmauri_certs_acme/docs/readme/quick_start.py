@@ -1,9 +1,16 @@
 from pathlib import Path
 
 from swarmauri_certs_acme import AcmeCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
-account_key = KeyRef(material=Path("account-key.pem").read_bytes())
+account_key = CryptoKeyRef(
+    kid="example",
+    version=1,
+    key_type="opaque",
+    uses=("sign",),
+    export_policy="public_only",
+    material=Path("account-key.pem").read_bytes(),
+)
 service = AcmeCertService(
     account_key=account_key,
     contact_emails=["admin@example.com"],

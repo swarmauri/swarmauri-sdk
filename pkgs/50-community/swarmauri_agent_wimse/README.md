@@ -63,7 +63,7 @@ Use Python 3.11 through 3.15. Run the source installation commands from this pac
 
 ### Installation
 
-#### Install with uv
+#### uv
 
 <!-- readme-standards:begin installation.uv -->
 `swarmauri_agent_wimse` is not declared published. From the source checkout:
@@ -73,7 +73,7 @@ uv pip install .
 ```
 <!-- readme-standards:end installation.uv -->
 
-#### Install with pip
+#### pip
 
 <!-- readme-standards:begin installation.pip -->
 `swarmauri_agent_wimse` is not declared published. From the source checkout:
@@ -83,7 +83,7 @@ python -m pip install .
 ```
 <!-- readme-standards:end installation.pip -->
 
-#### Install with Poetry
+#### Poetry
 
 <!-- readme-standards:begin installation.poetry -->
 `swarmauri_agent_wimse` is not declared published. From a separate Poetry project, replace the path with your checkout:

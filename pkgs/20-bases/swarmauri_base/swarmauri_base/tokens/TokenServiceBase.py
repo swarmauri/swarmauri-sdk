@@ -8,6 +8,7 @@ from swarmauri_core.tokens import ITokenService
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
+@ComponentBase.register_model()
 class TokenServiceBase(ITokenService, ComponentBase):
     """Base class for token services."""
 

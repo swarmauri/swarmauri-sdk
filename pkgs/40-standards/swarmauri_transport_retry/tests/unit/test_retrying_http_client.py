@@ -2,7 +2,8 @@ import json
 from contextlib import asynccontextmanager, contextmanager
 
 import pytest
-from swarmauri_core.transports import HttpRequestError, IHttpClient
+from swarmauri_base.transports.http_errors import HttpRequestError
+from swarmauri_core.transports import IHttpClient
 from swarmauri_transport_retry import (
     ExponentialBackoffRetryPolicy,
     RetryingHttpClient,

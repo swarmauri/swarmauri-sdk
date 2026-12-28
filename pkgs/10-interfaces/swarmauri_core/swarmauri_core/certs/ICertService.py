@@ -3,8 +3,8 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Any, Iterable, Mapping, Sequence, TypedDict
 
-from swarmauri_core.crypto.types import (
-    KeyRef,
+from swarmauri_core.crypto.ICryptoKeyRef import (
+    ICryptoKeyRef,
 )  # kid, version, material/public, export_policy, uses, tags
 
 # -----------------------------------------------------------------------------
@@ -109,7 +109,7 @@ class ICertService(ABC):
     @abstractmethod
     async def create_csr(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         subject: SubjectSpec,
         *,
         san: AltNameSpec | None = None,
@@ -129,7 +129,7 @@ class ICertService(ABC):
     @abstractmethod
     async def create_self_signed(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         subject: SubjectSpec,
         *,
         serial: int | None = None,
@@ -148,7 +148,7 @@ class ICertService(ABC):
     async def sign_cert(
         self,
         csr: CsrBytes,
-        ca_key: KeyRef,
+        ca_key: ICryptoKeyRef,
         *,
         issuer: SubjectSpec | None = None,
         ca_cert: CertBytes | None = None,

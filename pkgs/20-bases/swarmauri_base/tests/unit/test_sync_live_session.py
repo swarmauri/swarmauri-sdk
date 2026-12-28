@@ -1,3 +1,5 @@
+from pydantic import Field
+from swarmauri_livecapabilities_default import LiveCapabilities
 from typing import Literal
 
 from swarmauri_base.live_models.events.TextDeltaEvent import TextDeltaEvent
@@ -5,7 +7,7 @@ from swarmauri_base.live_models.events.TurnCompleteEvent import (
     TurnCompleteEvent,
 )
 from swarmauri_base.live_models.inputs.TextInput import TextInput
-from swarmauri_base.live_models.LiveConfigBase import LiveConfigBase
+from swarmauri_liveconfig_default import LiveConfig
 from swarmauri_base.live_models.LiveModelBase import LiveModelBase
 from swarmauri_base.live_models.LiveSessionBase import LiveSessionBase
 
@@ -22,6 +24,7 @@ class EchoSession(LiveSessionBase):
 
 
 class EchoLiveModel(LiveModelBase):
+    capabilities: LiveCapabilities = Field(default_factory=LiveCapabilities)
     type: Literal["EchoLiveModel"] = "EchoLiveModel"
 
     async def aconnect(self, config):
@@ -31,7 +34,7 @@ class EchoLiveModel(LiveModelBase):
 
 
 def test_sync_session_uses_one_persistent_runtime() -> None:
-    session = EchoLiveModel().connect(LiveConfigBase())
+    session = EchoLiveModel().connect(LiveConfig())
 
     session.send(TextInput(payload="hello"))
     events = session.stream()

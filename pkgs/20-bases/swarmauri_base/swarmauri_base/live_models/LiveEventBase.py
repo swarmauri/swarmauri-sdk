@@ -8,6 +8,7 @@ from swarmauri_core.live_models.ILiveEvent import ILiveEvent
 from swarmauri_base.ComponentBase import ComponentBase
 
 
+@ComponentBase.register_model()
 class LiveEventBase(ILiveEvent, ComponentBase):
     kind: str = "event"
     payload: Any = None
@@ -15,3 +16,6 @@ class LiveEventBase(ILiveEvent, ComponentBase):
     type: Literal["LiveEventBase"] = "LiveEventBase"
 
     model_config = ConfigDict(arbitrary_types_allowed=True, extra="allow")
+
+    def get_payload(self) -> Any:
+        return self.payload

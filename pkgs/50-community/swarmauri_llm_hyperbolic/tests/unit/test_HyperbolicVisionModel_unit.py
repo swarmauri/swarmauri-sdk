@@ -3,7 +3,7 @@ import os
 import pytest
 from dotenv import load_dotenv
 from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_llm_hyperbolic import HyperbolicVisionModel
+from swarmauri_llm_hyperbolic import HyperbolicVLM
 from swarmauri_standard.messages.HumanMessage import HumanMessage
 
 
@@ -16,14 +16,14 @@ API_KEY = os.getenv("HYPERBOLIC_API_KEY")
 def hyperbolic_vision_model():
     if not API_KEY:
         pytest.skip("Skipping due to environment variable not set")
-    model = HyperbolicVisionModel(api_key=API_KEY)
+    model = HyperbolicVLM(api_key=API_KEY)
     return model
 
 
 def get_allowed_models():
     if not API_KEY:
         return []
-    model = HyperbolicVisionModel(api_key=API_KEY)
+    model = HyperbolicVLM(api_key=API_KEY)
     return model.allowed_models
 
 
@@ -53,7 +53,7 @@ def test_ubc_resource(hyperbolic_vision_model):
 @pytest.mark.timeout(5)
 @pytest.mark.unit
 def test_ubc_type(hyperbolic_vision_model):
-    assert hyperbolic_vision_model.type == "HyperbolicVisionModel"
+    assert hyperbolic_vision_model.type == "HyperbolicVLM"
 
 
 @pytest.mark.timeout(5)
@@ -61,7 +61,7 @@ def test_ubc_type(hyperbolic_vision_model):
 def test_serialization(hyperbolic_vision_model):
     assert (
         hyperbolic_vision_model.id
-        == HyperbolicVisionModel.model_validate_json(
+        == HyperbolicVLM.model_validate_json(
             hyperbolic_vision_model.model_dump_json()
         ).id
     )

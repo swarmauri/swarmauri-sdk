@@ -10,8 +10,9 @@ from typing import Any
 import pytest
 
 from EmbeddedSigner import EmbedSigner
-from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
-from swarmauri_core.signing.types import Signature
+from swarmauri_core.key_providers import IKeyProvider, IKeyReferenceResolver
+from swarmauri_core.signing import ISignature
+from swarmauri_signingrecords_default import Signature
 
 
 @dataclass
@@ -61,7 +62,7 @@ class _FakeMediaSigner:
         *,
         alg: str | None = None,
         opts: Mapping[str, Any] | None = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         self.calls.append(_RecordedCall(fmt, key, payload, alg, opts))
         attached = True if opts is None else bool(opts.get("attached", True))
         mode = "attached" if attached else "detached"
@@ -80,7 +81,7 @@ class _FakeMediaSigner:
         return self._formats
 
 
-class _StubKeyProvider(IKeyProvider):
+class _IdProvider(IKeyProvider):
     def __init__(self, mapping: Mapping[tuple[str, int], Any]) -> None:
         self._mapping = dict(mapping)
         self.requests: list[tuple[str, tuple[Any, ...]]] = []
@@ -119,17 +120,6 @@ class _StubKeyProvider(IKeyProvider):
         key_version = version or 1
         return self._mapping[(kid, key_version)]
 
-    async def get_key_by_ref(
-        self,
-        key_ref: str,
-        *,
-        include_secret: bool = False,
-    ) -> Any:
-        self.requests.append(("get_key_by_ref", (key_ref, include_secret)))
-        if key_ref == "ref-token":
-            return self._mapping[(key_ref, 1)]
-        raise NotImplementedError
-
     async def list_versions(
         self, kid: str
     ) -> tuple[int, ...]:  # pragma: no cover - unused
@@ -157,6 +147,19 @@ class _StubKeyProvider(IKeyProvider):
         length: int,
     ) -> bytes:  # pragma: no cover - unused
         return b"\x00" * length
+
+
+class _StubKeyProvider(_IdProvider):
+    async def get_key_by_ref(
+        self,
+        key_ref: str,
+        *,
+        include_secret: bool = False,
+    ) -> Any:
+        self.requests.append(("get_key_by_ref", (key_ref, include_secret)))
+        if key_ref == "ref-token":
+            return self._mapping[(key_ref, 1)]
+        raise NotImplementedError
 
 
 @pytest.mark.asyncio()
@@ -226,6 +229,7 @@ async def test_key_provider_resolution_via_reference() -> None:
             ("ref-token", 1): {"kid": "from-ref", "version": 1},
         }
     )
+    assert isinstance(provider, IKeyReferenceResolver)
     embedder = _FakeEmbedder()
     media = _FakeMediaSigner()
     signer = EmbedSigner(
@@ -274,3 +278,16 @@ async def test_sign_file_uses_media_signer(tmp_path: Path) -> None:
     assert call.payload == b"payload"
     assert call.alg == "HS256"
     assert call.opts is not None and call.opts.get("attached") is False
+
+
+@pytest.mark.asyncio()
+async def test_provider_without_reference_support_uses_versioned_id():
+    provider = _IdProvider({("abc", 1): {"kid": "abc"}})
+    assert not isinstance(provider, IKeyReferenceResolver)
+    signer = EmbedSigner(
+        embedder=_FakeEmbedder(),
+        signer=_FakeMediaSigner(),
+        provider_plugins={"custom": lambda: provider},
+    )
+    assert await signer._resolve_key("custom://abc") == {"kid": "abc"}
+    assert provider.requests == [("get_key", ("abc", None, True))]

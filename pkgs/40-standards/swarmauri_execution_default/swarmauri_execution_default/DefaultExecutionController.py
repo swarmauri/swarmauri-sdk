@@ -3,18 +3,16 @@
 import asyncio
 import json
 import time
-from dataclasses import asdict, replace
 from typing import Literal
 from uuid import uuid4
 
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.executions import ExecutionControllerBase
-from swarmauri_core.executions import (
-    ExecutionSnapshot,
-    IExecutionDriver,
-)
-from swarmauri_core.run_stores import IRunStore, RunCheckpoint
+from swarmauri_executionrecords_default import ExecutionSnapshot
+from swarmauri_core.executions import IExecutionDriver
+from swarmauri_runcheckpoint_default import RunCheckpoint
+from swarmauri_core.run_stores import IRunStore
 from swarmauri_core.tasks import ITaskStore
 
 
@@ -38,10 +36,12 @@ class DefaultExecutionController(ExecutionControllerBase):
             RunCheckpoint(
                 snapshot.execution_id,
                 snapshot.revision,
-                json.dumps({"format": "execution.v1", **asdict(snapshot)}),
+                json.dumps(
+                    {"format": "execution.v1", **snapshot.to_payload()}
+                ),
             )
         )
-        return replace(snapshot, revision=checkpoint.revision)
+        return snapshot.revised(revision=checkpoint.revision)
 
     def get(self, execution_id):
         checkpoint = self.checkpoints.load(execution_id)
@@ -77,13 +77,14 @@ class DefaultExecutionController(ExecutionControllerBase):
             RunCheckpoint(
                 snapshot.execution_id,
                 0,
-                json.dumps({"format": "execution.v1", **asdict(snapshot)}),
+                json.dumps(
+                    {"format": "execution.v1", **snapshot.to_payload()}
+                ),
             )
         )
         # Attach every child to the task's durable cancellation group.
         self.tasks.save(
-            replace(
-                task,
+            task.revised(
                 execution_ids=(*task.execution_ids, snapshot.execution_id),
             )
         )
@@ -101,19 +102,19 @@ class DefaultExecutionController(ExecutionControllerBase):
         if task.status != "active" or task.expires_at <= int(time.time()):
             return self.stop(execution_id)
         # CAS makes one worker the dispatch owner.
-        running = self._save(replace(snapshot, status="running"))
+        running = self._save(snapshot.revised(status="running"))
         try:
             step = await self.drivers[running.driver].step(running)
         except asyncio.CancelledError:
             current = self.get(execution_id)
             self._save(
-                replace(current, status="failed", error="Dispatch interrupted")
+                current.revised(status="failed", error="Dispatch interrupted")
             )
             raise
         except Exception as exc:
             current = self.get(execution_id)
             return self._save(
-                replace(current, status="failed", error=type(exc).__name__)
+                current.revised(status="failed", error=type(exc).__name__)
             )
         current = self.get(execution_id)
         task = self.tasks.load(current.task_id)
@@ -132,8 +133,8 @@ class DefaultExecutionController(ExecutionControllerBase):
         else:
             status = "ready"
         return self._save(
-            replace(
-                current, status=status, state=step.state, result=step.result
+            current.revised(
+                status=status, state=step.state, result=step.result
             )
         )
 
@@ -165,7 +166,7 @@ class DefaultExecutionController(ExecutionControllerBase):
             if current.status not in {"paused", "waiting", "ready"}:
                 raise ValueError("Wait for the execution to quiesce")
             status = "ready"
-        return self._save(replace(current, status=status))
+        return self._save(current.revised(status=status))
 
     def pause(self, execution_id):
         return self._command(execution_id, "pause")

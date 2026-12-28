@@ -2,13 +2,9 @@ import base64
 import pytest
 
 from swarmauri_tokens_jwt import JWTTokenService
-from swarmauri_core.crypto.types import (
-    ExportPolicy,
-    JWAAlg,
-    KeyRef,
-    KeyType,
-    KeyUse,
-)
+from swarmauri_base.crypto.enums import ExportPolicy, JWAAlg, KeyType, KeyUse
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 from swarmauri_core.key_providers import IKeyProvider
 
 
@@ -45,12 +41,12 @@ class DummyKeyProvider(IKeyProvider):
         version: int | None = None,
         *,
         include_secret: bool = False,
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         material = self.secret if include_secret else None
-        return KeyRef(
+        return CryptoKeyRef(
             kid=self.kid,
             version=self.version,
-            type=KeyType.OPAQUE,
+            key_type=KeyType.OPAQUE,
             uses=(KeyUse.SIGN,),
             export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
             material=material,

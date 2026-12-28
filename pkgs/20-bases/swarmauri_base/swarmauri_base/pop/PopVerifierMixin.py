@@ -4,20 +4,22 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from datetime import datetime, timezone
+from typing import Type
+from typing import ClassVar
 
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
+from swarmauri_base.pop.enums import BindType, Feature, PoPKind
 from swarmauri_core.pop import (
-    BindType,
-    CnfBinding,
-    Feature,
-    HttpParts,
+    ICnfBinding,
+    IHttpParts,
     KeyResolver,
+    ReplayHooks,
+    IPoPVerifyPolicy,
+)
+from swarmauri_base.pop.errors import (
     PoPBindingError,
-    PoPKind,
     PoPParseError,
     PoPVerificationError,
-    ReplayHooks,
-    VerifyPolicy,
 )
 from swarmauri_core.pop import (
     IPoPVerifier as IPopVerifier,
@@ -36,6 +38,9 @@ class PopVerifierMixin(IPopVerifier, BaseModel):
     """Provide default behaviours for IPoPVerifier implementations."""
 
     model_config = ConfigDict(arbitrary_types_allowed=True)
+
+    binding_factory: ClassVar[Type[ICnfBinding]]
+    policy_factory: ClassVar[Type[IPoPVerifyPolicy]]
 
     _kind: PoPKind = PrivateAttr()
     _header_name: str = PrivateAttr()
@@ -73,14 +78,16 @@ class PopVerifierMixin(IPopVerifier, BaseModel):
 
     async def verify_http(
         self,
-        req: HttpParts,
-        cnf: CnfBinding,
+        req: IHttpParts,
+        cnf: ICnfBinding,
         *,
-        policy: VerifyPolicy = VerifyPolicy(),
+        policy: IPoPVerifyPolicy | None = None,
         replay: ReplayHooks | None = None,
         keys: KeyResolver | None = None,
         extras: Mapping[str, object] | None = None,
     ) -> None:
+        if policy is None:
+            policy = self.policy_factory()
         extras = extras or {}
         header_value = self._extract_proof(req)
         htm, htu = canon_htm_htu(
@@ -96,7 +103,7 @@ class PopVerifierMixin(IPopVerifier, BaseModel):
             extras=extras,
         )
 
-    def _extract_proof(self, req: HttpParts) -> str:
+    def _extract_proof(self, req: IHttpParts) -> str:
         try:
             value = req.headers[self._header_name]
         except KeyError as exc:
@@ -109,7 +116,7 @@ class PopVerifierMixin(IPopVerifier, BaseModel):
         self,
         proof: str,
         context: RequestContext,
-        cnf: CnfBinding,
+        cnf: ICnfBinding,
         *,
         replay: ReplayHooks | None,
         keys: KeyResolver | None,
@@ -117,14 +124,14 @@ class PopVerifierMixin(IPopVerifier, BaseModel):
     ) -> None:
         raise NotImplementedError
 
-    def _enforce_alg_policy(self, alg: str, policy: VerifyPolicy) -> None:
+    def _enforce_alg_policy(self, alg: str, policy: IPoPVerifyPolicy) -> None:
         if policy.alg_allow and alg not in policy.alg_allow:
             raise PoPVerificationError(f"Algorithm {alg} not permitted")
 
     def _enforce_bind_type(
         self,
-        cnf: CnfBinding,
-        policy: VerifyPolicy,
+        cnf: ICnfBinding,
+        policy: IPoPVerifyPolicy,
         *,
         expected: BindType | None = None,
     ) -> None:
@@ -157,7 +164,7 @@ class PopVerifierMixin(IPopVerifier, BaseModel):
         self,
         *,
         ath_claim: str | None,
-        policy: VerifyPolicy,
+        policy: IPoPVerifyPolicy,
         extras: Mapping[str, object],
     ) -> None:
         if policy.require_ath:
@@ -186,13 +193,13 @@ class PopVerifierMixin(IPopVerifier, BaseModel):
     def _now(self) -> int:
         return int(datetime.now(timezone.utc).timestamp())
 
-    def _validate_iat(self, iat: int, policy: VerifyPolicy) -> None:
+    def _validate_iat(self, iat: int, policy: IPoPVerifyPolicy) -> None:
         now = self._now()
         if abs(now - iat) > policy.max_skew_s:
             raise PoPVerificationError("iat outside permitted skew")
 
-    def _load_cnf(self, cnf_claim: Mapping[str, object]) -> CnfBinding:
-        return normalize_cnf(cnf_claim)
+    def _load_cnf(self, cnf_claim: Mapping[str, object]) -> ICnfBinding:
+        return normalize_cnf(cnf_claim, binding_factory=self.binding_factory)
 
 
 @ComponentBase.register_model()

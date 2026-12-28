@@ -34,7 +34,7 @@ from swarmauri_core.certs.ICertService import (
     CsrBytes,
     SubjectSpec,
 )
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_core.crypto import ICryptoKeyRef
 
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
@@ -149,8 +149,8 @@ def _extensions_from_spec(
     return tuple(out)
 
 
-def _load_private_key(ref: KeyRef):
-    """Load a private key from a KeyRef."""
+def _load_private_key(ref: ICryptoKeyRef):
+    """Load a private key from a CryptoKeyRef."""
     if not ref or ref.material is None:
         raise ValueError(
             (
@@ -234,7 +234,7 @@ class StepCaCertService(CertServiceBase):
 
     async def create_csr(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         subject: SubjectSpec,
         *,
         san: Optional[AltNameSpec] = None,
@@ -307,7 +307,7 @@ class StepCaCertService(CertServiceBase):
     async def sign_cert(
         self,
         csr: CsrBytes,
-        ca_key: KeyRef,
+        ca_key: ICryptoKeyRef,
         *,
         issuer: Optional[SubjectSpec] = None,
         ca_cert: Optional[CertBytes] = None,

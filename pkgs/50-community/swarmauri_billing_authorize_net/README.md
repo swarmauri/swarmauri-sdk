@@ -103,7 +103,10 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from swarmauri_billing_authorize_net import AuthorizeNetBillingProvider
-from swarmauri_base.billing import PaymentIntentRequest, RefundRequest
+from swarmauri_billingrecords_default import (
+    PaymentIntentRequest,
+    RefundRequest,
+)
 
 provider = AuthorizeNetBillingProvider(
     api_key="authorize-net-transaction-key",
@@ -148,7 +151,10 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from swarmauri_billing_authorize_net import AuthorizeNetBillingProvider
-from swarmauri_base.billing import PaymentIntentRequest, RefundRequest
+from swarmauri_billingrecords_default import (
+    PaymentIntentRequest,
+    RefundRequest,
+)
 
 provider = AuthorizeNetBillingProvider(
     api_key="authorize-net-transaction-key",

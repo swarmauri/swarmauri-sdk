@@ -1,19 +1,11 @@
 """Multi-Recipient Encryption interfaces and types."""
 
-from .types import MreMode, MultiRecipientEnvelope, RecipientId, RecipientInfo
+from .IMreCrypto import IMreCrypto
+from .types import IMultiRecipientEnvelope, RecipientId, IRecipientInfo
 
 __all__ = [
     "IMreCrypto",
-    "MultiRecipientEnvelope",
-    "RecipientInfo",
+    "IMultiRecipientEnvelope",
+    "IRecipientInfo",
     "RecipientId",
-    "MreMode",
 ]
-
-
-def __getattr__(name: str):  # pragma: no cover - thin wrapper
-    if name == "IMreCrypto":
-        from .IMreCrypto import IMreCrypto as _IMreCrypto
-
-        return _IMreCrypto
-    raise AttributeError(name)

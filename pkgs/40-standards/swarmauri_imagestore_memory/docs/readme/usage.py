@@ -1,6 +1,6 @@
 import asyncio
 
-from swarmauri_core.image_stores import StoredImage
+from swarmauri_storedimage_default import StoredImage
 from swarmauri_imagestore_memory import MemoryImageStore
 
 

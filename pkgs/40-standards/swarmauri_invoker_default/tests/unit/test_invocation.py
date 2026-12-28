@@ -1,10 +1,12 @@
-from dataclasses import replace
 from uuid import uuid4
 
 import httpx
 import pytest
-from swarmauri_core.invocations import InvocationContext, InvocationRequest
-from swarmauri_core.permissions import Permission
+from swarmauri_invocationrecords_default import (
+    InvocationContext,
+    InvocationRequest,
+)
+from swarmauri_permission_default import Permission
 from swarmauri_transport_httpx import HttpxClient
 from swarmauri_workflow_documentassistant import DocumentAssistantWorkflow
 from swarmauri_workflow_documentassistant.demo import (
@@ -76,11 +78,11 @@ async def test_resource_arguments_cannot_bypass_permission(tmp_path):
     workflow, request, context = await setup_workflow(tmp_path)
     with pytest.raises(PermissionError):
         await workflow.runtime.invoker.invoke(
-            replace(request, arguments={"resource": "document:456"}), context
+            request.revised(arguments={"resource": "document:456"}), context
         )
     with pytest.raises(PermissionError):
         await workflow.runtime.invoker.invoke(
-            request, replace(context, actor="attacker")
+            request, context.revised(actor="attacker")
         )
     endpoint = workflow.runtime.endpoints["documents"]
     assert (await endpoint("POST", "/invocations", {}, b"{}"))[0] == 403
@@ -121,7 +123,7 @@ async def test_standing_workload_authority_is_interchangeable(tmp_path):
 
     workflow, request, context = await setup_workflow(tmp_path)
     runtime = workflow.runtime
-    edge = replace(runtime.edges[request.edge_id], delegated=False)
+    edge = runtime.edges[request.edge_id].revised(delegated=False)
     runtime.invoker.edges[edge.edge_id] = edge
     runtime.endpoints["documents"].edges[edge.edge_id] = edge
     runtime.invoker.authorities[edge.edge_id] = WorkloadAuthorityStrategy(
@@ -132,9 +134,49 @@ async def test_standing_workload_authority_is_interchangeable(tmp_path):
         kid=runtime.delegations.kid,
     )
     result = await runtime.invoker.invoke(
-        request, replace(context, grant_id=None)
+        request, context.revised(grant_id=None)
     )
     assert result.value == "allowed"
     runtime.invoker.authorities[edge.edge_id].permissions = {}
     with pytest.raises(PermissionError):
         await runtime.invoker.invoke(request, context)
+
+
+def test_permission_wire_format():
+    import json
+    from swarmauri_invoker_default.codec import encode_request, decode_request
+
+    request = InvocationRequest(
+        "id", "edge", "task", "read", Permission("read", "doc", "acme")
+    )
+    payload = json.loads(encode_request(request))
+    assert payload["permission"] == {
+        "action": "read",
+        "resource": "doc",
+        "tenant": "acme",
+    }
+    assert decode_request(json.dumps(payload)) == request
+    payload["permission"]["target"] = "other"
+    with pytest.raises(ValueError):
+        decode_request(json.dumps(payload))
+
+
+@pytest.mark.parametrize("mode", ["workload", None])
+async def test_delegated_edge_rejects_wrong_mode_before_issuance(mode):
+    from unittest.mock import AsyncMock
+    from swarmauri_invoker_default import DefaultInvoker
+    from swarmauri_invocationrecords_default import EdgeAuthorizationBinding
+
+    permission = Permission("read", "doc", "tenant")
+    edge = EdgeAuthorizationBinding("edge", "a", "b", "read", (permission,))
+    strategy = AsyncMock()
+    strategy.authority_kind = mode
+    backend = DefaultInvoker.model_construct(
+        edges={"edge": edge}, authorities={"edge": strategy}
+    )
+    request = InvocationRequest(
+        "id", "edge", "task", "read", permission, {"resource": "doc"}
+    )
+    with pytest.raises(PermissionError, match="authority mode"):
+        await backend.invoke(request, InvocationContext("a", "task", "grant"))
+    strategy.credential.assert_not_awaited()

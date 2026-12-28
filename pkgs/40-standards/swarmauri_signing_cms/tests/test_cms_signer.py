@@ -8,7 +8,7 @@ from typing import Any, AsyncIterator, Iterable
 
 import pytest
 
-from swarmauri_core.signing.types import Signature
+from swarmauri_signingrecords_default import Signature
 
 from swarmauri_signing_cms.cms_signer import (
     CMSSigner,

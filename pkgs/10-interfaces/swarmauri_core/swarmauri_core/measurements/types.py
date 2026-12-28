@@ -1,8 +1,11 @@
 """Stable value types shared by measurements and consumers."""
 
-from dataclasses import dataclass
+from abc import ABC, abstractmethod
+from typing import Literal
+
+
 from collections.abc import Hashable, Iterable, Mapping
-from typing import Generic, TypeVar, Protocol, Literal
+from typing import Generic, TypeVar, Protocol
 
 
 class DataFrame(Protocol):
@@ -32,31 +35,28 @@ class VectorDistance(Protocol):
     ) -> float: ...
 
 
-@dataclass(frozen=True)
-class MeasurementResult(Generic[R]):
+class IMeasurementResult(ABC, Generic[R]):
     value: R
     unit: str
     measurement: str
-    evidence: tuple[str, ...] = ()
+    evidence: tuple[str, ...]
 
     @property
-    def status(self) -> Literal["defined", "undefined"]:
-        return "undefined" if self.value is None else "defined"
+    @abstractmethod
+    def status(self) -> Literal["defined", "undefined"]: ...
+
+    @abstractmethod
+    def to_payload(self) -> dict[str, object]: ...
 
 
-@dataclass(frozen=True)
-class ConfusionMatrix:
+class IConfusionMatrix(ABC):
     true_positive: int
     false_positive: int
     false_negative: int
-    true_negative: int | None = None
+    true_negative: int | None
 
-    def __post_init__(self):
-        counts = (self.true_positive, self.false_positive, self.false_negative)
-        if self.true_negative is not None:
-            counts += (self.true_negative,)
-        if any(type(n) is not int or n < 0 for n in counts):
-            raise ValueError("Expected nonnegative integer counts")
+    @abstractmethod
+    def to_payload(self) -> dict[str, object]: ...
 
 
 # Immutable operands can be reused across Cartesian rows.
@@ -66,13 +66,9 @@ ProbabilityVector = tuple[float, ...]
 EvaluationProfile = Mapping[str, float | None]
 
 
-@dataclass(frozen=True)
-class Observation:
+class IObservation(ABC):
     expected: bool
     observed: bool | None
 
-    def __post_init__(self):
-        if type(self.expected) is not bool or (
-            self.observed is not None and type(self.observed) is not bool
-        ):
-            raise ValueError("Expected explicit boolean evidence or unknown")
+    @abstractmethod
+    def to_payload(self) -> dict[str, object]: ...

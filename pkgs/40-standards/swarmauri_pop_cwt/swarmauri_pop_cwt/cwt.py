@@ -4,7 +4,7 @@ import base64
 import cbor2
 from typing import Mapping, Optional
 
-from cose.algorithms import SignatureAlg
+from cose.algorithms import CoseAlgorithm
 from cose.exceptions import CoseException
 from cose.headers import Algorithm, KID
 from cose.keys import CoseKey
@@ -21,15 +21,13 @@ from cose.keys.keyparam import (
 from cose.keys.keytype import KtyEC2, KtyOKP, KtyRSA
 from cose.messages import Sign1Message
 
-from swarmauri_core.pop import (
-    BindType,
-    CnfBinding,
-    Feature,
+from swarmauri_base.pop.enums import BindType, Feature, PoPKind
+from swarmauri_base.pop.errors import (
     PoPBindingError,
     PoPParseError,
     PoPVerificationError,
-    PoPKind,
 )
+from swarmauri_poprecords_default import CnfBinding, PoPVerifyPolicy
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.pop import (
     PopSigningBase,
@@ -79,13 +77,40 @@ def _compute_cose_thumbprint(key: CoseKey) -> str:
     return sha256_b64u(canonical)
 
 
-def _alg_name(alg_obj: SignatureAlg) -> str:
-    return alg_obj.name if hasattr(alg_obj, "name") else str(alg_obj)
+def _decode_sign1(data: bytes) -> Sign1Message:
+    # CBOR2 6 decodes tagged arrays as tuples. COSE consumes a mutable list.
+    tagged = cbor2.loads(data)
+    if (
+        not isinstance(tagged, cbor2.CBORTag)
+        or tagged.tag != Sign1Message.cbor_tag
+    ):
+        raise ValueError("Expected a tagged COSE Sign1 message")
+    fields = tagged.value
+    if not isinstance(fields, (list, tuple)) or len(fields) != 4:
+        raise ValueError("Invalid COSE Sign1 fields")
+    protected, unprotected, payload, signature = fields
+    if not isinstance(unprotected, Mapping) or not all(
+        isinstance(value, bytes) for value in (protected, payload, signature)
+    ):
+        raise ValueError("Invalid COSE Sign1 field types")
+    return Sign1Message.from_cose_obj(
+        list(fields), allow_unknown_attributes=True
+    )
+
+
+def _alg_name(alg_obj: type[CoseAlgorithm]) -> str:
+    name = getattr(alg_obj, "fullname", None) or getattr(alg_obj, "name", None)
+    if name == "EDDSA":
+        return "EdDSA"
+    return name or str(alg_obj)
 
 
 @ComponentBase.register_type(PopVerifierBase, "CwtPoPVerifier")
 class CwtPoPVerifier(PopVerifierBase):
     """Verifier for COSE Sign1-based PoP proofs."""
+
+    binding_factory = CnfBinding
+    policy_factory = PoPVerifyPolicy
 
     def __init__(self) -> None:
         super().__init__(
@@ -110,8 +135,16 @@ class CwtPoPVerifier(PopVerifierBase):
         )
 
         try:
-            sign1 = Sign1Message.decode(_b64u_decode(proof))
-        except (ValueError, CoseException) as exc:
+            sign1 = _decode_sign1(_b64u_decode(proof))
+        except (
+            ValueError,
+            TypeError,
+            AttributeError,
+            KeyError,
+            EOFError,
+            CoseException,
+            cbor2.CBORDecodeError,
+        ) as exc:
             raise PoPParseError("Invalid CWT PoP payload") from exc
 
         alg_obj = sign1.phdr.get(Algorithm)
@@ -212,7 +245,7 @@ class CwtPoPSigner(PopSigningBase):
         *,
         private_key,
         public_key,
-        algorithm: SignatureAlg,
+        algorithm: type[CoseAlgorithm],
         include_query: bool = False,
     ) -> None:
         super().__init__(

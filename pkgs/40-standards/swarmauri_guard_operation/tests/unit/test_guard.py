@@ -1,9 +1,17 @@
+from swarmauri_base.model_providers.ProviderEndpointBase import (
+    ProviderEndpointBase,
+)
+from swarmauri_base.model_providers.ProviderAuthBase import ProviderAuthBase
+from swarmauri_base.model_providers.ProviderErrorMapperBase import (
+    ProviderErrorMapperBase,
+)
+from swarmauri_base.model_providers.ModelCatalogBase import ModelCatalogBase
 import pytest
 from swarmauri_base.guardrails import GuardrailDenied
-from swarmauri_core.guardrails import (
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_guardrailrecords_default import (
     GuardrailContext,
     GuardrailResult,
-    IGuardrail,
 )
 from swarmauri_guard_operation import OperationGuard
 
@@ -35,9 +43,9 @@ def test_target_contexts_and_unknown_operations():
     )
     from swarmauri_base.tools.ToolBase import ToolBase
     from swarmauri_core.guardrails import (
-        AgentGuardrailContext,
-        ModelProviderGuardrailContext,
-        ToolGuardrailContext,
+        IAgentGuardrailContext,
+        IModelProviderGuardrailContext,
+        IToolGuardrailContext,
     )
 
     seen = []
@@ -67,15 +75,22 @@ def test_target_contexts_and_unknown_operations():
     )
     agent = Agent.model_construct(guard=policy)
     tool = Tool(name="lookup", guard=policy)
-    provider = ModelProviderBase(provider_name="local", guard=policy)
+    provider = ModelProviderBase(
+        auth=ProviderAuthBase(),
+        catalog=ModelCatalogBase(),
+        error_mapper=ProviderErrorMapperBase(),
+        endpoints=ProviderEndpointBase(),
+        provider_name="local",
+        guard=policy,
+    )
     for method in (agent.exec, tool, provider.prepare_connection):
         with pytest.raises(GuardrailDenied):
             method("sample")
-    assert isinstance(seen[0], AgentGuardrailContext)
-    assert isinstance(seen[1], ToolGuardrailContext)
+    assert isinstance(seen[0], IAgentGuardrailContext)
+    assert isinstance(seen[1], IToolGuardrailContext)
     assert seen[1].input == {"text": "sample"}
     assert seen[1].tool_name == "lookup"
-    assert isinstance(seen[2], ModelProviderGuardrailContext)
+    assert isinstance(seen[2], IModelProviderGuardrailContext)
     assert seen[2].provider_name == "local"
     assert not policy.evaluate(GuardrailContext("unknown"))
     assert len(seen) == 3

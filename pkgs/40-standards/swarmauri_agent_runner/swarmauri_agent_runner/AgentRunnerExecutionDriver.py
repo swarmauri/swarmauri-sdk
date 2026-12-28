@@ -6,7 +6,10 @@ from typing import Any, Literal
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.executions import ExecutionDriverBase
-from swarmauri_core.executions import DriverStep, ExecutionCapabilities
+from swarmauri_executionrecords_default import (
+    DriverStep,
+    ExecutionCapabilities,
+)
 
 
 @ComponentBase.register_type(ExecutionDriverBase, "AgentRunnerExecutionDriver")

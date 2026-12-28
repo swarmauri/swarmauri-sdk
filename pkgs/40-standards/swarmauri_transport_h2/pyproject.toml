@@ -7,6 +7,7 @@ requires-python = ">=3.11,<3.16"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 license = "Apache-2.0"
 dependencies = [
+    "swarmauri_transportcapabilities_default>=0.1.0,<0.2",
     "swarmauri-base",
     "swarmauri-core",
     "swarmauri_transport_h2mux",
@@ -41,6 +42,7 @@ classifiers = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_transportcapabilities_default = { workspace = true }
 swarmauri_transport_h2mux = { workspace = true }
 
 [tool.readme_standards]

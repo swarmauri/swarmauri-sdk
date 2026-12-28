@@ -7,8 +7,7 @@ from collections.abc import Mapping
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict
-from swarmauri_core.billing import IInvoicing
-from swarmauri_core.billing.protos import InvoiceSpecProto
+from swarmauri_core.billing import IInvoiceSpec, IInvoicing
 
 from .utils import require_idempotency
 
@@ -19,7 +18,7 @@ class InvoicingMixin(IInvoicing, BaseModel):
     model_config = ConfigDict(arbitrary_types_allowed=True, extra="allow")
 
     def create_invoice(
-        self, spec: InvoiceSpecProto, *, idempotency_key: str
+        self, spec: IInvoiceSpec, *, idempotency_key: str
     ) -> Mapping[str, Any]:
         require_idempotency(idempotency_key)
         return self._create_invoice(spec, idempotency_key=idempotency_key)
@@ -35,7 +34,7 @@ class InvoicingMixin(IInvoicing, BaseModel):
 
     @abstractmethod
     def _create_invoice(
-        self, spec: InvoiceSpecProto, *, idempotency_key: str
+        self, spec: IInvoiceSpec, *, idempotency_key: str
     ) -> Mapping[str, Any]:
         """Create an invoice with the provider."""
 

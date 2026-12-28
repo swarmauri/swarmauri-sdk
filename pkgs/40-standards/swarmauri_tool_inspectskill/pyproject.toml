@@ -15,7 +15,9 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["swarmauri_base>=0.11.0.dev6,<0.12"]
+dependencies = [
+    "swarmauri_standard",
+"swarmauri_base>=0.11.0.dev6,<0.12"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
@@ -25,6 +27,7 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 InspectSkill = "swarmauri_tool_inspectskill:InspectSkill"
 
 [tool.uv.sources]
+swarmauri_standard = { workspace = true }
 swarmauri_base = { workspace = true }
 
 [tool.pytest.ini_options]

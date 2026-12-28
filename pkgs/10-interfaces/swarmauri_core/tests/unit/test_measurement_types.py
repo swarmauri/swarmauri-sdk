@@ -1,5 +1,5 @@
 import pytest
-from swarmauri_core.measurements.types import (
+from swarmauri_measurementrecords_default import (
     ConfusionMatrix,
     MeasurementResult,
 )

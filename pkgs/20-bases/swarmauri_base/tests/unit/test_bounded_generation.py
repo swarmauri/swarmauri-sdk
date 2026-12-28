@@ -1,3 +1,5 @@
+from swarmauri_modelcapabilities_default import ModelCapabilities
+from pydantic import Field
 from contextlib import nullcontext
 from types import SimpleNamespace
 from unittest.mock import Mock
@@ -8,10 +10,12 @@ from swarmauri_base.models.BoundedGenerationMixin import BoundedGenerationMixin
 from swarmauri_base.models.TextGenerationModelBase import (
     TextGenerationModelBase,
 )
-from swarmauri_core.models.ITextGenerationModel import GenerationRequest
+from swarmauri_modelrecords_default import GenerationRequest
 
 
 class LocalModel(BoundedGenerationMixin, TextGenerationModelBase):
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
+
     def _load_backend(self, root, config):
         runtime = Mock()
         runtime.inference_mode.return_value = nullcontext()

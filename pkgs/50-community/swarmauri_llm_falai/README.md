@@ -123,9 +123,9 @@ poetry add swarmauri_llm_falai
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_llm_falai/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_llm_falai import FalAIVisionModel
+from swarmauri_llm_falai import FalVLM
 
-model = FalAIVisionModel(api_key="FAL_KEY")
+model = FalVLM(api_key="FAL_KEY")
 
 answer = model.predict(
     image_url="https://llava-vl.github.io/static/images/monalisa.jpg",
@@ -150,9 +150,9 @@ The example demonstrates the documented `swarmauri_llm_falai` source boundary or
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_llm_falai/docs/readme/usage.py).
 
 ```python
-from swarmauri_llm_falai import FalAIVisionModel
+from swarmauri_llm_falai import FalVLM
 
-model = FalAIVisionModel(api_key="FAL_KEY")
+model = FalVLM(api_key="FAL_KEY")
 
 answer = model.predict(
     image_url="https://llava-vl.github.io/static/images/monalisa.jpg",

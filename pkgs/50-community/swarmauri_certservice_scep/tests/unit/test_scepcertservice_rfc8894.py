@@ -2,7 +2,8 @@ import pytest
 import httpx
 
 from swarmauri_certservice_scep import ScepCertService
-from swarmauri_core.crypto.types import KeyRef, KeyType, KeyUse, ExportPolicy
+from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 
 
 class DummyResp:
@@ -24,10 +25,10 @@ async def test_sign_cert_rfc8894(monkeypatch) -> None:
         return DummyResp()
 
     monkeypatch.setattr(httpx, "post", fake_post)
-    ca_key = KeyRef(
+    ca_key = CryptoKeyRef(
         kid="k",
         version=1,
-        type=KeyType.RSA,
+        key_type=KeyType.RSA,
         uses=(KeyUse.SIGN,),
         export_policy=ExportPolicy.PUBLIC_ONLY,
     )

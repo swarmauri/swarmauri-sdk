@@ -1,4 +1,11 @@
 from .IToolStepModel import IToolStepModel
-from .ToolStep import ProposedToolCall, ToolStep, ToolStepResult
+from .IProposedToolCall import IProposedToolCall
+from .IToolStep import IToolStep
+from .IToolStepResult import IToolStepResult
 
-__all__ = ["IToolStepModel", "ProposedToolCall", "ToolStep", "ToolStepResult"]
+__all__ = [
+    "IToolStepModel",
+    "IProposedToolCall",
+    "IToolStep",
+    "IToolStepResult",
+]

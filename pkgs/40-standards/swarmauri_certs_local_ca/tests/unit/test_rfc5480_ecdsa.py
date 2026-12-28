@@ -5,20 +5,22 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 
 from swarmauri_certs_local_ca import LocalCaCertService
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
-def _key() -> KeyRef:
+def _key() -> ICryptoKeyRef:
     sk = ec.generate_private_key(ec.SECP256R1())
     pem = sk.private_bytes(
         serialization.Encoding.PEM,
         serialization.PrivateFormat.PKCS8,
         serialization.NoEncryption(),
     )
-    return KeyRef(
+    return CryptoKeyRef(
         kid="ec",
         version=1,
-        type=KeyType.EC,
+        key_type=KeyType.EC,
         uses=(KeyUse.SIGN,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=pem,

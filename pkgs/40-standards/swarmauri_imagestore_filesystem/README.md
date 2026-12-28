@@ -104,7 +104,7 @@ import asyncio
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from swarmauri_core.image_stores import StoredImage
+from swarmauri_storedimage_default import StoredImage
 from swarmauri_imagestore_filesystem import FilesystemImageStore
 
 
@@ -139,7 +139,7 @@ import asyncio
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from swarmauri_core.image_stores import StoredImage
+from swarmauri_storedimage_default import StoredImage
 from swarmauri_imagestore_filesystem import FilesystemImageStore
 
 

@@ -7,8 +7,7 @@ from collections.abc import Mapping
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict
-from swarmauri_core.billing import ISubscriptions
-from swarmauri_core.billing.protos import SubscriptionSpecProto
+from swarmauri_core.billing import ISubscriptions, ISubscriptionSpec
 
 from .utils import require_idempotency
 
@@ -19,7 +18,7 @@ class SubscriptionsMixin(ISubscriptions, BaseModel):
     model_config = ConfigDict(arbitrary_types_allowed=True, extra="allow")
 
     def create_subscription(
-        self, spec: SubscriptionSpecProto, *, idempotency_key: str
+        self, spec: ISubscriptionSpec, *, idempotency_key: str
     ) -> Mapping[str, Any]:
         require_idempotency(idempotency_key)
         return self._create_subscription(spec, idempotency_key=idempotency_key)
@@ -33,7 +32,7 @@ class SubscriptionsMixin(ISubscriptions, BaseModel):
 
     @abstractmethod
     def _create_subscription(
-        self, spec: SubscriptionSpecProto, *, idempotency_key: str
+        self, spec: ISubscriptionSpec, *, idempotency_key: str
     ) -> Mapping[str, Any]:
         """Create a subscription in the provider system."""
 

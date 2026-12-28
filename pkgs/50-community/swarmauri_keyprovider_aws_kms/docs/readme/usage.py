@@ -1,12 +1,9 @@
 import asyncio
 
 from swarmauri_keyprovider_aws_kms import AwsKmsKeyProvider
-from swarmauri_core.key_providers.types import (
-    ExportPolicy,
-    KeyAlg,
-    KeyClass,
-    KeySpec,
-)
+from swarmauri_base.crypto.enums import ExportPolicy
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_keyspec_default import KeySpec
 
 
 async def main() -> None:

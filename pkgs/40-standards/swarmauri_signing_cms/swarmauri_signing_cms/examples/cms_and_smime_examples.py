@@ -14,7 +14,7 @@ from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 
-from swarmauri_core.signing.types import Signature
+from swarmauri_core.signing import ISignature
 from swarmauri_signing_cms import CMSSigner
 
 
@@ -76,7 +76,7 @@ async def cms_detached_signature(
     signer: CMSSigner,
     key_ref: dict[str, object],
     trust: Iterable[str],
-) -> Signature:
+) -> ISignature:
     """Produce and verify a detached CMS signature for raw bytes."""
 
     payload = b"Important release payload"
@@ -146,7 +146,7 @@ Swarmauri SDK
     return envelope
 
 
-def describe_certificate_chain(signature: Signature) -> list[str]:
+def describe_certificate_chain(signature: ISignature) -> list[str]:
     """
     Return human readable subject strings extracted from ``cert_chain_der``.
     """

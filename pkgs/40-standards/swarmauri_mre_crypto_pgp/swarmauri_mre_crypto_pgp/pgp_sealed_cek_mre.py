@@ -20,15 +20,14 @@ from typing import (
 import os
 
 from swarmauri_core.mre_crypto.IMreCrypto import IMreCrypto
-from swarmauri_core.crypto.types import Alg, KeyRef
+from swarmauri_core.crypto.types import Alg
+from swarmauri_core.crypto import ICryptoKeyRef
 
 try:  # type-checking only
-    from swarmauri_core.mre_crypto.types import (
-        MultiRecipientEnvelope,
-        RecipientId,
-    )
+    from swarmauri_core.mre_crypto import IMultiRecipientEnvelope
+    from swarmauri_core.mre_crypto.types import RecipientId
 except Exception:  # pragma: no cover - typing fallback
-    MultiRecipientEnvelope = Dict[str, Any]  # type: ignore
+    IMultiRecipientEnvelope = Dict[str, Any]  # type: ignore
     RecipientId = str  # type: ignore
 
 try:  # pragma: no cover - optional runtime dep
@@ -71,7 +70,7 @@ def _ensure_pgpy() -> None:
 # ---------------------------------------------------------------------------
 
 
-def _load_pgpy_pubkey(rec: KeyRef) -> Tuple[str, "pgpy.PGPKey"]:
+def _load_pgpy_pubkey(rec: ICryptoKeyRef) -> Tuple[str, "pgpy.PGPKey"]:
     _ensure_pgpy()
     if isinstance(rec, dict):
         kind = rec.get("kind")
@@ -99,7 +98,7 @@ def _load_pgpy_pubkey(rec: KeyRef) -> Tuple[str, "pgpy.PGPKey"]:
 
 
 def _load_pgpy_privkey(
-    my: KeyRef, *, passphrase: Optional[bytes | str]
+    my: ICryptoKeyRef, *, passphrase: Optional[bytes | str]
 ) -> "pgpy.PGPKey":
     _ensure_pgpy()
     if isinstance(my, dict):
@@ -164,7 +163,7 @@ class PGPSealedCekMreCrypto(IMreCrypto):
 
     async def encrypt_for_many(
         self,
-        recipients: Sequence[KeyRef],
+        recipients: Sequence[ICryptoKeyRef],
         pt: bytes,
         *,
         payload_alg: Optional[Alg] = None,
@@ -173,7 +172,7 @@ class PGPSealedCekMreCrypto(IMreCrypto):
         aad: Optional[bytes] = None,
         shared: Optional[Mapping[str, bytes]] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> MultiRecipientEnvelope:
+    ) -> IMultiRecipientEnvelope:
         mode = mode or "sealed_cek+aead"
         if mode != "sealed_cek+aead":
             raise ValueError(
@@ -207,7 +206,7 @@ class PGPSealedCekMreCrypto(IMreCrypto):
             header_bytes = bytes(enc.__bytes__())
             rec_headers.append({"id": rid, "header": header_bytes})
 
-        env: MultiRecipientEnvelope = {
+        env: IMultiRecipientEnvelope = {
             "mode": "sealed_cek+aead",
             "payload": {
                 "kind": "aead",
@@ -226,8 +225,8 @@ class PGPSealedCekMreCrypto(IMreCrypto):
 
     async def open_for(
         self,
-        my_identity: KeyRef,
-        env: MultiRecipientEnvelope,
+        my_identity: ICryptoKeyRef,
+        env: IMultiRecipientEnvelope,
         *,
         aad: Optional[bytes] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -271,8 +270,8 @@ class PGPSealedCekMreCrypto(IMreCrypto):
 
     async def open_for_many(
         self,
-        my_identities: Sequence[KeyRef],
-        env: MultiRecipientEnvelope,
+        my_identities: Sequence[ICryptoKeyRef],
+        env: IMultiRecipientEnvelope,
         *,
         aad: Optional[bytes] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -294,13 +293,13 @@ class PGPSealedCekMreCrypto(IMreCrypto):
 
     async def rewrap(
         self,
-        env: MultiRecipientEnvelope,
+        env: IMultiRecipientEnvelope,
         *,
-        add: Optional[Sequence[KeyRef]] = None,
+        add: Optional[Sequence[ICryptoKeyRef]] = None,
         remove: Optional[Sequence[RecipientId]] = None,
         recipient_alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> MultiRecipientEnvelope:
+    ) -> IMultiRecipientEnvelope:
         if env.get("mode") != "sealed_cek+aead":
             raise ValueError("Unsupported envelope mode for rewrap.")
         if recipient_alg and recipient_alg != "OpenPGP-SEAL":
