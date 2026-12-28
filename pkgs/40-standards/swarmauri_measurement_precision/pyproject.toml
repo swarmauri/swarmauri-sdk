@@ -16,8 +16,10 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
+    "swarmauri_base>=0.11.7,<0.12",
+    "swarmauri_core",
     "swarmauri_measurementrecords_default",
-"swarmauri_base>=0.11.7,<0.12"]
+]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
@@ -27,6 +29,7 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 PrecisionMeasurement = "swarmauri_measurement_precision:PrecisionMeasurement"
 
 [tool.uv.sources]
+swarmauri_core = { workspace = true }
 swarmauri_measurementrecords_default = { workspace = true }
 swarmauri_base = { workspace = true }
 
