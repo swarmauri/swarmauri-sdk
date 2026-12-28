@@ -1,5 +1,7 @@
 """Exercise the native installed tool against real local TLS recipients."""
 
+import gzip
+import importlib
 import importlib.metadata
 import json
 import socket
@@ -9,6 +11,8 @@ import ssl
 import subprocess
 import threading
 import traceback
+import tracemalloc
+import types
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
@@ -62,6 +66,7 @@ def recipient(tmp_path, monkeypatch):
                     "host": self.headers["Host"],
                     "path": self.path,
                     "auth": self.headers["Authorization"],
+                    "encoding": self.headers["Accept-Encoding"],
                     "body": json.loads(
                         self.rfile.read(int(self.headers["Content-Length"]))
                     ),
@@ -77,8 +82,10 @@ def recipient(tmp_path, monkeypatch):
                     "Location",
                     f"https://api.context.dev:{self.server.server_port}/leak",
                 )
-            self.end_headers()
             body = state.get("raw", json.dumps(state["payload"]).encode())
+            for name, value in state.get("headers", {}).items():
+                self.send_header(name, value)
+            self.end_headers()
             self.wfile.write(body)
 
         def do_GET(self):
@@ -140,6 +147,7 @@ def test_native_call_registration_and_serialization(recipient):
             "host": "api.context.dev",
             "path": "/v1/search",
             "auth": f"Bearer {KEY}",
+            "encoding": "gzip",
             "body": {
                 "query": "public retrieval",
                 "index": {"id": "web", "highlights": {}},
@@ -264,6 +272,82 @@ def test_requested_boundary_and_over_return_are_bounded(recipient, limit):
     )
     assert len(result["results"]) == limit
     assert seen[0]["body"]["limit"] == limit
+
+
+@pytest.mark.parametrize("encoding", [None, "gzip"])
+@pytest.mark.parametrize("content_length", [True, False])
+@pytest.mark.parametrize("extra_bytes", [0, 1])
+def test_decoded_response_size_is_bounded(
+    recipient, monkeypatch, encoding, content_length, extra_bytes
+):
+    module = importlib.import_module(ContextDevSearchTool.__module__)
+    state, seen = recipient
+    body = json.dumps({"results": [RESULT]}).encode()
+    monkeypatch.setattr(module, "MAX_RESPONSE_BYTES", len(body))
+    # A trailing space keeps the document valid JSON, only one byte longer.
+    body += b" " * extra_bytes
+    state["raw"] = gzip.compress(body) if encoding else body
+    headers = {"Content-Encoding": encoding} if encoding else {}
+    if content_length:
+        headers["Content-Length"] = str(len(state["raw"]))
+    state["headers"] = headers
+    parsed = []
+    loads = json.loads
+
+    def recording_loads(data, *args, **kwargs):
+        parsed.append(bytes(data))
+        return loads(data, *args, **kwargs)
+
+    tool = ContextDevSearchTool(api_key=KEY)
+    monkeypatch.setattr(
+        module, "json", types.SimpleNamespace(loads=recording_loads)
+    )
+    if not extra_bytes:
+        assert tool(query="public") == {"results": [RESULT]}
+        assert parsed == [body]
+    else:
+        with pytest.raises(RuntimeError, match="too large") as error:
+            tool(query="public")
+        text = "".join(traceback.format_exception(error.value))
+        assert KEY not in text and RESULT["title"] not in str(error.value)
+        assert error.value.__context__ is None
+        assert parsed == []
+    assert len(seen) == 1
+
+
+def test_highly_compressed_response_is_not_expanded_in_memory(recipient):
+    state, seen = recipient
+    state["raw"] = gzip.compress(bytes(64 * 1024 * 1024))
+    state["headers"] = {"Content-Encoding": "gzip"}
+    assert len(state["raw"]) < 128 * 1024
+    tool = ContextDevSearchTool(api_key=KEY)
+    tracemalloc.start()
+    try:
+        with pytest.raises(RuntimeError, match="too large"):
+            tool(query="public")
+        peak = tracemalloc.get_traced_memory()[1]
+    finally:
+        tracemalloc.stop()
+    assert peak < 16 * 1024 * 1024
+    assert seen[0]["encoding"] == "gzip"
+
+
+@pytest.mark.parametrize(
+    ("encoding", "raw"),
+    [
+        ("gzip", b"not gzip"),
+        ("br", b"{}"),
+        ("gzip", gzip.compress(b'{"results": []}')[:-1]),
+        ("gzip", gzip.compress(b'{"results": []}') + gzip.compress(b" ")),
+    ],
+)
+def test_undecodable_response_has_private_error(recipient, encoding, raw):
+    state, _ = recipient
+    state["raw"] = raw
+    state["headers"] = {"Content-Encoding": encoding}
+    with pytest.raises(RuntimeError, match="request failed") as error:
+        ContextDevSearchTool(api_key=KEY)(query="public")
+    assert error.value.__context__ is None
 
 
 def test_closed_connection_has_private_error(recipient):
