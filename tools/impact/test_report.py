@@ -5,7 +5,7 @@ import re
 import pytest
 import yaml
 
-from tools.impact.report import ENGINE, RELEASE, ROOT, main, summary
+from tools.impact.report import RELEASE, ROOT, main, summary
 
 
 def workflow(name):
@@ -35,28 +35,31 @@ def test_separate_and_read_only():
 
 def test_pin_and_summary_only_scope():
     steps = workflow("blastimpact.yml")["jobs"]["report"]["steps"]
-    assert steps[0]["id"] == "access"
-    assert steps[0]["env"] == {"HAS_KEY": "${{ secrets.BLASTIMPACT_READ_KEY != '' }}"}
-    assert all(s["if"] == "steps.access.outputs.ready == 'true'" for s in steps[1:3])
-    assert steps[2]["id"] == "wrapper"
-    assert "test -f sdk/tools/impact/report.py" in steps[2]["run"]
-    assert all(s["if"] == "steps.wrapper.outputs.ready == 'true'" for s in steps[3:])
-    sdk, analyzer = [
+    assert "secrets" not in str(steps)
+    assert "ssh-key" not in str(steps)
+    assert "swarmauri/blastimpact" not in str(steps)
+    (sdk,) = [
         s["with"] for s in steps if s.get("uses", "").startswith("actions/checkout@")
     ]
     assert sdk["ref"] == "${{ github.event.pull_request.base.sha }}"
     assert sdk["fetch-depth"] == "0"
-    assert sdk["persist-credentials"] == analyzer["persist-credentials"] == "false"
-    assert re.fullmatch(r"[0-9a-f]{40}", ENGINE)
-    assert analyzer["ref"] == ENGINE
-    assert "token" not in analyzer
-    assert analyzer["ssh-key"] == "${{ secrets.BLASTIMPACT_READ_KEY }}"
-    assert "ssh-key" not in sdk
-    assert "ssh-strict" not in analyzer or analyzer["ssh-strict"] == "true"
-    assert analyzer["sparse-checkout"] == "packages/blastimpact"
-    assert analyzer["repository"] == "swarmauri/blastimpact"
+    assert sdk["persist-credentials"] == "false"
+    assert "repository" not in sdk
+    pin = (ROOT / "tools/impact/requirements.lock").read_text().strip()
+    assert re.fullmatch(
+        rf"blastimpact=={re.escape(RELEASE)} --hash=sha256:[0-9a-f]{{64}}", pin
+    )
+    install = steps[-2]["run"]
+    assert pin in install
+    assert "sdk/tools/impact/requirements.lock" in install
+    assert "--index-url https://pypi.org/simple" in install
+    assert "--require-hashes" in install
+    assert "--only-binary=:all:" in install
+    assert "--no-deps" in install
+    assert " -I -m venv " in install
+    assert " -I -m blastimpact impact --repo sdk" in steps[-1]["run"]
     assert not any("upload-artifact" in step.get("uses", "") for step in steps)
-    assert "python -I -S sdk/tools/impact/report.py" in steps[-1]["run"]
+    assert " -I sdk/tools/impact/report.py" in steps[-1]["run"]
     assert '--summary "$summary"' in steps[-1]["run"]
     assert 'cat "$summary" >> "$GITHUB_STEP_SUMMARY"' in steps[-1]["run"]
     assert "--json" not in steps[-1]["run"]
@@ -64,15 +67,13 @@ def test_pin_and_summary_only_scope():
     assert "outputs" not in workflow("blastimpact.yml")["jobs"]["report"]
 
 
-def test_wrong_revision_stops_before_analysis(tmp_path, monkeypatch):
+def test_wrong_version_stops_before_analysis(tmp_path, monkeypatch):
     output = tmp_path / "report.json"
     summary_path = tmp_path / "summary.md"
     monkeypatch.setattr(
         "sys.argv",
         [
             "report.py",
-            "--engine",
-            str(tmp_path),
             "--base",
             "HEAD^",
             "--head",
@@ -83,8 +84,8 @@ def test_wrong_revision_stops_before_analysis(tmp_path, monkeypatch):
             str(summary_path),
         ],
     )
-    monkeypatch.setattr("subprocess.check_output", lambda *args, **kwargs: "0" * 40)
-    with pytest.raises(SystemExit, match="BlastImpact revision mismatch"):
+    monkeypatch.setattr("tools.impact.report.version", lambda name: "0.1.0a1")
+    with pytest.raises(SystemExit, match="BlastImpact version mismatch"):
         main()
     assert not output.exists()
     assert not summary_path.exists()
@@ -104,7 +105,7 @@ def test_summary_distinguishes_fallback_and_never_renders_pr_paths():
         "warnings": {"dynamic import": ["<script>"]},
     }
     message = summary(data)
-    assert RELEASE in message and ENGINE[:12] in message
+    assert f"blastimpact=={RELEASE}" in message
     assert "Static candidates | 3" in message
     assert "Total including fallback | 4" in message
     assert "symbol evidence | 1" in message
