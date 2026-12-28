@@ -3,6 +3,7 @@
 import asyncio
 import inspect
 import pkgutil
+from typing import Literal, get_args, get_origin
 from pathlib import Path
 from importlib import import_module
 from importlib.util import find_spec
@@ -84,6 +85,10 @@ def verify_component_bases():
             seen.add(name)
             assert DynamicBase._registry[name]["model_cls"] is cls, name
             assert cls.__mro__.count(ComponentBase) == 1, name
+            tag = cls.model_fields["type"]
+            assert get_origin(tag.annotation) is Literal, name
+            assert get_args(tag.annotation) == (tag.default,), name
+            assert tag.default == name, name
             for parent in cls.__bases__:
                 if parent.__module__.startswith("swarmauri_core."):
                     assert cls.__mro__.index(parent) < cls.__mro__.index(

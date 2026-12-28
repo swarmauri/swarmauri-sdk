@@ -1,6 +1,7 @@
 """Common provider endpoint settings."""
 
-from typing import Literal
+from typing import Annotated, Literal
+from swarmauri_base._component_metadata import resource_aliases
 
 from pydantic import Field
 from swarmauri_core.model_providers.IProviderEndpoint import IProviderEndpoint
@@ -12,9 +13,13 @@ from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 class ProviderEndpointBase(IProviderEndpoint, ComponentBase):
     base_url: str | None = None
     region: str | None = None
-    resource: str = Field(
-        default=ResourceTypes.MODEL_PROVIDER.value, frozen=True
-    )
+    resource: Annotated[
+        Literal["ProviderEndpoint"],
+        resource_aliases(
+            ResourceTypes.PROVIDER_ENDPOINT.value,
+            ResourceTypes.MODEL_PROVIDER.value,
+        ),
+    ] = Field(default=ResourceTypes.PROVIDER_ENDPOINT.value, frozen=True)
     type: Literal["ProviderEndpointBase"] = "ProviderEndpointBase"
 
     def resolve(self, capability: str) -> str:

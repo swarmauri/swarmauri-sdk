@@ -9,11 +9,7 @@ from swarmauri_values.delegation import Grant, DelegatedCredential
 from swarmauri_values.permissions import Permission
 from swarmauri_values.documents import Document
 from swarmauri_values.vectors import Vector
-from swarmauri_values.messages import (
-    HumanMessage,
-    AnswerMessage,
-    QuestionMessage,
-)
+from swarmauri_values.messages import Message
 from swarmauri_values.tools import Parameter, ApprovalSettings
 from swarmauri_values.live_models.inputs import AudioInput
 from swarmauri_values.live_models.events import AudioDeltaEvent
@@ -60,17 +56,14 @@ def test_document_vector():
 
 def test_messages_do_not_read_attachments(tmp_path):
     path = str(tmp_path / "missing.png")
-    m = HumanMessage.model_validate(
-        {"content": [{"type": "image_url", "image_url": {"url": path}}]}
+    m = Message.model_validate(
+        {
+            "role": "user",
+            "content": [{"type": "image_url", "image_url": {"url": path}}],
+        }
     )
     assert m.content[0]["image_url"]["url"] == path
-    q = QuestionMessage(content="Continue?")
-    a = AnswerMessage(question_id=q.question_id, answer={"approved": False})
-    assert (
-        AnswerMessage.model_validate_json(a.model_dump_json()).question_id
-        == q.question_id
-    )
-    assert (q.role, a.role) == ("assistant", "user")
+    assert Message.model_validate_json(m.model_dump_json()) == m
 
 
 def test_tenant_and_revocation():
@@ -126,3 +119,20 @@ def test_provider_and_tool_data():
         items={"type": "object", "properties": {"count": {"type": "integer"}}},
     )
     assert Parameter.model_validate_json(p.model_dump_json()).items == p.items
+
+
+def test_live_data_legacy_names_and_tags():
+    from swarmauri_values.live_models import (
+        LiveEventBase,
+        LiveInputBase,
+        LiveEventData,
+        LiveInputData,
+    )
+
+    assert LiveEventData is LiveEventBase
+    assert LiveInputData is LiveInputBase
+    for cls, tag in [
+        (LiveInputData, "LiveInputBase"),
+        (LiveEventData, "LiveEventBase"),
+    ]:
+        assert cls.model_validate({"type": tag}).model_dump()["type"] == tag

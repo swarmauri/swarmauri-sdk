@@ -1,14 +1,23 @@
 # File: swarmauri_core/tools/ToolBase.py
 
+from swarmauri_base.DynamicBase import FullUnion
 from abc import abstractmethod
+from inspect import get_annotations
 from typing import Any, Literal
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from swarmauri_core.tools.ITool import ITool
 
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 from swarmauri_base.guardrails.GuardrailMixin import GuardrailMixin
 from swarmauri_base.tools.ParameterBase import ParameterBase
+
+
+def _parameter_tag(value):
+    """Legacy recipes omit the tag on ordinary parameter dictionaries."""
+    if isinstance(value, dict) and "type" not in value:
+        return {**value, "type": "ParameterBase"}
+    return value
 
 
 @ComponentBase.register_model()
@@ -23,10 +32,23 @@ class ToolBase(GuardrailMixin, ITool, ComponentBase):
 
     name: str
     description: str | None = None
-    parameters: list[ParameterBase] = Field(default_factory=list)
+    parameters: list[FullUnion[ParameterBase]] = Field(default_factory=list)
     _guard_operations = {"__call__": "tool.execute"}
     resource: str | None = Field(default=ResourceTypes.TOOL.value)
     type: Literal["ToolBase"] = "ToolBase"
+
+    @field_validator("parameters", mode="before")
+    @classmethod
+    def _restore_parameters(cls, value):
+        # A subclass can declare a narrower parameter schema with its own tag.
+        owner = next(
+            parent
+            for parent in cls.__mro__
+            if "parameters" in get_annotations(parent)
+        )
+        if owner is ToolBase and isinstance(value, (list, tuple)):
+            return [_parameter_tag(item) for item in value]
+        return value
 
     def call(self, *args, **kwargs) -> Any:
         """

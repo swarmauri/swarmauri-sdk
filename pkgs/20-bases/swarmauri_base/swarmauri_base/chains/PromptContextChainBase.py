@@ -1,3 +1,4 @@
+from swarmauri_base.DynamicBase import FullUnion
 import re
 from typing import Type
 from typing import Any, ClassVar, Literal
@@ -25,13 +26,13 @@ class PromptContextChainBase(
 ):
     matrix_factory: ClassVar[Type[PromptMatrixBase]]
     step_factory: ClassVar[Type[ChainStepBase]]
-    prompt_matrix: PromptMatrixBase
+    prompt_matrix: FullUnion[PromptMatrixBase]
     agents: list[SubclassUnion[AgentBase]] = Field(default_factory=list)
     context: dict[str, Any] = Field(default_factory=dict)
     llm_kwargs: dict[str, Any] = Field(default_factory=dict)
-    response_matrix: PromptMatrixBase | None = None
+    response_matrix: FullUnion[PromptMatrixBase] | None = None
     current_step_index: int = 0
-    steps: list[Any] = Field(default_factory=list)
+    steps: list[FullUnion[ChainStepBase]] = Field(default_factory=list)
     resource: str | None = Field(default=ResourceTypes.CHAIN.value)
     type: Literal["PromptContextChainBase"] = "PromptContextChainBase"
 
@@ -39,12 +40,13 @@ class PromptContextChainBase(
         super().__init__(**data)
         # Now that the instance is created, we can safely access
         # `prompt_matrix.shape`
-        self.response_matrix = self.matrix_factory(
-            matrix=[
-                [None for _ in range(self.prompt_matrix.shape[1])]
-                for _ in range(self.prompt_matrix.shape[0])
-            ]
-        )
+        if self.response_matrix is None:
+            self.response_matrix = self.matrix_factory(
+                matrix=[
+                    [None for _ in range(self.prompt_matrix.shape[1])]
+                    for _ in range(self.prompt_matrix.shape[0])
+                ]
+            )
 
     def execute(self, build_dependencies=True) -> None:
         """

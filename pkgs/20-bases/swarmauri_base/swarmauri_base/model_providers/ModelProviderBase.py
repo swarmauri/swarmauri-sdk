@@ -8,6 +8,7 @@ from swarmauri_core.model_providers.IModelProvider import IModelProvider
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 from swarmauri_base.guardrails.GuardrailMixin import GuardrailMixin
 
+from swarmauri_base.DynamicBase import FullUnion
 from .ModelCatalogBase import ModelCatalogBase
 from .ProviderAuthBase import ProviderAuthBase
 from .ProviderConnectionConfig import ProviderConnectionConfig
@@ -24,10 +25,10 @@ class ModelProviderBase(GuardrailMixin, IModelProvider, ComponentBase):
     project: str | None = None
     region: str | None = None
     default_headers: dict[str, str] = Field(default_factory=dict)
-    endpoints: ProviderEndpointBase
+    endpoints: FullUnion[ProviderEndpointBase]
     auth: ProviderAuthBase = Field(exclude=True)
-    catalog: ModelCatalogBase
-    error_mapper: ProviderErrorMapperBase
+    catalog: FullUnion[ModelCatalogBase]
+    error_mapper: FullUnion[ProviderErrorMapperBase]
     timeout: float = Field(default=600.0, gt=0)
     max_retries: int = Field(default=3, ge=0)
     options: dict[str, Any] = Field(default_factory=dict)

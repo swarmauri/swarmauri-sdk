@@ -1,9 +1,9 @@
 from typing import Any, Literal
 
-from swarmauri_values.live_models.LiveInputBase import LiveInputBase
+from swarmauri_values.live_models.LiveInputData import LiveInputData
 
 
-class ToolResultInput(LiveInputBase):
+class ToolResultInput(LiveInputData):
     kind: Literal["tool_result"] = "tool_result"
     call_id: str
     payload: Any

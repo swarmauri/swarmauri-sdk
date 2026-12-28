@@ -11,7 +11,7 @@ from swarmauri_base.retrievers.RetrieverBase import RetrieverBase
 
 @ComponentBase.register_model()
 class DocumentStoreRetrieveBase(IDocumentRetrieve, RetrieverBase):
-    resource: ResourceTypes = Field(default=ResourceTypes.DOCUMENT_STORE.value)
+    resource: str = Field(default=ResourceTypes.DOCUMENT_STORE.value)
     model_config = ConfigDict(extra="forbid", arbitrary_types_allowed=True)
     type: Literal["DocumentStoreRetrieveBase"] = "DocumentStoreRetrieveBase"
 

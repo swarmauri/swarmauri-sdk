@@ -8,7 +8,7 @@ from typing import Any, Literal
 from urllib.parse import unquote, urlsplit
 
 from pydantic import Field
-from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
+from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.transports.bidirectional.BidirectionalStreamClientBase import (  # noqa: E501
     BidirectionalStreamClientBase,
 )
@@ -25,7 +25,6 @@ class AwsEventStreamClient(BidirectionalStreamClientBase):
     region: str = "us-east-1"
     sdk_client_factory: Any = Field(default=None, exclude=True)
     type: Literal["AwsEventStreamClient"] = "AwsEventStreamClient"
-    resource: str = Field(default=ResourceTypes.TRANSPORT.value, frozen=True)
 
     @staticmethod
     def _run_sync(awaitable: Any) -> Any:

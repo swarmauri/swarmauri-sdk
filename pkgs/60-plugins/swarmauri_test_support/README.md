@@ -37,7 +37,7 @@ Apply time limits to SDK test functions.
 
 ### Why This Package
 
-`swarmauri_test_support` isolates this responsibility: Apply time limits to SDK test functions. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_test_support/swarmauri_test_support/__init__.py) exposes `timeout`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
+`swarmauri_test_support` isolates this responsibility: Apply time limits to SDK test functions. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_test_support/src/swarmauri_test_support/__init__.py) exposes `timeout`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
 
 ### When to Use
 
@@ -45,8 +45,10 @@ Use this module to apply time limits to sdk test functions.
 
 ### Features
 
-- Export `timeout` with SDK interface/base-class inheritance and entry-point discovery.
-- Validate timeout data through the existing `Python` contract.
+- Apply per-test time limits with `timeout`.
+- Enable the shared wire ownership check with
+  `pytest_plugins = ("swarmauri_test_support.wire",)` in a test module.
+  Pass the installed package to the `assert_specs_ownership` fixture.
 - Use the helper without component registration.
 - Support Python 3.11, 3.12, 3.13, 3.14, and 3.15.
 
@@ -145,7 +147,7 @@ See [the complete architecture and deployment guide](../../../docs/examples/comp
 
 ### Configuration
 
-Configure `swarmauri_test_support` through the APIs in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_test_support/swarmauri_test_support/__init__.py); its [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_test_support/pyproject.toml) describes installation requirements, not an implicit service configuration. No additional package-global configuration contract is inferred from dependencies.
+Configure `swarmauri_test_support` through the APIs in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_test_support/src/swarmauri_test_support/__init__.py); its [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_test_support/pyproject.toml) describes installation requirements, not an implicit service configuration. No additional package-global configuration contract is inferred from dependencies.
 
 ### Error Handling
 
@@ -169,7 +171,7 @@ Import namespace: `swarmauri_test_support`.
 
 Source-declared exports or types: `timeout`.
 
-Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_test_support/swarmauri_test_support/__init__.py) for exact signatures; this inventory does not designate every internal module as stable.
+Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_test_support/src/swarmauri_test_support/__init__.py) for exact signatures; this inventory does not designate every internal module as stable.
 
 ### Entry Points
 
@@ -203,7 +205,7 @@ This README does not establish a standalone health endpoint for `swarmauri_test_
 
 ### Security and Resource Limits
 
-Apply the input, credential, and resource constraints implemented in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_test_support/swarmauri_test_support/__init__.py). The `swarmauri_test_support` README gate is a documentation check, not a security review or a substitute for the implementation’s limits and caller authorization.
+Apply the input, credential, and resource constraints implemented in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_test_support/src/swarmauri_test_support/__init__.py). The `swarmauri_test_support` README gate is a documentation check, not a security review or a substitute for the implementation’s limits and caller authorization.
 
 ### Compatibility
 
@@ -230,7 +232,7 @@ No external certification is asserted for `swarmauri_test_support` by this docum
 
 ### Evidence
 
-The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml) records mechanical documentation results for its tested commit. The [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_test_support/swarmauri_test_support/__init__.py) and example sources support the package-boundary description; external runtime behavior requires its own test evidence.
+The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml) records mechanical documentation results for its tested commit. The [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_test_support/src/swarmauri_test_support/__init__.py) and example sources support the package-boundary description; external runtime behavior requires its own test evidence.
 
 ---
 
@@ -242,7 +244,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 ### How
 
-**How do I start?** Install or synchronize the environment under Getting Started, follow the maintained example for `swarmauri_test_support`, and consult [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_test_support/swarmauri_test_support/__init__.py) for the exact types and signatures involved.
+**How do I start?** Install or synchronize the environment under Getting Started, follow the maintained example for `swarmauri_test_support`, and consult [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_test_support/src/swarmauri_test_support/__init__.py) for the exact types and signatures involved.
 
 ### When
 
@@ -254,7 +256,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 ### More Documentation
 
-The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/master/CONTRIBUTING.md), [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_test_support/swarmauri_test_support/__init__.py), and [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_test_support/pyproject.toml) provide the supporting context for `swarmauri_test_support`. The [README policy](https://github.com/groupsum/readme-standards/blob/master/docs/outline.md) defines the common document structure.
+The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/master/CONTRIBUTING.md), [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_test_support/src/swarmauri_test_support/__init__.py), and [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_test_support/pyproject.toml) provide the supporting context for `swarmauri_test_support`. The [README policy](https://github.com/groupsum/readme-standards/blob/master/docs/outline.md) defines the common document structure.
 
 ### Related Packages
 

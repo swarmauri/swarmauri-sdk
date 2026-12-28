@@ -5,9 +5,8 @@ from __future__ import annotations
 import datetime as _dt
 from typing import Iterable, Mapping, Optional, Sequence, Dict, Any, Literal
 
-from pydantic import Field
 
-from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
+from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.certs.CertServiceBase import CertServiceBase
 from swarmauri_core.certs.ICertService import (
     SubjectSpec,
@@ -213,9 +212,6 @@ def _key_version_from_keyref(ref: ICryptoKeyRef) -> str:
 class GcpKmsCertService(CertServiceBase):
     """Certificate service using Google Cloud KMS for key operations."""
 
-    resource: Optional[str] = Field(
-        default=ResourceTypes.CRYPTO.value, frozen=True
-    )
     type: Literal["GcpKmsCertService"] = "GcpKmsCertService"
 
     def __init__(self, *, client=None) -> None:

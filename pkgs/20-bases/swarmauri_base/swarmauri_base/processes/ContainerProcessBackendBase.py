@@ -1,3 +1,4 @@
+from abc import abstractmethod
 import subprocess
 from collections.abc import Callable
 from threading import Lock, Timer
@@ -85,6 +86,7 @@ class ContainerProcessBackendBase(IProcessBackend, ComponentBase):
         super().__init__(transport=transport)
         self._request_factory = request_factory
 
+    @abstractmethod
     def _exec(self, workspace: str, argv: tuple[str, ...], interactive=False):
         raise NotImplementedError
 

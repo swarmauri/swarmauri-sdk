@@ -2,24 +2,18 @@
 
 from __future__ import annotations
 
+from abc import abstractmethod
 from collections.abc import Iterable, Mapping
 from datetime import datetime, timezone
-from typing import Type
-from typing import ClassVar
+from typing import ClassVar, Literal, Type
 
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
-from swarmauri_base.pop.enums import BindType, Feature, PoPKind
 from swarmauri_core.pop import (
     ICnfBinding,
     IHttpParts,
+    IPoPVerifyPolicy,
     KeyResolver,
     ReplayHooks,
-    IPoPVerifyPolicy,
-)
-from swarmauri_base.pop.errors import (
-    PoPBindingError,
-    PoPParseError,
-    PoPVerificationError,
 )
 from swarmauri_core.pop import (
     IPoPVerifier as IPopVerifier,
@@ -27,6 +21,12 @@ from swarmauri_core.pop import (
 
 from swarmauri_base import register_model
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
+from swarmauri_base.pop.enums import BindType, Feature, PoPKind
+from swarmauri_base.pop.errors import (
+    PoPBindingError,
+    PoPParseError,
+    PoPVerificationError,
+)
 
 from .binding import normalize_cnf
 from .PopSignerMixin import RequestContext
@@ -76,8 +76,22 @@ class PopVerifierMixin(IPopVerifier, BaseModel):
     def algs(self) -> Iterable[str]:
         return self._algorithms
 
+    @abstractmethod
     async def verify_http(
         self,
+        req: IHttpParts,
+        cnf: ICnfBinding,
+        *,
+        policy: IPoPVerifyPolicy | None = None,
+        replay: ReplayHooks | None = None,
+        keys: KeyResolver | None = None,
+        extras: Mapping[str, object] | None = None,
+    ) -> None:
+        """Verify a request using the provider's proof format."""
+
+    async def _verify_header(
+        self,
+        verify_core,
         req: IHttpParts,
         cnf: ICnfBinding,
         *,
@@ -94,7 +108,7 @@ class PopVerifierMixin(IPopVerifier, BaseModel):
             req.method, req.url, include_query=policy.htu_exact
         )
         context = RequestContext(method=htm, htu=htu, policy=policy)
-        await self._verify_core(
+        await verify_core(
             header_value,
             context,
             cnf,
@@ -111,18 +125,6 @@ class PopVerifierMixin(IPopVerifier, BaseModel):
         if not value:
             raise PoPParseError(f"Empty {self._header_name} header")
         return value
-
-    async def _verify_core(
-        self,
-        proof: str,
-        context: RequestContext,
-        cnf: ICnfBinding,
-        *,
-        replay: ReplayHooks | None,
-        keys: KeyResolver | None,
-        extras: Mapping[str, object],
-    ) -> None:
-        raise NotImplementedError
 
     def _enforce_alg_policy(self, alg: str, policy: IPoPVerifyPolicy) -> None:
         if policy.alg_allow and alg not in policy.alg_allow:
@@ -209,7 +211,7 @@ class PopVerifierBase(PopVerifierMixin, ComponentBase):
     resource: str | None = Field(
         default=ResourceTypes.CRYPTO.value, frozen=True
     )
-    type: str = "PopVerifierBase"
+    type: Literal["PopVerifierBase"] = "PopVerifierBase"
 
 
 # Backwards compatibility alias

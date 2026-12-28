@@ -51,6 +51,7 @@ class StateBase(IState, ComponentBase):
         """
         raise NotImplementedError("Subclasses must implement 'reset'.")
 
+    @abstractmethod
     def deep_copy(self) -> "IState":
         """
         Creates a deep copy of the current state.

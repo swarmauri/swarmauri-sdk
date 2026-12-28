@@ -1,3 +1,5 @@
+from swarmauri_base.ComponentBase import ComponentBase
+from swarmauri_base.DynamicBase import SubclassUnion
 from swarmauri_base.tools.ToolExecutorBase import ToolExecutorBase
 from swarmauri_toolexecutor_default.ToolExecutor import ToolExecutor
 from pydantic import Field
@@ -21,9 +23,12 @@ from ._internal.SwarmauriConversationAdapter import (
 from .RealtimeAgentRunResult import RealtimeAgentRunResult
 
 
+@ComponentBase.register_type(RealtimeAgentBase, "RealtimeAgent")
 class RealtimeAgent(RealtimeAgentBase):
     config: LiveConfig = Field(default_factory=LiveConfig)
-    tool_executor: ToolExecutorBase = Field(default_factory=ToolExecutor)
+    tool_executor: SubclassUnion[ToolExecutorBase] = Field(
+        default_factory=ToolExecutor
+    )
     type: Literal["RealtimeAgent"] = "RealtimeAgent"
 
     def run(self, input_data: Any, **kwargs: Any) -> RealtimeAgentRunResult:

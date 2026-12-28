@@ -28,13 +28,7 @@ class AutomatedReadabilityIndexEvaluator(EvaluatorBase, ComponentBase):
     model_config = {"arbitrary_types_allowed": True, "exclude": {"logger"}}
 
     # ────────────────────────────────────────────────────────────────────
-    # public IEvaluate API
     # ────────────────────────────────────────────────────────────────────
-    def evaluate(
-        self, program: Program, **kwargs
-    ) -> Dict[str, Any]:  # IEvaluate
-        score, meta = self._compute_score(program, **kwargs)
-        return {"score": score, "metadata": meta}
 
     # ────────────────────────────────────────────────────────────────────
     # internals

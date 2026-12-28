@@ -4,7 +4,10 @@ from neo4j import GraphDatabase
 import json
 
 from swarmauri_document_default import Document
-from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
+from swarmauri_base.vector_stores.VectorStoreBase import (
+    VectorStoreBase,
+    document_keywords,
+)
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
     VectorStoreRetrieveMixin,
 )
@@ -94,11 +97,12 @@ class Neo4jVectorStore(
                     metadata=json.dumps(document.metadata),
                 )
 
-    def get_document(self, id: str) -> Union[Document, None]:
+    @document_keywords
+    def get_document(self, doc_id: str) -> Union[Document, None]:
         """
         Retrieve a document by its ID.
 
-        :param id: Document ID
+        :param doc_id: Document ID
         :return: Document object or None if not found
         """
 
@@ -108,7 +112,7 @@ class Neo4jVectorStore(
                 MATCH (d:Document {id: $id})
                 RETURN d.id AS id, d.content AS content, d.metadata AS metadata
             """,
-                id=id,
+                id=doc_id,
             ).single()
             if result:
                 return Document(
@@ -142,11 +146,12 @@ class Neo4jVectorStore(
                 )
             return documents
 
-    def delete_document(self, id: str) -> None:
+    @document_keywords
+    def delete_document(self, doc_id: str) -> None:
         """
         Delete a document by its ID.
 
-        :param id: Document ID
+        :param doc_id: Document ID
         """
 
         with self._driver.session() as session:
@@ -155,14 +160,15 @@ class Neo4jVectorStore(
                 MATCH (d:Document {id: $id})
                 DETACH DELETE d
             """,
-                id=id,
+                id=doc_id,
             )
 
-    def update_document(self, id: str, updated_document: Document) -> None:
+    @document_keywords
+    def update_document(self, doc_id: str, updated_document: Document) -> None:
         """
         Update an existing document.
 
-        :param id: Document ID
+        :param doc_id: Document ID
         :param updated_document: Document object with updated data
         """
 
@@ -174,7 +180,7 @@ class Neo4jVectorStore(
                     d.metadata = $metadata
 
             """,
-                id=id,
+                id=doc_id,
                 content=updated_document.content,
                 metadata=json.dumps(updated_document.metadata),
             )

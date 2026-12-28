@@ -35,7 +35,7 @@ class IChain(ABC):
     """
 
     @abstractmethod
-    def add_step(self, step: IChainStep, **kwargs: dict[str, Any]) -> None:
+    def add_step(self, step: IChainStep, **kwargs: Any) -> None:
         """
         Adds a new step to the chain. Steps are executed in the order they are
         added.
@@ -66,9 +66,7 @@ class IChain(ABC):
         """
 
     @abstractmethod
-    def execute(
-        self, *args: tuple[Any, ...], **kwargs: dict[str, Any]
-    ) -> dict[str, Any]:
+    def execute(self, *args: tuple[Any, ...], **kwargs: Any) -> dict[str, Any]:
         """
         Initiates the execution of the chain. This involves invoking each step
         in the order

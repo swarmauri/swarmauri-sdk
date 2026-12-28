@@ -276,10 +276,13 @@ def test_edge_case_identical_target_and_max_grade_level():
 
 @pytest.mark.unit
 def test_evaluate_returns_score_and_metadata(evaluator, mock_program):
-    """evaluate() should return a dict with 'score' and 'metadata'."""
+    """evaluate() should return a score and metadata."""
+    from swarmauri_core.programs.IProgram import IProgram
+
+    mock_program = MagicMock(spec=IProgram)
     mock_program.output = "Hello world."
 
-    result = evaluator.evaluate(mock_program)
+    score, metadata = evaluator.evaluate(subject=mock_program)
 
-    assert set(result.keys()) == {"score", "metadata"}
-    assert isinstance(result["metadata"], dict)
+    assert isinstance(score, (int, float))
+    assert isinstance(metadata, dict)

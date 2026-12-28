@@ -16,9 +16,8 @@ from typing import (
     Union,
 )
 
-from pydantic import Field
 
-from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
+from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.certs.CertServiceBase import CertServiceBase
 from swarmauri_core.certs.ICertService import (
     AltNameSpec,
@@ -394,9 +393,6 @@ def _extract_kms_key_id_from_keyref(ca_key: ICryptoKeyRef) -> str:
 
 @ComponentBase.register_type(CertServiceBase, "AwsKmsCertService")
 class AwsKmsCertService(CertServiceBase):
-    resource: Optional[str] = Field(
-        default=ResourceTypes.CRYPTO.value, frozen=True
-    )
     type: Literal["AwsKmsCertService"] = "AwsKmsCertService"
 
     def __init__(

@@ -1,5 +1,6 @@
 """Common base for model resources."""
 
+from swarmauri_base.DynamicBase import FullUnion
 from typing import Literal
 
 from pydantic import ConfigDict, Field, SecretStr
@@ -15,7 +16,7 @@ from .ModelCapabilities import ModelCapabilities
 @ComponentBase.register_model()
 class ModelBase(GuardrailMixin, IModel, ComponentBase):
     name: str = ""
-    provider: ModelProviderBase | None = None
+    provider: FullUnion[ModelProviderBase] | None = None
     capabilities: ModelCapabilities
     api_key: SecretStr | None = Field(default=None, exclude=True)
     timeout: float = Field(default=600.0, gt=0)

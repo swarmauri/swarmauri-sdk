@@ -89,6 +89,19 @@ class DPoPVerifier(PopVerifierBase):
             algorithms=("ES256", "EdDSA", "PS256"),
         )
 
+    async def verify_http(
+        self, req, cnf, *, policy=None, replay=None, keys=None, extras=None
+    ):
+        await self._verify_header(
+            self._verify_core,
+            req,
+            cnf,
+            policy=policy,
+            replay=replay,
+            keys=keys,
+            extras=extras,
+        )
+
     async def _verify_core(
         self,
         proof: str,

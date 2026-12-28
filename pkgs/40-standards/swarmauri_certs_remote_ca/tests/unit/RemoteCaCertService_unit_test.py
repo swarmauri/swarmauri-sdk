@@ -14,7 +14,7 @@ def remote_ca_cert():
 
 @pytest.mark.unit
 def test_ubc_resource(remote_ca_cert):
-    assert remote_ca_cert.resource == "Crypto"
+    assert remote_ca_cert.resource == "CertService"
 
 
 @pytest.mark.unit

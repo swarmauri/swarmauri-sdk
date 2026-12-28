@@ -2,10 +2,10 @@ from typing import Any, Literal
 
 from pydantic import Field
 
-from swarmauri_values.live_models.LiveEventBase import LiveEventBase
+from swarmauri_values.live_models.LiveEventData import LiveEventData
 
 
-class ToolCallEvent(LiveEventBase):
+class ToolCallEvent(LiveEventData):
     kind: Literal["tool_call"] = "tool_call"
     call_id: str
     tool_name: str

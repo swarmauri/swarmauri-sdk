@@ -1,7 +1,6 @@
 from abc import ABC, abstractmethod
 from typing import (
     Iterator,
-    Literal,
     Protocol,
     Sequence,
     TypeVar,
@@ -351,7 +350,7 @@ class ITensor(ABC):
         """
 
     @abstractmethod
-    def to_matrix(self) -> Literal[IMatrix]:
+    def to_matrix(self) -> IMatrix:
         """
         Convert the tensor to a matrix if possible.
 
@@ -367,7 +366,7 @@ class ITensor(ABC):
         """
 
     @abstractmethod
-    def to_vector(self) -> Literal[IVector]:
+    def to_vector(self) -> IVector:
         """
         Convert the tensor to a vector if possible.
 

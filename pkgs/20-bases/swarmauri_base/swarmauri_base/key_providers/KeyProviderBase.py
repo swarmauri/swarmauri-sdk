@@ -6,14 +6,15 @@ import json
 import os
 from collections.abc import Callable, Iterable
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 from urllib.parse import parse_qs
 
 from pydantic import Field
 from swarmauri_core.crypto.ICryptoKeyRef import ICryptoKeyRef
-from swarmauri_values.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
+from swarmauri_values.crypto.enums import ExportPolicy, KeyType, KeyUse
 
+from swarmauri_base._component_metadata import resource_aliases
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
@@ -21,9 +22,9 @@ from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 class KeyProviderBase(IKeyProvider, ComponentBase):
     """Base class for key providers within the Swarmauri ecosystem."""
 
-    resource: str | None = Field(
-        default=ResourceTypes.CRYPTO.value, frozen=True
-    )
+    resource: Annotated[
+        str, resource_aliases(ResourceTypes.KEY_PROVIDER.value, "Crypto")
+    ] = Field(default=ResourceTypes.KEY_PROVIDER.value, frozen=True)
     type: Literal["KeyProviderBase"] = "KeyProviderBase"
 
     def _fingerprint(

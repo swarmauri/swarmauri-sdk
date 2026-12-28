@@ -1,10 +1,10 @@
 from swarmauri_values._binary import BinaryPayload
 from typing import Literal
 
-from swarmauri_values.live_models.LiveInputBase import LiveInputBase
+from swarmauri_values.live_models.LiveInputData import LiveInputData
 
 
-class ImageInput(LiveInputBase):
+class ImageInput(LiveInputData):
     kind: Literal["image"] = "image"
     payload: BinaryPayload
     mime_type: str = "image/jpeg"

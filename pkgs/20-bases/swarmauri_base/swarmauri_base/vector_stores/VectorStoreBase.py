@@ -1,4 +1,5 @@
 import json
+from functools import wraps
 from abc import abstractmethod
 from typing import Literal
 
@@ -7,6 +8,26 @@ from swarmauri_core.documents.IDocument import IDocument
 from swarmauri_core.vector_stores.IVectorStore import IVectorStore
 
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
+
+
+def document_keywords(method):
+    """Preserve historical vector store keyword names during migration."""
+
+    @wraps(method)
+    def call(self, *args, **kwargs):
+        aliases = {"id": "doc_id"}
+        if method.__name__ == "update_document":
+            aliases.update(
+                document="updated_document", new_document="updated_document"
+            )
+        for old, current in aliases.items():
+            if old in kwargs:
+                if current in kwargs:
+                    raise TypeError(f"Supply only one of {old} and {current}")
+                kwargs[current] = kwargs.pop(old)
+        return method(self, *args, **kwargs)
+
+    return call
 
 
 @ComponentBase.register_model()
@@ -50,7 +71,7 @@ class VectorStoreBase(IVectorStore, ComponentBase):
         """
 
     @abstractmethod
-    def get_document(self, id: str) -> IDocument | None:
+    def get_document(self, doc_id: str) -> IDocument | None:
         """
         Retrieve a single document by its identifier.
 
@@ -72,7 +93,9 @@ class VectorStoreBase(IVectorStore, ComponentBase):
         """
 
     @abstractmethod
-    def update_document(self, id: str, updated_document: IDocument) -> None:
+    def update_document(
+        self, doc_id: str, updated_document: IDocument
+    ) -> None:
         """
         Update a document in the document store.
 
@@ -82,7 +105,7 @@ class VectorStoreBase(IVectorStore, ComponentBase):
         """
 
     @abstractmethod
-    def delete_document(self, id: str) -> None:
+    def delete_document(self, doc_id: str) -> None:
         """
         Delete a document from the document store by its identifier.
 

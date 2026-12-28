@@ -1,7 +1,10 @@
 from typing import List, Union, Literal
 from pydantic import PrivateAttr
 from swarmauri_document_default import Document
-from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
+from swarmauri_base.vector_stores.VectorStoreBase import (
+    VectorStoreBase,
+    document_keywords,
+)
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
     VectorStoreRetrieveMixin,
 )
@@ -67,22 +70,41 @@ class MlmVectorStore(
 
         self.documents = embedded_documents
 
-    def get_document(self, id: str) -> Union[Document, None]:
+    @document_keywords
+    def get_document(self, doc_id: str) -> Union[Document, None]:
         for document in self.documents:
-            if document.id == id:
+            if document.id == doc_id:
                 return document
         return None
 
     def get_all_documents(self) -> List[Document]:
         return self.documents
 
-    def delete_document(self, id: str) -> None:
-        self.documents = [_d for _d in self.documents if _d.id != id]
+    @document_keywords
+    def delete_document(self, doc_id: str) -> None:
+        self.documents = [_d for _d in self.documents if _d.id != doc_id]
 
-    def update_document(self, id: str) -> None:
-        raise NotImplementedError(
-            "Update_document not implemented on MLMVectorStore class."
-        )
+    @document_keywords
+    def update_document(self, doc_id: str, updated_document: Document) -> None:
+        for index, current in enumerate(self.documents):
+            if current.id == doc_id:
+                if not updated_document.content:
+                    raise ValueError("Cannot embed an empty document")
+                documents = self.documents.copy()
+                documents[index] = updated_document.model_copy(
+                    update={"id": doc_id}
+                )
+                embeddings = self._embedder.fit_transform(
+                    [item.content for item in documents]
+                )
+                self.documents = [
+                    item.model_copy(update={"embedding": embedding})
+                    for item, embedding in zip(
+                        documents, embeddings, strict=True
+                    )
+                ]
+                return
+        raise KeyError(doc_id)
 
     def retrieve(self, query: str, top_k: int = 5) -> List[Document]:
         query_vector = self._embedder.infer_vector(query)

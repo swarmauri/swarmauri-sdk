@@ -1,3 +1,4 @@
+from swarmauri_base.ComponentBase import ComponentBase
 from typing import Any, Literal
 
 from swarmauri_base.model_providers.ProviderErrorMapperBase import (
@@ -5,6 +6,7 @@ from swarmauri_base.model_providers.ProviderErrorMapperBase import (
 )
 
 
+@ComponentBase.register_type(ProviderErrorMapperBase, "OpenRouterErrorMapper")
 class OpenRouterErrorMapper(ProviderErrorMapperBase):
     type: Literal["OpenRouterErrorMapper"] = "OpenRouterErrorMapper"
 

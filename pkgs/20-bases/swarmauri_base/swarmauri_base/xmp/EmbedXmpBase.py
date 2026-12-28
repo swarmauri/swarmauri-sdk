@@ -8,7 +8,7 @@ from typing import ClassVar, Literal
 from pydantic import Field
 from swarmauri_core.xmp import IEmbedXMP
 
-from swarmauri_base.ComponentBase import ComponentBase
+from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
 @ComponentBase.register_model()
@@ -17,7 +17,9 @@ class EmbedXmpBase(IEmbedXMP, ComponentBase):
 
     _type: ClassVar[str] = "EmbedXmpBase"
     type: Literal["EmbedXmpBase"] = "EmbedXmpBase"
-    resource: str | None = Field(default="EmbedXMP", frozen=True)
+    resource: str | None = Field(
+        default=ResourceTypes.EMBED_XMP.value, frozen=True
+    )
 
     @abc.abstractmethod
     def supports(self, header: bytes, path: str) -> bool:

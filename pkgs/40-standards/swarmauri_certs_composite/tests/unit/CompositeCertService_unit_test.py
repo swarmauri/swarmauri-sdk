@@ -42,7 +42,7 @@ def cipher_suite():
 
 @pytest.mark.unit
 def test_ubc_resource(cipher_suite):
-    assert cipher_suite.resource == "Crypto"
+    assert cipher_suite.resource == "CertService"
 
 
 @pytest.mark.unit

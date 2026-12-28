@@ -75,7 +75,12 @@ def test_implemented_capability(interface, implementation):
             instance = base.model_construct(**{field: sentinel})
             assert getattr(instance, method)() is sentinel
     if implementation.startswith("live_models."):
-        assert base.__module__ == "swarmauri_values." + implementation
+        owner = (
+            implementation.removesuffix("Base") + "Data"
+            if implementation.endswith("Base")
+            else implementation
+        )
+        assert base.__module__ == "swarmauri_values." + owner
         assert not issubclass(base, ComponentBase)
         assert base.__name__ not in ComponentBase._registry
     elif implementation.endswith("Base"):

@@ -24,7 +24,7 @@ def test_auth_base_implements_interface_without_serializing_secrets() -> None:
     }
     assert "api_key" not in auth.model_dump()
     assert "token" not in auth.model_dump()
-    assert auth.resource == ResourceTypes.MODEL_PROVIDER.value
+    assert auth.resource == ResourceTypes.PROVIDER_AUTH.value
 
 
 def test_endpoint_base_implements_interface() -> None:
@@ -32,7 +32,7 @@ def test_endpoint_base_implements_interface() -> None:
 
     assert isinstance(endpoint, IProviderEndpoint)
     assert endpoint.resolve("models.list") == "https://example.test/v1"
-    assert endpoint.resource == ResourceTypes.MODEL_PROVIDER.value
+    assert endpoint.resource == ResourceTypes.PROVIDER_ENDPOINT.value
 
 
 def test_connection_config_is_final_dto_with_compatibility_alias() -> None:

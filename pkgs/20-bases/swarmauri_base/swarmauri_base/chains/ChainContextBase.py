@@ -1,3 +1,4 @@
+from swarmauri_base.DynamicBase import FullUnion
 import re
 from typing import Any, Literal
 
@@ -10,7 +11,7 @@ from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 @ComponentBase.register_model()
 class ChainContextBase(IChainContext, ComponentBase):
-    steps: list[ChainStepBase] = []
+    steps: list[FullUnion[ChainStepBase]] = []
     context: dict = {}
     resource: str | None = Field(default=ResourceTypes.CHAIN.value)
     model_config = ConfigDict(extra="forbid", arbitrary_types_allowed=True)

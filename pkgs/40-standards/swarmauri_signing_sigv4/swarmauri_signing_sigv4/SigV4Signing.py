@@ -6,10 +6,8 @@ import hmac
 import urllib.parse
 from typing import Any, Iterable, List, Mapping, Optional, Sequence, Tuple
 
-from pydantic import Field
 
 from swarmauri_base.signing.SigningBase import SigningBase
-from swarmauri_base.ComponentBase import ResourceTypes
 from swarmauri_core.crypto.types import Alg
 from swarmauri_core.crypto import ICryptoKeyRef
 from swarmauri_core.signing.ISigning import Canon, Envelope
@@ -19,9 +17,6 @@ from swarmauri_core.signing import ISignature
 class SigV4Signing(SigningBase):
     """AWS Signature Version 4 (SigV4) signer/verifier."""
 
-    resource: Optional[str] = Field(
-        default=ResourceTypes.CRYPTO.value, frozen=True
-    )
     type: str = "SigV4Signing"
 
     # ---------- capabilities ----------

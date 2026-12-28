@@ -6,7 +6,7 @@ from swarmauri_prompttemplate_default import PromptTemplate
 @pytest.mark.unit
 def test_ubc_resource():
     pt = PromptTemplate(template="Please find {number} items.")
-    assert pt.resource == "Prompt"
+    assert pt.resource == "PromptTemplate"
 
 
 @pytest.mark.unit

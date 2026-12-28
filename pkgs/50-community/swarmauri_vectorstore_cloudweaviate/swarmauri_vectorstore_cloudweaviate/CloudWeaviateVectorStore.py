@@ -10,7 +10,10 @@ from weaviate.classes.query import MetadataQuery
 from swarmauri_document_default import Document
 from swarmauri_vector_default import Vector
 
-from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
+from swarmauri_base.vector_stores.VectorStoreBase import (
+    VectorStoreBase,
+    document_keywords,
+)
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
     VectorStoreRetrieveMixin,
 )
@@ -119,29 +122,30 @@ class CloudWeaviateVectorStore(
             print(f"Error adding documents: {e}")
             raise
 
-    def get_document(self, id: str) -> Union[Document, None]:
+    @document_keywords
+    def get_document(self, doc_id: str) -> Union[Document, None]:
         """
         Retrieve a document by its ID.
 
-        :param id: Document ID
+        :param doc_id: Document ID
         :return: Document object or None if not found
         """
         try:
             collection = self._client.collections.get(self.collection_name)
 
             result = collection.query.fetch_object_by_id(
-                ud.uuid5(self._namespace_uuid, id)
+                ud.uuid5(self._namespace_uuid, doc_id)
             )
 
             if result:
                 return Document(
-                    id=id,
+                    id=doc_id,
                     content=result.properties["content"],
                     metadata=result.properties["metadata"],
                 )
             return None
         except Exception as e:
-            print(f"Error retrieving document '{id}': {e}")
+            print(f"Error retrieving document '{doc_id}': {e}")
             return None
 
     def get_all_documents(self) -> List[Document]:
@@ -166,29 +170,33 @@ class CloudWeaviateVectorStore(
             print(f"Error retrieving all documents: {e}")
             return []
 
-    def delete_document(self, id: str) -> None:
+    @document_keywords
+    def delete_document(self, doc_id: str) -> None:
         """
         Delete a document by its ID.
 
-        :param id: Document ID
+        :param doc_id: Document ID
         """
         try:
             collection = self._client.collections.get(self.collection_name)
-            collection.data.delete_by_id(ud.uuid5(self._namespace_uuid, id))
-            print(f"Document '{id}' has been deleted from Weaviate.")
+            collection.data.delete_by_id(
+                ud.uuid5(self._namespace_uuid, doc_id)
+            )
+            print(f"Document '{doc_id}' has been deleted from Weaviate.")
         except Exception as e:
-            print(f"Error deleting document '{id}': {e}")
+            print(f"Error deleting document '{doc_id}': {e}")
             raise
 
-    def update_document(self, id: str, document: Document) -> None:
+    @document_keywords
+    def update_document(self, doc_id: str, updated_document: Document) -> None:
         """
         Update an existing document.
 
-        :param id: Document ID
+        :param doc_id: Document ID
         :param updated_document: Document object with updated data
         """
-        self.delete_document(id)
-        self.add_document(document)
+        self.delete_document(doc_id)
+        self.add_document(updated_document)
 
     def retrieve(self, query: str, top_k: int = 5) -> List[Document]:
         """

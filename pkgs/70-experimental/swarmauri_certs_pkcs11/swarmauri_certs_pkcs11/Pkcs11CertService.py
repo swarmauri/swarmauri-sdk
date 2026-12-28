@@ -7,7 +7,6 @@ import hashlib
 import os
 from typing import Dict, Iterable, Literal, Optional, Sequence, Tuple
 
-from pydantic import Field
 
 # --- deps: runtime checks (clear error if missing) ---
 try:
@@ -49,7 +48,7 @@ except Exception as e:  # pragma: no cover
 
 
 # --- your framework surfaces ---
-from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
+from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.certs.CertServiceBase import CertServiceBase
 from swarmauri_core.certs.ICertService import (
     AltNameSpec,
@@ -477,9 +476,6 @@ class Pkcs11CertService(CertServiceBase):
     certificate signing requests using keys stored in an HSM.
     """
 
-    resource: Optional[str] = Field(
-        default=ResourceTypes.CRYPTO.value, frozen=True
-    )
     type: Literal["Pkcs11CertService"] = "Pkcs11CertService"
 
     def __init__(

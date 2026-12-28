@@ -1,3 +1,4 @@
+from swarmauri_base.ComponentBase import ComponentBase
 from collections.abc import Mapping
 from typing import Literal
 
@@ -5,6 +6,7 @@ from pydantic import SecretStr
 from swarmauri_base.model_providers.ProviderAuthBase import ProviderAuthBase
 
 
+@ComponentBase.register_type(ProviderAuthBase, "OpenRouterAuthConfig")
 class OpenRouterAuthConfig(ProviderAuthBase):
     api_key: SecretStr | None = None
     site_url: str | None = None

@@ -1,9 +1,9 @@
 from typing import Literal
 
-from swarmauri_values.live_models.LiveInputBase import LiveInputBase
+from swarmauri_values.live_models.LiveInputData import LiveInputData
 
 
-class TextInput(LiveInputBase):
+class TextInput(LiveInputData):
     kind: Literal["text"] = "text"
     payload: str
     mime_type: str = "text/plain"

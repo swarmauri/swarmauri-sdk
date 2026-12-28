@@ -42,6 +42,7 @@ def test_core_contains_no_operation_implementations_or_constructed_defaults():
                 name = ast.unparse(node.func)
                 if name in {
                     "TypeVar",
+                    "ParamSpec",
                     "frozenset",
                     "NotImplementedError",
                 }:

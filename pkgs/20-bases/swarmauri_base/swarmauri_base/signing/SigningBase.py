@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from abc import abstractmethod
 from collections.abc import AsyncIterable, Iterable, Mapping, Sequence
+from typing import Annotated, Literal
 
 from pydantic import Field
 from swarmauri_core.crypto.ICryptoKeyRef import ICryptoKeyRef
@@ -16,6 +17,7 @@ from swarmauri_core.signing.ISigning import (
 )
 from swarmauri_core.signing.types import ISignature
 
+from swarmauri_base._component_metadata import resource_aliases
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
@@ -52,10 +54,10 @@ async def _stream_to_bytes(stream: ByteStream) -> bytes:
 class SigningBase(ISigning, ComponentBase):
     """Shared signing adapters with explicit envelope opt-in."""
 
-    resource: str | None = Field(
-        default=ResourceTypes.CRYPTO.value, frozen=True
-    )
-    type: str = "SigningBase"
+    resource: Annotated[
+        str, resource_aliases(ResourceTypes.SIGNING.value, "Crypto")
+    ] = Field(default=ResourceTypes.SIGNING.value, frozen=True)
+    type: Literal["SigningBase"] = "SigningBase"
 
     # ------------------------------------------------------------------
     @abstractmethod

@@ -31,7 +31,7 @@ async def test_import_and_get() -> None:
 @pytest.mark.unit
 def test_ubc_resource() -> None:
     provider = InMemoryKeyProvider()
-    assert provider.resource == "Crypto"
+    assert provider.resource == "KeyProvider"
 
 
 @pytest.mark.unit
@@ -46,7 +46,7 @@ def test_serialization_and_name() -> None:
     restored = InMemoryKeyProvider.model_validate_json(data)
     assert restored.id == provider.id
     assert restored.name == "mem-provider"
-    assert restored.resource == "Crypto"
+    assert restored.resource == "KeyProvider"
 
 
 @pytest.mark.unit

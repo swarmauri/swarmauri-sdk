@@ -1,5 +1,6 @@
 """Base orchestration for realtime agents."""
 
+from swarmauri_base.DynamicBase import FullUnion
 from abc import abstractmethod
 from collections.abc import AsyncIterator, Iterator
 from typing import Any, Literal
@@ -31,11 +32,11 @@ from .RealtimeOutputAdapterBase import RealtimeOutputAdapterBase
 
 @ComponentBase.register_model()
 class RealtimeAgentBase(IRealtimeAgent, ComponentBase):
-    live_model: LiveModelBase
+    live_model: SubclassUnion[LiveModelBase]
     config: LiveConfig
-    conversation: ConversationBase | None = None
-    toolkit: ToolkitBase | None = None
-    tool_executor: ToolExecutorBase
+    conversation: FullUnion[ConversationBase] | None = None
+    toolkit: FullUnion[ToolkitBase] | None = None
+    tool_executor: SubclassUnion[ToolExecutorBase]
     input_adapter: SubclassUnion[RealtimeInputAdapterBase] | None = None
     output_adapter: SubclassUnion[RealtimeOutputAdapterBase] | None = None
     resource: str = Field(default=ResourceTypes.AGENT.value, frozen=True)
@@ -43,16 +44,21 @@ class RealtimeAgentBase(IRealtimeAgent, ComponentBase):
     model_config = ConfigDict(arbitrary_types_allowed=True, extra="allow")
     _session: ILiveSession | None = PrivateAttr(default=None)
 
-    @field_validator("input_adapter", "output_adapter")
+    @field_validator(
+        "input_adapter", "output_adapter", "live_model", "tool_executor"
+    )
     @classmethod
     def _validate_adapter(cls, value: Any, info: ValidationInfo) -> Any:
         # An empty subtype namespace can leave a union unconstrained.
-        expected = (
-            RealtimeInputAdapterBase
-            if info.field_name == "input_adapter"
-            else RealtimeOutputAdapterBase
-        )
-        if value is not None and not isinstance(value, expected):
+        expected = {
+            "input_adapter": RealtimeInputAdapterBase,
+            "output_adapter": RealtimeOutputAdapterBase,
+            "tool_executor": ToolExecutorBase,
+            "live_model": LiveModelBase,
+        }[info.field_name]
+        if value is None and cls.model_fields[info.field_name].default is None:
+            return None
+        if not isinstance(value, expected):
             raise ValueError(f"Expected an instance of {expected.__name__}")
         return value
 

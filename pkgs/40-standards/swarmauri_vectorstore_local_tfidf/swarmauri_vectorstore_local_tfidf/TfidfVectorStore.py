@@ -2,7 +2,10 @@ from typing import List, Literal
 
 from pydantic import PrivateAttr
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
+from swarmauri_base.vector_stores.VectorStoreBase import (
+    VectorStoreBase,
+    document_keywords,
+)
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
     VectorStoreRetrieveMixin,
 )
@@ -40,23 +43,26 @@ class TfidfVectorStore(
         # Recalculate TF-IDF matrix for the current set of documents
         self._embedder.fit([doc.content for doc in self.documents])
 
-    def get_document(self, id: str) -> Document | None:
+    @document_keywords
+    def get_document(self, doc_id: str) -> Document | None:
         for document in self.documents:
-            if document.id == id:
+            if document.id == doc_id:
                 return document
         return None
 
     def get_all_documents(self) -> List[Document]:
         return self.documents
 
-    def delete_document(self, id: str) -> None:
-        self.documents = [doc for doc in self.documents if doc.id != id]
+    @document_keywords
+    def delete_document(self, doc_id: str) -> None:
+        self.documents = [doc for doc in self.documents if doc.id != doc_id]
         # Recalculate TF-IDF matrix for the current set of documents
         self._embedder.fit([doc.content for doc in self.documents])
 
-    def update_document(self, id: str, updated_document: Document) -> None:
+    @document_keywords
+    def update_document(self, doc_id: str, updated_document: Document) -> None:
         for i, document in enumerate(self.documents):
-            if document.id == id:
+            if document.id == doc_id:
                 self.documents[i] = updated_document
                 break
 

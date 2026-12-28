@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import ConfigDict, Field
 
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
@@ -16,5 +18,5 @@ class PopSigningBase(PopSignerMixin, ComponentBase):
     resource: str | None = Field(
         default=ResourceTypes.CRYPTO.value, frozen=True
     )
-    type: str = "PopSigningBase"
+    type: Literal["PopSigningBase"] = "PopSigningBase"
     model_config = ConfigDict(arbitrary_types_allowed=True)

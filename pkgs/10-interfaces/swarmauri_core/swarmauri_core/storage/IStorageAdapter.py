@@ -174,7 +174,11 @@ class IStorageAdapter(ABC):
     async def remove_object(
         self, object_key: str
     ) -> None:  # pragma: no cover - interface
-        """Delete an object from storage if it exists."""
+        """Delete an object if present.
+
+        Adapters that cannot delete must validate the key before raising
+        NotImplementedError. Callers must not report deletion in that case.
+        """
         raise NotImplementedError
 
     @classmethod

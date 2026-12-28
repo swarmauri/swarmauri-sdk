@@ -22,7 +22,7 @@ def x509_verify_service():
 
 @pytest.mark.unit
 def test_ubc_resource(x509_verify_service):
-    assert x509_verify_service.resource == "Crypto"
+    assert x509_verify_service.resource == "CertService"
 
 
 @pytest.mark.unit

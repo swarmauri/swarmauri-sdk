@@ -17,7 +17,7 @@ class IEvaluate(IEvaluator[IProgram, tuple[float, dict[str, Any]]]):
 
     @abstractmethod
     def evaluate(
-        self, program: IProgram, **kwargs
+        self, subject: IProgram, **kwargs
     ) -> tuple[float, dict[str, Any]]:
         """
         Evaluate a program and return a fitness score with metadata.
@@ -28,7 +28,7 @@ class IEvaluate(IEvaluator[IProgram, tuple[float, dict[str, Any]]]):
         evaluation.
 
         Args:
-            program: The program to evaluate
+            subject: The program to evaluate
             **kwargs: Additional parameters for the evaluation process
 
         Returns:

@@ -1,7 +1,11 @@
 from abc import abstractmethod
+from typing import Annotated
+
+from pydantic import Field
 from swarmauri_core.dataconnectors.IDataConnector import IDataConnector
 
-from swarmauri_base.ComponentBase import ComponentBase
+from swarmauri_base._component_metadata import resource_aliases
+from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
 @ComponentBase.register_model()
@@ -11,6 +15,11 @@ class DataConnectorBase(IDataConnector, ComponentBase):
     for all abstract methods, ensuring explicit implementation in child
     classes.
     """
+
+    resource: Annotated[
+        str,
+        resource_aliases(ResourceTypes.DATA_CONNECTOR.value, "ComponentBase"),
+    ] = Field(default=ResourceTypes.DATA_CONNECTOR.value, frozen=True)
 
     @abstractmethod
     def authenticate(self, **kwargs):

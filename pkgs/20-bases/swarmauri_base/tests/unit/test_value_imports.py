@@ -497,12 +497,12 @@ from swarmauri_base.ComponentBase import ComponentBase
         (
             "swarmauri_base.messages.content",
             "TextContent",
-            "swarmauri_values.messages.content",
+            "swarmauri_specs.messages",
         ),
         (
             "swarmauri_base.messages.content",
             "ImageUrlContent",
-            "swarmauri_values.messages.content",
+            "swarmauri_specs.messages",
         ),
         (
             "swarmauri_base.middlewares.http",

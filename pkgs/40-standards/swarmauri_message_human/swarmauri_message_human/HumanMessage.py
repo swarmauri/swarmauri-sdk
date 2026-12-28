@@ -1,6 +1,10 @@
+from swarmauri_values.messages.content import ValidatedContent
+from typing import List, Literal, Optional
+
+from pydantic import Field
+
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.messages.MessageBase import MessageBase
-from swarmauri_values.messages import HumanMessage as MessageData
 from swarmauri_values.messages import (
     ImageUrlContent as ImageUrlContent,
     TextContent as TextContent,
@@ -9,8 +13,11 @@ from swarmauri_values.messages import (
 
 
 @ComponentBase.register_type(MessageBase, "HumanMessage")
-class HumanMessage(MessageData, MessageBase):
-    """Registered adapter for the portable HumanMessage."""
+class HumanMessage(MessageBase):
+    content: Optional[str | List[ValidatedContent]]
+    role: str = Field(default="user")
+    name: Optional[str] = None
+    type: Literal["HumanMessage"] = "HumanMessage"
 
     @classmethod
     def from_image_file(cls, path):
