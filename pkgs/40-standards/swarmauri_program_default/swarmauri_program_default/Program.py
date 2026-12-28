@@ -17,7 +17,6 @@ def _utc_now_iso() -> str:
     return datetime.now(UTC).replace(tzinfo=None).isoformat()
 
 
-
 @ComponentBase.register_type(ProgramBase, "Program")
 class Program(ProgramBase):
     """

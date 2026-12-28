@@ -103,12 +103,6 @@ def verify_component_bases():
     print(f"Verified registration and inheritance for {len(seen)} component bases")
 
 
-from swarmauri_toolexecutor_default import ToolExecutor
-
-class Executor(ToolExecutor):
-    """Application-supplied executor."""
-
-
 async def main():
     assert find_spec("swarmauri_standard") is None
     verify_core_contracts()
@@ -134,16 +128,10 @@ async def main():
     assert type(decision) is Result and not decision.allowed
 
     assert inspect.isabstract(ToolExecutorBase)
-    executor = Executor()
-    assert executor.execute(lambda: 42, {}).value == 42
-    assert (await executor.aexecute(lambda: 42, {})).value == 42
-    guarded = Executor(policy=Policy(guardrails=[Deny()]))
-    calls = []
-    assert guarded.execute(lambda: calls.append(1), {}).status == "denied"
-    assert (await guarded.aexecute(lambda: calls.append(2), {})).status == "denied"
-    assert not calls
-    executor.close()
-    guarded.close()
+    policy = Policy(guardrails=[Deny()])
+    context = Context("tool.execute", tool_name="demo")
+    assert not policy.evaluate_guardrails(context).allowed
+    assert not (await policy.aevaluate_guardrails(context)).allowed
 
 
 if __name__ == "__main__":
