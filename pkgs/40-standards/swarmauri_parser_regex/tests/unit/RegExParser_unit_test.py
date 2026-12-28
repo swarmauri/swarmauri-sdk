@@ -1,3 +1,5 @@
+import re
+
 import pytest
 
 from swarmauri_parser_regex import RegExParser as Parser
@@ -53,3 +55,40 @@ def test_parse():
     assert documents[1].content == "bob.smith@work-email.org"
     assert documents[2].content == "contact@company.co.uk"
     assert documents[0].resource == "Document"
+
+
+@pytest.mark.unit
+def test_multiple_groups_preserve_matches_and_captures() -> None:
+    parser = Parser(pattern=re.compile(r"(\w+)=(\d+)"))
+
+    documents = parser.parse("x=12 y=34")
+
+    assert [(doc.content, doc.metadata) for doc in documents] == [
+        ("x=12", {"groups": ["x", "12"]}),
+        ("y=34", {"groups": ["y", "34"]}),
+    ]
+    assert parser.parse("no matches") == []
+
+
+@pytest.mark.unit
+def test_unmatched_group_keeps_its_position() -> None:
+    parser = Parser(pattern=re.compile(r"(\w+)=([+-])?(\d+)"))
+
+    (document,) = parser.parse("x=12")
+
+    assert document.content == "x=12"
+    assert document.metadata["groups"] == ["x", None, "12"]
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "pattern, expected",
+    [(r"x=\d+", "x=12"), (r"x=(\d+)", "12"), (r"x=([+-])?\d+", "")],
+)
+def test_zero_or_one_group_preserves_findall_behavior(
+    pattern: str, expected: str
+) -> None:
+    (document,) = Parser(pattern=re.compile(pattern)).parse("x=12")
+
+    assert document.content == expected
+    assert document.metadata == {}
