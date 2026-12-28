@@ -13,12 +13,13 @@ avoid using the ``PluginManager`` unless explicitly directed otherwise.
 
 ## Test placement
 
-Write new tests as pytest modules. Either of these approaches is valid.
+Write new tests as pytest modules. The scope of the check determines where it belongs.
 
-- Add a test to the owning package’s `tests/` directory.
-- Create or extend a standalone pytest plugin and place the test in its `src/` tree.
-
-A plugin is useful when several packages share the same checks.
+- **Package-specific tests** must live in the `tests/` directory of the package
+  that implements the behavior under test.
+- **Shared tests** must live in the `src/` tree of a standalone pytest plugin.
+  Create or extend the plugin, enable it in every package that requires the
+  check, and verify that each package's isolated pytest run executes the check.
 
 ## Swarmauri Package Requirements
 
