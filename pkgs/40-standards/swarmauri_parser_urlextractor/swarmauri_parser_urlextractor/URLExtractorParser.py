@@ -7,7 +7,7 @@ from swarmauri_base.parsers.ParserBase import ParserBase
 from swarmauri_document_default import Document
 
 
-_SCHEME = re.compile(r"https?://")
+_SCHEME = re.compile(r"https?://", re.IGNORECASE)
 _CLOSERS = {"(": ")", "[": "]", "{": "}"}
 
 
