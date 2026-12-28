@@ -21,7 +21,7 @@ class _Identity(BaseModel):
 
 @DynamicBase.register_model(mixin=True)
 class ServiceMixin(_Identity):
-    """Keep the public service fields and identity compatible with existing models."""
+    """Preserve public service fields and model identity."""
 
     members: list[str] | None = None
     owners: list[str] | None = None

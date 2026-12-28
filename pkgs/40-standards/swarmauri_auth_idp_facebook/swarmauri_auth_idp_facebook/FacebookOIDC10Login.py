@@ -11,11 +11,11 @@ from pydantic import ConfigDict, Field, PrivateAttr, SecretStr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.auth_idp import (
     OIDC10LoginBase,
-    RetryingAsyncClient,
     make_pkce_pair,
     sign_state,
     verify_state,
 )
+from swarmauri_retry_http import RetryingAsyncClient
 
 
 def _select_signing_key(jwks: Mapping[str, Any], kid: str) -> Any:

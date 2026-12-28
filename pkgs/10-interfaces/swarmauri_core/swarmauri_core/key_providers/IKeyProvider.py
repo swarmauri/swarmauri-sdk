@@ -8,7 +8,7 @@ from .IKeySpec import IKeySpec
 
 
 class IKeyAdministration(ABC):
-    """Provider capability for create_key, import_key, rotate_key, destroy_key. Encapsulates no provider state."""
+    """Support create_key, import_key, rotate_key, destroy_key."""
 
     @abstractmethod
     async def create_key(self, spec: IKeySpec) -> ICryptoKeyRef:
@@ -36,7 +36,7 @@ class IKeyAdministration(ABC):
 
 
 class IKeyLookup(ABC):
-    """Provider capability for get_key, list_versions. Encapsulates no provider state."""
+    """Support get_key, list_versions."""
 
     @abstractmethod
     async def get_key(
@@ -54,7 +54,7 @@ class IKeyLookup(ABC):
 
 
 class IPublicKeyExport(ABC):
-    """Provider capability for get_public_jwk, jwks. Encapsulates no provider state."""
+    """Support get_public_jwk, jwks."""
 
     @abstractmethod
     async def get_public_jwk(

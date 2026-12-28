@@ -43,7 +43,9 @@ class WorkflowGraph(WorkflowBase):
             lines.append(f"  {_quote(name)};")
         for t in self.transitions:
             label = _quote(type(t.condition).__name__)
-            lines.append(f"  {_quote(t.source)} -> {_quote(t.target)} [label={label}];")
+            lines.append(
+                f"  {_quote(t.source)} -> {_quote(t.target)} [label={label}];"
+            )
         lines.append("}")
         return "\n".join(lines)
 
@@ -96,7 +98,9 @@ class WorkflowGraph(WorkflowBase):
 
         dot = shutil.which("dot")
         if dot is None:
-            raise RuntimeError("Install Graphviz and put dot on PATH for PNG export.")
+            raise RuntimeError(
+                "Install Graphviz and put dot on PATH for PNG export."
+            )
 
         # Graphviz measures size in inches. At 72 dpi one point is one pixel.
         command = [
@@ -120,9 +124,13 @@ class WorkflowGraph(WorkflowBase):
                         timeout=15,
                     )
                 except subprocess.TimeoutExpired:
-                    raise RuntimeError("Graphviz timed out after 15 seconds.") from None
+                    raise RuntimeError(
+                        "Graphviz timed out after 15 seconds."
+                    ) from None
                 except (OSError, subprocess.CalledProcessError):
-                    raise RuntimeError("Graphviz failed to render PNG.") from None
+                    raise RuntimeError(
+                        "Graphviz failed to render PNG."
+                    ) from None
                 output.seek(0)
                 header = output.read(24)
                 if len(header) != 24 or not header.startswith(

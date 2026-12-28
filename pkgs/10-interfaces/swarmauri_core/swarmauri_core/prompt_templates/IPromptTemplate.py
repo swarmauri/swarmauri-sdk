@@ -1,6 +1,6 @@
 from swarmauri_core.prompts.ITemplate import ITemplate
-from abc import ABC, abstractmethod
-from typing import Any, Union
+from abc import abstractmethod
+from typing import Any
 
 
 class IPromptTemplate(ITemplate):

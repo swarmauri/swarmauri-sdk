@@ -8,7 +8,7 @@ from typing import Any, Callable, Mapping, Optional, Tuple
 from pydantic import ConfigDict, Field, PrivateAttr, SecretStr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.auth_idp import OIDC10AppClientBase
-from swarmauri_base.auth_idp.http import RetryingAsyncClient
+from swarmauri_retry_http import RetryingAsyncClient
 
 
 @ComponentBase.register_type(OIDC10AppClientBase, "CognitoOIDC10AppClient")

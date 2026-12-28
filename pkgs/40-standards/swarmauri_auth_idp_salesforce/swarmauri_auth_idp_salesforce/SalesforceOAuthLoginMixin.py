@@ -7,8 +7,8 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from pydantic import ConfigDict, Field, SecretBytes, SecretStr
 
+from swarmauri_retry_http import RetryingAsyncClient
 from swarmauri_base.auth_idp import (
-    RetryingAsyncClient,
     make_pkce_pair,
     sign_state,
     verify_state,

@@ -76,7 +76,7 @@ ByteStream = Union[bytes, bytearray, Iterable[bytes], AsyncIterable[bytes]]
 
 
 class IByteSigning(ABC):
-    """Provider capability for sign_bytes, verify_bytes. Encapsulates no provider state."""
+    """Support sign_bytes, verify_bytes."""
 
     @abstractmethod
     async def sign_bytes(
@@ -121,7 +121,7 @@ class IByteSigning(ABC):
 
 
 class IDigestSigning(ABC):
-    """Provider capability for sign_digest, verify_digest. Encapsulates no provider state."""
+    """Support sign_digest, verify_digest."""
 
     @abstractmethod
     async def sign_digest(
@@ -149,7 +149,7 @@ class IDigestSigning(ABC):
 
 
 class IStreamSigning(ABC):
-    """Provider capability for sign_stream, verify_stream. Encapsulates no provider state."""
+    """Support sign_stream, verify_stream."""
 
     @abstractmethod
     async def sign_stream(
@@ -179,7 +179,7 @@ class IStreamSigning(ABC):
 
 
 class IEnvelopeSigning(ABC):
-    """Provider capability for canonicalize_envelope, sign_envelope, verify_envelope. Encapsulates no provider state."""
+    """Support canonicalize_envelope, sign_envelope, verify_envelope."""
 
     @abstractmethod
     async def canonicalize_envelope(

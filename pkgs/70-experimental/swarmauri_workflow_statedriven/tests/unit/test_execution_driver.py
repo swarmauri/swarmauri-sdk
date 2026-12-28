@@ -26,7 +26,9 @@ async def test_join_buffers_survive_driver_reconstruction():
         workflow = WorkflowBase()
         for name in ("start", "left", "right"):
             workflow.add_state(name, tool=IdentityTool())
-        workflow.add_state("join", tool=IdentityTool(), join_strategy=AllJoinStrategy())
+        workflow.add_state(
+            "join", tool=IdentityTool(), join_strategy=AllJoinStrategy()
+        )
         for source, target in (
             ("start", "left"),
             ("start", "right"),
@@ -58,7 +60,9 @@ async def test_join_buffers_survive_driver_reconstruction():
         graph=graph(), definition_version="v2", dispatcher=dispatch
     )
     with pytest.raises(ValueError, match="version"):
-        await changed.step(ExecutionSnapshot("execution", "task", "graph", state=state))
+        await changed.step(
+            ExecutionSnapshot("execution", "task", "graph", state=state)
+        )
 
 
 @pytest.mark.parametrize("remote_dispatch", [False, True])
@@ -76,7 +80,9 @@ async def test_split_expansion_survives_checkpoint_and_driver_restart(
 
     def graph():
         workflow = WorkflowBase()
-        workflow.add_state("split", tool=RecordingTool(), input_mode=SplitInputMode())
+        workflow.add_state(
+            "split", tool=RecordingTool(), input_mode=SplitInputMode()
+        )
         return workflow
 
     async def dispatch(name, data, snapshot):
@@ -127,7 +133,9 @@ async def test_callable_strategies_rebind_configuration_after_restart():
             join_strategy=conditional_join.ConditionalJoinStrategy(
                 lambda values: len(values) == 2
             ),
-            merge_strategy=CustomMergeStrategy(lambda values: "+".join(values)),
+            merge_strategy=CustomMergeStrategy(
+                lambda values: "+".join(values)
+            ),
         )
         for source, target in (
             ("start", "left"),

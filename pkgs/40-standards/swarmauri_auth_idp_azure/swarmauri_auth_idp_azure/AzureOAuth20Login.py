@@ -6,7 +6,8 @@ from typing import Any, Callable, Literal, Mapping
 
 from pydantic import PrivateAttr
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.auth_idp import OAuth20LoginBase, RetryingAsyncClient
+from swarmauri_base.auth_idp import OAuth20LoginBase
+from swarmauri_retry_http import RetryingAsyncClient
 
 from .AzureLoginMixin import AzureLoginMixin
 

@@ -9,7 +9,7 @@ from swarmauri_base.YamlMixin import YamlMixin
 
 
 class _ComponentMetadata(YamlMixin, TomlMixin, ServiceMixin, DynamicBase):
-    """Share the wire fields while leaving each public root its own registry."""
+    """Share wire fields across independently registered public roots."""
 
     name: str | None = None
     version: str = "0.1.0"

@@ -73,3 +73,5 @@ Use swarmauri_tool_subprocess for typed subprocess results. Adapt callers expect
 The weather stub and desktop test launcher are examples without discovery entries. Function decorators share the dynamic tool owner. Explicitly select local attachments with HumanMessage.from_image_file. Message decoding performs no file I/O. Use swarmauri_values.messages for portable transcripts.
 
 Use the concrete ToolExecutor for worker state, cancellation and shutdown. Call close or use its context manager. Use Pipeline and Program from their default packages instead of instantiating the abstract family bases. See values.md for binary encoding and the difference between data and registered compatibility adapters.
+
+Identity provider clients now import `RetryingAsyncClient` from `swarmauri_retry_http`. The base layer no longer selects an HTTP retry implementation.

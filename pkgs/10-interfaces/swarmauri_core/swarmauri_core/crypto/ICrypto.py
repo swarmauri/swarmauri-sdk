@@ -51,7 +51,7 @@ from .types import Alg
 
 
 class IEncryption(ABC):
-    """Provider capability for encrypt, decrypt. Encapsulates no provider state."""
+    """Support encrypt, decrypt."""
 
     @abstractmethod
     async def encrypt(
@@ -205,7 +205,7 @@ class ISealing(ABC):
 
 
 class IKeyEncapsulation(ABC):
-    """Provider capability for encaps, decaps. Encapsulates no provider state."""
+    """Support encaps, decaps."""
 
     @abstractmethod
     async def encaps(

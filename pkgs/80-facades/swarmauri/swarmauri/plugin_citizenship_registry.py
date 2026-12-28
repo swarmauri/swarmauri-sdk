@@ -1106,9 +1106,15 @@ class PluginCitizenshipRegistry:
         "swarmauri.tools.SubprocessTool": (
             "swarmauri_tool_subprocess.SubprocessTool"
         ),
-        "swarmauri.parameters.Parameter": "swarmauri_parameter_default.Parameter",
-        "swarmauri.tool_executors.ToolExecutor": "swarmauri_toolexecutor_default.ToolExecutor",
-        "swarmauri.tools.ExpressionTool": "swarmauri_tool_dynamic.ExpressionTool",
+        "swarmauri.parameters.Parameter": (
+            "swarmauri_parameter_default.Parameter"
+        ),
+        "swarmauri.tool_executors.ToolExecutor": (
+            "swarmauri_toolexecutor_default.ToolExecutor"
+        ),
+        "swarmauri.tools.ExpressionTool": (
+            "swarmauri_tool_dynamic.ExpressionTool"
+        ),
         "swarmauri.tools.Parameter": "swarmauri_parameter_default.Parameter",
         "swarmauri.tools.TemperatureConverterTool": (
             "swarmauri_tool_temperatureconverter.TemperatureConverterTool"

@@ -11,11 +11,11 @@ from pydantic import ConfigDict, Field, PrivateAttr, SecretStr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.auth_idp import (
     OIDC10LoginBase,
-    RetryingAsyncClient,
     make_pkce_pair,
     sign_state,
     verify_state,
 )
+from swarmauri_retry_http import RetryingAsyncClient
 
 
 @ComponentBase.register_type(OIDC10LoginBase, "AzureOIDC10Login")

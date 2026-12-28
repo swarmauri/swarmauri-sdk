@@ -115,6 +115,34 @@ def _requirements(items):
     }
 
 
+def test_standard_kernel_retired():
+    """Cover every active layer, including demo, test and optional dependencies."""
+    assert not (PACKAGES / "30-standard-kernel").exists()
+    retired = "swarmauri_standard"
+    for manifest in PACKAGES.glob("[0-9][0-9]-*/*/pyproject.toml"):
+        metadata = tomllib.loads(manifest.read_text("utf-8-sig"))
+        project = metadata.get("project", {})
+        requirements = list(project.get("dependencies", []))
+        for group in project.get("optional-dependencies", {}).values():
+            requirements.extend(group)
+        for group in metadata.get("dependency-groups", {}).values():
+            requirements.extend(item for item in group if isinstance(item, str))
+        assert retired not in _requirements(requirements), manifest
+        assert project.get("name", "").replace("-", "_") != retired, manifest
+
+    for path in sources():
+        data = path.read_bytes()
+        if retired.encode() not in data:
+            continue
+        for node in ast.walk(ast.parse(data, filename=str(path))):
+            if isinstance(node, ast.ImportFrom):
+                assert (node.module or "").split(".")[0] != retired, path
+            elif isinstance(node, ast.Import):
+                assert all(
+                    item.name.split(".")[0] != retired for item in node.names
+                ), path
+
+
 def test_sdk_runtime_dependencies():
     projects = {}
     for manifest in PACKAGES.glob("[0-9][0-9]-*/*/pyproject.toml"):
