@@ -1,7 +1,10 @@
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.experiments.ExperimentBase import ExperimentBase
-from swarmauri_core.experiments.types import ExperimentPlan, ExperimentResult
+from swarmauri_experimentrecords_default import (
+    ExperimentPlan,
+    ExperimentResult,
+)
 
 
 @ComponentBase.register_type(ExperimentBase, "ParallelExperiment")

@@ -1,11 +1,12 @@
 """Shared provider checks, run inside each isolated member environment."""
 
-from dataclasses import replace
+
 from importlib.metadata import distribution
 
 import pytest
-from swarmauri_core.crypto.types import KeyUse
-from swarmauri_core.provenance import IProvenance, Status
+from swarmauri_base.crypto.enums import KeyUse
+from swarmauri_core.provenance import IProvenance
+from swarmauri_base.provenance.enums import Status
 
 
 async def exercise(provider, artifact, key, policy, wrong_policy, tamper):
@@ -20,7 +21,7 @@ async def exercise(provider, artifact, key, policy, wrong_policy, tamper):
     assert (await provider.verify(artifact)).status == Status.ABSENT
     manifest = await provider.create(artifact, {"issuer": "Studio"})
     with pytest.raises(ValueError):
-        await provider.sign(artifact, manifest, replace(key, uses=(KeyUse.VERIFY,)))
+        await provider.sign(artifact, manifest, key.revised(uses=(KeyUse.VERIFY,)))
     signed = await provider.sign(artifact, manifest, key)
     assert provider.supports().embedded == (signed.evidence is None)
     inspected = await provider.inspect(signed.artifact, evidence=signed.evidence)
@@ -33,14 +34,12 @@ async def exercise(provider, artifact, key, policy, wrong_policy, tamper):
         signed.artifact, evidence=signed.evidence, policy=wrong_policy
     )
     assert wrong.status in {Status.INVALID, Status.VALID_UNTRUSTED}, wrong
-    modified = replace(signed.artifact, content=tamper(signed.artifact.content))
+    modified = signed.artifact.revised(content=tamper(signed.artifact.content))
     result = await provider.verify(modified, evidence=signed.evidence, policy=policy)
     assert result.status == Status.INVALID, result
     if signed.evidence is None:
         assert b"Studio" in signed.artifact.content
-        altered = replace(
-            signed.artifact,
-            content=signed.artifact.content.replace(b"Studio", b"Forged"),
+        altered = signed.artifact.revised(content=signed.artifact.content.replace(b"Studio", b"Forged"),
         )
         result = await provider.verify(altered, policy=policy)
     else:

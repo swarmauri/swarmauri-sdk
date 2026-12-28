@@ -3,7 +3,7 @@
 import json
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
-from swarmauri_core.provenance import IProvenance, ProvenanceManifest
+from swarmauri_core.provenance import IProvenance, IProvenanceManifest
 from swarmauri_core.crypto import ICryptoKeyRef as KeyRef
 from swarmauri_base.crypto.enums import KeyUse
 
@@ -14,7 +14,7 @@ class ProvenanceBase(IProvenance, ComponentBase):
     type: Literal["ProvenanceBase"] = "ProvenanceBase"
 
     def signing_material(
-        self, manifest: ProvenanceManifest, key: KeyRef
+        self, manifest: IProvenanceManifest, key: KeyRef
     ) -> bytes:
         if manifest.format != self.supports().format:
             raise ValueError("Manifest belongs to another provider")

@@ -16,6 +16,9 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
+    "swarmauri_modelrecords_default",
+    "swarmauri_modelcapabilities_default",
+
     "swarmauri_core",
 "swarmauri_base>=0.11.6,<0.12"]
 license-files = ["LICENSE", "NOTICE"]
@@ -27,6 +30,8 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 VocabularyModel = "swarmauri_model_vocabulary:VocabularyModel"
 
 [tool.uv.sources]
+swarmauri_modelcapabilities_default = { workspace = true }
+swarmauri_modelrecords_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 

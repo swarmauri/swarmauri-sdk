@@ -1,8 +1,8 @@
 from abc import ABC, abstractmethod
-from .types import ExperimentPlan, ExperimentResult
+from .types import IExperimentPlan, IExperimentResult
 
 
 class IExperiment(ABC):
     @abstractmethod
-    def run(self, plan: ExperimentPlan) -> ExperimentResult:
+    def run(self, plan: IExperimentPlan) -> IExperimentResult:
         pass

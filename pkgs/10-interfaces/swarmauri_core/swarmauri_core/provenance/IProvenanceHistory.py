@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from swarmauri_core.crypto import ICryptoKeyRef
-from .types import Artifact, ProvenanceManifest, SignedArtifact
+from .types import IArtifact, IProvenanceManifest, ISignedArtifact
 
 
 class IProvenanceHistory(ABC):
@@ -9,15 +9,15 @@ class IProvenanceHistory(ABC):
     @abstractmethod
     async def derive(
         self,
-        parent: Artifact,
-        artifact: Artifact,
-        manifest: ProvenanceManifest,
+        parent: IArtifact,
+        artifact: IArtifact,
+        manifest: IProvenanceManifest,
         key: ICryptoKeyRef,
-    ) -> SignedArtifact:
+    ) -> ISignedArtifact:
         pass
 
     @abstractmethod
     async def history(
-        self, artifact: Artifact
-    ) -> tuple[ProvenanceManifest, ...]:
+        self, artifact: IArtifact
+    ) -> tuple[IProvenanceManifest, ...]:
         pass

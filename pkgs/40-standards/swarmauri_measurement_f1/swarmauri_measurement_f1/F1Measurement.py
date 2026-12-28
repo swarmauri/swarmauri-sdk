@@ -1,7 +1,7 @@
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.measurements.MeasurementBase import MeasurementBase
-from swarmauri_base.measurements.classification import ConfusionMatrix
+from swarmauri_measurementrecords_default import ConfusionMatrix
 from swarmauri_base.measurements.contracts import (
     ConfusionMatrixMeasurementBase,
 )

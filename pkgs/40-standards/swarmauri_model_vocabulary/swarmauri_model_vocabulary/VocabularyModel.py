@@ -1,19 +1,20 @@
+from swarmauri_modelcapabilities_default import ModelCapabilities
+from pydantic import Field
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.models.ModelBase import ModelBase
 from collections import Counter
 from pydantic import field_validator
-from swarmauri_core.models.IEmbeddingModel import (
-    IEmbeddingModel,
-    EmbeddingRequest,
-    EmbeddingResult,
-)
+from swarmauri_core.models.IEmbeddingModel import IEmbeddingModel
+from swarmauri_modelrecords_default import EmbeddingRequest, EmbeddingResult
 
 
 @ComponentBase.register_type(ModelBase, "VocabularyModel")
 class VocabularyModel(ModelBase, IEmbeddingModel):
     """Embed a batch as case-sensitive whitespace token counts in
     fixed vocabulary order."""
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     type: Literal["VocabularyModel"] = "VocabularyModel"
     vocabulary: tuple[str, ...]

@@ -497,6 +497,84 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-credentialrecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_credentialrecords_default"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "credentialrecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-benchmarkrecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_benchmarkrecords_default"
+layer = "30-standard-kernel"
+order = 1
+order_reason = "build after experiment records"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "benchmarkrecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-experimentrecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_experimentrecords_default"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "experimentrecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-measurementrecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_measurementrecords_default"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "measurementrecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-modelrecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_modelrecords_default"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "modelrecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-provenancerecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_provenancerecords_default"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "provenancerecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-standard"
 path = "pkgs/30-standard-kernel/swarmauri_standard"
 layer = "30-standard-kernel"

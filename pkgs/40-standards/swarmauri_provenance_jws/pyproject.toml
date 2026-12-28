@@ -22,6 +22,8 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
+    "swarmauri_provenancerecords_default",
+
     "swarmauri_cryptorecords_default",
     "swarmauri_signingrecords_default",
 
@@ -38,6 +40,7 @@ Source = "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standar
 Documentation = "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_provenance_jws#readme"
 
 [tool.uv.sources]
+swarmauri_provenancerecords_default = { workspace = true }
 swarmauri_cryptorecords_default = { workspace = true }
 swarmauri_signingrecords_default = { workspace = true }
 swarmauri_tool_signimage = { workspace = true }

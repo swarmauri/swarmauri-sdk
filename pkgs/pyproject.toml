@@ -63,6 +63,12 @@ members = [
     "30-standard-kernel/swarmauri_invocationrecords_default",
     "30-standard-kernel/swarmauri_keyspec_default",
     "30-standard-kernel/swarmauri_livecapabilities_default",
+    "30-standard-kernel/swarmauri_credentialrecords_default",
+    "30-standard-kernel/swarmauri_benchmarkrecords_default",
+    "30-standard-kernel/swarmauri_experimentrecords_default",
+    "30-standard-kernel/swarmauri_measurementrecords_default",
+    "30-standard-kernel/swarmauri_modelrecords_default",
+    "30-standard-kernel/swarmauri_provenancerecords_default",
     "30-standard-kernel/swarmauri_liveconfig_default",
     "30-standard-kernel/swarmauri_modelcapabilities_default",
     "30-standard-kernel/swarmauri_mrerecords_default",
@@ -920,6 +926,12 @@ members = [
 ]
 
 [tool.uv.sources]
+swarmauri_provenancerecords_default = { workspace = true }
+swarmauri_modelrecords_default = { workspace = true }
+swarmauri_measurementrecords_default = { workspace = true }
+swarmauri_experimentrecords_default = { workspace = true }
+swarmauri_benchmarkrecords_default = { workspace = true }
+swarmauri_credentialrecords_default = { workspace = true }
 swarmauri_billingrecords_default = { workspace = true }
 swarmauri_compactionplan_default = { workspace = true }
 swarmauri_cryptorecords_default = { workspace = true }

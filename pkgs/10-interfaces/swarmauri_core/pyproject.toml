@@ -45,6 +45,11 @@ license-files = ["LICENSE", "NOTICE"]
 
 [dependency-groups]
 dev = [
+    "swarmauri_base",
+    "swarmauri_credentialrecords_default",
+    "swarmauri_measurementrecords_default",
+    "swarmauri_provenancerecords_default",
+
 "flake8>=7.0",
 "pytest>=8.0",
 "pytest-asyncio>=0.24.0",
@@ -144,3 +149,9 @@ ignore = [
     "UP007",
     "UP035",
 ]
+
+[tool.uv.sources]
+swarmauri_base = { workspace = true }
+swarmauri_credentialrecords_default = { workspace = true }
+swarmauri_measurementrecords_default = { workspace = true }
+swarmauri_provenancerecords_default = { workspace = true }

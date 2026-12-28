@@ -1,63 +1,74 @@
 """Provider-neutral artifact inputs and verification outcomes."""
 
-from dataclasses import dataclass, field
-from enum import StrEnum
+from abc import ABC, abstractmethod
+from typing import Literal
+
+
 from typing import Any
 
 
-@dataclass(frozen=True)
-class Artifact:
-    content: bytes = field(repr=False)
+class IArtifact(ABC):
+    content: bytes
     media_type: str
     name: str
-    provider: str | None = None
-    model: str | None = None
+    provider: str | None
+    model: str | None
+
+    @abstractmethod
+    def to_payload(self) -> dict[str, object]: ...
 
 
-@dataclass(frozen=True)
-class ProvenanceManifest:
-    """Inspection is unauthenticated. Use verify before acting on claims."""
-
+class IProvenanceManifest(ABC):
     format: str
     data: dict[str, Any]
 
-
-@dataclass(frozen=True)
-class SignedArtifact:
-    artifact: Artifact
-    evidence: bytes | None = None
+    @abstractmethod
+    def to_payload(self) -> dict[str, object]: ...
 
 
-@dataclass(frozen=True)
-class ProvenanceCapabilities:
+class ISignedArtifact(ABC):
+    artifact: IArtifact
+    evidence: bytes | None
+
+    @abstractmethod
+    def to_payload(self) -> dict[str, object]: ...
+
+
+class IProvenanceCapabilities(ABC):
     format: str
     embedded: bool
-    media_types: tuple[str, ...] = ("*/*",)
+    media_types: tuple[str, ...]
+
+    @abstractmethod
+    def to_payload(self) -> dict[str, object]: ...
 
 
-@dataclass(frozen=True)
-class VerificationPolicy:
-    """Raw Ed25519 keys for sidecars or PEM trust anchors for C2PA."""
+class IVerificationPolicy(ABC):
+    trusted_keys: tuple[bytes, ...]
+    candidate_keys: tuple[bytes, ...]
+    trust_anchors: str
 
-    trusted_keys: tuple[bytes, ...] = ()
-    candidate_keys: tuple[bytes, ...] = ()
-    trust_anchors: str = ""
-
-
-class Status(StrEnum):
-    ABSENT = "absent"
-    INVALID = "invalid"
-    VALID_UNTRUSTED = "valid_untrusted"
-    TRUSTED = "trusted"
-    INDETERMINATE = "indeterminate"
-    UNSUPPORTED = "unsupported"
+    @abstractmethod
+    def to_payload(self) -> dict[str, object]: ...
 
 
-@dataclass(frozen=True)
-class VerificationResult:
-    status: Status
-    findings: tuple[str, ...] = ()
+IStatus = Literal[
+    "absent",
+    "invalid",
+    "valid_untrusted",
+    "trusted",
+    "indeterminate",
+    "unsupported",
+]
+
+
+class IVerificationResult(ABC):
+    status: IStatus
+    findings: tuple[str, ...]
 
     @property
-    def trusted(self) -> bool:
-        return self.status is Status.TRUSTED
+    @abstractmethod
+    def trusted(self) -> bool: ...
+
+    @abstractmethod
+    def to_payload(self) -> dict[str, object]: ...

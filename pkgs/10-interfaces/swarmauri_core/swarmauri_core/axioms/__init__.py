@@ -1,5 +1,6 @@
 """Declarative obligations. Membership never implies verification."""
 
+from swarmauri_core.measurements.arity import IPairwiseMeasurement
 from abc import ABC, abstractmethod
 from types import MappingProxyType
 from typing import Protocol, TypeVar
@@ -79,6 +80,7 @@ CONTRACTS = MappingProxyType(
 )
 
 
+@IPairwiseMeasurement.register
 class IDissimilarity(ABC):
     """Nonnegative pairwise measurements with a zero diagonal."""
 

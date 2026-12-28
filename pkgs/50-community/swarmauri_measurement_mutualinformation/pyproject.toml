@@ -27,6 +27,8 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
+    "swarmauri_measurementrecords_default",
+
     "scikit-learn>=1.5.2",
     "pandas>=2.2.3",
     "swarmauri_core",
@@ -47,6 +49,7 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_measurementrecords_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 

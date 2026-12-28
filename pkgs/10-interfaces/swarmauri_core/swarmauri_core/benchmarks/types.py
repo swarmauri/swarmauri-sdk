@@ -1,24 +1,24 @@
-from dataclasses import dataclass
-from swarmauri_core.experiments.types import ExperimentPlan, ExperimentResult
+from abc import ABC, abstractmethod
+from swarmauri_core.experiments.types import IExperimentPlan, IExperimentResult
 from swarmauri_core.experiments import IExperiment
 
 
-@dataclass(frozen=True)
-class BenchmarkPlan:
+class IBenchmarkPlan(ABC):
     experiment: IExperiment
-    tasks: tuple[ExperimentPlan, ...]
+    tasks: tuple[IExperimentPlan, ...]
 
-    def __post_init__(self):
-        if not self.tasks:
-            raise ValueError("Empty benchmark")
+    @abstractmethod
+    def to_payload(self) -> dict[str, object]: ...
 
 
-@dataclass(frozen=True)
-class BenchmarkReport:
-    results: tuple[ExperimentResult, ...]
+class IBenchmarkReport(ABC):
+    results: tuple[IExperimentResult, ...]
     passed: int
     total: int
 
     @property
-    def score(self) -> float:
-        return self.passed / self.total
+    @abstractmethod
+    def score(self) -> float: ...
+
+    @abstractmethod
+    def to_payload(self) -> dict[str, object]: ...

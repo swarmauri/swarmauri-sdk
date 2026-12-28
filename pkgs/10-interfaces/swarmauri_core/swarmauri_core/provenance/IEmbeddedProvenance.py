@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from swarmauri_core.crypto import ICryptoKeyRef
-from .types import Artifact, ProvenanceManifest
+from .types import IArtifact, IProvenanceManifest
 
 
 class IEmbeddedProvenance(ABC):
@@ -8,10 +8,13 @@ class IEmbeddedProvenance(ABC):
 
     @abstractmethod
     async def embed(
-        self, artifact: Artifact, manifest: ProvenanceManifest, key: ICryptoKeyRef
-    ) -> Artifact:
+        self,
+        artifact: IArtifact,
+        manifest: IProvenanceManifest,
+        key: ICryptoKeyRef,
+    ) -> IArtifact:
         pass
 
     @abstractmethod
-    async def extract(self, artifact: Artifact) -> ProvenanceManifest:
+    async def extract(self, artifact: IArtifact) -> IProvenanceManifest:
         pass

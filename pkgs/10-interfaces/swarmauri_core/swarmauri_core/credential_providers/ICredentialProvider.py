@@ -1,18 +1,15 @@
 from abc import ABC, abstractmethod
 
-from swarmauri_core.credential_use import (
-    CredentialRef,
-    CredentialRequest,
-)
+from swarmauri_core.credential_use import ICredentialRef, ICredentialRequest
 
 
 class ICredentialProvider(ABC):
     @abstractmethod
     async def list_candidates(
-        self, request: CredentialRequest
-    ) -> tuple[CredentialRef, ...]:
+        self, request: ICredentialRequest
+    ) -> tuple[ICredentialRef, ...]:
         pass
 
     @abstractmethod
-    async def resolve(self, request: CredentialRequest) -> CredentialRef:
+    async def resolve(self, request: ICredentialRequest) -> ICredentialRef:
         pass

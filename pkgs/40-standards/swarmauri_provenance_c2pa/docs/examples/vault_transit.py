@@ -6,7 +6,7 @@ from pydantic import Field, HttpUrl, InstanceOf
 from swarmauri_base.signing.SigningBase import SigningBase
 from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
 from swarmauri_base.crypto.enums import KeyType, KeyUse
-from swarmauri_core.provenance import Artifact, SignedArtifact
+from swarmauri_provenancerecords_default import Artifact, SignedArtifact
 from swarmauri_signingrecords_default import Signature
 from swarmauri_core.transports import IHttpClient
 from swarmauri_provenance_c2pa import C2paProvenance
@@ -38,7 +38,7 @@ class TransitSigner(SigningBase):
         if (
             key.kid != self.name
             or key.version != self.version_number
-            or key.type != KeyType.EC
+            or key.key_type != KeyType.EC
             or KeyUse.SIGN not in key.uses
             or key.material is not None
             or alg != "ES256"

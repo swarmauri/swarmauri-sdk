@@ -4,44 +4,47 @@ from abc import ABC, abstractmethod
 from typing import Any, Mapping
 from swarmauri_core.crypto import ICryptoKeyRef
 from .types import (
-    Artifact,
-    ProvenanceManifest,
-    ProvenanceCapabilities,
-    SignedArtifact,
-    VerificationPolicy,
-    VerificationResult,
+    IArtifact,
+    IProvenanceManifest,
+    IProvenanceCapabilities,
+    ISignedArtifact,
+    IVerificationPolicy,
+    IVerificationResult,
 )
 
 
 class IProvenance(ABC):
     @abstractmethod
-    def supports(self) -> ProvenanceCapabilities:
+    def supports(self) -> IProvenanceCapabilities:
         pass
 
     @abstractmethod
     async def create(
-        self, artifact: Artifact, claims: Mapping[str, Any]
-    ) -> ProvenanceManifest:
+        self, artifact: IArtifact, claims: Mapping[str, Any]
+    ) -> IProvenanceManifest:
         pass
 
     @abstractmethod
     async def sign(
-        self, artifact: Artifact, manifest: ProvenanceManifest, key: ICryptoKeyRef
-    ) -> SignedArtifact:
+        self,
+        artifact: IArtifact,
+        manifest: IProvenanceManifest,
+        key: ICryptoKeyRef,
+    ) -> ISignedArtifact:
         pass
 
     @abstractmethod
     async def inspect(
-        self, artifact: Artifact, *, evidence: bytes | None = None
-    ) -> ProvenanceManifest:
+        self, artifact: IArtifact, *, evidence: bytes | None = None
+    ) -> IProvenanceManifest:
         pass
 
     @abstractmethod
     async def verify(
         self,
-        artifact: Artifact,
+        artifact: IArtifact,
         *,
         evidence: bytes | None = None,
-        policy: VerificationPolicy | None = None,
-    ) -> VerificationResult:
+        policy: IVerificationPolicy | None = None,
+    ) -> IVerificationResult:
         pass

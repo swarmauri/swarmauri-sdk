@@ -17,7 +17,8 @@ from cryptography.hazmat.primitives import serialization as ser
 from cryptography.hazmat.primitives.asymmetric import ec
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
-from swarmauri_core.provenance import Artifact, Status, VerificationPolicy
+from swarmauri_provenancerecords_default import Artifact, VerificationPolicy
+from swarmauri_base.provenance.enums import Status
 from swarmauri_core.signing import ISigning
 from swarmauri_signingrecords_default import Signature
 from swarmauri_provenance_c2pa import (
@@ -194,7 +195,7 @@ async def test_callback_and_trust_domains():
     assert "signer" not in p.model_dump()
     a = Artifact(sample_png(), "image/png", "sample.png")
     manifest = await p.create(a, {"kind": "test"})
-    for bad in (local, replace(key, uses=(KeyUse.VERIFY,))):
+    for bad in (local, key.revised(uses=(KeyUse.VERIFY,))):
         with pytest.raises(ValueError):
             await p.sign(a, manifest, bad)
     signer.sign_bytes.assert_not_called()
@@ -208,13 +209,13 @@ async def test_callback_and_trust_domains():
         trust_anchors=policy.trust_anchors, tsa_anchors=other, expires=expires
     )
     assert (await reader.verify(signed, policy=separate)).trusted
-    swapped = replace(
-        separate, trust_anchors=other, tsa_anchors=policy.trust_anchors
+    swapped = separate.revised(
+        trust_anchors=other, tsa_anchors=policy.trust_anchors
     )
     assert (
         await reader.verify(signed, policy=swapped)
     ).status == Status.VALID_UNTRUSTED
-    expired = replace(separate, expires=expires - timedelta(hours=2))
+    expired = separate.revised(expires=expires - timedelta(hours=2))
     assert (
         await reader.verify(signed, policy=expired)
     ).status == Status.INDETERMINATE

@@ -1,6 +1,11 @@
 """Subject contracts for structured evaluations."""
+
 from typing import Protocol
-from swarmauri_core.evaluator_results import ICheckResult, IEvaluationContext, IEvaluationResult
+from swarmauri_core.evaluator_results import (
+    ICheckResult,
+    IEvaluationContext,
+    IEvaluationResult,
+)
 
 EvaluationReport = IEvaluationResult
 

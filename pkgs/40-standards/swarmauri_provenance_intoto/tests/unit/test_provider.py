@@ -4,7 +4,8 @@ import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
 from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
-from swarmauri_core.provenance import Artifact, VerificationPolicy, Status
+from swarmauri_provenancerecords_default import Artifact, VerificationPolicy
+from swarmauri_base.provenance.enums import Status
 from swarmauri_provenance_intoto import InTotoProvenance
 
 exercise = run_path(

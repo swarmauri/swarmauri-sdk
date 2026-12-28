@@ -1,7 +1,7 @@
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.benchmarks.BenchmarkBase import BenchmarkBase
-from swarmauri_core.benchmarks.types import BenchmarkPlan, BenchmarkReport
+from swarmauri_benchmarkrecords_default import BenchmarkPlan, BenchmarkReport
 from swarmauri_benchmark_evolution import EvolutionBenchmark
 
 

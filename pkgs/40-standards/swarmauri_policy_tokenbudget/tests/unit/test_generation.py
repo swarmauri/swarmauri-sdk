@@ -1,12 +1,16 @@
+from swarmauri_modelcapabilities_default import ModelCapabilities
+from pydantic import Field
 import pytest
 from swarmauri_base.models.TextGenerationModelBase import (
     TextGenerationModelBase,
 )
-from swarmauri_core.models.ITextGenerationModel import GenerationRequest
+from swarmauri_modelrecords_default import GenerationRequest
 from swarmauri_policy_tokenbudget import TokenBudgetPolicy
 
 
 class Probe(TextGenerationModelBase):
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
+
     def encode(self, packet):
         return tuple(packet)
 

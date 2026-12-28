@@ -1,5 +1,5 @@
 from swarmauri_model_vocabulary import VocabularyModel
-from swarmauri_core.models.IEmbeddingModel import EmbeddingRequest
+from swarmauri_modelrecords_default import EmbeddingRequest
 
 model = VocabularyModel(vocabulary=("a", "b"))
 print(model.embed(EmbeddingRequest(("c",))).vectors)

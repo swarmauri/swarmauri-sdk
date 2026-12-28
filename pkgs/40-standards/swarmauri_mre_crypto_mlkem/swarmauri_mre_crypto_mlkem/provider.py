@@ -1,7 +1,6 @@
 """SDK envelope with CEK rotation on removal."""
 
 import base64
-from dataclasses import replace
 import hmac
 import json
 import secrets
@@ -139,7 +138,7 @@ class MlKemMreCrypto(MreCryptoBase):
     def _matches(self, key):
         expected = "X25519MLKEM768" if self.hybrid else self.parameter_set
         return (
-            key.type == self._keytype()
+            key.key_type == self._keytype()
             and (key.tags or {}).get("alg", expected) == expected
         )
 
@@ -282,8 +281,7 @@ class MlKemMreCrypto(MreCryptoBase):
             return await self.encrypt_for_many(keep + add, plain, aad=env.aad)
         if len(old.union(k.kid for k in add)) != len(old) + len(add):
             raise ValueError("Duplicate recipient")
-        return replace(
-            env,
+        return env.revised(
             recipients=env.recipients
             + tuple(self._recipient(k, cek) for k in add),
         )
