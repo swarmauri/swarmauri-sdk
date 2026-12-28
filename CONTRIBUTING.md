@@ -105,13 +105,13 @@ package, verify both parts in its own `pyproject.toml`.
    `dev` list under `[dependency-groups]`. Match the pin in [pkgs/pyproject.toml](pkgs/pyproject.toml).
    The Python marker applies only to the documentation tool.
 2. Set `policy = "package-guide-v1"` in `[tool.readme_standards]`. Use the
-   [S3 adapter manifest](pkgs/40-standards/swarmauri_storage_s3/pyproject.toml)
+   [S3 adapter manifest](pkgs/50-community/swarmauri_storage_s3/pyproject.toml)
    as a complete example. Adapt the package path, layer, brand catalog, license,
    notices, distribution and publication status, example sources, tests and
    evidence links. Use checkout instructions for unpublished packages.
 
 Use the manifest name as the README title. Keep the full heading tree and
-generated regions from the [example README](pkgs/40-standards/swarmauri_storage_s3/README.md).
+generated regions from the [example README](pkgs/50-community/swarmauri_storage_s3/README.md).
 Write package-specific features, setup and workflow explanations. Maintain
 quick start and usage examples in `docs/readme/` with matching tests.
 
