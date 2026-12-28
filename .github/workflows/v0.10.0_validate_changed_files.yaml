@@ -63,10 +63,15 @@ jobs:
       - name: Verify base runtime without development dependencies
         run: |
           python -m venv "$RUNNER_TEMP/sdk-base"
-          "$RUNNER_TEMP/sdk-base/bin/python" -m pip install \
-            ./pkgs/00-typing/swarmauri_typing \
-            ./pkgs/10-interfaces/swarmauri_core \
+          packages=(
+            ./pkgs/00-typing/swarmauri_typing
+            ./pkgs/10-interfaces/swarmauri_core
             ./pkgs/20-bases/swarmauri_base
+          )
+          if [[ -f ./pkgs/15-values/swarmauri_values/pyproject.toml ]]; then
+            packages+=( ./pkgs/15-values/swarmauri_values )
+          fi
+          "$RUNNER_TEMP/sdk-base/bin/python" -m pip install "${packages[@]}"
           "$RUNNER_TEMP/sdk-base/bin/python" -I scripts/verify_base_runtime.py
 
       - name: Validate Python version declarations
