@@ -185,7 +185,7 @@ This package declares no command-line, GUI, or plugin entry points in its manife
 
 ### Injected Dependencies
 
-Callers supply file paths, image objects or encoded text and any upload credentials.
+Callers supply file paths, image objects or encoded text. For image hosting use `swarmauri_storage_imgbb.ImgBBStorage`.
 
 ### Protocol Consumers
 
@@ -209,7 +209,7 @@ Check output dimensions and content type at the call site.
 
 ### Security and Resource Limits
 
-Restrict outbound URLs and output paths. Never log upload credentials or private image payloads.
+Restrict outbound URLs and output paths. Keep private image payloads out of logs.
 
 ### Compatibility
 

@@ -10,7 +10,7 @@ outside the uv workspace.
   `dev` list under `[dependency-groups]`. Match the workspace pin. Keep this
   development tool separate from runtime dependencies.
 - Require `[tool.readme_standards]` with `policy = "package-guide-v1"`. Start
-  from a compliant package such as `pkgs/40-standards/swarmauri_storage_s3`.
+  from a compliant package such as `pkgs/50-community/swarmauri_storage_s3`.
   Verify the repository, ref, package path, layer, lifecycle, license, notice,
   distribution name and publication status. Use `published = false` for
   unpublished distributions.

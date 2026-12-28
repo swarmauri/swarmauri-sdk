@@ -261,7 +261,7 @@ See the [Floo storage guide](https://getfloo.com/docs/guides/cloud-storage) for 
 
 ### Related Packages
 
-[swarmauri_storage_s3](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_storage_s3) supplies the object operations. [swarmauri_base](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/20-bases/swarmauri_base) defines the adapter base class.
+[swarmauri_storage_s3](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/50-community/swarmauri_storage_s3) supplies the object operations. [swarmauri_base](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/20-bases/swarmauri_base) defines the adapter base class.
 
 ### Project Links
 
