@@ -12,6 +12,18 @@ class GroqSchemaConverter(SchemaConverterBase):
     type: Literal["GroqSchemaConverter"] = "GroqSchemaConverter"
 
     def convert(self, tool: SubclassUnion[ToolBase]) -> Dict[str, Any]:
+        """Convert a tool, preferring its explicit input schema."""
+        input_schema = getattr(tool, "input_schema", None)
+        if input_schema is not None:
+            return {
+                "type": "function",
+                "function": {
+                    "name": tool.name,
+                    "description": tool.description,
+                    "parameters": input_schema,
+                },
+            }
+
         properties = {}
         required = []
 
