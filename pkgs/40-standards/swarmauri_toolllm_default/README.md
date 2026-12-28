@@ -138,7 +138,7 @@ assert entry.load() is ToolLLM
 
 ### Configuration
 
-The examples use installed package metadata and require no credentials.
+Supply `inference` and `schema_converter` to use a buffered chat client. Configure `tool_choice` and `max_tool_calls` to constrain each turn. The model validates the complete set of proposed arguments before executing any tools. Use the async path for coroutine tools.
 
 ### Error Handling
 

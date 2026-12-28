@@ -7,17 +7,17 @@ describes the work. Package moves and runtime changes land separately.
 ## Current inventory
 
 The [per-package inventory](base-and-standards-runtime-dependencies.csv)
-covers the 640 active workspace members in layers 20, 30 and 40 at
-[9431695441](https://github.com/swarmauri/swarmauri-sdk/commit/943169544144fb24d84eef400481ad5240a6fa19),
-including the concrete records in #6537. The previous development checkout
+covers the 647 active workspace members in layers 20, 30 and 40 at
+[d4ff4c381a](https://github.com/swarmauri/swarmauri-sdk/commit/d4ff4c381a4a00d1dd2363da513e2766da207fbc),
+including the seven additions in #6540. The previous development checkout
 covered 217 packages. The different scopes preclude a direct growth comparison.
 
 | Layer | Members | Direct external | Direct or optional external | Reachable external | Beyond core/base |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 20 base | 1 | 1 | 1 | 1 | 0 |
 | 30 kernel | 40 | 5 | 5 | 40 | 2 |
-| 40 standards | 599 | 257 | 267 | 597 | 164 |
-| Total | 640 | 263 | 273 | 638 | 166 |
+| 40 standards | 606 | 260 | 270 | 603 | 164 |
+| Total | 647 | 266 | 276 | 644 | 166 |
 
 Each count refers to packages. The direct requirements span 52 distinct
 external distributions. Counts include approved dependencies so that policy
@@ -26,7 +26,7 @@ changes do not change the measured baseline.
 ### How to refresh
 
 1. Read the members listed in `pkgs/pyproject.toml` and normalize project
-   names across all 851 workspace distributions at the pinned commit.
+   names across all 858 workspace distributions at the pinned commit.
 2. Evaluate runtime requirement markers for CPython 3.12 on Linux x86-64.
    Record external requirements in published extras separately. Exclude
    build and development groups.

@@ -1,6 +1,8 @@
 from .LlamaCppModel import LlamaCppModel
 
-__all__ = ["LlamaCppModel"]
+from .LlamaCppInferenceServer import LlamaCppInferenceServer
+
+__all__ = ["LlamaCppModel", "LlamaCppInferenceServer"]
 
 try:
     from importlib.metadata import PackageNotFoundError, version

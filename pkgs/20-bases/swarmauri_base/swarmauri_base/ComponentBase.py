@@ -298,6 +298,7 @@ class ResourceTypes(Enum):
     TRACER = "Tracer"
     TENSOR = "Tensor"
     TOKEN_SERVICE = "TokenService"
+    INFERENCE_SERVER = "InferenceServer"
     IMAGE_STORAGE = "ImageStorage"
     STORAGE_ADAPTER = "StorageAdapter"
     SST = "SST"
