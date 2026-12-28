@@ -5,7 +5,7 @@ description = "Read a document with an offline model and live JWT verification."
 readme = "README.md"
 authors = [{name = "Jacob Stewart", email = "jacob@swarmauri.com"}]
 requires-python = ">=3.11,<3.16"
-keywords = ["swarmauri", "workflow", "runnable demo", "document assistant", "swarmauri_permission_default", "swarmauri_workflow_documentassistant"]
+keywords = ["swarmauri", "workflow", "runnable demo", "document assistant", "swarmauri_workflow_documentassistant"]
 classifiers = [
     "Development Status :: 1 - Planning",
     "Programming Language :: Python :: 3.11",
@@ -15,7 +15,6 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "swarmauri_permission_default==0.1.0",
     "swarmauri_workflow_documentassistant==0.1.2",
     "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_keyprovider_local==0.11.1",
@@ -29,7 +28,6 @@ license-files = ["LICENSE", "NOTICE"]
 demo-document-assistant = "swarmauri_demo_document_assistant.demo:main"
 
 [tool.uv.sources]
-swarmauri_permission_default = { path = "../../30-standard-kernel/swarmauri_permission_default", editable = true }
 swarmauri_workflow_documentassistant = { path = "../../40-standards/swarmauri_workflow_documentassistant", editable = true }
 swarmauri_base = { path = "../../20-bases/swarmauri_base", editable = true }
 swarmauri_keyprovider_local = { path = "../../40-standards/swarmauri_keyprovider_local", editable = true }

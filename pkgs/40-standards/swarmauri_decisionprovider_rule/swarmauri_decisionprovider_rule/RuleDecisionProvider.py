@@ -6,7 +6,7 @@ from typing import Literal
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.decisions import DecisionProviderBase
-from swarmauri_decisionrecords_default import Decision, DecisionObservation
+from swarmauri_base.decisions import Decision, DecisionObservation
 
 
 @ComponentBase.register_type(DecisionProviderBase, "RuleDecisionProvider")

@@ -272,6 +272,209 @@ pytestmark = pytest.mark.unit
             "swarmauri_core.crypto.IWrappedKey",
             "IWrappedKey",
         ),
+        (
+            "credential_use",
+            "CredentialRef",
+            "swarmauri.credential_refs",
+            "swarmauri_core.credential_use",
+            "ICredentialRef",
+        ),
+        (
+            "credential_use",
+            "CredentialTarget",
+            "swarmauri.credential_targets",
+            "swarmauri_core.credential_use",
+            "ICredentialTarget",
+        ),
+        (
+            "credential_use",
+            "CredentialRequest",
+            "swarmauri.credential_requests",
+            "swarmauri_core.credential_use",
+            "ICredentialRequest",
+        ),
+        (
+            "credential_use",
+            "CredentialUseResult",
+            "swarmauri.credential_use_results",
+            "swarmauri_core.credential_use",
+            "ICredentialUseResult",
+        ),
+        (
+            "credential_use",
+            "VaultStatus",
+            "swarmauri.vault_statuses",
+            "swarmauri_core.credential_use",
+            "IVaultStatus",
+        ),
+        (
+            "decisions",
+            "Decision",
+            "swarmauri.decisions",
+            "swarmauri_core.decisions.IDecision",
+            "IDecision",
+        ),
+        (
+            "decisions",
+            "DecisionObservation",
+            "swarmauri.decision_observations",
+            "swarmauri_core.decisions.IDecisionObservation",
+            "IDecisionObservation",
+        ),
+        (
+            "decisions",
+            "PendingInteraction",
+            "swarmauri.pending_interactions",
+            "swarmauri_core.decisions.IPendingInteraction",
+            "IPendingInteraction",
+        ),
+        (
+            "delegation",
+            "Grant",
+            "swarmauri.grants",
+            "swarmauri_core.delegation.IGrant",
+            "IGrant",
+        ),
+        (
+            "delegation",
+            "DelegatedCredential",
+            "swarmauri.delegated_credentials",
+            "swarmauri_core.delegation.IDelegatedCredential",
+            "IDelegatedCredential",
+        ),
+        (
+            "executions",
+            "ExecutionCapabilities",
+            "swarmauri.execution_capabilities",
+            "swarmauri_core.executions.IExecutionCapabilities",
+            "IExecutionCapabilities",
+        ),
+        (
+            "executions",
+            "ExecutionSnapshot",
+            "swarmauri.execution_snapshots",
+            "swarmauri_core.executions.IExecutionSnapshot",
+            "IExecutionSnapshot",
+        ),
+        (
+            "executions",
+            "DriverStep",
+            "swarmauri.driver_steps",
+            "swarmauri_core.executions.IDriverStep",
+            "IDriverStep",
+        ),
+        (
+            "intents",
+            "Intent",
+            "swarmauri.intents",
+            "swarmauri_core.intents.IIntent",
+            "IIntent",
+        ),
+        (
+            "invocations",
+            "InvocationContext",
+            "swarmauri.invocation_contexts",
+            "swarmauri_core.invocations.IInvocationContext",
+            "IInvocationContext",
+        ),
+        (
+            "invocations",
+            "EdgeAuthorizationBinding",
+            "swarmauri.edge_authorization_bindings",
+            "swarmauri_core.invocations.IEdgeAuthorizationBinding",
+            "IEdgeAuthorizationBinding",
+        ),
+        (
+            "invocations",
+            "InvocationRequest",
+            "swarmauri.invocation_requests",
+            "swarmauri_core.invocations.IInvocationRequest",
+            "IInvocationRequest",
+        ),
+        (
+            "invocations",
+            "InvocationResult",
+            "swarmauri.invocation_results",
+            "swarmauri_core.invocations.IInvocationResult",
+            "IInvocationResult",
+        ),
+        (
+            "permissions",
+            "Permission",
+            "swarmauri.permission_records",
+            "swarmauri_core.permissions.IPermission",
+            "IPermission",
+        ),
+        (
+            "permissions",
+            "AuthorizationDecision",
+            "swarmauri.authorization_decisions",
+            "swarmauri_core.permissions.IAuthorizationDecision",
+            "IAuthorizationDecision",
+        ),
+        (
+            "pop",
+            "HttpParts",
+            "swarmauri.http_parts",
+            "swarmauri_core.pop.IHttpParts",
+            "IHttpParts",
+        ),
+        (
+            "pop",
+            "CnfBinding",
+            "swarmauri.cnf_bindings",
+            "swarmauri_core.pop.ICnfBinding",
+            "ICnfBinding",
+        ),
+        (
+            "pop",
+            "PoPVerifyPolicy",
+            "swarmauri.pop_verify_policies",
+            "swarmauri_core.pop.IPoPVerifyPolicy",
+            "IPoPVerifyPolicy",
+        ),
+        (
+            "run_stores",
+            "RunCheckpoint",
+            "swarmauri.run_checkpoints",
+            "swarmauri_core.run_stores.IRunCheckpoint",
+            "IRunCheckpoint",
+        ),
+        (
+            "tasks",
+            "TaskRecord",
+            "swarmauri.task_records",
+            "swarmauri_core.tasks.ITaskRecord",
+            "ITaskRecord",
+        ),
+        (
+            "workflows",
+            "NodeDefinition",
+            "swarmauri.node_definitions",
+            "swarmauri_core.workflows.INodeDefinition",
+            "INodeDefinition",
+        ),
+        (
+            "workflows",
+            "EdgeDefinition",
+            "swarmauri.edge_definitions",
+            "swarmauri_core.workflows.IEdgeDefinition",
+            "IEdgeDefinition",
+        ),
+        (
+            "workflows",
+            "GraphDefinition",
+            "swarmauri.graph_definitions",
+            "swarmauri_core.workflows.IGraphDefinition",
+            "IGraphDefinition",
+        ),
+        (
+            "workflows",
+            "ServiceBinding",
+            "swarmauri.service_bindings",
+            "swarmauri_core.workflows.IServiceBinding",
+            "IServiceBinding",
+        ),
     ],
 )
 def test_shared_value(domain, name, group, contract_module, interface):
@@ -285,3 +488,35 @@ def test_shared_value(domain, name, group, contract_module, interface):
     assert name not in {item.value for item in ResourceTypes}
     assert name + "Base" not in ComponentBase._registry
     assert not distribution("swarmauri-base").entry_points.select(group=group)
+
+
+@pytest.mark.parametrize(
+    "family",
+    [
+        "credential_use",
+        "decisions",
+        "delegation",
+        "executions",
+        "intents",
+        "invocations",
+        "permissions",
+        "pop",
+        "run_stores",
+        "tasks",
+        "workflows",
+    ],
+)
+@pytest.mark.parametrize("example", ["quick_start.py", "usage.py"])
+def test_authority_and_execution_examples(family, example):
+    import runpy
+    from pathlib import Path
+
+    scope = runpy.run_path(
+        str(Path(__file__).parents[2] / "docs" / "values" / family / example)
+    )
+    if "item" in scope:
+        item = scope["item"]
+        assert item == item.revised()
+        assert "type" not in item.to_payload()
+        with pytest.raises(ValueError):
+            item.type = "changed"

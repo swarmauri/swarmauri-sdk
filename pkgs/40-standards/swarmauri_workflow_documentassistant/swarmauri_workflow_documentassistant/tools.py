@@ -1,6 +1,6 @@
 """Model-visible arguments exclude task authority and credentials."""
 
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_parameter_default import Parameter
 from collections.abc import Callable
 from typing import Literal
 from pydantic import Field

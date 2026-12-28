@@ -1,13 +1,5 @@
-from typing import List, Literal
+"""Compatibility import for the standalone Parameter implementation."""
 
-from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.tools.ParameterBase import ParameterBase
+from swarmauri_parameter_default import Parameter
 
-
-@ComponentBase.register_type(ParameterBase, "Parameter")
-class Parameter(ParameterBase):
-    input_type: (
-        Literal["string", "number", "boolean", "array", "object"]
-        | str
-        | List[str]
-    )
+__all__ = ["Parameter"]

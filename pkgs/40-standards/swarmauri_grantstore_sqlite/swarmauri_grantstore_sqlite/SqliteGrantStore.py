@@ -7,7 +7,7 @@ from pydantic import PrivateAttr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.delegation import GrantStoreBase
 from swarmauri_base._sqlite_records import SqliteRecords
-from swarmauri_delegationrecords_default import Grant
+from swarmauri_base.delegation import Grant
 from swarmauri_base.delegation.errors import GrantConflictError
 
 

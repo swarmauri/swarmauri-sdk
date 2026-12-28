@@ -5,7 +5,7 @@ import asyncio
 import json
 import tempfile
 
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_keyprovider_local import LocalKeyProvider
 from swarmauri_keyspec_default import KeySpec
 from swarmauri_base.key_providers.enums import KeyAlg, KeyClass

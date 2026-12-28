@@ -25,11 +25,9 @@ dependencies = [
     "swarmauri_certs_x509==0.11.0",
     "swarmauri_inference_chatcompletions==0.1.0",
     "swarmauri_invocationendpoint_default==0.1.0",
-    "swarmauri_invocationrecords_default==0.1.0",
     "swarmauri_invoker_default==0.1.1",
     "swarmauri_invoker_delegated==0.1.0",
     "swarmauri_llm_llamacpp==0.11.1",
-    "swarmauri_permission_default==0.1.0",
     "swarmauri_permission_explicit==0.1.1",
     "swarmauri_runstore_sqlite==0.1.0",
     "swarmauri_schemaconverter_chatcompletions==0.1.0",
@@ -56,11 +54,9 @@ swarmauri_base = { path = "../../20-bases/swarmauri_base", editable = true }
 swarmauri_certs_x509 = { path = "../../40-standards/swarmauri_certs_x509", editable = true }
 swarmauri_inference_chatcompletions = { path = "../../40-standards/swarmauri_inference_chatcompletions", editable = true }
 swarmauri_invocationendpoint_default = { path = "../../40-standards/swarmauri_invocationendpoint_default", editable = true }
-swarmauri_invocationrecords_default = { path = "../../30-standard-kernel/swarmauri_invocationrecords_default", editable = true }
 swarmauri_invoker_default = { path = "../../40-standards/swarmauri_invoker_default", editable = true }
 swarmauri_invoker_delegated = { path = "../../40-standards/swarmauri_invoker_delegated", editable = true }
 swarmauri_llm_llamacpp = { path = "../../50-community/swarmauri_llm_llamacpp", editable = true }
-swarmauri_permission_default = { path = "../../30-standard-kernel/swarmauri_permission_default", editable = true }
 swarmauri_permission_explicit = { path = "../../40-standards/swarmauri_permission_explicit", editable = true }
 swarmauri_runstore_sqlite = { path = "../../40-standards/swarmauri_runstore_sqlite", editable = true }
 swarmauri_schemaconverter_chatcompletions = { path = "../../40-standards/swarmauri_schemaconverter_chatcompletions", editable = true }

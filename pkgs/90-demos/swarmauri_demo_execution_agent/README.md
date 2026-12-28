@@ -170,7 +170,7 @@ Use `demo-execution-agent` after installation.
 
 ### Injected Dependencies
 
-`swarmauri_agent_execution`, `swarmauri_base`, `swarmauri_decisionprovider_rule`, `swarmauri_decisionrecords_default`, `swarmauri_execution_default`, `swarmauri_executionrecords_default`, `swarmauri_permission_default`, `swarmauri_runstore_sqlite`, `swarmauri_skill_human_interaction`, `swarmauri_taskmanager_default`, `swarmauri_taskstore_sqlite`.
+`swarmauri_agent_execution`, `swarmauri_base`, `swarmauri_decisionprovider_rule`, `swarmauri_base.decisions`, `swarmauri_execution_default`, `swarmauri_base.executions`, `swarmauri_base.permissions`, `swarmauri_runstore_sqlite`, `swarmauri_skill_human_interaction`, `swarmauri_taskmanager_default`, `swarmauri_taskstore_sqlite`.
 
 ### Protocol Consumers
 

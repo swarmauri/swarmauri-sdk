@@ -4,12 +4,12 @@ import pytest
 from swarmauri_base.tools.ToolBase import ToolBase
 from swarmauri_base.tools.ToolExecutionPolicy import ToolExecutionPolicy
 from swarmauri_base.tools.ToolExecutorBase import ToolExecutorBase
-from swarmauri_invocationrecords_default import (
+from swarmauri_base.invocations import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_invoker_tool import ToolInvoker
 
 

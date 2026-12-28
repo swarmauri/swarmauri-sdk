@@ -5,7 +5,7 @@ import asyncio
 import tempfile
 import json
 
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_workflow_documentassistant.DocumentAssistantWorkflow import (
     DocumentAssistantWorkflow,
 )

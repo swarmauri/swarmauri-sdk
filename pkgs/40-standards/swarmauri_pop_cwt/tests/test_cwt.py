@@ -6,7 +6,7 @@ import types
 from pathlib import Path
 
 import pytest
-from swarmauri_poprecords_default import CnfBinding
+from swarmauri_base.pop import CnfBinding, PoPVerifyPolicy
 
 
 @pytest.fixture(scope="module")
@@ -205,6 +205,8 @@ def cwt_module():
     def sha256_b64u(data: bytes) -> str:
         return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
 
+    pop_base_mod.CnfBinding = CnfBinding
+    pop_base_mod.PoPVerifyPolicy = PoPVerifyPolicy
     pop_base_mod.PopSigningBase = PopSigningBase
     pop_base_mod.PopVerifierBase = PopVerifierBase
     pop_base_mod.RequestContext = RequestContext

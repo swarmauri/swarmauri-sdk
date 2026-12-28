@@ -17,9 +17,7 @@ classifiers = [
 dependencies = [
     "swarmauri_delegation_attenuating==0.1.1",
     "swarmauri_grantstore_sqlite==0.1.1",
-    "swarmauri_permission_default==0.1.0",
     "swarmauri_permission_explicit==0.1.1",
-    "swarmauri_taskrecord_default==0.1.0",
     "swarmauri_taskstore_sqlite==0.1.1",
     "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_keyprovider_local==0.11.1",
@@ -35,9 +33,7 @@ demo-attenuating-delegation = "swarmauri_demo_attenuating_delegation.demo:main"
 [tool.uv.sources]
 swarmauri_delegation_attenuating = { path = "../../40-standards/swarmauri_delegation_attenuating", editable = true }
 swarmauri_grantstore_sqlite = { path = "../../40-standards/swarmauri_grantstore_sqlite", editable = true }
-swarmauri_permission_default = { path = "../../30-standard-kernel/swarmauri_permission_default", editable = true }
 swarmauri_permission_explicit = { path = "../../40-standards/swarmauri_permission_explicit", editable = true }
-swarmauri_taskrecord_default = { path = "../../30-standard-kernel/swarmauri_taskrecord_default", editable = true }
 swarmauri_taskstore_sqlite = { path = "../../40-standards/swarmauri_taskstore_sqlite", editable = true }
 swarmauri_base = { path = "../../20-bases/swarmauri_base", editable = true }
 swarmauri_keyprovider_local = { path = "../../40-standards/swarmauri_keyprovider_local", editable = true }

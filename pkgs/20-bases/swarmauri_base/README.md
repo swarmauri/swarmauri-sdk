@@ -285,14 +285,14 @@ own result constructor. For a custom guard, install
 class. Missing or ambiguous providers fail closed.
 
 Callers of the low-level helpers now pass constructors explicitly. For
-example, with `swarmauri_poprecords_default` and
+example, with `swarmauri_base.pop` and
 `swarmauri_base.guardrails` installed, use the following pattern.
 
 ```python
 from swarmauri_base.guardrails.enforcement import evaluate_all
 from swarmauri_base.pop import normalize_cnf
 from swarmauri_base.guardrails import GuardrailContext, GuardrailResult
-from swarmauri_poprecords_default import CnfBinding
+from swarmauri_base.pop import CnfBinding
 
 binding = normalize_cnf({"jkt": "abc"}, binding_factory=CnfBinding)
 decision = evaluate_all(

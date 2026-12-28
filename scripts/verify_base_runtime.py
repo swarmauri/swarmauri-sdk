@@ -13,14 +13,14 @@ from swarmauri_base.guardrails.enforcement import evaluate_all
 from swarmauri_base.guardrails.GuardrailResult import GuardrailResult
 from swarmauri_base.guardrails.ToolGuardrailContext import ToolGuardrailContext
 from swarmauri_base.key_providers.KeyProviderBase import KeyProviderBase
-from swarmauri_base.pop import CnfBindingBase, normalize_cnf
+from swarmauri_base.pop import CnfBinding, normalize_cnf
 from swarmauri_base.tools.ToolExecutionPolicy import ToolExecutionPolicy
 from swarmauri_base.tools.ToolExecutorBase import ToolExecutorBase
 from swarmauri_core.guardrails import IGuardrail
 from swarmauri_core.key_providers import IKeyReferenceResolver
 
 
-class Binding(CnfBindingBase):
+class Binding(CnfBinding):
     """Application-supplied binding."""
 
 

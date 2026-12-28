@@ -6,12 +6,12 @@ from urllib.parse import urlsplit
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.invocations import InvokerBase
-from swarmauri_invocationrecords_default import EdgeAuthorizationBinding
+from swarmauri_base.invocations import EdgeAuthorizationBinding
 from swarmauri_core.invocations import IAuthorityStrategy
 from swarmauri_core.permissions import IPermissionPolicy
 from swarmauri_core.service_registries.IServiceRegistry import IServiceRegistry
 from swarmauri_core.transports.i_http_client import IHttpClient
-from swarmauri_workflowrecords_default import ServiceBinding
+from swarmauri_base.workflows import ServiceBinding
 
 from .codec import (
     decode_request,

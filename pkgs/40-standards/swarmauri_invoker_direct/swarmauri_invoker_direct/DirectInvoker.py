@@ -5,7 +5,7 @@ from inspect import isawaitable
 from typing import Any, Literal
 
 from pydantic import Field
-from swarmauri_invocationrecords_default import (
+from swarmauri_base.invocations import (
     InvocationResult,
     EdgeAuthorizationBinding,
 )

@@ -4,12 +4,12 @@ from typing import Any, Literal
 import pytest
 from pydantic import Field
 from swarmauri_base.executions import ExecutionDriverBase
-from swarmauri_executionrecords_default import (
+from swarmauri_base.executions import (
     DriverStep,
     ExecutionCapabilities,
 )
-from swarmauri_permission_default import Permission
-from swarmauri_taskrecord_default import TaskRecord
+from swarmauri_base.permissions import Permission
+from swarmauri_base.tasks import TaskRecord
 from swarmauri_taskstore_sqlite import SqliteTaskStore
 from swarmauri_runstore_sqlite import SqliteRunStore
 from swarmauri_execution_default import DefaultExecutionController

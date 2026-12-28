@@ -74,9 +74,7 @@ def test_workflow_run_and_graph_keep_inputs_and_results_out_of_output_and_logs(
     wf.add_state("second", tool=SecondTool())
     wf.add_transition("first", "second", FunctionCondition(lambda _: True))
 
-    with caplog.at_level(
-        logging.DEBUG, logger="swarmauri_workflow_statedriven"
-    ):
+    with caplog.at_level(logging.DEBUG, logger="swarmauri_workflow_statedriven"):
         results = wf.run("first", secret_input)
 
     assert results == {"first": prior_result, "second": final_result}
@@ -95,9 +93,7 @@ def test_workflow_run_and_graph_keep_inputs_and_results_out_of_output_and_logs(
     graph.add_state("second", tool=SecondTool())
     graph.add_transition("first", "second", FunctionCondition(lambda _: True))
 
-    with caplog.at_level(
-        logging.DEBUG, logger="swarmauri_workflow_statedriven"
-    ):
+    with caplog.at_level(logging.DEBUG, logger="swarmauri_workflow_statedriven"):
         graph_results = graph.execute("first", secret_input)
 
     assert graph_results == {"first": prior_result, "second": final_result}
@@ -125,9 +121,7 @@ def test_node_execute_agent_and_tool_keep_payloads_out_of_output_and_logs(
         def call(self, data: Any) -> str:
             return f"{tool_out}:{data}"
 
-    with caplog.at_level(
-        logging.DEBUG, logger="swarmauri_workflow_statedriven"
-    ):
+    with caplog.at_level(logging.DEBUG, logger="swarmauri_workflow_statedriven"):
         res_agent = Node("agent_node", agent=StubAgent()).execute(agent_in)
         res_tool = Node("tool_node", tool=StubTool()).execute(tool_in)
 
@@ -180,21 +174,13 @@ def test_node_batch_native_and_per_item_keep_payloads_out_of_output_and_logs(
         def call(self, data: Any) -> str:
             return f"SYNTH_ITEM_TOOL_OUT_28:{data}"
 
-    with caplog.at_level(
-        logging.DEBUG, logger="swarmauri_workflow_statedriven"
-    ):
+    with caplog.at_level(logging.DEBUG, logger="swarmauri_workflow_statedriven"):
         native_a = Node("SYNTH_BATCH_NAME", agent=NativeBatchAgent()).batch(
             ["SYNTH_BATCH_AGENT_IN_21"]
         )
-        native_t = Node("nt", tool=NativeBatchTool()).batch(
-            ["SYNTH_BATCH_TOOL_IN_23"]
-        )
-        item_a = Node("ia", agent=PerItemAgent()).batch(
-            ["SYNTH_ITEM_AGENT_IN_25"]
-        )
-        item_t = Node("it", tool=PerItemTool()).batch(
-            ["SYNTH_ITEM_TOOL_IN_27"]
-        )
+        native_t = Node("nt", tool=NativeBatchTool()).batch(["SYNTH_BATCH_TOOL_IN_23"])
+        item_a = Node("ia", agent=PerItemAgent()).batch(["SYNTH_ITEM_AGENT_IN_25"])
+        item_t = Node("it", tool=PerItemTool()).batch(["SYNTH_ITEM_TOOL_IN_27"])
 
     assert native_a == ["SYNTH_BATCH_AGENT_OUT_22:SYNTH_BATCH_AGENT_IN_21"]
     assert native_t == ["SYNTH_BATCH_TOOL_OUT_24:SYNTH_BATCH_TOOL_IN_23"]
@@ -216,9 +202,7 @@ def test_failures_propagate_single_dispatch_without_logging_exception_text(
             calls.append(data)
             raise RuntimeError(f"boom {exc_marker}")
 
-    with caplog.at_level(
-        logging.DEBUG, logger="swarmauri_workflow_statedriven"
-    ):
+    with caplog.at_level(logging.DEBUG, logger="swarmauri_workflow_statedriven"):
         with pytest.raises(RuntimeError, match=exc_marker):
             Node("fail_agent", agent=FailingAgent()).execute(input_marker)
 
@@ -265,15 +249,10 @@ def test_unformattable_results_pass_through_untouched_under_debug_logging(
         def exec(self, data: Any) -> _UnformattableResult:
             return res_wf
 
-    with caplog.at_level(
-        logging.DEBUG, logger="swarmauri_workflow_statedriven"
-    ):
+    with caplog.at_level(logging.DEBUG, logger="swarmauri_workflow_statedriven"):
         assert Node("e", agent=ExecAgent()).execute("payload") is res_exec
         assert exec_calls == 1
-        assert (
-            Node("nb", agent=NativeBatchAgent()).batch(["a"])
-            is res_native_batch
-        )
+        assert Node("nb", agent=NativeBatchAgent()).batch(["a"]) is res_native_batch
         per_item_tool = PerItemTool()
         per_item_out = Node("pi", tool=per_item_tool).batch(["a", "b"])
         assert per_item_out == [res_item_1, res_item_2]

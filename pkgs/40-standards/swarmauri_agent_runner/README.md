@@ -61,7 +61,7 @@ Choose `swarmauri_agent_runner` when your integration needs run model tool calls
 
 ### Prerequisites
 
-Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_runner/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `swarmauri-tool-askuser`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_runner/pyproject.toml) declares runtime dependencies including `swarmauri-toolexecutor-default`, `swarmauri-message-answer`, `swarmauri-message-question`, `swarmauri-core`, `swarmauri-base`, `swarmauri-tool-askuser`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -105,7 +105,7 @@ model = OpenAIToolModel(api_key="your-api-key")
 runner = AgentRunner(model, SqliteRunStore(path="runs.db"))
 state = runner.start("Ask me which package to inspect.")
 if state.status == "input_required":
-    from swarmauri_standard.messages.AnswerMessage import AnswerMessage
+    from swarmauri_message_answer import AnswerMessage
 
     question = state.event().question
     reply = AnswerMessage(
@@ -137,7 +137,7 @@ model = OpenAIToolModel(api_key="your-api-key")
 runner = AgentRunner(model, SqliteRunStore(path="runs.db"))
 state = runner.start("Ask me which package to inspect.")
 if state.status == "input_required":
-    from swarmauri_standard.messages.AnswerMessage import AnswerMessage
+    from swarmauri_message_answer import AnswerMessage
 
     question = state.event().question
     reply = AnswerMessage(
@@ -190,7 +190,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_agent_runner` are `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `swarmauri-tool-askuser`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_runner/swarmauri_agent_runner/AgentRunnerExecutionDriver.py).
+Direct dependencies include `swarmauri-toolexecutor-default`, `swarmauri-message-answer`, `swarmauri-message-question`, `swarmauri-core`, `swarmauri-base`, `swarmauri-tool-askuser`.
 
 ### Protocol Consumers
 

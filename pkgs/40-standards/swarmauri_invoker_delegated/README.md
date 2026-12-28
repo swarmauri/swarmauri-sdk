@@ -105,11 +105,11 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 import asyncio
 
-from swarmauri_invocationrecords_default import (
+from swarmauri_base.invocations import (
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_invoker_delegated import DelegatedInvoker
 
 
@@ -178,11 +178,11 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 import asyncio
 
-from swarmauri_invocationrecords_default import (
+from swarmauri_base.invocations import (
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_invoker_delegated import DelegatedInvoker
 
 
@@ -340,7 +340,7 @@ Read the [implementation](swarmauri_invoker_delegated/DelegatedInvoker.py) for d
 
 ### Related Packages
 
-See `swarmauri_invocationrecords_default` for envelopes and `swarmauri_base.invocations` for component bases.
+See `swarmauri_base.invocations` for envelopes and `swarmauri_base.invocations` for component bases.
 
 ### Project Links
 

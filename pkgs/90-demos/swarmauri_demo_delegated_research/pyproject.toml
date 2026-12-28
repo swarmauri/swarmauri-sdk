@@ -5,7 +5,7 @@ description = "Trace a coordinator delegating document retrieval to research age
 readme = "README.md"
 authors = [{name = "Jacob Stewart", email = "jacob@swarmauri.com"}]
 requires-python = ">=3.11,<3.16"
-keywords = ["swarmauri", "workflow", "runnable demo", "delegated research", "swarmauri_permission_default", "swarmauri_workflow_delegatedresearch"]
+keywords = ["swarmauri", "workflow", "runnable demo", "delegated research", "swarmauri_workflow_delegatedresearch"]
 classifiers = [
     "Development Status :: 1 - Planning",
     "Programming Language :: Python :: 3.11",
@@ -15,7 +15,6 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "swarmauri_permission_default==0.1.0",
     "swarmauri_workflow_delegatedresearch==0.1.1",
     "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_keyprovider_local==0.11.1",
@@ -29,7 +28,6 @@ license-files = ["LICENSE", "NOTICE"]
 demo-delegated-research = "swarmauri_demo_delegated_research.demo:main"
 
 [tool.uv.sources]
-swarmauri_permission_default = { path = "../../30-standard-kernel/swarmauri_permission_default", editable = true }
 swarmauri_workflow_delegatedresearch = { path = "../../70-experimental/swarmauri_workflow_delegatedresearch", editable = true }
 swarmauri_base = { path = "../../20-bases/swarmauri_base", editable = true }
 swarmauri_keyprovider_local = { path = "../../40-standards/swarmauri_keyprovider_local", editable = true }

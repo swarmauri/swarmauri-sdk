@@ -42,24 +42,6 @@ class InterfaceRegistry:
         "swarmauri.benchmark_plans": (
             "swarmauri_base.benchmarks.BenchmarkPlanBase"
         ),
-        "swarmauri.vault_statuses": (
-            "swarmauri_base.credential_use.VaultStatusBase"
-        ),
-        "swarmauri.credential_use_results": (
-            "swarmauri_base.credential_use.CredentialUseResultBase"
-        ),
-        "swarmauri.credential_requests": (
-            "swarmauri_base.credential_use.CredentialRequestBase"
-        ),
-        "swarmauri.credential_targets": (
-            "swarmauri_base.credential_use.CredentialTargetBase"
-        ),
-        "swarmauri.credential_refs": (
-            "swarmauri_base.credential_use.CredentialRefBase"
-        ),
-        "swarmauri.authorization_decisions": (
-            "swarmauri_base.permissions.AuthorizationDecisionBase"
-        ),
         "swarmauri.billing_balance_refs": (
             "swarmauri_base.billing.BalanceRefBase"
         ),
@@ -139,23 +121,8 @@ class InterfaceRegistry:
         "swarmauri.check_results": (
             "swarmauri_base.evaluator_results.CheckResultBase"
         ),
-        "swarmauri.cnf_bindings": "swarmauri_base.pop.CnfBindingBase",
         "swarmauri.compaction_plans": (
             "swarmauri_base.conversations.CompactionPlanBase"
-        ),
-        "swarmauri.decision_observations": (
-            "swarmauri_base.decisions.DecisionObservationBase"
-        ),
-        "swarmauri.decisions": "swarmauri_base.decisions.DecisionBase",
-        "swarmauri.delegated_credentials": (
-            "swarmauri_base.delegation.DelegatedCredentialBase"
-        ),
-        "swarmauri.driver_steps": "swarmauri_base.executions.DriverStepBase",
-        "swarmauri.edge_authorization_bindings": (
-            "swarmauri_base.invocations.EdgeAuthorizationBindingBase"
-        ),
-        "swarmauri.edge_definitions": (
-            "swarmauri_base.workflows.EdgeDefinitionBase"
         ),
         "swarmauri.evaluation_contexts": (
             "swarmauri_base.evaluator_results.EvaluationContextBase"
@@ -167,12 +134,6 @@ class InterfaceRegistry:
             "swarmauri_base.evaluator_results.EvaluationResultBase"
         ),
         "swarmauri.evidence": "swarmauri_base.evaluator_results.EvidenceBase",
-        "swarmauri.execution_capabilities": (
-            "swarmauri_base.executions.ExecutionCapabilitiesBase"
-        ),
-        "swarmauri.execution_snapshots": (
-            "swarmauri_base.executions.ExecutionSnapshotBase"
-        ),
         "swarmauri.expectations": (
             "swarmauri_base.evaluator_results.ExpectationBase"
         ),
@@ -181,39 +142,12 @@ class InterfaceRegistry:
         "swarmauri.geo_hits": "swarmauri_base.geo_stores.GeoHitBase",
         "swarmauri.geo_points": "swarmauri_base.geo_stores.GeoPointBase",
         "swarmauri.geo_records": "swarmauri_base.geo_stores.GeoRecordBase",
-        "swarmauri.grants": "swarmauri_base.delegation.GrantBase",
-        "swarmauri.graph_definitions": (
-            "swarmauri_base.workflows.GraphDefinitionBase"
-        ),
-        "swarmauri.http_parts": "swarmauri_base.pop.HttpPartsBase",
         "swarmauri.image_artifacts": (
             "swarmauri_base.image_gens.ImageArtifactBase"
-        ),
-        "swarmauri.intents": "swarmauri_base.intents.IntentBase",
-        "swarmauri.invocation_contexts": (
-            "swarmauri_base.invocations.InvocationContextBase"
-        ),
-        "swarmauri.invocation_requests": (
-            "swarmauri_base.invocations.InvocationRequestBase"
-        ),
-        "swarmauri.invocation_results": (
-            "swarmauri_base.invocations.InvocationResultBase"
         ),
         "swarmauri.key_specs": "swarmauri_base.key_providers.KeySpecBase",
         "swarmauri.multi_recipient_envelopes": (
             "swarmauri_base.mre_crypto.MultiRecipientEnvelopeBase"
-        ),
-        "swarmauri.node_definitions": (
-            "swarmauri_base.workflows.NodeDefinitionBase"
-        ),
-        "swarmauri.pending_interactions": (
-            "swarmauri_base.decisions.PendingInteractionBase"
-        ),
-        "swarmauri.permission_records": (
-            "swarmauri_base.permissions.PermissionBase"
-        ),
-        "swarmauri.pop_verify_policies": (
-            "swarmauri_base.pop.PoPVerifyPolicyBase"
         ),
         "swarmauri.process_events": (
             "swarmauri_base.processes.ProcessEventBase"
@@ -230,19 +164,12 @@ class InterfaceRegistry:
         "swarmauri.recipient_infos": (
             "swarmauri_base.mre_crypto.RecipientInfoBase"
         ),
-        "swarmauri.run_checkpoints": (
-            "swarmauri_base.run_stores.RunCheckpointBase"
-        ),
-        "swarmauri.service_bindings": (
-            "swarmauri_base.workflows.ServiceBindingBase"
-        ),
         "swarmauri.stored_images": (
             "swarmauri_base.image_stores.StoredImageBase"
         ),
         "swarmauri.subject_refs": (
             "swarmauri_base.evaluator_results.SubjectRefBase"
         ),
-        "swarmauri.task_records": "swarmauri_base.tasks.TaskRecordBase",
         "swarmauri.tool_definitions": (
             "swarmauri_base.tools.ToolDefinitionBase"
         ),
@@ -381,6 +308,8 @@ class InterfaceRegistry:
         "swarmauri.authenticators": (
             "swarmauri_base.authenticators.AuthenticatorBase"
         ),
+        "swarmauri.parameters": "swarmauri_base.tools.ParameterBase",
+        "swarmauri.tool_executors": "swarmauri_base.tools.ToolExecutorBase",
         "swarmauri.tools": "swarmauri_base.tools.ToolBase",
         "swarmauri.tracing": None,
         "swarmauri.transports": "swarmauri_base.transports.TransportBase",

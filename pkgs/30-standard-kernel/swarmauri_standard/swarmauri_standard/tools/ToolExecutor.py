@@ -1,11 +1,5 @@
-from typing import Literal
+"""Compatibility import for the standalone ToolExecutor implementation."""
 
-from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.tools.ToolExecutorBase import ToolExecutorBase
+from swarmauri_toolexecutor_default import ToolExecutor
 
-
-@ComponentBase.register_type(ToolExecutorBase, "ToolExecutor")
-class ToolExecutor(ToolExecutorBase):
-    """Execute tools with the standard SDK policy and lifecycle."""
-
-    type: Literal["ToolExecutor"] = "ToolExecutor"
+__all__ = ["ToolExecutor"]

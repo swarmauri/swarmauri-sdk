@@ -32,12 +32,12 @@ from swarmauri_base.crypto import CryptoKeyRef
 from swarmauri_standard.toolkits.Toolkit import Toolkit
 from swarmauri_agent_tool.ToolAgent import ToolAgent
 from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_invocationrecords_default import (
+from swarmauri_base.invocations import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_workflow_documentassistant.composition import create_runtime
 from swarmauri_keyprovider_local import LocalKeyProvider
 from swarmauri_keyspec_default import KeySpec

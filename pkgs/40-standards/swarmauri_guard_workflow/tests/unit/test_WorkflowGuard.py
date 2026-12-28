@@ -55,7 +55,7 @@ async def test_step_checks_the_snapshot():
         ExecutionDriverBase,
     )
     from swarmauri_base.guardrails import GuardrailDenied
-    from swarmauri_executionrecords_default import ExecutionSnapshot
+    from swarmauri_base.executions import ExecutionSnapshot
 
     class Driver(ExecutionDriverBase):
         def supports(self):

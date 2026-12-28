@@ -6,7 +6,7 @@ from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.invocations import InvokerBase
 from swarmauri_core.intents import IIntentResolver
-from swarmauri_invocationrecords_default import InvocationResult
+from swarmauri_base.invocations import InvocationResult
 from swarmauri_core.invocations import IInvoker
 
 

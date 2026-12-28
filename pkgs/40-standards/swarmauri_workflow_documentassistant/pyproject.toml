@@ -16,11 +16,9 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "swarmauri_workflowrecords_default>=0.1.0,<0.2",
-    "swarmauri_invocationrecords_default>=0.1.0,<0.2",
-    "swarmauri_permission_default>=0.1.0,<0.2",
+    "swarmauri_parameter_default>=0.1.0,<0.2",
     "swarmauri_serviceregistry_default>=0.1.0,<0.2",
-"swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13", "swarmauri_standard>=0.12.0,<0.13", "swarmauri_execution_default>=0.1.1,<0.2", "swarmauri_taskmanager_default>=0.1.1,<0.2", "swarmauri_taskstore_sqlite>=0.1.1,<0.2", "swarmauri_permission_explicit>=0.1.1,<0.2", "swarmauri_delegation_attenuating>=0.1.1,<0.2", "swarmauri_grantstore_sqlite>=0.1.1,<0.2", "swarmauri_invoker_default>=0.1.1,<0.2", "swarmauri_agent_runner>=0.1.2,<0.2", "swarmauri_runstore_sqlite>=0.1.0,<0.2", "swarmauri_transport_httpx>=0.1.0.dev6,<0.2"]
+"swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13","swarmauri_execution_default>=0.1.1,<0.2", "swarmauri_taskmanager_default>=0.1.1,<0.2", "swarmauri_taskstore_sqlite>=0.1.1,<0.2", "swarmauri_permission_explicit>=0.1.1,<0.2", "swarmauri_delegation_attenuating>=0.1.1,<0.2", "swarmauri_grantstore_sqlite>=0.1.1,<0.2", "swarmauri_invoker_default>=0.1.1,<0.2", "swarmauri_agent_runner>=0.1.2,<0.2", "swarmauri_runstore_sqlite>=0.1.0,<0.2", "swarmauri_transport_httpx>=0.1.0.dev6,<0.2"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
@@ -30,14 +28,11 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 DocumentAssistantWorkflow = "swarmauri_workflow_documentassistant:DocumentAssistantWorkflow"
 
 [tool.uv.sources]
+swarmauri_parameter_default = { workspace = true }
 swarmauri_tests_workflow = { workspace = true }
-swarmauri_invocationrecords_default = { workspace = true }
-swarmauri_permission_default = { workspace = true }
-swarmauri_workflowrecords_default = { workspace = true }
 swarmauri_serviceregistry_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 swarmauri_execution_default = { workspace = true }
 swarmauri_taskmanager_default = { workspace = true }
 swarmauri_taskstore_sqlite = { workspace = true }

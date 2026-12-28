@@ -7,14 +7,14 @@ from .PopVerifierBase import PopVerifierBase
 from .PopVerifierMixin import PopVerifierMixin
 from .util import canon_htm_htu, sha256_b64u
 
-from .HttpPartsBase import HttpPartsBase
-from .CnfBindingBase import CnfBindingBase
-from .PoPVerifyPolicyBase import PoPVerifyPolicyBase
+from .HttpParts import HttpParts
+from .CnfBinding import CnfBinding
+from .PoPVerifyPolicy import PoPVerifyPolicy
 
 __all__ = [
-    "HttpPartsBase",
-    "CnfBindingBase",
-    "PoPVerifyPolicyBase",
+    "HttpParts",
+    "CnfBinding",
+    "PoPVerifyPolicy",
     "PopSignerMixin",
     "PopSigningBase",
     "PopVerifierBase",

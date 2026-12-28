@@ -10,31 +10,6 @@ from swarmauri.plugin_citizenship_registry import PluginCitizenshipRegistry
     "group, name, package",
     [
         (
-            "swarmauri.credential_refs",
-            "CredentialRef",
-            "swarmauri_credentialrecords_default",
-        ),
-        (
-            "swarmauri.credential_targets",
-            "CredentialTarget",
-            "swarmauri_credentialrecords_default",
-        ),
-        (
-            "swarmauri.credential_requests",
-            "CredentialRequest",
-            "swarmauri_credentialrecords_default",
-        ),
-        (
-            "swarmauri.credential_use_results",
-            "CredentialUseResult",
-            "swarmauri_credentialrecords_default",
-        ),
-        (
-            "swarmauri.vault_statuses",
-            "VaultStatus",
-            "swarmauri_credentialrecords_default",
-        ),
-        (
             "swarmauri.benchmark_plans",
             "BenchmarkPlan",
             "swarmauri_benchmarkrecords_default",
@@ -249,93 +224,6 @@ from swarmauri.plugin_citizenship_registry import PluginCitizenshipRegistry
             "MultiRecipientEnvelope",
             "swarmauri_mrerecords_default",
         ),
-        ("swarmauri.http_parts", "HttpParts", "swarmauri_poprecords_default"),
-        (
-            "swarmauri.cnf_bindings",
-            "CnfBinding",
-            "swarmauri_poprecords_default",
-        ),
-        (
-            "swarmauri.pop_verify_policies",
-            "PoPVerifyPolicy",
-            "swarmauri_poprecords_default",
-        ),
-        (
-            "swarmauri.decisions",
-            "Decision",
-            "swarmauri_decisionrecords_default",
-        ),
-        (
-            "swarmauri.decision_observations",
-            "DecisionObservation",
-            "swarmauri_decisionrecords_default",
-        ),
-        (
-            "swarmauri.pending_interactions",
-            "PendingInteraction",
-            "swarmauri_decisionrecords_default",
-        ),
-        (
-            "swarmauri.execution_capabilities",
-            "ExecutionCapabilities",
-            "swarmauri_executionrecords_default",
-        ),
-        (
-            "swarmauri.execution_snapshots",
-            "ExecutionSnapshot",
-            "swarmauri_executionrecords_default",
-        ),
-        (
-            "swarmauri.driver_steps",
-            "DriverStep",
-            "swarmauri_executionrecords_default",
-        ),
-        ("swarmauri.intents", "Intent", "swarmauri_intent_default"),
-        (
-            "swarmauri.invocation_contexts",
-            "InvocationContext",
-            "swarmauri_invocationrecords_default",
-        ),
-        (
-            "swarmauri.edge_authorization_bindings",
-            "EdgeAuthorizationBinding",
-            "swarmauri_invocationrecords_default",
-        ),
-        (
-            "swarmauri.invocation_requests",
-            "InvocationRequest",
-            "swarmauri_invocationrecords_default",
-        ),
-        (
-            "swarmauri.invocation_results",
-            "InvocationResult",
-            "swarmauri_invocationrecords_default",
-        ),
-        (
-            "swarmauri.run_checkpoints",
-            "RunCheckpoint",
-            "swarmauri_runcheckpoint_default",
-        ),
-        (
-            "swarmauri.node_definitions",
-            "NodeDefinition",
-            "swarmauri_workflowrecords_default",
-        ),
-        (
-            "swarmauri.edge_definitions",
-            "EdgeDefinition",
-            "swarmauri_workflowrecords_default",
-        ),
-        (
-            "swarmauri.graph_definitions",
-            "GraphDefinition",
-            "swarmauri_workflowrecords_default",
-        ),
-        (
-            "swarmauri.service_bindings",
-            "ServiceBinding",
-            "swarmauri_workflowrecords_default",
-        ),
         (
             "swarmauri.subject_refs",
             "SubjectRef",
@@ -376,27 +264,6 @@ from swarmauri.plugin_citizenship_registry import PluginCitizenshipRegistry
             "EvaluationResult",
             "swarmauri_evaluationrecords_default",
         ),
-        (
-            "swarmauri.permission_records",
-            "Permission",
-            "swarmauri_permission_default",
-        ),
-        (
-            "swarmauri.authorization_decisions",
-            "AuthorizationDecision",
-            "swarmauri_permission_default",
-        ),
-        ("swarmauri.grants", "Grant", "swarmauri_delegationrecords_default"),
-        (
-            "swarmauri.delegated_credentials",
-            "DelegatedCredential",
-            "swarmauri_delegationrecords_default",
-        ),
-        (
-            "swarmauri.task_records",
-            "TaskRecord",
-            "swarmauri_taskrecord_default",
-        ),
     ],
 )
 def test_record_registries(group, name, package):
@@ -405,4 +272,43 @@ def test_record_registries(group, name, package):
     assert (
         PluginCitizenshipRegistry.FIRST_CLASS_REGISTRY[group + "." + name]
         == package + "." + name
+    )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "group, name, package, base_name",
+    [
+        (
+            "swarmauri.messages",
+            "QuestionMessage",
+            "swarmauri_message_question",
+            "MessageBase",
+        ),
+        (
+            "swarmauri.messages",
+            "AnswerMessage",
+            "swarmauri_message_answer",
+            "MessageBase",
+        ),
+        (
+            "swarmauri.parameters",
+            "Parameter",
+            "swarmauri_parameter_default",
+            "ParameterBase",
+        ),
+        (
+            "swarmauri.tool_executors",
+            "ToolExecutor",
+            "swarmauri_toolexecutor_default",
+            "ToolExecutorBase",
+        ),
+    ],
+)
+def test_standalone_execution_components(group, name, package, base_name):
+    base = InterfaceRegistry.get_interface_for_resource(group)
+    assert base.__name__ == base_name
+    assert (
+        PluginCitizenshipRegistry.FIRST_CLASS_REGISTRY[f"{group}.{name}"]
+        == f"{package}.{name}"
     )

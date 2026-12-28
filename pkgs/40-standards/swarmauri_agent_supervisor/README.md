@@ -108,7 +108,7 @@ from tempfile import TemporaryDirectory
 from swarmauri_agent_execution import WorkBinding
 from swarmauri_agent_supervisor import AgentWorkerDriver, SupervisorAgent
 from swarmauri_base.agents.AgentBase import AgentBase
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_decisionprovider_rule import RuleDecisionProvider
 from swarmauri_execution_default import DefaultExecutionController
 from swarmauri_runstore_sqlite import SqliteRunStore
@@ -219,7 +219,7 @@ from tempfile import TemporaryDirectory
 from swarmauri_agent_execution import WorkBinding
 from swarmauri_agent_supervisor import AgentWorkerDriver, SupervisorAgent
 from swarmauri_base.agents.AgentBase import AgentBase
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_decisionprovider_rule import RuleDecisionProvider
 from swarmauri_execution_default import DefaultExecutionController
 from swarmauri_runstore_sqlite import SqliteRunStore

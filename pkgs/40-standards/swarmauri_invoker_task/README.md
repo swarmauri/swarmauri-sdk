@@ -109,17 +109,17 @@ from tempfile import TemporaryDirectory
 from time import time
 
 from swarmauri_base.executions import ExecutionDriverBase
-from swarmauri_executionrecords_default import (
+from swarmauri_base.executions import (
     DriverStep,
     ExecutionCapabilities,
 )
-from swarmauri_invocationrecords_default import (
+from swarmauri_base.invocations import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_permission_default import Permission
-from swarmauri_taskrecord_default import TaskRecord
+from swarmauri_base.permissions import Permission
+from swarmauri_base.tasks import TaskRecord
 from swarmauri_execution_default import DefaultExecutionController
 from swarmauri_invoker_task import TaskInvoker
 from swarmauri_runstore_sqlite import SqliteRunStore
@@ -206,17 +206,17 @@ from tempfile import TemporaryDirectory
 from time import time
 
 from swarmauri_base.executions import ExecutionDriverBase
-from swarmauri_executionrecords_default import (
+from swarmauri_base.executions import (
     DriverStep,
     ExecutionCapabilities,
 )
-from swarmauri_invocationrecords_default import (
+from swarmauri_base.invocations import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_permission_default import Permission
-from swarmauri_taskrecord_default import TaskRecord
+from swarmauri_base.permissions import Permission
+from swarmauri_base.tasks import TaskRecord
 from swarmauri_execution_default import DefaultExecutionController
 from swarmauri_invoker_task import TaskInvoker
 from swarmauri_runstore_sqlite import SqliteRunStore
@@ -384,7 +384,7 @@ Read the [implementation](swarmauri_invoker_task/TaskInvoker.py) for dispatch de
 
 ### Related Packages
 
-See `swarmauri_invocationrecords_default` for envelopes and `swarmauri_base.invocations` for component bases.
+See `swarmauri_base.invocations` for envelopes and `swarmauri_base.invocations` for component bases.
 
 ### Project Links
 

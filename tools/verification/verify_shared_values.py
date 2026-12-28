@@ -66,7 +66,49 @@ def verify() -> None:
         ),
         "swarmauri.wrapped_keys": ("crypto", "WrappedKey"),
     }
-    assert len(expected) == 37
+    expected.update(
+        {
+            "swarmauri.credential_refs": ("credential_use", "CredentialRef"),
+            "swarmauri.credential_targets": ("credential_use", "CredentialTarget"),
+            "swarmauri.credential_requests": ("credential_use", "CredentialRequest"),
+            "swarmauri.credential_use_results": (
+                "credential_use",
+                "CredentialUseResult",
+            ),
+            "swarmauri.vault_statuses": ("credential_use", "VaultStatus"),
+            "swarmauri.decisions": ("decisions", "Decision"),
+            "swarmauri.decision_observations": ("decisions", "DecisionObservation"),
+            "swarmauri.pending_interactions": ("decisions", "PendingInteraction"),
+            "swarmauri.grants": ("delegation", "Grant"),
+            "swarmauri.delegated_credentials": ("delegation", "DelegatedCredential"),
+            "swarmauri.execution_capabilities": ("executions", "ExecutionCapabilities"),
+            "swarmauri.execution_snapshots": ("executions", "ExecutionSnapshot"),
+            "swarmauri.driver_steps": ("executions", "DriverStep"),
+            "swarmauri.intents": ("intents", "Intent"),
+            "swarmauri.invocation_contexts": ("invocations", "InvocationContext"),
+            "swarmauri.edge_authorization_bindings": (
+                "invocations",
+                "EdgeAuthorizationBinding",
+            ),
+            "swarmauri.invocation_requests": ("invocations", "InvocationRequest"),
+            "swarmauri.invocation_results": ("invocations", "InvocationResult"),
+            "swarmauri.permission_records": ("permissions", "Permission"),
+            "swarmauri.authorization_decisions": (
+                "permissions",
+                "AuthorizationDecision",
+            ),
+            "swarmauri.http_parts": ("pop", "HttpParts"),
+            "swarmauri.cnf_bindings": ("pop", "CnfBinding"),
+            "swarmauri.pop_verify_policies": ("pop", "PoPVerifyPolicy"),
+            "swarmauri.run_checkpoints": ("run_stores", "RunCheckpoint"),
+            "swarmauri.task_records": ("tasks", "TaskRecord"),
+            "swarmauri.node_definitions": ("workflows", "NodeDefinition"),
+            "swarmauri.edge_definitions": ("workflows", "EdgeDefinition"),
+            "swarmauri.graph_definitions": ("workflows", "GraphDefinition"),
+            "swarmauri.service_bindings": ("workflows", "ServiceBinding"),
+        }
+    )
+    assert len(expected) == 66
     for group, (domain, name) in expected.items():
         cls = getattr(import_module(f"swarmauri_base.{domain}"), name)
         assert issubclass(cls, BaseModel) and not issubclass(cls, ComponentBase)
@@ -94,7 +136,7 @@ def verify() -> None:
         assert isinstance(result, GenerationResult)
         assert result.text == output
         assert GenerationResult(**result.to_payload()) == result
-    print("37 shared values and two interchangeable model variants verified.")
+    print("66 shared values and two interchangeable model variants verified.")
 
 
 if __name__ == "__main__":

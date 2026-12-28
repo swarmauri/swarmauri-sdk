@@ -22,11 +22,6 @@ pytestmark = pytest.mark.unit
             "swarmauri_base.processes.ProcessRequestBase",
             "swarmauri.process_requests",
         ),
-        ("swarmauri_base.pop.CnfBindingBase", "swarmauri.cnf_bindings"),
-        (
-            "swarmauri_base.pop.PoPVerifyPolicyBase",
-            "swarmauri.pop_verify_policies",
-        ),
     ],
 )
 def test_installed_record_factory(module, group):
@@ -39,7 +34,7 @@ def test_installed_record_factory(module, group):
 
 def test_record_results_have_concrete_identity():
     from swarmauri_base.guardrails import GuardrailResult
-    from swarmauri_poprecords_default import CnfBinding
+    from swarmauri_base.pop import CnfBinding
     from swarmauri_base.pop.enums import BindType
 
     assert normalize_cnf(

@@ -95,7 +95,7 @@ def test_no_direct_base_construction():
         for node in ast.parse(path.read_bytes()).body
         if isinstance(node, ast.ClassDef) and node.name.endswith("Base")
     }
-    assert {"ParameterBase", "TextGenerationModelBase", "PermissionBase"} <= bases
+    assert {"ParameterBase", "TextGenerationModelBase", "PermissionPolicyBase"} <= bases
     errors = []
     for path in sources():
         if "tests" in path.parts:
@@ -170,11 +170,101 @@ def test_sdk_runtime_dependencies():
 def test_base_has_no_variant_entry_points():
     base = PACKAGES / "20-bases" / "swarmauri_base"
     project = tomllib.loads((base / "pyproject.toml").read_text("utf-8"))["project"]
-    assert not any(group.startswith("swarmauri.") for group in project.get("entry-points", {}))
+    assert not any(
+        group.startswith("swarmauri.") for group in project.get("entry-points", {})
+    )
     for module in (base / "swarmauri_base").rglob("*.py"):
         tree = ast.parse(module.read_text("utf-8"))
         for node in ast.walk(tree):
             if isinstance(node, ast.ClassDef):
                 for decorator in node.decorator_list:
-                    target = decorator.func if isinstance(decorator, ast.Call) else decorator
+                    target = (
+                        decorator.func if isinstance(decorator, ast.Call) else decorator
+                    )
                     assert getattr(target, "attr", None) != "register_type", module
+
+
+def test_authorization_and_execution_dependency_closure():
+    """Protect standalone runtime imports, including indirect SDK edges."""
+    roots = {
+        "swarmauri_invoker_workflow",
+        "swarmauri_authoritystrategy_workload",
+        "swarmauri_workflow_delegatedresearch",
+        "swarmauri_invoker_tool",
+        "swarmauri_workflow_statedriven",
+        "swarmauri_vault_gsvault",
+        "swarmauri_credentialprovider_gsvault",
+        "swarmauri_credentialbroker_gsvault",
+        "swarmauri_taskmanager_default",
+        "swarmauri_invoker_intent",
+        "swarmauri_agent_execution",
+        "swarmauri_invoker_delegated",
+        "swarmauri_agent_supervisor",
+        "swarmauri_agent_runner",
+        "swarmauri_guard_workflow",
+        "swarmauri_message_answer",
+        "swarmauri_workflow_documentassistant",
+        "swarmauri_decisionprovider_rule",
+        "swarmauri_toolkit_gsvault",
+        "swarmauri_invoker_session",
+        "swarmauri_permission_explicit",
+        "swarmauri_pop_dpop",
+        "swarmauri_invoker_event",
+        "swarmauri_tool_askuser",
+        "swarmauri_intentresolver_llm",
+        "swarmauri_pop_cwt",
+        "swarmauri_grantstore_sqlite",
+        "swarmauri_runstore_sqlite",
+        "swarmauri_invoker_task",
+        "swarmauri_parameter_default",
+        "swarmauri_toolexecutor_default",
+        "swarmauri_intentresolver_rule",
+        "swarmauri_core",
+        "swarmauri_base",
+        "swarmauri_authoritystrategy_broker",
+        "swarmauri_invocationendpoint_default",
+        "swarmauri_pop_wimse",
+        "swarmauri_authenticator_tba",
+        "swarmauri_pop_x509",
+        "swarmauri_taskstore_sqlite",
+        "swarmauri_invoker_direct",
+        "swarmauri_execution_default",
+        "swarmauri_message_question",
+        "swarmauri_decisionprovider_llm",
+        "swarmauri_invoker_default",
+        "swarmauri_delegation_attenuating",
+        "swarmauri_decisionprovider_composite",
+    }
+    forbidden = {
+        "swarmauri_taskrecord_default",
+        "swarmauri_poprecords_default",
+        "swarmauri_invocationrecords_default",
+        "swarmauri_standard",
+        "swarmauri_decisionrecords_default",
+        "swarmauri_permission_default",
+        "swarmauri_executionrecords_default",
+        "swarmauri_delegationrecords_default",
+        "swarmauri_credentialrecords_default",
+        "swarmauri_intent_default",
+        "swarmauri_runcheckpoint_default",
+        "swarmauri_workflowrecords_default",
+    }
+    graph = {}
+    for manifest in PACKAGES.glob("[0-9][0-9]-*/*/pyproject.toml"):
+        project = tomllib.loads(manifest.read_text("utf-8-sig")).get("project")
+        if project:
+            name = project["name"].lower().replace("-", "_")
+            graph[name] = _requirements(project.get("dependencies", []))
+    assert roots <= graph.keys()
+    seen = set()
+    pending = [(name,) for name in sorted(roots)]
+    while pending:
+        path = pending.pop()
+        name = path[-1]
+        if name in seen:
+            continue
+        assert name not in forbidden, " -> ".join(path)
+        seen.add(name)
+        pending.extend(
+            path + (dep,) for dep in graph.get(name, ()) if dep.startswith("swarmauri_")
+        )

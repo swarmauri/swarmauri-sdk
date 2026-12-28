@@ -149,8 +149,7 @@ def test_render_failure_preserves_destination(monkeypatch, tmp_path, failure):
             raise FileNotFoundError
         if failure == "truncated":
             kwargs["stdout"].write(
-                b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
-                + struct.pack(">II", 20, 20)
+                b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" + struct.pack(">II", 20, 20)
             )
             return
         kwargs["stdout"].write(b"not a png")
@@ -164,9 +163,7 @@ def test_render_failure_preserves_destination(monkeypatch, tmp_path, failure):
 
 
 @pytest.mark.unit
-@pytest.mark.skipif(
-    shutil.which("dot") is None, reason="Graphviz not installed"
-)
+@pytest.mark.skipif(shutil.which("dot") is None, reason="Graphviz not installed")
 def test_native_png(tmp_path):
     wf = WorkflowGraph()
     start = 'Draft "one" \\ test'

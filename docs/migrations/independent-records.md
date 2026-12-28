@@ -1,6 +1,6 @@
 # Migrating independent SDK records
 
-Use `swarmauri_core.<family>` for interfaces and `swarmauri_base.<family>` for registered bases. For shared model, live, tool and experiment values, use the [base modules](record-ownership.md). For other values, declare the distribution containing the constructor. Code that only accepts a value can use its `I` contract, such as `IGeoPoint`.
+Use `swarmauri_core.<family>` for interfaces and `swarmauri_base.<family>` for registered bases. For shared model, live, tool, experiment and proof-of-possession values, use the [base modules](record-ownership.md). For other values, declare the distribution containing the constructor. Code that only accepts a value can use its `I` contract, such as `IGeoPoint`.
 
 ## Import map
 
@@ -14,7 +14,7 @@ Use `swarmauri_core.<family>` for interfaces and `swarmauri_base.<family>` for r
 | `tool_llms` | `swarmauri_base.tool_llms` | `ProposedToolCall`, `ToolStep`, `ToolStepResult` |
 | `tools` | `swarmauri_tooldefinition_default` | `ToolDefinition` |
 | `mre_crypto` | `swarmauri_mrerecords_default` | `RecipientInfo`, `MultiRecipientEnvelope` |
-| `pop` | `swarmauri_poprecords_default` | `HttpParts`, `CnfBinding`, `PoPVerifyPolicy` |
+| `pop` | `swarmauri_base.pop` | `HttpParts`, `CnfBinding`, `PoPVerifyPolicy` |
 
 The old concrete imports are removed. `VerifyPolicy` is now `PoPVerifyPolicy`. A verifier that receives no policy creates its default during verification. The multi-recipient contracts are `IMultiRecipientEnvelope` and `IRecipientInfo`. Use the envelope package for construction.
 
