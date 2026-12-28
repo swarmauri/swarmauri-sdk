@@ -31,3 +31,12 @@ for ranked matches. See the [collection limits](../pkgs/50-community/swarmauri_t
 before preparing a batch.
 
 Capability tags include `images`, `embeddings` and `cosine-similarity`.
+
+## PDF table extraction
+
+[CamelotPDFParser](../pkgs/50-community/swarmauri_parser_camelot/README.md)
+registers under `swarmauri.parsers`. Pass a local PDF path or PDF bytes to
+`parse()` to extract ruled tables across all pages. Each document contains
+one table and its zero-based `table_number`.
+
+Capability tags include `pdf`, `tables` and `camelot`.

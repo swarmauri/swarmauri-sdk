@@ -398,6 +398,7 @@ members = [
     "50-community/swarmauri_middleware_ratepolicy",
     "50-community/swarmauri_ocr_pytesseract",
     "50-community/swarmauri_parser_bertembedding",
+    "50-community/swarmauri_parser_camelot",
     "50-community/swarmauri_parser_entityrecognition",
     "50-community/swarmauri_parser_fitzpdf",
     "50-community/swarmauri_parser_pypdf2",
@@ -1592,6 +1593,7 @@ swarmauri_ocr_pytesseract = { workspace = true }
 swarmauri_parser_asn1 = { workspace = true }
 swarmauri_parser_beautifulsoupelement = { workspace = true }
 swarmauri_parser_bertembedding = { workspace = true }
+swarmauri_parser_camelot = { workspace = true }
 swarmauri_parser_entityrecognition = { workspace = true }
 swarmauri_parser_fitzpdf = { workspace = true }
 swarmauri_parser_keywordextractor = { workspace = true }
