@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_certs_c2pa"
-version = "0.1.0"
+version = "0.2.0"
 description = "Validate C2PA Level 1 ES256 claim certificates against pinned product identities, trust anchors and OCSP evidence."
 readme = "README.md"
 license = "Apache-2.0"
@@ -23,11 +23,11 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "swarmauri_core>=0.11.10",
-    "swarmauri_base>=0.11.10",
+    "swarmauri_core>=0.12.0,<0.13",
+    "swarmauri_base>=0.12.0,<0.13",
     "cryptography>=46",
     "pyOpenSSL>=25.3",
-    "swarmauri_certs_ocspverify>=0.11.1",
+    "swarmauri_certs_ocspverify>=0.12.0,<0.13",
     "pydantic>=2,<3",
 ]
 license-files = ["LICENSE", "NOTICE"]

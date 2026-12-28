@@ -21,8 +21,8 @@ dependencies = [
     "inflect>=7.0.0",
     "jinja2>=3.1.6",
     "pydantic>=1.8.2",
-    "swarmauri_core",
-    "swarmauri_base",
+    "swarmauri_core>=0.12.0,<0.13",
+    "swarmauri_base>=0.12.0,<0.13",
 ]
 keywords = [
     'swarmauri',

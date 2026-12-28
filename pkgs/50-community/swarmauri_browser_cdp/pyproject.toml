@@ -17,7 +17,7 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["swarmauri_base>=0.11.6", "swarmauri_core>=0.11.7", "swarmauri_client_cdp"]
+dependencies = ["swarmauri_base>=0.12.0,<0.13", "swarmauri_core>=0.12.0,<0.13", "swarmauri_client_cdp"]
 
 [project.urls]
 Repository = "https://github.com/swarmauri/swarmauri-sdk"

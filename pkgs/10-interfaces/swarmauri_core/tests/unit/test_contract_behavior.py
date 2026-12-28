@@ -48,7 +48,6 @@ def test_core_contains_no_operation_implementations_or_constructed_defaults():
                     continue
                 if (module, name) not in {
                     ("axioms/__init__.py", "MappingProxyType"),
-                    ("distances/IDistanceSimilarity.py", "warnings.warn"),
                 }:
                     violations.append(f"{location} calls {name}")
             if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):

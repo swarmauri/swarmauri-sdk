@@ -11,7 +11,7 @@ keywords = ["swarmauri", "credentials", "authentication", "vault"]
 classifiers = ["Development Status :: 1 - Planning", "Typing :: Typed", "Programming Language :: Python :: 3.11", "Programming Language :: Python :: 3.12", "Programming Language :: Python :: 3.13", "Programming Language :: Python :: 3.14", "Programming Language :: Python :: 3.15"]
 dependencies = [
     "swarmauri_credentialrecords_default",
-"tba-contracts-identity>=0.4.0.dev2,<0.5", "swarmauri_core>=0.11.7,<0.12", "swarmauri_base>=0.11.6,<0.12"]
+"tba-contracts-identity>=0.4.0.dev2,<0.5", "swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13"]
 
 [build-system]
 requires = ["hatchling"]

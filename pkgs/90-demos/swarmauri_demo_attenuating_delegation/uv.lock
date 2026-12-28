@@ -1078,7 +1078,7 @@ wheels = [
 
 [[package]]
 name = "swarmauri-base"
-version = "0.11.10"
+version = "0.12.0"
 source = { editable = "../../20-bases/swarmauri_base" }
 dependencies = [
     { name = "httpx" },
@@ -1139,7 +1139,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-core"
-version = "0.11.10"
+version = "0.12.0"
 source = { editable = "../../10-interfaces/swarmauri_core" }
 
 [package.metadata]
@@ -1456,7 +1456,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-signing-ecdsa"
-version = "0.11.0"
+version = "0.12.0"
 source = { editable = "../../40-standards/swarmauri_signing_ecdsa" }
 dependencies = [
     { name = "cryptography" },
@@ -1488,7 +1488,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-signing-ed25519"
-version = "0.11.0"
+version = "0.12.0"
 source = { editable = "../../40-standards/swarmauri_signing_ed25519" }
 dependencies = [
     { name = "cryptography" },
@@ -1520,7 +1520,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-signing-hmac"
-version = "0.11.0"
+version = "0.12.0"
 source = { editable = "../../40-standards/swarmauri_signing_hmac" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1550,7 +1550,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-signing-jws"
-version = "0.11.0"
+version = "0.12.0"
 source = { editable = "../../40-standards/swarmauri_signing_jws" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1591,7 +1591,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-signing-rsa"
-version = "0.11.0"
+version = "0.12.0"
 source = { editable = "../../40-standards/swarmauri_signing_rsa" }
 dependencies = [
     { name = "cryptography" },

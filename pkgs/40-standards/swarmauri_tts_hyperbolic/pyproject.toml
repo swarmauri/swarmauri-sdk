@@ -20,7 +20,7 @@ classifiers = [
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
     "pydantic>=2.9.2",
-    "swarmauri_base",
+    "swarmauri_base>=0.12.0,<0.13",
 ]
 keywords = ["swarmauri", "tts", "hyperbolictts", "hyperbolic", "python sdk", "ai components"]
 license-files = ["LICENSE", "NOTICE"]

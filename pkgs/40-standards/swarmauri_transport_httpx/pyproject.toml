@@ -1,12 +1,12 @@
 [project]
 name = "swarmauri_transport_httpx"
-version = "0.1.0"
+version = "0.1.1"
 description = "Synchronous, asynchronous, buffered, and streaming HTTPX transport for Swarmauri."
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 license = "Apache-2.0"
-dependencies = ["httpx>=0.27", "swarmauri_core", "swarmauri_base"]
+dependencies = ["httpx>=0.27", "swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13"]
 classifiers = [
     "Development Status :: 1 - Planning",
     "Programming Language :: Python :: 3.11",

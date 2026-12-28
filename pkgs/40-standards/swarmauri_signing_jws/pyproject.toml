@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_signing_jws"
-version = "0.11.0"
+version = "0.12.0"
 description = "Composite JWS signer/verifier for Swarmauri"
 license = "Apache-2.0"
 readme = "README.md"
@@ -37,12 +37,12 @@ classifiers = [
 ]
 dependencies = [
     "swarmauri_signingrecords_default>=0.1.0,<0.2",
-    "swarmauri_core",
-    "swarmauri_base",
-    "swarmauri_signing_hmac",
-    "swarmauri_signing_rsa",
-    "swarmauri_signing_ecdsa",
-    "swarmauri_signing_ed25519",
+    "swarmauri_core>=0.12.0,<0.13",
+    "swarmauri_base>=0.12.0,<0.13",
+    "swarmauri_signing_hmac>=0.12.0,<0.13",
+    "swarmauri_signing_rsa>=0.12.0,<0.13",
+    "swarmauri_signing_ecdsa>=0.12.0,<0.13",
+    "swarmauri_signing_ed25519>=0.12.0,<0.13",
 ]
 license-files = ["LICENSE", "NOTICE"]
 

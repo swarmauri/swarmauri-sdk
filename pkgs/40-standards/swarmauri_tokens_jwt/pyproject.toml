@@ -18,9 +18,9 @@ classifiers = [
 ]
 
 dependencies = [
-    "swarmauri_core>=0.11.0,<0.12",
-    "swarmauri_base>=0.11.0,<0.12",
-    "swarmauri_signing_jws>=0.11.0,<0.12",
+    "swarmauri_core>=0.12.0,<0.13",
+    "swarmauri_base>=0.12.0,<0.13",
+    "swarmauri_signing_jws>=0.12.0,<0.13",
 ]
 keywords = [
     'swarmauri',

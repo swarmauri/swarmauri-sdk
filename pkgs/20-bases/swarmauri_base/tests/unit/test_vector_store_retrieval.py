@@ -1,4 +1,4 @@
-import warnings
+from importlib import import_module
 from types import SimpleNamespace
 from unittest.mock import Mock
 
@@ -50,21 +50,15 @@ def test_similarity_scores_unwraps_vectors_before_batch_scoring():
 
 
 @pytest.mark.unit
-def test_deprecated_distance_contract_modules_warn():
-    with warnings.catch_warnings(record=True) as caught:
-        warnings.simplefilter("always", DeprecationWarning)
-        import importlib
-
-        import swarmauri_core.distances.IDistanceSimilarity as deprecated_core
-
-        import swarmauri_base.distances.DistanceBase as deprecated_base
-        import swarmauri_base.distances.VisionDistanceBase as deprecated_vision
-
-        importlib.reload(deprecated_core)
-        importlib.reload(deprecated_base)
-        importlib.reload(deprecated_vision)
-
-    assert (
-        len([item for item in caught if item.category is DeprecationWarning])
-        >= 3
-    )
+@pytest.mark.parametrize(
+    "module",
+    [
+        "swarmauri_core.distances.IDistanceSimilarity",
+        "swarmauri_base.distances.DistanceBase",
+        "swarmauri_base.distances.VisionDistanceBase",
+    ],
+)
+def test_retired_distance_contracts_are_unavailable(module):
+    with pytest.raises(ModuleNotFoundError) as exc:
+        import_module(module)
+    assert exc.value.name in (module, module.rsplit(".", 1)[0])

@@ -17,7 +17,7 @@ classifiers = [
 ]
 dependencies = [
     "swarmauri_taskrecord_default>=0.1.0,<0.2",
-"swarmauri_core>=0.11.0.dev8,<0.12", "swarmauri_base>=0.11.0.dev13,<0.12"]
+"swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
@@ -91,7 +91,7 @@ dev = [
     "swarmauri_permission_default>=0.1.0,<0.2",
     "swarmauri_serviceregistry_default>=0.1.0,<0.2",
     "swarmauri_taskstrategy_roundrobin>=0.1.0,<0.2",
-"pytest>=8", "pytest-asyncio", "ruff==0.15.21", "swarmauri_execution_default", "swarmauri_taskstore_sqlite", "swarmauri_runstore_sqlite", "swarmauri_standard", "readme-standards==0.1.6; python_version >= \"3.11\""]
+"pytest>=8", "pytest-asyncio", "ruff==0.15.21", "swarmauri_execution_default", "swarmauri_taskstore_sqlite", "swarmauri_runstore_sqlite", "swarmauri_standard>=0.12.0,<0.13", "readme-standards==0.1.6; python_version >= \"3.11\""]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

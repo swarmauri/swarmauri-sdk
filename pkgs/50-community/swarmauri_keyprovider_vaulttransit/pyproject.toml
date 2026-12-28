@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_keyprovider_vaulttransit"
-version = "0.11.0"
+version = "0.12.0"
 description = "HashiCorp Vault Transit-backed Swarmauri key provider for non-exportable key lifecycle, public JWKS metadata, Vault RNG, and HKDF."
 license = "Apache-2.0"
 readme = "README.md"
@@ -30,9 +30,9 @@ dependencies = [
     "swarmauri_cryptorecords_default>=0.1.0,<0.2",
     "hvac>=2.1.0",
     "cryptography>=41.0.0",
-    "swarmauri_core",
-    "swarmauri_base",
-    "swarmauri_standard",
+    "swarmauri_core>=0.12.0,<0.13",
+    "swarmauri_base>=0.12.0,<0.13",
+    "swarmauri_standard>=0.12.0,<0.13",
 ]
 keywords = [
     "swarmauri",
