@@ -193,7 +193,7 @@ print("cnf:", signer.cnf_binding())
 import asyncio
 from typing import Mapping
 
-from swarmauri_core.pop import CnfBinding, HttpParts, VerifyPolicy
+from swarmauri_poprecords_default import CnfBinding, HttpParts, PoPVerifyPolicy
 from swarmauri_pop_dpop import DPoPVerifier
 
 
@@ -214,7 +214,7 @@ async def verify_request(headers: Mapping[str, str], cnf: CnfBinding, access_tok
     await verifier.verify_http(
         req,
         cnf,
-        policy=VerifyPolicy(require_ath=True),
+        policy=PoPVerifyPolicy(require_ath=True),
         replay=MemoryReplay(),
         extras={"access_token": access_token},
     )
@@ -292,7 +292,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 - Python 3.11 through 3.15
 - Asynchronous contexts that can dispatch `HttpParts` instances from
-  `swarmauri_core`
+  `swarmauri_poprecords_default`
 - Intended for OAuth 2.0 servers, API gateways, and microservices that need to
   accept Demonstration of Proof-of-Possession headers
 

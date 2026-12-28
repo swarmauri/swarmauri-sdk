@@ -11,6 +11,8 @@ Use these rules before changing SDK package surfaces.
 - Second-class community packages live in `pkgs/50-community`.
 - Experimental packages live in `pkgs/70-experimental`.
 - Python plugin packages live in `pkgs/60-plugins`.
+- Aggregate packages live in `pkgs/80-facades`.
+- Runnable demo projects live in `pkgs/90-demos`, above plugins and facades. Index each demo and keep its own lockfile for standalone runs.
 - Codex plugins live in top-level `plugins`.
 
 ## Metadata

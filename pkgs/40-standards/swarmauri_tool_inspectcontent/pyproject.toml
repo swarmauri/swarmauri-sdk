@@ -22,6 +22,11 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
+    "swarmauri_provenancerecords_default",
+
+    "swarmauri_cryptorecords_default",
+    "swarmauri_guardrailrecords_default",
+
     "swarmauri_core>=0.11.9,<0.12",
     "swarmauri_base>=0.11.9,<0.12",
     "pydantic>=2.9,<3",
@@ -34,6 +39,9 @@ Source = "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standar
 Documentation = "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_tool_inspectcontent#readme"
 
 [tool.uv.sources]
+swarmauri_provenancerecords_default = { workspace = true }
+swarmauri_cryptorecords_default = { workspace = true }
+swarmauri_guardrailrecords_default = { workspace = true }
 swarmauri_provenance_jws = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }

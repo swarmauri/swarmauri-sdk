@@ -1,26 +1,27 @@
 """Evaluate aligned criteria without imputing unavailable observations."""
 
-from dataclasses import dataclass, replace
-from typing import ClassVar
+from swarmauri_base.ComponentBase import ComponentBase
+from dataclasses import dataclass
+from typing import ClassVar, Generic, TypeVar
 from swarmauri_core.evaluator_results import (
-    CheckResult,
-    EvaluationContext,
-    Evidence,
-    Expectation,
-    Finding,
-    Observation,
+    IEvaluationContext,
+    IEvidence,
+    IExpectation,
 )
 from .CompositeEvaluatorBase import CompositeEvaluatorBase
-from .StructuredEvaluatorBase import StructuredEvaluatorBase
+
+ExpectationT = TypeVar("ExpectationT", bound=IExpectation)
+EvidenceT = TypeVar("EvidenceT", bound=IEvidence)
+ContextT = TypeVar("ContextT", bound=IEvaluationContext)
 
 
 @dataclass(frozen=True)
-class Criterion:
+class Criterion(Generic[ExpectationT, EvidenceT]):
     """One capability on one dimension. None means unknown."""
 
     dimension: str
-    expectation: Expectation
-    evidence: Evidence
+    expectation: ExpectationT
+    evidence: EvidenceT
     values: tuple | None = None
     applicable: bool = True
 
@@ -33,10 +34,13 @@ class Criterion:
             raise TypeError("Expected a tuple of observations")
 
 
+CriterionT = TypeVar("CriterionT", bound=Criterion)
+
+
 @dataclass(frozen=True)
-class Assessment:
-    context: EvaluationContext
-    criteria: tuple[Criterion, ...]
+class Assessment(Generic[ContextT, CriterionT]):
+    context: ContextT
+    criteria: tuple[CriterionT, ...]
 
     def __post_init__(self):
         keys = {(r.dimension, r.expectation.id) for r in self.criteria}
@@ -54,8 +58,25 @@ class Assessment:
         ):
             raise ValueError("Incomplete evaluation context")
 
+    def to_payload(self):
+        """Export a snapshot without component or logger configuration."""
+        return {
+            "context": self.context.to_payload(),
+            "criteria": tuple(
+                {
+                    "dimension": c.dimension,
+                    "expectation": c.expectation.to_payload(),
+                    "evidence": c.evidence.to_payload(),
+                    "values": c.values,
+                    "applicable": c.applicable,
+                }
+                for c in self.criteria
+            ),
+        }
 
-class DimensionEvaluatorBase(StructuredEvaluatorBase):
+
+@ComponentBase.register_model()
+class DimensionEvaluatorBase(CompositeEvaluatorBase):
     """Return raw fraction, normalized quality and evidence coverage."""
 
     dimension: ClassVar[str]
@@ -92,7 +113,7 @@ class DimensionEvaluatorBase(StructuredEvaluatorBase):
         for c in items:
             name = c.expectation.id
             key = f"{self.dimension}:{name}"
-            criterion = replace(c.expectation, id=key)
+            criterion = c.expectation.revised(id=key)
             outcome = (
                 "not_applicable"
                 if not c.applicable
@@ -105,7 +126,7 @@ class DimensionEvaluatorBase(StructuredEvaluatorBase):
             finding = None
             if outcome in {"fail", "unknown"}:
                 verify = outcome == "unknown"
-                finding = Finding(
+                finding = self.records.Finding(
                     key,
                     self.dimension,
                     "verify"
@@ -118,17 +139,16 @@ class DimensionEvaluatorBase(StructuredEvaluatorBase):
                     name,
                 )
             children.append(
-                CheckResult(
+                self.records.CheckResult(
                     criterion,
                     outcome,
                     criterion.expected,
-                    Observation(outcome, c.evidence),
+                    self.records.EvaluationObservation(outcome, c.evidence),
                     finding,
                 )
             )
-        report = CompositeEvaluatorBase.aggregate(context, children)
-        return replace(
-            report,
+        report = self.aggregate(context, children)
+        return report.revised(
             measurements=measures,
             units={k: "fraction" for k in measures},
             score=sum(outcomes.values()) / len(outcomes) if known else None,

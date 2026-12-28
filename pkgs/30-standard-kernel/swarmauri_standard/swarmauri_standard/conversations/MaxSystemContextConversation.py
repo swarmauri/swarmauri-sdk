@@ -1,12 +1,14 @@
 from typing import List, Literal, Optional
 
-from pydantic import ConfigDict, Field, field_validator
+from pydantic import ConfigDict, field_validator
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.conversations.ConversationBase import ConversationBase
 from swarmauri_base.conversations.ConversationSystemContextMixin import (
     ConversationSystemContextMixin,
 )
-from swarmauri_core.conversations.IMaxSize import IMaxSize
+from swarmauri_base.conversations.ConversationMaxSizeMixin import (
+    ConversationMaxSizeMixin,
+)
 from swarmauri_core.messages.IMessage import IMessage
 
 from swarmauri_standard.exceptions.IndexErrorWithContext import (
@@ -20,10 +22,9 @@ from swarmauri_standard.messages.SystemMessage import SystemMessage
 
 @ComponentBase.register_type(ConversationBase, "MaxSystemContextConversation")
 class MaxSystemContextConversation(
-    IMaxSize, ConversationSystemContextMixin, ConversationBase
+    ConversationMaxSizeMixin, ConversationSystemContextMixin, ConversationBase
 ):
     system_context: Optional[SystemMessage] = SystemMessage(content="")
-    max_size: int = Field(default=2, gt=1)
     model_config = ConfigDict(extra="forbid", arbitrary_types_allowed=True)
     type: Literal["MaxSystemContextConversation"] = (
         "MaxSystemContextConversation"

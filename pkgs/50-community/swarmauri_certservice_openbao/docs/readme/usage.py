@@ -5,7 +5,8 @@ from unittest.mock import Mock
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_core.transports import IHttpClient
 from swarmauri_certservice_openbao import OpenBaoCertService
 

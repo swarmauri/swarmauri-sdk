@@ -5,7 +5,8 @@ from pydantic import Field, PrivateAttr, SerializeAsAny
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.geo_stores import GeoStoreBase
 from swarmauri_base.metrics.MetricBase import MetricBase
-from swarmauri_core.geo_stores import GeoBounds, GeoHit, GeoPoint, GeoRecord
+from swarmauri_core.geo_stores import IGeoBounds, IGeoPoint, IGeoRecord
+from swarmauri_georecords_default import GeoHit
 from swarmauri_metric_haversine import HaversineMetric
 
 
@@ -15,37 +16,39 @@ class MemoryGeoStore(GeoStoreBase):
 
     type: Literal["MemoryGeoStore"] = "MemoryGeoStore"
     metric: SerializeAsAny[MetricBase] = Field(default_factory=HaversineMetric)
-    _records: dict[str, GeoRecord] = PrivateAttr(default_factory=dict)
+    _records: dict[str, IGeoRecord] = PrivateAttr(default_factory=dict)
 
-    def put(self, record: GeoRecord) -> None:
+    def put(self, record: IGeoRecord) -> None:
         self._records[record.id] = record
 
-    def get(self, record_id: str) -> GeoRecord | None:
+    def get(self, record_id: str) -> IGeoRecord | None:
         return self._records.get(record_id)
 
     def delete(self, record_id: str) -> None:
         self._records.pop(record_id, None)
 
-    def _ranked(self, origin: GeoPoint) -> list[GeoHit]:
+    def _ranked(self, origin: IGeoPoint) -> list[GeoHit]:
         hits = (
             GeoHit(record, self.metric.distance(origin, record.point))
             for record in self._records.copy().values()
         )
         return sorted(hits, key=lambda hit: (hit.distance_m, hit.record.id))
 
-    def nearest(self, origin: GeoPoint, limit: int) -> list[GeoHit]:
+    def nearest(self, origin: IGeoPoint, limit: int) -> list[GeoHit]:
         if limit < 0:
             raise ValueError("limit must be non-negative")
         return self._ranked(origin)[:limit] if limit else []
 
-    def within_radius(self, origin: GeoPoint, radius_m: float) -> list[GeoHit]:
+    def within_radius(
+        self, origin: IGeoPoint, radius_m: float
+    ) -> list[GeoHit]:
         if not isfinite(radius_m) or radius_m < 0:
             raise ValueError("radius_m must be finite and non-negative")
         return [
             hit for hit in self._ranked(origin) if hit.distance_m <= radius_m
         ]
 
-    def within_bbox(self, bounds: GeoBounds) -> list[GeoRecord]:
+    def within_bbox(self, bounds: IGeoBounds) -> list[IGeoRecord]:
         return [
             record
             for record in sorted(

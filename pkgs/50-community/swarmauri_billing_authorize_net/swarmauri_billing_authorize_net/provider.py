@@ -5,12 +5,11 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
-from typing import Any, Mapping, Optional, Sequence, cast
+from typing import Any, ClassVar, Mapping, Optional, Sequence, Type, cast
 from uuid import uuid4
 
 import httpx
 from pydantic import Field
-
 from swarmauri_base.billing import (
     BillingProviderBase,
     CustomersMixin,
@@ -20,6 +19,19 @@ from swarmauri_base.billing import (
     ReportsMixin,
     RiskMixin,
     WebhooksMixin,
+)
+from swarmauri_billingrecords_default import (
+    CustomerRef,
+    PaymentMethodRef,
+    PaymentRef,
+    WebhookEventRef,
+)
+from swarmauri_core.billing import (
+    IBillingRecord,
+    ICustomerRef,
+    IPaymentMethodRef,
+    IPaymentRef,
+    IWebhookEventRef,
 )
 
 
@@ -36,6 +48,15 @@ class AuthorizeNetBillingProvider(
     """
     Authorize.Net JSON API provider focusing on card transaction workflows.
     """
+
+    customer_ref_factory: ClassVar[Type[ICustomerRef]] = CustomerRef
+    payment_method_ref_factory: ClassVar[Type[IPaymentMethodRef]] = (
+        PaymentMethodRef
+    )
+    payment_ref_factory: ClassVar[Type[IPaymentRef]] = PaymentRef
+    webhook_event_ref_factory: ClassVar[Type[IWebhookEventRef]] = (
+        WebhookEventRef
+    )
 
     CAPABILITIES = frozenset(
         {
@@ -108,6 +129,12 @@ class AuthorizeNetBillingProvider(
     # utils
     @staticmethod
     def _dump(obj: Any) -> Mapping[str, Any]:
+        if isinstance(obj, IBillingRecord):
+            return {
+                key: value
+                for key, value in obj.to_payload().items()
+                if value is not None
+            }
         if hasattr(obj, "model_dump"):
             return cast(Mapping[str, Any], obj.model_dump(exclude_none=True))
         if hasattr(obj, "dict"):

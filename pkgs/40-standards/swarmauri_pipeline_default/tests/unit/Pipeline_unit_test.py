@@ -1,5 +1,5 @@
 import pytest
-from swarmauri_core.pipelines.IPipeline import PipelineStatus
+from swarmauri_base.pipelines.enums import PipelineStatus
 
 from swarmauri_pipeline_default import Pipeline
 

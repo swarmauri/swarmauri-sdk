@@ -17,7 +17,9 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["swarmauri_base>=0.11.6", "swarmauri_core>=0.11.7", "jsonschema>=4.20"]
+dependencies = [
+    "swarmauri_standard",
+"swarmauri_base>=0.11.6", "swarmauri_core>=0.11.7", "jsonschema>=4.20"]
 
 [project.urls]
 Repository = "https://github.com/swarmauri/swarmauri-sdk"
@@ -30,6 +32,8 @@ ClientToolkit = "swarmauri_toolkit_client:ClientToolkit"
 ClientTool = "swarmauri_toolkit_client:ClientTool"
 
 [tool.uv.sources]
+swarmauri_standard = { workspace = true }
+swarmauri_tooldefinition_default = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_core = { workspace = true }
 
@@ -42,6 +46,7 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "swarmauri_tooldefinition_default>=0.1.0,<0.2",
     "pytest>=8.0",
     "ruff>=0.9.9",
     "readme-standards==0.1.6; python_version >= '3.11'",

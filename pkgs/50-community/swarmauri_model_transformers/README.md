@@ -101,7 +101,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from swarmauri_model_transformers import TransformersModel
-from swarmauri_core.models.ITextGenerationModel import GenerationRequest
+from swarmauri_modelrecords_default import GenerationRequest
 
 
 # A lightweight test double avoids model downloads.
@@ -135,7 +135,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from swarmauri_model_transformers import TransformersModel
-from swarmauri_core.models.ITextGenerationModel import GenerationRequest
+from swarmauri_modelrecords_default import GenerationRequest
 
 
 # A lightweight test double avoids model downloads.

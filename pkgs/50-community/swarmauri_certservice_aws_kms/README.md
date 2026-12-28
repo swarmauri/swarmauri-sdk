@@ -37,7 +37,7 @@
 
 ### Why This Package
 
-Use this package when certificate private keys should remain in AWS KMS while Swarmauri applications still need certificate issuance and verification workflows. The service maps Swarmauri `KeyRef` objects to AWS KMS KeyIds, supports KMS public-key retrieval, assembles X.509 certificates locally, and delegates signing operations to KMS.
+Use this package when certificate private keys should remain in AWS KMS while Swarmauri applications still need certificate issuance and verification workflows. The service maps Swarmauri `CryptoKeyRef` objects to AWS KMS KeyIds, supports KMS public-key retrieval, assembles X.509 certificates locally, and delegates signing operations to KMS.
 
 ### When to Use
 
@@ -51,7 +51,7 @@ Choose `swarmauri_certservice_aws_kms` when your integration needs aWS KMS backe
 - CSR signing with KMS-backed issuer keys.
 - Self-signed certificate creation with KMS-backed keys.
 - KMS public-key retrieval for issuer SubjectPublicKeyInfo, SKID, and AKID.
-- KeyId resolution from Swarmauri `KeyRef` fields.
+- KeyId resolution from Swarmauri `CryptoKeyRef` fields.
 - PEM and DER certificate output.
 - X.509 certificate parsing for subject, issuer, serial, validity, SANs, key usage, EKU, and CA metadata.
 - Python 3.11, 3.12, 3.13, 3.14, and 3.15 support.
@@ -111,12 +111,16 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from swarmauri_certservice_aws_kms import AwsKmsCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
     service = AwsKmsCertService(region_name="us-east-1")
-    kms_key = KeyRef(
+    kms_key = CryptoKeyRef(
+        version=1,
+        key_type="opaque",
+        uses=("sign",),
+        export_policy="none",
         kid="arn:aws:kms:us-east-1:123456789012:key/abcd-1234",
     )
 
@@ -154,12 +158,16 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from swarmauri_certservice_aws_kms import AwsKmsCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
     service = AwsKmsCertService(region_name="us-east-1")
-    kms_key = KeyRef(
+    kms_key = CryptoKeyRef(
+        version=1,
+        key_type="opaque",
+        uses=("sign",),
+        export_policy="none",
         kid="arn:aws:kms:us-east-1:123456789012:key/abcd-1234",
     )
 
@@ -188,13 +196,13 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certservice_aws_kms import AwsKmsCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
     service = AwsKmsCertService(region_name="us-east-1")
     csr = await service.create_csr(
-        key=KeyRef(material=Path("intermediate-key.pem").read_bytes()),
+        key=CryptoKeyRef(kid="example", version=1, key_type="opaque", uses=("sign",), export_policy="public_only", material=Path("intermediate-key.pem").read_bytes()),
         subject={"CN": "Example Intermediate CA", "O": "Example Corp"},
         san={"dns": ["intermediate.example.com"]},
     )
@@ -212,12 +220,12 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from swarmauri_certservice_aws_kms import AwsKmsCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
     service = AwsKmsCertService(region_name="us-east-1")
-    kms_key = KeyRef(kid="arn:aws:kms:us-east-1:123456789012:key/root-ca-key")
+    kms_key = CryptoKeyRef(version=1, key_type="opaque", uses=("sign",), export_policy="none", kid="arn:aws:kms:us-east-1:123456789012:key/root-ca-key")
 
     root = await service.create_self_signed(
         key=kms_key,
@@ -241,7 +249,7 @@ The inspected `swarmauri_certservice_aws_kms` source raises `NotImplementedError
 ### Best Practices
 
 - Grant the KMS key limited permissions: `kms:GetPublicKey`, `kms:DescribeKey`, and `kms:Sign`.
-- Store KMS key ARNs in `KeyRef.tags["aws_kms_key_id"]` or `KeyRef.kid` instead of scattering ARNs through application code.
+- Store KMS key ARNs in `CryptoKeyRef.tags["aws_kms_key_id"]` or `CryptoKeyRef.kid` instead of scattering ARNs through application code.
 - Coordinate certificate validity with KMS key rotation and renew certificates before rotating customer-managed keys.
 - Cache parsed certificate metadata and issued certificates to reduce repeated KMS signing calls.
 
@@ -330,7 +338,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 **Q: Does CSR creation use AWS KMS?**
 
-A: No. `create_csr()` requires exportable private key material in `KeyRef.material`. AWS KMS is used for certificate signing and self-signed certificate signatures.
+A: No. `create_csr()` requires exportable private key material in `CryptoKeyRef.material`. AWS KMS is used for certificate signing and self-signed certificate signatures.
 
 **Q: Which signature algorithms are supported?**
 
@@ -344,7 +352,7 @@ A: Yes. `verify_cert()` checks the validity window and, when an issuer certifica
 
 **Q: How does the service find the AWS KMS key?**
 
-A: `sign_cert()` and `create_self_signed()` resolve the KMS KeyId from `KeyRef.tags["aws_kms_key_id"]`, `KeyRef.tags["kms_key_id"]`, or `KeyRef.kid`.
+A: `sign_cert()` and `create_self_signed()` resolve the KMS KeyId from `CryptoKeyRef.tags["aws_kms_key_id"]`, `CryptoKeyRef.tags["kms_key_id"]`, or `CryptoKeyRef.kid`.
 
 ### When
 
@@ -371,7 +379,7 @@ Certificate service packages:
 
 Foundational packages:
 
-- [swarmauri_core](https://pypi.org/project/swarmauri_core/) defines certificate interfaces and `KeyRef`.
+- [swarmauri_core](https://pypi.org/project/swarmauri_core/) defines certificate interfaces and `ICryptoKeyRef`.
 - [swarmauri_base](https://pypi.org/project/swarmauri_base/) provides `CertServiceBase` and component registration.
 - [swarmauri_standard](https://pypi.org/project/swarmauri_standard/) provides standard Swarmauri components for certificate-adjacent workflows.
 - [swarmauri](https://pypi.org/project/swarmauri/) provides namespace imports and plugin discovery.

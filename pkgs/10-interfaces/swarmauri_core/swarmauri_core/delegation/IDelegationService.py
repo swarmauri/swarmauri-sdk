@@ -2,8 +2,9 @@
 
 from abc import ABC, abstractmethod
 
-from .models import Grant, DelegatedCredential
-from swarmauri_core.permissions import Permission
+from .IGrant import IGrant
+from .IDelegatedCredential import IDelegatedCredential
+from swarmauri_core.permissions import IPermission
 
 
 class IDelegationService(ABC):
@@ -14,9 +15,9 @@ class IDelegationService(ABC):
         self,
         task_id: str,
         holder: str,
-        permissions: tuple[Permission, ...],
+        permissions: tuple[IPermission, ...],
         remaining_depth: int = 3,
-    ) -> Grant: ...
+    ) -> IGrant: ...
 
     @abstractmethod
     def delegate(
@@ -24,23 +25,23 @@ class IDelegationService(ABC):
         parent_id: str,
         actor: str,
         recipient: str,
-        permissions: tuple[Permission, ...],
-    ) -> Grant: ...
+        permissions: tuple[IPermission, ...],
+    ) -> IGrant: ...
 
     @abstractmethod
     def validate(
-        self, grant_id: str, holder: str, permission: Permission
-    ) -> Grant: ...
+        self, grant_id: str, holder: str, permission: IPermission
+    ) -> IGrant: ...
 
     @abstractmethod
-    def revoke(self, grant_id: str) -> Grant: ...
+    def revoke(self, grant_id: str) -> IGrant: ...
 
     @abstractmethod
     async def credential(
-        self, grant_id: str, actor: str, audience: str, permission: Permission
-    ) -> DelegatedCredential: ...
+        self, grant_id: str, actor: str, audience: str, permission: IPermission
+    ) -> IDelegatedCredential: ...
 
     @abstractmethod
     async def verify(
-        self, token: str, audience: str, permission: Permission
-    ) -> Grant: ...
+        self, token: str, audience: str, permission: IPermission
+    ) -> IGrant: ...

@@ -1,3 +1,3 @@
-from .types import ImageArtifact
+from .types import IImageArtifact
 
-__all__ = ["ImageArtifact"]
+__all__ = ["IImageArtifact"]

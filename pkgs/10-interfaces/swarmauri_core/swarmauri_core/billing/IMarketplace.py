@@ -5,7 +5,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Any, Mapping
 
-from .protos import SplitSpecProto
+from .ISplitSpec import ISplitSpec
 
 
 class IMarketplace(ABC):
@@ -13,7 +13,7 @@ class IMarketplace(ABC):
 
     @abstractmethod
     def create_split(
-        self, spec: SplitSpecProto, *, idempotency_key: str
+        self, spec: ISplitSpec, *, idempotency_key: str
     ) -> Mapping[str, Any]:
         """Create a split configuration."""
 

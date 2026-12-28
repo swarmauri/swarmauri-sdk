@@ -1,5 +1,6 @@
 """Implement the versioned Cartesia Sonic bytes API."""
 
+from swarmauri_modelcapabilities_default import ModelCapabilities
 from typing import Any, ClassVar, Literal
 
 from pydantic import Field, SecretStr
@@ -11,6 +12,8 @@ from swarmauri_base.tts.TTSBase import TTSBase
 @ComponentBase.register_type(TTSBase, "CartesiaTTS")
 class CartesiaTTS(HttpTTSMixin, TTSBase):
     """Synthesize files and HTTP audio chunks; no WebSocket sessions."""
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     _speech_url: ClassVar[str] = "https://api.cartesia.ai/tts/bytes"
     api_key: SecretStr = Field(repr=False)

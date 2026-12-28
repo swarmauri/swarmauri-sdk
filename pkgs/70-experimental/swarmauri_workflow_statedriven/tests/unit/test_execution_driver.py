@@ -1,6 +1,6 @@
 import pytest
 import json
-from swarmauri_core.executions import ExecutionSnapshot
+from swarmauri_executionrecords_default import ExecutionSnapshot
 from swarmauri_workflow_statedriven import StateDrivenExecutionDriver
 from swarmauri_workflow_statedriven.base import WorkflowBase
 from swarmauri_workflow_statedriven.conditions.base import Condition

@@ -1,8 +1,8 @@
 import pytest
-from swarmauri_core.guardrails import (
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_guardrailrecords_default import (
     GuardrailContext,
     GuardrailResult,
-    IGuardrail,
 )
 from swarmauri_guardrail_any import AnyGuardrail
 

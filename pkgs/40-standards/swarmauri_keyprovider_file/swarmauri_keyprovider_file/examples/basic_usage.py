@@ -2,13 +2,10 @@ import asyncio
 from tempfile import TemporaryDirectory
 
 from swarmauri_keyprovider_file import FileKeyProvider
-from swarmauri_core.key_providers.types import (
-    ExportPolicy,
-    KeyAlg,
-    KeyClass,
-    KeySpec,
-)
-from swarmauri_core.crypto.types import KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.crypto.enums import KeyUse
 
 
 async def run_example() -> str:

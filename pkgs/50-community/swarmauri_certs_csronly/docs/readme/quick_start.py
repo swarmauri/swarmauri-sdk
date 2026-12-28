@@ -2,12 +2,19 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certs_csronly import CsrOnlyService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
     service = CsrOnlyService()
-    key_ref = KeyRef(material=Path("example-key.pem").read_bytes())
+    key_ref = CryptoKeyRef(
+        kid="example",
+        version=1,
+        key_type="opaque",
+        uses=("sign",),
+        export_policy="public_only",
+        material=Path("example-key.pem").read_bytes(),
+    )
 
     csr = await service.create_csr(
         key=key_ref,

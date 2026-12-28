@@ -5,10 +5,11 @@ from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails import GuardrailBase
 from swarmauri_base.guardrails.enforcement import prepare_policy
 from swarmauri_core.guardrails import (
-    GuardrailContext,
-    GuardrailResult,
     IGuardrail,
+    IGuardrailContext,
+    IGuardrailResult,
 )
+from swarmauri_guardrailrecords_default import GuardrailResult
 
 
 @ComponentBase.register_type(GuardrailBase, "ConditionalGuardrail")
@@ -23,10 +24,10 @@ class ConditionalGuardrail(GuardrailBase):
         default=None, frozen=True, exclude=True
     )
 
-    def evaluate(self, context: GuardrailContext) -> GuardrailResult:
+    def evaluate(self, context: IGuardrailContext) -> IGuardrailResult:
         return self.prepare(context)[0]
 
-    def prepare(self, context: GuardrailContext):
+    def prepare(self, context: IGuardrailContext):
         branch = (
             self.then
             if self.condition.evaluate(context).allowed

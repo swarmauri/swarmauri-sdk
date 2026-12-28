@@ -1,11 +1,14 @@
 from typing import Literal
 from swarmauri_core.metrics.IMetric import IMetric
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
-from swarmauri_base.measurements.pairwise import DistanceCompatibility
+from swarmauri_base.measurements.pairwise import (
+    DistanceCompatibility,
+    _MeasurementComponent,
+)
 
 
 @ComponentBase.register_model()
-class MetricBase(DistanceCompatibility, ComponentBase, IMetric):
+class MetricBase(DistanceCompatibility, IMetric, _MeasurementComponent):
     """Implement evaluate for new providers. Existing distance methods work."""
 
     resource: str | None = ResourceTypes.METRIC.value

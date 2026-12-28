@@ -21,14 +21,11 @@ from jwt import algorithms
 from abc import ABC
 
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
-from swarmauri_core.key_providers.types import (
-    KeySpec,
-    KeyAlg,
-    KeyClass,
-    ExportPolicy,
-    KeyUse,
-)
-from swarmauri_core.crypto.types import JWAAlg
+from swarmauri_core.key_providers import IKeySpec
+from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
+from swarmauri_base.crypto.enums import JWAAlg
 
 
 __all__ = ["RotatingJWTTokenService"]
@@ -82,7 +79,7 @@ _SIGN_ALGS = {
 
 def _default_spec_for_alg(
     alg: JWAAlg, *, label: Optional[str] = None
-) -> KeySpec:
+) -> IKeySpec:
     """Choose a sensible :class:`KeySpec` for creating the initial signing key.
 
     alg (JWAAlg): Desired signing algorithm.
@@ -149,7 +146,7 @@ class RotatingJWTTokenService(TokenServiceBase):
         *,
         alg: JWAAlg = JWAAlg.RS256,
         base_kid: Optional[str] = None,
-        create_spec: Optional[KeySpec] = None,
+        create_spec: Optional[IKeySpec] = None,
         default_issuer: Optional[str] = None,
         rotate_every_s: Optional[int] = None,
         max_tokens_per_key: Optional[int] = None,
@@ -443,7 +440,7 @@ class RotatingJWTTokenService(TokenServiceBase):
         self._schedule_next_rotation()
 
     def _init_signing_key(
-        self, base_kid: Optional[str], create_spec: Optional[KeySpec]
+        self, base_kid: Optional[str], create_spec: Optional[IKeySpec]
     ) -> None:
         """Initialize the signing key.
 

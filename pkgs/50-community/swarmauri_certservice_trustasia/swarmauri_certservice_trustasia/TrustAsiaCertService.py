@@ -6,11 +6,9 @@ from cryptography.hazmat.primitives.serialization import Encoding
 from pydantic import Field, InstanceOf
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.certs import CertificateEnrollmentBase
-from swarmauri_core.certs import (
-    CertificateOrder,
-    EnrollmentStatus,
-    ICertificateEnrollment,
-)
+from swarmauri_core.certs import ICertificateEnrollment
+from swarmauri_certservice_est.order import CertificateOrder
+from swarmauri_base.certs import EnrollmentStatus
 from swarmauri_certservice_est.enrollment import bind_chain, load_request
 
 

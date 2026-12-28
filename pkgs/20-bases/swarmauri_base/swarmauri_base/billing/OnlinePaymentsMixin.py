@@ -4,33 +4,32 @@ from __future__ import annotations
 
 from abc import abstractmethod
 from collections.abc import Mapping
-from typing import Any, cast
+from typing import Any, ClassVar, Type, cast
 
 from pydantic import BaseModel, ConfigDict
-from swarmauri_core.billing import IOnlinePayments
-from swarmauri_core.billing.protos import (
-    PaymentIntentReqProto,
-    PaymentRefProto,
+from swarmauri_core.billing import (
+    IOnlinePayments,
+    IPaymentIntentRequest,
+    IPaymentRef,
 )
 
-from .refs import PaymentRef
 from .utils import extract_raw_payload
 
 
 class OnlinePaymentsMixin(IOnlinePayments, BaseModel):
     """Utility methods for common payment intent workflows."""
 
+    payment_ref_factory: ClassVar[Type[IPaymentRef]]
+
     model_config = ConfigDict(arbitrary_types_allowed=True, extra="allow")
 
-    def create_payment_intent(
-        self, req: PaymentIntentReqProto
-    ) -> PaymentRefProto:
+    def create_payment_intent(self, req: IPaymentIntentRequest) -> IPaymentRef:
         result = self._create_payment_intent(req)
-        if isinstance(result, PaymentRefProto):
+        if isinstance(result, IPaymentRef):
             return result
         raw = cast(Mapping[str, Any], result)
         payload = extract_raw_payload(raw)
-        return PaymentRef(
+        return self.payment_ref_factory(
             id=str(raw.get("id", "")),
             status=str(raw.get("status", "")),
             provider=str(raw.get("provider", "")),
@@ -39,15 +38,15 @@ class OnlinePaymentsMixin(IOnlinePayments, BaseModel):
 
     def capture_payment(
         self, payment_id: str, *, idempotency_key: str | None = None
-    ) -> PaymentRefProto:
+    ) -> IPaymentRef:
         result = self._capture_payment(
             payment_id, idempotency_key=idempotency_key
         )
-        if isinstance(result, PaymentRefProto):
+        if isinstance(result, IPaymentRef):
             return result
         raw = cast(Mapping[str, Any], result)
         payload = extract_raw_payload(raw)
-        return PaymentRef(
+        return self.payment_ref_factory(
             id=str(raw.get("id", payment_id)),
             status=str(raw.get("status", "")),
             provider=str(raw.get("provider", "")),
@@ -60,15 +59,15 @@ class OnlinePaymentsMixin(IOnlinePayments, BaseModel):
         *,
         reason: str | None = None,
         idempotency_key: str | None = None,
-    ) -> PaymentRefProto:
+    ) -> IPaymentRef:
         result = self._cancel_payment(
             payment_id, reason=reason, idempotency_key=idempotency_key
         )
-        if isinstance(result, PaymentRefProto):
+        if isinstance(result, IPaymentRef):
             return result
         raw = cast(Mapping[str, Any], result)
         payload = extract_raw_payload(raw)
-        return PaymentRef(
+        return self.payment_ref_factory(
             id=str(raw.get("id", payment_id)),
             status=str(raw.get("status", "")),
             provider=str(raw.get("provider", "")),
@@ -77,14 +76,14 @@ class OnlinePaymentsMixin(IOnlinePayments, BaseModel):
 
     @abstractmethod
     def _create_payment_intent(
-        self, req: PaymentIntentReqProto
-    ) -> PaymentRefProto | Mapping[str, Any]:
+        self, req: IPaymentIntentRequest
+    ) -> IPaymentRef | Mapping[str, Any]:
         """Create a payment intent with the provider."""
 
     @abstractmethod
     def _capture_payment(
         self, payment_id: str, *, idempotency_key: str | None = None
-    ) -> PaymentRefProto | Mapping[str, Any]:
+    ) -> IPaymentRef | Mapping[str, Any]:
         """Capture a previously authorized payment."""
 
     @abstractmethod
@@ -94,7 +93,7 @@ class OnlinePaymentsMixin(IOnlinePayments, BaseModel):
         *,
         reason: str | None = None,
         idempotency_key: str | None = None,
-    ) -> PaymentRefProto | Mapping[str, Any]:
+    ) -> IPaymentRef | Mapping[str, Any]:
         """Cancel or void a payment intent."""
 
 

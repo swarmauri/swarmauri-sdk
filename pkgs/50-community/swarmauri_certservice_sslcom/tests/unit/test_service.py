@@ -7,7 +7,7 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.serialization import Encoding
 from swarmauri_core.transports import IHttpClient
-from swarmauri_core.certs import EnrollmentStatus
+from swarmauri_base.certs import EnrollmentStatus
 from swarmauri_certservice_sslcom import SslComCertService
 
 pytestmark = [pytest.mark.unit, pytest.mark.asyncio]

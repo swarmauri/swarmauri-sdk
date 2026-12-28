@@ -18,9 +18,7 @@ from .SyncLiveSessionBase import SyncLiveSessionBase
 
 @ComponentBase.register_model()
 class LiveModelBase(ILiveModel, ModelBase):
-    capabilities: LiveCapabilitiesBase = Field(
-        default_factory=LiveCapabilitiesBase
-    )
+    capabilities: LiveCapabilitiesBase
     resource: str = Field(default=ResourceTypes.LIVE_MODEL.value, frozen=True)
     type: Literal["LiveModelBase"] = "LiveModelBase"
 

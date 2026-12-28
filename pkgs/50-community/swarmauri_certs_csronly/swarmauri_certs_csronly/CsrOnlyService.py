@@ -14,7 +14,7 @@ from swarmauri_core.certs.ICertService import (
     CertExtensionSpec,
     CsrBytes,
 )
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_core.crypto import ICryptoKeyRef
 
 
 class CsrOnlyService(CertServiceBase):
@@ -43,7 +43,7 @@ class CsrOnlyService(CertServiceBase):
 
     async def create_csr(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         subject: SubjectSpec,
         *,
         san: Optional[AltNameSpec] = None,
@@ -53,7 +53,7 @@ class CsrOnlyService(CertServiceBase):
         output_der: bool = False,
         opts: Optional[Dict[str, Any]] = None,
     ) -> CsrBytes:
-        """Build a PKCS#10 CSR from a KeyRef containing a private key PEM."""
+        """Build a PKCS#10 CSR from a key containing a private key PEM."""
         if key.material is None:
             raise ValueError(
                 (

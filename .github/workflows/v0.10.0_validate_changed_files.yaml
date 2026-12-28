@@ -57,6 +57,18 @@ jobs:
       - name: Validate index.toml
         run: python -m pytest -q tools/pytest_sdk_ci/src scripts/tests/test_index_toml.py scripts/tests/test_pypi_environment.py scripts/tests/test_package_ci.py scripts/tests/test_package_evidence.py tools/verification/test_workflow_throughput.py
 
+      - name: Validate SDK contract imports and record construction
+        run: python -m pytest -q scripts/tests/test_sdk_architecture.py
+
+      - name: Verify base runtime without development dependencies
+        run: |
+          python -m venv "$RUNNER_TEMP/sdk-base"
+          "$RUNNER_TEMP/sdk-base/bin/python" -m pip install \
+            ./pkgs/00-typing/swarmauri_typing \
+            ./pkgs/10-interfaces/swarmauri_core \
+            ./pkgs/20-bases/swarmauri_base
+          "$RUNNER_TEMP/sdk-base/bin/python" -I scripts/verify_base_runtime.py
+
       - name: Validate Python version declarations
         run: python scripts/verify_python_support.py
 

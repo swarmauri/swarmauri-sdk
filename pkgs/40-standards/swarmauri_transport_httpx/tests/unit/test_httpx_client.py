@@ -1,6 +1,6 @@
 import httpx
 import pytest
-from swarmauri_core.transports import HttpStatusError
+from swarmauri_base.transports.http_errors import HttpStatusError
 
 from swarmauri_transport_httpx import HttpxClient
 

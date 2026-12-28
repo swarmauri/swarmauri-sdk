@@ -3,14 +3,12 @@
 from .ICertService import ICertService
 
 from .ICertificateEnrollment import (
-    CertificateOrder,
-    EnrollmentStatus,
+    ICertificateOrder,
     ICertificateEnrollment,
 )
 
 __all__ = [
     "ICertService",
-    "CertificateOrder",
-    "EnrollmentStatus",
+    "ICertificateOrder",
     "ICertificateEnrollment",
 ]

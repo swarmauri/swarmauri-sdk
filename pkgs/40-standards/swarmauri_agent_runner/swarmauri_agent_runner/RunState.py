@@ -3,7 +3,7 @@ import time
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field
-from swarmauri_core.run_stores import RunCheckpoint
+from swarmauri_runcheckpoint_default import RunCheckpoint
 from swarmauri_standard.messages.AnswerMessage import AnswerMessage
 from swarmauri_standard.messages.QuestionMessage import QuestionMessage
 

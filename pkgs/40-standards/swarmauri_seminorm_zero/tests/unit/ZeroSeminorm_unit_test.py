@@ -71,6 +71,9 @@ def test_zero_seminorm_with_mock_vector(zero_seminorm):
         def __mul__(self, scalar):
             return MockVector([scalar * a for a in self.data])
 
+        def __len__(self) -> int:
+            return len(self.data)
+
     vector = MockVector([1.0, 2.0, 3.0])
     result = zero_seminorm.compute(vector)
     assert result == 0.0

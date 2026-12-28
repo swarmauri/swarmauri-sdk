@@ -1,12 +1,13 @@
 from __future__ import annotations
 
-from dataclasses import replace
-from swarmauri_core.crypto.types import IntegrityError, PermissionDenied
+from swarmauri_base.crypto.errors import IntegrityError, PermissionDenied
 
 import pytest
 from cryptography.hazmat.primitives.asymmetric.mlkem import MLKEM768PrivateKey
 
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 from swarmauri_crypto_mlkem import MlKemCrypto
 from swarmauri_crypto_composite import CompositeCrypto
 
@@ -23,12 +24,12 @@ def mlkem_keypair() -> tuple[bytes, bytes]:
 
 
 @pytest.fixture()
-def mlkem_public_ref(mlkem_keypair: tuple[bytes, bytes]) -> KeyRef:
+def mlkem_public_ref(mlkem_keypair: tuple[bytes, bytes]) -> ICryptoKeyRef:
     public, _ = mlkem_keypair
-    return KeyRef(
+    return CryptoKeyRef(
         kid="mlkem-key",
         version=1,
-        type=KeyType.MLKEM,
+        key_type=KeyType.MLKEM,
         uses=(KeyUse.WRAP, KeyUse.ENCRYPT, KeyUse.ENCAPS),
         export_policy=ExportPolicy.PUBLIC_ONLY,
         public=public,
@@ -36,12 +37,12 @@ def mlkem_public_ref(mlkem_keypair: tuple[bytes, bytes]) -> KeyRef:
 
 
 @pytest.fixture()
-def mlkem_private_ref(mlkem_keypair: tuple[bytes, bytes]) -> KeyRef:
+def mlkem_private_ref(mlkem_keypair: tuple[bytes, bytes]) -> ICryptoKeyRef:
     _, private = mlkem_keypair
-    return KeyRef(
+    return CryptoKeyRef(
         kid="mlkem-key",
         version=1,
-        type=KeyType.MLKEM,
+        key_type=KeyType.MLKEM,
         uses=(KeyUse.UNWRAP, KeyUse.DECRYPT, KeyUse.DECAPS),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=private,
@@ -77,7 +78,7 @@ async def test_envelopes(mlkem_public_ref, mlkem_private_ref, composite):
     )
     with pytest.raises(IntegrityError):
         await provider.unwrap(
-            mlkem_private_ref, replace(wrapped, wrapped=sealed)
+            mlkem_private_ref, wrapped.revised(wrapped=sealed)
         )
     with pytest.raises(IntegrityError):
         await provider.unseal(mlkem_private_ref, sealed[:-1])

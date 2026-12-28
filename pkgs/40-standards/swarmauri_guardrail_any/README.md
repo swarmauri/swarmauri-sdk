@@ -100,10 +100,10 @@ poetry add /path/to/swarmauri_guardrail_any
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_any/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_core.guardrails import (
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_guardrailrecords_default import (
     GuardrailContext,
     GuardrailResult,
-    IGuardrail,
 )
 from swarmauri_guardrail_any import AnyGuardrail
 
@@ -139,10 +139,10 @@ Use ordered guardrails. Only the first successful branch can claim quota. Empty 
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_any/docs/readme/usage.py).
 
 ```python
-from swarmauri_core.guardrails import (
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_guardrailrecords_default import (
     GuardrailContext,
     GuardrailResult,
-    IGuardrail,
 )
 from swarmauri_guardrail_any import AnyGuardrail
 

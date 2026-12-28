@@ -13,7 +13,8 @@ from cryptography.hazmat.primitives.serialization import Encoding, pkcs7
 from pydantic import Field, HttpUrl, InstanceOf, field_validator
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.certs import CertificateEnrollmentBase
-from swarmauri_core.certs import CertificateOrder, EnrollmentStatus
+from swarmauri_certservice_est.order import CertificateOrder
+from swarmauri_base.certs import EnrollmentStatus
 from swarmauri_core.transports import IHttpClient
 
 from .enrollment import bind_chain, load_request

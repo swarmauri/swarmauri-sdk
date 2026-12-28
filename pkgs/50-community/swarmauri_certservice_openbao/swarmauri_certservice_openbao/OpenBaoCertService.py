@@ -10,7 +10,8 @@ from pydantic import Field, HttpUrl, InstanceOf, field_validator
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.certs import CertServiceBase
 from swarmauri_core.certs.ICertService import SubjectSpec
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_core.transports import IHttpClient
 
 _FIELDS = {
@@ -55,7 +56,7 @@ class OpenBaoCertService(CertServiceBase):
 
     async def create_csr(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         subject: SubjectSpec,
         *,
         san=None,
@@ -69,7 +70,7 @@ class OpenBaoCertService(CertServiceBase):
             key.kid != self.name
             or type(key.version) is not int
             or key.version != self.version_number
-            or key.type != KeyType.EC
+            or key.key_type != KeyType.EC
             or KeyUse.SIGN not in key.uses
             or key.export_policy != ExportPolicy.NONE
             or key.material is not None

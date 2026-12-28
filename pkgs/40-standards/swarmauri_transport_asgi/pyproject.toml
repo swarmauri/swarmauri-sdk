@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11,<3.16"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 license = "Apache-2.0"
-dependencies = [
+dependencies = ["uvicorn>=0.30,<0.52", "swarmauri_transportcapabilities_default>=0.1.0,<0.2",
     "swarmauri-base",
     "swarmauri-core",
 ]
@@ -128,3 +128,6 @@ dev = [
     "swarmauri_tests_pylicense",
     "readme-standards==0.1.6; python_version >= \"3.11\"",
 ]
+
+[tool.uv.sources]
+swarmauri_transportcapabilities_default = { workspace = true }

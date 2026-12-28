@@ -140,7 +140,7 @@ from unittest.mock import Mock
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
-from swarmauri_core.certs import EnrollmentStatus
+from swarmauri_base.certs import EnrollmentStatus
 from swarmauri_core.transports import IHttpClient
 from swarmauri_certservice_est import EstCertService
 

@@ -8,8 +8,11 @@ import hashlib
 import hmac
 
 from swarmauri_base.key_providers.KeyProviderBase import KeyProviderBase
-from swarmauri_core.crypto.types import KeyRef, KeyType, ExportPolicy
-from swarmauri_core.key_providers.types import KeySpec, KeyClass
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto.enums import KeyType, ExportPolicy
+from swarmauri_core.key_providers import IKeySpec
+from swarmauri_base.key_providers.enums import KeyClass
 
 
 class InMemoryKeyProvider(KeyProviderBase):
@@ -28,7 +31,7 @@ class InMemoryKeyProvider(KeyProviderBase):
         **kwargs (Any): Additional arguments forwarded to the base class.
         """
         super().__init__(**kwargs)
-        self._store: Dict[str, Dict[int, KeyRef]] = {}
+        self._store: Dict[str, Dict[int, ICryptoKeyRef]] = {}
 
     def supports(self) -> Mapping[str, Iterable[str]]:
         """Describe supported key classes, algorithms, and features.
@@ -41,19 +44,19 @@ class InMemoryKeyProvider(KeyProviderBase):
             "features": ("create", "import", "rotate"),
         }
 
-    async def create_key(self, spec: KeySpec) -> KeyRef:
+    async def create_key(self, spec: IKeySpec) -> ICryptoKeyRef:
         """Create a new key.
 
         spec (KeySpec): Specification for the key to create.
-        RETURNS (KeyRef): Reference to the created key.
+        RETURNS (CryptoKeyRef): Reference to the created key.
         """
         kid = secrets.token_hex(8)
         version = 1
         material = secrets.token_bytes(32)
-        ref = KeyRef(
+        ref = CryptoKeyRef(
             kid=kid,
             version=version,
-            type=(
+            key_type=(
                 KeyType.SYMMETRIC
                 if spec.klass == KeyClass.symmetric
                 else KeyType.OPAQUE
@@ -76,24 +79,24 @@ class InMemoryKeyProvider(KeyProviderBase):
 
     async def import_key(
         self,
-        spec: KeySpec,
+        spec: IKeySpec,
         material: bytes,
         *,
         public: Optional[bytes] = None,
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         """Import existing key material.
 
         spec (KeySpec): Specification of the key to import.
         material (bytes): Secret key material.
         public (bytes): Optional public component.
-        RETURNS (KeyRef): Reference to the imported key.
+        RETURNS (CryptoKeyRef): Reference to the imported key.
         """
         kid = secrets.token_hex(8)
         version = 1
-        ref = KeyRef(
+        ref = CryptoKeyRef(
             kid=kid,
             version=version,
-            type=(
+            key_type=(
                 KeyType.SYMMETRIC
                 if spec.klass == KeyClass.symmetric
                 else KeyType.OPAQUE
@@ -117,12 +120,12 @@ class InMemoryKeyProvider(KeyProviderBase):
 
     async def rotate_key(
         self, kid: str, *, spec_overrides: Optional[dict] = None
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         """Rotate an existing key to a new version.
 
         kid (str): Identifier of the key to rotate.
         spec_overrides (dict): Optional overrides for the key spec.
-        RETURNS (KeyRef): Reference to the rotated key.
+        RETURNS (CryptoKeyRef): Reference to the rotated key.
         RAISES (KeyError): If the key identifier is unknown.
         """
         bucket = self._store.get(kid)
@@ -132,10 +135,10 @@ class InMemoryKeyProvider(KeyProviderBase):
         base = bucket[latest]
         material = secrets.token_bytes(len(base.material or b"\x00" * 32))
         version = latest + 1
-        ref = KeyRef(
+        ref = CryptoKeyRef(
             kid=kid,
             version=version,
-            type=base.type,
+            key_type=base.key_type,
             uses=base.uses,
             export_policy=base.export_policy,
             material=(
@@ -176,13 +179,13 @@ class InMemoryKeyProvider(KeyProviderBase):
         version: Optional[int] = None,
         *,
         include_secret: bool = False,
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         """Retrieve a key version.
 
         kid (str): Key identifier.
         version (int): Specific version. Defaults to latest.
         include_secret (bool): When False, secret material may be omitted.
-        RETURNS (KeyRef): Requested key reference.
+        RETURNS (CryptoKeyRef): Requested key reference.
         """
         bucket = self._store[kid]
         v = version or max(bucket)

@@ -48,6 +48,11 @@ description = "aggregate user-facing facade packages"
 path = "pkgs/80-facades"
 
 [[layers]]
+id = "90-demos"
+description = "Runnable examples that compose SDK packages, plugins and facades"
+path = "pkgs/90-demos"
+
+[[layers]]
 id = "95-tests"
 description = "development-only test tooling and reusable pytest plugins"
 path = "pkgs/95-tests"
@@ -130,6 +135,448 @@ ecosystem = "pypi"
 family = "metric"
 role = "atomic-concrete"
 maturity = "standard-kernel"
+workspace = true
+
+[[packages]]
+id = "swarmauri-evaluationrecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_evaluationrecords_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "evaluationrecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-decisionrecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_decisionrecords_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "decisionrecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-executionrecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_executionrecords_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "executionrecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-intent-default"
+path = "pkgs/30-standard-kernel/swarmauri_intent_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "intent"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-invocationrecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_invocationrecords_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 1
+order_reason = "build after same-layer component dependencies"
+[packages.metadata.swarmauri]
+family = "invocationrecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-runcheckpoint-default"
+path = "pkgs/30-standard-kernel/swarmauri_runcheckpoint_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "runcheckpoint"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-workflowrecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_workflowrecords_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "workflowrecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-guardrailrecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_guardrailrecords_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "guardrailrecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-compactionplan-default"
+path = "pkgs/30-standard-kernel/swarmauri_compactionplan_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "compactionplan"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-liveconfig-default"
+path = "pkgs/30-standard-kernel/swarmauri_liveconfig_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "liveconfig"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-livecapabilities-default"
+path = "pkgs/30-standard-kernel/swarmauri_livecapabilities_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "livecapabilities"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-modelcapabilities-default"
+path = "pkgs/30-standard-kernel/swarmauri_modelcapabilities_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "modelcapabilities"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-georecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_georecords_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "georecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-imageartifact-default"
+path = "pkgs/30-standard-kernel/swarmauri_imageartifact_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "imageartifact"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-storedimage-default"
+path = "pkgs/30-standard-kernel/swarmauri_storedimage_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "storedimage"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-processrecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_processrecords_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "processrecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-toolstep-default"
+path = "pkgs/30-standard-kernel/swarmauri_toolstep_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "toolstep"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tooldefinition-default"
+path = "pkgs/30-standard-kernel/swarmauri_tooldefinition_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "tooldefinition"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-mrerecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_mrerecords_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "mrerecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-poprecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_poprecords_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "poprecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-cryptorecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_cryptorecords_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "cryptorecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-keyspec-default"
+path = "pkgs/30-standard-kernel/swarmauri_keyspec_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "keyspec"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-signingrecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_signingrecords_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "signingrecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-transportcapabilities-default"
+path = "pkgs/30-standard-kernel/swarmauri_transportcapabilities_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "transportcapabilities"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-billingrecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_billingrecords_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "billingrecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-permission-default"
+path = "pkgs/30-standard-kernel/swarmauri_permission_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "permission"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-delegationrecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_delegationrecords_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 1
+order_reason = "build after same-layer component dependencies"
+[packages.metadata.swarmauri]
+family = "delegationrecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-taskrecord-default"
+path = "pkgs/30-standard-kernel/swarmauri_taskrecord_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 1
+order_reason = "build after same-layer component dependencies"
+[packages.metadata.swarmauri]
+family = "taskrecord"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-credentialrecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_credentialrecords_default"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "credentialrecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-benchmarkrecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_benchmarkrecords_default"
+layer = "30-standard-kernel"
+order = 1
+order_reason = "build after experiment records"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "benchmarkrecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-experimentrecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_experimentrecords_default"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "experimentrecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-measurementrecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_measurementrecords_default"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "measurementrecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-modelrecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_modelrecords_default"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "modelrecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-provenancerecords-default"
+path = "pkgs/30-standard-kernel/swarmauri_provenancerecords_default"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "provenancerecords"
+role = "atomic-concrete"
+maturity = "standard"
 workspace = true
 
 [[packages]]
@@ -1515,7 +1962,7 @@ id = "swarmauri-chain-promptcontext"
 path = "pkgs/40-standards/swarmauri_chain_promptcontext"
 layer = "40-standards"
 order_reason = "single-capability package by default"
-order = 0
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "chain"
@@ -1684,7 +2131,7 @@ id = "swarmauri-evaluatorpool-default"
 path = "pkgs/40-standards/swarmauri_evaluatorpool_default"
 layer = "40-standards"
 order_reason = "single-capability package by default"
-order = 0
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "evaluatorpool"
@@ -5378,7 +5825,7 @@ workspace = true
 id = "swarmauri-invoker-delegated"
 path = "pkgs/40-standards/swarmauri_invoker_delegated"
 layer = "40-standards"
-order = 1
+order = 2
 order_reason = "compose the default invoker with delegated authority"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
@@ -5469,8 +5916,8 @@ workspace = true
 id = "swarmauri-invoker-default"
 path = "pkgs/40-standards/swarmauri_invoker_default"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "built after invocation dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "invoker"
@@ -11271,3 +11718,107 @@ family = "toolkits"
 role = "atomic-concrete"
 maturity = "standard"
 workspace = true
+
+[[packages]]
+id = "swarmauri-authoritystrategy-broker"
+path = "pkgs/40-standards/swarmauri_authoritystrategy_broker"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 1
+order_reason = "build after same-layer component dependencies"
+[packages.metadata.swarmauri]
+family = "authoritystrategy"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-authoritystrategy-workload"
+path = "pkgs/40-standards/swarmauri_authoritystrategy_workload"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "authoritystrategy"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-authoritystrategy-delegated"
+path = "pkgs/40-standards/swarmauri_authoritystrategy_delegated"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "authoritystrategy"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-invocationendpoint-default"
+path = "pkgs/40-standards/swarmauri_invocationendpoint_default"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "invocationendpoint"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-schemaconverter-tool"
+path = "pkgs/40-standards/swarmauri_schemaconverter_tool"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "schemaconverter"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-schemaconverter-chatcompletions"
+path = "pkgs/40-standards/swarmauri_schemaconverter_chatcompletions"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 1
+order_reason = "build after the tool schema converter"
+[packages.metadata.swarmauri]
+family = "schemaconverter"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-inference-chatcompletions"
+path = "pkgs/40-standards/swarmauri_inference_chatcompletions"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "inference"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-demo-delegated-https-agents"
+path = "pkgs/90-demos/swarmauri_demo_delegated_https_agents"
+layer = "90-demos"
+order_reason = "standalone demo composed from lower SDK layers"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "delegation"
+role = "demo"
+maturity = "demo"
+workspace = false

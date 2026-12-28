@@ -16,9 +16,7 @@ from .ModelCapabilitiesBase import ModelCapabilitiesBase
 class ModelBase(GuardrailMixin, IModel, ComponentBase):
     name: str = ""
     provider: ModelProviderBase | None = None
-    capabilities: ModelCapabilitiesBase = Field(
-        default_factory=ModelCapabilitiesBase
-    )
+    capabilities: ModelCapabilitiesBase
     api_key: SecretStr | None = Field(default=None, exclude=True)
     timeout: float = Field(default=600.0, gt=0)
     max_retries: int = Field(default=3, ge=0)
@@ -34,3 +32,6 @@ class ModelBase(GuardrailMixin, IModel, ComponentBase):
     resource: str = Field(default=ResourceTypes.MODEL.value, frozen=True)
     type: Literal["ModelBase"] = "ModelBase"
     model_config = ConfigDict(extra="allow", arbitrary_types_allowed=True)
+
+    def get_capabilities(self) -> ModelCapabilitiesBase:
+        return self.capabilities

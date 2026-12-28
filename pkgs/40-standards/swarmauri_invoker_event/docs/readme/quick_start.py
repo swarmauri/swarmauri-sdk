@@ -2,12 +2,12 @@
 
 import asyncio
 
-from swarmauri_core.invocations import (
+from swarmauri_invocationrecords_default import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 from swarmauri_invoker_event import EventInvoker
 
 

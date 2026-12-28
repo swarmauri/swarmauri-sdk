@@ -1,6 +1,6 @@
-from swarmauri_llm_falai import FalAIVisionModel
+from swarmauri_llm_falai import FalVLM
 
-model = FalAIVisionModel(api_key="FAL_KEY")
+model = FalVLM(api_key="FAL_KEY")
 
 answer = model.predict(
     image_url="https://llava-vl.github.io/static/images/monalisa.jpg",

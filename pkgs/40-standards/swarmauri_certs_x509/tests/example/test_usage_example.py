@@ -3,8 +3,9 @@ import pytest
 
 from swarmauri_certs_x509 import X509CertService
 from swarmauri_keyprovider_local import LocalKeyProvider
-from swarmauri_core.key_providers.types import KeySpec, KeyAlg, KeyClass
-from swarmauri_core.crypto.types import KeyUse, ExportPolicy
+from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_base.crypto.enums import KeyUse, ExportPolicy
 
 
 @pytest.mark.example

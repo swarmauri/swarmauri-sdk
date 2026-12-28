@@ -1,5 +1,6 @@
 """Use ordered voice/text turns on ElevenLabs' dialogue endpoints."""
 
+from swarmauri_modelcapabilities_default import ModelCapabilities
 from collections.abc import AsyncIterator, Iterator, Mapping
 from typing import Any, Literal
 
@@ -31,6 +32,8 @@ DialogueInput = str | tuple[DialogueTurn, ...]
 @ComponentBase.register_type(TTSBase, "ElevenLabsDialogueTTS")
 class ElevenLabsDialogueTTS(HttpTTSMixin, TTSBase):
     """Accept typed turn tuples, or a string using default_voice_id."""
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     api_key: SecretStr = Field(repr=False, min_length=1)
     timeout: float = Field(default=120, gt=0)

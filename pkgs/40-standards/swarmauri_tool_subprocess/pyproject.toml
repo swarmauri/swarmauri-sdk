@@ -20,6 +20,7 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
+    "swarmauri_standard",
     "swarmauri_core<0.12,>=0.11.0",
     "swarmauri_base<0.12,>=0.11.0",
     "swarmauri_process_subprocess>=0.1.0,<0.2",
@@ -34,6 +35,7 @@ keywords = [
 ]
 
 [tool.uv.sources]
+swarmauri_standard = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_process_subprocess = { workspace = true }

@@ -1,5 +1,6 @@
 """Implement ElevenLabs single-speaker speech endpoints."""
 
+from swarmauri_modelcapabilities_default import ModelCapabilities
 from typing import Any, Literal
 
 import httpx
@@ -12,6 +13,8 @@ from swarmauri_base.tts.TTSBase import TTSBase
 @ComponentBase.register_type(TTSBase, "ElevenLabsTTS")
 class ElevenLabsTTS(HttpTTSMixin, TTSBase):
     """Keep unary and streaming routes distinct from Text-to-Dialogue."""
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     api_key: SecretStr = Field(repr=False)
     timeout: float = Field(default=60, gt=0)

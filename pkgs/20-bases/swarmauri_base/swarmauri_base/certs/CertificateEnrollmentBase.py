@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from swarmauri_core.certs import CertificateOrder, ICertificateEnrollment
+from swarmauri_core.certs import ICertificateOrder, ICertificateEnrollment
 from swarmauri_base.ComponentBase import ComponentBase
 
 from .CertServiceBase import CertServiceBase
@@ -15,16 +15,16 @@ class CertificateEnrollmentBase(CertServiceBase, ICertificateEnrollment):
     def supports(self):
         return {"features": ()}
 
-    async def submit_csr(self, csr: bytes) -> CertificateOrder:
+    async def submit_csr(self, csr: bytes) -> ICertificateOrder:
         raise NotImplementedError("CSR submission unsupported")
 
-    async def get_order(self, order_id: str) -> CertificateOrder:
+    async def get_order(self, order_id: str) -> ICertificateOrder:
         raise NotImplementedError("Order lookup unsupported")
 
     async def retrieve_certificate(self, order_id: str) -> tuple[bytes, ...]:
         raise NotImplementedError("Order retrieval unsupported")
 
-    async def renew_certificate(self, csr: bytes) -> CertificateOrder:
+    async def renew_certificate(self, csr: bytes) -> ICertificateOrder:
         raise NotImplementedError("Re-enrollment unsupported")
 
     async def revoke_certificate(self, order_id: str, *, reason: str) -> None:

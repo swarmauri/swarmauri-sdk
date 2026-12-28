@@ -2,12 +2,12 @@ import asyncio
 from types import SimpleNamespace
 
 import pytest
-from swarmauri_core.credential_use import (
+from swarmauri_credentialrecords_default import (
     CredentialRef,
     CredentialRequest,
     CredentialTarget,
-    Outcome,
 )
+from swarmauri_base.credential_use.enums import Outcome
 from swarmauri_vault_gsvault import GSvaultVault
 
 q = CredentialRequest(

@@ -1,5 +1,8 @@
 from swarmauri_billing_authorize_net import AuthorizeNetBillingProvider
-from swarmauri_base.billing import PaymentIntentRequest, RefundRequest
+from swarmauri_billingrecords_default import (
+    PaymentIntentRequest,
+    RefundRequest,
+)
 
 provider = AuthorizeNetBillingProvider(
     api_key="authorize-net-transaction-key",

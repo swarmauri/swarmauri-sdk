@@ -1,5 +1,6 @@
 """Provide OpenRouter vision-language model support."""
 
+from swarmauri_modelcapabilities_default import ModelCapabilities
 import asyncio
 from typing import Any, Literal
 
@@ -27,6 +28,8 @@ from ._internal.common import add_assistant_response, compact, format_messages
 @ComponentBase.register_type(VLMBase, "OpenRouterVLM")
 class OpenRouterVLM(VLMBase):
     """Route image-aware conversations through OpenRouter."""
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     api_key: SecretStr | None = Field(default=None, exclude=True)
     name: str = "openrouter/auto"

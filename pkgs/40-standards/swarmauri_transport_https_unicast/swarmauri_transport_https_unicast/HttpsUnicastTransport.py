@@ -14,16 +14,17 @@ from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.transports import TransportBase
 from swarmauri_certs_x509verify import X509VerifyService
 from swarmauri_cipher_suite_tls13 import Tls13CipherSuite
-from swarmauri_core.crypto.types import JWAAlg
-from swarmauri_core.transports import (
+from swarmauri_base.crypto.enums import JWAAlg
+from swarmauri_base.transports.enums import (
     AddressScheme,
     Cast,
     Feature,
     IOModel,
     Protocol,
     SecurityMode,
-    TransportCapabilities,
 )
+from swarmauri_core.transports import ITransportCapabilities
+from swarmauri_transportcapabilities_default import TransportCapabilities
 from swarmauri_middleware_httpsig import HttpSigMiddleware
 from swarmauri_signing_jws import JwsSignerVerifier
 
@@ -106,7 +107,7 @@ class HttpsUnicastTransport(TransportBase):
         default_factory=HttpsTransportEvidence
     )
 
-    def supports(self) -> TransportCapabilities:
+    def supports(self) -> ITransportCapabilities:
         return TransportCapabilities(
             protocols=frozenset({Protocol.HTTP1, Protocol.TLS}),
             io=IOModel.STREAM,

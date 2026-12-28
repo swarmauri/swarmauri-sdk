@@ -3,7 +3,7 @@ import logging
 import threading
 from collections.abc import Callable, Sequence
 from concurrent import futures
-from typing import Any, TypeVar
+from typing import Any, ClassVar, TypeVar
 
 from pydantic import Field
 from swarmauri_core.evaluator_pools.IEvaluatorPool import IEvaluatorPool
@@ -15,7 +15,7 @@ from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 from swarmauri_base.evaluator_results.EvalResultBase import EvalResultBase
 
 from swarmauri_base.evaluator_results.structured import normalize_result
-from swarmauri_core.evaluator_results import CheckResult, EvaluationResult
+from swarmauri_core.evaluator_results import ICheckResult, IEvaluationResult
 
 
 logger = logging.getLogger(__name__)
@@ -28,6 +28,8 @@ class EvaluatorPoolBase(IEvaluatorPool, ComponentBase):
     Thread-safe evaluator-pool base class with registry, dispatch and
     aggregation.
     """
+
+    result_factory: ClassVar[type[EvalResultBase]]
 
     resource: str | None = ResourceTypes.EVALUATOR_POOL.value
 
@@ -146,7 +148,7 @@ class EvaluatorPoolBase(IEvaluatorPool, ComponentBase):
         for name, future in self._submit(dict(evaluators), subject).items():
             try:
                 result = future.result()
-                if not isinstance(result, (CheckResult, EvaluationResult)):
+                if not isinstance(result, (ICheckResult, IEvaluationResult)):
                     raise TypeError("Expected a structured result")
             except Exception as exc:
                 raise RuntimeError(f"Evaluator {name} failed") from exc
@@ -213,7 +215,7 @@ class EvaluatorPoolBase(IEvaluatorPool, ComponentBase):
         metadata: dict[str, Any],
     ) -> IEvalResult:
         agg_score = self.aggregate(scores.values()) if scores else 0.0
-        return EvalResultBase(
+        return self.result_factory(
             program=program,
             score=agg_score,
             metadata={

@@ -20,8 +20,8 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from swarmauri_base.ComponentBase import ResourceTypes
 from swarmauri_base.DynamicBase import DynamicBase
 from swarmauri_base.transports import TransportBase
-from swarmauri_core.crypto.types import JWAAlg
-from swarmauri_core.transports import (
+from swarmauri_base.crypto.enums import JWAAlg
+from swarmauri_base.transports.enums import (
     AddressScheme,
     Feature,
     Protocol,

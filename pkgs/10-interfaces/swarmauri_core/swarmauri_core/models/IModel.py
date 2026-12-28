@@ -1,6 +1,6 @@
 """Common interface for model resources."""
 
-from abc import ABC
+from abc import ABC, abstractmethod
 
 from swarmauri_core.model_providers.IModelProvider import IModelProvider
 
@@ -13,3 +13,7 @@ class IModel(ABC):
     name: str
     provider: IModelProvider | None
     capabilities: IModelCapabilities
+
+    @abstractmethod
+    def get_capabilities(self) -> IModelCapabilities:
+        pass

@@ -7,7 +7,7 @@ from functools import wraps
 from typing import Any, Callable, Optional, Union
 
 import httpx
-from swarmauri_core.transports.http_errors import HttpStatusError
+from swarmauri_base.transports.http_errors import HttpStatusError
 
 RetryCodes = Union[Collection[int], Callable[[Any], Collection[int]]]
 RetryValue = Union[int, float, Callable[[Any], int | float]]

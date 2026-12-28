@@ -1,13 +1,15 @@
-"""Shared executions contracts and immutable records."""
+"""Shared executions contracts."""
 
-from .models import ExecutionCapabilities, ExecutionSnapshot, DriverStep
+from .IExecutionCapabilities import IExecutionCapabilities
+from .IExecutionSnapshot import IExecutionSnapshot
+from .IDriverStep import IDriverStep
 from .IExecutionDriver import IExecutionDriver
 from .IExecutionController import IExecutionController
 
 __all__ = [
     "IExecutionDriver",
     "IExecutionController",
-    "ExecutionCapabilities",
-    "ExecutionSnapshot",
-    "DriverStep",
+    "IExecutionCapabilities",
+    "IExecutionSnapshot",
+    "IDriverStep",
 ]

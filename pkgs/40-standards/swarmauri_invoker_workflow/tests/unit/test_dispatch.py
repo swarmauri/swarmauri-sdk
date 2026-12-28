@@ -1,14 +1,14 @@
 """Exercise workflow dispatch through the public invocation contract."""
 
 import pytest
-from swarmauri_core.invocations import (
+from swarmauri_invocationrecords_default import (
     EdgeAuthorizationBinding,
-    IInvoker,
     InvocationContext,
     InvocationRequest,
     InvocationResult,
 )
-from swarmauri_core.permissions import Permission
+from swarmauri_core.invocations import IInvoker
+from swarmauri_permission_default import Permission
 from swarmauri_invoker_workflow import WorkflowInvoker, WorkflowStep
 
 

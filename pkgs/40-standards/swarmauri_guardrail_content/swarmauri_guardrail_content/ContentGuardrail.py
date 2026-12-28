@@ -4,7 +4,8 @@ from typing import Literal
 from pydantic import BaseModel, Field, StrictStr, field_validator
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails import GuardrailBase
-from swarmauri_core.guardrails import GuardrailContext, GuardrailResult
+from swarmauri_core.guardrails import IGuardrailContext, IGuardrailResult
+from swarmauri_guardrailrecords_default import GuardrailResult
 
 
 @ComponentBase.register_type(GuardrailBase, "ContentGuardrail")
@@ -34,7 +35,7 @@ class ContentGuardrail(GuardrailBase):
             return any(term in folded for term in self.blocked_terms)
         return value is not None and not isinstance(value, (bool, int, float))
 
-    def evaluate(self, context: GuardrailContext) -> GuardrailResult:
+    def evaluate(self, context: IGuardrailContext) -> IGuardrailResult:
         if self._blocked(context.input) or self._blocked(context.output):
             return GuardrailResult(False, "Blocked or unsupported content")
         return GuardrailResult(True)

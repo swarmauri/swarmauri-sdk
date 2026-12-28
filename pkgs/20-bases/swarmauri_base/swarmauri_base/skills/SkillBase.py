@@ -172,3 +172,6 @@ class SkillBase(ISkill, ComponentBase):
             }
         )
         return data
+
+    def get_instructions(self) -> str:
+        return self.instructions

@@ -2,22 +2,6 @@
 
 from __future__ import annotations
 
-from .key_providers import (
-    ExportPolicy,
-    IKeyProvider,
-    KeyAlg,
-    KeyClass,
-    KeyRef,
-    KeySpec,
-    KeyUse,
-)
+from .key_providers import IKeyProvider, ICryptoKeyRef, IKeySpec
 
-__all__ = [
-    "ExportPolicy",
-    "IKeyProvider",
-    "KeyAlg",
-    "KeyClass",
-    "KeyRef",
-    "KeySpec",
-    "KeyUse",
-]
+__all__ = ["IKeyProvider", "ICryptoKeyRef", "IKeySpec"]

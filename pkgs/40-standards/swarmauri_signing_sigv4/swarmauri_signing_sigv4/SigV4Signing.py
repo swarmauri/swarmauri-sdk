@@ -10,9 +10,10 @@ from pydantic import Field
 
 from swarmauri_base.signing.SigningBase import SigningBase
 from swarmauri_base.ComponentBase import ResourceTypes
-from swarmauri_core.crypto.types import Alg, KeyRef
+from swarmauri_core.crypto.types import Alg
+from swarmauri_core.crypto import ICryptoKeyRef
 from swarmauri_core.signing.ISigning import Canon, Envelope
-from swarmauri_core.signing.types import Signature
+from swarmauri_core.signing import ISignature
 
 
 class SigV4Signing(SigningBase):
@@ -33,8 +34,8 @@ class SigV4Signing(SigningBase):
 
     # ---------- helpers ----------
     @staticmethod
-    def _get_key_fields(key: KeyRef) -> Tuple[str, str, Optional[str]]:
-        """Extract key fields from a flexible :class:`KeyRef`."""
+    def _get_key_fields(key: ICryptoKeyRef) -> Tuple[str, str, Optional[str]]:
+        """Extract key fields from a flexible :class:`CryptoKeyRef`."""
 
         def get_first(data: Any, *names: str) -> Optional[str]:
             for name in names:
@@ -188,13 +189,13 @@ class SigV4Signing(SigningBase):
 
     async def sign_envelope(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         env: Envelope,
         *,
         alg: Optional[Alg] = None,
         canon: Optional[Canon] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         """Compute SigV4 Authorization over an HTTP request envelope."""
 
         akid, secret_key, _ = self._get_key_fields(key)
@@ -219,7 +220,7 @@ class SigV4Signing(SigningBase):
 
         _, signed_headers = self._canonical_headers(env.get("headers") or {})
 
-        signature: Signature = {
+        signature: ISignature = {
             "alg": "AWS4-HMAC-SHA256",
             "kid": akid,
             "amz_date": amz_date,
@@ -235,7 +236,7 @@ class SigV4Signing(SigningBase):
     async def verify_envelope(
         self,
         env: Envelope,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         canon: Optional[Canon] = None,
         require: Optional[Mapping[str, object]] = None,
@@ -283,12 +284,12 @@ class SigV4Signing(SigningBase):
     # ---------- payload-only (bytes) ----------
     async def sign_bytes(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         """HMAC over raw bytes using a SigV4-derived signing key."""
 
         akid, secret_key, _ = self._get_key_fields(key)
@@ -306,7 +307,7 @@ class SigV4Signing(SigningBase):
         signature_hex = hmac.new(
             signing_key, payload, hashlib.sha256
         ).hexdigest()
-        signature: Signature = {
+        signature: ISignature = {
             "alg": "AWS4-HMAC-SHA256",
             "kid": akid,
             "scope": f"{date}/{region}/{service}/aws4_request",
@@ -317,7 +318,7 @@ class SigV4Signing(SigningBase):
     async def verify_bytes(
         self,
         payload: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,

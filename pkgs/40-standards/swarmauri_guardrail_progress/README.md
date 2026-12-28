@@ -100,7 +100,7 @@ poetry add /path/to/swarmauri_guardrail_progress
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_progress/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_core.guardrails import GuardrailContext
+from swarmauri_guardrailrecords_default import GuardrailContext
 from swarmauri_guardrail_progress import ProgressGuardrail
 
 policy = ProgressGuardrail(max_stalled_steps=3)
@@ -128,7 +128,7 @@ The host supplies steps_without_progress as a nonnegative integer and resets it 
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_progress/docs/readme/usage.py).
 
 ```python
-from swarmauri_core.guardrails import GuardrailContext
+from swarmauri_guardrailrecords_default import GuardrailContext
 from swarmauri_guardrail_progress import ProgressGuardrail
 
 policy = ProgressGuardrail(max_stalled_steps=3)

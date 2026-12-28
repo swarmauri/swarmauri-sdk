@@ -1,10 +1,10 @@
-from dataclasses import replace
 from unittest.mock import Mock
 import pytest
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization as ser
 from cryptography.hazmat.primitives.asymmetric import ec
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_core.transports import IHttpClient
 from swarmauri_certservice_openbao import OpenBaoCertService
 
@@ -88,7 +88,7 @@ async def test_pinned_csr(error):
 async def test_reject_before_transport(change):
     service, ref, _ = setup()
     with pytest.raises(ValueError):
-        await service.create_csr(replace(ref, **change), {})
+        await service.create_csr(ref.model_copy(update=change), {})
     service.client.arequest.assert_not_called()
 
 

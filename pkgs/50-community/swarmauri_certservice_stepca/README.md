@@ -69,7 +69,7 @@ Choose `swarmauri_certservice_stepca` when your integration needs asynchronous S
 - A reachable step-ca instance exposing `/1.0/sign`.
 - A provisioner configured for X.509 certificate signing.
 - A one-time token for each signing request, or a token provider that can create or retrieve one.
-- PEM private key material available through `KeyRef.material`.
+- PEM private key material available through `CryptoKeyRef.material`.
 - Trust configuration for the step-ca TLS endpoint when it uses a private root.
 
 ### Installation
@@ -110,7 +110,7 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certservice_stepca import StepCaCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
@@ -119,7 +119,14 @@ async def main() -> None:
         provisioner="devices",
         verify_tls="/etc/ssl/step-ca-root.pem",
     )
-    key_ref = KeyRef(material=Path("device.key.pem").read_bytes())
+    key_ref = CryptoKeyRef(
+        kid="example",
+        version=1,
+        key_type="opaque",
+        uses=("sign",),
+        export_policy="public_only",
+        material=Path("device.key.pem").read_bytes(),
+    )
 
     csr = await service.create_csr(
         key_ref,
@@ -161,7 +168,7 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certservice_stepca import StepCaCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
@@ -170,7 +177,14 @@ async def main() -> None:
         provisioner="devices",
         verify_tls="/etc/ssl/step-ca-root.pem",
     )
-    key_ref = KeyRef(material=Path("device.key.pem").read_bytes())
+    key_ref = CryptoKeyRef(
+        kid="example",
+        version=1,
+        key_type="opaque",
+        uses=("sign",),
+        export_policy="public_only",
+        material=Path("device.key.pem").read_bytes(),
+    )
 
     csr = await service.create_csr(
         key_ref,
@@ -204,7 +218,7 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certservice_stepca import StepCaCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def token_provider(claims: dict) -> str:
@@ -219,7 +233,7 @@ async def main() -> None:
         token_provider=token_provider,
         timeout_s=10.0,
     )
-    key_ref = KeyRef(material=Path("workload.key.pem").read_bytes())
+    key_ref = CryptoKeyRef(kid="example", version=1, key_type="opaque", uses=("sign",), export_policy="public_only", material=Path("workload.key.pem").read_bytes())
     csr = await service.create_csr(key_ref, {"CN": "worker-17"})
     cert = await service.sign_cert(
         csr,
@@ -399,7 +413,7 @@ Certificate service packages:
 
 Foundational packages:
 
-- [swarmauri_core](https://pypi.org/project/swarmauri_core/) defines certificate interfaces and `KeyRef`.
+- [swarmauri_core](https://pypi.org/project/swarmauri_core/) defines certificate interfaces and `ICryptoKeyRef`.
 - [swarmauri_base](https://pypi.org/project/swarmauri_base/) provides `CertServiceBase`.
 - [swarmauri_standard](https://pypi.org/project/swarmauri_standard/) provides standard Swarmauri runtime components.
 - [swarmauri](https://pypi.org/project/swarmauri/) provides namespace imports and plugin discovery.

@@ -1,3 +1,5 @@
+from pydantic import Field
+from swarmauri_modelcapabilities_default import ModelCapabilities
 from typing import List, Literal, Optional
 
 from pydantic import SecretStr
@@ -19,6 +21,8 @@ class OpenAIVLM(VLMBase):
         name: Default model name to use.
         timeout: Request timeout in seconds.
     """
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     api_key: SecretStr
     allowed_models: List[str] = [

@@ -6,8 +6,8 @@ from tempfile import TemporaryDirectory
 from swarmauri_agent_execution import WorkBinding
 from swarmauri_agent_supervisor import AgentWorkerDriver, SupervisorAgent
 from swarmauri_base.agents.AgentBase import AgentBase
-from swarmauri_core.decisions import Decision
-from swarmauri_core.permissions import Permission
+from swarmauri_decisionrecords_default import Decision
+from swarmauri_permission_default import Permission
 from swarmauri_decisionprovider_rule import RuleDecisionProvider
 from swarmauri_execution_default import DefaultExecutionController
 from swarmauri_runstore_sqlite import SqliteRunStore

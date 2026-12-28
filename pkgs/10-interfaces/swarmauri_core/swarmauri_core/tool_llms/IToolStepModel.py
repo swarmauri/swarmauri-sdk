@@ -4,7 +4,8 @@ from typing import Any
 
 from swarmauri_core.tools.ITool import ITool
 
-from .ToolStep import ToolStep, ToolStepResult
+from .IToolStep import IToolStep
+from .IToolStepResult import IToolStepResult
 
 
 class IToolStepModel(ABC):
@@ -19,11 +20,11 @@ class IToolStepModel(ABC):
     @abstractmethod
     def propose_step(
         self, history: Sequence[dict[str, Any]], tools: Mapping[str, ITool]
-    ) -> ToolStep:
+    ) -> IToolStep:
         pass
 
     @abstractmethod
     def format_tool_results(
-        self, results: Sequence[ToolStepResult]
+        self, results: Sequence[IToolStepResult]
     ) -> list[dict[str, Any]]:
         pass

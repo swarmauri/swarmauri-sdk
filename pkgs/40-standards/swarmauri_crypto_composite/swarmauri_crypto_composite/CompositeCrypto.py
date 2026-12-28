@@ -3,14 +3,10 @@ from __future__ import annotations
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 from swarmauri_core.crypto.ICrypto import ICrypto
-from swarmauri_core.crypto.types import (
-    AEADCiphertext,
-    Alg,
-    KeyRef,
-    MultiRecipientEnvelope,
-    WrappedKey,
-    UnsupportedAlgorithm,
-)
+from swarmauri_core.crypto import IAEADCiphertext, ICryptoKeyRef, IWrappedKey
+from swarmauri_core.crypto.types import Alg
+from swarmauri_base.crypto.errors import UnsupportedAlgorithm
+from swarmauri_core.mre_crypto import IMultiRecipientEnvelope
 from swarmauri_base.ComponentBase import ComponentBase
 
 
@@ -69,21 +65,21 @@ class CompositeCrypto(ICrypto, ComponentBase):
     # -------- AEAD --------
     async def encrypt(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         pt: bytes,
         *,
         alg: Optional[Alg] = None,
         aad: Optional[bytes] = None,
         nonce: Optional[bytes] = None,
-    ) -> AEADCiphertext:
+    ) -> IAEADCiphertext:
         return await self._pick("encrypt", alg).encrypt(
             key, pt, alg=alg, aad=aad, nonce=nonce
         )
 
     async def decrypt(
         self,
-        key: KeyRef,
-        ct: AEADCiphertext,
+        key: ICryptoKeyRef,
+        ct: IAEADCiphertext,
         *,
         aad: Optional[bytes] = None,
     ) -> bytes:
@@ -92,17 +88,17 @@ class CompositeCrypto(ICrypto, ComponentBase):
     # -------- wrap / unwrap --------
     async def wrap(
         self,
-        kek: KeyRef,
+        kek: ICryptoKeyRef,
         *,
         dek: Optional[bytes] = None,
         wrap_alg: Optional[Alg] = None,
         nonce: Optional[bytes] = None,
-    ) -> WrappedKey:
+    ) -> IWrappedKey:
         return await self._pick("wrap", wrap_alg).wrap(
             kek, dek=dek, wrap_alg=wrap_alg, nonce=nonce
         )
 
-    async def unwrap(self, kek: KeyRef, wrapped: WrappedKey) -> bytes:
+    async def unwrap(self, kek: ICryptoKeyRef, wrapped: IWrappedKey) -> bytes:
         return await self._pick("unwrap", wrapped.wrap_alg).unwrap(
             kek, wrapped
         )
@@ -110,14 +106,14 @@ class CompositeCrypto(ICrypto, ComponentBase):
     # -------- for-many --------
     async def encrypt_for_many(
         self,
-        recipients: Iterable[KeyRef],
+        recipients: Iterable[ICryptoKeyRef],
         pt: bytes,
         *,
         enc_alg: Optional[Alg] = None,
         recipient_wrap_alg: Optional[Alg] = None,
         aad: Optional[bytes] = None,
         nonce: Optional[bytes] = None,
-    ) -> MultiRecipientEnvelope:
+    ) -> IMultiRecipientEnvelope:
         # Route primarily by enc_alg; if None, pick a provider that supports
         # "encrypt" and has for_many.
         return await self._pick("encrypt", enc_alg).encrypt_for_many(
@@ -131,13 +127,13 @@ class CompositeCrypto(ICrypto, ComponentBase):
 
     # -------- seal / unseal (explicit) --------
     async def seal(
-        self, recipient: KeyRef, pt: bytes, *, alg: Optional[Alg] = None
+        self, recipient: ICryptoKeyRef, pt: bytes, *, alg: Optional[Alg] = None
     ) -> bytes:
         return await self._pick("seal", alg).seal(recipient, pt, alg=alg)
 
     async def unseal(
         self,
-        recipient_priv: KeyRef,
+        recipient_priv: ICryptoKeyRef,
         sealed: bytes,
         *,
         alg: Optional[Alg] = None,
@@ -151,7 +147,7 @@ class CompositeCrypto(ICrypto, ComponentBase):
     # -------- encaps / decaps --------
     async def encaps(
         self,
-        recipient: KeyRef,
+        recipient: ICryptoKeyRef,
         *,
         alg: Optional[Alg] = None,
     ) -> Tuple[bytes, bytes]:
@@ -159,7 +155,7 @@ class CompositeCrypto(ICrypto, ComponentBase):
 
     async def decaps(
         self,
-        recipient_priv: KeyRef,
+        recipient_priv: ICryptoKeyRef,
         encapsulated_key: bytes,
         *,
         alg: Optional[Alg] = None,

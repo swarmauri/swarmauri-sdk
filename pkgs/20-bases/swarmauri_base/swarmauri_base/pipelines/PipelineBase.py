@@ -2,7 +2,8 @@ from collections.abc import Callable
 from typing import Any
 
 from pydantic import ConfigDict, Field
-from swarmauri_core.pipelines.IPipeline import IPipeline, PipelineStatus
+from swarmauri_core.pipelines.IPipeline import IPipeline
+from swarmauri_base.pipelines.enums import PipelineStatus
 
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 from swarmauri_base.guardrails import GuardrailMixin

@@ -1,52 +1,34 @@
 """Optional lifecycle for issuers accepting externally signed requests."""
 
 from abc import ABC, abstractmethod
-from dataclasses import dataclass
-from enum import Enum
+from typing import Protocol
 
 
-class EnrollmentStatus(str, Enum):
-    PENDING = "pending"
-    ISSUED = "issued"
-    DENIED = "denied"
-    FAILED = "failed"
+class ICertificateOrder(Protocol):
+    """Read-only order returned by an enrollment provider."""
 
+    @property
+    def order_id(self) -> str: ...
 
-@dataclass(frozen=True, slots=True)
-class CertificateOrder:
-    """Opaque order reference and leaf-first DER certificates, if issued."""
+    @property
+    def status(self) -> str: ...
 
-    order_id: str
-    status: EnrollmentStatus
-    chain: tuple[bytes, ...] = ()
-    retry_after: int | None = None
+    @property
+    def chain(self) -> tuple[bytes, ...]: ...
 
-    def __post_init__(self) -> None:
-        if not self.order_id or not isinstance(self.status, EnrollmentStatus):
-            raise ValueError("Invalid order identity or state")
-        if (self.status is EnrollmentStatus.ISSUED) != bool(self.chain):
-            raise ValueError("Only issued orders carry a chain")
-        if not isinstance(self.chain, tuple) or any(
-            not isinstance(c, bytes) or not c for c in self.chain
-        ):
-            raise ValueError("Expected a tuple of nonempty certificate bytes")
-        if self.retry_after is not None and (
-            self.status is not EnrollmentStatus.PENDING
-            or type(self.retry_after) is not int
-            or self.retry_after < 0
-        ):
-            raise ValueError("Invalid retry interval in seconds")
+    @property
+    def retry_after(self) -> int | None: ...
 
 
 class ICertificateEnrollment(ABC):
     """Only invoke operations advertised by supports()['features']."""
 
     @abstractmethod
-    async def submit_csr(self, csr: bytes) -> CertificateOrder:
+    async def submit_csr(self, csr: bytes) -> ICertificateOrder:
         pass
 
     @abstractmethod
-    async def get_order(self, order_id: str) -> CertificateOrder:
+    async def get_order(self, order_id: str) -> ICertificateOrder:
         pass
 
     @abstractmethod
@@ -54,7 +36,7 @@ class ICertificateEnrollment(ABC):
         pass
 
     @abstractmethod
-    async def renew_certificate(self, csr: bytes) -> CertificateOrder:
+    async def renew_certificate(self, csr: bytes) -> ICertificateOrder:
         pass
 
     @abstractmethod

@@ -6,8 +6,11 @@ import secrets
 from typing import Dict, Iterable, Literal, Mapping, Optional, Tuple
 
 from swarmauri_base.key_providers.KeyProviderBase import KeyProviderBase
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType
-from swarmauri_core.key_providers.types import KeyClass, KeySpec
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.key_providers.enums import KeyClass
+from swarmauri_core.key_providers import IKeySpec
 
 
 class InMemoryKeyProvider(KeyProviderBase):
@@ -17,7 +20,7 @@ class InMemoryKeyProvider(KeyProviderBase):
 
     def __init__(self, **kwargs) -> None:
         super().__init__(**kwargs)
-        self._store: Dict[str, Dict[int, KeyRef]] = {}
+        self._store: Dict[str, Dict[int, ICryptoKeyRef]] = {}
 
     def supports(self) -> Mapping[str, Iterable[str]]:
         return {
@@ -26,14 +29,14 @@ class InMemoryKeyProvider(KeyProviderBase):
             "features": ("create", "import", "rotate"),
         }
 
-    async def create_key(self, spec: KeySpec) -> KeyRef:
+    async def create_key(self, spec: IKeySpec) -> ICryptoKeyRef:
         kid = secrets.token_hex(8)
         version = 1
         material = secrets.token_bytes(32)
-        ref = KeyRef(
+        ref = CryptoKeyRef(
             kid=kid,
             version=version,
-            type=(
+            key_type=(
                 KeyType.SYMMETRIC
                 if spec.klass == KeyClass.symmetric
                 else KeyType.OPAQUE
@@ -50,17 +53,17 @@ class InMemoryKeyProvider(KeyProviderBase):
 
     async def import_key(
         self,
-        spec: KeySpec,
+        spec: IKeySpec,
         material: bytes,
         *,
         public: Optional[bytes] = None,
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         kid = secrets.token_hex(8)
         version = 1
-        ref = KeyRef(
+        ref = CryptoKeyRef(
             kid=kid,
             version=version,
-            type=(
+            key_type=(
                 KeyType.SYMMETRIC
                 if spec.klass == KeyClass.symmetric
                 else KeyType.OPAQUE
@@ -78,7 +81,7 @@ class InMemoryKeyProvider(KeyProviderBase):
 
     async def rotate_key(
         self, kid: str, *, spec_overrides: Optional[dict] = None
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         bucket = self._store.get(kid)
         if not bucket:
             raise KeyError(f"Unknown kid: {kid}")
@@ -86,10 +89,10 @@ class InMemoryKeyProvider(KeyProviderBase):
         base = bucket[latest]
         material = secrets.token_bytes(len(base.material or b"\x00" * 32))
         version = latest + 1
-        ref = KeyRef(
+        ref = CryptoKeyRef(
             kid=kid,
             version=version,
-            type=base.type,
+            key_type=base.key_type,
             uses=base.uses,
             export_policy=base.export_policy,
             material=(
@@ -122,7 +125,7 @@ class InMemoryKeyProvider(KeyProviderBase):
         version: Optional[int] = None,
         *,
         include_secret: bool = False,
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         bucket = self._store[kid]
         v = version or max(bucket)
         return bucket[v]

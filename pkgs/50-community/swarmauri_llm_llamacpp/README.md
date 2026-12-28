@@ -217,19 +217,16 @@ The inspected `swarmauri_llm_llamacpp` source does not establish a package-wide 
 
 ### What It Owns
 
-`swarmauri_llm_llamacpp` is located in `community` and owns provider-specific Swarmauri import package for local llama.cpp OpenAI-compatible chat, streaming, async, and batch LLM workflows. Source-declared APIs include `LlamaCppModel`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_llm_llamacpp/pyproject.toml) records its direct dependency boundary.
+`LlamaCppModel` connects to a running server or accepts an `IBufferedInference` client. `LlamaCppInferenceServer` starts a local llama.cpp executable, waits for readiness and stops it on context exit. The caller supplies the executable and GGUF weights.
 
 ### Public API and Import Surfaces
 
-Import namespace: `swarmauri_llm_llamacpp`.
-
-Source-declared exports or types: `LlamaCppModel`.
-
-Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_llm_llamacpp/swarmauri_llm_llamacpp/__init__.py) for exact signatures; this inventory does not designate every internal module as stable.
+Import `LlamaCppInferenceServer` and `LlamaCppModel` from `swarmauri_llm_llamacpp`. See the [HTTPS demo](../../../pkgs/90-demos/swarmauri_demo_delegated_https_agents/README.md) for verified TLS, model lifecycle and tool calls.
 
 ### Entry Points
 
 <!-- readme-standards:begin entry-points -->
+- `swarmauri.inference_servers` → `LlamaCppInferenceServer` → `swarmauri_llm_llamacpp.LlamaCppInferenceServer:LlamaCppInferenceServer`
 - `swarmauri.llms` → `LlamaCppModel` → `swarmauri_llm_llamacpp.LlamaCppModel:LlamaCppModel`
 <!-- readme-standards:end entry-points -->
 

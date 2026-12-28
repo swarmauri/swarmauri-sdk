@@ -3,7 +3,8 @@ from typing import Literal
 from pydantic import Field, StrictStr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails import GuardrailBase
-from swarmauri_core.guardrails import GuardrailContext, GuardrailResult
+from swarmauri_core.guardrails import IGuardrailContext, IGuardrailResult
+from swarmauri_guardrailrecords_default import GuardrailResult
 
 
 @ComponentBase.register_type(GuardrailBase, "ToolPermissionGuardrail")
@@ -19,7 +20,7 @@ class ToolPermissionGuardrail(GuardrailBase):
         default_factory=frozenset, frozen=True
     )
 
-    def evaluate(self, context: GuardrailContext) -> GuardrailResult:
+    def evaluate(self, context: IGuardrailContext) -> IGuardrailResult:
         name = context.metadata.get("tool_name")
         if (
             context.operation != "tool.execute"

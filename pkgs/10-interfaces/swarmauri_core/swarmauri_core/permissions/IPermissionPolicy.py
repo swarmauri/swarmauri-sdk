@@ -2,7 +2,8 @@
 
 from abc import ABC, abstractmethod
 
-from .models import AuthorizationDecision, Permission
+from .IAuthorizationDecision import IAuthorizationDecision
+from .IPermission import IPermission
 
 
 class IPermissionPolicy(ABC):
@@ -10,12 +11,12 @@ class IPermissionPolicy(ABC):
 
     @abstractmethod
     def authorize(
-        self, available: tuple[Permission, ...], requested: Permission
-    ) -> AuthorizationDecision: ...
+        self, available: tuple[IPermission, ...], requested: IPermission
+    ) -> IAuthorizationDecision: ...
 
     @abstractmethod
     def attenuate(
         self,
-        available: tuple[Permission, ...],
-        requested: tuple[Permission, ...],
-    ) -> tuple[Permission, ...]: ...
+        available: tuple[IPermission, ...],
+        requested: tuple[IPermission, ...],
+    ) -> tuple[IPermission, ...]: ...

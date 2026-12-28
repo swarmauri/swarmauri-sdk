@@ -1,10 +1,14 @@
 """Evaluate a bounded series of caller-supplied evidence snapshots."""
 
-from dataclasses import asdict
+from swarmauri_evaluationrecords_default import (
+    EvaluationContext,
+    Expectation,
+    Evidence,
+)
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field
-from swarmauri_base.evaluators.dimensions import Assessment
+from swarmauri_base.evaluators.dimensions import Assessment, Criterion
 from swarmauri_evaluator_convergence import ConvergenceEvaluator
 from swarmauri_knowledgearchive_capability import CapabilityKnowledgeArchive
 from swarmauri_measurement_normalizeddeficiency import (
@@ -14,7 +18,9 @@ from swarmauri_measurement_normalizeddeficiency import (
 
 class QualityRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    snapshots: list[Assessment] = Field(
+    snapshots: list[
+        Assessment[EvaluationContext, Criterion[Expectation, Evidence]]
+    ] = Field(
         min_length=1,
         max_length=32,
         description="Aligned assessments in order, target last",
@@ -98,9 +104,9 @@ def evaluate_quality(root: Path, request: QualityRequest):
 
     return dict(
         source="Caller-supplied observations and evidence levels",
-        target=asdict(target.report),
+        target=target.report.to_payload(),
         convergence=convergence,
-        actions=[asdict(f) for f in target.actions()],
+        actions=[f.to_payload() for f in target.actions()],
         population=[
             dict(
                 subject=p.identity,
@@ -116,7 +122,10 @@ def evaluate_quality(root: Path, request: QualityRequest):
         worst=worst,
         comparisons=comparisons,
         references=[
-            dict(subject=i, evidence={k: asdict(v) for k, v in rows.items()})
+            dict(
+                subject=i,
+                evidence={k: v.to_payload() for k, v in rows.items()},
+            )
             for i, rows in plan["references"]
         ],
         unresolved=sorted(plan["unresolved"]),

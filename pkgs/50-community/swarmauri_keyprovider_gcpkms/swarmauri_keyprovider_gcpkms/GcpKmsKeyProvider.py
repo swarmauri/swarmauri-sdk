@@ -22,8 +22,10 @@ import secrets
 from pydantic import PrivateAttr
 
 from swarmauri_base.key_providers.KeyProviderBase import KeyProviderBase
-from swarmauri_core.key_providers.types import ExportPolicy, KeySpec, KeyUse
-from swarmauri_core.crypto.types import JWAAlg, KeyRef
+from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
+from swarmauri_core.key_providers import IKeySpec
+from swarmauri_base.crypto.enums import JWAAlg
+from swarmauri_core.crypto import ICryptoKeyRef
 
 
 API_ROOT = "https://cloudkms.googleapis.com/v1"
@@ -107,7 +109,7 @@ def _jwk_from_pem_public_key(pem_bytes: bytes) -> Dict[str, Any]:
 
 
 @dataclass(frozen=True)
-class _GcpKeyRef(KeyRef):
+class _GcpKeyRef(ICryptoKeyRef):
     """Read-only reference to a KMS key version."""
 
 
@@ -158,7 +160,7 @@ class GcpKmsKeyProvider(KeyProviderBase):
             ),
         }
 
-    async def create_key(self, spec: KeySpec) -> KeyRef:
+    async def create_key(self, spec: IKeySpec) -> ICryptoKeyRef:
         purpose = "ENCRYPT_DECRYPT"
         token = self._token()
         url = (
@@ -184,8 +186,12 @@ class GcpKmsKeyProvider(KeyProviderBase):
         )
 
     async def import_key(
-        self, spec: KeySpec, material: bytes, *, public: Optional[bytes] = None
-    ) -> KeyRef:
+        self,
+        spec: IKeySpec,
+        material: bytes,
+        *,
+        public: Optional[bytes] = None,
+    ) -> ICryptoKeyRef:
         raise NotImplementedError(
             (
                 "Use Cloud KMS ImportJobs to import external keys (not "
@@ -195,7 +201,7 @@ class GcpKmsKeyProvider(KeyProviderBase):
 
     async def rotate_key(
         self, kid: str, *, spec_overrides: Optional[dict] = None
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         raise NotImplementedError(
             (
                 "Configure rotation via Cloud KMS CryptoKey rotation config "
@@ -224,7 +230,7 @@ class GcpKmsKeyProvider(KeyProviderBase):
         version: Optional[int] = None,
         *,
         include_secret: bool = False,
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         vname, algo = self._effective_version_and_algo(kid, version)
         public_pem = self._maybe_fetch_public_pem(vname, algo)
         public_bytes = None

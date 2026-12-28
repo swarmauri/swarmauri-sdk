@@ -3,10 +3,8 @@
 import json
 import sqlite3
 from contextlib import closing
-from dataclasses import asdict, replace
-from pathlib import Path
 
-from swarmauri_core.permissions import Permission
+from pathlib import Path
 
 
 class SqliteRecords:
@@ -36,7 +34,7 @@ class SqliteRecords:
             try:
                 db.execute(
                     f"INSERT INTO {self.table} VALUES (?, ?, ?)",
-                    (identifier, 0, json.dumps(asdict(record))),
+                    (identifier, 0, json.dumps(record.to_payload())),
                 )
             except sqlite3.IntegrityError as exc:
                 raise self.conflict("Record already exists") from exc
@@ -49,24 +47,18 @@ class SqliteRecords:
             ).fetchone()
         if row is None:
             raise KeyError(identifier)
-        data = json.loads(row[0])
-        data["permissions"] = tuple(
-            Permission(**p) for p in data["permissions"]
-        )
-        if "execution_ids" in data:
-            data["execution_ids"] = tuple(data["execution_ids"])
-        return self.record_type(**data)
+        return self.record_type(**json.loads(row[0]))
 
     def save(self, record):
         identifier = getattr(record, self.table[:-1] + "_id")
-        updated = replace(record, revision=record.revision + 1)
+        updated = record.revised(revision=record.revision + 1)
         with closing(sqlite3.connect(self.path)) as db, db:
             cursor = db.execute(
                 f"UPDATE {self.table} SET revision = ?, payload = ? "
                 "WHERE id = ? AND revision = ?",
                 (
                     updated.revision,
-                    json.dumps(asdict(updated)),
+                    json.dumps(updated.to_payload()),
                     identifier,
                     record.revision,
                 ),

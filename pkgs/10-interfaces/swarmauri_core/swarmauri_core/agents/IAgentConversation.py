@@ -1,5 +1,11 @@
-from abc import ABC
+from abc import ABC, abstractmethod
+
+from swarmauri_core.conversations.IConversation import IConversation
 
 
 class IAgentConversation(ABC):
-    pass
+    conversation: IConversation
+
+    @abstractmethod
+    def get_conversation(self) -> IConversation:
+        pass

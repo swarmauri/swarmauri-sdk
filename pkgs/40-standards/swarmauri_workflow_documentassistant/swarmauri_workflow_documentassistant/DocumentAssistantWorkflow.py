@@ -8,13 +8,13 @@ from uuid import uuid4
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.workflows import WorkflowDefinitionBase
-from swarmauri_core.invocations import (
+from swarmauri_invocationrecords_default import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_core.permissions import Permission
-from swarmauri_core.workflows import (
+from swarmauri_permission_default import Permission
+from swarmauri_workflowrecords_default import (
     GraphDefinition,
     NodeDefinition,
     EdgeDefinition,
@@ -86,7 +86,7 @@ class DocumentAssistantWorkflow(WorkflowDefinitionBase):
         )
 
         async def read(request, context):
-            return workflow.documents[request.permission.resource]
+            return workflow.documents[request.permission.target]
 
         runtime.endpoint("documents", "service:documents", read)
         return workflow
@@ -170,7 +170,7 @@ class DocumentAssistantWorkflow(WorkflowDefinitionBase):
         driver = self.bind_runner(
             task.task_id,
             root.grant_id,
-            self.permission.resource,
+            self.permission.target,
             "agent:assistant",
             "assistant-to-documents",
         )
@@ -178,9 +178,9 @@ class DocumentAssistantWorkflow(WorkflowDefinitionBase):
             task.task_id,
             driver,
             {
-                "prompt": self.permission.resource,
+                "prompt": self.permission.target,
                 "grant_id": root.grant_id,
-                "resource": self.permission.resource,
+                "resource": self.permission.target,
             },
         )
 

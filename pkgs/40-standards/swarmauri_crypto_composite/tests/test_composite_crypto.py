@@ -2,13 +2,8 @@ import pytest
 
 from swarmauri_crypto_composite import CompositeCrypto
 from swarmauri_core.crypto.ICrypto import ICrypto
-from swarmauri_core.crypto.types import (
-    AEADCiphertext,
-    KeyRef,
-    KeyType,
-    KeyUse,
-    ExportPolicy,
-)
+from swarmauri_cryptorecords_default import AEADCiphertext, CryptoKeyRef
+from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 
 
 class DummyCrypto(ICrypto):
@@ -78,10 +73,10 @@ async def test_encrypt_routing():
     p1 = DummyCrypto("one", "alg1")
     p2 = DummyCrypto("two", "alg2")
     comp = CompositeCrypto([p1, p2])
-    key = KeyRef(
+    key = CryptoKeyRef(
         kid="k",
         version=1,
-        type=KeyType.SYMMETRIC,
+        key_type=KeyType.SYMMETRIC,
         uses=(KeyUse.ENCRYPT, KeyUse.DECRYPT),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=b"\x00" * 32,

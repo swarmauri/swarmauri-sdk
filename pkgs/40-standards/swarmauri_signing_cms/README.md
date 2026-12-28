@@ -111,8 +111,9 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 import asyncio
-from swarmauri_core.crypto.types import KeyUse, ExportPolicy
-from swarmauri_core.key_providers.types import KeyAlg, KeyClass, KeySpec
+from swarmauri_base.crypto.enums import KeyUse, ExportPolicy
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_keyspec_default import KeySpec
 from swarmauri_certs_x509 import X509CertService
 from swarmauri_keyprovider_local import LocalKeyProvider
 
@@ -199,8 +200,9 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 import asyncio
-from swarmauri_core.crypto.types import KeyUse, ExportPolicy
-from swarmauri_core.key_providers.types import KeyAlg, KeyClass, KeySpec
+from swarmauri_base.crypto.enums import KeyUse, ExportPolicy
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_keyspec_default import KeySpec
 from swarmauri_certs_x509 import X509CertService
 from swarmauri_keyprovider_local import LocalKeyProvider
 

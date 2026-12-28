@@ -1,25 +1,34 @@
+from swarmauri_base.ComponentBase import ComponentBase
+from types import ModuleType
+from typing import ClassVar
 from collections import Counter
 from swarmauri_core.evaluators import ICompositeEvaluator
-from swarmauri_core.evaluator_results import EvaluationResult
+from swarmauri_core.evaluator_results import IEvaluationResult
 from .StructuredEvaluatorBase import StructuredEvaluatorBase
 
 
 def leaves(rows):
     for child in rows:
-        if isinstance(child, EvaluationResult):
+        if isinstance(child, IEvaluationResult):
             yield from leaves(child.children)
         else:
             yield child
 
 
-class CompositeEvaluatorBase(StructuredEvaluatorBase, ICompositeEvaluator):
+@ComponentBase.register_model()
+class CompositeEvaluatorBase(ICompositeEvaluator, StructuredEvaluatorBase):
     """Preserve leaf outcomes and apply mandatory criteria before scores."""
 
-    @staticmethod
-    def aggregate(context, children):
+    # Concrete evaluators supply constructors, keeping layer 20 independent
+    # of any particular distribution of evaluation records.
+    records: ClassVar[ModuleType]
+
+    @classmethod
+    def aggregate(cls, context, children):
         children = tuple(children)
         rows = list(leaves(children))
         counts = Counter(row.outcome for row in rows)
+        applicable = [r for r in rows if r.outcome != "not_applicable"]
 
         def reliable(row):
             evidence = row.observation.evidence
@@ -28,9 +37,6 @@ class CompositeEvaluatorBase(StructuredEvaluatorBase, ICompositeEvaluator):
                 and evidence.revision == context.subject.revision
             )
 
-        applicable = [
-            r for r in rows if r.outcome != "not_applicable" or not reliable(r)
-        ]
         known = sum(
             r.outcome in {"pass", "fail"} and reliable(r) for r in applicable
         )
@@ -43,7 +49,7 @@ class CompositeEvaluatorBase(StructuredEvaluatorBase, ICompositeEvaluator):
             verdict = "indeterminate"
         else:
             verdict = "ready"
-        return EvaluationResult(
+        return cls.records.EvaluationResult(
             context,
             verdict,
             children,

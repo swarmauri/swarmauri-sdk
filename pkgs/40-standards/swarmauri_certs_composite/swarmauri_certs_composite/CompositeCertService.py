@@ -5,7 +5,7 @@ from typing import Any, Dict, Iterable, Mapping, Optional, Sequence
 from swarmauri_base.certs.CertServiceBase import CertServiceBase
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_core.certs.ICertService import ICertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_core.crypto import ICryptoKeyRef
 
 
 @ComponentBase.register_type(CertServiceBase, "CompositeCertService")
@@ -67,17 +67,21 @@ class CompositeCertService(CertServiceBase):
 
     # ------------------ delegated methods ------------------
 
-    async def create_csr(self, key: KeyRef, subject, **kw) -> bytes:
+    async def create_csr(self, key: ICryptoKeyRef, subject, **kw) -> bytes:
         return await self._pick("csr", kw.get("opts")).create_csr(
             key, subject, **kw
         )
 
-    async def create_self_signed(self, key: KeyRef, subject, **kw) -> bytes:
+    async def create_self_signed(
+        self, key: ICryptoKeyRef, subject, **kw
+    ) -> bytes:
         return await self._pick(
             "self_signed", kw.get("opts")
         ).create_self_signed(key, subject, **kw)
 
-    async def sign_cert(self, csr: bytes, ca_key: KeyRef, **kw) -> bytes:
+    async def sign_cert(
+        self, csr: bytes, ca_key: ICryptoKeyRef, **kw
+    ) -> bytes:
         return await self._pick("sign_from_csr", kw.get("opts")).sign_cert(
             csr, ca_key, **kw
         )

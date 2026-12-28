@@ -7,7 +7,7 @@ from pathlib import Path
 import os
 from typing import Literal, ClassVar
 from swarmauri_crypto_openssl import OpenSslCrypto
-from swarmauri_core.crypto.types import UnsupportedAlgorithm
+from swarmauri_base.crypto.errors import UnsupportedAlgorithm
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.crypto.CryptoBase import CryptoBase
 

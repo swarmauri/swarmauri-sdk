@@ -1,5 +1,11 @@
-from abc import ABC
+from abc import ABC, abstractmethod
+
+from swarmauri_core.toolkits.IToolkit import IToolkit
 
 
 class IAgentToolkit(ABC):
-    pass
+    toolkit: IToolkit
+
+    @abstractmethod
+    def get_toolkit(self) -> IToolkit:
+        pass

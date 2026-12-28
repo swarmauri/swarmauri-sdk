@@ -2,13 +2,12 @@ import base64
 import secrets
 import pytest
 
-from swarmauri_core.crypto.types import JWAAlg, KeyRef, KeyType
-from swarmauri_core.key_providers.types import (
-    ExportPolicy,
-    KeyUse,
-    KeyAlg,
-    KeySpec,
-)
+from swarmauri_base.crypto.enums import JWAAlg, KeyType
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
+from swarmauri_base.key_providers.enums import KeyAlg
+from swarmauri_core.key_providers import IKeySpec
 from swarmauri_tokens_rotatingjwt import RotatingJWTTokenService
 
 
@@ -18,11 +17,11 @@ class DummyKeyProvider:
         self.version = 1
         self.store = {1: secrets.token_bytes(32)}
 
-    async def create_key(self, spec: KeySpec) -> KeyRef:
-        return KeyRef(
+    async def create_key(self, spec: IKeySpec) -> ICryptoKeyRef:
+        return CryptoKeyRef(
             kid=self.kid,
             version=self.version,
-            type=KeyType.SYMMETRIC,
+            key_type=KeyType.SYMMETRIC,
             uses=(KeyUse.SIGN, KeyUse.VERIFY),
             export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
             material=self.store[self.version],
@@ -35,13 +34,13 @@ class DummyKeyProvider:
         version: int | None = None,
         *,
         include_secret: bool = False,
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         v = version or self.version
         secret = self.store[v]
-        return KeyRef(
+        return CryptoKeyRef(
             kid=self.kid,
             version=v,
-            type=KeyType.SYMMETRIC,
+            key_type=KeyType.SYMMETRIC,
             uses=(KeyUse.SIGN, KeyUse.VERIFY),
             export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
             material=secret if include_secret else None,
@@ -50,7 +49,7 @@ class DummyKeyProvider:
 
     async def rotate_key(
         self, kid: str, *, spec_overrides: dict | None = None
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         self.version += 1
         self.store[self.version] = secrets.token_bytes(32)
         return await self.get_key(kid, self.version, include_secret=True)

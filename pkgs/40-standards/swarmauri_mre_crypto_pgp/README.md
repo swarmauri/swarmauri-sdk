@@ -61,14 +61,14 @@ Choose `swarmauri_mre_crypto_pgp` when your integration needs openPGP sealed-per
 
 All providers fingerprint OpenPGP keys to derive recipient identifiers. Public
 keys can be supplied as live `PGPKey` objects or ASCII-armored blobs using the
-following recipient `KeyRef` forms:
+following recipient `CryptoKeyRef` forms:
 
 - `{"kind": "pgpy_pub", "pub": pgpy.PGPKey}`
 - `{"kind": "pgpy_pub_armored", "pub": "-----BEGIN PGP PUBLIC KEY-----"}`
 - `{"kind": "pgpy_key", "key": pgpy.PGPKey}` (sealed CEK helper that lifts
   the public subkey from a combined key object)
 
-Use these identity `KeyRef` forms when opening envelopes:
+Use these identity `CryptoKeyRef` forms when opening envelopes:
 
 - `{"kind": "pgpy_priv", "priv": pgpy.PGPKey}`
 - `{"kind": "pgpy_priv_armored", "priv": "-----BEGIN PGP PRIVATE KEY-----"}`

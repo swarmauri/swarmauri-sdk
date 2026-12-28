@@ -7,7 +7,9 @@ from typing import Iterable, Mapping
 
 from swarmauri_tokens_sshcert import SshCertTokenService
 from swarmauri_core.key_providers import IKeyProvider
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 def _generate_keypair() -> tuple[str, str]:
@@ -44,12 +46,12 @@ class DummyKeyProvider(IKeyProvider):
         version: int | None = None,
         *,
         include_secret: bool = False,
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         material = self.priv if include_secret else None
-        return KeyRef(
+        return CryptoKeyRef(
             kid=self.kid,
             version=self.version,
-            type=KeyType.ED25519,
+            key_type=KeyType.ED25519,
             uses=(KeyUse.SIGN, KeyUse.VERIFY),
             export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
             material=material,
@@ -62,17 +64,17 @@ class DummyKeyProvider(IKeyProvider):
     def supports(self) -> Mapping[str, Iterable[str]]:
         return {}
 
-    async def create_key(self, spec) -> KeyRef:  # type: ignore[override]
+    async def create_key(self, spec) -> ICryptoKeyRef:  # type: ignore[override]
         raise NotImplementedError
 
     async def import_key(
         self, spec, material: bytes, *, public: bytes | None = None
-    ) -> KeyRef:  # type: ignore[override]
+    ) -> ICryptoKeyRef:  # type: ignore[override]
         raise NotImplementedError
 
     async def rotate_key(
         self, kid: str, *, spec_overrides: dict | None = None
-    ) -> KeyRef:  # type: ignore[override]
+    ) -> ICryptoKeyRef:  # type: ignore[override]
         raise NotImplementedError
 
     async def destroy_key(self, kid: str, version: int | None = None) -> bool:  # type: ignore[override]

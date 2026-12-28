@@ -6,8 +6,9 @@ from swarmauri_base.transports.http_server_mixin import HttpServerMixin
 from swarmauri_base.transports.multiplex_mixin import ChannelHandle
 from swarmauri_base.transports.runnable_mixin import RunnableMixin
 from swarmauri_base.transports.TransportBase import TransportBase
-from swarmauri_core.transports.capabilities import TransportCapabilities
-from swarmauri_core.transports.enums import Feature
+from swarmauri_core.transports import ITransportCapabilities
+from swarmauri_transportcapabilities_default import TransportCapabilities
+from swarmauri_base.transports.enums import Feature
 from swarmauri_transport_h2mux import H2MuxTransport
 
 Bytes = bytes
@@ -22,7 +23,7 @@ class H2Transport(TransportBase, RunnableMixin, HttpServerMixin):
         super().__init__(name="H2Transport")
         self._mux = H2MuxTransport(allow_h2c=allow_h2c)
 
-    def supports(self) -> TransportCapabilities:
+    def supports(self) -> ITransportCapabilities:
         caps = self._mux.supports()
         return TransportCapabilities(
             protocols=caps.protocols,

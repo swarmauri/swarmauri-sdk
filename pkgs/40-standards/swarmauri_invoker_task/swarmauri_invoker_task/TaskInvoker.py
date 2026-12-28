@@ -3,6 +3,10 @@
 from typing import Literal
 
 from pydantic import Field
+from swarmauri_invocationrecords_default import (
+    InvocationResult,
+    EdgeAuthorizationBinding,
+)
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.invocations import BoundInvokerBase, InvokerBase
 from swarmauri_core.executions import IExecutionController
@@ -12,6 +16,8 @@ from swarmauri_core.executions import IExecutionController
 class TaskInvoker(BoundInvokerBase):
     """Return control to the caller before the first driver step."""
 
+    result_type = InvocationResult
+    edge: EdgeAuthorizationBinding = Field(frozen=True)
     type: Literal["TaskInvoker"] = "TaskInvoker"
     controller: IExecutionController = Field(exclude=True, repr=False)
     driver: str = Field(min_length=1)

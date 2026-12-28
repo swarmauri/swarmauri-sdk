@@ -4,8 +4,8 @@ import pytest
 from swarmauri_agent_package_maintenance import PackageMaintenanceAgent
 from swarmauri_base.skills.SkillBase import SkillBase
 from swarmauri_base.skills.SkillCatalog import SkillCatalog
-from swarmauri_core.processes import (
-    IProcessBackend,
+from swarmauri_core.processes import IProcessBackend
+from swarmauri_processrecords_default import (
     ProcessEvent,
     ProcessHandle,
     ProcessOutput,

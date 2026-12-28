@@ -7,8 +7,9 @@ from typing import Optional, Set
 
 from swarmauri_base.transports.runnable_mixin import RunnableMixin
 from swarmauri_base.transports.TransportBase import TransportBase
-from swarmauri_core.transports.capabilities import TransportCapabilities
-from swarmauri_core.transports.enums import (
+from swarmauri_core.transports import ITransportCapabilities
+from swarmauri_transportcapabilities_default import TransportCapabilities
+from swarmauri_base.transports.enums import (
     AddressScheme,
     Cast,
     Feature,
@@ -26,7 +27,7 @@ class SSEOutboundTransport(TransportBase, RunnableMixin):
         self._server: asyncio.AbstractServer | None = None
         self._clients: Set[asyncio.StreamWriter] = set()
 
-    def supports(self) -> TransportCapabilities:
+    def supports(self) -> ITransportCapabilities:
         return TransportCapabilities(
             protocols=frozenset({Protocol.HTTP1, Protocol.H2}),
             io=IOModel.STREAM,

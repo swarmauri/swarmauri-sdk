@@ -105,12 +105,12 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 import asyncio
 
-from swarmauri_core.invocations import (
+from swarmauri_invocationrecords_default import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 from swarmauri_invoker_session import SessionInvoker
 
 
@@ -178,8 +178,9 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 ```python
 """Run the session invocation example locally."""
 
+from pydantic import Field
+from swarmauri_livecapabilities_default import LiveCapabilities
 import asyncio
-from dataclasses import replace
 
 from swarmauri_agent_realtime import RealtimeAgent
 from swarmauri_base.live_models.events.TextDeltaEvent import TextDeltaEvent
@@ -187,12 +188,12 @@ from swarmauri_base.live_models.events.TurnCompleteEvent import (
     TurnCompleteEvent,
 )
 from swarmauri_base.live_models.LiveModelBase import LiveModelBase
-from swarmauri_core.invocations import (
+from swarmauri_invocationrecords_default import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 from swarmauri_invoker_session import SessionInvoker
 
 
@@ -215,6 +216,8 @@ class LocalStream:
 
 
 class LocalModel(LiveModelBase):
+    capabilities: LiveCapabilities = Field(default_factory=LiveCapabilities)
+
     async def aconnect(self, config):
         return LocalStream()
 
@@ -244,8 +247,7 @@ async def main():
     try:
         result = await invoker.invoke(request, context)
         print(result.value.turn.output_text)
-        followup = replace(
-            request,
+        followup = request.revised(
             invocation_id="call-2",
             arguments={"resource": "brief", "input": "more"},
         )
@@ -364,7 +366,7 @@ Read the [implementation](swarmauri_invoker_session/SessionInvoker.py) for dispa
 
 ### Related Packages
 
-See `swarmauri_core.invocations` for envelopes and `swarmauri_base.invocations` for component bases.
+See `swarmauri_invocationrecords_default` for envelopes and `swarmauri_base.invocations` for component bases.
 
 ### Project Links
 

@@ -94,7 +94,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 import ssl
-from swarmauri_core.transports import Feature, SecurityMode
+from swarmauri_base.transports.enums import Feature, SecurityMode
 from swarmauri_transport_tls_unicast import TlsUnicastTransport
 
 context = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)

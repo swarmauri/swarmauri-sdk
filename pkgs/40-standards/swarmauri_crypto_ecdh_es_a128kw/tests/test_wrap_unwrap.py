@@ -2,7 +2,8 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives import serialization
 import pytest
 
-from swarmauri_core.crypto.types import KeyRef, KeyType, KeyUse, ExportPolicy
+from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 from swarmauri_crypto_ecdh_es_a128kw import ECDHESA128KWCrypto
 
 
@@ -21,18 +22,18 @@ async def test_wrap_then_unwrap_roundtrip():
         serialization.PublicFormat.SubjectPublicKeyInfo,
     )
 
-    wrap_key = KeyRef(
+    wrap_key = CryptoKeyRef(
         kid="k1",
         version=1,
-        type=KeyType.EC,
+        key_type=KeyType.EC,
         uses=(KeyUse.WRAP,),
         export_policy=ExportPolicy.PUBLIC_ONLY,
         public=pub_pem,
     )
-    unwrap_key = KeyRef(
+    unwrap_key = CryptoKeyRef(
         kid="k1",
         version=1,
-        type=KeyType.EC,
+        key_type=KeyType.EC,
         uses=(KeyUse.UNWRAP,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=priv_pem,

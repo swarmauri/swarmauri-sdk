@@ -74,3 +74,24 @@ def test_index_toml_covers_package_directories():
         f"Missing from index.toml: {missing}\n"
         f"Listed in index.toml without a package directory: {stale}"
     )
+
+
+def test_demo_layer_and_standalone_project():
+    index = tomllib.loads((ROOT / "index.toml").read_text(encoding="utf-8"))
+    catalog = resolve(index, ROOT)
+    layers = {layer["id"]: layer["order"] for layer in catalog["layers"]}
+    assert layers["60-plugins"] < layers["80-facades"] < layers["90-demos"]
+    assert layers["90-demos"] < layers["95-tests"]
+
+    (demo,) = (
+        entry for entry in index["packages"]
+        if entry["id"] == "swarmauri-demo-delegated-https-agents"
+    )
+    assert demo["layer"] == "90-demos"
+    directory = ROOT / demo["path"]
+    assert (directory / "uv.lock").is_file()
+    manifest = tomllib.loads((directory / "pyproject.toml").read_text(encoding="utf-8"))
+    paths = {entry["path"] for entry in index["packages"]}
+    for source in manifest["tool"]["uv"]["sources"].values():
+        target = (directory / source["path"]).resolve()
+        assert target.relative_to(ROOT).as_posix() in paths

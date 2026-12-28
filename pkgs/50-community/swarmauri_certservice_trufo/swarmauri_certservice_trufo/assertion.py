@@ -6,7 +6,8 @@ from json import dumps
 from cryptography.hazmat.primitives.asymmetric.utils import (
     decode_dss_signature,
 )
-from swarmauri_core.crypto.types import KeyRef, KeyType, KeyUse, ExportPolicy
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_core.signing import ISigning
 
 
@@ -14,10 +15,10 @@ def _encode(data: bytes) -> bytes:
     return urlsafe_b64encode(data).rstrip(b"=")
 
 
-def instance_assertion(signer: ISigning, key: KeyRef):
+def instance_assertion(signer: ISigning, key: ICryptoKeyRef):
     """Return a Trufo assertion callback for a protected ES256 instance key."""
     if (
-        key.type != KeyType.EC
+        key.key_type != KeyType.EC
         or KeyUse.SIGN not in key.uses
         or key.material is not None
         or key.export_policy != ExportPolicy.NONE

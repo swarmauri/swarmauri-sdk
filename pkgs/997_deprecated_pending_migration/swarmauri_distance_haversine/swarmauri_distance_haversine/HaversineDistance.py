@@ -42,7 +42,7 @@ class HaversineDistance(DistanceBase):
             float: The Haversine distance between vector_a and vector_b in
             kilometers.
         """
-        from swarmauri_core.geo_stores import GeoPoint
+        from swarmauri_georecords_default import GeoPoint
 
         return (
             HaversineMetric(radius_m=6371000).distance(

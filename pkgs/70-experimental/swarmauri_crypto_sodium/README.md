@@ -135,11 +135,12 @@ assert package.__name__ == "swarmauri_crypto_sodium"
 
 ```python
 from swarmauri_crypto_sodium import SodiumCrypto
-from swarmauri_core.crypto.types import KeyRef, KeyType, KeyUse, ExportPolicy
+from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 
 crypto = SodiumCrypto()
 
-sym = KeyRef(
+sym = CryptoKeyRef(
     kid="sym1",
     version=1,
     type=KeyType.SYMMETRIC,

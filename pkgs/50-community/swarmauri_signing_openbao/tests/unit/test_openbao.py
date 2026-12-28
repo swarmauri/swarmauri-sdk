@@ -1,10 +1,10 @@
 import asyncio
-from dataclasses import replace
 from importlib.metadata import distribution
 from unittest.mock import Mock
 
 import pytest
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
 from swarmauri_core.transports import IHttpClient
 from swarmauri_signing_openbao import OpenBaoSigner, __version__
 
@@ -65,7 +65,7 @@ def test_sign_and_verify():
     assert not asyncio.run(signer.verify_bytes(b"raw", signatures))
     request.reset_mock()
     assert not asyncio.run(
-        signer.verify_bytes(b"raw", [replace(signatures[0], version=2)])
+        signer.verify_bytes(b"raw", [signatures[0].revised(version=2)])
     )
     request.assert_not_awaited()
 
@@ -98,12 +98,18 @@ def test_malformed(value):
 
 
 @pytest.mark.parametrize(
-    "kwargs", [dict(kid="other"), dict(version=2), dict(uses=())]
+    "kwargs",
+    [
+        dict(kid="other"),
+        dict(version=2),
+        dict(uses=()),
+        dict(key_type=KeyType.RSA),
+    ],
 )
 def test_key_policy(kwargs):
     signer = make()
     with pytest.raises(ValueError):
         asyncio.run(
-            signer.sign_bytes(replace(KEY, **kwargs), b"raw", alg="ES256")
+            signer.sign_bytes(KEY.revised(**kwargs), b"raw", alg="ES256")
         )
     signer.client.arequest.assert_not_awaited()

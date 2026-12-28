@@ -9,7 +9,8 @@ from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, PrivateAttr
 from swarmauri_core.pop import IPoPSigner as IPopSigning
-from swarmauri_core.pop import PoPKind, VerifyPolicy
+from swarmauri_base.pop.enums import PoPKind
+from swarmauri_core.pop import IPoPVerifyPolicy
 
 from swarmauri_base import register_model
 
@@ -96,4 +97,4 @@ class PopSignerMixin(IPopSigning, BaseModel):
 class RequestContext:
     method: str
     htu: str
-    policy: VerifyPolicy
+    policy: IPoPVerifyPolicy

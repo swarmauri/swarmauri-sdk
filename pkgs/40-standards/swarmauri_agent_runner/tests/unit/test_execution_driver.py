@@ -1,7 +1,7 @@
 import pytest
 from swarmauri_agent_runner import AgentRunner, AgentRunnerExecutionDriver
 from swarmauri_runstore_sqlite import SqliteRunStore
-from swarmauri_core.executions import ExecutionSnapshot
+from swarmauri_executionrecords_default import ExecutionSnapshot
 
 pytestmark = [pytest.mark.unit, pytest.mark.asyncio]
 

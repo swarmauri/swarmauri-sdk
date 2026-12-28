@@ -3,7 +3,8 @@ from __future__ import annotations
 import subprocess
 
 from swarmauri_base.processes.collect_process import collect_process
-from swarmauri_core.processes import IProcessBackend, ProcessRequest
+from swarmauri_core.processes import IProcessBackend
+from swarmauri_processrecords_default import ProcessRequest
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path

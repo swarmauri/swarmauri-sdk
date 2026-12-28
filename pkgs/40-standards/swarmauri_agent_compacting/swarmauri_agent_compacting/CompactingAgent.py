@@ -11,7 +11,7 @@ from swarmauri_base.ComponentBase import (
 )
 from swarmauri_base.llms.LLMBase import LLMBase
 from swarmauri_core.agents.IAgentCompaction import CountInputTokens
-from swarmauri_core.conversations.ICompactingConversation import CompactionPlan
+from swarmauri_core.conversations import ICompactionPlan
 from swarmauri_core.messages.IMessage import IMessage
 from swarmauri_standard.conversations.Conversation import Conversation
 from swarmauri_standard.messages.AgentMessage import AgentMessage
@@ -36,7 +36,7 @@ class CompactingAgent(AgentCompactionMixin, AgentBase):
     max_input_tokens: int | None = Field(default=None, gt=0)
 
     @staticmethod
-    def _summary_request(plan: CompactionPlan) -> Conversation:
+    def _summary_request(plan: ICompactionPlan) -> Conversation:
         transcript = {
             "previous_summary": plan.previous_summary,
             "older_messages": [
@@ -80,14 +80,14 @@ class CompactingAgent(AgentCompactionMixin, AgentBase):
             return message.content
         return ""
 
-    def _summarize_compaction(self, plan: CompactionPlan) -> str:
+    def _summarize_compaction(self, plan: ICompactionPlan) -> str:
         model = self.summary_llm or self.llm
         reply = model.predict(
             conversation=self._summary_request(plan), **self.summary_llm_kwargs
         )
         return self._summary_text(reply)
 
-    async def _asummarize_compaction(self, plan: CompactionPlan) -> str:
+    async def _asummarize_compaction(self, plan: ICompactionPlan) -> str:
         model = self.summary_llm or self.llm
         reply = await model.apredict(
             conversation=self._summary_request(plan), **self.summary_llm_kwargs

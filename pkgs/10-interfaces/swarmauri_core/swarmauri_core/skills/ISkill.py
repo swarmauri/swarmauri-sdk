@@ -1,4 +1,4 @@
-from abc import ABC
+from abc import ABC, abstractmethod
 
 
 class ISkill(ABC):
@@ -14,3 +14,7 @@ class ISkill(ABC):
     references: list[str]
     scripts: list[str]
     assets: list[str]
+
+    @abstractmethod
+    def get_instructions(self) -> str:
+        pass

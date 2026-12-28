@@ -1,16 +1,15 @@
 """Exercise event dispatch through the public invocation contract."""
 
 import asyncio
-from dataclasses import replace
 
 import pytest
-from swarmauri_core.invocations import (
+from swarmauri_invocationrecords_default import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
     InvocationResult,
 )
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 from swarmauri_invoker_event import EventInvoker
 
 permission = Permission("read", "brief", "studio")
@@ -28,7 +27,7 @@ async def test_publish_scoped_event():
     queue = asyncio.Queue()
     invoker = EventInvoker(edge=edge, topic="ready", publish=queue.put)
     result = await invoker.invoke(
-        replace(request, parent_execution_id="spoof"), context
+        request.revised(parent_execution_id="spoof"), context
     )
     event = queue.get_nowait()
     assert result == InvocationResult("id", None)

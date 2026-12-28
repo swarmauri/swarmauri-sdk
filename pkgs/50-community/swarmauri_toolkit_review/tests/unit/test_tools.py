@@ -50,6 +50,9 @@ def test_review_cycle(tmp_path):
         (tmp_path / name).touch()
     before = invoke(tmp_path, "review_package", req)
     assert before["verdict"] == "blocked"
+    assert json.loads(json.dumps(before)) == before
+    assert "resource" not in before["context"]
+    assert "logger" not in before["children"][0]["criterion"]
     rank = invoke(tmp_path, "prioritize_findings", {"reports": [before]})
     assert rank["actions"][0]["criterion"] == "file:README.md"
     (tmp_path / "README.md").touch()

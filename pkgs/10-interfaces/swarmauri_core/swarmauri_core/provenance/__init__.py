@@ -2,24 +2,24 @@ from .IProvenanceHistory import IProvenanceHistory
 from .IEmbeddedProvenance import IEmbeddedProvenance
 from .IProvenance import IProvenance
 from .types import (
-    Artifact,
-    ProvenanceManifest,
-    ProvenanceCapabilities,
-    SignedArtifact,
-    Status,
-    VerificationResult,
-    VerificationPolicy,
+    IArtifact,
+    IProvenanceManifest,
+    IProvenanceCapabilities,
+    ISignedArtifact,
+    IStatus,
+    IVerificationResult,
+    IVerificationPolicy,
 )
 
 __all__ = [
     "IProvenanceHistory",
     "IEmbeddedProvenance",
     "IProvenance",
-    "Artifact",
-    "ProvenanceManifest",
-    "ProvenanceCapabilities",
-    "SignedArtifact",
-    "Status",
-    "VerificationResult",
-    "VerificationPolicy",
+    "IArtifact",
+    "IProvenanceManifest",
+    "IProvenanceCapabilities",
+    "ISignedArtifact",
+    "IStatus",
+    "IVerificationResult",
+    "IVerificationPolicy",
 ]

@@ -6,14 +6,14 @@ from abc import ABC, abstractmethod
 from contextlib import AbstractAsyncContextManager
 from typing import Any
 
-from .capabilities import TransportCapabilities
+from .capabilities import ITransportCapabilities
 
 
 class ITransport(ABC):
     """Capability-aware transport interface."""
 
     @abstractmethod
-    def supports(self) -> TransportCapabilities:
+    def supports(self) -> ITransportCapabilities:
         """Return the capability set advertised by the transport."""
 
     @abstractmethod

@@ -1,20 +1,25 @@
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from typing import Any
 
-from swarmauri_core.pop import BindType, CnfBinding
+from swarmauri_base.pop.enums import BindType
+from swarmauri_core.pop import ICnfBinding
 
 
-def normalize_cnf(cnf_claim: Mapping[str, Any]) -> CnfBinding:
+def normalize_cnf(
+    cnf_claim: Mapping[str, Any],
+    *,
+    binding_factory: Callable[..., ICnfBinding],
+) -> ICnfBinding:
     """Normalize cnf claim dictionaries into strongly typed bindings."""
 
     if "jkt" in cnf_claim:
-        return CnfBinding(BindType.JKT, str(cnf_claim["jkt"]))
+        return binding_factory(BindType.JKT, str(cnf_claim["jkt"]))
     if "x5t#S256" in cnf_claim:
-        return CnfBinding(BindType.X5T_S256, str(cnf_claim["x5t#S256"]))
+        return binding_factory(BindType.X5T_S256, str(cnf_claim["x5t#S256"]))
     if "cose_key_thumbprint" in cnf_claim:
-        return CnfBinding(
+        return binding_factory(
             BindType.COSE_THUMB, str(cnf_claim["cose_key_thumbprint"])
         )
     raise ValueError("Unsupported cnf claim")

@@ -5,7 +5,7 @@ from typing import Any
 import httpx
 from pydantic import Field, PrivateAttr
 from swarmauri_base.transports.http.HttpClientBase import HttpClientBase
-from swarmauri_core.transports.http_errors import HttpRequestError
+from swarmauri_base.transports.http_errors import HttpRequestError
 from swarmauri_core.transports.i_managed_http_client import IManagedHttpClient
 
 from .AsyncHttpxStreamResponse import AsyncHttpxStreamResponse

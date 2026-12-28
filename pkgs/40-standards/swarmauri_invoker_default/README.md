@@ -166,7 +166,7 @@ Use the explicit `swarmauri_invoker_default` imports documented below and keep c
 
 ### What It Owns
 
-`swarmauri_invoker_default` is located in `standards` and owns invoke services over existing Swarmauri transports. Source-declared APIs include `DefaultInvoker`, `DelegatedAuthorityStrategy`, `InvocationEndpoint`, `WorkloadAuthorityStrategy`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_invoker_default/pyproject.toml) records its direct dependency boundary.
+`DefaultInvoker` checks the requested edge and authority mode before dispatch. Custom strategies must declare `authority_kind` as `"delegated"` or `"workload"`. Delegated edges also require a task grant.
 
 ### Public API and Import Surfaces
 
@@ -179,14 +179,12 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 ### Entry Points
 
 <!-- readme-standards:begin entry-points -->
-- `swarmauri.authority_strategies` → `DelegatedAuthorityStrategy` → `swarmauri_invoker_default:DelegatedAuthorityStrategy`
-- `swarmauri.authority_strategies` → `WorkloadAuthorityStrategy` → `swarmauri_invoker_default:WorkloadAuthorityStrategy`
 - `swarmauri.invocations` → `DefaultInvoker` → `swarmauri_invoker_default:DefaultInvoker`
 <!-- readme-standards:end entry-points -->
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_invoker_default` are `swarmauri-core`, `swarmauri-base`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_invoker_default/swarmauri_invoker_default/__init__.py).
+Pass the registry, policy, edge bindings, authority strategies and transport explicitly. The endpoint and strategies now live in `swarmauri_invocationendpoint_default`, `swarmauri_authoritystrategy_delegated` and `swarmauri_authoritystrategy_workload`. The original import paths remain available.
 
 ### Protocol Consumers
 

@@ -1,3 +1,5 @@
+from pydantic import Field
+from swarmauri_modelcapabilities_default import ModelCapabilities
 import asyncio
 import contextlib
 from typing import Any, Dict, List, Literal
@@ -35,6 +37,8 @@ class HyperbolicImgGenModel(ImageGenBase):
     Link to Allowed Models: https://app.hyperbolic.xyz/models
     Link to API KEYS: https://app.hyperbolic.xyz/settings
     """
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     _BASE_URL: str = PrivateAttr(
         "https://api.hyperbolic.xyz/v1/image/generation"

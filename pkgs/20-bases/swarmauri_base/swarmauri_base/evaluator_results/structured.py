@@ -2,17 +2,13 @@ from collections.abc import Mapping
 from math import isfinite
 from numbers import Real
 from typing import Any
-from dataclasses import asdict
 
-from pydantic import TypeAdapter
-from swarmauri_core.evaluator_results import IEvalResult, EvaluationResult
-from .EvalResultBase import EvalResultBase
-
-result_schema = TypeAdapter(EvaluationResult)
+from swarmauri_core.evaluator_results import IEvalResult, IEvaluationResult
+from collections.abc import Callable
 
 
 def normalize_result(value: Any) -> tuple[float, dict[str, Any]]:
-    """Normalize program results without inventing a missing score."""
+    """Normalize results without supplying a missing score."""
     if isinstance(value, IEvalResult):
         score, metadata = value.score, value.metadata
     elif isinstance(value, Mapping):
@@ -32,10 +28,16 @@ def normalize_result(value: Any) -> tuple[float, dict[str, Any]]:
     return float(score), dict(metadata)
 
 
-def as_program_result(result: EvaluationResult, program, scoring=None):
+def as_program_result(
+    result: IEvaluationResult,
+    program,
+    scoring=None,
+    *,
+    result_factory: Callable[..., IEvalResult],
+) -> IEvalResult:
     """Require an explicit conversion for unscored structured assessments."""
     if result.score is None and scoring is None:
         raise ValueError("A scoring policy is required")
     value = result.score if scoring is None else scoring(result)
-    score, metadata = normalize_result((value, asdict(result)))
-    return EvalResultBase(score=score, metadata=metadata, program=program)
+    score, metadata = normalize_result((value, result.to_payload()))
+    return result_factory(score=score, metadata=metadata, program=program)

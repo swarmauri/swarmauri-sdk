@@ -3,7 +3,8 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.primitives import serialization
 
 from swarmauri_certservice_gcpkms import GcpKmsCertService
-from swarmauri_core.crypto.types import KeyRef, KeyType, KeyUse, ExportPolicy
+from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 import importlib
 
 mod = importlib.import_module("swarmauri_certservice_gcpkms.GcpKmsCertService")
@@ -42,10 +43,10 @@ def service_keyref(monkeypatch):
     monkeypatch.setattr(
         mod, "_make_kms_private_key", lambda client, version: priv
     )
-    keyref = KeyRef(
+    keyref = CryptoKeyRef(
         kid="projects/test/cryptoKeyVersions/1",
         version="1",
-        type=KeyType.RSA,
+        key_type=KeyType.RSA,
         uses=(KeyUse.SIGN,),
         export_policy=ExportPolicy.NONE,
         tags={"gcp_kms_key_version": "projects/test/cryptoKeyVersions/1"},

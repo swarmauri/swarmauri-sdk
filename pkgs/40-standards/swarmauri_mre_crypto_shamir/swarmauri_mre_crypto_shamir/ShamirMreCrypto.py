@@ -18,8 +18,10 @@ from typing import (
 )
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-from swarmauri_core.crypto.types import Alg, KeyRef
-from swarmauri_core.mre_crypto.types import MultiRecipientEnvelope, RecipientId
+from swarmauri_core.crypto.types import Alg
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_core.mre_crypto import IMultiRecipientEnvelope
+from swarmauri_core.mre_crypto.types import RecipientId
 from swarmauri_base.mre_crypto.MreCryptoBase import MreCryptoBase
 from swarmauri_base.ComponentBase import ComponentBase
 
@@ -147,9 +149,9 @@ def _sha256(data: bytes) -> bytes:
     return hashlib.sha256(data).digest()
 
 
-def _stable_recipient_id(ref: KeyRef) -> str:
+def _stable_recipient_id(ref: ICryptoKeyRef) -> str:
     """
-    Produce a stable recipient id from a KeyRef without assuming key type.
+    Produce a stable recipient id from a key without assuming key type.
     Preference:
       - explicit 'kid' or 'id' in dict
       - raw public bytes if available
@@ -234,7 +236,7 @@ class ShamirMreCrypto(MreCryptoBase):
     # -----------------------------
     async def encrypt_for_many(
         self,
-        recipients: Sequence[KeyRef],
+        recipients: Sequence[ICryptoKeyRef],
         pt: bytes,
         *,
         payload_alg: Optional[Alg] = None,
@@ -243,7 +245,7 @@ class ShamirMreCrypto(MreCryptoBase):
         aad: Optional[bytes] = None,
         shared: Optional[Mapping[str, bytes]] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> MultiRecipientEnvelope:
+    ) -> IMultiRecipientEnvelope:
         m = str(mode or _MODE)
         if m != _MODE:
             raise ValueError(
@@ -286,7 +288,7 @@ class ShamirMreCrypto(MreCryptoBase):
             "tag": tag,
             "aad": aad,
         }
-        env: MultiRecipientEnvelope = {
+        env: IMultiRecipientEnvelope = {
             "mode": _MODE,
             "payload": payload,
             "recipient_alg": _RECIP_ALG,
@@ -307,8 +309,8 @@ class ShamirMreCrypto(MreCryptoBase):
     # --------------------------------
     async def open_for(
         self,
-        my_identity: KeyRef,
-        env: MultiRecipientEnvelope,
+        my_identity: ICryptoKeyRef,
+        env: IMultiRecipientEnvelope,
         *,
         aad: Optional[bytes] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -338,8 +340,8 @@ class ShamirMreCrypto(MreCryptoBase):
     # ------------------------------
     async def open_for_many(
         self,
-        my_identities: Sequence[KeyRef],
-        env: MultiRecipientEnvelope,
+        my_identities: Sequence[ICryptoKeyRef],
+        env: IMultiRecipientEnvelope,
         *,
         aad: Optional[bytes] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -383,13 +385,13 @@ class ShamirMreCrypto(MreCryptoBase):
     # ---------------------------------
     async def rewrap(
         self,
-        env: MultiRecipientEnvelope,
+        env: IMultiRecipientEnvelope,
         *,
-        add: Optional[Sequence[KeyRef]] = None,
+        add: Optional[Sequence[ICryptoKeyRef]] = None,
         remove: Optional[Sequence[RecipientId]] = None,
         recipient_alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> MultiRecipientEnvelope:
+    ) -> IMultiRecipientEnvelope:
         if env.get("mode") != _MODE or env.get("recipient_alg") != _RECIP_ALG:
             raise ValueError(
                 "Envelope does not match ShamirMreCrypto mode/alg."
@@ -480,7 +482,7 @@ class ShamirMreCrypto(MreCryptoBase):
 # ============================== local helpers ================================
 
 
-def _decode_k(env: MultiRecipientEnvelope) -> int:
+def _decode_k(env: IMultiRecipientEnvelope) -> int:
     s = env.get("shared", {}) or {}
     k_b = s.get("threshold_k")
     if not isinstance(k_b, (bytes, bytearray)):
@@ -488,7 +490,7 @@ def _decode_k(env: MultiRecipientEnvelope) -> int:
     return int.from_bytes(k_b, "big")
 
 
-def _decode_cek_len(env: MultiRecipientEnvelope) -> int:
+def _decode_cek_len(env: IMultiRecipientEnvelope) -> int:
     s = env.get("shared", {}) or {}
     b = s.get("cek_len")
     if not isinstance(b, (bytes, bytearray)):
@@ -496,7 +498,7 @@ def _decode_cek_len(env: MultiRecipientEnvelope) -> int:
     return int.from_bytes(b, "big")
 
 
-def _expect_aead_payload(env: MultiRecipientEnvelope) -> Dict[str, Any]:
+def _expect_aead_payload(env: IMultiRecipientEnvelope) -> Dict[str, Any]:
     payload = env.get("payload")
     if not isinstance(payload, dict) or payload.get("kind") != "aead":
         raise ValueError("Envelope payload is not AEAD kind.")
@@ -508,7 +510,7 @@ def _expect_aead_payload(env: MultiRecipientEnvelope) -> Dict[str, Any]:
     return payload  # type: ignore[return-value]
 
 
-def _find_share_for(rid: str, env: MultiRecipientEnvelope) -> Optional[bytes]:
+def _find_share_for(rid: str, env: IMultiRecipientEnvelope) -> Optional[bytes]:
     for r in env.get("recipients", []):
         if r.get("id") == rid:
             h = r.get("header")

@@ -11,11 +11,11 @@ runs a command in a subprocess and returns a structured result containing
 commands (split via ``shlex``) and explicit argument vectors.
 """
 
+from swarmauri_standard.tools.Parameter import Parameter
 from typing import Dict, List, Literal, Optional, Union
 
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase  # type: ignore[import-untyped]
-from swarmauri_base.tools.ParameterBase import ParameterBase  # type: ignore[import-untyped]
 from swarmauri_base.tools.ToolBase import ToolBase  # type: ignore[import-untyped]
 
 
@@ -36,40 +36,40 @@ class SubprocessTool(ToolBase):  # type: ignore[misc]
 
     Attributes:
         version (str): The tool version.
-        parameters (List[ParameterBase]): The declared tool parameters.
+        parameters (List[Parameter]): The declared tool parameters.
         name (str): The registered tool name.
         description (str): A human-readable description of the tool.
         type (Literal["SubprocessTool"]): The component type discriminator.
     """
 
     version: str = "1.0.0"
-    parameters: List[ParameterBase] = Field(
+    parameters: List[Parameter] = Field(
         default_factory=lambda: [
-            ParameterBase(
+            Parameter(
                 name="command",
                 input_type="string",
                 description="Command to execute",
                 required=True,
             ),
-            ParameterBase(
+            Parameter(
                 name="timeout",
                 input_type="number",
                 description="Optional timeout in seconds",
                 required=False,
             ),
-            ParameterBase(
+            Parameter(
                 name="shell",
                 input_type="boolean",
                 description="Run command through the shell",
                 required=False,
             ),
-            ParameterBase(
+            Parameter(
                 name="cwd",
                 input_type="string",
                 description="Working directory",
                 required=False,
             ),
-            ParameterBase(
+            Parameter(
                 name="env",
                 input_type="object",
                 description="Child environment, defaulting to the parent",

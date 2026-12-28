@@ -1,5 +1,6 @@
 """Provide Together speech files and decoded SSE audio streams."""
 
+from swarmauri_modelcapabilities_default import ModelCapabilities
 import base64
 import binascii
 import json
@@ -33,6 +34,8 @@ def _audio_event(data: str) -> tuple[bool, bytes]:
 @ComponentBase.register_type(TTSBase, "TogetherTTS")
 class TogetherTTS(HttpTTSMixin, TTSBase):
     """Write MP3/WAV/raw files; stream decoded PCM rather than SSE text."""
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     _speech_url: ClassVar[str] = "https://api.together.ai/v1/audio/speech"
     _sse_stream: ClassVar[bool] = True

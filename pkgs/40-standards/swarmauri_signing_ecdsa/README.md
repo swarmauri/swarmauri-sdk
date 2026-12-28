@@ -215,7 +215,7 @@ if __name__ == "__main__":
 <!-- readme-standards:end example.usage -->
 
 The signer operates asynchronously and expects private keys to be supplied via
-the `KeyRef` mappings defined in `swarmauri_core`. When verifying, provide the
+the `CryptoKeyRef` mappings defined in `swarmauri_core`. When verifying, provide the
 corresponding public keys through the `opts={"pubkeys": [...]}` option.
 
 ### Configuration

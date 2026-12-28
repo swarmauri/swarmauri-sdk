@@ -1,12 +1,9 @@
-import logging
 from abc import ABC, abstractmethod
 from typing import Callable, Sequence, TypeVar, Union
 
 from swarmauri_core.matrices.IMatrix import IMatrix
 from swarmauri_core.vectors.IVector import IVector
 
-# Set up logger
-logger = logging.getLogger(__name__)
 
 # Type variables
 T = TypeVar("T", bound=Union[float, int])

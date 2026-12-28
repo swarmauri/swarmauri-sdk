@@ -33,7 +33,7 @@
 
 ### Summary
 
-`swarmauri_keyprovider_aws_kms` provides `AwsKmsKeyProvider`, a Swarmauri key provider backed by [AWS Key Management Service](https://docs.aws.amazon.com/kms/latest/APIReference/). It creates non-exportable AWS KMS keys, maintains stable and versioned aliases, returns Swarmauri `KeyRef` metadata, publishes public JWK/JWKS material for asymmetric keys, and supports rotation and scheduled deletion workflows.
+`swarmauri_keyprovider_aws_kms` provides `AwsKmsKeyProvider`, a Swarmauri key provider backed by [AWS Key Management Service](https://docs.aws.amazon.com/kms/latest/APIReference/). It creates non-exportable AWS KMS keys, maintains stable and versioned aliases, returns Swarmauri `CryptoKeyRef` metadata, publishes public JWK/JWKS material for asymmetric keys, and supports rotation and scheduled deletion workflows.
 
 ### Why This Package
 
@@ -41,7 +41,7 @@ Use this package when Swarmauri applications need AWS-managed key material witho
 
 ### When to Use
 
-Choose `swarmauri_keyprovider_aws_kms` when your integration needs aWS KMS-backed Swarmauri key provider for non-exportable key creation, alias-based rotation, KeyRef metadata, and public JWKS publishing. Match the imports below to your application boundary and install its declared dependencies before using the example.
+Choose `swarmauri_keyprovider_aws_kms` when your integration needs aWS KMS-backed Swarmauri key provider for non-exportable key creation, alias-based rotation, CryptoKeyRef metadata, and public JWKS publishing. Match the imports below to your application boundary and install its declared dependencies before using the example.
 
 ### Features
 
@@ -49,7 +49,7 @@ Choose `swarmauri_keyprovider_aws_kms` when your integration needs aWS KMS-backe
 - AWS KMS key creation through `boto3`.
 - Stable latest aliases and version aliases per `kid`.
 - Rotation by creating a new KMS key version and updating aliases.
-- `KeyRef` metadata with KMS key ID, region, label, algorithm, version, public PEM when supported, and fingerprint.
+- `CryptoKeyRef` metadata with KMS key ID, region, label, algorithm, version, public PEM when supported, and fingerprint.
 - Public JWK conversion for RSA and P-256 public keys.
 - JWKS aggregation for latest key versions.
 - Scheduled key deletion with AWS KMS deletion windows.
@@ -58,7 +58,7 @@ Choose `swarmauri_keyprovider_aws_kms` when your integration needs aWS KMS-backe
 
 ### Non-Goals
 
-`swarmauri_keyprovider_aws_kms` owns aWS KMS-backed Swarmauri key provider for non-exportable key creation, alias-based rotation, KeyRef metadata, and public JWKS publishing. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
+`swarmauri_keyprovider_aws_kms` owns aWS KMS-backed Swarmauri key provider for non-exportable key creation, alias-based rotation, CryptoKeyRef metadata, and public JWKS publishing. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
 
 ---
 
@@ -108,12 +108,9 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 import asyncio
 
 from swarmauri_keyprovider_aws_kms import AwsKmsKeyProvider
-from swarmauri_core.key_providers.types import (
-    ExportPolicy,
-    KeyAlg,
-    KeyClass,
-    KeySpec,
-)
+from swarmauri_base.crypto.enums import ExportPolicy
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_keyspec_default import KeySpec
 
 
 async def main() -> None:
@@ -157,12 +154,9 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 import asyncio
 
 from swarmauri_keyprovider_aws_kms import AwsKmsKeyProvider
-from swarmauri_core.key_providers.types import (
-    ExportPolicy,
-    KeyAlg,
-    KeyClass,
-    KeySpec,
-)
+from swarmauri_base.crypto.enums import ExportPolicy
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_keyspec_default import KeySpec
 
 
 async def main() -> None:
@@ -260,7 +254,7 @@ The inspected `swarmauri_keyprovider_aws_kms` source raises `ImportError`, `KeyE
 
 ### What It Owns
 
-`swarmauri_keyprovider_aws_kms` is located in `community` and owns aWS KMS-backed Swarmauri key provider for non-exportable key creation, alias-based rotation, KeyRef metadata, and public JWKS publishing. Source-declared APIs include `AwsKmsKeyProvider`, `_b64u`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_keyprovider_aws_kms/pyproject.toml) records its direct dependency boundary.
+`swarmauri_keyprovider_aws_kms` is located in `community` and owns aWS KMS-backed Swarmauri key provider for non-exportable key creation, alias-based rotation, CryptoKeyRef metadata, and public JWKS publishing. Source-declared APIs include `AwsKmsKeyProvider`, `_b64u`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_keyprovider_aws_kms/pyproject.toml) records its direct dependency boundary.
 
 ### Public API and Import Surfaces
 
@@ -337,7 +331,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 **Q: Does this provider export private key material?**
 
-A: No. AWS KMS keys created by this provider are represented as non-exportable `KeyRef` objects. `get_key(include_secret=True)` still returns metadata and public material where available, not private material.
+A: No. AWS KMS keys created by this provider are represented as non-exportable `CryptoKeyRef` objects. `get_key(include_secret=True)` still returns metadata and public material where available, not private material.
 
 **Q: Which AWS KMS key types are supported?**
 

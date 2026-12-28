@@ -5,9 +5,10 @@ from cryptography import x509
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.serialization import Encoding
-from swarmauri_core.certs import EnrollmentStatus
+from swarmauri_base.certs import EnrollmentStatus
 from swarmauri_certservice_trustasia import TrustAsiaCertService
-from swarmauri_core.certs import CertificateOrder, ICertificateEnrollment
+from swarmauri_core.certs import ICertificateEnrollment
+from swarmauri_certservice_est.order import CertificateOrder
 
 pytestmark = [pytest.mark.unit, pytest.mark.asyncio]
 

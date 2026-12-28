@@ -1,3 +1,5 @@
+from pydantic import Field
+from swarmauri_modelcapabilities_default import ModelCapabilities
 import asyncio
 import json
 from typing import (
@@ -40,6 +42,8 @@ class GroqVLM(VLMBase):
 
     Allowed Models resources: https://console.groq.com/docs/models
     """
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     api_key: SecretStr
     allowed_models: List[str] = [

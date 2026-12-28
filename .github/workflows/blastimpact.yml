@@ -1,0 +1,88 @@
+name: BlastImpact advisory
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: blastimpact-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  trust:
+    if: github.repository == 'swarmauri/swarmauri-sdk' && github.event.pull_request.head.repo.full_name == github.repository
+    uses: swarmauri/swarmauri-sdk/.github/workflows/pr-runner-policy.yml@master
+    permissions:
+      pull-requests: read
+
+  report:
+    needs: trust
+    if: needs.trust.outputs.trusted == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - name: Check private analyzer access
+        id: access
+        env:
+          HAS_KEY: ${{ secrets.BLASTIMPACT_READ_KEY != '' }}
+        run: |
+          if test "$HAS_KEY" = true; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo 'BlastImpact skipped. Private analyzer access is not configured.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # Use only trusted base scripts. The PR revision is input to Git plumbing.
+      - uses: actions/checkout@v4
+        if: steps.access.outputs.ready == 'true'
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: sdk
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check for the trusted wrapper on the base revision
+        id: wrapper
+        if: steps.access.outputs.ready == 'true'
+        run: |
+          if test -f sdk/tools/impact/report.py; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo 'BlastImpact skipped. The base revision has no advisory wrapper.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.wrapper.outputs.ready == 'true'
+        with:
+          python-version: '3.12'
+
+      - uses: actions/checkout@v4
+        if: steps.wrapper.outputs.ready == 'true'
+        with:
+          repository: swarmauri/blastimpact
+          ref: d2aa9abc123e2f974dd2a8136b081942e219babd  # v0.1.0a1
+          ssh-key: ${{ secrets.BLASTIMPACT_READ_KEY }}
+          path: analyzer
+          persist-credentials: false
+          sparse-checkout: packages/blastimpact
+
+      - name: Compare committed trees without importing SDK packages
+        if: steps.wrapper.outputs.ready == 'true'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          summary="$RUNNER_TEMP/blastimpact-summary.md"
+          if ! python -I -S sdk/tools/impact/report.py --engine analyzer --base "$BASE" --head "$HEAD_SHA" \
+            --summary "$summary" > /dev/null 2>&1; then
+            echo 'BlastImpact could not produce a report. Required checks are unchanged.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          cat "$summary" >> "$GITHUB_STEP_SUMMARY"
+          grep -E '^\| (Direct packages|Total including fallback) \| [0-9]+ \|$' "$summary"

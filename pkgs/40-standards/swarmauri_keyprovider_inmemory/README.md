@@ -101,13 +101,9 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 ```python
 import asyncio
 
-from swarmauri_core.key_providers.types import (
-    ExportPolicy,
-    KeyAlg,  # optional, not enforced by the provider
-    KeyClass,
-    KeySpec,
-    KeyUse,
-)
+from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_keyspec_default import KeySpec
 from swarmauri_keyprovider_inmemory import InMemoryKeyProvider
 
 
@@ -175,13 +171,9 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 ```python
 import asyncio
 
-from swarmauri_core.key_providers.types import (
-    ExportPolicy,
-    KeyAlg,  # optional, not enforced by the provider
-    KeyClass,
-    KeySpec,
-    KeyUse,
-)
+from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_keyspec_default import KeySpec
 from swarmauri_keyprovider_inmemory import InMemoryKeyProvider
 
 
@@ -233,7 +225,7 @@ asyncio.run(main())
 ```
 <!-- readme-standards:end example.usage -->
 
-Create and manage symmetric (or opaque/asymmetric placeholder) keys entirely in memory. The snippet below creates a new symmetric key and returns a `KeyRef` with material present when allowed by the export policy.
+Create and manage symmetric (or opaque/asymmetric placeholder) keys entirely in memory. The snippet below creates a new symmetric key and returns a `CryptoKeyRef` with material present when allowed by the export policy.
 
 ### Configuration
 
@@ -387,7 +379,7 @@ Work from the `pkgs/40-standards/swarmauri_keyprovider_inmemory` checkout. Synch
 - No hardware isolation or disk persistence is provided.
 - Use only for development, CI, or other ephemeral scenarios.
 
-- Exported `KeyRef.material` presence depends on the `ExportPolicy`. Use `ExportPolicy.NONE` to prevent material from being surfaced to callers.
+- Exported `CryptoKeyRef.material` presence depends on the `ExportPolicy`. Use `ExportPolicy.NONE` to prevent material from being surfaced to callers.
 - For gateways, set this provider as the default to keep keys off disk in development and CI.
 
 ---

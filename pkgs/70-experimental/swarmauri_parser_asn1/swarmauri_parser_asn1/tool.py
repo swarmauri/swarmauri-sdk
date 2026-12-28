@@ -1,25 +1,13 @@
 from __future__ import annotations
 from importlib import resources
 from pathlib import Path
+from typing import Literal
 from lark import Lark
 from .transformer import Asn1ToIR
 from .ir import Schema
 
-# swarmauri SDK optional base classes
-try:
-    from swarmauri_core.tools import ToolBase
-    from swarmauri_base import ComponentBase
-except Exception:
-
-    class ToolBase: ...
-
-    class ComponentBase:
-        @staticmethod
-        def register_type(base, name):
-            def deco(cls):
-                return cls
-
-            return deco
+from swarmauri_base.ComponentBase import ComponentBase
+from swarmauri_base.tools.ToolBase import ToolBase
 
 
 GRAMMAR_PACKAGE = "swarmauri_parser_asn1.grammar"
@@ -36,6 +24,9 @@ def _load_grammar_text() -> str:
 
 @ComponentBase.register_type(ToolBase, "ASN1EncodeTool")
 class ASN1EncodeTool(ToolBase):
+    name: str = "ASN1EncodeTool"
+    type: Literal["ASN1EncodeTool"] = "ASN1EncodeTool"
+
     def __init__(self, asn1_files: list[str]):
         super().__init__()
         grammar = _load_grammar_text()

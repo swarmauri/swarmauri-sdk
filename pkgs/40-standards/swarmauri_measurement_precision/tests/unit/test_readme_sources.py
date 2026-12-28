@@ -29,6 +29,6 @@ def test_examples(script, expected, capsys):
 
 @pytest.mark.unit
 def test_contract():
-    from swarmauri_base.measurements.classification import ConfusionMatrix
+    from swarmauri_measurementrecords_default import ConfusionMatrix
 
     assert PrecisionMeasurement().evaluate(ConfusionMatrix(2, 0, 0)) == 1

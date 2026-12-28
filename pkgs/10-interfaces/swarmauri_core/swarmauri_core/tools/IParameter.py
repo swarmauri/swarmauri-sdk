@@ -1,7 +1,16 @@
-from abc import ABC
+from abc import ABC, abstractmethod
 
 
 class IParameter(ABC):
     """
-    An abstract class to represent a parameter for a tool.
+    A named input to a tool.
     """
+
+    name: str
+    description: str
+    required: bool
+    input_type: str
+
+    @abstractmethod
+    def get_name(self) -> str:
+        pass

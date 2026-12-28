@@ -5,8 +5,9 @@ from typing import Any, Dict, List, Literal, Optional, Set
 from pydantic import PrivateAttr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.transports.TransportBase import TransportBase
-from swarmauri_core.transports.capabilities import TransportCapabilities
-from swarmauri_core.transports.enums import (
+from swarmauri_core.transports import ITransportCapabilities
+from swarmauri_transportcapabilities_default import TransportCapabilities
+from swarmauri_base.transports.enums import (
     AddressScheme,
     Cast,
     Feature,
@@ -27,7 +28,7 @@ class PubSubTransport(TransportBase):
         self._topics = {}
         self._messages = {}
 
-    def supports(self) -> TransportCapabilities:
+    def supports(self) -> ITransportCapabilities:
         return TransportCapabilities(
             protocols=frozenset({Protocol.STDIO}),
             io=IOModel.DATAGRAM,

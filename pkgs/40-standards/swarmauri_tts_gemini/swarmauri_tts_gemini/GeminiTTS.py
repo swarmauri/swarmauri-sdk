@@ -1,5 +1,6 @@
 """Implement single-speaker Gemini 3.8 TTS through Interactions only."""
 
+from swarmauri_modelcapabilities_default import ModelCapabilities
 import base64
 import binascii
 import json
@@ -67,6 +68,8 @@ class GeminiTTS(HttpTTSMixin, TTSBase):
     Older generateContent models, multi-speaker dialogue, voice creation and
     Gemini Live sessions have different contracts and are excluded here.
     """
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     _speech_url: ClassVar[str] = (
         "https://generativelanguage.googleapis.com/v1beta/interactions"

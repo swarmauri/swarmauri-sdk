@@ -1,3 +1,3 @@
-from .IImageStore import IImageStore, StoredImage
+from .IImageStore import IImageStore, IStoredImage
 
-__all__ = ["IImageStore", "StoredImage"]
+__all__ = ["IImageStore", "IStoredImage"]

@@ -1,5 +1,7 @@
 "Exercise transport behavior without any provider credentials or API calls."
 
+from pydantic import Field
+from swarmauri_modelcapabilities_default import ModelCapabilities
 import asyncio
 from pathlib import Path
 from typing import ClassVar
@@ -15,6 +17,7 @@ pytestmark = pytest.mark.unit
 
 
 class OfflineTTS(HttpTTSMixin, TTSBase):
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
     _speech_url: ClassVar[str] = "https://speech.example.test/audio"
     api_key: SecretStr = SecretStr("offline-key")
     timeout: float = 5

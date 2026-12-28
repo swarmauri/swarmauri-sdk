@@ -5,7 +5,7 @@ from typing import Literal
 
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.run_stores import RunStoreBase
-from swarmauri_core.run_stores import RunCheckpoint
+from swarmauri_runcheckpoint_default import RunCheckpoint
 
 
 @ComponentBase.register_type(RunStoreBase, "SqliteRunStore")

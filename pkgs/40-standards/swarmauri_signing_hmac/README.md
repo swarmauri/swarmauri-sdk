@@ -49,7 +49,7 @@ Choose `swarmauri_signing_hmac` when your integration needs hMAC-based signer fo
 - JSON canonicalization (always available)
 - Optional CBOR canonicalization via `cbor2`
 - Detached signatures using standard library `hmac`
-- Supports raw, hex, environment, and HKDF-derived `KeyRef` secrets.
+- Supports raw, hex, environment, and HKDF-derived `CryptoKeyRef` secrets.
 
 ### Non-Goals
 
@@ -110,7 +110,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 ```python
 import asyncio
 from swarmauri_signing_hmac import HmacEnvelopeSigner
-from swarmauri_core.crypto.types import JWAAlg
+from swarmauri_base.crypto.enums import JWAAlg
 
 
 async def main() -> None:
@@ -156,7 +156,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 ```python
 import asyncio
 from swarmauri_signing_hmac import HmacEnvelopeSigner
-from swarmauri_core.crypto.types import JWAAlg
+from swarmauri_base.crypto.enums import JWAAlg
 
 
 async def main() -> None:
@@ -190,7 +190,7 @@ Verification requires providing one or more keys via `opts["keys"]`.
 
 **Key references**
 
-`HmacEnvelopeSigner` accepts multiple `KeyRef` forms:
+`HmacEnvelopeSigner` accepts multiple `CryptoKeyRef` forms:
 
 - `{"kind": "raw", "key": <bytes-or-str>}` ? direct secret material.
 - `{"kind": "hex", "key": <hex str>}` ? hex encoded secret.

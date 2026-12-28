@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
+from swarmauri_standard.tools.Parameter import Parameter
 from collections.abc import Callable
 from typing import Literal
 
 from pydantic import Field, PrivateAttr
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.tools.ParameterBase import ParameterBase
 from swarmauri_base.tools.ToolBase import ToolBase
 
 from .proof import Rejected, produce_wpt
@@ -20,9 +20,9 @@ class WimseFileTool(ToolBase):
     type: Literal["WimseFileTool"] = "WimseFileTool"
     name: str = "read_file"
     description: str = "Read the file granted for this research request."
-    parameters: list[ParameterBase] = Field(
+    parameters: list[Parameter] = Field(
         default_factory=lambda: [
-            ParameterBase(
+            Parameter(
                 name="file",
                 description="Name granted for this read",
                 input_type="string",

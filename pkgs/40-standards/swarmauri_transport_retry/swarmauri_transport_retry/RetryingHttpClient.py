@@ -8,7 +8,7 @@ from collections.abc import AsyncIterator, Iterator, Mapping
 from contextlib import asynccontextmanager, contextmanager
 from typing import Any, Callable
 
-from swarmauri_core.transports.http_errors import HttpRequestError
+from swarmauri_base.transports.http_errors import HttpRequestError
 from swarmauri_core.transports.i_http_client import IHttpClient
 from swarmauri_core.transports.i_http_response import IHttpResponse
 from swarmauri_core.transports.i_http_retry_policy import IHttpRetryPolicy

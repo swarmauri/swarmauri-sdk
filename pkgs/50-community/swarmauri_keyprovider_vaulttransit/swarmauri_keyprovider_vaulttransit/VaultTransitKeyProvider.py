@@ -17,8 +17,11 @@ from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from cryptography.hazmat.primitives.asymmetric import rsa, ec, ed25519
 
 from swarmauri_base.key_providers.KeyProviderBase import KeyProviderBase
-from swarmauri_core.key_providers.types import KeyAlg, KeySpec, ExportPolicy
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_base.key_providers.enums import KeyAlg
+from swarmauri_base.crypto.enums import ExportPolicy
+from swarmauri_core.key_providers import IKeySpec
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 __all__ = ["VaultTransitKeyProvider"]
@@ -187,11 +190,11 @@ class VaultTransitKeyProvider(KeyProviderBase):
         return None
 
     # ------------------------------------------------------------------
-    async def create_key(self, spec: KeySpec) -> KeyRef:
+    async def create_key(self, spec: IKeySpec) -> ICryptoKeyRef:
         """Create a new key in Vault.
 
         spec (KeySpec): Desired key specification.
-        RETURNS (KeyRef): Reference to the created key.
+        RETURNS (CryptoKeyRef): Reference to the created key.
         """
         vtype, purpose = self._vault_type_for_alg(spec.alg)
         name = (
@@ -213,10 +216,10 @@ class VaultTransitKeyProvider(KeyProviderBase):
             and spec.alg != KeyAlg.AES256_GCM
         ):
             public_pem = self._read_public_pem(name, latest, purpose)
-        return KeyRef(
+        return CryptoKeyRef(
             kid=name,
             version=latest,
-            type="OPAQUE",
+            key_type="opaque",
             uses=spec.uses,
             export_policy=ExportPolicy.NONE,
             public=public_pem,
@@ -232,8 +235,12 @@ class VaultTransitKeyProvider(KeyProviderBase):
         )
 
     async def import_key(
-        self, spec: KeySpec, material: bytes, *, public: Optional[bytes] = None
-    ) -> KeyRef:
+        self,
+        spec: IKeySpec,
+        material: bytes,
+        *,
+        public: Optional[bytes] = None,
+    ) -> ICryptoKeyRef:
         """Import a key into Vault.
 
         This provider does not support importing existing key material.
@@ -249,12 +256,12 @@ class VaultTransitKeyProvider(KeyProviderBase):
 
     async def rotate_key(
         self, kid: str, *, spec_overrides: Optional[dict] = None
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         """Rotate an existing key.
 
         kid (str): Identifier of the key to rotate.
         spec_overrides (dict or None): Optional override values.
-        RETURNS (KeyRef): Reference to the rotated key version.
+        RETURNS (CryptoKeyRef): Reference to the rotated key version.
         """
         self._transit.rotate_key(name=kid, mount_point=self._mount)
         status = self._key_status(kid)
@@ -266,10 +273,10 @@ class VaultTransitKeyProvider(KeyProviderBase):
             if public_pem:
                 purpose = p
                 break
-        return KeyRef(
+        return CryptoKeyRef(
             kid=kid,
             version=latest,
-            type="OPAQUE",
+            key_type="opaque",
             uses=(),
             export_policy=ExportPolicy.NONE,
             public=public_pem,
@@ -304,13 +311,13 @@ class VaultTransitKeyProvider(KeyProviderBase):
         version: Optional[int] = None,
         *,
         include_secret: bool = False,
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         """Retrieve a key reference from Vault.
 
         kid (str): Key identifier.
         version (int or None): Desired version or latest.
         include_secret (bool): Unused, kept for interface parity.
-        RETURNS (KeyRef): Reference describing the key.
+        RETURNS (CryptoKeyRef): Reference describing the key.
         """
         status = self._key_status(kid)
         latest = int(status["latest_version"])
@@ -322,10 +329,10 @@ class VaultTransitKeyProvider(KeyProviderBase):
             if public_pem:
                 purpose_detected = p
                 break
-        return KeyRef(
+        return CryptoKeyRef(
             kid=kid,
             version=ver,
-            type="OPAQUE",
+            key_type="opaque",
             uses=(),
             export_policy=ExportPolicy.NONE,
             public=public_pem,
