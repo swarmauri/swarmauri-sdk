@@ -75,3 +75,7 @@ The weather stub and desktop test launcher are examples without discovery entrie
 Use the concrete ToolExecutor for worker state, cancellation and shutdown. Call close or use its context manager. Use Pipeline and Program from their default packages instead of instantiating the abstract family bases. See values.md for binary encoding and the difference between data and registered compatibility adapters.
 
 Identity provider clients now import `RetryingAsyncClient` from `swarmauri_retry_http`. The base layer no longer selects an HTTP retry implementation.
+
+Use `swarmauri_logger_default.Logger`, `swarmauri_loggerhandler_stream.StreamLoggingHandler` and `swarmauri_loggerformatter_logger.LoggerFormatter` for concrete logging. Logger, handler and formatter bases remain abstract. Their shared ObserveBase avoids recursively constructing a logger in LoggerMixin. Explicitly import configured handlers and formatters before restoring serialized loggers.
+
+Skill tools now consume `swarmauri_core.skills.ISkillCatalog`. Applications can supply their own catalog or import `SkillCatalog` from `swarmauri_toolkit_skillset`. The toolkit owns the in-memory activation state and tool factories.

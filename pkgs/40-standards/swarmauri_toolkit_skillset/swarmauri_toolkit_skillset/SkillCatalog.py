@@ -2,10 +2,11 @@ from collections.abc import Callable, Iterable, Mapping
 
 from swarmauri_base.tools.ToolBase import ToolBase
 
-from .SkillBase import SkillBase
+from swarmauri_base.skills.SkillBase import SkillBase
+from swarmauri_core.skills import ISkillCatalog
 
 
-class SkillCatalog:
+class SkillCatalog(ISkillCatalog):
     """Resolve skill instructions, resources, and approved tool factories."""
 
     def __init__(

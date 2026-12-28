@@ -8,7 +8,7 @@ from swarmauri_agent_runner.RunStore import RunStore
 from swarmauri_base.agents.AgentBase import AgentBase
 from swarmauri_base.ComponentBase import ComponentBase, SubclassUnion
 from swarmauri_base.llms.LLMBase import LLMBase
-from swarmauri_base.skills.SkillCatalog import SkillCatalog
+from swarmauri_core.skills import ISkillCatalog
 from swarmauri_core.run_stores import IRunStore
 from swarmauri_core.tool_llms import IToolStepModel
 from swarmauri_core.toolkits.IToolkit import IToolkit
@@ -27,7 +27,7 @@ class PackageMaintenanceAgent(AgentBase):
     type: Literal["PackageMaintenanceAgent"] = "PackageMaintenanceAgent"
     llm: IToolStepModel | SubclassUnion[LLMBase]
     store: IRunStore | RunStore = Field(exclude=True)
-    skills: SkillCatalog = Field(exclude=True)
+    skills: ISkillCatalog = Field(exclude=True)
     container: IToolkit = Field(exclude=True)
     on_output: Callable | None = Field(default=None, exclude=True)
     repository_scope: str = Field(min_length=1)

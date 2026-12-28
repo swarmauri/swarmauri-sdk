@@ -3,7 +3,7 @@ import json
 import pytest
 from swarmauri_agent_package_maintenance import PackageMaintenanceAgent
 from swarmauri_base.skills.SkillBase import SkillBase
-from swarmauri_base.skills.SkillCatalog import SkillCatalog
+from swarmauri_toolkit_skillset import SkillCatalog
 from swarmauri_core.processes import IProcessBackend
 from swarmauri_base.processes import (
     ProcessEvent,

@@ -1075,6 +1075,7 @@ dependencies = [
     { name = "swarmauri-llm-openai" },
     { name = "swarmauri-runstore-sqlite" },
     { name = "swarmauri-toolkit-containertoolkit" },
+    { name = "swarmauri-toolkit-skillset" },
 ]
 
 [package.dev-dependencies]
@@ -1092,6 +1093,7 @@ requires-dist = [
     { name = "swarmauri-llm-openai", editable = "../../50-community/swarmauri_llm_openai" },
     { name = "swarmauri-runstore-sqlite", editable = "../../40-standards/swarmauri_runstore_sqlite" },
     { name = "swarmauri-toolkit-containertoolkit", editable = "../../40-standards/swarmauri_toolkit_containertoolkit" },
+    { name = "swarmauri-toolkit-skillset", editable = "../../40-standards/swarmauri_toolkit_skillset" },
 ]
 
 [package.metadata.requires-dev]
@@ -1432,12 +1434,14 @@ version = "0.1.0"
 source = { editable = "../../40-standards/swarmauri_tool_activateskill" }
 dependencies = [
     { name = "swarmauri-base" },
+    { name = "swarmauri-core" },
     { name = "swarmauri-parameter-default" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "swarmauri-base", editable = "../../20-bases/swarmauri_base" },
+    { name = "swarmauri-core", editable = "../../10-interfaces/swarmauri_core" },
     { name = "swarmauri-parameter-default", editable = "../../40-standards/swarmauri_parameter_default" },
 ]
 
@@ -1651,12 +1655,14 @@ version = "0.1.0"
 source = { editable = "../../40-standards/swarmauri_tool_inspectskill" }
 dependencies = [
     { name = "swarmauri-base" },
+    { name = "swarmauri-core" },
     { name = "swarmauri-parameter-default" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "swarmauri-base", editable = "../../20-bases/swarmauri_base" },
+    { name = "swarmauri-core", editable = "../../10-interfaces/swarmauri_core" },
     { name = "swarmauri-parameter-default", editable = "../../40-standards/swarmauri_parameter_default" },
 ]
 
@@ -1695,10 +1701,14 @@ version = "0.1.0"
 source = { editable = "../../40-standards/swarmauri_tool_listskills" }
 dependencies = [
     { name = "swarmauri-base" },
+    { name = "swarmauri-core" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "swarmauri-base", editable = "../../20-bases/swarmauri_base" }]
+requires-dist = [
+    { name = "swarmauri-base", editable = "../../20-bases/swarmauri_base" },
+    { name = "swarmauri-core", editable = "../../10-interfaces/swarmauri_core" },
+]
 
 [package.metadata.requires-dev]
 dev = [
@@ -1737,12 +1747,14 @@ version = "0.1.0"
 source = { editable = "../../40-standards/swarmauri_tool_readskillresource" }
 dependencies = [
     { name = "swarmauri-base" },
+    { name = "swarmauri-core" },
     { name = "swarmauri-parameter-default" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "swarmauri-base", editable = "../../20-bases/swarmauri_base" },
+    { name = "swarmauri-core", editable = "../../10-interfaces/swarmauri_core" },
     { name = "swarmauri-parameter-default", editable = "../../40-standards/swarmauri_parameter_default" },
 ]
 
@@ -2068,6 +2080,7 @@ version = "0.1.0"
 source = { editable = "../../40-standards/swarmauri_toolkit_skillset" }
 dependencies = [
     { name = "swarmauri-base" },
+    { name = "swarmauri-core" },
     { name = "swarmauri-tool-activateskill" },
     { name = "swarmauri-tool-inspectskill" },
     { name = "swarmauri-tool-listskills" },
@@ -2077,6 +2090,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "swarmauri-base", editable = "../../20-bases/swarmauri_base" },
+    { name = "swarmauri-core", editable = "../../10-interfaces/swarmauri_core" },
     { name = "swarmauri-tool-activateskill", editable = "../../40-standards/swarmauri_tool_activateskill" },
     { name = "swarmauri-tool-inspectskill", editable = "../../40-standards/swarmauri_tool_inspectskill" },
     { name = "swarmauri-tool-listskills", editable = "../../40-standards/swarmauri_tool_listskills" },

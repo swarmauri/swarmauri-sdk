@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.skills.SkillCatalog import SkillCatalog
+from swarmauri_core.skills import ISkillCatalog
 from swarmauri_base.tools.ToolBase import ToolBase
 
 
@@ -13,7 +13,7 @@ class ListSkills(ToolBase):
     name: str = "ListSkills"
     description: str = "List available skills."
     type: Literal["ListSkills"] = "ListSkills"
-    catalog: SkillCatalog = Field(exclude=True)
+    catalog: ISkillCatalog = Field(exclude=True)
 
     def __call__(self):
         return [

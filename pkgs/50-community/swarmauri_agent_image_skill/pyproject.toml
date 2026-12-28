@@ -17,6 +17,8 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
+    "swarmauri_toolkit_skillset>=0.1.0,<0.2",
+
     "swarmauri_agent_image_tool>=0.1,<0.2",
     "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_core>=0.12.0,<0.13",
@@ -31,6 +33,7 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 ImageSkillAgent = "swarmauri_agent_image_skill:ImageSkillAgent"
 
 [tool.uv.sources]
+swarmauri_toolkit_skillset = { workspace = true }
 swarmauri_llm_openai = { workspace = true }
 swarmauri_agent_image_tool = { workspace = true }
 swarmauri_base = { workspace = true }

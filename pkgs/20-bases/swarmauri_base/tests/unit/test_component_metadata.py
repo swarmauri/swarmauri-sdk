@@ -17,9 +17,26 @@ from swarmauri_core.logger_formatters.IFormatter import IFormatter
 from swarmauri_core.logger_handlers.IHandler import IHandler
 
 
+@DynamicBase.register_model()
+class TestMetadataFormatter(FormatterBase):
+    __test__ = False
+
+    def compile_formatter(self):
+        return super().compile_formatter()
+
+
+@DynamicBase.register_model()
+class TestMetadataHandler(HandlerBase):
+    __test__ = False
+
+    def compile_handler(self):
+        return logging.StreamHandler()
+
+
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "model", [ComponentBase, ObserveBase, FormatterBase, HandlerBase]
+    "model",
+    [ComponentBase, ObserveBase, TestMetadataFormatter, TestMetadataHandler],
 )
 def test_legacy_metadata(model):
     """Check the pre-migration payload before testing current round trips."""
@@ -34,9 +51,9 @@ def test_legacy_metadata(model):
     }
     if model is ComponentBase:
         payload.update(logger=None, resource="ComponentBase")
-    if model is FormatterBase:
+    if model is TestMetadataFormatter:
         payload.update(format="%(message)s", date_format=None)
-    if model is HandlerBase:
+    if model is TestMetadataHandler:
         payload.update(level=logging.INFO, formatter=None)
     obj = model.model_validate(payload)
     assert obj.model_dump(mode="json") == payload
@@ -49,27 +66,13 @@ def test_legacy_metadata(model):
 
 
 @pytest.mark.unit
-def test_logger_does_not_construct_another_logger(monkeypatch):
-    """Exercise actual formatting and both handler configuration paths."""
-    monkeypatch.setitem(
-        logging.Logger.manager.loggerDict,
-        "observer",
-        logging.Logger("observer"),
-    )
-    fmt = FormatterBase(format="%(message)s")
-    assert isinstance(fmt, IFormatter)
-    handler = HandlerBase(formatter=fmt)
-    assert isinstance(handler, IHandler)
-    logger = LoggerBase(name="observer", handlers=[handler])
-    monkeypatch.setattr(ComponentBase, "default_logger", logger)
-    assert ComponentBase().logger is logger
-    assert len(logger.logger.handlers) == 1
-    record = logging.makeLogRecord({"msg": "ready"})
-    assert logger.logger.handlers[0].format(record) == "ready"
-    assert (
-        HandlerBase(formatter="%(message)s").compile_handler().format(record)
-        == "ready"
-    )
+def test_observer_family_contracts():
+    import inspect
+
+    for model in (FormatterBase, HandlerBase, LoggerBase):
+        assert inspect.isabstract(model)
+    assert issubclass(FormatterBase, IFormatter)
+    assert issubclass(HandlerBase, IHandler)
     assert not issubclass(ObserveBase, LoggerMixin)
     assert not issubclass(ComponentBase, ObserveBase)
     assert not issubclass(ObserveBase, ComponentBase)

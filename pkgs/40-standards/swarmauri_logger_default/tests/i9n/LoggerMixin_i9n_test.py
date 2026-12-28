@@ -11,7 +11,7 @@ from swarmauri_base.logger_handlers.HandlerBase import HandlerBase
 from swarmauri_base.LoggerMixin import (
     LoggerMixin,
 )  # Adjust the import as needed
-from swarmauri_base.loggers.LoggerBase import LoggerBase
+from swarmauri_logger_default import Logger
 
 
 class DummyModel(LoggerMixin):
@@ -47,8 +47,8 @@ def test_logging_output():
     # Create an in-memory stream
     log_stream = io.StringIO()
 
-    # Provide the handler model in the LoggerBase constructor
-    logger_base = LoggerBase(handlers=[DummyHandler(stream=log_stream)])
+    # Provide the handler model in the Logger constructor
+    logger_base = Logger(handlers=[DummyHandler(stream=log_stream)])
 
     # Assign our custom logger to the DummyModel's default_logger.
     DummyModel.default_logger = logger_base
