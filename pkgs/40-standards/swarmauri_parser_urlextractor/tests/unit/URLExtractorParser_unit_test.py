@@ -40,6 +40,15 @@ def test_parse():
     "text, expected",
     [
         (
+            "See HTTPS://Example.org/Case?ID=AbC and Http://example.org/a(b).",
+            ["HTTPS://Example.org/Case?ID=AbC", "Http://example.org/a(b)"],
+        ),
+        (
+            "HTTP://a.test, ftp://ignored.test and hTtPs://b.test!",
+            ["HTTP://a.test", "hTtPs://b.test"],
+        ),
+        ("httpſ://example.org", []),
+        (
             "See https://example.com:8080/docs?q=one#intro, then http://example.org.",
             [
                 "https://example.com:8080/docs?q=one#intro",
