@@ -6,6 +6,11 @@ from swarmauri_base.parsers.ParserBase import ParserBase
 
 from swarmauri_document_default import Document
 
+# Path item fields that hold an operation (OpenAPI 3.0).
+_OPERATION_METHODS = frozenset(
+    {"get", "put", "post", "delete", "options", "head", "patch", "trace"}
+)
+
 
 @ComponentBase.register_type(ParserBase, "OpenAPISpecParser")
 class OpenAPISpecParser(ParserBase):
@@ -22,6 +27,10 @@ class OpenAPISpecParser(ParserBase):
         """
         Parses an OpenAPI Specification from a YAML or JSON string into a list
         of Document instances.
+
+        Each operation becomes one Document. Path-level fields such as
+        "parameters", and "x-" extensions, are skipped. References are not
+        resolved.
 
         Parameters:
         - data (Union[str, Any]): The OpenAPI specification in YAML or JSON
@@ -41,7 +50,11 @@ class OpenAPISpecParser(ParserBase):
         # Iterate over paths in the OpenAPI spec to extract endpoint
         # information
         for path, path_item in spec_dict.get("paths", {}).items():
+            if path.startswith("x-"):
+                continue
             for method, operation in path_item.items():
+                if method not in _OPERATION_METHODS:
+                    continue
                 # Create a Document instance for each operation
                 content = yaml.dump(operation)
                 metadata = {

@@ -47,6 +47,7 @@ Use this package when your application needs `OpenAPISpecParser` without install
 
 - A parser that processes OpenAPI Specification files (YAML or JSON format) and extracts information into structured Document instances.
 - Use `OpenAPISpecParser` directly from Python.
+- Get one document per operation. Path-level fields such as `parameters`, and `x-` extensions, are skipped. References are not resolved.
 
 ### Non-Goals
 
