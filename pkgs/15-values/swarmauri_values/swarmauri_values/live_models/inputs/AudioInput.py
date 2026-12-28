@@ -3,10 +3,10 @@ from typing import Literal
 
 from pydantic import Field
 
-from swarmauri_values.live_models.LiveInputBase import LiveInputBase
+from swarmauri_values.live_models.LiveInputData import LiveInputData
 
 
-class AudioInput(LiveInputBase):
+class AudioInput(LiveInputData):
     kind: Literal["audio"] = "audio"
     payload: BinaryPayload
     mime_type: str = "audio/pcm"

@@ -1,9 +1,9 @@
 from typing import Literal
 
-from swarmauri_values.live_models.LiveInputBase import LiveInputBase
+from swarmauri_values.live_models.LiveInputData import LiveInputData
 
 
-class InterruptInput(LiveInputBase):
+class InterruptInput(LiveInputData):
     kind: Literal["interrupt"] = "interrupt"
     payload: None = None
     type: Literal["InterruptInput"] = "InterruptInput"

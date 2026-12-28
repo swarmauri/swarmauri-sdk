@@ -1,10 +1,10 @@
 from swarmauri_values._binary import BinaryPayload
 from typing import Literal
 
-from swarmauri_values.live_models.LiveInputBase import LiveInputBase
+from swarmauri_values.live_models.LiveInputData import LiveInputData
 
 
-class VideoInput(LiveInputBase):
+class VideoInput(LiveInputData):
     kind: Literal["video"] = "video"
     payload: BinaryPayload
     mime_type: str = "video/mp4"

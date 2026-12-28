@@ -2,7 +2,6 @@ from typing import Literal
 
 import numpy as np
 from pydantic import ConfigDict, Field
-from swarmauri_core.vectors.IVector import IVector
 
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
@@ -35,19 +34,3 @@ class VectorBase(VectorData, ComponentBase):
         ):
             return np.array(self.value, dtype=object)
         return array
-
-    def dot(self, other: IVector) -> float:
-        """
-        Computes the dot product with another vector.
-
-        Args:
-            other (IVector): The other vector to compute the dot product with.
-
-        Returns:
-            float: The result of the dot product.
-        """
-        left, right = self.to_numpy(), other.to_numpy()
-        if left.dtype.kind in "iu" and right.dtype.kind in "iu":
-            # Accumulate with Python integers to avoid fixed-width overflow.
-            left, right = left.astype(object), right.astype(object)
-        return float(np.dot(left, right))

@@ -86,6 +86,23 @@ if __name__ == "__main__":
         marker="edited",
     )
     check(reload(tool).parameters[0])
+    raw = {
+        "name": "p",
+        "description": "p",
+        "input_type": "string",
+        "required": True,
+    }
+    legacy = Tool(name="old", parameters=[raw], marker="edited")
+    assert type(reload(legacy).parameters[0]) is ParameterBase
+    assert "type" not in raw
+    import pytest
+
+    with pytest.raises(ValueError, match="union_tag_invalid"):
+        Tool(
+            name="bad",
+            parameters=[dict(raw, type="MissingParameter")],
+            marker="edited",
+        )
     step = Step(key="step", method=tool, marker="edited")
     for host in (Chain, ChainContextBase):
         restored = reload(host(steps=[step]))

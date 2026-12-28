@@ -1,7 +1,8 @@
 """Common provider authentication settings."""
 
 from collections.abc import Mapping
-from typing import Literal
+from typing import Annotated, Literal
+from swarmauri_base._component_metadata import resource_aliases
 
 from pydantic import Field, SecretStr
 from swarmauri_core.model_providers.IProviderAuth import IProviderAuth
@@ -13,9 +14,13 @@ from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 class ProviderAuthBase(IProviderAuth, ComponentBase):
     api_key: SecretStr | None = Field(default=None, exclude=True)
     token: SecretStr | None = Field(default=None, exclude=True)
-    resource: str = Field(
-        default=ResourceTypes.MODEL_PROVIDER.value, frozen=True
-    )
+    resource: Annotated[
+        Literal["ProviderAuth"],
+        resource_aliases(
+            ResourceTypes.PROVIDER_AUTH.value,
+            ResourceTypes.MODEL_PROVIDER.value,
+        ),
+    ] = Field(default=ResourceTypes.PROVIDER_AUTH.value, frozen=True)
     type: Literal["ProviderAuthBase"] = "ProviderAuthBase"
 
     def apply(self, headers: Mapping[str, str]) -> Mapping[str, str]:

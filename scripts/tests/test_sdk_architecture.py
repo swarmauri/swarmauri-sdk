@@ -405,3 +405,21 @@ def test_standalone_runtime_dependency_closure():
             for dep in graph.get(name, ())
             if dep in graph or dep in forbidden
         )
+
+
+def test_wire_declarations_stay_in_specs():
+    """Portable wire declarations belong below the interface layer."""
+    misplaced = []
+    for layer, package in (
+        ("10-interfaces", "swarmauri_core"),
+        ("15-values", "swarmauri_values"),
+        ("20-bases", "swarmauri_base"),
+    ):
+        for path in (PACKAGES / layer / package / package).rglob("*.py"):
+            for node in ast.walk(ast.parse(path.read_bytes())):
+                if isinstance(node, ast.ClassDef) and any(
+                    ast.unparse(parent).split(".")[-1] == "TypedDict"
+                    for parent in node.bases
+                ):
+                    misplaced.append((path, node.name))
+    assert not misplaced

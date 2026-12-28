@@ -3,10 +3,10 @@ from typing import Literal
 
 from pydantic import Field
 
-from swarmauri_values.live_models.LiveEventBase import LiveEventBase
+from swarmauri_values.live_models.LiveEventData import LiveEventData
 
 
-class AudioDeltaEvent(LiveEventBase):
+class AudioDeltaEvent(LiveEventData):
     kind: Literal["audio_delta"] = "audio_delta"
     payload: BinaryPayload
     mime_type: str = "audio/pcm"

@@ -1,8 +1,13 @@
+from typing import Literal
+
+from pydantic import Field
+
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.messages.MessageBase import MessageBase
-from swarmauri_values.messages import SystemMessage as MessageData
 
 
 @ComponentBase.register_type(MessageBase, "SystemMessage")
-class SystemMessage(MessageData, MessageBase):
-    """Registered adapter for the portable SystemMessage."""
+class SystemMessage(MessageBase):
+    content: str
+    role: str = Field(default="system")
+    type: Literal["SystemMessage"] = "SystemMessage"

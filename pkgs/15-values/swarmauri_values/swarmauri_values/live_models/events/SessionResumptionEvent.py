@@ -1,9 +1,9 @@
 from typing import Literal
 
-from swarmauri_values.live_models.LiveEventBase import LiveEventBase
+from swarmauri_values.live_models.LiveEventData import LiveEventData
 
 
-class SessionResumptionEvent(LiveEventBase):
+class SessionResumptionEvent(LiveEventData):
     kind: Literal["session_resumption"] = "session_resumption"
     token: str | None = None
     resumable: bool = False

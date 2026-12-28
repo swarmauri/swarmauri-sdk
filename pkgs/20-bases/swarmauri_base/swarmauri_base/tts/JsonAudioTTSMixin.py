@@ -10,7 +10,9 @@ from .HttpTTSMixin import HttpTTSMixin
 
 
 class JsonAudioTTSMixin(HttpTTSMixin):
-    """Decode an audio field; never fetch URLs returned by an audio service."""
+    """Decode complete JSON audio without fetching returned URLs.
+
+    The unary providers default to WAV for both sync and async requests."""
 
     _supports_streaming: ClassVar[bool] = False
 

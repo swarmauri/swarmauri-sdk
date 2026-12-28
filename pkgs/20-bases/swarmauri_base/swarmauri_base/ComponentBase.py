@@ -83,6 +83,8 @@ class ResourceTypes(Enum):
     MODEL_CATALOG = "ModelCatalog"
     PROVIDER_ERROR_MAPPER = "ProviderErrorMapper"
     MODEL_PROVIDER = "ModelProvider"
+    PROVIDER_AUTH = "ProviderAuth"
+    PROVIDER_ENDPOINT = "ProviderEndpoint"
     LIVE_MODEL = "LiveModel"
     LIVE_SESSION = "LiveSession"
     REALTIME_INPUT_ADAPTER = "RealtimeInputAdapter"

@@ -31,6 +31,7 @@ class Vector(IVector, BaseModel):
         return (len(self.value),)
 
     def dot(self, other: "Vector") -> float:
+        """Multiply coordinates without fixed-width integer overflow."""
         return float(
             sum(a * b for a, b in zip(self.value, other.value, strict=True))
         )

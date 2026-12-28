@@ -21,7 +21,11 @@ class GuardrailBase(IGuardrail, ComponentBase):
     type: Literal["GuardrailBase"] = "GuardrailBase"
 
     def claim(self, context: IGuardrailContext) -> None:
-        """Claim quota or raise GuardrailDenied."""
+        """Stateless policies do nothing.
+
+        After admission, quota policies must reserve or raise GuardrailDenied.
+        """
+        return None
 
     def prepare(
         self, context: IGuardrailContext
