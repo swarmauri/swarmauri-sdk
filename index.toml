@@ -6835,29 +6835,29 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
-id = "swarmauri-storage-github"
-path = "pkgs/40-standards/swarmauri_storage_github"
-layer = "40-standards"
+id = "swarmauri-storage-imgbb"
+path = "pkgs/50-community/swarmauri_storage_imgbb"
+layer = "50-community"
 order_reason = "single-capability package by default"
 order = 0
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "storage"
 role = "atomic-concrete"
-maturity = "standard"
+maturity = "community"
 workspace = true
 
 [[packages]]
 id = "swarmauri-storage-github-release"
-path = "pkgs/40-standards/swarmauri_storage_github_release"
-layer = "40-standards"
+path = "pkgs/50-community/swarmauri_storage_github_release"
+layer = "50-community"
 order_reason = "single-capability package by default"
 order = 0
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "storage"
 role = "atomic-concrete"
-maturity = "standard"
+maturity = "community"
 workspace = true
 
 [[packages]]
@@ -6875,28 +6875,28 @@ workspace = true
 
 [[packages]]
 id = "swarmauri-storage-minio"
-path = "pkgs/40-standards/swarmauri_storage_minio"
-layer = "40-standards"
+path = "pkgs/50-community/swarmauri_storage_minio"
+layer = "50-community"
 order_reason = "single-capability package by default"
 order = 0
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "storage"
 role = "atomic-concrete"
-maturity = "standard"
+maturity = "community"
 workspace = true
 
 [[packages]]
 id = "swarmauri-storage-s3"
-path = "pkgs/40-standards/swarmauri_storage_s3"
-layer = "40-standards"
+path = "pkgs/50-community/swarmauri_storage_s3"
+layer = "50-community"
 order_reason = "single-capability package by default"
 order = 0
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "storage"
 role = "atomic-concrete"
-maturity = "standard"
+maturity = "community"
 workspace = true
 
 [[packages]]
@@ -6914,15 +6914,15 @@ workspace = true
 
 [[packages]]
 id = "swarmauri-storage-s3fs"
-path = "pkgs/40-standards/swarmauri_storage_s3fs"
-layer = "40-standards"
+path = "pkgs/50-community/swarmauri_storage_s3fs"
+layer = "50-community"
 order_reason = "single-capability package by default"
 order = 0
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "storage"
 role = "atomic-concrete"
-maturity = "standard"
+maturity = "community"
 workspace = true
 
 [[packages]]
@@ -9100,8 +9100,8 @@ workspace = true
 id = "swarmauri-storage-floo"
 path = "pkgs/50-community/swarmauri_storage_floo"
 layer = "50-community"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "Floo inherits the layer 50 S3 storage adapter"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "storage"

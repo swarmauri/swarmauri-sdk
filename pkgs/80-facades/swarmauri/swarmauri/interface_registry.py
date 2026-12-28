@@ -405,6 +405,7 @@ class InterfaceRegistry:
         ),
         "swarmauri.ocrs": "swarmauri_base.ocrs.OCRBase",
         "swarmauri.stt": "swarmauri_base.stt.STTBase",
+        "swarmauri.image_storage": "swarmauri_base.storage.ImageStorageBase",
         "swarmauri.storage_adapters": (
             "swarmauri_base.storage.StorageAdapterBase"
         ),

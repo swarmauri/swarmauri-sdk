@@ -842,12 +842,6 @@ class PluginCitizenshipRegistry:
         "swarmauri.storage_adapters.S3OverSftpStorageAdapter": (
             "swarmauri_storage_s3_over_sftp.S3OverSftpStorageAdapter"
         ),
-        "swarmauri.storage_adapters.S3FSStorageAdapter": (
-            "swarmauri_storage_s3fs.S3FSStorageAdapter"
-        ),
-        "swarmauri.storage_adapters.S3StorageAdapter": (
-            "swarmauri_storage_s3.S3StorageAdapter"
-        ),
         "swarmauri.storage_adapters.WebDAVStorageAdapter": (
             "swarmauri_storage_webdav.WebDAVStorageAdapter"
         ),
@@ -1536,9 +1530,6 @@ class PluginCitizenshipRegistry:
         "swarmauri.utils.base64_to_file_path": (
             "swarmauri_standard.utils.base64_to_file_path"
         ),
-        "swarmauri.utils.base64_to_img_url": (
-            "swarmauri_standard.utils.base64_to_img_url"
-        ),
         "swarmauri.utils.base64_to_in_memory_img": (
             "swarmauri_standard.utils.base64_to_in_memory_img"
         ),
@@ -1548,9 +1539,6 @@ class PluginCitizenshipRegistry:
         ),
         "swarmauri.utils.file_path_to_base64": (
             "swarmauri_standard.utils.file_path_to_base64"
-        ),
-        "swarmauri.utils.file_path_to_img_url": (
-            "swarmauri_standard.utils.file_path_to_img_url"
         ),
         "swarmauri.utils.file_path_to_in_memory_img": (
             "swarmauri_standard.utils.file_path_to_in_memory_img"
@@ -1572,9 +1560,6 @@ class PluginCitizenshipRegistry:
         ),
         "swarmauri.utils.in_memory_img_to_file_path": (
             "swarmauri_standard.utils.in_memory_img_to_file_path"
-        ),
-        "swarmauri.utils.in_memory_img_to_img_url": (
-            "swarmauri_standard.utils.in_memory_img_to_img_url"
         ),
         "swarmauri.utils.json_validator": (
             "swarmauri_standard.utils.json_validator"
@@ -1702,6 +1687,21 @@ class PluginCitizenshipRegistry:
     }
     _KNOWN_GROUPS_CACHE: set[str] | None = None
     SECOND_CLASS_REGISTRY: dict[str, str] = {
+        "swarmauri.storage_adapters.MinioStorageAdapter": (
+            "swarmauri_storage_minio.MinioStorageAdapter"
+        ),
+        "swarmauri.storage_adapters.S3StorageAdapter": (
+            "swarmauri_storage_s3.S3StorageAdapter"
+        ),
+        "swarmauri.storage_adapters.S3FSStorageAdapter": (
+            "swarmauri_storage_s3fs.S3FSStorageAdapter"
+        ),
+        "swarmauri.storage_adapters.GithubReleaseStorageAdapter": (
+            "swarmauri_storage_github_release.GithubReleaseStorageAdapter"
+        ),
+        "swarmauri.image_storage.ImgBBStorage": (
+            "swarmauri_storage_imgbb.ImgBBStorage"
+        ),
         "swarmauri.toolkits.ImageToolkit": (
             "swarmauri_toolkit_image.ImageToolkit"
         ),
