@@ -14,6 +14,7 @@ PLAN = ROOT / "docs/mathematics"
 
 @pytest.mark.unit
 def test_contract_coverage(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "pkgs/05-specs/swarmauri_specs"))
     monkeypatch.syspath_prepend(str(ROOT / "pkgs/10-interfaces/swarmauri_core"))
     from swarmauri_core.axioms import CONTRACTS
 

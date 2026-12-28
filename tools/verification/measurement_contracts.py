@@ -63,6 +63,7 @@ def static():
 
     lines = ["from swarmauri_core.measurements import contracts"]
     paths = [
+        ROOT / "pkgs/05-specs/swarmauri_specs",
         ROOT / "pkgs/10-interfaces/swarmauri_core",
         ROOT / "pkgs/15-values/swarmauri_values",
         ROOT / "pkgs/20-bases/swarmauri_base",

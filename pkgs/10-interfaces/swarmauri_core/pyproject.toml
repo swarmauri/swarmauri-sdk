@@ -43,6 +43,8 @@ classifiers = [
 requires-python = ">=3.11,<3.16"
 license-files = ["LICENSE", "NOTICE"]
 
+dependencies = ["swarmauri_specs>=0.1.0,<0.2"]
+
 [dependency-groups]
 dev = [
     "swarmauri_base>=0.12.0,<0.13",
@@ -148,4 +150,5 @@ ignore = [
 ]
 
 [tool.uv.sources]
+swarmauri_specs = { workspace = true }
 swarmauri_base = { workspace = true }

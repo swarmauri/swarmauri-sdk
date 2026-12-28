@@ -64,7 +64,7 @@ Major interface families include:
 
 - Stable abstract interfaces for Swarmauri component packages.
 - Shared types for crypto, signing, key management, transports, billing, and proof-of-possession workflows.
-- Zero runtime dependencies.
+- One runtime dependency, `swarmauri_specs`, for shared wire shapes.
 - Interface-first design for packages that later inherit reusable behavior from `swarmauri_base`.
 - Python 3.11, 3.12, 3.13, 3.14, and 3.15 support.
 
@@ -78,7 +78,7 @@ Major interface families include:
 
 ### Prerequisites
 
-Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/pyproject.toml) declares no direct runtime dependencies. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/pyproject.toml) declares `swarmauri_specs` as the only direct runtime dependency. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -265,7 +265,7 @@ This package declares no command-line, GUI, or plugin entry points in its manife
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_core` are empty in the manifest. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/swarmauri_core/billing/__init__.py).
+Core depends on `swarmauri_specs` for dictionary layouts used by public interfaces. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/swarmauri_core/billing/__init__.py).
 
 ### Protocol Consumers
 

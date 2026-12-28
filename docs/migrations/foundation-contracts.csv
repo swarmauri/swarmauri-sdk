@@ -28,13 +28,13 @@ Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/browsers/IBrowserDialog.py
 Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/browsers/IBrowserDownload.py,IBrowserDownload,save_as
 Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/browsers/IBrowserFrame.py,IBrowserFrame,evaluate_handle
 Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/browsers/IBrowserLocator.py,IBrowserLocator,"click, fill"
-Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/certs/ICertService.py,SubjectSpec,
-Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/certs/ICertService.py,AltNameSpec,
-Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/certs/ICertService.py,BasicConstraintsSpec,
-Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/certs/ICertService.py,KeyUsageSpec,
-Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/certs/ICertService.py,ExtendedKeyUsageSpec,
-Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/certs/ICertService.py,NameConstraintsSpec,
-Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/certs/ICertService.py,CertExtensionSpec,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/certs.py,SubjectSpec,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/certs.py,AltNameSpec,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/certs.py,BasicConstraintsSpec,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/certs.py,KeyUsageSpec,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/certs.py,ExtendedKeyUsageSpec,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/certs.py,NameConstraintsSpec,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/certs.py,CertExtensionSpec,
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/certs/ICertService.py,ICertService,"supports, create_csr, create_self_signed, sign_cert, verify_cert, parse_cert"
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/certs/ICertificateEnrollment.py,ICertificateOrder,"order_id, status, chain, retry_after"
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/certs/ICertificateEnrollment.py,ICertificateEnrollment,"submit_csr, get_order, retrieve_certificate, renew_certificate, revoke_certificate"
@@ -43,10 +43,10 @@ Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/chains/IChainContextLoader
 Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/chains/IChainFactory.py,IChainFactory,"create_chain, get_chain, set_chain, reset_chain, get_chain_steps, set_chain_steps, add_chain_step, remove_chain_step, get_configs, set_configs, get_config, set_config"
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/chunkers/IChunker.py,IChunker,chunk_text
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/cipher_suites/ICipherSuite.py,ICipherSuite,"suite_id, supports, default_alg, normalize, policy, features, lint"
-Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/cipher_suites/types.py,KeyRef,
-Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/cipher_suites/types.py,OpSupports,
-Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/cipher_suites/types.py,Features,
-Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/cipher_suites/types.py,NormalizedDescriptor,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/cipher_suites.py,KeyRef,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/cipher_suites.py,OpSupports,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/cipher_suites.py,Features,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/cipher_suites.py,NormalizedDescriptor,
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/clients/IClient.py,IClient,supports
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/conversations/ICompactingConversation.py,ICompactingConversation,"compaction_trigger_tokens, plan_compaction, preview_compaction, apply_compaction"
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/conversations/IConversation.py,IConversation,"history, add_message, add_messages, get_last, clear_history"
@@ -105,7 +105,7 @@ Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/measurements/types.py,Data
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/measurements/types.py,Series,to_list
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/measurements/types.py,VectorDistance,evaluate
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/metrics/IMetric.py,IMetric,
-Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/middlewares/IMiddleware.py,Message,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/middlewares.py,ASGIMessage,
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/middlewares/IMiddleware.py,ReceiveCallable,__call__
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/middlewares/IMiddleware.py,SendCallable,__call__
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/middlewares/IMiddleware.py,IMiddleware,"on_scope, on_receive, on_send, __call__"
@@ -171,7 +171,7 @@ Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/vectors/IVectorProduct.py,
 Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/vectors/IVectorTransform.py,IVectorTransform,"translate, rotate, reflect, scale, shear, project"
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/video_lipsync/ILipSync.py,ILipSync,"predict, apredict"
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/video_lipsync/IQueuedLipSync.py,IQueuedLipSync,"submit, get_status, iter_events, aiter_events"
-Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/video_lipsync/types.py,LipSyncJobEvent,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/video_lipsync.py,LipSyncJobEvent,
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/vlms/IPredictVision.py,IPredictVision,"predict_vision, apredict_vision, batch, abatch"
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/workflows/IWorkflowDefinition.py,IWorkflowDefinition,definition
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/xmp/IEmbedXMP.py,IEmbedXMP,"supports, read_xmp, write_xmp, remove_xmp"

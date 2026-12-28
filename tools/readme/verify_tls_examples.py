@@ -13,6 +13,7 @@ def main():
         str(root / path)
         for path in (
             "pkgs/20-bases/swarmauri_base",
+            "pkgs/05-specs/swarmauri_specs",
             "pkgs/10-interfaces/swarmauri_core",
             "pkgs/15-values/swarmauri_values",
             "pkgs/00-typing/swarmauri_typing",
