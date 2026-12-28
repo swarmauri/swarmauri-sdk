@@ -97,11 +97,11 @@ class Node:
                     # conversion can fall back: exec may have side effects.
                     pass
             res = self.agent.exec(input_data)
-            logger.debug("node.execute.complete node=%s backend=agent", self.name)
+            logger.debug("node.execute.complete backend=agent")
             return res
         if self.tool:
             res = self.tool.call(input_data)
-            logger.debug("node.execute.complete node=%s backend=tool", self.name)
+            logger.debug("node.execute.complete backend=tool")
             return res
         raise WorkflowError(f"No execution backend for node '{self.name}'")
 
@@ -117,24 +117,20 @@ class Node:
         if self.agent and hasattr(self.agent, "batch"):
             res = self.agent.batch(inputs)
             logger.debug(
-                "node.batch.complete node=%s backend=agent mode=native input_count=%d",
-                self.name,
+                "node.batch.complete backend=agent mode=native input_count=%d",
                 len(inputs),
             )
             return res
         if self.tool and hasattr(self.tool, "batch"):
             res = self.tool.batch(inputs)
             logger.debug(
-                "node.batch.complete node=%s backend=tool mode=native input_count=%d",
-                self.name,
+                "node.batch.complete backend=tool mode=native input_count=%d",
                 len(inputs),
             )
             return res
         res = [self.execute(item) for item in inputs]
         logger.debug(
-            "node.batch.complete node=%s backend=%s mode=per_item input_count=%d",
-            self.name,
-            "agent" if self.agent else "tool",
+            "node.batch.complete mode=per_item input_count=%d",
             len(inputs),
         )
         return res

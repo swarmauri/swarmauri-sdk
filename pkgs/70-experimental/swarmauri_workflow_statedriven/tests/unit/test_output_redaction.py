@@ -1,4 +1,4 @@
-"""Keep workflow inputs, accumulated results, and outputs out of stdout, stderr, and logs."""
+"""Keep workflow payloads out of console output and logs."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ pytestmark = pytest.mark.unit
 
 
 class _UnformattableResult:
-    """Result object whose stringification raises if any output or log formats it."""
+    """Fail if a diagnostic formats this result."""
 
     def __init__(self, label: str) -> None:
         self.label = label
@@ -38,6 +38,10 @@ def _assert_no_markers(
     captured = capsys.readouterr()
     assert captured.out == ""
     assert captured.err == ""
+    for record in caplog.records:
+        if record.name.startswith("swarmauri_workflow_statedriven"):
+            assert all(type(arg) is int for arg in record.args)
+            assert record.exc_info is None
     for marker in markers:
         assert marker not in caplog.text
         for record in caplog.records:
@@ -70,14 +74,20 @@ def test_workflow_run_and_graph_keep_inputs_and_results_out_of_output_and_logs(
     wf.add_state("second", tool=SecondTool())
     wf.add_transition("first", "second", FunctionCondition(lambda _: True))
 
-    with caplog.at_level(logging.DEBUG, logger="swarmauri_workflow_statedriven"):
+    with caplog.at_level(
+        logging.DEBUG, logger="swarmauri_workflow_statedriven"
+    ):
         results = wf.run("first", secret_input)
 
     assert results == {"first": prior_result, "second": final_result}
-    _assert_no_markers(capsys, caplog, (secret_input, prior_result, final_result))
+    _assert_no_markers(
+        capsys,
+        caplog,
+        (secret_input, prior_result, final_result, "first", "second"),
+    )
     messages = [record.getMessage() for record in caplog.records]
-    assert any(msg.startswith("workflow.node.start state=first") for msg in messages)
-    assert any(msg.startswith("workflow.node.start state=second") for msg in messages)
+    assert "workflow.node.start queue_size=0 completed_count=0" in messages
+    assert "workflow.node.start queue_size=0 completed_count=1" in messages
 
     caplog.clear()
     graph = WorkflowGraph()
@@ -85,11 +95,17 @@ def test_workflow_run_and_graph_keep_inputs_and_results_out_of_output_and_logs(
     graph.add_state("second", tool=SecondTool())
     graph.add_transition("first", "second", FunctionCondition(lambda _: True))
 
-    with caplog.at_level(logging.DEBUG, logger="swarmauri_workflow_statedriven"):
+    with caplog.at_level(
+        logging.DEBUG, logger="swarmauri_workflow_statedriven"
+    ):
         graph_results = graph.execute("first", secret_input)
 
     assert graph_results == {"first": prior_result, "second": final_result}
-    _assert_no_markers(capsys, caplog, (secret_input, prior_result, final_result))
+    _assert_no_markers(
+        capsys,
+        caplog,
+        (secret_input, prior_result, final_result, "first", "second"),
+    )
 
 
 def test_node_execute_agent_and_tool_keep_payloads_out_of_output_and_logs(
@@ -109,16 +125,22 @@ def test_node_execute_agent_and_tool_keep_payloads_out_of_output_and_logs(
         def call(self, data: Any) -> str:
             return f"{tool_out}:{data}"
 
-    with caplog.at_level(logging.DEBUG, logger="swarmauri_workflow_statedriven"):
+    with caplog.at_level(
+        logging.DEBUG, logger="swarmauri_workflow_statedriven"
+    ):
         res_agent = Node("agent_node", agent=StubAgent()).execute(agent_in)
         res_tool = Node("tool_node", tool=StubTool()).execute(tool_in)
 
     assert res_agent == f"{agent_out}:{agent_in}"
     assert res_tool == f"{tool_out}:{tool_in}"
-    _assert_no_markers(capsys, caplog, (agent_in, agent_out, tool_in, tool_out))
+    _assert_no_markers(
+        capsys,
+        caplog,
+        (agent_in, agent_out, tool_in, tool_out, "agent_node", "tool_node"),
+    )
     messages = [record.getMessage() for record in caplog.records]
-    assert "node.execute.complete node=agent_node backend=agent" in messages
-    assert "node.execute.complete node=tool_node backend=tool" in messages
+    assert "node.execute.complete backend=agent" in messages
+    assert "node.execute.complete backend=tool" in messages
 
 
 def test_node_batch_native_and_per_item_keep_payloads_out_of_output_and_logs(
@@ -158,19 +180,27 @@ def test_node_batch_native_and_per_item_keep_payloads_out_of_output_and_logs(
         def call(self, data: Any) -> str:
             return f"SYNTH_ITEM_TOOL_OUT_28:{data}"
 
-    with caplog.at_level(logging.DEBUG, logger="swarmauri_workflow_statedriven"):
-        native_a = Node("na", agent=NativeBatchAgent()).batch(
+    with caplog.at_level(
+        logging.DEBUG, logger="swarmauri_workflow_statedriven"
+    ):
+        native_a = Node("SYNTH_BATCH_NAME", agent=NativeBatchAgent()).batch(
             ["SYNTH_BATCH_AGENT_IN_21"]
         )
-        native_t = Node("nt", tool=NativeBatchTool()).batch(["SYNTH_BATCH_TOOL_IN_23"])
-        item_a = Node("ia", agent=PerItemAgent()).batch(["SYNTH_ITEM_AGENT_IN_25"])
-        item_t = Node("it", tool=PerItemTool()).batch(["SYNTH_ITEM_TOOL_IN_27"])
+        native_t = Node("nt", tool=NativeBatchTool()).batch(
+            ["SYNTH_BATCH_TOOL_IN_23"]
+        )
+        item_a = Node("ia", agent=PerItemAgent()).batch(
+            ["SYNTH_ITEM_AGENT_IN_25"]
+        )
+        item_t = Node("it", tool=PerItemTool()).batch(
+            ["SYNTH_ITEM_TOOL_IN_27"]
+        )
 
     assert native_a == ["SYNTH_BATCH_AGENT_OUT_22:SYNTH_BATCH_AGENT_IN_21"]
     assert native_t == ["SYNTH_BATCH_TOOL_OUT_24:SYNTH_BATCH_TOOL_IN_23"]
     assert item_a == ["SYNTH_ITEM_AGENT_OUT_26:SYNTH_ITEM_AGENT_IN_25"]
     assert item_t == ["SYNTH_ITEM_TOOL_OUT_28:SYNTH_ITEM_TOOL_IN_27"]
-    _assert_no_markers(capsys, caplog, markers)
+    _assert_no_markers(capsys, caplog, markers + ("SYNTH_BATCH_NAME",))
 
 
 def test_failures_propagate_single_dispatch_without_logging_exception_text(
@@ -186,7 +216,9 @@ def test_failures_propagate_single_dispatch_without_logging_exception_text(
             calls.append(data)
             raise RuntimeError(f"boom {exc_marker}")
 
-    with caplog.at_level(logging.DEBUG, logger="swarmauri_workflow_statedriven"):
+    with caplog.at_level(
+        logging.DEBUG, logger="swarmauri_workflow_statedriven"
+    ):
         with pytest.raises(RuntimeError, match=exc_marker):
             Node("fail_agent", agent=FailingAgent()).execute(input_marker)
 
@@ -233,10 +265,15 @@ def test_unformattable_results_pass_through_untouched_under_debug_logging(
         def exec(self, data: Any) -> _UnformattableResult:
             return res_wf
 
-    with caplog.at_level(logging.DEBUG, logger="swarmauri_workflow_statedriven"):
+    with caplog.at_level(
+        logging.DEBUG, logger="swarmauri_workflow_statedriven"
+    ):
         assert Node("e", agent=ExecAgent()).execute("payload") is res_exec
         assert exec_calls == 1
-        assert Node("nb", agent=NativeBatchAgent()).batch(["a"]) is res_native_batch
+        assert (
+            Node("nb", agent=NativeBatchAgent()).batch(["a"])
+            is res_native_batch
+        )
         per_item_tool = PerItemTool()
         per_item_out = Node("pi", tool=per_item_tool).batch(["a", "b"])
         assert per_item_out == [res_item_1, res_item_2]
