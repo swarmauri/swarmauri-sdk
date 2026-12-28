@@ -1,10 +1,5 @@
-from enum import StrEnum
+"""Compatibility imports from the shared values layer."""
 
+from swarmauri_values.provenance.enums import Status
 
-class Status(StrEnum):
-    ABSENT = "absent"
-    INVALID = "invalid"
-    VALID_UNTRUSTED = "valid_untrusted"
-    TRUSTED = "trusted"
-    INDETERMINATE = "indeterminate"
-    UNSUPPORTED = "unsupported"
+__all__ = ["Status"]

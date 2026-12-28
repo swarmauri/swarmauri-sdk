@@ -5,7 +5,20 @@ from .IKeyProvider import IKeyProvider
 from .IKeyReferenceResolver import IKeyReferenceResolver
 from .IKeySpec import IKeySpec
 
+from .IKeyProvider import (
+    IKeyAdministration,
+    IKeyLookup,
+    IPublicKeyExport,
+    IKeyDerivation,
+    IRandomBytes,
+)
+
 __all__ = [
+    "IKeyAdministration",
+    "IKeyLookup",
+    "IPublicKeyExport",
+    "IKeyDerivation",
+    "IRandomBytes",
     "IKeyProvider",
     "IKeyReferenceResolver",
     "IKeySpec",

@@ -16,7 +16,7 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-"swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13"]
+"swarmauri_core>=0.12.0,<0.13", "swarmauri_values>=0.1.0,<0.2", "swarmauri_base>=0.12.0,<0.13"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
@@ -28,6 +28,7 @@ QuestionMessage = "swarmauri_message_question:QuestionMessage"
 [tool.uv.sources]
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
+swarmauri_values = { workspace = true }
 
 [tool.readme_standards]
 policy = "package-guide-v1"

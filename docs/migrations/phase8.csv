@@ -1,0 +1,309 @@
+previous,implementation,disposition,audit_target,runtime_checks
+swarmauri_core.agents.IAgentConversation.IAgentConversation,swarmauri_core.agents.IAgentConversation.IAgentConversation,Retained nominal contract,10 / agents protocol,0
+swarmauri_core.agents.IAgentRetrieve.IAgentRetrieve,swarmauri_core.agents.IAgentRetrieve.IAgentRetrieve,Retained nominal contract,10 / narrow access protocol,0
+swarmauri_core.agents.IAgentSystemContext.IAgentSystemContext,swarmauri_core.agents.IAgentSystemContext.IAgentSystemContext,Retained nominal contract,10 / agents protocol,0
+swarmauri_core.agents.IAgentToolkit.IAgentToolkit,swarmauri_core.agents.IAgentToolkit.IAgentToolkit,Retained nominal contract,10 / narrow access protocol,0
+swarmauri_core.agents.IAgentVectorStore.IAgentVectorStore,swarmauri_core.agents.IAgentVectorStore.IAgentVectorStore,Retained nominal contract,10 / narrow access protocol,0
+swarmauri_core.benchmarks.types.IBenchmarkPlan,swarmauri_core.benchmarks.types.IBenchmarkPlan,Retained nominal contract,10 / benchmarks protocol,0
+swarmauri_core.benchmarks.types.IBenchmarkReport,swarmauri_core.benchmarks.types.IBenchmarkReport,Retained nominal contract,10 / benchmarks protocol,0
+swarmauri_core.billing.IBalanceRef.IBalanceRef,swarmauri_core.billing.IBalanceRef.IBalanceRef,Retained nominal contract,10 / billing protocol,1
+swarmauri_core.billing.IBalanceTransfers.IBalanceTransfers,swarmauri_core.billing.IBalanceTransfers.IBalanceTransfers,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IBillingRecord.IBillingRecord,swarmauri_core.billing.IBillingRecord.IBillingRecord,Retained nominal contract,10 / billing protocol,4
+swarmauri_core.billing.IBillingRef.IBillingRef,swarmauri_core.billing.IBillingRef.IBillingRef,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IBillingSpec.IBillingSpec,swarmauri_core.billing.IBillingSpec.IBillingSpec,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.ICheckoutIntentRef.ICheckoutIntentRef,swarmauri_core.billing.ICheckoutIntentRef.ICheckoutIntentRef,Retained nominal contract,10 / billing protocol,1
+swarmauri_core.billing.ICheckoutRequest.ICheckoutRequest,swarmauri_core.billing.ICheckoutRequest.ICheckoutRequest,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.ICouponSpec.ICouponSpec,swarmauri_core.billing.ICouponSpec.ICouponSpec,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.ICustomerRef.ICustomerRef,swarmauri_core.billing.ICustomerRef.ICustomerRef,Retained nominal contract,10 / billing protocol,2
+swarmauri_core.billing.ICustomerSpec.ICustomerSpec,swarmauri_core.billing.ICustomerSpec.ICustomerSpec,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.ICustomers.ICustomers,swarmauri_core.billing.ICustomers.ICustomers,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IHostedCheckout.IHostedCheckout,swarmauri_core.billing.IHostedCheckout.IHostedCheckout,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IInvoiceLineItemSpec.IInvoiceLineItemSpec,swarmauri_core.billing.IInvoiceLineItemSpec.IInvoiceLineItemSpec,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IInvoiceSpec.IInvoiceSpec,swarmauri_core.billing.IInvoiceSpec.IInvoiceSpec,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IInvoicing.IInvoicing,swarmauri_core.billing.IInvoicing.IInvoicing,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IMarketplace.IMarketplace,swarmauri_core.billing.IMarketplace.IMarketplace,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IOnlinePayments.IOnlinePayments,swarmauri_core.billing.IOnlinePayments.IOnlinePayments,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IPaymentIntentRequest.IPaymentIntentRequest,swarmauri_core.billing.IPaymentIntentRequest.IPaymentIntentRequest,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IPaymentMethodRef.IPaymentMethodRef,swarmauri_core.billing.IPaymentMethodRef.IPaymentMethodRef,Retained nominal contract,10 / billing protocol,2
+swarmauri_core.billing.IPaymentMethodSpec.IPaymentMethodSpec,swarmauri_core.billing.IPaymentMethodSpec.IPaymentMethodSpec,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IPaymentMethods.IPaymentMethods,swarmauri_core.billing.IPaymentMethods.IPaymentMethods,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IPaymentRef.IPaymentRef,swarmauri_core.billing.IPaymentRef.IPaymentRef,Retained nominal contract,10 / billing protocol,3
+swarmauri_core.billing.IPayoutRequest.IPayoutRequest,swarmauri_core.billing.IPayoutRequest.IPayoutRequest,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IPayouts.IPayouts,swarmauri_core.billing.IPayouts.IPayouts,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IPriceRef.IPriceRef,swarmauri_core.billing.IPriceRef.IPriceRef,Retained nominal contract,10 / billing protocol,1
+swarmauri_core.billing.IPriceSpec.IPriceSpec,swarmauri_core.billing.IPriceSpec.IPriceSpec,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IProductRef.IProductRef,swarmauri_core.billing.IProductRef.IProductRef,Retained nominal contract,10 / billing protocol,1
+swarmauri_core.billing.IProductSpec.IProductSpec,swarmauri_core.billing.IProductSpec.IProductSpec,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IProductsPrices.IProductsPrices,swarmauri_core.billing.IProductsPrices.IProductsPrices,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IPromotionSpec.IPromotionSpec,swarmauri_core.billing.IPromotionSpec.IPromotionSpec,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IPromotions.IPromotions,swarmauri_core.billing.IPromotions.IPromotions,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IRefundRequest.IRefundRequest,swarmauri_core.billing.IRefundRequest.IRefundRequest,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IRefunds.IRefunds,swarmauri_core.billing.IRefunds.IRefunds,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IReportRequest.IReportRequest,swarmauri_core.billing.IReportRequest.IReportRequest,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IReports.IReports,swarmauri_core.billing.IReports.IReports,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IRisk.IRisk,swarmauri_core.billing.IRisk.IRisk,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.ISplitEntrySpec.ISplitEntrySpec,swarmauri_core.billing.ISplitEntrySpec.ISplitEntrySpec,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.ISplitSpec.ISplitSpec,swarmauri_core.billing.ISplitSpec.ISplitSpec,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.ISubscriptionItemSpec.ISubscriptionItemSpec,swarmauri_core.billing.ISubscriptionItemSpec.ISubscriptionItemSpec,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.ISubscriptionSpec.ISubscriptionSpec,swarmauri_core.billing.ISubscriptionSpec.ISubscriptionSpec,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.ISubscriptions.ISubscriptions,swarmauri_core.billing.ISubscriptions.ISubscriptions,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.ITransferRequest.ITransferRequest,swarmauri_core.billing.ITransferRequest.ITransferRequest,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.billing.IWebhookEventRef.IWebhookEventRef,swarmauri_core.billing.IWebhookEventRef.IWebhookEventRef,Retained nominal contract,10 / billing protocol,1
+swarmauri_core.billing.IWebhooks.IWebhooks,swarmauri_core.billing.IWebhooks.IWebhooks,Retained nominal contract,10 / billing protocol,0
+swarmauri_core.chains.IChainStep.IChainStep,swarmauri_core.chains.IChainStep.IChainStep,Retained nominal contract,10 / chains protocol,0
+swarmauri_core.clients.IClientEvents.IClientEvents,swarmauri_core.clients.IClientEvents.IClientEvents,Retained nominal contract,10 / clients protocol,0
+swarmauri_core.conversations.ICompactionPlan.ICompactionPlan,swarmauri_core.conversations.ICompactionPlan.ICompactionPlan,Retained nominal contract,10 / conversations protocol,0
+swarmauri_core.conversations.IMaxSize.IMaxSize,swarmauri_core.conversations.IMaxSize.IMaxSize,Retained nominal contract,10 / narrow access protocol,0
+swarmauri_core.conversations.ISystemContext.ISystemContext,swarmauri_core.conversations.ISystemContext.ISystemContext,Retained nominal contract,10 / narrow access protocol,0
+swarmauri_core.credential_use.ICredentialRef,swarmauri_core.credential_use.ICredentialRef,Retained nominal contract,10 / credential_use protocol,0
+swarmauri_core.credential_use.ICredentialTarget,swarmauri_core.credential_use.ICredentialTarget,Retained nominal contract,10 / credential_use protocol,0
+swarmauri_core.credential_use.ICredentialRequest,swarmauri_core.credential_use.ICredentialRequest,Retained nominal contract,10 / credential_use protocol,0
+swarmauri_core.credential_use.ICredentialUseResult,swarmauri_core.credential_use.ICredentialUseResult,Retained nominal contract,10 / credential_use protocol,0
+swarmauri_core.credential_use.IVaultStatus,swarmauri_core.credential_use.IVaultStatus,Retained nominal contract,10 / credential_use protocol,0
+swarmauri_core.decisions.IDecision.IDecision,swarmauri_core.decisions.IDecision.IDecision,Retained nominal contract,10 / decisions protocol,0
+swarmauri_core.decisions.IDecisionObservation.IDecisionObservation,swarmauri_core.decisions.IDecisionObservation.IDecisionObservation,Retained nominal contract,10 / decisions protocol,0
+swarmauri_core.decisions.IPendingInteraction.IPendingInteraction,swarmauri_core.decisions.IPendingInteraction.IPendingInteraction,Retained nominal contract,swarmauri_agent_execution,0
+swarmauri_core.delegation.IDelegatedCredential.IDelegatedCredential,swarmauri_core.delegation.IDelegatedCredential.IDelegatedCredential,Retained nominal contract,10 / delegation protocol,0
+swarmauri_core.delegation.IGrant.IGrant,swarmauri_core.delegation.IGrant.IGrant,Retained nominal contract,10 / delegation protocol,0
+swarmauri_core.documents.IDocument.IDocument,swarmauri_core.documents.IDocument.IDocument,Retained nominal contract,10 / documents protocol,0
+swarmauri_core.evaluator_results.ICheckResult.ICheckResult,swarmauri_core.evaluator_results.ICheckResult.ICheckResult,Retained nominal contract,10 / evaluator_results protocol,1
+swarmauri_core.evaluator_results.IEvalResult.IEvalResult,swarmauri_core.evaluator_results.IEvalResult.IEvalResult,Retained nominal contract,10 / evaluator_results protocol,1
+swarmauri_core.evaluator_results.IEvaluationContext.IEvaluationContext,swarmauri_core.evaluator_results.IEvaluationContext.IEvaluationContext,Retained nominal contract,10 / evaluator_results protocol,0
+swarmauri_core.evaluator_results.IEvaluationObservation.IEvaluationObservation,swarmauri_core.evaluator_results.IEvaluationObservation.IEvaluationObservation,Retained nominal contract,10 / evaluator_results protocol,0
+swarmauri_core.evaluator_results.IEvaluationResult.IEvaluationResult,swarmauri_core.evaluator_results.IEvaluationResult.IEvaluationResult,Retained nominal contract,10 / evaluator_results protocol,2
+swarmauri_core.evaluator_results.IEvidence.IEvidence,swarmauri_core.evaluator_results.IEvidence.IEvidence,Retained nominal contract,10 / evaluator_results protocol,0
+swarmauri_core.evaluator_results.IExpectation.IExpectation,swarmauri_core.evaluator_results.IExpectation.IExpectation,Retained nominal contract,10 / evaluator_results protocol,0
+swarmauri_core.evaluator_results.IFinding.IFinding,swarmauri_core.evaluator_results.IFinding.IFinding,Retained nominal contract,10 / evaluator_results protocol,0
+swarmauri_core.evaluator_results.ISubjectRef.ISubjectRef,swarmauri_core.evaluator_results.ISubjectRef.ISubjectRef,Retained nominal contract,10 / evaluator_results protocol,0
+swarmauri_core.executions.IDriverStep.IDriverStep,swarmauri_core.executions.IDriverStep.IDriverStep,Retained nominal contract,10 / executions protocol,0
+swarmauri_core.executions.IExecutionCapabilities.IExecutionCapabilities,swarmauri_core.executions.IExecutionCapabilities.IExecutionCapabilities,Retained nominal contract,10 / executions protocol,0
+swarmauri_core.executions.IExecutionSnapshot.IExecutionSnapshot,swarmauri_core.executions.IExecutionSnapshot.IExecutionSnapshot,Retained nominal contract,10 / executions protocol,0
+swarmauri_core.experiments.types.IExperimentPlan,swarmauri_core.experiments.types.IExperimentPlan,Retained nominal contract,10 / experiments protocol,0
+swarmauri_core.experiments.types.IExperimentResult,swarmauri_core.experiments.types.IExperimentResult,Retained nominal contract,10 / experiments protocol,0
+swarmauri_core.experiments.types.IHoldoutResult,swarmauri_core.experiments.types.IHoldoutResult,Retained nominal contract,10 / experiments protocol,0
+swarmauri_core.geo_stores.IGeoBounds.IGeoBounds,swarmauri_core.geo_stores.IGeoBounds.IGeoBounds,Retained nominal contract,10 / geo_stores protocol,0
+swarmauri_core.geo_stores.IGeoHit.IGeoHit,swarmauri_core.geo_stores.IGeoHit.IGeoHit,Retained nominal contract,10 / geo_stores protocol,0
+swarmauri_core.geo_stores.IGeoPoint.IGeoPoint,swarmauri_core.geo_stores.IGeoPoint.IGeoPoint,Retained nominal contract,10 / geo_stores protocol,3
+swarmauri_core.geo_stores.IGeoRecord.IGeoRecord,swarmauri_core.geo_stores.IGeoRecord.IGeoRecord,Retained nominal contract,10 / geo_stores protocol,0
+swarmauri_core.image_gens.IImageArtifact.IImageArtifact,swarmauri_core.image_gens.IImageArtifact.IImageArtifact,Retained nominal contract,15 / image_gens.ImageArtifact,0
+swarmauri_core.image_stores.IStoredImage.IStoredImage,swarmauri_core.image_stores.IStoredImage.IStoredImage,Retained nominal contract,10 / image_stores protocol,0
+swarmauri_core.intents.IIntent.IIntent,swarmauri_core.intents.IIntent.IIntent,Retained nominal contract,10 / intents protocol,0
+swarmauri_core.invocations.IEdgeAuthorizationBinding.IEdgeAuthorizationBinding,swarmauri_core.invocations.IEdgeAuthorizationBinding.IEdgeAuthorizationBinding,Retained nominal contract,15 / invocations.EdgeAuthorizationBinding,0
+swarmauri_core.invocations.IInvocationContext.IInvocationContext,swarmauri_core.invocations.IInvocationContext.IInvocationContext,Retained nominal contract,10 / invocations protocol,0
+swarmauri_core.invocations.IInvocationRequest.IInvocationRequest,swarmauri_core.invocations.IInvocationRequest.IInvocationRequest,Retained nominal contract,10 / invocations protocol,0
+swarmauri_core.invocations.IInvocationResult.IInvocationResult,swarmauri_core.invocations.IInvocationResult.IInvocationResult,Retained nominal contract,10 / invocations protocol,0
+swarmauri_core.live_models.ILiveCapabilities.ILiveCapabilities,swarmauri_core.live_models.ILiveCapabilities.ILiveCapabilities,Retained nominal contract,15 / live_models.LiveCapabilities,0
+swarmauri_core.live_models.ILiveConfig.ILiveConfig,swarmauri_core.live_models.ILiveConfig.ILiveConfig,Retained nominal contract,10 / live_models protocol,0
+swarmauri_core.live_models.ILiveEvent.ILiveEvent,swarmauri_core.live_models.ILiveEvent.ILiveEvent,Retained nominal contract,10 / live_models protocol,0
+swarmauri_core.live_models.ILiveInput.ILiveInput,swarmauri_core.live_models.ILiveInput.ILiveInput,Retained nominal contract,10 / live_models protocol,0
+swarmauri_core.live_models.ILiveToolCall.ILiveToolCall,swarmauri_core.live_models.ILiveToolCall.ILiveToolCall,Retained structural contract,15 / live tool call and result payloads,0
+swarmauri_core.measurements.IThreshold.IThreshold,swarmauri_core.measurements.IThreshold.IThreshold,Retained nominal contract,15 / threshold settings,0
+swarmauri_core.measurements.types.IMeasurementResult,swarmauri_core.measurements.types.IMeasurementResult,Retained nominal contract,15 / measurements.MeasurementResult,0
+swarmauri_core.measurements.types.IConfusionMatrix,swarmauri_core.measurements.types.IConfusionMatrix,Retained nominal contract,10 / measurements protocol,0
+swarmauri_core.measurements.types.IObservation,swarmauri_core.measurements.types.IObservation,Retained nominal contract,10 / measurements protocol,0
+swarmauri_core.messages.IMessage.IMessage,swarmauri_core.messages.IMessage.IMessage,Retained nominal contract,10 / messages protocol,8
+swarmauri_core.models.IEmbeddingModel.IEmbeddingRequest,swarmauri_core.models.IEmbeddingModel.IEmbeddingRequest,Retained nominal contract,10 / models protocol,0
+swarmauri_core.models.IEmbeddingModel.IEmbeddingResult,swarmauri_core.models.IEmbeddingModel.IEmbeddingResult,Retained nominal contract,10 / models protocol,0
+swarmauri_core.models.IModelCapabilities.IModelCapabilities,swarmauri_core.models.IModelCapabilities.IModelCapabilities,Retained nominal contract,10 / models protocol,0
+swarmauri_core.models.ITextGenerationModel.IGenerationRequest,swarmauri_core.models.ITextGenerationModel.IGenerationRequest,Retained nominal contract,10 / models protocol,0
+swarmauri_core.models.ITextGenerationModel.IGenerationResult,swarmauri_core.models.ITextGenerationModel.IGenerationResult,Retained nominal contract,10 / models protocol,0
+swarmauri_core.mre_crypto.IMultiRecipientEnvelope.IMultiRecipientEnvelope,swarmauri_core.mre_crypto.IMultiRecipientEnvelope.IMultiRecipientEnvelope,Retained nominal contract,10 / mre_crypto protocol,0
+swarmauri_core.mre_crypto.IRecipientInfo.IRecipientInfo,swarmauri_core.mre_crypto.IRecipientInfo.IRecipientInfo,Retained nominal contract,10 / mre_crypto protocol,0
+swarmauri_core.permissions.IAuthorizationDecision.IAuthorizationDecision,swarmauri_core.permissions.IAuthorizationDecision.IAuthorizationDecision,Retained nominal contract,10 / permissions protocol,0
+swarmauri_core.permissions.IPermission.IPermission,swarmauri_core.permissions.IPermission.IPermission,Retained nominal contract,10 / permissions protocol,0
+swarmauri_core.pop.ICnfBinding.ICnfBinding,swarmauri_core.pop.ICnfBinding.ICnfBinding,Retained nominal contract,10 / pop protocol,0
+swarmauri_core.pop.IHttpParts.IHttpParts,swarmauri_core.pop.IHttpParts.IHttpParts,Retained nominal contract,10 / pop protocol,0
+swarmauri_core.pop.IPoPVerifyPolicy.IPoPVerifyPolicy,swarmauri_core.pop.IPoPVerifyPolicy.IPoPVerifyPolicy,Retained nominal contract,10 / pop protocol,0
+swarmauri_core.processes.IProcessEvent.IProcessEvent,swarmauri_core.processes.IProcessEvent.IProcessEvent,Retained nominal contract,10 / processes protocol,0
+swarmauri_core.processes.IProcessHandle.IProcessHandle,swarmauri_core.processes.IProcessHandle.IProcessHandle,Retained nominal contract,10 / processes protocol,0
+swarmauri_core.processes.IProcessOutput.IProcessOutput,swarmauri_core.processes.IProcessOutput.IProcessOutput,Retained nominal contract,10 / processes protocol,0
+swarmauri_core.processes.IProcessRequest.IProcessRequest,swarmauri_core.processes.IProcessRequest.IProcessRequest,Retained nominal contract,10 / processes protocol,0
+swarmauri_core.run_stores.IRunCheckpoint.IRunCheckpoint,swarmauri_core.run_stores.IRunCheckpoint.IRunCheckpoint,Retained nominal contract,10 / run_stores protocol,0
+swarmauri_core.skills.ISkill.ISkill,swarmauri_core.skills.ISkill.ISkill,Retained nominal contract,10 / skills protocol,0
+swarmauri_core.tasks.ITaskRecord.ITaskRecord,swarmauri_core.tasks.ITaskRecord.ITaskRecord,Retained nominal contract,10 / tasks protocol,0
+swarmauri_core.tool_llms.IProposedToolCall.IProposedToolCall,swarmauri_core.tool_llms.IProposedToolCall.IProposedToolCall,Retained nominal contract,10 / tool_llms protocol,0
+swarmauri_core.tool_llms.IToolStep.IToolStep,swarmauri_core.tool_llms.IToolStep.IToolStep,Retained nominal contract,10 / tool_llms protocol,0
+swarmauri_core.tool_llms.IToolStepResult.IToolStepResult,swarmauri_core.tool_llms.IToolStepResult.IToolStepResult,Retained nominal contract,10 / tool_llms protocol,0
+swarmauri_core.tools.IParameter.IParameter,swarmauri_core.tools.IParameter.IParameter,Retained nominal contract,15 / tools.Parameter,0
+swarmauri_core.tools.IToolDefinition.IToolDefinition,swarmauri_core.tools.IToolDefinition.IToolDefinition,Retained nominal contract,10 / tools protocol,0
+swarmauri_core.tracing.IChainTracer.IChainTracer,swarmauri_core.tracing.IChainTracer.IChainTracer,Retained nominal contract,10 / tracing protocol,0
+swarmauri_core.tracing.ITraceContext.ITraceContext,swarmauri_core.tracing.ITraceContext.ITraceContext,Retained nominal contract,10 / tracing protocol,0
+swarmauri_core.tracing.ITracer.ITracer,swarmauri_core.tracing.ITracer.ITracer,Retained nominal contract,10 / tracing protocol,0
+swarmauri_core.transports.ITransportCapabilities.ITransportCapabilities,swarmauri_core.transports.ITransportCapabilities.ITransportCapabilities,Retained nominal contract,10 / transports protocol,0
+swarmauri_core.transports.i_http_response.IHttpResponse,swarmauri_core.transports.i_http_response.IHttpResponse,Retained nominal contract,10 / transports protocol,0
+swarmauri_core.workflows.IEdgeDefinition.IEdgeDefinition,swarmauri_core.workflows.IEdgeDefinition.IEdgeDefinition,Retained nominal contract,10 / workflows protocol,0
+swarmauri_core.workflows.IGraphDefinition.IGraphDefinition,swarmauri_core.workflows.IGraphDefinition.IGraphDefinition,Retained nominal contract,10 / workflows protocol,0
+swarmauri_core.workflows.INodeDefinition.INodeDefinition,swarmauri_core.workflows.INodeDefinition.INodeDefinition,Retained nominal contract,10 / workflows protocol,0
+swarmauri_core.workflows.IServiceBinding.IServiceBinding,swarmauri_core.workflows.IServiceBinding.IServiceBinding,Retained nominal contract,swarmauri_invoker_default,0
+swarmauri_base.axioms.enums.Property,swarmauri_values.axioms.enums.Property,Moved with compatibility alias,15 / axioms.Property,0
+swarmauri_base.benchmarks.BenchmarkPlan.BenchmarkPlan,swarmauri_values.benchmarks.BenchmarkPlan.BenchmarkPlan,Split portable data from runtime binding,15 / portable plan data + runner bindings,0
+swarmauri_base.benchmarks.BenchmarkReport.BenchmarkReport,swarmauri_values.benchmarks.BenchmarkReport.BenchmarkReport,Moved with compatibility alias,15 / benchmarks.BenchmarkReport,0
+swarmauri_base.billing.BalanceRef.BalanceRef,swarmauri_values.billing.BalanceRef.BalanceRef,Moved with compatibility alias,15 / billing.balance.BalanceRef,0
+swarmauri_base.billing.CheckoutIntentRef.CheckoutIntentRef,swarmauri_values.billing.CheckoutIntentRef.CheckoutIntentRef,Moved with compatibility alias,15 / billing.checkout.CheckoutIntentRef,0
+swarmauri_base.billing.CheckoutRequest.CheckoutRequest,swarmauri_values.billing.CheckoutRequest.CheckoutRequest,Moved with compatibility alias,15 / billing.checkout.CheckoutRequest,0
+swarmauri_base.billing.CouponSpec.CouponSpec,swarmauri_values.billing.CouponSpec.CouponSpec,Moved with compatibility alias,15 / billing.promotions.CouponSpec,0
+swarmauri_base.billing.CustomerRef.CustomerRef,swarmauri_values.billing.CustomerRef.CustomerRef,Moved with compatibility alias,15 / billing.customers.CustomerRef,0
+swarmauri_base.billing.CustomerSpec.CustomerSpec,swarmauri_values.billing.CustomerSpec.CustomerSpec,Moved with compatibility alias,15 / billing.customers.CustomerSpec,0
+swarmauri_base.billing.InvoiceLineItemSpec.InvoiceLineItemSpec,swarmauri_values.billing.InvoiceLineItemSpec.InvoiceLineItemSpec,Moved with compatibility alias,15 / billing.invoices.InvoiceLineItemSpec,0
+swarmauri_base.billing.InvoiceSpec.InvoiceSpec,swarmauri_values.billing.InvoiceSpec.InvoiceSpec,Moved with compatibility alias,15 / billing.invoices.InvoiceSpec,0
+swarmauri_base.billing.PaymentIntentRequest.PaymentIntentRequest,swarmauri_values.billing.PaymentIntentRequest.PaymentIntentRequest,Moved with compatibility alias,15 / billing.payments.PaymentIntentRequest,0
+swarmauri_base.billing.PaymentMethodRef.PaymentMethodRef,swarmauri_values.billing.PaymentMethodRef.PaymentMethodRef,Moved with compatibility alias,15 / billing.methods.PaymentMethodRef,0
+swarmauri_base.billing.PaymentMethodSpec.PaymentMethodSpec,swarmauri_values.billing.PaymentMethodSpec.PaymentMethodSpec,Moved with compatibility alias,15 / billing.methods.PaymentMethodSpec,0
+swarmauri_base.billing.PaymentRef.PaymentRef,swarmauri_values.billing.PaymentRef.PaymentRef,Moved with compatibility alias,15 / billing.payments.PaymentRef,0
+swarmauri_base.billing.PayoutRequest.PayoutRequest,swarmauri_values.billing.PayoutRequest.PayoutRequest,Moved with compatibility alias,15 / billing.payouts.PayoutRequest,0
+swarmauri_base.billing.PriceRef.PriceRef,swarmauri_values.billing.PriceRef.PriceRef,Moved with compatibility alias,15 / billing.catalog.PriceRef,0
+swarmauri_base.billing.PriceSpec.PriceSpec,swarmauri_values.billing.PriceSpec.PriceSpec,Moved with compatibility alias,15 / billing.catalog.PriceSpec,0
+swarmauri_base.billing.ProductRef.ProductRef,swarmauri_values.billing.ProductRef.ProductRef,Moved with compatibility alias,15 / billing.catalog.ProductRef,0
+swarmauri_base.billing.ProductSpec.ProductSpec,swarmauri_values.billing.ProductSpec.ProductSpec,Moved with compatibility alias,15 / billing.catalog.ProductSpec,0
+swarmauri_base.billing.PromotionSpec.PromotionSpec,swarmauri_values.billing.PromotionSpec.PromotionSpec,Moved with compatibility alias,15 / billing.promotions.PromotionSpec,0
+swarmauri_base.billing.RefundRequest.RefundRequest,swarmauri_values.billing.RefundRequest.RefundRequest,Moved with compatibility alias,15 / billing.refunds.RefundRequest,0
+swarmauri_base.billing.ReportRequest.ReportRequest,swarmauri_values.billing.ReportRequest.ReportRequest,Moved with compatibility alias,15 / billing.reports.ReportRequest,0
+swarmauri_base.billing.SplitEntrySpec.SplitEntrySpec,swarmauri_values.billing.SplitEntrySpec.SplitEntrySpec,Moved with compatibility alias,15 / billing.marketplace.SplitEntrySpec,0
+swarmauri_base.billing.SplitSpec.SplitSpec,swarmauri_values.billing.SplitSpec.SplitSpec,Moved with compatibility alias,15 / billing.marketplace.SplitSpec,0
+swarmauri_base.billing.SubscriptionItemSpec.SubscriptionItemSpec,swarmauri_values.billing.SubscriptionItemSpec.SubscriptionItemSpec,Moved with compatibility alias,15 / billing.subscriptions.SubscriptionItemSpec,0
+swarmauri_base.billing.SubscriptionSpec.SubscriptionSpec,swarmauri_values.billing.SubscriptionSpec.SubscriptionSpec,Moved with compatibility alias,15 / billing.subscriptions.SubscriptionSpec,0
+swarmauri_base.billing.TransferRequest.TransferRequest,swarmauri_values.billing.TransferRequest.TransferRequest,Moved with compatibility alias,15 / billing.balance.TransferRequest,0
+swarmauri_base.billing.WebhookEventRef.WebhookEventRef,swarmauri_values.billing.WebhookEventRef.WebhookEventRef,Moved with compatibility alias,15 / billing.webhooks.WebhookEventRef,0
+swarmauri_base.conversations.CompactionPlan.CompactionPlan,swarmauri_values.conversations.CompactionPlan.CompactionPlan,Moved with compatibility alias,15 / conversations.CompactionPlan,0
+swarmauri_base.credential_use.CredentialRef.CredentialRef,swarmauri_values.credential_use.CredentialRef.CredentialRef,Moved with compatibility alias,15 / credential_use.CredentialRef,1
+swarmauri_base.credential_use.CredentialRequest.CredentialRequest,swarmauri_values.credential_use.CredentialRequest.CredentialRequest,Moved with compatibility alias,15 / credential_use.CredentialRequest,0
+swarmauri_base.credential_use.CredentialTarget.CredentialTarget,swarmauri_values.credential_use.CredentialTarget.CredentialTarget,Moved with compatibility alias,15 / credential_use.CredentialTarget,1
+swarmauri_base.credential_use.CredentialUseResult.CredentialUseResult,swarmauri_values.credential_use.CredentialUseResult.CredentialUseResult,Moved with compatibility alias,15 / credential_use.CredentialUseResult,0
+swarmauri_base.credential_use.VaultStatus.VaultStatus,swarmauri_values.credential_use.VaultStatus.VaultStatus,Moved with compatibility alias,15 / credential_use.VaultStatus,0
+swarmauri_base.credential_use.enums.Outcome,swarmauri_values.credential_use.enums.Outcome,Moved with compatibility alias,15 / credential_use.Outcome,1
+swarmauri_base.decisions.Decision.Decision,swarmauri_values.decisions.Decision.Decision,Moved with compatibility alias,15 / decisions.Decision,1
+swarmauri_base.decisions.DecisionObservation.DecisionObservation,swarmauri_values.decisions.DecisionObservation.DecisionObservation,Moved with compatibility alias,15 / decisions.DecisionObservation,0
+swarmauri_base.decisions.PendingInteraction.PendingInteraction,swarmauri_values.decisions.PendingInteraction.PendingInteraction,Moved with compatibility alias,swarmauri_agent_execution,0
+swarmauri_base.delegation.DelegatedCredential.DelegatedCredential,swarmauri_values.delegation.DelegatedCredential.DelegatedCredential,Moved with compatibility alias,15 / delegation.DelegatedCredential,0
+swarmauri_base.delegation.Grant.Grant,swarmauri_values.delegation.Grant.Grant,Moved with compatibility alias,15 / delegation.Grant,0
+swarmauri_base.documents.DocumentBase.DocumentBase,swarmauri_values.documents.Document.Document,Value with registered legacy adapter,15 / canonical domain representation,0
+swarmauri_base.evaluator_results.CheckResult.CheckResult,swarmauri_values.evaluator_results.CheckResult.CheckResult,Moved with compatibility alias,15 / evaluation.checks.CheckResult,0
+swarmauri_base.evaluator_results.EvalResultBase.EvalResultBase,swarmauri_values.evaluator_results.EvalResult.EvalResult,Split portable data from runtime binding,15 / canonical domain representation,0
+swarmauri_base.evaluator_results.EvaluationContext.EvaluationContext,swarmauri_values.evaluator_results.EvaluationContext.EvaluationContext,Moved with compatibility alias,15 / evaluation.context.EvaluationContext,0
+swarmauri_base.evaluator_results.EvaluationObservation.EvaluationObservation,swarmauri_values.evaluator_results.EvaluationObservation.EvaluationObservation,Moved with compatibility alias,15 / evaluation.checks.EvaluationObservation,0
+swarmauri_base.evaluator_results.EvaluationResult.EvaluationResult,swarmauri_values.evaluator_results.EvaluationResult.EvaluationResult,Moved with compatibility alias,15 / evaluation.results.EvaluationResult,0
+swarmauri_base.evaluator_results.Evidence.Evidence,swarmauri_values.evaluator_results.Evidence.Evidence,Moved with compatibility alias,15 / evaluation.checks.Evidence,0
+swarmauri_base.evaluator_results.Expectation.Expectation,swarmauri_values.evaluator_results.Expectation.Expectation,Moved with compatibility alias,15 / evaluation.checks.Expectation,0
+swarmauri_base.evaluator_results.Finding.Finding,swarmauri_values.evaluator_results.Finding.Finding,Moved with compatibility alias,15 / evaluation.checks.Finding,0
+swarmauri_base.evaluator_results.SubjectRef.SubjectRef,swarmauri_values.evaluator_results.SubjectRef.SubjectRef,Moved with compatibility alias,15 / evaluation.context.SubjectRef,0
+swarmauri_base.evaluator_results.subjects.RepositorySnapshot,swarmauri_values.evaluator_results.subjects.RepositorySnapshot,Moved with compatibility alias,swarmauri_evaluator_repository,0
+swarmauri_base.evaluator_results.subjects.Candidate,swarmauri_values.evaluator_results.subjects.Candidate,Moved with compatibility alias,swarmauri_evaluator_candidate,0
+swarmauri_base.evaluators.dimensions.Criterion,swarmauri_values.evaluators.dimensions.Criterion,Moved with compatibility alias,15 / evaluation.Criterion,0
+swarmauri_base.evaluators.dimensions.Assessment,swarmauri_values.evaluators.dimensions.Assessment,Moved with compatibility alias,15 / evaluation.Assessment,0
+swarmauri_base.executions.DriverStep.DriverStep,swarmauri_values.executions.DriverStep.DriverStep,Moved with compatibility alias,15 / executions.DriverStep,0
+swarmauri_base.executions.ExecutionCapabilities.ExecutionCapabilities,swarmauri_values.executions.ExecutionCapabilities.ExecutionCapabilities,Moved with compatibility alias,15 / executions.ExecutionCapabilities,0
+swarmauri_base.executions.ExecutionSnapshot.ExecutionSnapshot,swarmauri_values.executions.ExecutionSnapshot.ExecutionSnapshot,Moved with compatibility alias,15 / executions.ExecutionSnapshot,0
+swarmauri_base.experiments.ExperimentPlan.ExperimentPlan,swarmauri_values.experiments.ExperimentPlan.ExperimentPlan,Split portable data from runtime binding,15 / portable plan data + runner bindings,0
+swarmauri_base.experiments.ExperimentResult.ExperimentResult,swarmauri_values.experiments.ExperimentResult.ExperimentResult,Moved with compatibility alias,15 / experiments.ExperimentResult,0
+swarmauri_base.experiments.HoldoutResult.HoldoutResult,swarmauri_values.experiments.HoldoutResult.HoldoutResult,Moved with compatibility alias,15 / experiments.HoldoutResult,0
+swarmauri_base.geo_stores.GeoBounds.GeoBounds,swarmauri_values.geo_stores.GeoBounds.GeoBounds,Moved with compatibility alias,15 / geo_stores.GeoBounds,0
+swarmauri_base.geo_stores.GeoHit.GeoHit,swarmauri_values.geo_stores.GeoHit.GeoHit,Moved with compatibility alias,15 / geo_stores.GeoHit,0
+swarmauri_base.geo_stores.GeoPoint.GeoPoint,swarmauri_values.geo_stores.GeoPoint.GeoPoint,Moved with compatibility alias,15 / geo_stores.GeoPoint,0
+swarmauri_base.geo_stores.GeoRecord.GeoRecord,swarmauri_values.geo_stores.GeoRecord.GeoRecord,Moved with compatibility alias,15 / geo_stores.GeoRecord,0
+swarmauri_base.image_gens.ImageArtifact.ImageArtifact,swarmauri_values.image_gens.ImageArtifact.ImageArtifact,Moved with compatibility alias,15 / images.generation.ImageArtifact,0
+swarmauri_base.image_stores.StoredImage.StoredImage,swarmauri_values.image_stores.StoredImage.StoredImage,Moved with compatibility alias,15 / images.storage.StoredImage,0
+swarmauri_base.intents.Intent.Intent,swarmauri_values.intents.Intent.Intent,Moved with compatibility alias,15 / intents.Intent,0
+swarmauri_base.invocations.EdgeAuthorizationBinding.EdgeAuthorizationBinding,swarmauri_values.invocations.EdgeAuthorizationBinding.EdgeAuthorizationBinding,Moved with compatibility alias,15 / invocations.authorization.EdgeAuthorizationBinding,0
+swarmauri_base.invocations.InvocationContext.InvocationContext,swarmauri_values.invocations.InvocationContext.InvocationContext,Moved with compatibility alias,15 / invocations.InvocationContext,0
+swarmauri_base.invocations.InvocationRequest.InvocationRequest,swarmauri_values.invocations.InvocationRequest.InvocationRequest,Moved with compatibility alias,15 / invocations.InvocationRequest,0
+swarmauri_base.invocations.InvocationResult.InvocationResult,swarmauri_values.invocations.InvocationResult.InvocationResult,Moved with compatibility alias,15 / invocations.InvocationResult,0
+swarmauri_base.live_models.LiveCapabilities.LiveCapabilities,swarmauri_values.live_models.LiveCapabilities.LiveCapabilities,Moved with compatibility alias,15 / live_models.LiveCapabilities,0
+swarmauri_base.live_models.LiveConfig.LiveConfig,swarmauri_values.live_models.LiveConfig.LiveConfig,Moved with compatibility alias,15 / live_models.LiveConfig,0
+swarmauri_base.live_models.LiveCorrelation.LiveCorrelation,swarmauri_values.live_models.LiveCorrelation.LiveCorrelation,Moved with compatibility alias,15 / live_models.LiveCorrelation,0
+swarmauri_base.live_models.LiveEventBase.LiveEventBase,swarmauri_values.live_models.LiveEventBase.LiveEventBase,Moved with compatibility alias,15 / canonical domain representation,0
+swarmauri_base.live_models.LiveInputBase.LiveInputBase,swarmauri_values.live_models.LiveInputBase.LiveInputBase,Moved with compatibility alias,15 / canonical domain representation,0
+swarmauri_base.live_models.LiveSessionState.LiveSessionState,swarmauri_values.live_models.LiveSessionState.LiveSessionState,Moved with compatibility alias,15 / live_models.LiveSessionState,0
+swarmauri_base.live_models.events.AudioDeltaEvent.AudioDeltaEvent,swarmauri_values.live_models.events.AudioDeltaEvent.AudioDeltaEvent,Moved with compatibility alias,15 / live_models.AudioDeltaEvent,1
+swarmauri_base.live_models.events.InputTranscriptDeltaEvent.InputTranscriptDeltaEvent,swarmauri_values.live_models.events.InputTranscriptDeltaEvent.InputTranscriptDeltaEvent,Moved with compatibility alias,15 / live_models.InputTranscriptDeltaEvent,1
+swarmauri_base.live_models.events.InterruptionEvent.InterruptionEvent,swarmauri_values.live_models.events.InterruptionEvent.InterruptionEvent,Moved with compatibility alias,15 / live_models.InterruptionEvent,1
+swarmauri_base.live_models.events.OutputTranscriptDeltaEvent.OutputTranscriptDeltaEvent,swarmauri_values.live_models.events.OutputTranscriptDeltaEvent.OutputTranscriptDeltaEvent,Moved with compatibility alias,15 / live_models.OutputTranscriptDeltaEvent,1
+swarmauri_base.live_models.events.SessionErrorEvent.SessionErrorEvent,swarmauri_values.live_models.events.SessionErrorEvent.SessionErrorEvent,Moved with compatibility alias,15 / live_models.SessionErrorEvent,0
+swarmauri_base.live_models.events.SessionLifecycleEvent.SessionLifecycleEvent,swarmauri_values.live_models.events.SessionLifecycleEvent.SessionLifecycleEvent,Moved with compatibility alias,15 / live_models.SessionLifecycleEvent,0
+swarmauri_base.live_models.events.SessionResumptionEvent.SessionResumptionEvent,swarmauri_values.live_models.events.SessionResumptionEvent.SessionResumptionEvent,Moved with compatibility alias,15 / live_models.SessionResumptionEvent,0
+swarmauri_base.live_models.events.TextDeltaEvent.TextDeltaEvent,swarmauri_values.live_models.events.TextDeltaEvent.TextDeltaEvent,Moved with compatibility alias,15 / live_models.TextDeltaEvent,1
+swarmauri_base.live_models.events.ToolCallEvent.ToolCallEvent,swarmauri_values.live_models.events.ToolCallEvent.ToolCallEvent,Moved with compatibility alias,15 / live_models.ToolCallEvent,3
+swarmauri_base.live_models.events.ToolCancellationEvent.ToolCancellationEvent,swarmauri_values.live_models.events.ToolCancellationEvent.ToolCancellationEvent,Moved with compatibility alias,15 / live_models.ToolCancellationEvent,2
+swarmauri_base.live_models.events.TurnCompleteEvent.TurnCompleteEvent,swarmauri_values.live_models.events.TurnCompleteEvent.TurnCompleteEvent,Moved with compatibility alias,15 / live_models.TurnCompleteEvent,3
+swarmauri_base.live_models.events.UsageEvent.UsageEvent,swarmauri_values.live_models.events.UsageEvent.UsageEvent,Moved with compatibility alias,15 / live_models.UsageEvent,1
+swarmauri_base.live_models.inputs.AudioInput.AudioInput,swarmauri_values.live_models.inputs.AudioInput.AudioInput,Moved with compatibility alias,15 / live_models.AudioInput,0
+swarmauri_base.live_models.inputs.CommitTurnInput.CommitTurnInput,swarmauri_values.live_models.inputs.CommitTurnInput.CommitTurnInput,Moved with compatibility alias,15 / live_models.CommitTurnInput,0
+swarmauri_base.live_models.inputs.ImageInput.ImageInput,swarmauri_values.live_models.inputs.ImageInput.ImageInput,Moved with compatibility alias,15 / live_models.ImageInput,0
+swarmauri_base.live_models.inputs.InterruptInput.InterruptInput,swarmauri_values.live_models.inputs.InterruptInput.InterruptInput,Moved with compatibility alias,15 / live_models.InterruptInput,0
+swarmauri_base.live_models.inputs.TextInput.TextInput,swarmauri_values.live_models.inputs.TextInput.TextInput,Moved with compatibility alias,15 / live_models.TextInput,0
+swarmauri_base.live_models.inputs.ToolResultInput.ToolResultInput,swarmauri_values.live_models.inputs.ToolResultInput.ToolResultInput,Moved with compatibility alias,15 / live_models.ToolResultInput,0
+swarmauri_base.live_models.inputs.VideoInput.VideoInput,swarmauri_values.live_models.inputs.VideoInput.VideoInput,Moved with compatibility alias,15 / live_models.VideoInput,0
+swarmauri_base.measurements.ConfusionMatrix.ConfusionMatrix,swarmauri_values.measurements.ConfusionMatrix.ConfusionMatrix,Moved with compatibility alias,15 / measurements.ConfusionMatrix,0
+swarmauri_base.measurements.MeasurementResult.MeasurementResult,swarmauri_values.measurements.MeasurementResult.MeasurementResult,Moved with compatibility alias,15 / measurements.MeasurementResult,0
+swarmauri_base.measurements.Observation.Observation,swarmauri_values.measurements.Observation.Observation,Moved with compatibility alias,15 / measurements.Observation,1
+swarmauri_base.measurements.binary.BinaryComparison,swarmauri_values.measurements.binary.BinaryComparison,Moved with compatibility alias,15 / counts and pure projections + measurement adapters,0
+swarmauri_base.messages.MessageBase.MessageBase,swarmauri_values.messages.Message.Message,Value with registered legacy adapter,15 / canonical domain representation,0
+swarmauri_base.messages.content.TextContent,swarmauri_values.messages.content.TextContent,Moved with compatibility alias,15 / messages.content,0
+swarmauri_base.messages.content.ImageUrlContent,swarmauri_values.messages.content.ImageUrlContent,Moved with compatibility alias,15 / messages.content,0
+swarmauri_base.middlewares.http.Address,swarmauri_values.middlewares.http.Address,Moved with compatibility alias,15 / middleware.Address,0
+swarmauri_base.middlewares.http.URL,swarmauri_values.middlewares.http.URL,Moved with compatibility alias,15 / middleware.URL,0
+swarmauri_base.middlewares.http._URLProtocol,swarmauri_core.middlewares.http._URLProtocol,Moved protocol with compatibility alias,10 / middleware protocols,0
+swarmauri_base.middlewares.http._AddressProtocol,swarmauri_core.middlewares.http._AddressProtocol,Moved protocol with compatibility alias,10 / middleware protocols,0
+swarmauri_base.middlewares.http.RequestProtocol,swarmauri_core.middlewares.http.RequestProtocol,Moved protocol with compatibility alias,10 / middleware protocols,0
+swarmauri_base.middlewares.http._MutableHeadersProtocol,swarmauri_core.middlewares.http._MutableHeadersProtocol,Moved protocol with compatibility alias,10 / middleware protocols,0
+swarmauri_base.middlewares.http.StreamingResponseProtocol,swarmauri_core.middlewares.http.StreamingResponseProtocol,Moved protocol with compatibility alias,10 / middleware protocols,0
+swarmauri_base.middlewares.http.ResponseProtocol,swarmauri_core.middlewares.http.ResponseProtocol,Moved protocol with compatibility alias,10 / middleware protocols,0
+swarmauri_base.middlewares.http.CallNext,swarmauri_core.middlewares.http.CallNext,Moved protocol with compatibility alias,10 / middleware protocols,0
+swarmauri_base.model_providers.ProviderConnectionConfig.ProviderConnectionConfig,swarmauri_values.model_providers.ProviderConnectionConfig.ProviderConnectionConfig,Split portable data from runtime binding,15 / safe endpoint configuration + provider auth,0
+swarmauri_base.models.EmbeddingRequest.EmbeddingRequest,swarmauri_values.models.EmbeddingRequest.EmbeddingRequest,Moved with compatibility alias,15 / models.embedding.EmbeddingRequest,0
+swarmauri_base.models.EmbeddingResult.EmbeddingResult,swarmauri_values.models.EmbeddingResult.EmbeddingResult,Moved with compatibility alias,15 / models.embedding.EmbeddingResult,0
+swarmauri_base.models.GenerationRequest.GenerationRequest,swarmauri_values.models.GenerationRequest.GenerationRequest,Moved with compatibility alias,15 / models.generation.GenerationRequest,0
+swarmauri_base.models.GenerationResult.GenerationResult,swarmauri_values.models.GenerationResult.GenerationResult,Moved with compatibility alias,15 / models.generation.GenerationResult,0
+swarmauri_base.models.ModelCapabilities.ModelCapabilities,swarmauri_values.models.ModelCapabilities.ModelCapabilities,Moved with compatibility alias,15 / models.ModelCapabilities,0
+swarmauri_base.mre_crypto.MultiRecipientEnvelope.MultiRecipientEnvelope,swarmauri_values.mre_crypto.MultiRecipientEnvelope.MultiRecipientEnvelope,Moved with compatibility alias,15 / mre_crypto.MultiRecipientEnvelope,0
+swarmauri_base.mre_crypto.RecipientInfo.RecipientInfo,swarmauri_values.mre_crypto.RecipientInfo.RecipientInfo,Moved with compatibility alias,15 / mre_crypto.RecipientInfo,0
+swarmauri_base.mre_crypto.enums.MreMode,swarmauri_values.mre_crypto.enums.MreMode,Moved with compatibility alias,15 / mre_crypto.MreMode,0
+swarmauri_base.permissions.AuthorizationDecision.AuthorizationDecision,swarmauri_values.permissions.AuthorizationDecision.AuthorizationDecision,Moved with compatibility alias,15 / permissions.AuthorizationDecision,0
+swarmauri_base.permissions.Permission.Permission,swarmauri_values.permissions.Permission.Permission,Moved with compatibility alias,15 / permissions.Permission,0
+swarmauri_base.pipelines.enums.PipelineStatus,swarmauri_values.pipelines.enums.PipelineStatus,Moved with compatibility alias,15 / pipelines.PipelineStatus,0
+swarmauri_base.pop.CnfBinding.CnfBinding,swarmauri_values.pop.CnfBinding.CnfBinding,Moved with compatibility alias,15 / pop.CnfBinding,0
+swarmauri_base.pop.HttpParts.HttpParts,swarmauri_values.pop.HttpParts.HttpParts,Moved with compatibility alias,15 / pop.HttpParts,0
+swarmauri_base.pop.PoPVerifyPolicy.PoPVerifyPolicy,swarmauri_values.pop.PoPVerifyPolicy.PoPVerifyPolicy,Moved with compatibility alias,15 / pop.PoPVerifyPolicy,0
+swarmauri_base.pop.PopSignerMixin.RequestContext,swarmauri_values.pop.RequestContext.RequestContext,Moved with compatibility alias,15 / pop.RequestContext,0
+swarmauri_base.pop.enums.PoPKind,swarmauri_values.pop.enums.PoPKind,Moved with compatibility alias,15 / pop.PoPKind,0
+swarmauri_base.pop.enums.BindType,swarmauri_values.pop.enums.BindType,Moved with compatibility alias,15 / pop.BindType,0
+swarmauri_base.pop.enums.Feature,swarmauri_values.pop.enums.Feature,Moved with compatibility alias,15 / pop.Feature,0
+swarmauri_base.processes.ProcessEvent.ProcessEvent,swarmauri_values.processes.ProcessEvent.ProcessEvent,Moved with compatibility alias,15 / processes.ProcessEvent,0
+swarmauri_base.processes.ProcessHandle.ProcessHandle,swarmauri_values.processes.ProcessHandle.ProcessHandle,Moved with compatibility alias,15 / processes.ProcessHandle,0
+swarmauri_base.processes.ProcessOutput.ProcessOutput,swarmauri_values.processes.ProcessOutput.ProcessOutput,Moved with compatibility alias,15 / processes.ProcessOutput,0
+swarmauri_base.processes.ProcessRequest.ProcessRequest,swarmauri_values.processes.ProcessRequest.ProcessRequest,Moved with compatibility alias,15 / processes.ProcessRequest,0
+swarmauri_base.run_stores.RunCheckpoint.RunCheckpoint,swarmauri_values.run_stores.RunCheckpoint.RunCheckpoint,Moved with compatibility alias,15 / run_stores.RunCheckpoint,0
+swarmauri_base.skills.SkillMetadata.SkillMetadata,swarmauri_values.skills.SkillMetadata.SkillMetadata,Moved with compatibility alias,15 / skills.SkillMetadata,0
+swarmauri_base.swarms.SwarmBase.SwarmStatus,swarmauri_values.swarms.SwarmStatus.SwarmStatus,Moved with compatibility alias,15 / swarms.SwarmStatus,0
+swarmauri_base.tasks.TaskRecord.TaskRecord,swarmauri_values.tasks.TaskRecord.TaskRecord,Moved with compatibility alias,15 / tasks.TaskRecord,0
+swarmauri_base.tool_llms.ProposedToolCall.ProposedToolCall,swarmauri_values.tool_llms.ProposedToolCall.ProposedToolCall,Moved with compatibility alias,15 / tool_llms.ProposedToolCall,0
+swarmauri_base.tool_llms.ToolStep.ToolStep,swarmauri_values.tool_llms.ToolStep.ToolStep,Moved with compatibility alias,15 / tool_llms.ToolStep,0
+swarmauri_base.tool_llms.ToolStepResult.ToolStepResult,swarmauri_values.tool_llms.ToolStepResult.ToolStepResult,Moved with compatibility alias,15 / tool_llms.ToolStepResult,0
+swarmauri_base.tools.ParameterBase.ParameterBase,swarmauri_values.tools.Parameter.Parameter,Value with registered legacy adapter,15 / canonical domain representation,1
+swarmauri_base.tools.ToolDefinition.ToolDefinition,swarmauri_values.tools.ToolDefinition.ToolDefinition,Moved with compatibility alias,15 / tools.discovery.ToolDefinition,0
+swarmauri_base.tools.ToolExecutionPolicy.ToolExecutionPolicy,swarmauri_values.tools.ApprovalSettings.ApprovalSettings,Split portable data from runtime binding,20 / enforcement + 15 / approval settings,0
+swarmauri_base.tools.ToolExecutionRequest.ToolExecutionRequest,swarmauri_values.tools.ToolExecutionRequest.ToolExecutionRequest,Moved with compatibility alias,15 / tools.ToolExecutionRequest,0
+swarmauri_base.tools.ToolExecutionResult.ToolExecutionResult,swarmauri_values.tools.ToolExecutionResult.ToolExecutionResult,Moved with compatibility alias,15 / tools.ToolExecutionResult,0
+swarmauri_base.transports.TransportCapabilities.TransportCapabilities,swarmauri_values.transports.TransportCapabilities.TransportCapabilities,Moved with compatibility alias,15 / transports.TransportCapabilities,0
+swarmauri_base.transports.bidirectional.BidirectionalStreamState.BidirectionalStreamState,swarmauri_values.transports.bidirectional.BidirectionalStreamState.BidirectionalStreamState,Moved with compatibility alias,15 / transports.BidirectionalStreamState,0
+swarmauri_base.transports.enums.Protocol,swarmauri_values.transports.enums.Protocol,Moved with compatibility alias,15 / transports.Protocol,0
+swarmauri_base.transports.enums.IOModel,swarmauri_values.transports.enums.IOModel,Moved with compatibility alias,15 / transports.IOModel,0
+swarmauri_base.transports.enums.Cast,swarmauri_values.transports.enums.Cast,Moved with compatibility alias,15 / transports.Cast,0
+swarmauri_base.transports.enums.Feature,swarmauri_values.transports.enums.Feature,Moved with compatibility alias,15 / transports.Feature,0
+swarmauri_base.transports.enums.SecurityMode,swarmauri_values.transports.enums.SecurityMode,Moved with compatibility alias,15 / transports.SecurityMode,0
+swarmauri_base.transports.enums.AddressScheme,swarmauri_values.transports.enums.AddressScheme,Moved with compatibility alias,15 / transports.AddressScheme,0
+swarmauri_base.transports.websocket.WebSocketState.WebSocketState,swarmauri_values.transports.websocket.WebSocketState.WebSocketState,Moved with compatibility alias,15 / transports.WebSocketState,0
+swarmauri_base.vectors.VectorBase.VectorBase,swarmauri_values.vectors.Vector.Vector,Value with registered legacy adapter,15 / canonical domain representation,0
+swarmauri_base.workflows.EdgeDefinition.EdgeDefinition,swarmauri_values.workflows.EdgeDefinition.EdgeDefinition,Moved with compatibility alias,15 / workflows.EdgeDefinition,0
+swarmauri_base.workflows.GraphDefinition.GraphDefinition,swarmauri_values.workflows.GraphDefinition.GraphDefinition,Moved with compatibility alias,15 / workflows.GraphDefinition,0
+swarmauri_base.workflows.NodeDefinition.NodeDefinition,swarmauri_values.workflows.NodeDefinition.NodeDefinition,Moved with compatibility alias,15 / workflows.NodeDefinition,0
+swarmauri_base.workflows.ServiceBinding.ServiceBinding,swarmauri_values.workflows.ServiceBinding.ServiceBinding,Moved with compatibility alias,swarmauri_invoker_default,0
+swarmauri_document_default.Document.Document,swarmauri_values.documents.Document.Document,Value with registered legacy adapter,15 / documents,0
+swarmauri_message_agent.AgentMessage.UsageData,swarmauri_values.messages.AgentMessage.UsageData,Moved with compatibility alias,15 / messages,0
+swarmauri_message_agent.AgentMessage.AgentMessage,swarmauri_values.messages.AgentMessage.AgentMessage,Value with registered legacy adapter,15 / messages,3
+swarmauri_message_answer.AnswerMessage.AnswerMessage,swarmauri_values.messages.AnswerMessage.AnswerMessage,Value with registered legacy adapter,15 / messages,0
+swarmauri_message_question.QuestionMessage.QuestionMessage,swarmauri_values.messages.QuestionMessage.QuestionMessage,Value with registered legacy adapter,15 / messages,2
+swarmauri_parameter_default.Parameter.Parameter,swarmauri_values.tools.Parameter.Parameter,Value with registered legacy adapter,15 / tools,3
+swarmauri_standard.messages.FunctionMessage.FunctionMessage,swarmauri_values.messages.FunctionMessage.FunctionMessage,Value with registered legacy adapter,15 / messages,2
+swarmauri_standard.messages.HumanMessage.HumanMessage,swarmauri_values.messages.HumanMessage.HumanMessage,Value with registered legacy adapter,15 / message data + explicit attachment adapter,7
+swarmauri_standard.messages.SystemMessage.SystemMessage,swarmauri_values.messages.SystemMessage.SystemMessage,Value with registered legacy adapter,15 / messages,2
+swarmauri_vector_default.Vector.Vector,swarmauri_values.vectors.Vector.Vector,Value with registered legacy adapter,15 / vectors,5

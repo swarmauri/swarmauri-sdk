@@ -1,9 +1,5 @@
-from typing import Literal
+"""Compatibility imports for shared values."""
 
-from swarmauri_base.live_models.LiveEventBase import LiveEventBase
+from swarmauri_values.live_models.events.TextDeltaEvent import TextDeltaEvent
 
-
-class TextDeltaEvent(LiveEventBase):
-    kind: Literal["text_delta"] = "text_delta"
-    payload: str
-    type: Literal["TextDeltaEvent"] = "TextDeltaEvent"
+__all__ = ["TextDeltaEvent"]

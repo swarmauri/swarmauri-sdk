@@ -1,3 +1,4 @@
+from swarmauri_values.benchmarks import BenchmarkPlan as PlanData
 from pydantic import BaseModel, ConfigDict
 from swarmauri_core.benchmarks.types import IBenchmarkPlan
 from swarmauri_core.experiments import IExperiment
@@ -38,6 +39,11 @@ class BenchmarkPlan(IBenchmarkPlan, BaseModel):
     def __hash__(self):
         return hash(identity(IBenchmarkPlan, self))
 
+    def portable(self) -> PlanData:
+        """Project only data suitable for a separate runner."""
+        return PlanData(
+            tasks=tuple({"candidates": task.candidates} for task in self.tasks)
+        )
+
     def __post_init__(self):
-        if not self.tasks:
-            raise ValueError("Empty benchmark")
+        self.portable()

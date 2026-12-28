@@ -66,6 +66,7 @@ jobs:
           "$RUNNER_TEMP/sdk-base/bin/python" -m pip install \
             ./pkgs/00-typing/swarmauri_typing \
             ./pkgs/10-interfaces/swarmauri_core \
+            ./pkgs/15-values/swarmauri_values \
             ./pkgs/20-bases/swarmauri_base
           "$RUNNER_TEMP/sdk-base/bin/python" -I scripts/verify_base_runtime.py
 

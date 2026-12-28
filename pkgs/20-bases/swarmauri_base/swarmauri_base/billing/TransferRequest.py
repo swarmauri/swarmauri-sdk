@@ -1,44 +1,5 @@
-from collections.abc import Mapping
-from typing import Any, ClassVar
+"""Compatibility imports for shared values."""
 
-from pydantic import ConfigDict, BaseModel, Field, model_validator
-from swarmauri_core.billing import ITransferRequest
+from swarmauri_values.billing.TransferRequest import TransferRequest
 
-from ._records import prepare_record, record_equal, resolve, to_payload
-
-
-class TransferRequest(ITransferRequest, BaseModel):
-    """Balance transfer request specification."""
-
-    model_config = ConfigDict(extra="allow")
-    billing_fields: ClassVar[tuple[str, ...]] = (
-        "payload",
-        "amount_minor",
-        "currency",
-        "destination_account",
-        "metadata",
-    )
-    payload: Mapping[str, Any] = Field(
-        default_factory=dict,
-        description="Provider-agnostic payload forwarded to the billing API.",
-    )
-    amount_minor: int | None = Field(
-        default=None,
-        description=(
-            "Amount to transfer in the currency's smallest denomination"
-        ),
-    )
-    currency: str | None = Field(
-        default=None, description="Currency of the transfer"
-    )
-    destination_account: str | None = Field(
-        default=None, description="Destination account receiving the transfer"
-    )
-    metadata: Mapping[str, Any] | None = Field(
-        default=None, description="Metadata associated with the transfer"
-    )
-
-    _prepare = model_validator(mode="before")(prepare_record)
-    to_payload = to_payload
-    __eq__ = record_equal
-    resolve = resolve
+__all__ = ["TransferRequest"]

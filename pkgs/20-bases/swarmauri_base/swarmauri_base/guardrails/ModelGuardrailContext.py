@@ -1,17 +1,7 @@
-"""Policy inputs for model operations."""
+"""Compatibility imports from the shared values layer."""
 
-from swarmauri_core.guardrails import IModelGuardrailContext
-from .GuardrailContext import GuardrailContext
+from swarmauri_values.guardrails.ModelGuardrailContext import (
+    ModelGuardrailContext,
+)
 
-
-class ModelGuardrailContext(IModelGuardrailContext, GuardrailContext):
-    """Policy inputs for model operations."""
-
-    model_name: str | None = None
-
-    _context_fields = ("model_name",)
-
-    def _project_metadata(self) -> None:
-        object.__setattr__(
-            self, "metadata", {**self.metadata, "model": self.model_name}
-        )
+__all__ = ["ModelGuardrailContext"]

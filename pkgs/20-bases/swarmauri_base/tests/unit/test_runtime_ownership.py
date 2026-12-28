@@ -208,7 +208,20 @@ def test_enum_ownership_and_values(path, expected):
     family, _, name = path.split(".")
     module = import_module("swarmauri_base." + family + ".enums")
     cls = getattr(module, name)
-    assert cls.__module__ == module.__name__
+    if family in {
+        "crypto",
+        "key_providers",
+        "axioms",
+        "mre_crypto",
+        "pipelines",
+        "pop",
+        "transports",
+    }:
+        owner = import_module(f"swarmauri_values.{family}.enums")
+        assert cls is getattr(owner, name)
+    else:
+        owner = module
+    assert cls.__module__ == owner.__name__
     assert issubclass(cls, Enum)
     assert {
         k: member.value for k, member in cls.__members__.items()

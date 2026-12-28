@@ -1,36 +1,7 @@
-from pydantic import ConfigDict
-from pydantic import BaseModel
-from swarmauri_base._record_fields import bind_fields, identity, domain_fields
-from swarmauri_core.provenance.types import IProvenanceCapabilities
+"""Compatibility imports from the shared values layer."""
 
+from swarmauri_values.provenance.ProvenanceCapabilities import (
+    ProvenanceCapabilities,
+)
 
-class ProvenanceCapabilities(IProvenanceCapabilities, BaseModel):
-    """Validated immutable ProvenanceCapabilities value."""
-
-    model_config = ConfigDict(
-        frozen=True, strict=True, extra="forbid", arbitrary_types_allowed=True
-    )
-    format: str
-    embedded: bool
-    media_types: tuple[str, ...] = ("*/*",)
-
-    def __init__(self, *args, **data):
-        bind_fields(IProvenanceCapabilities, args, data)
-        super().__init__(**data)
-
-    def to_payload(self) -> dict[str, object]:
-        return {
-            key: getattr(self, key)
-            for key in domain_fields(IProvenanceCapabilities)
-        }
-
-    def revised(self, **changes):
-        return type(self)(**(self.to_payload() | changes))
-
-    def __eq__(self, other):
-        return type(self) is type(other) and identity(
-            IProvenanceCapabilities, self
-        ) == identity(IProvenanceCapabilities, other)
-
-    def __hash__(self):
-        return hash(identity(IProvenanceCapabilities, self))
+__all__ = ["ProvenanceCapabilities"]

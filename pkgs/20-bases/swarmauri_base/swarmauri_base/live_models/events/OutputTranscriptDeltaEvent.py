@@ -1,8 +1,7 @@
-from typing import Literal
+"""Compatibility imports for shared values."""
 
-from swarmauri_base.live_models.events.TextDeltaEvent import TextDeltaEvent
+from swarmauri_values.live_models.events.OutputTranscriptDeltaEvent import (
+    OutputTranscriptDeltaEvent,
+)
 
-
-class OutputTranscriptDeltaEvent(TextDeltaEvent):
-    kind: Literal["output_transcript_delta"] = "output_transcript_delta"
-    type: Literal["OutputTranscriptDeltaEvent"] = "OutputTranscriptDeltaEvent"
+__all__ = ["OutputTranscriptDeltaEvent"]

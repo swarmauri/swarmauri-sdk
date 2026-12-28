@@ -1,11 +1,7 @@
-from typing import Literal
+"""Compatibility imports for shared values."""
 
-from swarmauri_base.live_models.LiveEventBase import LiveEventBase
+from swarmauri_values.live_models.events.SessionErrorEvent import (
+    SessionErrorEvent,
+)
 
-
-class SessionErrorEvent(LiveEventBase):
-    kind: Literal["session_error"] = "session_error"
-    message: str
-    code: str | None = None
-    recoverable: bool = False
-    type: Literal["SessionErrorEvent"] = "SessionErrorEvent"
+__all__ = ["SessionErrorEvent"]

@@ -3,10 +3,13 @@
 import asyncio
 import inspect
 import pkgutil
+from pathlib import Path
+from typing import is_typeddict
 from importlib import import_module
 from importlib.util import find_spec
 
 import swarmauri_base
+import swarmauri_core
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.DynamicBase import DynamicBase
 from swarmauri_base.guardrails.enforcement import evaluate_all
@@ -40,6 +43,28 @@ class Deny(IGuardrail):
 
 class Policy(ToolExecutionPolicy):
     tool_context_type = Context
+
+
+def verify_core_contracts():
+    """Reject concrete runtime classes in core, including in namespace packages."""
+    root = Path(swarmauri_core.__file__).parent
+    seen = set()
+    for source in root.rglob("*.py"):
+        parts = source.relative_to(root).with_suffix("").parts
+        if parts[-1] == "__init__":
+            parts = parts[:-1]
+        module = import_module(".".join(("swarmauri_core", *parts)))
+        for cls in vars(module).values():
+            if not inspect.isclass(cls) or cls.__module__ != module.__name__:
+                continue
+            assert (
+                inspect.isabstract(cls)
+                or getattr(cls, "_is_protocol", False)
+                or is_typeddict(cls)
+            ), f"Concrete core class: {cls!r}"
+            seen.add(cls)
+    assert IGuardrail in seen and IKeyReferenceResolver in seen
+    print(f"Verified {len(seen)} core contracts and wire shapes")
 
 
 def verify_component_bases():
@@ -83,6 +108,8 @@ class Executor(ToolExecutorBase):
 
 
 async def main():
+    assert find_spec("swarmauri_standard") is None
+    verify_core_contracts()
     verify_component_bases()
     for family in (
         "guardrailrecords",

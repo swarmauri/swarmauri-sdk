@@ -1,10 +1,5 @@
-from typing import Literal
+"""Compatibility imports for shared values."""
 
-from swarmauri_base.live_models.LiveInputBase import LiveInputBase
+from swarmauri_values.live_models.inputs.VideoInput import VideoInput
 
-
-class VideoInput(LiveInputBase):
-    kind: Literal["video"] = "video"
-    payload: bytes
-    mime_type: str = "video/mp4"
-    type: Literal["VideoInput"] = "VideoInput"
+__all__ = ["VideoInput"]

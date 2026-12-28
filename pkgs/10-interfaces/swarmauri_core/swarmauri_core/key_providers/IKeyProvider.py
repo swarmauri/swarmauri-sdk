@@ -7,20 +7,8 @@ from swarmauri_core.crypto.ICryptoKeyRef import ICryptoKeyRef
 from .IKeySpec import IKeySpec
 
 
-class IKeyProvider(ABC):
-    """Stable, minimal surface for key lifecycle and randomness/KDF utilities.
-
-    Implementations MUST populate the ``fingerprint`` attribute on returned
-    ICryptoKeyRef instances. The fingerprint is
-        a
-    provider-defined stable identifier derived from the key's material or
-    public
-    representation.
-    """
-
-    @abstractmethod
-    def supports(self) -> Mapping[str, Iterable[str]]:
-        """Return capability map for this provider."""
+class IKeyAdministration(ABC):
+    """Provider capability for create_key, import_key, rotate_key, destroy_key. Encapsulates no provider state."""
 
     @abstractmethod
     async def create_key(self, spec: IKeySpec) -> ICryptoKeyRef:
@@ -46,6 +34,10 @@ class IKeyProvider(ABC):
     async def destroy_key(self, kid: str, version: int | None = None) -> bool:
         """Destroy a key or specific version."""
 
+
+class IKeyLookup(ABC):
+    """Provider capability for get_key, list_versions. Encapsulates no provider state."""
+
     @abstractmethod
     async def get_key(
         self,
@@ -60,6 +52,10 @@ class IKeyProvider(ABC):
     async def list_versions(self, kid: str) -> tuple[int, ...]:
         """Return available versions for a key."""
 
+
+class IPublicKeyExport(ABC):
+    """Provider capability for get_public_jwk, jwks. Encapsulates no provider state."""
+
     @abstractmethod
     async def get_public_jwk(
         self, kid: str, version: int | None = None
@@ -70,12 +66,42 @@ class IKeyProvider(ABC):
     async def jwks(self, *, prefix_kids: str | None = None) -> dict:
         """Return a JWKS document containing the latest versions of keys."""
 
-    @abstractmethod
-    async def random_bytes(self, n: int) -> bytes:
-        """Return ``n`` cryptographically secure random bytes."""
+
+class IKeyDerivation(ABC):
+    """Provider capability for hkdf. Encapsulates no provider state."""
 
     @abstractmethod
     async def hkdf(
         self, ikm: bytes, *, salt: bytes, info: bytes, length: int
     ) -> bytes:
         """Derive key material using HKDF-SHA256."""
+
+
+class IRandomBytes(ABC):
+    """Provider capability for random_bytes. Encapsulates no provider state."""
+
+    @abstractmethod
+    async def random_bytes(self, n: int) -> bytes:
+        """Return ``n`` cryptographically secure random bytes."""
+
+
+class IKeyProvider(
+    IKeyAdministration,
+    IKeyLookup,
+    IPublicKeyExport,
+    IKeyDerivation,
+    IRandomBytes,
+):
+    """Stable, minimal surface for key lifecycle and randomness/KDF utilities.
+
+    Implementations MUST populate the ``fingerprint`` attribute on returned
+    ICryptoKeyRef instances. The fingerprint is
+        a
+    provider-defined stable identifier derived from the key's material or
+    public
+    representation.
+    """
+
+    @abstractmethod
+    def supports(self) -> Mapping[str, Iterable[str]]:
+        """Return capability map for this provider."""

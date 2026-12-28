@@ -13,6 +13,11 @@ description = "interface and protocol contracts"
 path = "pkgs/10-interfaces"
 
 [[layers]]
+id = "15-values"
+description = "portable validated domain values without component registration"
+path = "pkgs/15-values"
+
+[[layers]]
 id = "20-bases"
 description = "reusable base classes, mixins, and component models"
 path = "pkgs/20-bases"
@@ -95,6 +100,19 @@ ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "interfaces"
 role = "interface-contract"
+maturity = "foundation"
+workspace = true
+
+[[packages]]
+id = "swarmauri-values"
+path = "pkgs/15-values/swarmauri_values"
+layer = "15-values"
+order_reason = "foundation layers are atomic by policy"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "values"
+role = "atomic-foundation"
 maturity = "foundation"
 workspace = true
 

@@ -25,6 +25,7 @@ classifiers = [
 dependencies = [
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
+    "swarmauri_values>=0.1.0,<0.2",
     "cryptography>=46",
     "pydantic>=2,<3",
 ]
@@ -40,6 +41,7 @@ OpenBaoSigner = "swarmauri_signing_openbao:OpenBaoSigner"
 [tool.uv.sources]
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
+swarmauri_values = { workspace = true }
 
 [tool.pytest.ini_options]
 norecursedirs = ["combined", "scripts"]

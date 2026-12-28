@@ -1,9 +1,5 @@
-from typing import Literal
+"""Compatibility imports for shared values."""
 
-from swarmauri_base.live_models.LiveInputBase import LiveInputBase
+from swarmauri_values.live_models.inputs.InterruptInput import InterruptInput
 
-
-class InterruptInput(LiveInputBase):
-    kind: Literal["interrupt"] = "interrupt"
-    payload: None = None
-    type: Literal["InterruptInput"] = "InterruptInput"
+__all__ = ["InterruptInput"]

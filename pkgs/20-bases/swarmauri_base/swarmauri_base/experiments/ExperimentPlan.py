@@ -1,3 +1,4 @@
+from swarmauri_values.experiments import ExperimentPlan as PlanData
 from collections.abc import Callable, Mapping
 from pydantic import ConfigDict
 from pydantic import BaseModel
@@ -41,10 +42,9 @@ class ExperimentPlan(IExperimentPlan, BaseModel):
     def __hash__(self):
         return hash(identity(IExperimentPlan, self))
 
+    def portable(self) -> PlanData:
+        """Project only data suitable for a separate runner."""
+        return PlanData(candidates=self.candidates)
+
     def __post_init__(self):
-        if (
-            not self.candidates
-            or not all(self.candidates)
-            or len(set(self.candidates)) != len(self.candidates)
-        ):
-            raise ValueError("Require distinct nonempty candidates")
+        self.portable()

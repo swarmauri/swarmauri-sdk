@@ -9,12 +9,12 @@ from cryptography.hazmat.primitives.asymmetric.utils import (
 )
 from pydantic import Field, HttpUrl, InstanceOf, field_validator
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_values.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_base.signing.SigningBase import SigningBase
 from swarmauri_core.crypto import ICryptoKeyRef
 from swarmauri_core.signing import ISignature
 from swarmauri_core.transports import IHttpClient
-from swarmauri_base.signing import Signature
+from swarmauri_values.signing import Signature
 
 
 @ComponentBase.register_type(SigningBase, "OpenBaoSigner")

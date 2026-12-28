@@ -1,16 +1,5 @@
-"""Axioms runtime enums."""
+"""Compatibility imports for shared values."""
 
-from enum import Enum
+from swarmauri_values.axioms.enums import Property
 
-
-class Property(str, Enum):
-    NONNEGATIVE = "nonnegative"
-    ZERO_DIAGONAL = "zero_diagonal"
-    SEPARATION = "separation"
-    SYMMETRY = "symmetry"
-    TRIANGLE = "triangle"
-    UNIT_DIAGONAL = "unit_diagonal"
-    UNIT_SEPARATION = "unit_separation"
-    UNIT_RANGE = "unit_range"
-    SIGNED_RANGE = "signed_range"
-    POSITIVE_SEMIDEFINITE = "positive_semidefinite"
+__all__ = ["Property"]

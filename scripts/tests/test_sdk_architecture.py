@@ -1,6 +1,7 @@
 """Check all active SDK consumers against the current contract tree."""
 
 import ast
+import csv
 import importlib
 import importlib.util
 import os
@@ -142,6 +143,16 @@ def test_sdk_runtime_dependencies():
                 imports[package].update(a.name.split(".")[0] for a in node.names)
 
     errors = []
+    allowed_layers = {
+        "swarmauri_typing": set(),
+        "swarmauri_core": {"swarmauri_typing"},
+        "swarmauri_values": {"swarmauri_typing", "swarmauri_core"},
+        "swarmauri_base": {
+            "swarmauri_typing",
+            "swarmauri_core",
+            "swarmauri_values",
+        },
+    }
     for package, project in projects.items():
         dependencies = _requirements(project.get("dependencies", []))
         extras = _requirements(
@@ -150,11 +161,21 @@ def test_sdk_runtime_dependencies():
             for dep in group
         )
         required = imports[package] & modules - {package.name}
-        if package.name in {"swarmauri_core", "swarmauri_base"}:
-            allowed = {"swarmauri_typing"}
-            if package.name == "swarmauri_base":
-                allowed.add("swarmauri_core")
-            upward = ((dependencies | extras | required) & modules) - allowed
+        if package.name in allowed_layers:
+            references = dependencies | extras | imports[package]
+            upward = (
+                {
+                    ref
+                    for ref in references
+                    if ref.startswith("swarmauri_") or ref == "swarmauri"
+                }
+                - allowed_layers[package.name]
+                - {package.name}
+            )
+            if package.name == "swarmauri_typing" and dependencies:
+                errors.append(
+                    (package.name, "runtime dependencies", sorted(dependencies))
+                )
             if upward:
                 errors.append((package.name, "upward dependency", sorted(upward)))
         missing = (
@@ -164,6 +185,50 @@ def test_sdk_runtime_dependencies():
         )
         if missing:
             errors.append((package.name, "missing dependency", sorted(missing)))
+    assert not errors
+
+
+def _declarations(tree, prefix=""):
+    """Use qualified paths so nested helpers cannot mask a missing class."""
+    for node in ast.iter_child_nodes(tree):
+        nested = prefix
+        if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+            nested = f"{prefix}{node.name}."
+            if isinstance(node, ast.ClassDef):
+                yield prefix + node.name, node
+        yield from _declarations(node, nested)
+
+
+def test_foundation_contracts():
+    """Require explicit review of protected paths and method removals."""
+    inventory = PACKAGES.parent / "docs/migrations/foundation-contracts.csv"
+    with inventory.open(encoding="utf-8", newline="") as source:
+        rows = list(csv.DictReader(source))
+    assert {row["decision"] for row in rows} == {"Keep", "Hold"}
+    files = {}
+    seen = set()
+    errors = []
+    for row in rows:
+        path = PACKAGES.parent / row["source"]
+        symbol = row["qualified_class"]
+        assert (path, symbol) not in seen
+        seen.add((path, symbol))
+        if path not in files:
+            files[path] = dict(
+                _declarations(ast.parse(path.read_bytes(), filename=str(path)))
+            )
+        cls = files[path].get(symbol)
+        if cls is None:
+            errors.append((row["decision"], row["source"], symbol, "missing"))
+            continue
+        methods = {
+            item.name
+            for item in cls.body
+            if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef))
+        }
+        removed = set(filter(None, row["public_methods"].split(", "))) - methods
+        if removed:
+            errors.append((row["source"], symbol, sorted(removed)))
     assert not errors
 
 
@@ -187,6 +252,10 @@ def test_base_has_no_variant_entry_points():
 def test_standalone_runtime_dependency_closure():
     """Protect standalone runtime imports, including indirect SDK edges."""
     roots = {
+        "swarmauri_values",
+        "swarmauri_typing",
+        "swarmauri_signing_openbao",
+        "swarmauri_provenance_c2pa",
         "swarmauri_invoker_workflow",
         "swarmauri_authoritystrategy_workload",
         "swarmauri_workflow_delegatedresearch",
@@ -250,8 +319,6 @@ def test_standalone_runtime_dependency_closure():
         "swarmauri_workflowrecords_default",
     }
     # Include the original record consumers even after those requirements disappear.
-    import csv
-
     inventory = PACKAGES.parent / "docs/migrations/record-dependencies.csv"
     with inventory.open(encoding="utf-8", newline="") as source:
         for row in csv.DictReader(source):
@@ -300,5 +367,7 @@ def test_standalone_runtime_dependency_closure():
         assert name not in forbidden, " -> ".join(path)
         seen.add(name)
         pending.extend(
-            path + (dep,) for dep in graph.get(name, ()) if dep.startswith("swarmauri_")
+            path + (dep,)
+            for dep in graph.get(name, ())
+            if dep in graph or dep in forbidden
         )

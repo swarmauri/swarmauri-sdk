@@ -20,9 +20,7 @@ from swarmauri_base.DynamicBase import (
     SubclassUnion as SubclassUnion,  # noqa: PLC0414
 )
 from swarmauri_base.LoggerMixin import LoggerMixin
-from swarmauri_base.ServiceMixin import ServiceMixin
-from swarmauri_base.TomlMixin import TomlMixin
-from swarmauri_base.YamlMixin import YamlMixin
+from swarmauri_base._component_metadata import _ComponentMetadata
 
 ###########################################
 # ComponentBase
@@ -32,9 +30,7 @@ T = TypeVar("T", bound="ComponentBase")
 
 
 @DynamicBase.register_model()
-class ComponentBase(
-    LoggerMixin, YamlMixin, TomlMixin, ServiceMixin, DynamicBase
-):
+class ComponentBase(LoggerMixin, _ComponentMetadata):
     """
     Base class for all components.
     """
@@ -43,9 +39,7 @@ class ComponentBase(
 
     # Instance-attribute type (to support deserialization)
     type: Literal["ComponentBase"] = "ComponentBase"
-    name: str | None = None
     resource: str = Field(default="ComponentBase")
-    version: str = "0.1.0"
 
     model_config = ConfigDict(extra="allow", arbitrary_types_allowed=True)
 

@@ -11,7 +11,7 @@ class FormatterBase(IFormatter, ObserveBase):
     """Base implementation of a logger formatter."""
 
     format: str = "[%(name)s][%(levelname)s] %(message)s"
-    date_format: str = None
+    date_format: str | None = None
 
     def compile_formatter(self) -> logging.Formatter:
         """Create and return a logging.Formatter with the configured format."""

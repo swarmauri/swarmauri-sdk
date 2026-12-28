@@ -1,21 +1,8 @@
-from typing import Any, Literal
+"""Compatibility imports for shared values."""
 
-from pydantic import BaseModel
+from swarmauri_values.tools.ToolExecutionResult import (
+    ToolExecutionResult,
+    ToolExecutionStatus,
+)
 
-ToolExecutionStatus = Literal[
-    "completed",
-    "denied",
-    "failed",
-    "timed_out",
-    "cancelled",
-]
-
-
-class ToolExecutionResult(BaseModel):
-    call_id: str | None = None
-    tool_name: str | None = None
-    status: ToolExecutionStatus = "completed"
-    value: Any = None
-    error: str | None = None
-    cancelled: bool = False
-    type: Literal["ToolExecutionResult"] = "ToolExecutionResult"
+__all__ = ["ToolExecutionResult", "ToolExecutionStatus"]

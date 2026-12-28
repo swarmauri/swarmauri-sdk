@@ -64,7 +64,7 @@ dependencies = [
 "aiofiles",
 "typing_extensions",
 "swarmauri_core>=0.12.0,<0.13",
-"swarmauri_base>=0.12.0,<0.13",
+"swarmauri_values>=0.1.0,<0.2", "swarmauri_base>=0.12.0,<0.13",
 ]
 license-files = ["LICENSE", "NOTICE"]
 
@@ -86,6 +86,7 @@ swarmauri_vectorstore_local_tfidf = { workspace = true }
 swarmauri_agent_texttospeech = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
+swarmauri_values = { workspace = true }
 
 
 [tool.readme_standards]

@@ -1,14 +1,7 @@
-"""A pipeline dispatch with its configured execution mode."""
+"""Compatibility imports from the shared values layer."""
 
-from swarmauri_core.guardrails import IPipelineGuardrailContext
-from .GuardrailContext import GuardrailContext
+from swarmauri_values.guardrails.PipelineGuardrailContext import (
+    PipelineGuardrailContext,
+)
 
-
-class PipelineGuardrailContext(IPipelineGuardrailContext, GuardrailContext):
-    """A pipeline dispatch with its configured execution mode."""
-
-    pipeline_id: str
-    task_count: int
-    parallel: bool = False
-
-    _context_fields = ("pipeline_id", "task_count", "parallel")
+__all__ = ["PipelineGuardrailContext"]

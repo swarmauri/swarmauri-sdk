@@ -326,6 +326,7 @@ members = [
     "40-standards/swarmauri_transport_pubsub",
     "30-standard-kernel/swarmauri_vector_default",
     "40-standards/swarmauri_vectorstore_local_tfidf",
+    "15-values/swarmauri_values",
     "20-bases/swarmauri_base",
     "50-community/swarmauri_billing_adyen",
     "50-community/swarmauri_billing_authorize_net",
@@ -1308,6 +1309,7 @@ swarmauri_skill_human_interaction = { workspace = true }
 swarmauri_skill_replanning = { workspace = true }
 swarmauri_agent_runner = { workspace = true }
 swarmauri_agent_wimse = { workspace = true }
+swarmauri_values = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_process_docker = { workspace = true }
