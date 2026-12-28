@@ -8,6 +8,7 @@ from swarmauri_base.transports.websocket.WebSocketClientBase import (
 from .WebSocketConnection import WebSocketConnection
 
 
+@WebSocketClientBase.register_type(WebSocketClientBase, "WebSocketClient")
 class WebSocketClient(WebSocketClientBase):
     def connect(
         self,

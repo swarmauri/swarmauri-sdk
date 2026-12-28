@@ -3,11 +3,16 @@
 import json
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
+from pydantic import ConfigDict, Field, PrivateAttr
+from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 from swarmauri_core.transports.i_http_response import IHttpResponse
 
 
-class HttpResponseBase(IHttpResponse, BaseModel):
+@ComponentBase.register_model()
+class HttpResponseBase(IHttpResponse, ComponentBase):
+    resource: str = Field(
+        default=ResourceTypes.HTTP_RESPONSE.value, frozen=True
+    )
     status_code: int
     headers: dict[str, str] = Field(default_factory=dict)
     _content: bytes = PrivateAttr(default=b"")

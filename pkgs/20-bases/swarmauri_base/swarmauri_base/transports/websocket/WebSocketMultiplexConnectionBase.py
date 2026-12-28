@@ -2,6 +2,7 @@
 
 from abc import ABC
 
+from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_core.transports.i_websocket_multiplex import (
     IWebSocketMultiplexConnection,
 )
@@ -9,7 +10,8 @@ from swarmauri_core.transports.i_websocket_multiplex import (
 from .WebSocketConnectionBase import WebSocketConnectionBase
 
 
+@ComponentBase.register_model()
 class WebSocketMultiplexConnectionBase(
-    WebSocketConnectionBase, IWebSocketMultiplexConnection, ABC
+    IWebSocketMultiplexConnection, WebSocketConnectionBase, ABC
 ):
     pass

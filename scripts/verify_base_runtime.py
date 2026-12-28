@@ -94,6 +94,15 @@ def verify_component_bases():
     # The Windows helper must remain discoverable even on non-Windows hosts.
     assert "swarmauri_base.storage._windows_upload" in modules
     assert {
+        "BrowserContextBase",
+        "BrowserPageBase",
+        "SessionBrowserContextBase",
+        "BidirectionalStreamConnectionBase",
+        "HttpResponseBase",
+        "HttpStreamResponseBase",
+        "AsyncHttpStreamResponseBase",
+        "WebSocketConnectionBase",
+        "WebSocketMultiplexConnectionBase",
         "ToolExecutorBase",
         "TextGenerationModelBase",
         "LiveModelBase",

@@ -6,7 +6,8 @@ from collections.abc import AsyncIterator, Iterator
 from typing import Any
 from uuid import uuid4
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import ConfigDict, Field
+from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 from swarmauri_core.transports.i_websocket_connection import (
     IWebSocketConnection,
     WebSocketMessage,
@@ -15,7 +16,11 @@ from swarmauri_core.transports.i_websocket_connection import (
 from .WebSocketState import WebSocketState
 
 
-class WebSocketConnectionBase(IWebSocketConnection, BaseModel):
+@ComponentBase.register_model()
+class WebSocketConnectionBase(IWebSocketConnection, ComponentBase):
+    resource: str = Field(
+        default=ResourceTypes.WEBSOCKET_CONNECTION.value, frozen=True
+    )
     connection_id: str = Field(default_factory=lambda: str(uuid4()))
     state: str = WebSocketState.NEW.value
     subprotocol: str | None = None

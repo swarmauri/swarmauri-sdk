@@ -9,6 +9,9 @@ from swarmauri_base.transports.http.HttpStreamResponseBase import (
 from swarmauri_base.transports.http_errors import HttpStatusError
 
 
+@HttpStreamResponseBase.register_type(
+    HttpStreamResponseBase, "HttpxStreamResponse"
+)
 class HttpxStreamResponse(HttpStreamResponseBase):
     _response: Any = PrivateAttr(default=None)
 
