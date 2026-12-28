@@ -49,8 +49,10 @@ class Policy(ToolExecutionPolicy):
 def verify_component_bases():
     """Check registration and MRO in the isolated base-only installation."""
     seen = set()
+    modules = set()
     for info in pkgutil.walk_packages(swarmauri_base.__path__, "swarmauri_base."):
         module = import_module(info.name)
+        modules.add(module.__name__)
         for name, cls in vars(module).items():
             if not (
                 name.endswith("Base")
@@ -68,7 +70,14 @@ def verify_component_bases():
                     assert cls.__mro__.index(parent) < cls.__mro__.index(
                         ComponentBase
                     ), name
-    assert {"ToolExecutorBase", "ModelCapabilitiesBase", "LiveCapabilitiesBase"} <= seen
+    # The Windows helper must remain discoverable even on non-Windows hosts.
+    assert "swarmauri_base.storage._windows_upload" in modules
+    assert {
+        "ToolExecutorBase",
+        "ModelCapabilitiesBase",
+        "LiveCapabilitiesBase",
+        "StorageAdapterBase",
+    } <= seen
 
     print(f"Verified registration and inheritance for {len(seen)} component bases")
 
