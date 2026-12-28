@@ -39,7 +39,7 @@ keywords = [
     "standards",
     "evaluator",
 ]
-dependencies = ["swarmauri_core", "swarmauri_base"]
+dependencies = ["swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13"]
 license-files = ["LICENSE", "NOTICE"]
 
 

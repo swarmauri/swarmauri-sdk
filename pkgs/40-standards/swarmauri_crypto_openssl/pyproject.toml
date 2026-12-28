@@ -23,8 +23,8 @@ classifiers = [
 dependencies = [
     "swarmauri_cryptorecords_default",
 
-    "swarmauri_core",
-    "swarmauri_base",
+    "swarmauri_core>=0.12.0,<0.13",
+    "swarmauri_base>=0.12.0,<0.13",
 ]
 keywords = [
     'swarmauri',

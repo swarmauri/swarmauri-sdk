@@ -92,7 +92,6 @@ members = [
     "40-standards/swarmauri_signing_cryptwalk",
     "40-standards/swarmauri_crypto_cryptwalk",
     "40-standards/swarmauri_keyprovider_cryptwalk",
-    "997_deprecated_pending_migration/swarmauri_distance_cosine",
     "997_deprecated_pending_migration/swarmauri_embedding_tfidf",
     "997_deprecated_pending_migration/swarmauri_vectorstore_tfidf",
     "997_deprecated_pending_migration/swarmauri_vectorstorecomparator_cosine",
@@ -689,20 +688,8 @@ members = [
     "40-standards/swarmauri_crypto_paramiko",
     "40-standards/swarmauri_crypto_pgp",
     "40-standards/swarmauri_delegation_attenuating",
-    "997_deprecated_pending_migration/swarmauri_distance_minkowski",
-    "997_deprecated_pending_migration/swarmauri_distance_canberra",
-    "997_deprecated_pending_migration/swarmauri_distance_chebyshev",
-    "997_deprecated_pending_migration/swarmauri_distance_chi_squared",
-    "997_deprecated_pending_migration/swarmauri_distance_euclidean",
-    "997_deprecated_pending_migration/swarmauri_distance_haversine",
-    "997_deprecated_pending_migration/swarmauri_distance_jaccard_index",
-    "997_deprecated_pending_migration/swarmauri_distance_levenshtein",
-    "997_deprecated_pending_migration/swarmauri_distance_manhattan",
-    "997_deprecated_pending_migration/swarmauri_distance_sorensen_dice",
-    "997_deprecated_pending_migration/swarmauri_distance_squared_euclidean",
     "40-standards/swarmauri_metric_wasserstein",
     "40-standards/swarmauri_pseudometric_wasserstein",
-    "997_deprecated_pending_migration/swamauri_metric_wasserstein",
     "40-standards/swarmauri_embedding_doc2vec",
     "40-standards/swarmauri_agent_qa",
     "40-standards/swarmauri_agent_rag",
@@ -1504,21 +1491,8 @@ swarmauri_crypto_paramiko = { workspace = true }
 swarmauri_crypto_pgp = { workspace = true }
 swarmauri_crypto_rust = { workspace = true }
 swarmauri_crypto_sodium = { workspace = true }
-swarmauri_distance_canberra = { workspace = true }
-swarmauri_distance_chebyshev = { workspace = true }
-swarmauri_distance_chi_squared = { workspace = true }
-swarmauri_distance_cosine = { workspace = true }
-swarmauri_distance_euclidean = { workspace = true }
-swarmauri_distance_haversine = { workspace = true }
-swarmauri_distance_jaccard_index = { workspace = true }
-swarmauri_distance_levenshtein = { workspace = true }
-swarmauri_distance_manhattan = { workspace = true }
-swarmauri_distance_minkowski = { workspace = true }
-swarmauri_distance_sorensen_dice = { workspace = true }
-swarmauri_distance_squared_euclidean = { workspace = true }
 swarmauri_metric_wasserstein = { workspace = true }
 swarmauri_pseudometric_wasserstein = { workspace = true }
-swamauri_metric_wasserstein = { workspace = true }
 swarmauri_embedding_doc2vec = { workspace = true }
 swarmauri_agent_qa = { workspace = true }
 swarmauri_agent_rag = { workspace = true }

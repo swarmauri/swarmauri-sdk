@@ -31,8 +31,8 @@ dependencies = [
 
     "scikit-learn>=1.5.2",
     "pandas>=2.2.3",
-    "swarmauri_core",
-    "swarmauri_base>=0.11.7,<0.12",
+    "swarmauri_core>=0.12.0,<0.13",
+    "swarmauri_base>=0.12.0,<0.13",
 ]
 keywords = [
     "swarmauri",

@@ -22,9 +22,9 @@ classifiers = [
 dependencies = [
     "paramiko>=3.4,<4.0",
     "pycparser<3",
-    "swarmauri_core<0.12,>=0.11.0",
-    "swarmauri_base<0.12,>=0.11.0",
-    "swarmauri_standard<0.12,>=0.11.0",
+    "swarmauri_core>=0.12.0,<0.13",
+    "swarmauri_base>=0.12.0,<0.13",
+    "swarmauri_standard>=0.12.0,<0.13",
 ]
 keywords = [
     "swarmauri",

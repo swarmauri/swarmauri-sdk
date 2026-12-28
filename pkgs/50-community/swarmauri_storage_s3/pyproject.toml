@@ -23,7 +23,7 @@ dependencies = [
     "boto3",
     "botocore",
     "pydantic>=2",
-    "swarmauri_base<0.12,>=0.11.0",
+    "swarmauri_base>=0.12.0,<0.13",
 ]
 keywords = [
     "swarmauri",

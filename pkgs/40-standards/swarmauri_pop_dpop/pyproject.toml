@@ -48,8 +48,8 @@ classifiers = [
 ]
 dependencies = [
     "swarmauri_poprecords_default>=0.1.0,<0.2",
-    "swarmauri_core",
-    "swarmauri-base",
+    "swarmauri_core>=0.12.0,<0.13",
+    "swarmauri-base>=0.12.0,<0.13",
     "pyjwt>=2.8",
     "cryptography>=41",
 ]

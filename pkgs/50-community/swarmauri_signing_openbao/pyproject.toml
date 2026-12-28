@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_signing_openbao"
-version = "0.1.0"
+version = "0.2.0"
 description = "Sign and verify ES256 payloads using version-pinned OpenBao Transit keys and an injected Swarmauri HTTP transport."
 readme = "README.md"
 license = "Apache-2.0"
@@ -23,10 +23,10 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "swarmauri_cryptorecords_default",
-    "swarmauri_signingrecords_default",
-    "swarmauri_core>=0.11.9",
-    "swarmauri_base>=0.11.9",
+    "swarmauri_cryptorecords_default>=0.1.0,<0.2",
+    "swarmauri_signingrecords_default>=0.1.0,<0.2",
+    "swarmauri_core>=0.12.0,<0.13",
+    "swarmauri_base>=0.12.0,<0.13",
     "cryptography>=46",
     "pydantic>=2,<3",
 ]

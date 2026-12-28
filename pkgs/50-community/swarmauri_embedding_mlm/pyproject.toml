@@ -28,8 +28,8 @@ authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
     "swarmauri_vector_default>=0.1.0,<0.2",
 
-    "swarmauri_core",
-    "swarmauri_base",
+    "swarmauri_core>=0.12.0,<0.13",
+    "swarmauri_base>=0.12.0,<0.13",
     "torch>=2.6.0",
     "transformers>=4.49.0",
 ]

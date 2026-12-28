@@ -21,7 +21,7 @@ classifiers = [
 dependencies = [
     "minio",
     "pydantic>=2",
-    "swarmauri_base",
+    "swarmauri_base>=0.12.0,<0.13",
 ]
 keywords = [
     'swarmauri',

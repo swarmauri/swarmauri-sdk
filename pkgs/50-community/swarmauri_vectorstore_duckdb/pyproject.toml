@@ -27,8 +27,8 @@ dependencies = [
     "swarmauri_similarity_cosine>=0.1.0,<0.2",
 
     "duckdb>=1.1.1",
-    "swarmauri_core",
-    "swarmauri_base>=0.11.3,<0.12",
+    "swarmauri_core>=0.12.0,<0.13",
+    "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_embedding_doc2vec",
 ]
 keywords = [

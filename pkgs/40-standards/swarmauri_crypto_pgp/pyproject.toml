@@ -23,8 +23,8 @@ classifiers = [
 dependencies = [
     "swarmauri_cryptorecords_default>=0.1.0,<0.2",
     "swarmauri_mrerecords_default>=0.1.0,<0.2",
-    "swarmauri_core",
-    "swarmauri_base",
+    "swarmauri_core>=0.12.0,<0.13",
+    "swarmauri_base>=0.12.0,<0.13",
     "cryptography>=41",
     "python-gnupg>=0.5.0",
 ]

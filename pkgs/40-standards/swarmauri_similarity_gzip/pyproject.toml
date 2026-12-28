@@ -29,8 +29,8 @@ classifiers = [
     "Topic :: Text Processing",
 ]
 dependencies = [
-    "swarmauri_base<0.12,>=0.11.0",
-    "swarmauri_core<0.12,>=0.11.0",
+    "swarmauri_base>=0.12.0,<0.13",
+    "swarmauri_core>=0.12.0,<0.13",
 ]
 license-files = ["LICENSE", "NOTICE"]
 

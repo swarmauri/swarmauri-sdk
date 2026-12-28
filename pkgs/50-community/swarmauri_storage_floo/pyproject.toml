@@ -21,7 +21,7 @@ classifiers = [
 ]
 dependencies = [
     "boto3>=1.36",
-    "swarmauri_base<0.12,>=0.11.0",
+    "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_storage_s3<0.12,>=0.11.0",
 ]
 keywords = [

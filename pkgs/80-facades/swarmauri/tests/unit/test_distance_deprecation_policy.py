@@ -20,11 +20,9 @@ DISTANCE_PACKAGES = [
     "swamauri_metric_wasserstein",
 ]
 
-DISTANCE_WORKSPACE_PACKAGES = DISTANCE_PACKAGES
-
 
 def _member(package_name: str) -> str:
-    return f"997_deprecated_pending_migration/{package_name}"
+    return f"999_deprecated_dead/{package_name}"
 
 
 def _repo_root() -> Path:
@@ -69,21 +67,20 @@ def test_distance_package_readmes_include_replacement_guidance():
             )
             assert "1.0 - similarity" in readme
             continue
-        if package_name in DISTANCE_WORKSPACE_PACKAGES:
-            assert "Preferred package: [swarmauri_standard]" not in readme
-            assert "Preferred package: [swarmauri_" in readme
+        assert "Preferred package: [swarmauri_standard]" not in readme
+        assert "Preferred package: [swarmauri_" in readme
 
 
 @pytest.mark.unit
-def test_distance_workspace_members_have_root_sources():
+def test_archived_distances_are_excluded_from_workspace():
     root = _repo_root()
     root_pyproject = (root / "pkgs" / "pyproject.toml").read_text(
         encoding="utf-8"
     )
 
-    for package_name in DISTANCE_WORKSPACE_PACKAGES:
-        assert f'"{_member(package_name)}"' in root_pyproject
-        assert f"{package_name} = {{ workspace = true }}" in root_pyproject
+    for package_name in DISTANCE_PACKAGES:
+        assert f'"{_member(package_name)}"' not in root_pyproject
+        assert f"{package_name} = {{ workspace = true }}" not in root_pyproject
 
 
 @pytest.mark.unit
@@ -137,6 +134,10 @@ def test_distance_packages_removed_by_v0120():
     assert "swarmauri.distances" not in interface_registry
     assert "swarmauri.distances." not in plugin_registry
     for package_name in DISTANCE_PACKAGES:
-        assert _member(package_name) not in workspace
-        assert not (root / "pkgs" / _member(package_name)).exists()
+        assert (
+            f"997_deprecated_pending_migration/{package_name}" not in workspace
+        )
+        assert not (
+            root / "pkgs" / "997_deprecated_pending_migration" / package_name
+        ).exists()
         assert (root / "pkgs" / "999_deprecated_dead" / package_name).exists()
