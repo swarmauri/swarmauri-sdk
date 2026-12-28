@@ -15,12 +15,7 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = [
-    "swarmauri_workflowrecords_default>=0.1.0,<0.2",
-    "swarmauri_runcheckpoint_default>=0.1.0,<0.2",
-    "swarmauri_invocationrecords_default>=0.1.0,<0.2",
-    "swarmauri_permission_default>=0.1.0,<0.2",
-"swarmauri_core>=0.11.0.dev8,<0.12", "swarmauri_base>=0.11.0.dev13,<0.12"]
+dependencies = ["swarmauri_invocationendpoint_default>=0.1.0,<0.2", "swarmauri_authoritystrategy_workload>=0.1.0,<0.2", "swarmauri_authoritystrategy_delegated>=0.1.0,<0.2", "swarmauri_workflowrecords_default>=0.1.0,<0.2", "swarmauri_runcheckpoint_default>=0.1.0,<0.2", "swarmauri_invocationrecords_default>=0.1.0,<0.2", "swarmauri_permission_default>=0.1.0,<0.2", "swarmauri_core>=0.11.0.dev8,<0.12", "swarmauri_base>=0.11.0.dev13,<0.12"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
@@ -29,15 +24,14 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 [project.entry-points."swarmauri.invocations"]
 DefaultInvoker = "swarmauri_invoker_default:DefaultInvoker"
 
-[project.entry-points."swarmauri.authority_strategies"]
-DelegatedAuthorityStrategy = "swarmauri_invoker_default:DelegatedAuthorityStrategy"
-WorkloadAuthorityStrategy = "swarmauri_invoker_default:WorkloadAuthorityStrategy"
-
 [tool.uv.sources]
+swarmauri_invocationendpoint_default = { workspace = true }
+swarmauri_authoritystrategy_workload = { workspace = true }
+swarmauri_authoritystrategy_delegated = { workspace = true }
+swarmauri_workflowrecords_default = { workspace = true }
+swarmauri_runcheckpoint_default = { workspace = true }
 swarmauri_invocationrecords_default = { workspace = true }
 swarmauri_permission_default = { workspace = true }
-swarmauri_runcheckpoint_default = { workspace = true }
-swarmauri_workflowrecords_default = { workspace = true }
 swarmauri_workflow_documentassistant = { workspace = true }
 swarmauri_transport_httpx = { workspace = true }
 swarmauri_core = { workspace = true }

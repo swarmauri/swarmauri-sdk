@@ -1,4 +1,5 @@
 import asyncio
+import inspect
 import json
 from typing import (
     Any,
@@ -13,6 +14,9 @@ from typing import (
 )
 
 import httpx
+from swarmauri_core.inference import IBufferedInference
+from jsonschema import validate
+from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.DynamicBase import SubclassUnion
 from swarmauri_base.messages.MessageBase import MessageBase
@@ -35,13 +39,25 @@ from swarmauri_retry_http import retry_on_status_codes
 
 @ComponentBase.register_type()
 class ToolLLM(ToolLLMBase):
+    inference: IBufferedInference | None = Field(
+        default=None, exclude=True, repr=False
+    )
+    schema_converter: SchemaConverterBase | None = Field(
+        default=None, exclude=True
+    )
+    system_prompt: str = ""
+    tool_choice: str | dict[str, Any] = "auto"
+    max_tool_calls: int | None = Field(default=None, gt=0)
+    temperature: float = Field(default=0.7, ge=0)
+    max_tokens: int = Field(default=1024, gt=0)
+
     capabilities: ClassVar[FrozenSet[str]] = frozenset(
         {"chat_completions", "tools", "streaming"}
     )
 
     def __init__(self, **data: dict[str, Any]) -> None:
         """
-        Initialize the OpenAIToolModel class with the provided data.
+        Initialize the tool model class with the provided data.
 
         Args:
             **data: Arbitrary keyword arguments containing initialization data.
@@ -70,7 +86,7 @@ class ToolLLM(ToolLLMBase):
         messages: List[Dict[str, Any]],
         *,
         toolkit: Optional[Toolkit],
-        tool_choice: Optional[dict[str, Any]],
+        tool_choice: str | dict[str, Any] | None,
         temperature: float,
         max_tokens: int,
         stream: bool = False,
@@ -84,7 +100,7 @@ class ToolLLM(ToolLLMBase):
         }
         if toolkit is not None:
             payload["tools"] = self._schema_convert_tools(toolkit.tools)
-            payload["tool_choice"] = tool_choice or "auto"
+            payload["tool_choice"] = tool_choice or self.tool_choice
         if stream:
             payload["stream"] = True
         return payload
@@ -109,8 +125,8 @@ class ToolLLM(ToolLLMBase):
             return None
         return (choices[0].get("delta") or {}).get("content")
 
-    def get_schema_converter(self) -> Type["SchemaConverterBase"]:
-        return OpenAISchemaConverter()
+    def get_schema_converter(self) -> SchemaConverterBase:
+        return self.schema_converter or OpenAISchemaConverter()
 
     def _schema_convert_tools(
         self, tools: Dict[str, SubclassUnion[ToolBase]]
@@ -133,48 +149,68 @@ class ToolLLM(ToolLLMBase):
             for m in messages
         ]
 
-    def _process_tool_calls(
-        self,
-        tool_calls: List[Any],
-        toolkit: Toolkit,
-        messages: List[Type[MessageBase]],
-    ) -> List[Type[MessageBase]]:
-        """
-        Processes a list of tool calls and appends the results to the messages
-        list.
-
-        Args:
-            tool_calls (list): A list of dictionaries representing tool calls.
-            Each dictionary should contain
-                               a "function" key with a nested dictionary that
-                               includes the "name" and "arguments"
-                               of the function to be called, and an "id" key
-                               for the tool call identifier.
-            toolkit (Toolkit): An object that provides access to tools via the
-            `get_tool_by_name` method.
-            messages (list): A list of message dictionaries to which the
-            results of the tool calls will be appended.
-
-        Returns:
-            List[MessageBase]: The updated list of messages with the results of
-            the tool calls appended.
-        """
-        if tool_calls:
-            for tool_call in tool_calls:
-                func_name = tool_call["function"]["name"]
-
-                func_call = toolkit.get_tool_by_name(func_name)
-                func_args = json.loads(tool_call["function"]["arguments"])
-                func_result = func_call(**func_args)
-
-                messages.append(
-                    {
-                        "tool_call_id": tool_call["id"],
-                        "role": "tool",
-                        "name": func_name,
-                        "content": json.dumps(func_result),
-                    }
+    def _validated_calls(self, calls, toolkit):
+        if (
+            self.max_tool_calls is not None
+            and len(calls) > self.max_tool_calls
+        ):
+            raise ValueError("Too many tool calls")
+        prepared = []
+        seen = set()
+        for call in calls:
+            ident = call.get("id")
+            if (
+                not isinstance(ident, str)
+                or not ident
+                or ident in seen
+                or call.get("type", "function") != "function"
+            ):
+                raise ValueError(
+                    "Expected a uniquely identified function call"
                 )
+            seen.add(ident)
+            function = call["function"]
+            name = function["name"]
+            tool = toolkit.get_tool_by_name(name)
+            args = json.loads(function["arguments"])
+            if not isinstance(args, dict):
+                raise ValueError("Tool arguments must be a JSON object")
+            schema = self.get_schema_converter().convert(tool)["function"][
+                "parameters"
+            ]
+            validate(args, {"additionalProperties": False, **schema})
+            prepared.append((ident, name, tool, args))
+        return prepared
+
+    @staticmethod
+    def _result(ident, name, value):
+        return {
+            "role": "tool",
+            "name": name,
+            "tool_call_id": ident,
+            "content": value if isinstance(value, str) else json.dumps(value),
+        }
+
+    def _process_tool_calls(self, tool_calls, toolkit, messages):
+        for ident, name, tool, args in self._validated_calls(
+            tool_calls or [], toolkit
+        ):
+            result = tool(**args)
+            if inspect.isawaitable(result):
+                if inspect.iscoroutine(result):
+                    result.close()
+                raise TypeError("Use apredict for asynchronous tools")
+            messages.append(self._result(ident, name, result))
+        return messages
+
+    async def _aprocess_tool_calls(self, tool_calls, toolkit, messages):
+        for ident, name, tool, args in self._validated_calls(
+            tool_calls or [], toolkit
+        ):
+            result = tool(**args)
+            if inspect.isawaitable(result):
+                result = await result
+            messages.append(self._result(ident, name, result))
         return messages
 
     @staticmethod
@@ -192,173 +228,149 @@ class ToolLLM(ToolLLMBase):
             if message["role"] == "tool"
         ]
 
+    def _request(
+        self, conversation, toolkit, tool_choice, temperature, max_tokens
+    ):
+        messages = self._format_messages(conversation.history)
+        if self.system_prompt:
+            messages.insert(
+                0, {"role": "system", "content": self.system_prompt}
+            )
+        return self._build_payload(
+            messages,
+            toolkit=toolkit,
+            tool_choice=tool_choice,
+            temperature=self.temperature
+            if temperature is None
+            else temperature,
+            max_tokens=self.max_tokens if max_tokens is None else max_tokens,
+        )
+
+    @staticmethod
+    def _answer(conversation, message):
+        content = message.get("content")
+        if (
+            message.get("tool_calls")
+            or not isinstance(content, str)
+            or not content.strip()
+        ):
+            raise ValueError("Expected a final text answer")
+        conversation.add_message(AgentMessage(content=content))
+        return conversation
+
+    def _turn(self, conversation, payload, message):
+        calls = message.get("tool_calls") or []
+        choice = payload.get("tool_choice")
+        if not calls:
+            if choice == "required" or isinstance(choice, dict):
+                raise ValueError("Missing required tool call")
+            self._answer(conversation, message)
+        elif choice == "none":
+            raise ValueError("Unexpected tool call")
+        elif isinstance(choice, dict) and any(
+            c["function"]["name"] != choice["function"]["name"] for c in calls
+        ):
+            raise ValueError("Unexpected function name")
+        return calls
+
+    def _follow_up(self, conversation, payload, message, results):
+        conversation.add_message(
+            AgentMessage(
+                content=message.get("content"),
+                tool_calls=message["tool_calls"],
+            )
+        )
+        conversation.add_messages(self._get_function_messages(results))
+        assistant = {
+            "role": "assistant",
+            "content": message.get("content"),
+            "tool_calls": message["tool_calls"],
+        }
+        follow = {
+            **payload,
+            "messages": [*payload["messages"], assistant, *results],
+        }
+        follow.pop("tools", None)
+        follow.pop("tool_choice", None)
+        return follow
+
     @retry_on_status_codes()
+    def _complete(self, payload):
+        # Retry each HTTP request separately to avoid replaying tools.
+        headers = self._build_headers()
+        if self.inference is not None:
+            return self.inference.complete(payload, headers=headers)
+        with httpx.Client(timeout=self.timeout) as client:
+            response = client.post(
+                self._build_endpoint(), headers=headers, json=payload
+            )
+            response.raise_for_status()
+            return self._parse_response(response.json())
+
     def predict(
         self,
         conversation: Conversation,
         toolkit: Toolkit,
-        tool_choice: dict[str, Any],
+        tool_choice: str | dict[str, Any] | None = None,
         multiturn: bool = True,
-        temperature: float = 0.7,
-        max_tokens: int = 1024,
+        temperature: float | None = None,
+        max_tokens: int | None = None,
     ) -> IConversation:
-        """
-        Makes a synchronous prediction using the Groq model.
-
-        Parameters:
-            conversation (Conversation): Conversation instance with message
-            history.
-            toolkit (Tookit): Optional toolkit for tool conversion.
-            tool_choice (dict[str, Any]): Tool selection strategy.
-            temperature (float): Sampling temperature.
-            max_tokens (int): Maximum token limit.
-
-        Returns:
-            IConversation: Updated conversation with agent responses and tool
-            calls.
-        """
-        formatted_messages = self._format_messages(conversation.history)
-        payload = self._build_payload(
-            formatted_messages,
-            toolkit=toolkit,
-            tool_choice=tool_choice,
-            temperature=temperature,
-            max_tokens=max_tokens,
+        """Run tools once and optionally summarize their results."""
+        payload = self._request(
+            conversation, toolkit, tool_choice, temperature, max_tokens
         )
-
-        with httpx.Client(timeout=self.timeout) as client:
-            response = client.post(
-                self._build_endpoint(),
-                headers=self._build_headers(),
-                json=payload,
-            )
-            response.raise_for_status()
-            tool_response = response.json()
-
-        provider_message = self._parse_response(tool_response)
-        messages = [
-            formatted_messages[-1],
-            provider_message,
-        ]
-        tool_calls = provider_message.get("tool_calls", [])
-        if tool_calls:
-            conversation.add_message(
-                AgentMessage(
-                    content=provider_message.get("content"),
-                    tool_calls=tool_calls,
-                )
-            )
-        messages = self._process_tool_calls(tool_calls, toolkit, messages)
-
-        # Add tool messages to Conversation to enable Conversation hooks
-        conversation.add_messages(self._get_function_messages(messages))
-
-        if multiturn:
-            payload["messages"] = messages
-            payload.pop("tools", None)
-            payload.pop("tool_choice", None)
-
-            with httpx.Client(timeout=self.timeout) as client:
-                response = client.post(
-                    self._build_endpoint(),
-                    headers=self._build_headers(),
-                    json=payload,
-                )
-                response.raise_for_status()
-
-            agent_response = self._parse_response(response.json())
-
-            agent_message = AgentMessage(content=agent_response.get("content"))
-            conversation.add_message(agent_message)
+        message = self._complete(payload)
+        calls = self._turn(conversation, payload, message)
+        if calls:
+            results = self._process_tool_calls(calls, toolkit, [])
+            follow = self._follow_up(conversation, payload, message, results)
+            if multiturn:
+                self._answer(conversation, self._complete(follow))
         return conversation
 
     @retry_on_status_codes()
+    async def _acomplete(self, payload):
+        # Retry each HTTP request separately to avoid replaying tools.
+        headers = self._build_headers()
+        if self.inference is not None:
+            return await self.inference.acomplete(payload, headers=headers)
+        async with httpx.AsyncClient(timeout=self.timeout) as client:
+            response = await client.post(
+                self._build_endpoint(), headers=headers, json=payload
+            )
+            response.raise_for_status()
+            return self._parse_response(response.json())
+
     async def apredict(
         self,
         conversation: Conversation,
         toolkit: Toolkit,
-        tool_choice: dict[str, Any],
+        tool_choice: str | dict[str, Any] | None = None,
         multiturn: bool = True,
-        temperature: float = 0.7,
-        max_tokens: int = 1024,
+        temperature: float | None = None,
+        max_tokens: int | None = None,
     ) -> IConversation:
-        """
-        Makes an asynchronous prediction using the OpenAI model.
-
-        Parameters:
-            conversation (Conversation): Conversation instance with message
-            history.
-            toolkit (Tookit): Optional toolkit for tool conversion.
-            tool_choice (dict[str, Any]): Tool selection strategy.
-            temperature (float): Sampling temperature.
-            max_tokens (int): Maximum token limit.
-
-        Returns:
-            Conversation: Updated conversation with agent responses and tool
-            calls.
-        """
-        formatted_messages = self._format_messages(conversation.history)
-        payload = self._build_payload(
-            formatted_messages,
-            toolkit=toolkit,
-            tool_choice=tool_choice,
-            temperature=temperature,
-            max_tokens=max_tokens,
+        """Run tools once and optionally summarize their results."""
+        payload = self._request(
+            conversation, toolkit, tool_choice, temperature, max_tokens
         )
-
-        async with httpx.AsyncClient(timeout=self.timeout) as client:
-            response = await client.post(
-                self._build_endpoint(),
-                headers=self._build_headers(),
-                json=payload,
-            )
-            response.raise_for_status()
-            tool_response = response.json()
-
-        provider_message = self._parse_response(tool_response)
-        messages = [
-            formatted_messages[-1],
-            provider_message,
-        ]
-        tool_calls = provider_message.get("tool_calls", [])
-        if tool_calls:
-            conversation.add_message(
-                AgentMessage(
-                    content=provider_message.get("content"),
-                    tool_calls=tool_calls,
-                )
-            )
-        messages = self._process_tool_calls(tool_calls, toolkit, messages)
-
-        # Add tool messages to Conversation to enable Conversation hooks
-        conversation.add_messages(self._get_function_messages(messages))
-
-        if multiturn:
-            payload["messages"] = messages
-            payload.pop("tools", None)
-            payload.pop("tool_choice", None)
-
-            async with httpx.AsyncClient(timeout=self.timeout) as client:
-                response = await client.post(
-                    self._build_endpoint(),
-                    headers=self._build_headers(),
-                    json=payload,
-                )
-                response.raise_for_status()
-
-            agent_response = self._parse_response(response.json())
-
-            agent_message = AgentMessage(content=agent_response.get("content"))
-            conversation.add_message(agent_message)
+        message = await self._acomplete(payload)
+        calls = self._turn(conversation, payload, message)
+        if calls:
+            results = await self._aprocess_tool_calls(calls, toolkit, [])
+            follow = self._follow_up(conversation, payload, message, results)
+            if multiturn:
+                self._answer(conversation, await self._acomplete(follow))
         return conversation
 
     def stream(
         self,
         conversation: Conversation,
         toolkit: Toolkit,
-        tool_choice: dict[str, Any],
-        temperature: float = 0.7,
-        max_tokens: int = 1024,
+        tool_choice: str | dict[str, Any] | None = None,
+        temperature: float | None = None,
+        max_tokens: int | None = None,
     ) -> Iterator[str]:
         """
         Streams response from OpenAI model in real-time.
@@ -375,46 +387,21 @@ class ToolLLM(ToolLLMBase):
             Iterator[str]: Streamed response content.
         """
 
-        formatted_messages = self._format_messages(conversation.history)
-
-        payload = self._build_payload(
-            formatted_messages,
-            toolkit=toolkit,
-            tool_choice=tool_choice,
-            temperature=temperature,
-            max_tokens=max_tokens,
+        if self.inference is not None:
+            raise NotImplementedError(
+                "Buffered inference requires predict or apredict"
+            )
+        payload = self._request(
+            conversation, toolkit, tool_choice, temperature, max_tokens
         )
-
-        with httpx.Client(timeout=self.timeout) as client:
-            response = client.post(
-                self._build_endpoint(),
-                headers=self._build_headers(),
-                json=payload,
-            )
-            response.raise_for_status()
-
-        tool_response = response.json()
-
-        provider_message = self._parse_response(tool_response)
-        messages = [formatted_messages[-1], provider_message]
-        tool_calls = provider_message.get("tool_calls", [])
-
-        if tool_calls:
-            conversation.add_message(
-                AgentMessage(
-                    content=provider_message.get("content"),
-                    tool_calls=tool_calls,
-                )
-            )
-
-        messages = self._process_tool_calls(tool_calls, toolkit, messages)
-
-        conversation.add_messages(self._get_function_messages(messages))
-
-        payload["messages"] = messages
+        message = self._complete(payload)
+        calls = self._turn(conversation, payload, message)
+        if not calls:
+            yield message["content"]
+            return
+        results = self._process_tool_calls(calls, toolkit, [])
+        payload = self._follow_up(conversation, payload, message, results)
         payload["stream"] = True
-        payload.pop("tools", None)
-        payload.pop("tool_choice", None)
 
         message_content = ""
         with httpx.Client(timeout=self.timeout) as client:
@@ -437,9 +424,9 @@ class ToolLLM(ToolLLMBase):
         self,
         conversation: Conversation,
         toolkit: Toolkit,
-        tool_choice: dict[str, Any],
-        temperature: float = 0.7,
-        max_tokens: int = 1024,
+        tool_choice: str | dict[str, Any] | None = None,
+        temperature: float | None = None,
+        max_tokens: int | None = None,
     ) -> AsyncIterator[str]:
         """
         Asynchronously streams response from Groq model.
@@ -455,46 +442,21 @@ class ToolLLM(ToolLLMBase):
         Yields:
             AsyncIterator[str]: Streamed response content.
         """
-        formatted_messages = self._format_messages(conversation.history)
-
-        payload = self._build_payload(
-            formatted_messages,
-            toolkit=toolkit,
-            tool_choice=tool_choice,
-            temperature=temperature,
-            max_tokens=max_tokens,
+        if self.inference is not None:
+            raise NotImplementedError(
+                "Buffered inference requires predict or apredict"
+            )
+        payload = self._request(
+            conversation, toolkit, tool_choice, temperature, max_tokens
         )
-
-        async with httpx.AsyncClient(timeout=self.timeout) as client:
-            response = await client.post(
-                self._build_endpoint(),
-                headers=self._build_headers(),
-                json=payload,
-            )
-            response.raise_for_status()
-
-        tool_response = response.json()
-
-        provider_message = self._parse_response(tool_response)
-        messages = [formatted_messages[-1], provider_message]
-        tool_calls = provider_message.get("tool_calls", [])
-
-        if tool_calls:
-            conversation.add_message(
-                AgentMessage(
-                    content=provider_message.get("content"),
-                    tool_calls=tool_calls,
-                )
-            )
-
-        messages = self._process_tool_calls(tool_calls, toolkit, messages)
-
-        conversation.add_messages(self._get_function_messages(messages))
-
-        payload["messages"] = messages
+        message = await self._acomplete(payload)
+        calls = self._turn(conversation, payload, message)
+        if not calls:
+            yield message["content"]
+            return
+        results = await self._aprocess_tool_calls(calls, toolkit, [])
+        payload = self._follow_up(conversation, payload, message, results)
         payload["stream"] = True
-        payload.pop("tools", None)
-        payload.pop("tool_choice", None)
 
         message_content = ""
         async with httpx.AsyncClient(timeout=self.timeout) as client:
@@ -516,9 +478,9 @@ class ToolLLM(ToolLLMBase):
         self,
         conversations: List[Conversation],
         toolkit: Toolkit,
-        tool_choice: dict[str, Any],
-        temperature: float = 0.7,
-        max_tokens: int = 1024,
+        tool_choice: str | dict[str, Any] | None = None,
+        temperature: float | None = None,
+        max_tokens: int | None = None,
     ) -> List[Conversation]:
         """
         Processes a batch of conversations and generates responses for each
@@ -551,9 +513,9 @@ class ToolLLM(ToolLLMBase):
         self,
         conversations: List[Conversation],
         toolkit: Toolkit,
-        tool_choice: dict[str, Any],
-        temperature: float = 0.7,
-        max_tokens: int = 1024,
+        tool_choice: str | dict[str, Any] | None = None,
+        temperature: float | None = None,
+        max_tokens: int | None = None,
         max_concurrent: int = 5,
     ) -> List[Conversation]:
         """
