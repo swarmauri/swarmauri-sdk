@@ -1,7 +1,7 @@
 import pytest
 from swarmauri_core.certs.ICertService import SubjectSpec
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
-from swarmauri_base.crypto import CryptoKeyRefBase
+from swarmauri_base.crypto import CryptoKeyRef
 from swarmauri_core.crypto import ICryptoKeyRef
 
 from swarmauri_base.certs import CertServiceBase
@@ -33,7 +33,7 @@ class MinimalCertService(CertServiceBase):
 @pytest.mark.asyncio
 async def test_minimal_service_create_csr() -> None:
     svc = MinimalCertService()
-    key = CryptoKeyRefBase(
+    key = CryptoKeyRef(
         kid="k1",
         version=1,
         key_type=KeyType.ED25519,

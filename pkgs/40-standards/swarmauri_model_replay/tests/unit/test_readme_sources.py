@@ -29,7 +29,7 @@ def test_examples(script, expected, capsys):
 
 @pytest.mark.unit
 def test_contract():
-    from swarmauri_modelrecords_default import GenerationRequest
+    from swarmauri_base.models import GenerationRequest
 
     model = ReplayModel(records={"abc": "ok"})
     with pytest.raises(ValueError):

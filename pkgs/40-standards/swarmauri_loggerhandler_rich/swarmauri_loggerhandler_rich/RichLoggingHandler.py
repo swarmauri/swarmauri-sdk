@@ -7,10 +7,9 @@ from rich.logging import RichHandler
 from swarmauri_base import FullUnion
 from swarmauri_base.logger_formatters.FormatterBase import FormatterBase
 from swarmauri_base.logger_handlers.HandlerBase import HandlerBase
-from swarmauri_base.ObserveBase import ObserveBase
 
 
-@ObserveBase.register_model()
+@HandlerBase.register_type(HandlerBase)
 class RichLoggingHandler(HandlerBase):
     """
     A handler that uses RichHandler from the rich library to output colorized,

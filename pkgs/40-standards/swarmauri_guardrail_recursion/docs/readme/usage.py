@@ -1,4 +1,4 @@
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_recursion import RecursionGuardrail
 
 policy = RecursionGuardrail(max_depth=2)

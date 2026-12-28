@@ -105,12 +105,12 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 import asyncio
 
-from swarmauri_invocationrecords_default import (
+from swarmauri_base.invocations import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_invoker_session import SessionInvoker
 
 
@@ -179,7 +179,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 """Run the session invocation example locally."""
 
 from pydantic import Field
-from swarmauri_livecapabilities_default import LiveCapabilities
+from swarmauri_base.live_models import LiveCapabilities
 import asyncio
 
 from swarmauri_agent_realtime import RealtimeAgent
@@ -188,12 +188,12 @@ from swarmauri_base.live_models.events.TurnCompleteEvent import (
     TurnCompleteEvent,
 )
 from swarmauri_base.live_models.LiveModelBase import LiveModelBase
-from swarmauri_invocationrecords_default import (
+from swarmauri_base.invocations import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_invoker_session import SessionInvoker
 
 
@@ -366,7 +366,7 @@ Read the [implementation](swarmauri_invoker_session/SessionInvoker.py) for dispa
 
 ### Related Packages
 
-See `swarmauri_invocationrecords_default` for envelopes and `swarmauri_base.invocations` for component bases.
+See `swarmauri_base.invocations` for envelopes and `swarmauri_base.invocations` for component bases.
 
 ### Project Links
 

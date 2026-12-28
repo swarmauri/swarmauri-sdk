@@ -17,7 +17,7 @@ Do not update the interface registry for a core-interface-only addition unless t
 
 Edit `pkgs/80-facades/swarmauri/swarmauri/plugin_citizenship_registry.py` when a component must be visible through a facade resource path.
 
-- `FIRST_CLASS_REGISTRY`: standards packages and built-in `swarmauri_standard` concretes.
+- `FIRST_CLASS_REGISTRY`: standards packages.
 - `SECOND_CLASS_REGISTRY`: community packages.
 - `THIRD_CLASS_REGISTRY`: generic plugins under `swarmauri.plugins`.
 

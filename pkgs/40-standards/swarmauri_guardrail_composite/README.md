@@ -59,7 +59,7 @@ The public surface is the component and its documented options.
 
 ### Prerequisites
 
-The example uses swarmauri_guardrail_default as a child policy. Install both packages to run it. Use Python 3.11 through 3.15. The source example runs in the SDK workspace.
+The example uses swarmauri_base.guardrails as a child policy. Install both packages to run it. Use Python 3.11 through 3.15. The source example runs in the SDK workspace.
 
 ### Installation
 
@@ -101,7 +101,7 @@ poetry add /path/to/swarmauri_guardrail_composite
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_composite/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_composite import CompositeGuardrail
 from swarmauri_guardrail_default import Guardrail
 
@@ -131,7 +131,7 @@ Supply at least one guardrail. Child exceptions propagate to the caller. Enforce
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_composite/docs/readme/usage.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_composite import CompositeGuardrail
 from swarmauri_guardrail_default import Guardrail
 

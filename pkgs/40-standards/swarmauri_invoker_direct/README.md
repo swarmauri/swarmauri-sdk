@@ -105,12 +105,12 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 import asyncio
 
-from swarmauri_invocationrecords_default import (
+from swarmauri_base.invocations import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_invoker_direct import DirectInvoker
 
 
@@ -167,12 +167,12 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 import asyncio
 
-from swarmauri_invocationrecords_default import (
+from swarmauri_base.invocations import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_invoker_direct import DirectInvoker
 
 
@@ -320,7 +320,7 @@ Read the [implementation](swarmauri_invoker_direct/DirectInvoker.py) for dispatc
 
 ### Related Packages
 
-See `swarmauri_invocationrecords_default` for envelopes and `swarmauri_base.invocations` for component bases.
+See `swarmauri_base.invocations` for envelopes and `swarmauri_base.invocations` for component bases.
 
 ### Project Links
 

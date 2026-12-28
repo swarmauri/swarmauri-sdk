@@ -37,7 +37,6 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "swarmauri_signingrecords_default>=0.1.0,<0.2",
     "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_core>=0.12.0,<0.13",
     "cryptography>=42.0.0",
@@ -53,7 +52,6 @@ Source = "https://github.com/swarmauri/swarmauri-sdk/tree/main/pkgs/40-standards
 Documentation = "https://github.com/swarmauri/swarmauri-sdk/tree/main/pkgs/40-standards/swarmauri_signing_xmld#readme"
 
 [tool.uv.sources]
-swarmauri_signingrecords_default = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_core = { workspace = true }
 

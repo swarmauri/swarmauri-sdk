@@ -4,7 +4,7 @@ import pytest
 from dotenv import load_dotenv
 
 from swarmauri_agent_qa.QAAgent import QAAgent
-from swarmauri_standard.factories.AgentFactory import AgentFactory
+from swarmauri_factory_agent.AgentFactory import AgentFactory
 from swarmauri_llm_groq.GroqModel import GroqModel
 
 load_dotenv()

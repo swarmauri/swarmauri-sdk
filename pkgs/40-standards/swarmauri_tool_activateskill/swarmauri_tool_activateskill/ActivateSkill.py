@@ -1,9 +1,9 @@
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_parameter_default import Parameter
 from typing import Literal
 
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.skills.SkillCatalog import SkillCatalog
+from swarmauri_core.skills import ISkillCatalog
 from swarmauri_base.tools.ToolBase import ToolBase
 
 
@@ -14,7 +14,7 @@ class ActivateSkill(ToolBase):
     name: str = "ActivateSkill"
     description: str = "Load a skill and expose its approved tools."
     type: Literal["ActivateSkill"] = "ActivateSkill"
-    catalog: SkillCatalog = Field(exclude=True)
+    catalog: ISkillCatalog = Field(exclude=True)
     parameters: list[Parameter] = Field(
         default_factory=lambda: [
             Parameter(

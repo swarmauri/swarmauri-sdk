@@ -1,3 +1,4 @@
+from abc import abstractmethod
 import logging
 from collections.abc import Sequence
 
@@ -27,6 +28,7 @@ class SimilarityBase(ISimilarity, ComponentBase):
 
     resource: str | None = ResourceTypes.SIMILARITY.value
 
+    @abstractmethod
     def similarity(self, x: ComparableType, y: ComparableType) -> float:
         """
         Calculate the similarity between two objects.
@@ -164,6 +166,7 @@ class SimilarityBase(ISimilarity, ComponentBase):
             logger.error(f"Error calculating dissimilarities: {e!s}")
             raise
 
+    @abstractmethod
     def check_bounded(self) -> bool:
         """
         Check if the similarity measure is bounded.

@@ -6,13 +6,13 @@ from typing import Any, Literal
 from uuid import NAMESPACE_URL, uuid5
 
 from pydantic import Field
-from swarmauri_invocationrecords_default import (
+from swarmauri_base.invocations import (
     InvocationResult,
     EdgeAuthorizationBinding,
 )
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.invocations import BoundInvokerBase, InvokerBase
-from swarmauri_invocationrecords_default import InvocationRequest
+from swarmauri_base.invocations import InvocationRequest
 from swarmauri_core.invocations import IInvoker
 
 

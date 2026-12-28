@@ -1,10 +1,7 @@
-from typing import Literal
+"""Compatibility imports for shared values."""
 
-from swarmauri_base.live_models.LiveEventBase import LiveEventBase
+from swarmauri_values.live_models.events.ToolCancellationEvent import (
+    ToolCancellationEvent,
+)
 
-
-class ToolCancellationEvent(LiveEventBase):
-    kind: Literal["tool_cancellation"] = "tool_cancellation"
-    call_id: str
-    reason: str | None = None
-    type: Literal["ToolCancellationEvent"] = "ToolCancellationEvent"
+__all__ = ["ToolCancellationEvent"]

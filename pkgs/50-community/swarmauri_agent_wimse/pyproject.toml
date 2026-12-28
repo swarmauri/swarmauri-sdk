@@ -17,10 +17,12 @@ classifiers = [
     "License :: OSI Approved :: Apache Software License",
 ]
 dependencies = [
+    "swarmauri_conversation_default>=0.1.0,<0.2",
+    "swarmauri_parameter_default>=0.1.0,<0.2",
+    "swarmauri_toolkit_default>=0.1.0,<0.2",
     "swarmauri_agent_tool>=0.1.0,<0.2",
 
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_standard>=0.12.0,<0.13",
     "pydantic>=2",
     "tba-profile-workload-credential-wimse-wit==0.4.0.dev3",
     "tba-profile-workload-proof-wimse-http-signature==0.4.0.dev2",
@@ -38,11 +40,14 @@ WimseResearchAgent = "swarmauri_agent_wimse:WimseResearchAgent"
 WimseFileTool = "swarmauri_agent_wimse:WimseFileTool"
 
 [tool.uv.sources]
+swarmauri_conversation_default = { workspace = true }
+swarmauri_message_agent = { workspace = true }
+swarmauri_parameter_default = { workspace = true }
+swarmauri_toolkit_default = { workspace = true }
 swarmauri_agent_simpleconversation = { workspace = true }
 swarmauri_agent_tool = { workspace = true }
 swarmauri_llm_openai = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 
 [build-system]
 requires = ["poetry-core>=1.0.0"]
@@ -50,6 +55,8 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "readme-standards==0.1.6; python_version >= '3.11'",
+    "swarmauri_message_agent>=0.1.0,<0.2",
     "swarmauri_agent_simpleconversation>=0.1.0,<0.2",
     "swarmauri_llm_openai",
 "pytest>=8.0", "ruff>=0.9.9"]

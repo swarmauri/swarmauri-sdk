@@ -21,7 +21,7 @@ from swarmauri_base.key_providers.enums import KeyAlg
 from swarmauri_base.crypto.enums import ExportPolicy
 from swarmauri_core.key_providers import IKeySpec
 from swarmauri_core.crypto import ICryptoKeyRef
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 
 
 __all__ = ["VaultTransitKeyProvider"]

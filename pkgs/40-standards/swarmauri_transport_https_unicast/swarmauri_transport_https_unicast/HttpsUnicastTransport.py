@@ -24,7 +24,7 @@ from swarmauri_base.transports.enums import (
     SecurityMode,
 )
 from swarmauri_core.transports import ITransportCapabilities
-from swarmauri_transportcapabilities_default import TransportCapabilities
+from swarmauri_base.transports import TransportCapabilities
 from swarmauri_middleware_httpsig import HttpSigMiddleware
 from swarmauri_signing_jws import JwsSignerVerifier
 

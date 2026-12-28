@@ -7,7 +7,7 @@ from numbers import Integral
 
 from typing import Generic, TypeVar
 from swarmauri_base.ComponentBase import ComponentBase
-from .PairwiseMeasurementBase import PairwiseMeasurementBase
+from .PairwiseMeasurementBase import PairwiseMeasurementMixin
 
 _T = TypeVar("_T")
 
@@ -90,7 +90,7 @@ def sorensen_dice(left, right):
     return len(left ^ right) / size if size else 0.0
 
 
-class DistanceCompatibility(PairwiseMeasurementBase):
+class DistanceCompatibilityMixin(PairwiseMeasurementMixin):
     """Compatibility for distance-based providers and their callers."""
 
     def __init_subclass__(cls, **kwargs):
@@ -107,8 +107,12 @@ class DistanceCompatibility(PairwiseMeasurementBase):
         return self.evaluate_many(x, y)
 
 
-class PairwiseOperations(DistanceCompatibility):
-    """Compatibility name for providers using this mixin with MetricBase."""
+class LegacyPairwiseOperationsMixin(DistanceCompatibilityMixin):
+    """Keep old class(Operations, MetricBase) declarations C3-compatible."""
+
+
+DistanceCompatibility = DistanceCompatibilityMixin
+PairwiseOperations = LegacyPairwiseOperationsMixin
 
 
 def levenshtein(x, y):

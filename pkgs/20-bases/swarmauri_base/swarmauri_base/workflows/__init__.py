@@ -1,14 +1,14 @@
 from .WorkflowDefinitionBase import WorkflowDefinitionBase
 
-from .NodeDefinitionBase import NodeDefinitionBase
-from .EdgeDefinitionBase import EdgeDefinitionBase
-from .GraphDefinitionBase import GraphDefinitionBase
-from .ServiceBindingBase import ServiceBindingBase
+from .NodeDefinition import NodeDefinition
+from .EdgeDefinition import EdgeDefinition
+from .GraphDefinition import GraphDefinition
+from .ServiceBinding import ServiceBinding
 
 __all__ = [
-    "NodeDefinitionBase",
-    "EdgeDefinitionBase",
-    "GraphDefinitionBase",
-    "ServiceBindingBase",
+    "NodeDefinition",
+    "EdgeDefinition",
+    "GraphDefinition",
+    "ServiceBinding",
     "WorkflowDefinitionBase",
 ]

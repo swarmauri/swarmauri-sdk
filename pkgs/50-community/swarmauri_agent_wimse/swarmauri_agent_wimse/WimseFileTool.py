@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_parameter_default.Parameter import Parameter
 from collections.abc import Callable
 from typing import Literal
 

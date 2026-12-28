@@ -6,10 +6,8 @@ from typing import Literal, Optional, Tuple
 from swarmauri_base import FullUnion
 from swarmauri_base.logger_formatters.FormatterBase import FormatterBase
 from swarmauri_base.logger_handlers.HandlerBase import HandlerBase
-from swarmauri_base.ObserveBase import ObserveBase
 
 
-@ObserveBase.register_model()
 @HandlerBase.register_type(HandlerBase, "SysLogLoggingHandler")
 class SysLogLoggingHandler(HandlerBase):
     """

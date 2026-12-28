@@ -9,7 +9,7 @@ import httpx
 from pydantic import ConfigDict, Field, SecretStr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_parameter_default.Parameter import Parameter
 
 # Largest decoded response body accepted from the provider (2 MiB).
 MAX_RESPONSE_BYTES = 2 * 1024 * 1024

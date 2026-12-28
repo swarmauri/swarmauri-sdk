@@ -60,7 +60,7 @@ Choose `swarmauri_workflow_documentassistant` when your integration needs compos
 
 ### Prerequisites
 
-Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_documentassistant/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `swarmauri-execution-default`, `swarmauri-taskmanager-default`, `swarmauri-taskstore-sqlite`, `swarmauri-permission-explicit`, `swarmauri-delegation-attenuating`, `swarmauri-grantstore-sqlite`, `swarmauri-invoker-default`, `swarmauri-agent-runner`, `swarmauri-runstore-sqlite`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_documentassistant/pyproject.toml) declares runtime dependencies including `swarmauri-parameter-default`, `swarmauri-serviceregistry-default`, `swarmauri-core`, `swarmauri-base`, `swarmauri-execution-default`, `swarmauri-taskmanager-default`, `swarmauri-taskstore-sqlite`, `swarmauri-permission-explicit`, `swarmauri-delegation-attenuating`, `swarmauri-grantstore-sqlite`, `swarmauri-invoker-default`, `swarmauri-agent-runner`, `swarmauri-runstore-sqlite`, `swarmauri-transport-httpx`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -183,7 +183,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_workflow_documentassistant` are `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `swarmauri-execution-default`, `swarmauri-taskmanager-default`, `swarmauri-taskstore-sqlite`, `swarmauri-permission-explicit`, `swarmauri-delegation-attenuating`, `swarmauri-grantstore-sqlite`, `swarmauri-invoker-default`, `swarmauri-agent-runner`, `swarmauri-runstore-sqlite`, `swarmauri-tokens-jwt`, `swarmauri-keyprovider-local`, `swarmauri-transport-httpx`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_workflow_documentassistant/swarmauri_workflow_documentassistant/__init__.py).
+Direct dependencies include `swarmauri-parameter-default`, `swarmauri-serviceregistry-default`, `swarmauri-core`, `swarmauri-base`, `swarmauri-execution-default`, `swarmauri-taskmanager-default`, `swarmauri-taskstore-sqlite`, `swarmauri-permission-explicit`, `swarmauri-delegation-attenuating`, `swarmauri-grantstore-sqlite`, `swarmauri-invoker-default`, `swarmauri-agent-runner`, `swarmauri-runstore-sqlite`, `swarmauri-transport-httpx`.
 
 ### Protocol Consumers
 
@@ -276,7 +276,6 @@ The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/b
 - [swarmauri_taskstore_sqlite](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_taskstore_sqlite/README.md): Persist versioned task records in SQLite.
 - [swarmauri_tokens_jwt](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tokens_jwt/README.md): JWT token service for Swarmauri
 - [swarmauri_transport_httpx](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_transport_httpx/README.md): Synchronous, asynchronous, buffered, and streaming HTTPX transport for Swarmauri.
-- [swarmauri_standard](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/README.md): First-party Swarmauri standard components for agents, tools, parsers, vectors, model adapters, and composable intelligence workflows.
 
 ### Project Links
 

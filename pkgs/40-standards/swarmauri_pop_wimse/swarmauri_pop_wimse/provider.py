@@ -11,7 +11,7 @@ from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.pop import PopSigningBase, PopVerifierBase
 from swarmauri_base.pop.enums import BindType, Feature, PoPKind
 from swarmauri_base.pop.errors import PoPVerificationError
-from swarmauri_poprecords_default import PoPVerifyPolicy as VerifyPolicy
+from swarmauri_base.pop import PoPVerifyPolicy as VerifyPolicy
 from swarmauri_crypto_openssl.native import signature
 
 _LOCK = Lock()

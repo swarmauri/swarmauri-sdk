@@ -1,7 +1,7 @@
 import os
 from unittest.mock import patch, MagicMock
 import pytest
-from swarmauri_standard.tools.AdditionTool import AdditionTool
+from swarmauri_tool_addition.AdditionTool import AdditionTool
 from swarmauri_toolkit_github.GithubRepoTool import GithubRepoTool
 from swarmauri_toolkit_github.GithubToolkit import GithubToolkit as Toolkit
 from dotenv import load_dotenv

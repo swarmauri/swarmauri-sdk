@@ -1,7 +1,7 @@
 import textstat
 from typing import Any, Dict, List, Literal
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_parameter_default.Parameter import Parameter
 from swarmauri_base.ComponentBase import ComponentBase
 
 

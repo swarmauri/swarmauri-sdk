@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from abc import abstractmethod
 from typing import Literal
 
 from pydantic import Field
@@ -17,6 +18,7 @@ class OAuth20AppClientBase(IOAuth20AppClient, ComponentBase):
     )
     type: Literal["OAuth20AppClientBase"] = "OAuth20AppClientBase"
 
+    @abstractmethod
     async def access_token(self, scope: str | None = None) -> str:
         raise NotImplementedError(
             "access_token must be implemented by subclasses"

@@ -1,5 +1,4 @@
 import asyncio
-from enum import Enum
 from typing import Any, Literal, Union
 
 from pydantic import ConfigDict, Field
@@ -8,11 +7,7 @@ from swarmauri_core.swarms.ISwarm import ISwarm
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
-class SwarmStatus(Enum):
-    IDLE = "IDLE"
-    WORKING = "WORKING"
-    COMPLETED = "COMPLETED"
-    FAILED = "FAILED"
+from swarmauri_values.swarms.SwarmStatus import SwarmStatus as SwarmStatus
 
 
 @ComponentBase.register_model()

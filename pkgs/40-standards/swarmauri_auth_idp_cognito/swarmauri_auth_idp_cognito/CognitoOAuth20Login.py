@@ -8,10 +8,10 @@ from pydantic import Field, PrivateAttr, SecretBytes, SecretStr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.auth_idp import (
     OAuth20LoginBase,
-    RetryingAsyncClient,
     make_pkce_pair,
     sign_state,
 )
+from swarmauri_retry_http import RetryingAsyncClient
 
 from .CognitoLoginMixin import CognitoLoginMixin
 

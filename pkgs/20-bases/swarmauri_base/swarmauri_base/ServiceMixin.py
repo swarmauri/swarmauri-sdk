@@ -15,9 +15,8 @@ def generate_id() -> str:
 
 @DynamicBase.register_model(mixin=True)
 class ServiceMixin(BaseModel):
-    """Attach service-related metadata fields to a model."""
+    """Preserve public service fields and model identity."""
 
-    # Class-level default logger is now a FullUnion[LoggerBase] instance.
     id: str = Field(default_factory=generate_id)
     members: list[str] | None = None
     owners: list[str] | None = None

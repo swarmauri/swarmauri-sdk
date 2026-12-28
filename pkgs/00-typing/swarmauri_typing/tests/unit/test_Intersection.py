@@ -115,3 +115,9 @@ def test_intersection_tracks_changes_in_base_classes():
     result = get_args(Intersection[Dynamic, B])
     assert result[0] is object
     assert result[1].classes == (Dynamic, B)
+
+
+@pytest.mark.parametrize("invalid", [(), 42, (A, None)])
+def test_intersection_requires_classes(invalid):
+    with pytest.raises(TypeError, match="one or more classes"):
+        Intersection[invalid]

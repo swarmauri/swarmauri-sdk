@@ -94,7 +94,7 @@ poetry add swarmauri_process_subprocess
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_process_subprocess/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_processrecords_default import ProcessRequest
+from swarmauri_base.processes import ProcessRequest
 from swarmauri_process_subprocess import SubprocessBackend
 
 backend = SubprocessBackend()
@@ -125,7 +125,7 @@ The example demonstrates the documented `swarmauri_process_subprocess` source bo
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_process_subprocess/docs/readme/usage.py).
 
 ```python
-from swarmauri_processrecords_default import ProcessRequest
+from swarmauri_base.processes import ProcessRequest
 from swarmauri_process_subprocess import SubprocessBackend
 
 backend = SubprocessBackend()

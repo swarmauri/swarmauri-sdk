@@ -9,7 +9,7 @@ from typing import Any, Callable, Dict, Mapping, Optional, Sequence, Tuple
 import jwt
 from pydantic import ConfigDict, Field, SecretStr
 
-from swarmauri_base.auth_idp.http import RetryingAsyncClient
+from swarmauri_retry_http import RetryingAsyncClient
 
 
 class GitHubAppClientMixin:

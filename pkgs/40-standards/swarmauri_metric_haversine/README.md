@@ -100,7 +100,7 @@ poetry add /path/to/swarmauri_metric_haversine
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_metric_haversine/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_georecords_default import GeoPoint
+from swarmauri_base.geo_stores import GeoPoint
 from swarmauri_metric_haversine import HaversineMetric
 
 metric = HaversineMetric()
@@ -122,7 +122,7 @@ The example demonstrates the documented `swarmauri_metric_haversine` source boun
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_metric_haversine/docs/readme/usage.py).
 
 ```python
-from swarmauri_georecords_default import GeoPoint
+from swarmauri_base.geo_stores import GeoPoint
 from swarmauri_metric_haversine import HaversineMetric
 
 metric = HaversineMetric()

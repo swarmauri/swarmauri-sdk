@@ -5,7 +5,7 @@ import secrets
 from typing import ClassVar, Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.crypto.CryptoBase import CryptoBase
-from swarmauri_cryptorecords_default import AEADCiphertext, WrappedKey
+from swarmauri_base.crypto import AEADCiphertext, WrappedKey
 from swarmauri_base.crypto.enums import KeyType, KeyUse
 from swarmauri_base.crypto.errors import (
     PermissionDenied,

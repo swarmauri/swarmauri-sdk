@@ -118,7 +118,7 @@ from swarmauri_tokens_jwt import JWTTokenService
 from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
 from swarmauri_core.key_providers import IKeyProvider
 from swarmauri_core.crypto import ICryptoKeyRef
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 from swarmauri_base.crypto.enums import JWAAlg, KeyType
 
 
@@ -231,7 +231,7 @@ from swarmauri_tokens_jwt import JWTTokenService
 from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
 from swarmauri_core.key_providers import IKeyProvider
 from swarmauri_core.crypto import ICryptoKeyRef
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 from swarmauri_base.crypto.enums import JWAAlg, KeyType
 
 

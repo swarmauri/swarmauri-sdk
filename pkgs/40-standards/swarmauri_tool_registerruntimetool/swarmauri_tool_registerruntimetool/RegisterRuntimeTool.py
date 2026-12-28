@@ -6,9 +6,9 @@ from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.tools.ToolBase import ToolBase
 from swarmauri_core.toolkits.IToolkit import IToolkit
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_parameter_default import Parameter
 
-from swarmauri_standard.tools._tool_factory import build_tool_from_spec
+from swarmauri_tool_dynamic._tool_factory import build_tool_from_spec
 
 
 @ComponentBase.register_type(ToolBase, "RegisterRuntimeTool")

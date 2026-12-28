@@ -15,10 +15,10 @@ import pkcs11
 from pkcs11 import Attribute, KeyType as PKKeyType, Mechanism
 
 from swarmauri_core.crypto import IAEADCiphertext, ICryptoKeyRef, IWrappedKey
-from swarmauri_cryptorecords_default import AEADCiphertext, WrappedKey
+from swarmauri_base.crypto import AEADCiphertext, WrappedKey
 from swarmauri_core.crypto.types import Alg
 from swarmauri_base.crypto.errors import UnsupportedAlgorithm
-from swarmauri_mrerecords_default import MultiRecipientEnvelope, RecipientInfo
+from swarmauri_base.mre_crypto import MultiRecipientEnvelope, RecipientInfo
 from swarmauri_base.crypto.enums import KeyType
 from swarmauri_base.crypto.CryptoBase import CryptoBase
 from swarmauri_base.ComponentBase import ComponentBase

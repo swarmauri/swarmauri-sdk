@@ -13,7 +13,7 @@ from urllib.request import (
 )
 
 from swarmauri_base.tool_llms.ToolLLMBase import ToolLLMBase
-from swarmauri_standard.toolkits.Toolkit import Toolkit
+from swarmauri_toolkit_default.Toolkit import Toolkit
 from tba_concrete_jwt import decode_jwt_unverified
 
 from .WimseFileTool import WimseFileTool

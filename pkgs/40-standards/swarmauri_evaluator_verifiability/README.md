@@ -102,7 +102,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 ```python
 from swarmauri_evaluator_verifiability import VerifiabilityEvaluator
 from swarmauri_base.evaluators.dimensions import Assessment, Criterion
-from swarmauri_evaluationrecords_default import (
+from swarmauri_base.evaluator_results import (
     EvaluationContext,
     SubjectRef,
     Expectation,
@@ -141,7 +141,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 ```python
 from swarmauri_evaluator_verifiability import VerifiabilityEvaluator
 from swarmauri_base.evaluators.dimensions import Assessment, Criterion
-from swarmauri_evaluationrecords_default import (
+from swarmauri_base.evaluator_results import (
     EvaluationContext,
     SubjectRef,
     Expectation,

@@ -1,13 +1,14 @@
 """Base class for cryptography plugins.
 
-Provides default NotImplementedError overrides for ICrypto methods so that
-concrete providers only need to implement what they support.
+Encryption, sealing and encapsulation depend on advertised capabilities.
+Reject absent operations and report inconsistent capability declarations.
 """
 
 from __future__ import annotations
 
+from abc import abstractmethod
 from collections.abc import Iterable
-from typing import Literal
+from typing import Literal, Never
 
 from pydantic import Field
 from swarmauri_core.crypto.ICrypto import ICrypto
@@ -27,8 +28,15 @@ class CryptoBase(ICrypto, ComponentBase):
     type: Literal["CryptoBase"] = "CryptoBase"
 
     # ─────────────────────────── capabilities ───────────────────────────
+    @abstractmethod
     def supports(self) -> dict[str, Iterable[Alg]]:
         raise NotImplementedError("supports() must be implemented by subclass")
+
+    def _unsupported_operation(self, operation: str) -> Never:
+        """Reject unsupported operations and inconsistent capability maps."""
+        if self.supports().get(operation):
+            raise RuntimeError(f"Advertised {operation} has no implementation")
+        raise NotImplementedError(f"{operation} unsupported")
 
     # ─────────────────────────── symmetric AEAD ─────────────────────────
     async def encrypt(
@@ -40,7 +48,7 @@ class CryptoBase(ICrypto, ComponentBase):
         aad: bytes | None = None,
         nonce: bytes | None = None,
     ) -> IAEADCiphertext:
-        raise NotImplementedError("encrypt() must be implemented by subclass")
+        self._unsupported_operation("encrypt")
 
     async def decrypt(
         self,
@@ -49,7 +57,7 @@ class CryptoBase(ICrypto, ComponentBase):
         *,
         aad: bytes | None = None,
     ) -> bytes:
-        raise NotImplementedError("decrypt() must be implemented by subclass")
+        self._unsupported_operation("decrypt")
 
     # ─────────────────────────── wrap / unwrap ──────────────────────────
     async def wrap(
@@ -59,11 +67,18 @@ class CryptoBase(ICrypto, ComponentBase):
         dek: bytes | None = None,
         wrap_alg: Alg | None = None,
         nonce: bytes | None = None,
+        aad: bytes | None = None,
     ) -> IWrappedKey:
-        raise NotImplementedError("wrap() must be implemented by subclass")
+        self._unsupported_operation("wrap")
 
-    async def unwrap(self, kek: ICryptoKeyRef, wrapped: IWrappedKey) -> bytes:
-        raise NotImplementedError("unwrap() must be implemented by subclass")
+    async def unwrap(
+        self,
+        kek: ICryptoKeyRef,
+        wrapped: IWrappedKey,
+        *,
+        aad: bytes | None = None,
+    ) -> bytes:
+        self._unsupported_operation("unwrap")
 
     # ─────────────────────────── seal / unseal ──────────────────────────
     async def seal(
@@ -73,7 +88,7 @@ class CryptoBase(ICrypto, ComponentBase):
         *,
         alg: Alg | None = None,
     ) -> bytes:
-        raise NotImplementedError("seal() must be implemented by subclass")
+        self._unsupported_operation("seal")
 
     async def unseal(
         self,
@@ -82,7 +97,7 @@ class CryptoBase(ICrypto, ComponentBase):
         *,
         alg: Alg | None = None,
     ) -> bytes:
-        raise NotImplementedError("unseal() must be implemented by subclass")
+        self._unsupported_operation("unseal")
 
     # ─────────────────────────── encaps / decaps ─────────────────────────
     async def encaps(
@@ -91,7 +106,7 @@ class CryptoBase(ICrypto, ComponentBase):
         *,
         alg: Alg | None = None,
     ) -> tuple[bytes, bytes]:
-        raise NotImplementedError("encaps() must be implemented by subclass")
+        self._unsupported_operation("encaps")
 
     async def decaps(
         self,
@@ -100,4 +115,4 @@ class CryptoBase(ICrypto, ComponentBase):
         *,
         alg: Alg | None = None,
     ) -> bytes:
-        raise NotImplementedError("decaps() must be implemented by subclass")
+        self._unsupported_operation("decaps")

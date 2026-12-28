@@ -1,13 +1,13 @@
 # Swarmauri content provenance
 
-Install the thirteen wheels together in a fresh Python 3.12 environment. From the extracted bundle in PowerShell, run
+For the local 0.12 candidate, resolve the facade, seven providers and content tools from the SDK workspace in a fresh Python 3.12 environment. From the repository root run
 
 ```powershell
-uv venv --python 3.12
-$wheels = (Get-ChildItem ./wheels/*.whl).FullName
-uv pip install $wheels
-uv pip check
-.\.venv\Scripts\python.exe -I tools/provenance/round_trip.py
+$roots = Import-Csv docs/migrations/sdk-0.12-packages.csv |
+    Where-Object { $_.member -match '/swarmauri$|/swarmauri_provenance_|/swarmauri_tool_.*content' } |
+    ForEach-Object { '--package'; Split-Path $_.member -Leaf }
+uv sync --directory pkgs --python 3.12 --no-dev @roots
+.\pkgs\.venv\Scripts\python.exe -I tools/provenance/round_trip.py
 ```
 
 The wheels cover the SDK changes. Installation also resolves third-party dependencies and existing Swarmauri packages from the configured index.

@@ -85,7 +85,7 @@ def test_tool_agent_calls_discovered_tool(monkeypatch, server):
     if sys.version_info < (3, 11):
         pytest.skip("The standard agent package requires Python 3.11 or later")
     from swarmauri_agent_tool.ToolAgent import ToolAgent
-    from swarmauri_standard.conversations.Conversation import Conversation
+    from swarmauri_conversation_default.Conversation import Conversation
     from swarmauri_llm_openai.OpenAIToolModel import OpenAIToolModel
 
     def model_response(client, url, *, headers, json):

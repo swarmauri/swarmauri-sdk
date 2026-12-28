@@ -103,8 +103,8 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 from swarmauri_benchmark_repositorydevelopment import (
     RepositoryDevelopmentBenchmark,
 )
-from swarmauri_experimentrecords_default import ExperimentPlan
-from swarmauri_benchmarkrecords_default import BenchmarkPlan
+from swarmauri_base.experiments import ExperimentPlan
+from swarmauri_base.benchmarks import BenchmarkPlan
 from swarmauri_experiment_paired import PairedExperiment
 
 task = ExperimentPlan(("old", "new"), lambda c: {"test": c == "new"})
@@ -136,8 +136,8 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 from swarmauri_benchmark_repositorydevelopment import (
     RepositoryDevelopmentBenchmark,
 )
-from swarmauri_experimentrecords_default import ExperimentPlan
-from swarmauri_benchmarkrecords_default import BenchmarkPlan
+from swarmauri_base.experiments import ExperimentPlan
+from swarmauri_base.benchmarks import BenchmarkPlan
 from swarmauri_experiment_paired import PairedExperiment
 
 task = ExperimentPlan(("old", "new"), lambda c: {"test": c == "new"})

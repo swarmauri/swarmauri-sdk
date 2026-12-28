@@ -1,3 +1,4 @@
+from abc import abstractmethod
 import logging
 from typing import Any, Literal, TypeVar
 
@@ -63,6 +64,7 @@ class UseInnerProductMixin(IUseInnerProduct, BaseModel):
         """
         return self._inner_product
 
+    @abstractmethod
     def check_angle_between_vectors(self, v1: Vector, v2: Vector) -> float:
         """
         Calculate the angle between two vectors using the inner product.
@@ -88,6 +90,7 @@ class UseInnerProductMixin(IUseInnerProduct, BaseModel):
             "check_angle_between_vectors must be implemented by subclasses"
         )
 
+    @abstractmethod
     def check_orthogonality(
         self, v1: Vector, v2: Vector, tolerance: float = 1e-10
     ) -> bool:
@@ -117,6 +120,7 @@ class UseInnerProductMixin(IUseInnerProduct, BaseModel):
             "check_orthogonality must be implemented by subclasses"
         )
 
+    @abstractmethod
     def check_xy_projection(
         self, v: Vector, basis_x: Vector, basis_y: Vector
     ) -> tuple[float, float]:
@@ -146,6 +150,7 @@ class UseInnerProductMixin(IUseInnerProduct, BaseModel):
             "check_xy_projection must be implemented by subclasses"
         )
 
+    @abstractmethod
     def check_parallelogram_law(
         self, v1: Vector, v2: Vector, tolerance: float = 1e-10
     ) -> bool:

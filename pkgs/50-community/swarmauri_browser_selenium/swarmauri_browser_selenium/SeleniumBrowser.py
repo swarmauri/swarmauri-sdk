@@ -3,15 +3,20 @@
 import asyncio
 from uuid import uuid4
 from typing import Literal, Any
-from pydantic import PrivateAttr
+from pydantic import PrivateAttr, Field
 from selenium import webdriver
 from swarmauri_base.browsers import BrowserBase
 from swarmauri_base.browsers.BrowserPageBase import BrowserPageBase
-from swarmauri_core.browsers import IBrowserContext
+from swarmauri_base.browsers import BrowserContextBase
 from swarmauri_base.ComponentBase import ComponentBase
 
 
-class Page(BrowserPageBase):
+@ComponentBase.register_type(BrowserPageBase, "SeleniumPage")
+class SeleniumPage(BrowserPageBase):
+    type: Literal["SeleniumPage"] = "SeleniumPage"
+    context: Any = Field(exclude=True, repr=False)
+    handle: Any = Field(exclude=True, repr=False)
+    refs: Any = Field(exclude=True, repr=False)
     actions = frozenset(
         {
             "navigate",
@@ -28,9 +33,7 @@ class Page(BrowserPageBase):
     )
 
     def __init__(self, context, handle):
-        self.context = context
-        self.handle = handle
-        self.refs = {}
+        super().__init__(context=context, handle=handle, refs={})
 
     async def _run(self, fn):
         async with self.context.lock:
@@ -89,11 +92,15 @@ class Page(BrowserPageBase):
         await self._run(update)
 
 
-class Context(IBrowserContext):
+@ComponentBase.register_type(BrowserContextBase, "SeleniumContext")
+class SeleniumContext(BrowserContextBase):
+    type: Literal["SeleniumContext"] = "SeleniumContext"
+    driver: Any = Field(exclude=True, repr=False)
+    first: Any = Field(exclude=True, repr=False)
+    lock: Any = Field(exclude=True, repr=False)
+
     def __init__(self, driver):
-        self.driver = driver
-        self.first = True
-        self.lock = asyncio.Lock()
+        super().__init__(driver=driver, first=True, lock=asyncio.Lock())
 
     async def new_page(self):
         async with self.lock:
@@ -102,7 +109,7 @@ class Context(IBrowserContext):
                     self.driver.switch_to.new_window, "tab"
                 )
             self.first = False
-            return Page(
+            return SeleniumPage(
                 self,
                 await asyncio.to_thread(
                     lambda: self.driver.current_window_handle
@@ -127,10 +134,17 @@ class SeleniumBrowser(BrowserBase):
         self._factory = factory or getattr(webdriver, self.engine)
 
     async def new_context(self, **options):
-        context = Context(await asyncio.to_thread(self._factory, **options))
+        context = SeleniumContext(
+            await asyncio.to_thread(self._factory, **options)
+        )
         self._contexts.append(context)
         return context
 
     async def close(self):
         while self._contexts:
             await self._contexts.pop().close()
+
+
+# Keep existing provider-local imports while using unique registry tags.
+Page = SeleniumPage
+Context = SeleniumContext

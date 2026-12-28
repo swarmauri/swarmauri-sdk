@@ -1,10 +1,10 @@
 """Execute a bound SDK tool through its asynchronous policy-aware executor."""
 
-from swarmauri_standard.tools.ToolExecutor import ToolExecutor
+from swarmauri_toolexecutor_default import ToolExecutor
 from typing import Literal
 
 from pydantic import Field
-from swarmauri_invocationrecords_default import (
+from swarmauri_base.invocations import (
     InvocationResult,
     EdgeAuthorizationBinding,
 )

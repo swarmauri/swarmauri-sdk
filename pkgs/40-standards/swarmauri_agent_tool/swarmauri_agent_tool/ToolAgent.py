@@ -11,7 +11,7 @@ from swarmauri_base.tool_llms.ToolLLMBase import ToolLLMBase
 from swarmauri_base.toolkits.ToolkitBase import ToolkitBase
 from swarmauri_core.messages import IMessage
 
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_message_human.HumanMessage import HumanMessage
 
 
 @ComponentBase.register_type(AgentBase, "ToolAgent")

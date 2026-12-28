@@ -1,15 +1,5 @@
-"""Pipelines runtime enums."""
+"""Compatibility imports for shared values."""
 
-from enum import Enum
+from swarmauri_values.pipelines.enums import PipelineStatus
 
-
-class PipelineStatus(Enum):
-    """
-    Enum representing the status of a pipeline execution.
-    """
-
-    PENDING = "pending"
-    RUNNING = "running"
-    COMPLETED = "completed"
-    FAILED = "failed"
-    STOPPED = "stopped"
+__all__ = ["PipelineStatus"]

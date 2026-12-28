@@ -1,7 +1,7 @@
 "Exercise transport behavior without any provider credentials or API calls."
 
 from pydantic import Field
-from swarmauri_modelcapabilities_default import ModelCapabilities
+from swarmauri_base.models import ModelCapabilities
 import asyncio
 from pathlib import Path
 from typing import ClassVar

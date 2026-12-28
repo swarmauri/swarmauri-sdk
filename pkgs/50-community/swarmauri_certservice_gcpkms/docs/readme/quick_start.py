@@ -1,5 +1,5 @@
 from swarmauri_certservice_gcpkms import GcpKmsCertService
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 
 service = GcpKmsCertService()
 key = CryptoKeyRef(

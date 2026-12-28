@@ -1,11 +1,11 @@
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.metrics.MetricBase import MetricBase
-from swarmauri_base.measurements.pairwise import PairwiseOperations, canberra
+from swarmauri_base.measurements.pairwise import canberra
 
 
 @ComponentBase.register_type(MetricBase, "CanberraMetric")
-class CanberraMetric(PairwiseOperations, MetricBase):
+class CanberraMetric(MetricBase):
     """Canberra metric on equal-length finite real vectors."""
 
     type: Literal["CanberraMetric"] = "CanberraMetric"

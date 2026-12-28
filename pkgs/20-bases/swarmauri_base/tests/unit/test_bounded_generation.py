@@ -1,4 +1,4 @@
-from swarmauri_modelcapabilities_default import ModelCapabilities
+from swarmauri_base.models import ModelCapabilities
 from pydantic import Field
 from contextlib import nullcontext
 from types import SimpleNamespace
@@ -10,7 +10,7 @@ from swarmauri_base.models.BoundedGenerationMixin import BoundedGenerationMixin
 from swarmauri_base.models.TextGenerationModelBase import (
     TextGenerationModelBase,
 )
-from swarmauri_modelrecords_default import GenerationRequest
+from swarmauri_base.models import GenerationRequest
 
 
 class LocalModel(BoundedGenerationMixin, TextGenerationModelBase):

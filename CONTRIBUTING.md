@@ -136,12 +136,12 @@ authored explanations yourself. See the policy for the full repository check.
    # Using pip
    pip install -e pkgs/10-interfaces/swarmauri_core/
    pip install -e pkgs/20-bases/swarmauri_base/
-   pip install -e pkgs/30-standard-kernel/swarmauri_standard/
+   pip install -e pkgs/15-values/swarmauri_values/
    
    # Or using uv (faster)
    uv pip install -e pkgs/10-interfaces/swarmauri_core/
    uv pip install -e pkgs/20-bases/swarmauri_base/
-   uv pip install -e pkgs/30-standard-kernel/swarmauri_standard/
+   uv pip install -e pkgs/15-values/swarmauri_values/
    ```
 2. **Package Structure:**
 
@@ -255,7 +255,7 @@ authors = [{ name = "Your Name", email = "your.email@example.com" }]
 dependencies = [
     "swarmauri_core",
     "swarmauri_base",
-    "swarmauri_standard"
+    "swarmauri_values"
 ]
 
 [project.entry-points.'swarmauri.vectorstores']

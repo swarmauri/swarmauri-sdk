@@ -65,9 +65,11 @@ Import the GSvault adapters through the credential_providers, credential_brokers
 
 ### Prerequisites
 
-Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/80-facades/swarmauri/pyproject.toml) declares runtime dependencies including `toml`, `httpx`, `pydantic`, `typing-extensions`, `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/80-facades/swarmauri/pyproject.toml) declares runtime dependencies including `toml`, `httpx`, `pydantic`, `typing-extensions`, `swarmauri-core`, `swarmauri-base`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
+
+Install `swarmauri[standard]` for legacy components provided by `swarmauri_standard`. The default facade includes the portable model, live, tool-step and experiment records.
 
 Install the namespace package with `uv`:
 Or install it with `pip`:
@@ -232,7 +234,7 @@ This package declares no command-line, GUI, or plugin entry points in its manife
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri` are `toml`, `httpx`, `pydantic`, `typing-extensions`, `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/80-facades/swarmauri/swarmauri/interface_registry.py).
+The direct installation dependencies of `swarmauri` are `toml`, `httpx`, `pydantic`, `typing-extensions`, `swarmauri-core`, `swarmauri-base`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/80-facades/swarmauri/swarmauri/interface_registry.py).
 
 ### Protocol Consumers
 

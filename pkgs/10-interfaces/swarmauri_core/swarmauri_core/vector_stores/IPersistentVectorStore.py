@@ -1,21 +1,5 @@
-from abc import ABC, abstractmethod
+from .IVectorStoreConnection import IVectorStoreConnection
 
 
-class IPersistentVectorStore(ABC):
-    """
-    Interface for a persitent-based vector store responsible for storing,
-    indexing, and retrieving documents.
-    """
-
-    @abstractmethod
-    def connect(self) -> None:
-        """
-        Connects to the persistent-based vector store using provided
-        credentials.
-        """
-
-    @abstractmethod
-    def disconnect(self) -> None:
-        """
-        Disconnects from the persistent-based vector store.
-        """
+class IPersistentVectorStore(IVectorStoreConnection):
+    """Connection contract for PersistentVectorStore."""

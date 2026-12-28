@@ -101,7 +101,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from swarmauri_measurement_f1 import F1Measurement
-from swarmauri_measurementrecords_default import ConfusionMatrix
+from swarmauri_base.measurements import ConfusionMatrix
 
 print(F1Measurement().evaluate(ConfusionMatrix(3, 1, 3)))
 ```
@@ -124,7 +124,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from swarmauri_measurement_f1 import F1Measurement
-from swarmauri_measurementrecords_default import ConfusionMatrix
+from swarmauri_base.measurements import ConfusionMatrix
 
 print(F1Measurement().evaluate(ConfusionMatrix(0, 0, 0)))
 ```

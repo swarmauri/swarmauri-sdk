@@ -100,7 +100,7 @@ poetry add /path/to/swarmauri_guardrail_toolcallcount
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_toolcallcount/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_toolcallcount import ToolCallCountGuardrail
 
 policy = ToolCallCountGuardrail(max_calls=2)
@@ -126,7 +126,7 @@ Provide the number of prior attempts in tool_call_count. AgentRunner persists th
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_toolcallcount/docs/readme/usage.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_toolcallcount import ToolCallCountGuardrail
 
 policy = ToolCallCountGuardrail(max_calls=2)

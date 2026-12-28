@@ -8,7 +8,7 @@ from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.tasks import TaskManagerBase
 from swarmauri_core.tasks import ITaskStore
-from swarmauri_taskrecord_default import TaskRecord
+from swarmauri_base.tasks import TaskRecord
 from swarmauri_core.executions import IExecutionController
 
 

@@ -171,7 +171,7 @@ Request `workflow_tokens` or `document_model_factory` as a test argument. The de
 
 ### Injected Dependencies
 
-`swarmauri_base`, `swarmauri_keyprovider_local`, `swarmauri_keyspec_default`, `swarmauri_tokens_jwt`.
+`swarmauri_base`, `swarmauri_keyprovider_local`, `swarmauri_base.key_providers`, `swarmauri_tokens_jwt`.
 
 ### Protocol Consumers
 

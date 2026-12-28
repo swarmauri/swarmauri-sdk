@@ -1,0 +1,393 @@
+decision,source,qualified_class,public_methods
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/IEnumValue.py,IEnumValue,"name, value"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/agent_apis/IAgentCommands.py,IAgentCommands,"invoke, ainvoke, batch, abatch, stream, get_schema_config"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/agent_apis/IAgentRouterCRUD.py,IAgentRouterCRUD,"create_route, read_route, update_route, delete_route"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/agent_factories/IExportConf.py,IExportConf,"to_dict, to_json, to_file"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/agents/IAgent.py,IAgent,"exec, aexec, batch, abatch"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/agents/IAgentParser.py,IAgentParser,"parser, parser"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/agents/IExecutionAgent.py,IExecutionAgent,"submit, advance, run, pause, resume, stop"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/agents/IRealtimeAgent.py,IRealtimeAgent,"connect, aconnect, send, asend, stream, astream, run, arun, interrupt, ainterrupt, close, aclose"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/auth_idp/IOIDC10Login.py,IOIDC10Login,"auth_url, exchange"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/axioms/__init__.py,INonNegative,check_non_negativity
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/axioms/__init__.py,IZeroDiagonal,check_zero_diagonal
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/axioms/__init__.py,ISeparating,check_separation
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/axioms/__init__.py,ISymmetric,check_symmetry
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/axioms/__init__.py,ITriangleInequality,check_triangle_inequality
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/axioms/__init__.py,IUnitDiagonal,check_unit_diagonal
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/axioms/__init__.py,IUnitSeparating,check_unit_separation
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/axioms/__init__.py,IBounded,check_bounds
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/axioms/__init__.py,IDissimilarity,"evaluate, evaluate_many"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/axioms/__init__.py,IDivergence,
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/axioms/__init__.py,IPseudosemimetric,
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/axioms/__init__.py,ISemimetric,
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/axioms/__init__.py,IQuasipseudometric,
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/benchmarks/IBenchmark.py,IBenchmark,run
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/billing/IBillingProvider.py,IBillingProvider,"capabilities, api_strategies"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/browsers/IBrowser.py,IBrowser,"new_context, close"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/browsers/IBrowserDialog.py,IBrowserDialog,"accept, dismiss"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/browsers/IBrowserDownload.py,IBrowserDownload,save_as
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/browsers/IBrowserFrame.py,IBrowserFrame,evaluate_handle
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/browsers/IBrowserLocator.py,IBrowserLocator,"click, fill"
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/certs.py,SubjectSpec,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/certs.py,AltNameSpec,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/certs.py,BasicConstraintsSpec,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/certs.py,KeyUsageSpec,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/certs.py,ExtendedKeyUsageSpec,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/certs.py,NameConstraintsSpec,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/certs.py,CertExtensionSpec,
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/certs/ICertService.py,ICertService,"supports, create_csr, create_self_signed, sign_cert, verify_cert, parse_cert"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/certs/ICertificateEnrollment.py,ICertificateOrder,"order_id, status, chain, retry_after"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/certs/ICertificateEnrollment.py,ICertificateEnrollment,"submit_csr, get_order, retrieve_certificate, renew_certificate, revoke_certificate"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/chains/IChain.py,IChain,"add_step, remove_step, execute"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/chains/IChainContextLoader.py,IChainContextLoader,load_context
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/chains/IChainFactory.py,IChainFactory,"create_chain, get_chain, set_chain, reset_chain, get_chain_steps, set_chain_steps, add_chain_step, remove_chain_step, get_configs, set_configs, get_config, set_config"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/chunkers/IChunker.py,IChunker,chunk_text
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/cipher_suites/ICipherSuite.py,ICipherSuite,"suite_id, supports, default_alg, normalize, policy, features, lint"
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/cipher_suites.py,KeyRef,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/cipher_suites.py,OpSupports,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/cipher_suites.py,Features,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/cipher_suites.py,NormalizedDescriptor,
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/clients/IClient.py,IClient,supports
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/conversations/ICompactingConversation.py,ICompactingConversation,"compaction_trigger_tokens, plan_compaction, preview_compaction, apply_compaction"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/conversations/IConversation.py,IConversation,"history, add_message, add_messages, get_last, clear_history"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/credential_brokers/ICredentialBroker.py,ICredentialBroker,"authorize, invoke, cancel, session_status, revoke"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/credential_providers/ICredentialProvider.py,ICredentialProvider,"list_candidates, resolve"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/crypto/IKeyDescriptor.py,IKeyDescriptor,"to_payload, revised"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/crypto/IKeySummary.py,IKeySummary,"to_payload, revised"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/crypto/IKeySummaryPage.py,IKeySummaryPage,"to_payload, revised"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/crypto/IKeyVersionInfo.py,IKeyVersionInfo,"to_payload, revised"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/decisions/IDecisionProvider.py,IDecisionProvider,decide
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/delegation/IDelegationService.py,IDelegationService,"root, delegate, validate, revoke, credential, verify"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/delegation/IGrantStore.py,IGrantStore,"create, load, save"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/distributions/IDistribution.py,IDistribution,"probability, support"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/divergences/IProbabilityDivergence.py,IProbabilityDivergence,evaluate
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/documents/IExperimentDocument.py,IExperimentDocument,"parameters, parameters, results, results, instruction, instruction, feature_set, feature_set, version, version, artifacts, artifacts, datetime_created, datetime_created, datetime_completed, datetime_completed"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/embeddings/IVectorize.py,IVectorize,"fit, transform, fit_transform, infer_vector"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/ensembles/IEnsemble.py,IEnsemble,"add_model, remove_model, list_models, route_by_provider, aroute_by_provider, route, aroute, broadcast, abroadcast"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/evaluators/IEvaluate.py,IEvaluate,"evaluate, reset"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/evaluators/IEvaluator.py,SourceFiles,get_source_files
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/evaluators/IEvaluator.py,IEvaluator,evaluate
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/evaluators/subjects.py,RepositorySnapshot,
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/evaluators/subjects.py,Candidate,
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/evolution_strategies/IEvolutionStrategy.py,IEvolutionStrategy,evolve
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/executions/IExecutionController.py,IExecutionController,"start, get, advance, pause, resume, stop"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/executions/IExecutionDriver.py,IExecutionDriver,"supports, step"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/experiments/IControlledExperiment.py,IControlledExperiment,run
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/experiments/IExperiment.py,IExperiment,run
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/experiments/IHoldoutExperiment.py,IHoldoutExperiment,run
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/geo_stores/IGeoStore.py,IGeoStore,"put, get, delete, nearest, within_radius, within_bbox"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/git_filters/IGitFilter.py,IGitFilter,"from_uri, upload, download, clean, smudge"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/guardrails/IGuardrailHost.py,IGuardrailHost,"evaluate_guardrails, enforce_guardrails, aevaluate_guardrails, aenforce_guardrails"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/guardrails/IGuardrail.py,IGuardrail,evaluate
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/guards/IGuard.py,IGuard,"evaluate, enforce, aevaluate, aenforce"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/image_stores/IImageStore.py,IImageStore,"put, get, delete"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/inference/IBufferedInference.py,IBufferedInference,"complete, acomplete"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/inference_servers/IInferenceServer.py,IInferenceServer,"endpoint, start, stop"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/intents/IIntentResolver.py,IIntentResolver,resolve
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/invocations/IAuthorityStrategy.py,IAuthorityStrategy,credential
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/invocations/IInvoker.py,IInvoker,invoke
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/key_providers/IKeyReferenceResolver.py,IKeyReferenceResolver,get_key_by_ref
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/knowledge_archives/IKnowledgeArchive.py,IKnowledgeArchive,"record, snapshot"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/live_models/ILiveModel.py,ILiveModel,"connect, aconnect"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/live_models/ILiveSession.py,ILiveSession,"send, asend, stream, astream, wait_closed, await_closed, close, aclose"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/llms/IFit.py,IFit,fit
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/logger_formatters/IFormatter.py,IFormatter,compile_formatter
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/logger_handlers/IHandler.py,IHandler,compile_handler
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/loggers/ILogger.py,ILogger,compile_logger
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/measurements/arity.py,INullaryMeasurement,evaluate
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/measurements/arity.py,IUnaryMeasurement,evaluate
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/measurements/arity.py,IBinaryMeasurement,evaluate
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/measurements/arity.py,IPairwiseMeasurement,evaluate_many
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/measurements/contracts.py,ILabelSetMeasurement,evaluate
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/measurements/contracts.py,IIdealMeasurement,evaluate
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/measurements/contracts.py,IDeficiencyMeasurement,evaluate
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/measurements/contracts.py,IPatternMeasurement,evaluate
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/measurements/types.py,DataFrame,"columns, isna"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/measurements/types.py,Series,to_list
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/measurements/types.py,VectorDistance,evaluate
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/metrics/IMetric.py,IMetric,
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/middlewares.py,ASGIMessage,
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/middlewares/IMiddleware.py,ReceiveCallable,__call__
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/middlewares/IMiddleware.py,SendCallable,__call__
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/middlewares/IMiddleware.py,IMiddleware,"on_scope, on_receive, on_send, __call__"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/model_providers/IModelCatalog.py,IModelCatalog,"list_models, get_model, refresh, arefresh"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/models/IBoundedGeneration.py,IBoundedGeneration,"encode, complete"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/models/IEmbeddingModel.py,IEmbeddingModel,embed
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/models/IModel.py,IModel,get_capabilities
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/models/ITextGenerationModel.py,ITextGenerationModel,generate
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/mre_crypto/IMreCrypto.py,IMreCrypto,"supports, encrypt_for_many, open_for, open_for_many, rewrap"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/norms/IUseInnerProduct.py,IUseInnerProduct,"get_inner_product, check_angle_between_vectors, check_orthogonality, check_xy_projection, check_parallelogram_law"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/optimizers/IMultiObjectiveOptimizer.py,IMultiObjectiveOptimizer,optimize
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/optimizers/IOptimizer.py,IOptimizer,optimize
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/parsers/IParser.py,IParser,parse
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/permissions/IPermissionPolicy.py,IPermissionPolicy,"authorize, attenuate"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/pipelines/IPipeline.py,IPipeline,"add_task, execute, get_status, reset"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/pop/ipop.py,ReplayHooks,"seen, mark"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/pop/ipop.py,KeyResolver,"by_kid, by_thumb"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/pop/ipop.py,IPoPVerifier,"kind, features, algs, verify_http"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/pop/isigner.py,IPoPSigner,"kind, header_name, sign_request"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/processes/IProcessBackend.py,IProcessBackend,"start, read, write_stdin, cancel, release"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/programs/IProgram.py,IProgram,"diff, apply_diff, validate, clone"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/prompt_samplers/IPromptSampler.py,IPromptSampler,"sample, sample_many"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/prompt_templates/IPromptTemplate.py,IPromptTemplate,__call__
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/provenance/IProvenance.py,IProvenance,"supports, create, sign, inspect, verify"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/pseudometrics/IPseudometric.py,IPseudometric,
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/publishers/IPublish.py,IPublish,publish
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/quasimetrics/IQuasimetric.py,IQuasimetric,
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/run_stores/IRunStore.py,IRunStore,"create, load, save"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/schema_converters/ISchemaConvert.py,ISchemaConvert,convert
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/search_strategies/ISearchStrategy.py,ISearchStrategy,propose
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/signing/ISignIntent.py,ISignIntent,"to_payload, revised"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/signing/IVerifyIntent.py,IVerifyIntent,"to_payload, revised"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/similarities/IBinaryVectorSimilarity.py,IBinaryVectorSimilarity,evaluate
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/skills/ISkillLoader.py,ISkillLoader,"discover, load, activate, load_resource"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/state/IState.py,IState,"read, write, update, reset"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/storage/IImageStorage.py,IImageUpload,"url, provider_id, expiration_seconds"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/swarm_apis/IAgentRegistrationAPI.py,IAgentRegistrationAPI,"register_agent, update_agent, remove_agent, get_agent, list_agents"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/swarm_apis/ISwarmAPI.py,ISwarmAPI,"dispatch_request, broadcast_request"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/swarms/ISwarm.py,ISwarm,"exec, get_swarm_status, agents, queue_size"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/task_mgmt_strategies/ITaskMgmtStrategy.py,ITaskMgmtStrategy,"assign_task, add_task, remove_task, get_task, process_tasks"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/tasks/ITaskManager.py,ITaskManager,"start, pause, resume, stop"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/tasks/ITaskStore.py,ITaskStore,"create, load, save"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/tensors/ITensor.py,ITensor,"__getitem__, __setitem__, shape, reshape, dtype, tolist, __add__, __sub__, __mul__, __matmul__, __truediv__, __neg__, __eq__, __iter__, transpose, broadcast, __array__, astype, to_matrix, to_vector"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/tokens/ITokenService.py,ITokenService,"supports, mint, verify, jwks"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/tool_llms/IToolStepModel.py,IToolStepModel,"initial_tool_history, propose_step, format_tool_results"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/toolkits/IToolkit.py,IToolkit,"add_tools, add_tool, remove_tool, get_tool_by_name, __len__"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/tools/ITool.py,ITool,"call, __call__, batch"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/tools/IToolExecutor.py,IToolExecutor,"execute, aexecute, cancel, acancel"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/transports/i_bidirectional_stream.py,IBidirectionalStreamConnection,"send, asend, receive, areceive, iter_events, aiter_events, close, aclose"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/transports/i_bidirectional_stream.py,IBidirectionalStreamClient,"connect, aconnect"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/transports/i_http_client.py,IHttpClient,"request, arequest, stream, astream"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/transports/i_managed_http_client.py,IManagedHttpClient,"close, aclose"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/transports/i_runnable.py,Handler,__call__
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/transports/i_websocket_client.py,IWebSocketClient,"connect, aconnect"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/transports/i_websocket_connection.py,IWebSocketConnection,"send, asend, receive, areceive, iter_messages, aiter_messages, ping, aping, close, aclose"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/transports/i_websocket_multiplex.py,IWebSocketMultiplexConnection,
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/tts/ITextToSpeech.py,ITextToSpeech,"predict, apredict, stream, astream, batch, abatch"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/utils/ITransactional.py,ITransactional,"begin_transaction, commit_transaction, abort_transaction"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/vaults/IVault.py,IVault,"status, request_unlock, lock, verify"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/vector_stores/ISimilarity.py,ISimilarity,similarity
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/vector_stores/IVectorNorm.py,IVectorNorm,"l1_norm, l2_norm, max_norm"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/vectors/IVectorMeta.py,IVectorMeta,"id, metadata"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/vectors/IVectorProduct.py,IVectorProduct,"dot_product, cross_product, vector_triple_product, scalar_triple_product"
+Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/vectors/IVectorTransform.py,IVectorTransform,"translate, rotate, reflect, scale, shear, project"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/video_lipsync/ILipSync.py,ILipSync,"predict, apredict"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/video_lipsync/IQueuedLipSync.py,IQueuedLipSync,"submit, get_status, iter_events, aiter_events"
+Keep,pkgs/05-specs/swarmauri_specs/swarmauri_specs/video_lipsync.py,LipSyncJobEvent,
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/vlms/IPredictVision.py,IPredictVision,"predict_vision, apredict_vision, batch, abatch"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/workflows/IWorkflowDefinition.py,IWorkflowDefinition,definition
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/xmp/IEmbedXMP.py,IEmbedXMP,"supports, read_xmp, write_xmp, remove_xmp"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/ComponentBase.py,ComponentBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/ComponentBase.py,ResourceTypes,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/DynamicBase.py,DynamicBase,"__init_subclass__, register_model, register_type"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/DynamicBase.py,_SubclassConstraints,"__get_pydantic_core_schema__, __get_pydantic_json_schema__"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/LoggerMixin.py,LoggerMixin,model_post_init
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/TomlMixin.py,TomlMixin,"model_validate_toml, model_dump_toml"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/YamlMixin.py,YamlMixin,"model_validate_yaml, model_dump_yaml"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/agents/AgentBase.py,AgentBase,"exec, aexec, batch, abatch"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/agents/AgentCompactionMixin.py,AgentCompactionMixin,"compact, acompact, compact_if_needed, acompact_if_needed"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/agents/AgentConversationMixin.py,AgentConversationMixin,get_conversation
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/agents/AgentSystemContextMixin.py,AgentSystemContextMixin,"set_system_context, get_system_context"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/auth_idp/OAuth20AppClientBase.py,OAuth20AppClientBase,access_token
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/auth_idp/OAuth20LoginBase.py,OAuth20LoginBase,"auth_url, exchange_and_identity"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/auth_idp/OAuth21AppClientBase.py,OAuth21AppClientBase,access_token
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/auth_idp/OAuth21LoginBase.py,OAuth21LoginBase,"auth_url, exchange_and_identity"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/auth_idp/OIDC10AppClientBase.py,OIDC10AppClientBase,access_token
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/auth_idp/OIDC10LoginBase.py,OIDC10LoginBase,"auth_url, exchange"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/authenticators/AuthenticatorBase.py,AuthenticatorBase,"__init__, client"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/benchmarks/BenchmarkBase.py,BenchmarkBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/billing/BalanceTransfersMixin.py,BalanceTransfersMixin,"get_balance, create_transfer"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/billing/BillingProviderBase.py,BillingProviderBase,"capabilities, api_strategies"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/billing/CustomersMixin.py,CustomersMixin,"create_customer, get_customer, attach_payment_method_to_customer"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/billing/HostedCheckoutMixin.py,HostedCheckoutMixin,create_checkout
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/billing/InvoicingMixin.py,InvoicingMixin,"create_invoice, finalize_invoice, void_invoice, mark_uncollectible"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/billing/MarketplaceMixin.py,MarketplaceMixin,"create_split, charge_with_split"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/billing/OnlinePaymentsMixin.py,OnlinePaymentsMixin,"create_payment_intent, capture_payment, cancel_payment"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/billing/PaymentMethodsMixin.py,PaymentMethodsMixin,"create_payment_method, detach_payment_method, list_payment_methods"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/billing/PayoutsMixin.py,PayoutsMixin,create_payout
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/billing/ProductsPricesMixin.py,ProductsPricesMixin,"create_product, create_price"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/billing/PromotionsMixin.py,PromotionsMixin,"create_coupon, create_promotion"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/billing/RefundsMixin.py,RefundsMixin,"create_refund, get_refund"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/billing/ReportsMixin.py,ReportsMixin,create_report
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/billing/RiskMixin.py,RiskMixin,"verify_webhook_signature, list_disputes"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/billing/SubscriptionsMixin.py,SubscriptionsMixin,"create_subscription, cancel_subscription"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/billing/WebhooksMixin.py,WebhooksMixin,parse_event
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/browsers/BrowserBase.py,BrowserBase,"open, __aenter__, __aexit__"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/browsers/BrowserPageBase.py,BrowserPageBase,perform
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/browsers/SessionBrowserBase.py,SessionBrowserContextBase,"__init__, close"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/browsers/SessionBrowserBase.py,SessionBrowserBase,"__init__, new_context, close"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/certs/CertServiceBase.py,CertServiceBase,"supports, create_csr, create_self_signed, sign_cert, verify_cert, parse_cert"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/certs/CertificateEnrollmentBase.py,CertificateEnrollmentBase,"supports, submit_csr, get_order, retrieve_certificate, renew_certificate, revoke_certificate"
+Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/chains/ChainBase.py,ChainBase,"add_step, remove_step, execute"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/chains/ChainContextBase.py,ChainContextBase,"update, get_value"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/chunkers/ChunkerBase.py,ChunkerBase,chunk_text
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/cipher_suites/CipherSuiteBase.py,CipherSuiteBase,"suite_id, supports, default_alg, normalize, policy, features, lint"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/clients/ClientBase.py,ClientBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/clients/CommandClientBase.py,CommandClientBase,"supports, attach, events, close"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/clients/HttpServiceClientBase.py,HttpServiceClientBase,"__init__, request, close"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/clients/ManagedClientBase.py,ManagedClientBase,"__aenter__, __aexit__"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/conversations/ConversationBase.py,ConversationBase,"history, add_message, remove_message, add_messages, get_last, clear_history"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/conversations/ConversationCompactionMixin.py,ConversationCompactionMixin,"compaction_trigger_tokens, history, plan_compaction, preview_compaction, apply_compaction, clear_history"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/credential_brokers/CredentialBrokerBase.py,CredentialBrokerBase,"__init__, client"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/credential_providers/CredentialProviderBase.py,CredentialProviderBase,"__init__, client"
+Keep,pkgs/15-values/swarmauri_values/swarmauri_values/crypto/KeyDescriptor.py,KeyDescriptor,"__init__, to_payload, revised, __eq__, __hash__"
+Keep,pkgs/15-values/swarmauri_values/swarmauri_values/crypto/KeySummary.py,KeySummary,"__init__, to_payload, revised, __eq__, __hash__"
+Keep,pkgs/15-values/swarmauri_values/swarmauri_values/crypto/KeySummaryPage.py,KeySummaryPage,"__init__, to_payload, revised, __eq__, __hash__"
+Keep,pkgs/15-values/swarmauri_values/swarmauri_values/crypto/KeyVersionInfo.py,KeyVersionInfo,"__init__, to_payload, revised, __eq__, __hash__"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/crypto/errors.py,KmsError,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/crypto/errors.py,NotFound,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/crypto/errors.py,Disabled,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/crypto/errors.py,PermissionDenied,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/crypto/errors.py,UnsupportedAlgorithm,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/crypto/errors.py,InvalidState,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/crypto/errors.py,IntegrityError,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/decisions/DecisionProviderBase.py,DecisionProviderBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/delegation/DelegationServiceBase.py,DelegationServiceBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/delegation/GrantStoreBase.py,GrantStoreBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/delegation/errors.py,GrantConflictError,
+Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/dissimilarities/DissimilarityBase.py,DissimilarityBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/distributions/DistributionBase.py,DistributionBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/divergences/DivergenceBase.py,DivergenceBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/divergences/mixins.py,ProbabilityValidationMixin,probabilities
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/divergences/mixins.py,FDivergenceMixin,evaluate
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/divergences/mixins.py,BregmanDivergenceMixin,evaluate
+Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/document_stores/DocumentStoreBase.py,DocumentStoreBase,"add_document, add_documents, get_document, get_all_documents, update_document, delete_document, document_count, dump, load"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/embeddings/EmbeddingBase.py,EmbeddingBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/embeddings/VisionEmbeddingBase.py,VisionEmbeddingBase,
+Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/ensembles/EnsembleBase.py,EnsembleBase,"add_model, remove_model, list_models, route_by_provider, aroute_by_provider, route, aroute, broadcast, abroadcast"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/evaluators/CompositeEvaluatorBase.py,CompositeEvaluatorBase,aggregate
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/evaluators/EvaluatorBase.py,EvaluatorBase,"evaluate, aggregate_scores, reset"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/evaluators/StructuredEvaluatorBase.py,_EvaluatorComponent,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/evaluators/StructuredEvaluatorBase.py,StructuredEvaluatorBase,
+Keep,pkgs/15-values/swarmauri_values/swarmauri_values/evaluator_results/AssessmentResult.py,AssessmentResult,combine
+Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/evaluators/ThresholdEvaluatorBase.py,ThresholdEvaluatorBase,"validate_thresholds, evaluate"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/evaluators/dimensions.py,DimensionEvaluatorBase,"measure, evaluate"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/evaluators/errors.py,EvaluationError,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/evolution_strategies/EvolutionStrategyBase.py,EvolutionStrategyBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/executions/ExecutionControllerBase.py,ExecutionControllerBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/executions/ExecutionDriverBase.py,ExecutionDriverBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/experiments/ExperimentBase.py,ExperimentBase,select
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/geo_stores/GeoStoreBase.py,GeoStoreBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/guardrails/GuardrailBase.py,GuardrailBase,"claim, prepare"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/guardrails/GuardrailMixin.py,GuardrailMixin,"evaluate_guardrails, enforce_guardrails, aevaluate_guardrails, aenforce_guardrails, __init_subclass__, __pydantic_init_subclass__"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/guardrails/enforcement.py,GuardrailDenied,__init__
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/guards/GuardBase.py,GuardBase,"policies_for, evaluate, enforce, aevaluate, aenforce"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/image_stores/ImageStoreBase.py,ImageStoreBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/inference_servers/InferenceServerBase.py,InferenceServerBase,"__aenter__, __aexit__"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/intents/IntentResolverBase.py,IntentResolverBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/invocations/AuthorityStrategyBase.py,AuthorityStrategyBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/invocations/BoundInvokerBase.py,BoundInvokerBase,invoke
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/invocations/InvokerBase.py,InvokerBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/knowledge_archives/KnowledgeArchiveBase.py,KnowledgeArchiveBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/live_models/LiveModelBase.py,LiveModelBase,"connect, aconnect"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/live_models/LiveSessionBase.py,LiveSessionBase,"mark_open, emit, finish, fail, send, asend, stream, astream, wait_closed, await_closed, close, aclose, __aenter__, __aexit__"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/live_models/LiveSessionRuntime.py,LiveSessionRuntime,"__init__, submit, create, close, is_alive"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/live_models/SyncLiveSessionBase.py,SyncLiveSessionBase,"__init__, create, session_id, state, terminal_error, send, asend, stream, astream, wait_closed, await_closed, close, aclose, __enter__, __exit__"
+Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/measurements/Evaluation.py,Evaluation,evaluate
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/measurements/FractionMeasurementBase.py,FractionMeasurementBase,"event, flag, classify, calculate, evaluate"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/measurements/MeasurementAggregateMixin.py,MeasurementAggregateMixin,"add_measurement, reset"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/measurements/MeasurementBase.py,MeasurementBase,__call__
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/measurements/MeasurementCalculateMixin.py,MeasurementCalculateMixin,"update, calculate, __call__"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/measurements/PairwiseMeasurementBase.py,PairwiseMeasurementMixin,"evaluate, evaluate_many, check_zero_diagonal, check_non_negativity, check_identity_of_indiscernibles, check_symmetry"
+Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/measurements/ScalarMeasurementBase.py,ScalarMeasurementBase,"calculate, evaluate, __call__"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/measurements/diagnostics.py,Diagnostics,"check_non_negativity, check_zero_diagonal, check_separation, check_symmetry, check_triangle_inequality, check_unit_diagonal, check_unit_separation, check_bounds"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/measurements/pairwise.py,_MeasurementComponent,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/measurements/pairwise.py,DistanceCompatibilityMixin,"__init_subclass__, distance, distances"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/metrics/MetricBase.py,MetricBase,check_triangle_inequality
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/metrics/MetricChecksMixin.py,MetricChecksMixin,"distance, distances, check_non_negativity, check_identity_of_indiscernibles, check_symmetry, check_triangle_inequality"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/middlewares/MiddlewareBase.py,MiddlewareBase,"__init__, bind, app, call_next, on_scope, on_receive, on_send, dispatch, __call__"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/middlewares/_streaming.py,StreamingResponse,"__init__, __call__"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/middlewares/http.py,Headers,"__init__, __getitem__, __setitem__, __delitem__, __iter__, __len__, getlist, append"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/middlewares/http.py,_State,__init__
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/middlewares/http.py,Request,"__init__, __getitem__, __iter__, __len__, method, url, client, state, stream, body, json"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/middlewares/http.py,Response,"__init__, raw_headers, __call__"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/middlewares/http.py,JSONResponse,__init__
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/middlewares/http.py,HTTPException,__init__
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/model_providers/ModelCatalogBase.py,ModelCatalogBase,"list_models, get_model, refresh, arefresh, replace, refreshed_at"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/model_providers/ProviderAuthBase.py,ProviderAuthBase,"apply, apply_query"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/model_providers/ProviderEndpointBase.py,ProviderEndpointBase,resolve
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/model_providers/ProviderErrorMapperBase.py,ProviderErrorMapperBase,map_error
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/models/BoundedGenerationMixin.py,BoundedGenerationMixin,"model_post_init, encode, complete"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/models/ModelBase.py,ModelBase,get_capabilities
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/models/TextGenerationModelBase.py,TextGenerationModelBase,"encode, complete, generate"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/mre_crypto/MreCryptoBase.py,MreCryptoBase,"supports, encrypt_for_many, open_for, open_for_many, rewrap"
+Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/norms/UseInnerProductMixin.py,UseInnerProductMixin,"__init__, get_inner_product, check_angle_between_vectors, check_orthogonality, check_xy_projection, check_parallelogram_law"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/ocrs/OCRBase.py,OCRBase,"add_allowed_model, remove_allowed_model, predict, apredict, stream, astream, batch, abatch"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/optimizers/OptimizerBase.py,OptimizerBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/parsers/ParserBase.py,ParserBase,parse
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/permissions/PermissionPolicyBase.py,PermissionPolicyBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/pop/PopSigningBase.py,PopSigningBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/pop/PopVerifierMixin.py,PopVerifierBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/pop/errors.py,PoPError,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/pop/errors.py,PoPParseError,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/pop/errors.py,PoPBindingError,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/pop/errors.py,PoPVerificationError,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/prompt_samplers/PromptSamplerBase.py,PromptSamplerBase,"set_prompts, add_prompt, add_prompts, remove_prompt, clear_prompts, show, sample, __call__, sample_many"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/prompt_templates/PromptTemplateBase.py,PromptTemplateBase,"set_template, set_variables, generate_prompt, fill, __call__"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/provenance/DetachedProvenanceBase.py,DetachedProvenanceBase,"unpack, matches, authenticate, inspect, verify"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/provenance/ProvenanceBase.py,ProvenanceBase,"signing_material, encode, decode"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/pseudometrics/PseudometricBase.py,PseudometricBase,"check_triangle_inequality, check_weak_identity"
+Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/pseudosemimetrics/PseudosemimetricBase.py,PseudosemimetricBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/publishers/PublishBase.py,PublishBase,publish
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/quasimetrics/QuasimetricBase.py,QuasimetricBase,check_triangle_inequality
+Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/quasipseudometrics/QuasipseudometricBase.py,QuasipseudometricBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/retrievers/RetrieverBase.py,RetrieverBase,retrieve
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/run_stores/RunStoreBase.py,RunStoreBase,"create, load, save"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/run_stores/errors.py,RunConflictError,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/schema_converters/SchemaConverterBase.py,SchemaConverterBase,"convert, function_definition"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/search_strategies/SearchStrategyBase.py,SearchStrategyBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/semimetrics/SemimetricBase.py,SemimetricBase,
+Keep,pkgs/15-values/swarmauri_values/swarmauri_values/signing/SignIntent.py,SignIntent,"__init__, to_payload, revised, __eq__, __hash__"
+Keep,pkgs/15-values/swarmauri_values/swarmauri_values/signing/VerifyIntent.py,VerifyIntent,"__init__, to_payload, revised, __eq__, __hash__"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/skills/FileSystemSkillMixin.py,FileSystemSkillMixin,"discover, load, activate, from_path, load_resource, read_resource"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/skills/LocalSkillMixin.py,LocalSkillMixin,"discover, from_name"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/state/StateBase.py,StateBase,"read, write, update, reset, deep_copy"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/stt/STTBase.py,STTBase,"add_allowed_model, remove_allowed_model, predict, apredict, stream, astream, batch, abatch"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/task_mgmt_strategies/TaskMgmtStrategyBase.py,TaskMgmtStrategyBase,"assign_task, add_task, remove_task, get_task, process_tasks"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/tasks/TaskManagerBase.py,TaskManagerBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/tasks/TaskStoreBase.py,TaskStoreBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/tasks/errors.py,TaskConflictError,
+Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/tensors/TensorBase.py,TensorBase,"__getitem__, __setitem__, shape, reshape, dtype, tolist, __add__, __sub__, __mul__, __matmul__, __truediv__, __neg__, __eq__, __iter__, transpose, broadcast, __array__, astype, to_matrix, to_vector"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/tokens/TokenServiceBase.py,TokenServiceBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/toolkits/ToolkitBase.py,ToolkitBase,"get_tools, add_tools, add_tool, remove_tool, get_tool_by_name, __len__"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/tools/ToolBase.py,ToolBase,"call, __call__, batch"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/tools/ToolExecutionError.py,ToolExecutionError,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/tools/ToolExecutionError.py,ToolApprovalRequiredError,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/tools/ToolExecutionError.py,ToolApprovalDeniedError,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/tools/ToolExecutionError.py,ToolExecutionTimeoutError,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/tools/ToolExecutionError.py,DuplicateToolCallError,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/transports/TransportBase.py,CapabilityError,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/transports/TransportBase.py,TransportBase.server._ServerCtx,"__aenter__, __aexit__"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/transports/TransportBase.py,TransportBase.client._ClientCtx,"__aenter__, __aexit__"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/transports/bidirectional/BidirectionalStreamConnectionBase.py,BidirectionalStreamConnectionBase,"send, asend, receive, areceive, iter_events, aiter_events, close, aclose"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/transports/http/AsyncHttpStreamResponseBase.py,AsyncHttpStreamResponseBase,"aiter_bytes, aiter_lines"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/transports/http/HttpClientBase.py,HttpClientBase,"resolve_url, merge_headers"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/transports/http/HttpResponseBase.py,HttpResponseBase,"set_content, read, aread, json, raise_for_status"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/transports/http/HttpStreamResponseBase.py,HttpStreamResponseBase,"iter_bytes, iter_lines"
+Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/transports/http_client_mixin.py,HttpClientMixin,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/transports/http_errors.py,HttpTransportError,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/transports/http_errors.py,HttpRequestError,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/transports/http_errors.py,HttpStatusError,__init__
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/transports/runnable_mixin.py,RunnableMixin,run
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/transports/websocket/WebSocketConnectionBase.py,WebSocketConnectionBase,"send, asend, receive, areceive, iter_messages, aiter_messages, ping, aping, close, aclose"
+Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/transports/websocket/WebSocketMultiplexConnectionBase.py,WebSocketMultiplexConnectionBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/tts/HttpTTSMixin.py,HttpTTSMixin,"predict, apredict, stream, astream, batch, abatch, get_allowed_models"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/tts/JsonAudioTTSMixin.py,JsonAudioTTSMixin,"predict, apredict"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/tts/TTSBase.py,TTSBase,"add_allowed_model, remove_allowed_model, predict, apredict, stream, astream, batch, abatch"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/vaults/VaultBase.py,VaultBase,"__init__, client"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/vector_stores/VectorStoreRetrieveMixin.py,VectorStoreRetrieveMixin,"vector_values, similarity_scores, top_k_indices"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/vector_stores/VectorStoreSaveLoadMixin.py,VectorStoreSaveLoadMixin,"save_store, load_store, save_parts, load_parts"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/vector_stores/VisionVectorStoreBase.py,VisionVectorStoreBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/video_lipsync/LipSyncBase.py,LipSyncBase,"predict, apredict"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/vlms/VLMBase.py,VLMBase,"add_allowed_model, remove_allowed_model, predict_vision, apredict_vision, batch, abatch"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/workflows/WorkflowDefinitionBase.py,WorkflowDefinitionBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/xmp/EmbedXmpBase.py,EmbedXmpBase,"supports, read_xmp, write_xmp, remove_xmp"
+Hold,pkgs/50-community/swarmauri_tool_importmemorymodule/swarmauri_tool_importmemorymodule/ImportMemoryModuleTool.py,ImportMemoryModuleTool,"__call__, ensure_module"
+Hold,pkgs/40-standards/swarmauri_reflection/swarmauri_reflection/memoize.py,MemoizingMeta,__new__
+Hold,pkgs/40-standards/swarmauri_reflection/swarmauri_reflection/sql_log.py,SqlLogMeta,__new__
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/agents/IRealtimeInputAdapter.py,IRealtimeInputAdapter,adapt
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/agents/RealtimeInputAdapterBase.py,RealtimeInputAdapterBase,
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/agents/IRealtimeOutputAdapter.py,IRealtimeOutputAdapter,"handle, ahandle"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/agents/RealtimeOutputAdapterBase.py,RealtimeOutputAdapterBase,
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/embeddings/IVisionEmbedding.py,IVisionEmbedding,represent
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/vector_stores/IVisionVectorStore.py,IVisionVectorStore,find

@@ -1,30 +1,17 @@
-"""Base class for observable SwarmAuri components."""
+"""Logging components share identity without injecting a second logger."""
 
-from typing import (
-    ClassVar,
-    Literal,
-    TypeVar,
-)
+from typing import Literal, Any
 
-from pydantic import ConfigDict
+from pydantic import Field
 
 from swarmauri_base.DynamicBase import DynamicBase
-from swarmauri_base.ServiceMixin import ServiceMixin
-from swarmauri_base.TomlMixin import TomlMixin
-from swarmauri_base.YamlMixin import YamlMixin
-
-T = TypeVar("T", bound="ObserveBase")
+from swarmauri_base._component_metadata import _ComponentMetadata
 
 
 @DynamicBase.register_model()
-class ObserveBase(YamlMixin, TomlMixin, ServiceMixin, DynamicBase):
-    """Provide metadata and serialization for logging components."""
+class ObserveBase(_ComponentMetadata):
+    """Share identity and codecs without inheriting logger injection."""
 
-    _type: ClassVar[str] = "ObserveBase"
-
-    # Instance-attribute type (to support deserialization)
     type: Literal["ObserveBase"] = "ObserveBase"
-    name: str | None = None
-    version: str = "0.1.0"
-
-    model_config = ConfigDict(arbitrary_types_allowed=True)
+    resource: str = Field(default="Observe", exclude=True)
+    logger: Any = Field(default=None, exclude=True, repr=False)

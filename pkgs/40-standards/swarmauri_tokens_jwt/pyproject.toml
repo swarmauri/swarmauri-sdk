@@ -38,7 +38,6 @@ eddsa = ["cryptography"]
 hmac = []
 
 [tool.uv.sources]
-swarmauri_cryptorecords_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_signing_jws = { workspace = true }
@@ -111,7 +110,6 @@ label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
 dev = [
-    "swarmauri_cryptorecords_default>=0.1.0,<0.2",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "pytest-xdist>=3.6.1",

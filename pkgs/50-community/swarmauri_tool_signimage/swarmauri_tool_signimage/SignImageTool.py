@@ -17,13 +17,13 @@ from pydantic import (
     field_validator,
 )
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_parameter_default import Parameter
 from swarmauri_base.tools.ToolBase import ToolBase
 from swarmauri_base.crypto.enums import KeyUse
-from swarmauri_imageartifact_default import ImageArtifact
+from swarmauri_base.image_gens import ImageArtifact
 from swarmauri_base.image_gens.keys import image_artifact_key
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
-from swarmauri_signingrecords_default import Signature
+from swarmauri_base.signing import Signature
 from swarmauri_core.storage.IStorageAdapter import IStorageAdapter
 
 _FORMAT = "JWSSigner"

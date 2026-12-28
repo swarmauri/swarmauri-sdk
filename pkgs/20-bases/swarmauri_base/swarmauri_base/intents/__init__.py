@@ -1,5 +1,5 @@
 from .IntentResolverBase import IntentResolverBase
 
-from .IntentBase import IntentBase
+from .Intent import Intent
 
-__all__ = ["IntentBase", "IntentResolverBase"]
+__all__ = ["Intent", "IntentResolverBase"]

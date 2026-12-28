@@ -7,7 +7,6 @@ requires-python = ">=3.11,<3.16"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 license = "Apache-2.0"
 dependencies = [
-    "swarmauri_livecapabilities_default",
 "swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13", "swarmauri_provider_amazon_nova>=0.1.0", "swarmauri_transport_aws_eventstream>=0.1.0"]
 classifiers = [
     "Development Status :: 1 - Planning",
@@ -20,7 +19,6 @@ classifiers = [
 keywords = ["swarmauri", "amazon nova", "nova sonic", "audio", "http2"]
 license-files = ["LICENSE", "NOTICE"]
 [tool.uv.sources]
-swarmauri_livecapabilities_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_provider_amazon_nova = { workspace = true }

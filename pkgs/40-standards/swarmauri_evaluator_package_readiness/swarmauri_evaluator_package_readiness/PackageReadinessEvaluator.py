@@ -16,8 +16,8 @@ from swarmauri_base.evaluators import (
     CompositeEvaluatorBase,
     StructuredEvaluatorBase,
 )
-import swarmauri_evaluationrecords_default as default_records
-from swarmauri_evaluationrecords_default import (
+import swarmauri_base.evaluator_results as default_records
+from swarmauri_base.evaluator_results import (
     CheckResult,
     EvaluationContext,
     Evidence,

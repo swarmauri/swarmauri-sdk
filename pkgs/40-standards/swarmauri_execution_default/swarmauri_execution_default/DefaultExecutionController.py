@@ -9,9 +9,9 @@ from uuid import uuid4
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.executions import ExecutionControllerBase
-from swarmauri_executionrecords_default import ExecutionSnapshot
+from swarmauri_base.executions import ExecutionSnapshot
 from swarmauri_core.executions import IExecutionDriver
-from swarmauri_runcheckpoint_default import RunCheckpoint
+from swarmauri_base.run_stores import RunCheckpoint
 from swarmauri_core.run_stores import IRunStore
 from swarmauri_core.tasks import ITaskStore
 

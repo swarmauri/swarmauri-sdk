@@ -6,7 +6,6 @@ from typing import (
     Union,
     Any,
     Annotated,
-    get_args,
     Optional,
 )
 
@@ -40,14 +39,14 @@ class UnionFactory:
 
     def __init__(
         self,
-        bound: Callable[[Type[T]], List[type]],
-        name: "str" = None,
-        annotation_extenders: List[Any] = None,
+        bound: Callable[[str], List[type]],
+        name: Optional[str] = None,
+        annotation_extenders: Optional[List[Any]] = None,
     ):
         """
         :param bound:
-            A function that takes an input (like a parent class or any other
-            context) and returns a list of types to be included in the union.
+            Receives a class name or the supplied string key and returns
+            the candidate classes. The caller owns membership policy.
         :param annotation_extenders:
             A list of metadata items to be appended (in order) to the final
             Annotated[...] union (beyond the default UnionFactoryMetadata).
@@ -58,32 +57,18 @@ class UnionFactory:
         self._last_metadata: Optional[UnionFactoryMetadata] = None
 
     def _add_metadata(self, annotated_type: Any, new_metadata: Any) -> Any:
-        """
-        Appends 'new_metadata' to an existing Annotated type,
-        or wraps a bare type in Annotated if it's not already Annotated.
-        """
-        if not (
-            hasattr(annotated_type, "__origin__")
-            and annotated_type.__origin__ is Annotated
-        ):
-            return Annotated[annotated_type, new_metadata]
+        """Annotated flattens nested metadata in inner-to-outer order."""
+        return Annotated[annotated_type, new_metadata]
 
-        args = get_args(annotated_type)
-        base_type = args[0]
-        old_metadata = args[1:]
-        return Annotated.__class_getitem__(
-            (base_type, *old_metadata, new_metadata)
-        )
-
-    def __getitem__(self, input_data: Union[Type[T], str]) -> type:
+    def __getitem__(self, input_data: Union[Type[T], str]) -> Any:
         """
         Usage example:
-          union_factory = UnionFactory(my_types_getter, [meta1, meta2])
+          union_factory = UnionFactory(getter, annotation_extenders=[meta])
           MyUnion = union_factory[MyParentClassOrOtherInput]
 
         Returns:
           An Annotated[...] union (or Annotated[Any, ...]) with:
-            • A UnionFactoryMetadata object referencing 'input_data'
+            • A UnionFactoryMetadata object recording the lookup key
             • Any additional metadata from 'annotation_extenders'
         """
 

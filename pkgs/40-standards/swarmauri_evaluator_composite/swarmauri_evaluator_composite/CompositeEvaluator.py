@@ -1,6 +1,6 @@
 """Compose independent dimension reports through the structured pool."""
 
-import swarmauri_evaluationrecords_default as default_records
+import swarmauri_base.evaluator_results as default_records
 
 from typing import Literal
 
@@ -11,7 +11,7 @@ from swarmauri_base.evaluators.dimensions import (
     Assessment,
     DimensionEvaluatorBase,
 )
-from swarmauri_evaluationrecords_default import (
+from swarmauri_base.evaluator_results import (
     CheckResult,
     Evidence,
     Expectation,

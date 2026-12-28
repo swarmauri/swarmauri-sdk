@@ -1,14 +1,14 @@
 import pytest
 from swarmauri_agent_supervisor import AgentWorkerDriver
 from swarmauri_base.agents.AgentBase import AgentBase
-from swarmauri_executionrecords_default import ExecutionSnapshot
+from swarmauri_base.executions import ExecutionSnapshot
 
 
 class Worker(AgentBase):
     llm: None = None
 
-    async def aexec(self, input_str, llm_kwargs=None):
-        return input_str.binding
+    def exec(self, input_data="", llm_kwargs=None):
+        return input_data.binding
 
 
 @pytest.mark.unit

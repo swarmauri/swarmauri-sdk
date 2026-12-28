@@ -11,7 +11,7 @@ def test_injected_client():
     from unittest.mock import Mock
 
     from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
-    from swarmauri_keyspec_default import KeySpec
+    from swarmauri_base.key_providers import KeySpec
 
     client = Mock()
     client.create.return_value = SimpleNamespace(
@@ -52,7 +52,7 @@ def test_local_inventory():
 
     async def check():
         from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
-        from swarmauri_keyspec_default import KeySpec
+        from swarmauri_base.key_providers import KeySpec
 
         spec = KeySpec(
             KeyClass.asymmetric,

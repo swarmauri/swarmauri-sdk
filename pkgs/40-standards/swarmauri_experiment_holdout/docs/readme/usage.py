@@ -1,5 +1,5 @@
 from swarmauri_experiment_holdout import HoldoutExperiment
-from swarmauri_experimentrecords_default import ExperimentPlan
+from swarmauri_base.experiments import ExperimentPlan
 
 
 def evaluate(key):

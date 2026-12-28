@@ -25,11 +25,11 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
-    "swarmauri_modelcapabilities_default",
+    "swarmauri_message_agent>=0.1.0,<0.2",
+    "swarmauri_message_function>=0.1.0,<0.2",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_provider_openrouter>=0.1.0",
-    "swarmauri_standard>=0.12.0,<0.13",
     "swarmauri_transport_httpx>=0.1.0",
     "swarmauri_transport_retry>=0.1.0",
 ]
@@ -48,11 +48,15 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
-swarmauri_modelcapabilities_default = { workspace = true }
+swarmauri_conversation_default = { workspace = true }
+swarmauri_message_agent = { workspace = true }
+swarmauri_message_function = { workspace = true }
+swarmauri_message_human = { workspace = true }
+swarmauri_tool_calculator = { workspace = true }
+swarmauri_toolkit_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_provider_openrouter = { workspace = true }
-swarmauri_standard = { workspace = true }
 swarmauri_transport_httpx = { workspace = true }
 swarmauri_transport_retry = { workspace = true }
 
@@ -122,6 +126,10 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "swarmauri_conversation_default>=0.1.0,<0.2",
+    "swarmauri_message_human>=0.1.0,<0.2",
+    "swarmauri_tool_calculator>=0.1.0,<0.2",
+    "swarmauri_toolkit_default>=0.1.0,<0.2",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "pytest-timeout>=2.3.1",

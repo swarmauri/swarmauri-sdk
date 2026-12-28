@@ -6,7 +6,7 @@ model = OpenAIToolModel(api_key="your-api-key")
 runner = AgentRunner(model, SqliteRunStore(path="runs.db"))
 state = runner.start("Ask me which package to inspect.")
 if state.status == "input_required":
-    from swarmauri_standard.messages.AnswerMessage import AnswerMessage
+    from swarmauri_message_answer import AnswerMessage
 
     question = state.event().question
     reply = AnswerMessage(

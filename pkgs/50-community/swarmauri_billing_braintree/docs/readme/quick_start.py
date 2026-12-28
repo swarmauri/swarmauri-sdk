@@ -1,5 +1,5 @@
 from swarmauri_billing_braintree import BraintreeBillingProvider
-from swarmauri_billingrecords_default import PaymentIntentRequest
+from swarmauri_base.billing import PaymentIntentRequest
 
 provider = BraintreeBillingProvider(
     api_key="braintree",

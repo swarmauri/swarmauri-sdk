@@ -2,7 +2,7 @@ import pytest
 from swarmauri_base.pop import RequestContext, sha256_b64u
 from swarmauri_base.pop.enums import BindType
 from swarmauri_base.pop.errors import PoPBindingError, PoPParseError
-from swarmauri_poprecords_default import CnfBinding, PoPVerifyPolicy
+from swarmauri_base.pop import CnfBinding, PoPVerifyPolicy
 from swarmauri_pop_x509 import X509PoPVerifier
 
 

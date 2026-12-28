@@ -1,7 +1,7 @@
 import asyncio
 from swarmauri_crypto_aes import AesCrypto
 
-from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_base.crypto import CryptoKeyRef as KeyRef
 from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 import secrets
 

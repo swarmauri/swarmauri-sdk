@@ -1,7 +1,7 @@
 import pytest
 
 from swarmauri_chain_context import ContextChain
-from swarmauri_standard.tools.AdditionTool import AdditionTool
+from swarmauri_tool_addition.AdditionTool import AdditionTool
 
 
 @pytest.mark.unit

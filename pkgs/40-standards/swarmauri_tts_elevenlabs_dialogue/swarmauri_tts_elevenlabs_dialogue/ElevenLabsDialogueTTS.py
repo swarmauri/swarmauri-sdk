@@ -1,6 +1,6 @@
 """Use ordered voice/text turns on ElevenLabs' dialogue endpoints."""
 
-from swarmauri_modelcapabilities_default import ModelCapabilities
+from swarmauri_base.models import ModelCapabilities
 from collections.abc import AsyncIterator, Iterator, Mapping
 from typing import Any, Literal
 
@@ -63,6 +63,12 @@ class ElevenLabsDialogueTTS(HttpTTSMixin, TTSBase):
         }
 
     def _payload(self, text: DialogueInput, streaming: bool) -> dict[str, Any]:
+        # Dialogue accepts typed turns as well as the standard text input.
+        return self._speech_payload(text, streaming)
+
+    def _speech_payload(
+        self, text: DialogueInput, streaming: bool
+    ) -> dict[str, Any]:
         if isinstance(text, str):
             if self.default_voice_id is None:
                 raise ValueError(
@@ -102,12 +108,14 @@ class ElevenLabsDialogueTTS(HttpTTSMixin, TTSBase):
     ) -> str:
         return await super().apredict(text, audio_path)
 
-    def stream(self, text: DialogueInput) -> Iterator[bytes]:
-        return super().stream(text)
+    def stream(self, text: DialogueInput, **kwargs: Any) -> Iterator[bytes]:
+        return super().stream(text, **kwargs)
 
-    async def astream(self, text: DialogueInput) -> AsyncIterator[bytes]:
+    async def astream(
+        self, text: DialogueInput, **kwargs: Any
+    ) -> AsyncIterator[bytes]:
         # Explicitly close the inner iterator when callers cancel this wrapper.
-        iterator = super().astream(text)
+        iterator = super().astream(text, **kwargs)
         try:
             async for chunk in iterator:
                 yield chunk

@@ -19,8 +19,9 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
+    "swarmauri_conversation_maxsystemcontext>=0.1.0,<0.2",
+    "swarmauri_message_human>=0.1.0,<0.2",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_standard>=0.12.0,<0.13",
 ]
 keywords = ["swarmauri", "agents", "qaagent", "qa", "python sdk", "ai components"]
 license-files = ["LICENSE", "NOTICE"]
@@ -100,6 +101,8 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "swarmauri_factory_agent>=0.1.0,<0.2",
+    "swarmauri_message_system>=0.1.0,<0.2",
     "swarmauri_llm_groq",
 
     "pytest>=8.0",
@@ -116,9 +119,12 @@ dev = [
 ]
 
 [tool.uv.sources]
+swarmauri_conversation_maxsystemcontext = { workspace = true }
+swarmauri_factory_agent = { workspace = true }
+swarmauri_message_human = { workspace = true }
+swarmauri_message_system = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_llm_groq = { workspace = true }
-swarmauri_standard = { workspace = true }
 
 [project.entry-points."swarmauri.agents"]
 QAAgent = "swarmauri_agent_qa.QAAgent:QAAgent"

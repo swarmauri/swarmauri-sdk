@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from typing import Literal
+from abc import abstractmethod
+from typing import Literal, Never
 
 from pydantic import Field
 from swarmauri_core.certs.ICertService import ICertService
@@ -19,35 +20,39 @@ class CertServiceBase(ICertService, ComponentBase):
     type: Literal["CertServiceBase"] = "CertServiceBase"
 
     # Capability probe
+    @abstractmethod
     def supports(self):
         raise NotImplementedError("supports() must be implemented by subclass")
 
+    def _unsupported_certificate_operation(
+        self, operation: str, *aliases: str
+    ) -> Never:
+        """Report inconsistent feature declarations separately."""
+        features = self.supports().get("features", ())
+        if set(features).intersection((operation, *aliases)):
+            raise RuntimeError(
+                f"{type(self).__name__} advertises missing {operation}"
+            )
+        raise NotImplementedError(f"{operation} unsupported")
+
     # CSR
     async def create_csr(self, *a, **kw):
-        raise NotImplementedError(
-            "create_csr() must be implemented by subclass"
-        )
+        self._unsupported_certificate_operation("create_csr", "csr")
 
     # Self-signed certificate
     async def create_self_signed(self, *a, **kw):
-        raise NotImplementedError(
-            "create_self_signed() must be implemented by subclass"
+        self._unsupported_certificate_operation(
+            "create_self_signed", "self_signed"
         )
 
     # CA-signed certificate
     async def sign_cert(self, *a, **kw):
-        raise NotImplementedError(
-            "sign_cert() must be implemented by subclass"
-        )
+        self._unsupported_certificate_operation("sign_cert", "sign")
 
     # Verification
     async def verify_cert(self, *a, **kw):
-        raise NotImplementedError(
-            "verify_cert() must be implemented by subclass"
-        )
+        self._unsupported_certificate_operation("verify_cert", "verify")
 
     # Parsing
     async def parse_cert(self, *a, **kw):
-        raise NotImplementedError(
-            "parse_cert() must be implemented by subclass"
-        )
+        self._unsupported_certificate_operation("parse_cert", "parse")

@@ -6,8 +6,8 @@ from pydantic import Field, SecretStr
 from swarmauri_base.messages.MessageBase import MessageBase
 from swarmauri_base.llms.LLMBase import LLMBase
 
-from swarmauri_standard.messages.AgentMessage import AgentMessage, UsageData
-from swarmauri_standard.utils.duration_manager import DurationManager
+from swarmauri_message_agent.AgentMessage import AgentMessage, UsageData
+from swarmauri_chat_support.timing import DurationManager
 from swarmauri_base.ComponentBase import ComponentBase, SubclassUnion
 
 

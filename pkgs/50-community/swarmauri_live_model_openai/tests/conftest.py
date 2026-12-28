@@ -1,6 +1,6 @@
 from unittest.mock import AsyncMock, patch
 
-from swarmauri_base.live_models.LiveConfigBase import LiveConfigBase
+from swarmauri_base.live_models.LiveConfig import LiveConfig
 from swarmauri_base.live_models.LiveModelBase import LiveModelBase
 from swarmauri_base.live_models.LiveSessionBase import LiveSessionBase
 from swarmauri_base.live_models.SyncLiveSessionBase import SyncLiveSessionBase
@@ -33,7 +33,7 @@ class _Session:
 
 def _connect(model):
     model.aconnect = AsyncMock(return_value=_Session())
-    session = model.connect(LiveConfigBase())
+    session = model.connect(LiveConfig())
     assert isinstance(session, SyncLiveSessionBase)
     session.close()
 
@@ -46,7 +46,7 @@ async def _realtime_aconnect(model):
         "create",
         new=AsyncMock(return_value="session"),
     ):
-        assert await model.aconnect(LiveConfigBase()) == "session"
+        assert await model.aconnect(LiveConfig()) == "session"
 
 
 async def _responses_aconnect(model):
@@ -57,7 +57,7 @@ async def _responses_aconnect(model):
         "create",
         new=AsyncMock(return_value="session"),
     ):
-        assert await model.aconnect(LiveConfigBase()) == "session"
+        assert await model.aconnect(LiveConfig()) == "session"
 
 
 class _WebSocketConnection:

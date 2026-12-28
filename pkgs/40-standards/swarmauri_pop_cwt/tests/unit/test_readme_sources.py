@@ -25,7 +25,7 @@ def test_clean_verifier_and_message_shape():
 import cbor2
 from swarmauri_pop_cwt import CwtPoPVerifier
 from swarmauri_pop_cwt.cwt import _decode_sign1
-from swarmauri_poprecords_default import CnfBinding, PoPVerifyPolicy
+from swarmauri_base.pop import CnfBinding, PoPVerifyPolicy
 
 verifier = CwtPoPVerifier()
 assert type(verifier._load_cnf({"jkt": "abc"})) is CnfBinding

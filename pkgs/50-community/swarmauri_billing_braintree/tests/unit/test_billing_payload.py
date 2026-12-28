@@ -1,6 +1,6 @@
 import pytest
 from swarmauri_billing_braintree import BraintreeBillingProvider
-from swarmauri_billingrecords_default import (
+from swarmauri_base.billing import (
     PaymentIntentRequest,
     PaymentMethodSpec,
     PaymentRef,

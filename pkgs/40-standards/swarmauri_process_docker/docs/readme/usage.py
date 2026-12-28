@@ -1,4 +1,4 @@
-from swarmauri_processrecords_default import ProcessRequest
+from swarmauri_base.processes import ProcessRequest
 from swarmauri_process_docker import DockerProcessBackend
 
 backend = DockerProcessBackend()

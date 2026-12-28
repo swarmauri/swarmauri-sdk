@@ -123,7 +123,7 @@ assert package.__name__ == "swarmauri_live_model_openai"
 ```
 <!-- readme-standards:end example.usage -->
 
-Inject an `OpenAIProvider`, connect with `LiveConfigBase`, send typed inputs, and consume the session event stream.
+Inject an `OpenAIProvider`, connect with `LiveConfig`, send typed inputs, and consume the session event stream.
 
 ### Configuration
 

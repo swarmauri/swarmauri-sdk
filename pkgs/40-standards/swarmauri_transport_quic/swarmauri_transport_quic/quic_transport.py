@@ -8,7 +8,7 @@ from dataclasses import dataclass
 
 from swarmauri_base.transports.TransportBase import TransportBase
 from swarmauri_core.transports import ITransportCapabilities
-from swarmauri_transportcapabilities_default import TransportCapabilities
+from swarmauri_base.transports import TransportCapabilities
 from swarmauri_base.transports.enums import (
     AddressScheme,
     Cast,

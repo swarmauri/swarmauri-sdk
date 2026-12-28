@@ -1,11 +1,11 @@
 import pytest
 
-from swarmauri_standard.messages.AgentMessage import AgentMessage
-from swarmauri_standard.messages.FunctionMessage import FunctionMessage
+from swarmauri_message_agent.AgentMessage import AgentMessage
+from swarmauri_message_function.FunctionMessage import FunctionMessage
 from swarmauri_llm_gemini.GeminiToolModel import GeminiToolModel
 from swarmauri_toolllm_default.ToolLLM import ToolLLM
-from swarmauri_standard.toolkits.Toolkit import Toolkit
-from swarmauri_standard.tools.AdditionTool import AdditionTool
+from swarmauri_toolkit_default.Toolkit import Toolkit
+from swarmauri_tool_addition.AdditionTool import AdditionTool
 
 
 @pytest.mark.unit

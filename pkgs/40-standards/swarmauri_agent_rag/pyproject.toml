@@ -19,9 +19,12 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
+    "swarmauri_conversation_maxsystemcontext>=0.1.0,<0.2",
+    "swarmauri_conversation_sessioncache>=0.1.0,<0.2",
+    "swarmauri_message_human>=0.1.0,<0.2",
+    "swarmauri_message_system>=0.1.0,<0.2",
     "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_core>=0.12.0,<0.13",
-    "swarmauri_standard>=0.12.0,<0.13",
 ]
 keywords = ["swarmauri", "agents", "ragagent", "rag", "python sdk", "ai components"]
 license-files = ["LICENSE", "NOTICE"]
@@ -119,11 +122,14 @@ dev = [
 ]
 
 [tool.uv.sources]
+swarmauri_conversation_maxsystemcontext = { workspace = true }
+swarmauri_conversation_sessioncache = { workspace = true }
+swarmauri_message_human = { workspace = true }
+swarmauri_message_system = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_document_default = { workspace = true }
 swarmauri_llm_groq = { workspace = true }
-swarmauri_standard = { workspace = true }
 swarmauri_vectorstore_local_tfidf = { workspace = true }
 
 [project.entry-points."swarmauri.agents"]

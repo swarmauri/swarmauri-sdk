@@ -1,6 +1,7 @@
 """Abstract agent implementations for the SwarmAuri SDK."""
 
 import asyncio
+from abc import abstractmethod
 from typing import Any, Literal, Union
 
 from pydantic import ConfigDict, Field
@@ -38,36 +39,23 @@ class AgentBase(GuardrailMixin, IAgent, ComponentBase):
     model_config = ConfigDict(extra="forbid", arbitrary_types_allowed=True)
     type: Literal["AgentBase"] = "AgentBase"
 
+    @abstractmethod
     def exec(
         self,
-        input_str: Union[str, IMessage] | None = "",
+        input_data: Any = "",
         llm_kwargs: dict | None = None,
     ) -> Any:
-        """
-        File: AgentBase.py
-        Class: AgentBase
-        Method: exec
-
-        Synchronous single‐item execution. Subclasses must override.
-        """
-        raise NotImplementedError(
-            "The `exec` method has not been implemented on this class."
-        )
+        """Execute a single request using the provider's synchronous API."""
+        ...
 
     async def aexec(
         self,
         input_str: Union[str, IMessage] | None = "",
         llm_kwargs: dict | None = None,
     ) -> Any:
-        """
-        File: AgentBase.py
-        Class: AgentBase
-        Method: aexec
-
-        Asynchronous single‐item execution. Subclasses must override.
-        """
-        raise NotImplementedError(
-            "The `aexec` method has not been implemented on this class."
+        """Offload the synchronous provider to a worker thread."""
+        return await asyncio.to_thread(
+            self.exec, input_str, llm_kwargs=llm_kwargs
         )
 
     def batch(

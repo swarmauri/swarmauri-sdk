@@ -1,3 +1,4 @@
+from swarmauri_values.evaluator_results import EvalResult
 import logging
 from typing import Any, ClassVar
 
@@ -136,3 +137,7 @@ class EvalResultBase(IEvalResult, ComponentBase):
             The program that was evaluated.
         """
         return self._program
+
+    def portable(self) -> EvalResult:
+        """Return the score and metadata without binding a live program."""
+        return EvalResult(score=self.score, metadata=self.metadata)

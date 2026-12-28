@@ -4,7 +4,7 @@ from dataclasses import replace
 from math import log, sqrt
 
 import pytest
-from swarmauri_evaluationrecords_default import (
+from swarmauri_base.evaluator_results import (
     SubjectRef,
     EvaluationContext,
     Expectation,

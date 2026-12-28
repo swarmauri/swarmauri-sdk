@@ -6,9 +6,9 @@ from pydantic import PrivateAttr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.llms.LLMBase import LLMBase
 from swarmauri_conversation_compacting import CompactingConversation
-from swarmauri_standard.messages.AgentMessage import AgentMessage
-from swarmauri_standard.messages.HumanMessage import HumanMessage
-from swarmauri_standard.messages.SystemMessage import SystemMessage
+from swarmauri_message_agent.AgentMessage import AgentMessage
+from swarmauri_message_human.HumanMessage import HumanMessage
+from swarmauri_message_system.SystemMessage import SystemMessage
 
 from swarmauri_agent_compacting import CompactingAgent
 

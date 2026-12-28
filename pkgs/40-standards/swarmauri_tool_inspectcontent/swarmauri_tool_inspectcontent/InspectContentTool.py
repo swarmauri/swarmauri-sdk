@@ -5,7 +5,7 @@ from typing import Any, Literal
 from pydantic import Field, InstanceOf
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_provenancerecords_default import Artifact
+from swarmauri_core.provenance import IArtifact as Artifact
 from swarmauri_core.provenance import IProvenance
 
 

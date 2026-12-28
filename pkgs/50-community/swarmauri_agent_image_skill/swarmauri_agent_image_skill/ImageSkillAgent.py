@@ -10,7 +10,7 @@ from swarmauri_agent_image_tool import ImageAgentResult, ImageToolAgent
 from swarmauri_base.agents.AgentBase import AgentBase
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.skills.SkillBase import SkillBase
-from swarmauri_base.skills.SkillCatalog import SkillCatalog
+from swarmauri_toolkit_skillset import SkillCatalog
 from swarmauri_core.messages.IMessage import IMessage
 from swarmauri_skill_image_generation import ImageGenerationSkill
 from swarmauri_skill_image_signing import ImageSigningSkill

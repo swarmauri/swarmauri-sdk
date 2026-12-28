@@ -13,6 +13,7 @@ from .HttpxResponse import HttpxResponse
 from .HttpxStreamResponse import HttpxStreamResponse
 
 
+@HttpClientBase.register_type(HttpClientBase, "HttpxClient")
 class HttpxClient(HttpClientBase, IManagedHttpClient):
     """Persistent HTTPX adapter for the Swarmauri HTTP client contracts."""
 

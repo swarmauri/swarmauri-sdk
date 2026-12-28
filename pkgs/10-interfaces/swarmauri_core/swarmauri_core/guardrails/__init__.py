@@ -1,3 +1,4 @@
+from .IGuardrailHost import IGuardrailHost
 from .IGuardrail import IGuardrail
 
 from .IGuardrailContext import IGuardrailContext
@@ -10,6 +11,7 @@ from .IPipelineGuardrailContext import IPipelineGuardrailContext
 from .IWorkflowGuardrailContext import IWorkflowGuardrailContext
 
 __all__ = [
+    "IGuardrailHost",
     "IGuardrailContext",
     "IGuardrailResult",
     "IAgentGuardrailContext",

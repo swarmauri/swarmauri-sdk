@@ -20,7 +20,7 @@ from typing import List, Literal, Dict, Optional, Any, ClassVar
 from pydantic import Field
 from jupyter_client import KernelManager
 
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_parameter_default.Parameter import Parameter
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.tools.ToolBase import ToolBase
 

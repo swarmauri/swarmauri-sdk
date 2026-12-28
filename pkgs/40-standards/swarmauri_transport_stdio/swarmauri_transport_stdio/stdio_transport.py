@@ -9,7 +9,7 @@ from swarmauri_base.transports.runnable_mixin import RunnableMixin
 from swarmauri_base.transports.TransportBase import TransportBase
 from swarmauri_base.transports.unicast_mixin import UnicastTransportMixin
 from swarmauri_core.transports import ITransportCapabilities
-from swarmauri_transportcapabilities_default import TransportCapabilities
+from swarmauri_base.transports import TransportCapabilities
 from swarmauri_base.transports.enums import (
     AddressScheme,
     Cast,
@@ -44,6 +44,10 @@ class StdioTransport(
         raise NotImplementedError(
             "STDIO transport launches child processes only"
         )
+
+    async def _stop_server(self) -> None:
+        """There is no server to tear down on this client-only transport."""
+        return None
 
     async def _open_client(self) -> None:
         self._process = await asyncio.create_subprocess_exec(

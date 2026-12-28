@@ -9,7 +9,7 @@ from swarmauri_toolkit_runtime.ReplaceRuntimeTool import ReplaceRuntimeTool
 from swarmauri_toolkit_runtime.UnregisterRuntimeTool import (
     UnregisterRuntimeTool,
 )
-from swarmauri_standard.tools._dynamic_runtime_tool import SAFE_BUILTINS
+from swarmauri_tool_dynamic._dynamic_runtime_tool import SAFE_BUILTINS
 from swarmauri_toolkit_runtime._tool_factory import build_tool_from_spec
 
 

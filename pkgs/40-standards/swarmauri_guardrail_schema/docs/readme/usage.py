@@ -1,4 +1,4 @@
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_schema import SchemaGuardrail
 
 policy = SchemaGuardrail(json_schema={"type": "integer"})
