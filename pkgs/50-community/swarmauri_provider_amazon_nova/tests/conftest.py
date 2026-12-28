@@ -112,7 +112,7 @@ def pytest_swarmauri_component_specs():
         ComponentSpec(
             AmazonNovaAuthConfig,
             _CREDENTIALS,
-            "ModelProvider",
+            "ProviderAuth",
             None,
             ProviderAuthBase,
             round_trip_overrides=_CREDENTIALS,
@@ -132,7 +132,7 @@ def pytest_swarmauri_component_specs():
         ComponentSpec(
             AmazonNovaEndpoints,
             {},
-            "ModelProvider",
+            "ProviderEndpoint",
             None,
             ProviderEndpointBase,
             method_specs=(

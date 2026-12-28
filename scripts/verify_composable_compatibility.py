@@ -70,19 +70,29 @@ def main():
             path / "tests",
             cwd=output,
         )
-        if member.startswith("workflow_"):
-            command = "swarmauri-" + member.replace("_", "-")
-            if sys.platform == "win32":
-                command += ".exe"
-            result = subprocess.check_output([str(binaries / command)], text=True)
-            result = json.loads(result)
-            assert result["execution"]["status"] == "completed"
-            if member == "workflow_delegatedresearch":
-                assert [entry["remaining_depth"] for entry in result["trace"]] == [
-                    2,
-                    1,
-                    0,
-                ]
+    for demo in ("document_assistant", "delegated_research"):
+        project = root / "pkgs" / "90-demos" / f"swarmauri_demo_{demo}"
+        command = "demo-" + demo.replace("_", "-")
+        result = json.loads(
+            subprocess.check_output(
+                [
+                    "uv",
+                    "run",
+                    "--directory",
+                    project,
+                    "--locked",
+                    "--no-editable",
+                    "--python",
+                    sys.executable,
+                    command,
+                ],
+                env={**os.environ, "UV_PROJECT_ENVIRONMENT": str(output / command)},
+                text=True,
+            )
+        )
+        assert result["execution"]["status"] == "completed"
+        if demo == "delegated_research":
+            assert [entry["remaining_depth"] for entry in result["trace"]] == [2, 1, 0]
 
 
 if __name__ == "__main__":
