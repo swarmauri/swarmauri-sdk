@@ -66,10 +66,3 @@ class NormalizedDescriptor(TypedDict, total=False):
     params: Mapping[str, Any]
     constraints: Mapping[str, Any]
     policy: Mapping[str, Any]
-
-
-class LintIssue(TypedDict, total=False):
-    level: Literal["error", "warn", "info"]
-    code: str
-    message: str
-    context: Mapping[str, Any]

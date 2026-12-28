@@ -1,17 +1,26 @@
 """Keep protocol clients borrowed and release only contexts created here."""
 
 from swarmauri_base.ComponentBase import ComponentBase
-from typing import Any
-from pydantic import PrivateAttr
-from swarmauri_core.browsers import IBrowserContext
+from typing import Any, Literal
+from abc import abstractmethod
+from pydantic import Field, PrivateAttr
+from .BrowserContextBase import BrowserContextBase
 from .BrowserBase import BrowserBase
 
 
-class BrowserContextBase(IBrowserContext):
+@ComponentBase.register_model()
+class SessionBrowserContextBase(BrowserContextBase):
+    type: Literal["SessionBrowserContextBase"] = "SessionBrowserContextBase"
+    client: Any = Field(exclude=True, repr=False)
+    identifier: Any = Field(exclude=True, repr=False)
+    closed: bool = Field(default=False, exclude=True)
+
     def __init__(self, client, identifier):
-        self.client = client
-        self.identifier = identifier
-        self.closed = False
+        super().__init__(client=client, identifier=identifier)
+
+    @abstractmethod
+    async def _release(self) -> None:
+        """Release this context while preserving the borrowed client."""
 
     async def close(self):
         if not self.closed:
@@ -27,6 +36,10 @@ class SessionBrowserBase(BrowserBase):
     def __init__(self, *, client, **data):
         super().__init__(**data)
         self._client = client
+
+    @abstractmethod
+    async def _create(self, **options) -> BrowserContextBase:
+        """Create a provider context for this session."""
 
     async def new_context(self, **options):
         context = await self._create(**options)

@@ -1,14 +1,20 @@
-from typing import Literal
+from swarmauri_base.browsers import BrowserContextBase
+from pydantic import Field
+from typing import Literal, Any
 from swarmauri_base.browsers import BrowserBase
 from swarmauri_base.browsers.BrowserPageBase import BrowserPageBase
 from swarmauri_base.browsers.SessionBrowserBase import (
-    BrowserContextBase,
+    SessionBrowserContextBase,
     SessionBrowserBase,
 )
 from swarmauri_base.ComponentBase import ComponentBase
 
 
-class Page(BrowserPageBase):
+@ComponentBase.register_type(BrowserPageBase, "WebDriverBiDiPage")
+class WebDriverBiDiPage(BrowserPageBase):
+    type: Literal["WebDriverBiDiPage"] = "WebDriverBiDiPage"
+    client: Any = Field(exclude=True, repr=False)
+    context: Any = Field(exclude=True, repr=False)
     actions = frozenset(
         {
             "navigate",
@@ -22,8 +28,7 @@ class Page(BrowserPageBase):
     )
 
     def __init__(self, client, context):
-        self.client = client
-        self.context = context
+        super().__init__(client=client, context=context)
 
     async def navigate(self, url):
         await self.client.send(
@@ -87,13 +92,16 @@ class Page(BrowserPageBase):
             raise RuntimeError("Click failed")
 
 
-class Context(BrowserContextBase):
+@ComponentBase.register_type(BrowserContextBase, "WebDriverBiDiContext")
+class WebDriverBiDiContext(SessionBrowserContextBase):
+    type: Literal["WebDriverBiDiContext"] = "WebDriverBiDiContext"
+
     async def new_page(self):
         result = await self.client.send(
             "browsingContext.create",
             {"type": "tab", "userContext": self.identifier},
         )
-        return Page(self.client, result["context"])
+        return WebDriverBiDiPage(self.client, result["context"])
 
     async def _release(self):
         await self.client.send(
@@ -107,4 +115,9 @@ class WebDriverBiDiBrowser(SessionBrowserBase):
 
     async def _create(self, **options):
         result = await self._client.send("browser.createUserContext", options)
-        return Context(self._client, result["userContext"])
+        return WebDriverBiDiContext(self._client, result["userContext"])
+
+
+# Keep existing provider-local imports while using unique registry tags.
+Page = WebDriverBiDiPage
+Context = WebDriverBiDiContext

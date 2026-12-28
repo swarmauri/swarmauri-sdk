@@ -125,6 +125,8 @@ class ResourceTypes(Enum):
     DATA_CONNECTOR = "DataConnector"
     CLIENT = "Client"
     BROWSER = "Browser"
+    BROWSER_PAGE = "BrowserPage"
+    BROWSER_CONTEXT = "BrowserContext"
     TRANSPORT = "Transport"
     PUBLISHER = "Publisher"
     FACTORY = "Factory"

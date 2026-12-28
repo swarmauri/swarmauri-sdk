@@ -1,14 +1,20 @@
-from typing import Literal
+from swarmauri_base.browsers import BrowserContextBase
+from pydantic import Field
+from typing import Literal, Any
 from swarmauri_base.browsers import BrowserBase
 from swarmauri_base.browsers.BrowserPageBase import BrowserPageBase
 from swarmauri_base.browsers.SessionBrowserBase import (
-    BrowserContextBase,
+    SessionBrowserContextBase,
     SessionBrowserBase,
 )
 from swarmauri_base.ComponentBase import ComponentBase
 
 
-class Page(BrowserPageBase):
+@ComponentBase.register_type(BrowserPageBase, "CDPPage")
+class CDPPage(BrowserPageBase):
+    type: Literal["CDPPage"] = "CDPPage"
+    client: Any = Field(exclude=True, repr=False)
+    session: Any = Field(exclude=True, repr=False)
     actions = frozenset(
         {
             "navigate",
@@ -23,8 +29,7 @@ class Page(BrowserPageBase):
     )
 
     def __init__(self, client, session):
-        self.client = client
-        self.session = session
+        super().__init__(client=client, session=session)
 
     async def send(self, method, **params):
         return await self.client.send(method, params, session_id=self.session)
@@ -80,7 +85,10 @@ class Page(BrowserPageBase):
         )
 
 
-class Context(BrowserContextBase):
+@ComponentBase.register_type(BrowserContextBase, "CDPContext")
+class CDPContext(SessionBrowserContextBase):
+    type: Literal["CDPContext"] = "CDPContext"
+
     async def new_page(self):
         target = await self.client.send(
             "Target.createTarget",
@@ -89,7 +97,7 @@ class Context(BrowserContextBase):
         session = await self.client.send(
             "Target.attachToTarget", {**target, "flatten": True}
         )
-        return Page(self.client, session["sessionId"])
+        return CDPPage(self.client, session["sessionId"])
 
     async def _release(self):
         await self.client.send(
@@ -106,4 +114,9 @@ class CDPBrowser(SessionBrowserBase):
         result = await self._client.send(
             "Target.createBrowserContext", options
         )
-        return Context(self._client, result["browserContextId"])
+        return CDPContext(self._client, result["browserContextId"])
+
+
+# Keep existing provider-local imports while using unique registry tags.
+Page = CDPPage
+Context = CDPContext

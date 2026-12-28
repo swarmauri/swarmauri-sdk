@@ -79,3 +79,7 @@ Identity provider clients now import `RetryingAsyncClient` from `swarmauri_retry
 Use `swarmauri_logger_default.Logger`, `swarmauri_loggerhandler_stream.StreamLoggingHandler` and `swarmauri_loggerformatter_logger.LoggerFormatter` for concrete logging. Logger, handler and formatter bases remain abstract. Their shared ObserveBase avoids recursively constructing a logger in LoggerMixin. Explicitly import configured handlers and formatters before restoring serialized loggers.
 
 Skill tools now consume `swarmauri_core.skills.ISkillCatalog`. Applications can supply their own catalog or import `SkillCatalog` from `swarmauri_toolkit_skillset`. The toolkit owns the in-memory activation state and tool factories.
+
+Browser pages and contexts now inherit `BrowserPageBase` and `BrowserContextBase` from `swarmauri_base.browsers`. Session providers that pass a client and identifier to the context constructor use `SessionBrowserContextBase` from `swarmauri_base.browsers.SessionBrowserBase`. Create live handles through the provider. Serialized component metadata cannot reconnect a session.
+
+The unused `cipher_suites.types.LintIssue` declaration is retired. The public cipher suite lint contract still returns a sequence of strings.

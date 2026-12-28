@@ -47,7 +47,6 @@ Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/cipher_suites/types.py,Key
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/cipher_suites/types.py,OpSupports,
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/cipher_suites/types.py,Features,
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/cipher_suites/types.py,NormalizedDescriptor,
-Hold,pkgs/10-interfaces/swarmauri_core/swarmauri_core/cipher_suites/types.py,LintIssue,
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/clients/IClient.py,IClient,supports
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/conversations/ICompactingConversation.py,ICompactingConversation,"compaction_trigger_tokens, plan_compaction, preview_compaction, apply_compaction"
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/conversations/IConversation.py,IConversation,"history, add_message, add_messages, get_last, clear_history"
@@ -213,7 +212,7 @@ Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/billing/SubscriptionsMixin.py,S
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/billing/WebhooksMixin.py,WebhooksMixin,parse_event
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/browsers/BrowserBase.py,BrowserBase,"open, __aenter__, __aexit__"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/browsers/BrowserPageBase.py,BrowserPageBase,perform
-Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/browsers/SessionBrowserBase.py,BrowserContextBase,"__init__, close"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/browsers/SessionBrowserBase.py,SessionBrowserContextBase,"__init__, close"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/browsers/SessionBrowserBase.py,SessionBrowserBase,"__init__, new_context, close"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/certs/CertServiceBase.py,CertServiceBase,"supports, create_csr, create_self_signed, sign_cert, verify_cert, parse_cert"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/certs/CertificateEnrollmentBase.py,CertificateEnrollmentBase,"supports, submit_csr, get_order, retrieve_certificate, renew_certificate, revoke_certificate"
