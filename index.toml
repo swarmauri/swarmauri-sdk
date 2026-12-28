@@ -48,6 +48,11 @@ description = "aggregate user-facing facade packages"
 path = "pkgs/80-facades"
 
 [[layers]]
+id = "90-demos"
+description = "Runnable examples that compose SDK packages, plugins and facades"
+path = "pkgs/90-demos"
+
+[[layers]]
 id = "95-tests"
 description = "development-only test tooling and reusable pytest plugins"
 path = "pkgs/95-tests"
@@ -11271,3 +11276,16 @@ family = "inference"
 role = "atomic-concrete"
 maturity = "standard"
 workspace = true
+
+[[packages]]
+id = "swarmauri-demo-delegated-https-agents"
+path = "pkgs/90-demos/swarmauri_demo_delegated_https_agents"
+layer = "90-demos"
+order_reason = "standalone demo composed from lower SDK layers"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "delegation"
+role = "demo"
+maturity = "demo"
+workspace = false

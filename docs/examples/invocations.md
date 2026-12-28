@@ -43,10 +43,10 @@ For a delegated call, supply a configured DefaultInvoker with DelegatedAuthority
 
 ## Delegated HTTPS agents
 
-[Open the standalone project](delegated-https-agents/README.md) or [read the implementation](delegated-https-agents/src/swarmauri_delegated_https_agents_demo/demo.py). From the checkout root, supply a local GGUF and a TLS-enabled llama.cpp binary.
+[Open the standalone project](../../pkgs/90-demos/swarmauri_demo_delegated_https_agents/README.md) or [read the implementation](../../pkgs/90-demos/swarmauri_demo_delegated_https_agents/src/swarmauri_delegated_https_agents_demo/demo.py). From the checkout root, supply a local GGUF and a TLS-enabled llama.cpp binary.
 
 ```powershell
-cd docs/examples/delegated-https-agents
+cd pkgs/90-demos/swarmauri_demo_delegated_https_agents
 $env:QWEN_GGUF = 'D:\Models\Qwen3-1.7B-Q8_0.gguf'
 $env:LLAMA_SERVER = 'D:\llama\llama-server.exe'
 uv run --python 3.12 --locked --no-editable delegated-https-agents

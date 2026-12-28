@@ -195,7 +195,7 @@ This package declares no command-line, GUI, or plugin entry points in its manife
 
 ### Injected Dependencies
 
-The transport runs Uvicorn with a caller-supplied SSL context. Set client certificate verification on that context to authenticate peers. The application receives the connection’s TLS metadata from the ASGI scope. See the [delegation example](../../../docs/examples/delegated-https-agents/README.md).
+The transport runs Uvicorn with a caller-supplied SSL context. Set client certificate verification on that context to authenticate peers. The application receives the connection’s TLS metadata from the ASGI scope. See the [delegation example](../../../pkgs/90-demos/swarmauri_demo_delegated_https_agents/README.md).
 
 ### Protocol Consumers
 

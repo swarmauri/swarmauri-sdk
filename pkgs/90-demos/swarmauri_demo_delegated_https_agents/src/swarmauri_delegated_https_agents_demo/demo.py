@@ -21,7 +21,9 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from swarmauri_toolllm_default.ToolLLM import ToolLLM
 from swarmauri_inference_chatcompletions import ChatCompletionsClient
 from swarmauri_llm_llamacpp import LlamaCppInferenceServer, LlamaCppModel
-from swarmauri_schemaconverter_chatcompletions import ChatCompletionsSchemaConverter
+from swarmauri_schemaconverter_chatcompletions import (
+    ChatCompletionsSchemaConverter,
+)
 from swarmauri_certs_x509 import X509CertService
 from swarmauri_core.crypto.types import ExportPolicy, KeyType, KeyUse
 from swarmauri_core.crypto.types import KeyRef
@@ -58,7 +60,9 @@ from swarmauri_transport_httpx.HttpxClient import HttpxClient
 MODEL = os.environ.get("QWEN_GGUF", "Qwen3-1.7B-Q8_0.gguf")
 SERVER = os.environ.get("LLAMA_SERVER", "llama-server")
 HOST = "127.0.0.1"
-BOTH = tuple(Permission("documents:read", r, "acme") for r in ("doc:123", "doc:456"))
+BOTH = tuple(
+    Permission("documents:read", r, "acme") for r in ("doc:123", "doc:456")
+)
 EDGES = {
     k: EdgeAuthorizationBinding(k, a, b, "read", BOTH)
     for k, a, b in [
@@ -95,7 +99,8 @@ async def identities(folder):
             tags={},
         )
         bounds = dict(
-            not_before=int(time.time()) - 120, not_after=int(time.time()) + 1800
+            not_before=int(time.time()) - 120,
+            not_after=int(time.time()) + 1800,
         )
         if ca:
             csr = await service.create_csr(
@@ -112,7 +117,9 @@ async def identities(folder):
                 ca_cert=ca[1],
                 extensions={
                     "basic_constraints": {"ca": False},
-                    "extended_key_usage": {"oids": ["clientAuth", "serverAuth"]},
+                    "extended_key_usage": {
+                        "oids": ["clientAuth", "serverAuth"]
+                    },
                 },
                 **bounds,
             )
@@ -124,7 +131,9 @@ async def identities(folder):
                 **bounds,
             )
         crt = x509.load_pem_x509_certificate(cert)
-        (folder / (role + ".crt")).write_bytes(crt.public_bytes(ser.Encoding.PEM))
+        (folder / (role + ".crt")).write_bytes(
+            crt.public_bytes(ser.Encoding.PEM)
+        )
         if ca:
             (folder / (role + ".key")).write_bytes(
                 key.private_bytes(
@@ -135,7 +144,11 @@ async def identities(folder):
                     else ser.NoEncryption(),
                 )
             )
-            print(role, "cert SHA256", crt.fingerprint(hashes.SHA256()).hex()[:16])
+            print(
+                role,
+                "cert SHA256",
+                crt.fingerprint(hashes.SHA256()).hex()[:16],
+            )
         return ref, cert
 
     ca = await issue("demo-ca")
@@ -144,7 +157,9 @@ async def identities(folder):
 
 
 def tls(folder, role, server=False):
-    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER if server else ssl.PROTOCOL_TLS_CLIENT)
+    ctx = ssl.SSLContext(
+        ssl.PROTOCOL_TLS_SERVER if server else ssl.PROTOCOL_TLS_CLIENT
+    )
     ctx.minimum_version = ssl.TLSVersion.TLSv1_2
     ctx.load_verify_locations(str(folder / "demo-ca.crt"))
     ctx.verify_mode = ssl.CERT_REQUIRED
@@ -167,7 +182,10 @@ def client(folder, role, target, url, record=None):
             verify=tls(folder, role),
             trust_env=False,
             timeout=100,
-            event_hooks={"request": [identify], "response": [record] if record else []},
+            event_hooks={
+                "request": [identify],
+                "response": [record] if record else [],
+            },
         ),
     )
 
@@ -180,7 +198,10 @@ async def serve(folder, role, handler):
         names = dict(cert["subjectAltName"]) if cert else {}
         peer = names.get("DNS", "").removesuffix(".demo.test")
         try:
-            if peer not in ROLES or names.get("URI") != "spiffe://demo.test/" + peer:
+            if (
+                peer not in ROLES
+                or names.get("URI") != "spiffe://demo.test/" + peer
+            ):
                 raise PermissionError("Unknown certificate")
             if scope["method"] != "POST":
                 raise PermissionError("POST required")
@@ -195,7 +216,9 @@ async def serve(folder, role, handler):
                 if not event.get("more_body"):
                     break
             headers = {k.decode(): v.decode() for k, v in scope["headers"]}
-            status, result = await handler(peer, scope["path"], headers, bytes(body))
+            status, result = await handler(
+                peer, scope["path"], headers, bytes(body)
+            )
         except PermissionError as exc:
             status, result = 403, {"error": str(exc)}
         print(role, meta["version"], peer, scope["path"], status, flush=True)
@@ -280,7 +303,7 @@ async def worker(role, folder, stack):
             client(folder, role, edge.service, config["next"], capture)
         )
         registry = ServiceRegistry()
-        # ServiceBinding uses http for the HTTP transport. TLS is selected by the URL.
+        # The URL selects TLS for the HTTP transport.
         if not config["next"].startswith("https://"):
             raise ValueError("HTTPS required")
         registry.register_service(
@@ -333,15 +356,21 @@ async def worker(role, folder, stack):
                     tool_choice="required",
                     max_tokens=256,
                     system_prompt=(
-                        f"You are the {role}. The user supplies a document ID. "
+                        f"You are the {role}. The user supplies a "
+                        "document ID. "
                         "Call ReadDocument once with that exact ID. After the "
                         "call summarize the result in one sentence, starting "
-                        "with the product name. Preserve the quarter, direction "
+                        "with the product name. Preserve the "
+                        "quarter, direction "
                         "and exact percentage."
                     ),
                 ),
                 toolkit=Toolkit(
-                    tools={"ReadDocument": AuthorizedDocumentTool(callback=dispatch)}
+                    tools={
+                        "ReadDocument": AuthorizedDocumentTool(
+                            callback=dispatch
+                        )
+                    }
                 ),
             )
 
@@ -349,15 +378,21 @@ async def worker(role, folder, stack):
         actor = build(InvocationContext(role, task.task_id, config["root"]))
         answer = await actor.aexec("doc:123")
         print("Editor answer", answer)
-        assert all(s in answer.lower() for s in ("atlas", "12%", "q3", "increas"))
+        assert all(
+            s in answer.lower() for s in ("atlas", "12%", "q3", "increas")
+        )
         try:
-            await build(InvocationContext(role, task.task_id, None)).aexec("doc:123")
+            await build(InvocationContext(role, task.task_id, None)).aexec(
+                "doc:123"
+            )
         except PermissionError as exc:
             assert "task grant" in str(exc)
             print("No grant denied:", exc)
         else:
             raise AssertionError("Missing grant accepted")
-        async with client(folder, role, "documents", config["documents"]) as wrong:
+        async with client(
+            folder, role, "documents", config["documents"]
+        ) as wrong:
             r = await wrong.arequest(
                 "POST",
                 "/invocations",
@@ -367,7 +402,10 @@ async def worker(role, folder, stack):
                     "Authorization": sent[0].headers["authorization"],
                 },
             )
-            assert r.status_code == 403 and r.json()["error"] == "Wrong mTLS caller"
+            assert (
+                r.status_code == 403
+                and r.json()["error"] == "Wrong mTLS caller"
+            )
             print("Editor certificate on reviewer-only route: 403")
         return
 
@@ -379,7 +417,8 @@ async def worker(role, folder, stack):
             resource = req.permission.resource
             reads.append(resource)
             return (
-                folder / {"doc:123": "brief.txt", "doc:456": "private.txt"}[resource]
+                folder
+                / {"doc:123": "brief.txt", "doc:456": "private.txt"}[resource]
             ).read_text()
         agent = build(ctx)
         actors.append(agent)
@@ -393,7 +432,9 @@ async def worker(role, folder, stack):
         edges={incoming.edge_id: incoming},
         tokens=checks,
         issuer=config["issuer"],
-        tasks=SimpleNamespace(load=lambda key: task if key == task.task_id else None),
+        tasks=SimpleNamespace(
+            load=lambda key: task if key == task.task_id else None
+        ),
         policy=ExplicitPermissionPolicy(),
         checkpoints=SqliteRunStore(path=folder / (role + ".db")),
         handler=handle,
@@ -467,7 +508,8 @@ async def supervisor(folder, stack):
     keys = {r: secrets.token_hex(32) for r in ("editor", "reviewer")}
     (folder / "model.keys").write_text("\n".join(keys.values()) + "\n")
     (folder / "brief.txt").write_text(
-        "Product name: Atlas. Q3 revenue increased by 12% compared to the previous quarter.\nSource: demo data."
+        "Product name: Atlas. Q3 revenue increased by 12% "
+        "compared to the previous quarter.\nSource: demo data."
     )
     (folder / "private.txt").write_text("Internal draft.")
     tokens, kid, issuer = await demo_tokens()
@@ -518,7 +560,9 @@ async def supervisor(folder, stack):
             )
         return status, data
 
-    broker = await stack.enter_async_context(serve(folder, "broker", authority))
+    broker = await stack.enter_async_context(
+        serve(folder, "broker", authority)
+    )
     model = await stack.enter_async_context(inference(folder))
     (folder / "model.keys").unlink()
     (folder / "model.key").unlink()
@@ -599,7 +643,10 @@ async def supervisor(folder, stack):
         try:
             await anon.arequest("POST", "/invocations", json={})
         except HttpRequestError as exc:
-            print("No client certificate: TLS connection rejected", type(exc).__name__)
+            print(
+                "No client certificate: TLS connection rejected",
+                type(exc).__name__,
+            )
         else:
             raise AssertionError("mTLS missing")
     await start("reviewer", next=docs)
@@ -616,7 +663,8 @@ async def supervisor(folder, stack):
         await command(role, "stop")
         await finish(role)
     print(
-        "PASS: independent workload certificates, process separation, scope, ancestry and revocation"
+        "PASS: independent workload certificates, process "
+        "separation, scope, ancestry and revocation"
     )
 
 
@@ -633,7 +681,10 @@ async def main(worker_args):
 
 def cli():
     parser = argparse.ArgumentParser(
-        description="Run the delegated HTTPS demo. Set QWEN_GGUF to a local model and LLAMA_SERVER to the TLS-enabled llama-server binary."
+        description=(
+            "Run the delegated HTTPS demo. Set QWEN_GGUF to a local model "
+            "and LLAMA_SERVER to the TLS-enabled llama-server binary."
+        ),
     )
     parser.add_argument("--worker", nargs=2, help=argparse.SUPPRESS)
     args = parser.parse_args()

@@ -6,21 +6,21 @@
 <p align="center">Run two tool agents and a document service with attenuating delegation over mutual TLS.</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri-demo-delegated-https-agents/"><img alt="pypi: swarmauri-demo-delegated-https-agents unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=swarmauri-demo-delegated-https-agents%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/docs/examples/delegated-https-agents/pyproject.toml"><img alt="Source version: 0.1.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/docs/examples/delegated-https-agents/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/docs/examples/delegated-https-agents/pyproject.toml"><img alt="Layer: workspace" src="https://img.shields.io/static/v1?label=Layer&amp;message=workspace&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/docs/examples/delegated-https-agents/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/docs/examples/delegated-https-agents/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/docs/examples/delegated-https-agents/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/90-demos/swarmauri_demo_delegated_https_agents/pyproject.toml"><img alt="Source version: 0.1.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/90-demos/swarmauri_demo_delegated_https_agents/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/90-demos/swarmauri_demo_delegated_https_agents/pyproject.toml"><img alt="Layer: demos" src="https://img.shields.io/static/v1?label=Layer&amp;message=demos&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/90-demos/swarmauri_demo_delegated_https_agents/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/90-demos/swarmauri_demo_delegated_https_agents/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/90-demos/swarmauri_demo_delegated_https_agents/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=292421&amp;color=994525"></a>
 </p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri-demo-delegated-https-agents/"><img alt="pypi downloads: swarmauri-demo-delegated-https-agents: unpublished" src="https://img.shields.io/static/v1?label=pypi%20downloads&amp;message=swarmauri-demo-delegated-https-agents%3A%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/docs/examples/delegated-https-agents/README.md"><img alt="README hits: swarmauri-demo-delegated-https-agents" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/docs/examples/delegated-https-agents/README.md.svg?label=README%20hits&amp;labelColor=292421&amp;color=08704E"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/90-demos/swarmauri_demo_delegated_https_agents/README.md"><img alt="README hits: swarmauri-demo-delegated-https-agents" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/pkgs/90-demos/swarmauri_demo_delegated_https_agents/README.md.svg?label=README%20hits&amp;labelColor=292421&amp;color=08704E"></a>
 </p>
 <p align="center">
 <a href="https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"><img alt="README standards: CI gate" src="https://img.shields.io/static/v1?label=README%20standards&amp;message=CI%20gate&amp;labelColor=292421&amp;color=67437E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/docs/examples/delegated-https-agents/tests/unit/test_readme_sources.py"><img alt="Tests: example source" src="https://img.shields.io/static/v1?label=Tests&amp;message=example%20source&amp;labelColor=292421&amp;color=67437E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/docs/examples/delegated-https-agents/README.md#certification-status"><img alt="Certification: not certified" src="https://img.shields.io/static/v1?label=Certification&amp;message=not%20certified&amp;labelColor=292421&amp;color=805500"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/90-demos/swarmauri_demo_delegated_https_agents/tests/unit/test_readme_sources.py"><img alt="Tests: example source" src="https://img.shields.io/static/v1?label=Tests&amp;message=example%20source&amp;labelColor=292421&amp;color=67437E"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/90-demos/swarmauri_demo_delegated_https_agents/README.md#certification-status"><img alt="Certification: not certified" src="https://img.shields.io/static/v1?label=Certification&amp;message=not%20certified&amp;labelColor=292421&amp;color=805500"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLICY.md"><img alt="Governance: repository policy" src="https://img.shields.io/static/v1?label=Governance&amp;message=repository%20policy&amp;labelColor=292421&amp;color=67437E"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"><img alt="Evidence: source and CI" src="https://img.shields.io/static/v1?label=Evidence&amp;message=source%20and%20CI&amp;labelColor=292421&amp;color=67437E"></a>
 </p>
@@ -36,7 +36,7 @@
 Two local ToolAgents request one document through a chain of grants. Run this project from the SDK checkout with PowerShell and uv. Replace both paths with existing files.
 
 ```powershell
-cd docs/examples/delegated-https-agents
+cd pkgs/90-demos/swarmauri_demo_delegated_https_agents
 $env:QWEN_GGUF = 'D:\Models\Qwen3-1.7B-Q8_0.gguf'
 $env:LLAMA_SERVER = 'D:\llama\llama-server.exe'
 uv run --python 3.12 --locked --no-editable delegated-https-agents
@@ -117,7 +117,7 @@ Inspect the editor's starting scope without loading a model.
 #### Example
 
 <!-- readme-standards:begin example.quick-start -->
-Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/docs/examples/delegated-https-agents/docs/readme/quick_start.py).
+Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/90-demos/swarmauri_demo_delegated_https_agents/docs/readme/quick_start.py).
 
 ```python
 from swarmauri_delegated_https_agents_demo.demo import BOTH
@@ -139,7 +139,7 @@ The snippet prints both document targets. The live command ends in PASS after ex
 Inspect the two permitted edge names before running the model.
 
 <!-- readme-standards:begin example.usage -->
-Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/docs/examples/delegated-https-agents/docs/readme/usage.py).
+Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/90-demos/swarmauri_demo_delegated_https_agents/docs/readme/usage.py).
 
 ```python
 from swarmauri_delegated_https_agents_demo.demo import EDGES
@@ -248,7 +248,7 @@ When is the model started? The supervisor starts it once per run and shares it b
 
 ### More Documentation
 
-See the [invocation guide](../invocations.md#delegated-https-agents).
+See the [invocation guide](../../../docs/examples/invocations.md#delegated-https-agents).
 
 ### Related Packages
 
@@ -299,11 +299,11 @@ This project replaces the single-file delegated HTTPS example.
 ### License
 
 <!-- readme-standards:begin license -->
-Licensed under `Apache-2.0`. See [LICENSE](https://github.com/swarmauri/swarmauri-sdk/blob/master/docs/examples/delegated-https-agents/LICENSE).
+Licensed under `Apache-2.0`. See [LICENSE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/90-demos/swarmauri_demo_delegated_https_agents/LICENSE).
 <!-- readme-standards:end license -->
 
 ### Notices
 
 <!-- readme-standards:begin notices -->
-See [NOTICE](https://github.com/swarmauri/swarmauri-sdk/blob/master/docs/examples/delegated-https-agents/NOTICE) for attribution.
+See [NOTICE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/90-demos/swarmauri_demo_delegated_https_agents/NOTICE) for attribution.
 <!-- readme-standards:end notices -->

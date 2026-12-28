@@ -11,7 +11,13 @@ import pytest
 )
 def test_installed_module(tmp_path, args, code, message):
     result = subprocess.run(
-        [sys.executable, "-I", "-m", "swarmauri_delegated_https_agents_demo", *args],
+        [
+            sys.executable,
+            "-I",
+            "-m",
+            "swarmauri_delegated_https_agents_demo",
+            *args,
+        ],
         env={**os.environ, "QWEN_GGUF": str(tmp_path / "missing.gguf")},
         cwd=tmp_path,
         capture_output=True,

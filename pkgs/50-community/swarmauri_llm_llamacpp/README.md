@@ -221,7 +221,7 @@ The inspected `swarmauri_llm_llamacpp` source does not establish a package-wide 
 
 ### Public API and Import Surfaces
 
-Import `LlamaCppInferenceServer` and `LlamaCppModel` from `swarmauri_llm_llamacpp`. See the [HTTPS demo](../../../docs/examples/delegated-https-agents/README.md) for verified TLS, model lifecycle and tool calls.
+Import `LlamaCppInferenceServer` and `LlamaCppModel` from `swarmauri_llm_llamacpp`. See the [HTTPS demo](../../../pkgs/90-demos/swarmauri_demo_delegated_https_agents/README.md) for verified TLS, model lifecycle and tool calls.
 
 ### Entry Points
 

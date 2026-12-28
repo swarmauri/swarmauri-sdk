@@ -42,24 +42,24 @@ license-files = ["LICENSE", "NOTICE"]
 delegated-https-agents = "swarmauri_delegated_https_agents_demo.demo:cli"
 
 [tool.uv.sources]
-swarmauri_agent_tool = { path = "../../../pkgs/40-standards/swarmauri_agent_tool", editable = true }
-swarmauri_authoritystrategy_broker = { path = "../../../pkgs/40-standards/swarmauri_authoritystrategy_broker", editable = true }
-swarmauri_certs_x509 = { path = "../../../pkgs/40-standards/swarmauri_certs_x509", editable = true }
-swarmauri_core = { path = "../../../pkgs/10-interfaces/swarmauri_core", editable = true }
-swarmauri_inference_chatcompletions = { path = "../../../pkgs/40-standards/swarmauri_inference_chatcompletions", editable = true }
-swarmauri_invocationendpoint_default = { path = "../../../pkgs/40-standards/swarmauri_invocationendpoint_default", editable = true }
-swarmauri_invoker_default = { path = "../../../pkgs/40-standards/swarmauri_invoker_default", editable = true }
-swarmauri_invoker_delegated = { path = "../../../pkgs/40-standards/swarmauri_invoker_delegated", editable = true }
-swarmauri_llm_llamacpp = { path = "../../../pkgs/50-community/swarmauri_llm_llamacpp", editable = true }
-swarmauri_permission_explicit = { path = "../../../pkgs/40-standards/swarmauri_permission_explicit", editable = true }
-swarmauri_runstore_sqlite = { path = "../../../pkgs/40-standards/swarmauri_runstore_sqlite", editable = true }
-swarmauri_schemaconverter_chatcompletions = { path = "../../../pkgs/40-standards/swarmauri_schemaconverter_chatcompletions", editable = true }
-swarmauri_serviceregistry_default = { path = "../../../pkgs/40-standards/swarmauri_serviceregistry_default", editable = true }
-swarmauri_standard = { path = "../../../pkgs/30-standard-kernel/swarmauri_standard", editable = true }
-swarmauri_toolllm_default = { path = "../../../pkgs/40-standards/swarmauri_toolllm_default", editable = true }
-swarmauri_transport_asgi = { path = "../../../pkgs/40-standards/swarmauri_transport_asgi", editable = true }
-swarmauri_transport_httpx = { path = "../../../pkgs/40-standards/swarmauri_transport_httpx", editable = true }
-swarmauri_workflow_documentassistant = { path = "../../../pkgs/40-standards/swarmauri_workflow_documentassistant", editable = true }
+swarmauri_agent_tool = { path = "../../40-standards/swarmauri_agent_tool", editable = true }
+swarmauri_authoritystrategy_broker = { path = "../../40-standards/swarmauri_authoritystrategy_broker", editable = true }
+swarmauri_certs_x509 = { path = "../../40-standards/swarmauri_certs_x509", editable = true }
+swarmauri_core = { path = "../../10-interfaces/swarmauri_core", editable = true }
+swarmauri_inference_chatcompletions = { path = "../../40-standards/swarmauri_inference_chatcompletions", editable = true }
+swarmauri_invocationendpoint_default = { path = "../../40-standards/swarmauri_invocationendpoint_default", editable = true }
+swarmauri_invoker_default = { path = "../../40-standards/swarmauri_invoker_default", editable = true }
+swarmauri_invoker_delegated = { path = "../../40-standards/swarmauri_invoker_delegated", editable = true }
+swarmauri_llm_llamacpp = { path = "../../50-community/swarmauri_llm_llamacpp", editable = true }
+swarmauri_permission_explicit = { path = "../../40-standards/swarmauri_permission_explicit", editable = true }
+swarmauri_runstore_sqlite = { path = "../../40-standards/swarmauri_runstore_sqlite", editable = true }
+swarmauri_schemaconverter_chatcompletions = { path = "../../40-standards/swarmauri_schemaconverter_chatcompletions", editable = true }
+swarmauri_serviceregistry_default = { path = "../../40-standards/swarmauri_serviceregistry_default", editable = true }
+swarmauri_standard = { path = "../../30-standard-kernel/swarmauri_standard", editable = true }
+swarmauri_toolllm_default = { path = "../../40-standards/swarmauri_toolllm_default", editable = true }
+swarmauri_transport_asgi = { path = "../../40-standards/swarmauri_transport_asgi", editable = true }
+swarmauri_transport_httpx = { path = "../../40-standards/swarmauri_transport_httpx", editable = true }
+swarmauri_workflow_documentassistant = { path = "../../40-standards/swarmauri_workflow_documentassistant", editable = true }
 
 [build-system]
 requires = ["hatchling"]
@@ -78,8 +78,8 @@ brand = "swarmauri"
 brand_catalog = "../../../tools/readme/brands.toml"
 repository = "https://github.com/swarmauri/swarmauri-sdk"
 ref = "master"
-package_path = "docs/examples/delegated-https-agents"
-layer = "workspace"
+package_path = "pkgs/90-demos/swarmauri_demo_delegated_https_agents"
+layer = "demos"
 lifecycle = "active"
 license_file = "LICENSE"
 notice_file = "NOTICE"
@@ -106,11 +106,11 @@ url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-stand
 
 [tool.readme_standards.statuses.tests]
 label = "example source"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/docs/examples/delegated-https-agents/tests/unit/test_readme_sources.py"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/90-demos/swarmauri_demo_delegated_https_agents/tests/unit/test_readme_sources.py"
 
 [tool.readme_standards.statuses.certification]
 label = "not certified"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/docs/examples/delegated-https-agents/README.md#certification-status"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/90-demos/swarmauri_demo_delegated_https_agents/README.md#certification-status"
 
 [tool.readme_standards.statuses.governance]
 label = "repository policy"
