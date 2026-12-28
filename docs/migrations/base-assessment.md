@@ -27,7 +27,7 @@ The CSV is the review baseline. The table below maps the 14 changed declarations
 | DistanceCompatibility | DistanceCompatibilityMixin adapts scalar distance implementations and keeps provider batch overrides. The former name aliases it. |
 | PairwiseOperations | Canberra and Jaccard use MetricBase directly. The alias retains a distinct legacy mixin because aliasing its parent would invalidate the method resolution order of existing providers inheriting both it and MetricBase. |
 | SyncLiveSessionBase | Registered ILiveSession component. Session properties delegate to one live session. Loop, iterator and transport remain private. A metadata dump cannot reopen a session. |
-| ObserveBase | Registered ComponentBase descendant. LoggerMixin resolves the current logger union on input. Observers skip default injection and preserve historical payload fields. |
+| ObserveBase | Independent registry root alongside ComponentBase. Both share _ComponentMetadata. Observers inherit neither ComponentBase nor LoggerMixin and preserve historical payload fields. |
 | LoggerBase | ILogger and ObserveBase. Only the logger implementation compiles the runtime logger. |
 | HandlerBase | IHandler and ObserveBase. Existing handler registrations and nested formatter selection remain active. |
 | FormatterBase | IFormatter and ObserveBase. Existing formatter registrations retain their wire identity. |

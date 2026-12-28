@@ -4,16 +4,14 @@ from typing import Literal, Any
 
 from pydantic import Field
 
-from swarmauri_base.ComponentBase import ComponentBase
+from swarmauri_base.DynamicBase import DynamicBase
+from swarmauri_base._component_metadata import _ComponentMetadata
 
 
-@ComponentBase.register_model()
-class ObserveBase(ComponentBase):
-    """Retain the historical observer payload and suppress default logging."""
+@DynamicBase.register_model()
+class ObserveBase(_ComponentMetadata):
+    """Share identity and codecs without inheriting logger injection."""
 
     type: Literal["ObserveBase"] = "ObserveBase"
     resource: str = Field(default="Observe", exclude=True)
     logger: Any = Field(default=None, exclude=True, repr=False)
-
-    def model_post_init(self, context: Any) -> None:
-        """Observer implementations manage their own runtime handles."""
