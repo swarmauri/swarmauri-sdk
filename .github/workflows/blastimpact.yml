@@ -39,7 +39,7 @@ jobs:
           fi
 
       # Use only trusted base scripts. The PR revision is input to Git plumbing.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         if: steps.access.outputs.ready == 'true'
         with:
           ref: ${{ github.event.pull_request.base.sha }}
@@ -57,12 +57,12 @@ jobs:
             echo 'BlastImpact skipped. The base revision has no advisory wrapper.' >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         if: steps.wrapper.outputs.ready == 'true'
         with:
           python-version: '3.12'
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         if: steps.wrapper.outputs.ready == 'true'
         with:
           repository: swarmauri/blastimpact
