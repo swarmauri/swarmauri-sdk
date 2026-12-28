@@ -1,10 +1,10 @@
 # Migrating guardrail policies
 
-Install `swarmauri_guardrailrecords_default` wherever code constructs a context or a result. Policies can accept any implementation of the corresponding `swarmauri_core.guardrails` contract. The old concrete core imports are removed.
+Install `swarmauri_standard` wherever code constructs a context or a result. Policies can accept any implementation of the corresponding `swarmauri_core.guardrails` contract. The old concrete core imports are removed.
 
 ```python
 from swarmauri_core.guardrails import IGuardrail, IGuardrailContext, IGuardrailResult
-from swarmauri_guardrailrecords_default import GuardrailResult, ToolGuardrailContext
+from swarmauri_standard.records.guardrails import GuardrailResult, ToolGuardrailContext
 
 
 class ReadOnly(IGuardrail):

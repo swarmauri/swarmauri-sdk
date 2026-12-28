@@ -229,19 +229,6 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
-id = "swarmauri-guardrailrecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_guardrailrecords_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "guardrailrecords"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
 id = "swarmauri-compactionplan-default"
 path = "pkgs/30-standard-kernel/swarmauri_compactionplan_default"
 ecosystem = "pypi"
@@ -398,19 +385,6 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
-id = "swarmauri-cryptorecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_cryptorecords_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "cryptorecords"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
 id = "swarmauri-keyspec-default"
 path = "pkgs/30-standard-kernel/swarmauri_keyspec_default"
 ecosystem = "pypi"
@@ -419,19 +393,6 @@ order = 0
 order_reason = "single-capability package by default"
 [packages.metadata.swarmauri]
 family = "keyspec"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-signingrecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_signingrecords_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "signingrecords"
 role = "atomic-concrete"
 maturity = "standard"
 workspace = true
@@ -562,19 +523,6 @@ order_reason = "single-capability package by default"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "modelrecords"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-provenancerecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_provenancerecords_default"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "provenancerecords"
 role = "atomic-concrete"
 maturity = "standard"
 workspace = true

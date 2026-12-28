@@ -100,7 +100,7 @@ poetry add /path/to/swarmauri_guardrail_schema
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_schema/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_standard.records.guardrails import GuardrailContext
 from swarmauri_guardrail_schema import SchemaGuardrail
 
 policy = SchemaGuardrail(json_schema={"type": "integer"})
@@ -125,7 +125,7 @@ Use a trusted self-contained schema. Reference resolution is limited to the docu
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_schema/docs/readme/usage.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_standard.records.guardrails import GuardrailContext
 from swarmauri_guardrail_schema import SchemaGuardrail
 
 policy = SchemaGuardrail(json_schema={"type": "integer"})

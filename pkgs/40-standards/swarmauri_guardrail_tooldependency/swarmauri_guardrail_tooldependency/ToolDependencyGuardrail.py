@@ -4,7 +4,7 @@ from pydantic import Field, StrictStr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails import GuardrailBase
 from swarmauri_core.guardrails import IGuardrailContext, IGuardrailResult
-from swarmauri_guardrailrecords_default import GuardrailResult
+from swarmauri_standard.records.guardrails import GuardrailResult
 
 
 @ComponentBase.register_type(GuardrailBase, "ToolDependencyGuardrail")

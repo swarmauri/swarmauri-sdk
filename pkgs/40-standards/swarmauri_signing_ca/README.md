@@ -136,7 +136,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ed25519
 
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_standard.records.crypto import CryptoKeyRef
 from swarmauri_signing_ca import CASigner
 
 
@@ -199,7 +199,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ed25519
 
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_standard.records.crypto import CryptoKeyRef
 from swarmauri_signing_ca import CASigner
 
 

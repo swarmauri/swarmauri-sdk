@@ -4,7 +4,7 @@ from cryptography.hazmat.primitives import serialization
 
 from swarmauri_certservice_ms_adcs import MsAdcsCertService, _AuthCfg
 from swarmauri_core.crypto import ICryptoKeyRef
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_standard.records.crypto import CryptoKeyRef
 from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 from swarmauri_core.certs.ICertService import SubjectSpec
 

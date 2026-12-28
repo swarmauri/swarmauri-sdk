@@ -3,7 +3,7 @@ from swarmauri_modelcapabilities_default import ModelCapabilities
 import pytest
 from swarmauri_base.guardrails import GuardrailDenied
 from swarmauri_core.guardrails import IGuardrail
-from swarmauri_guardrailrecords_default import (
+from swarmauri_standard.records.guardrails import (
     GuardrailContext,
     GuardrailResult,
 )

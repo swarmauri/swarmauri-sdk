@@ -111,7 +111,7 @@ from cryptography.hazmat.primitives.asymmetric import ec
 
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_core.crypto import ICryptoKeyRef
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_standard.records.crypto import CryptoKeyRef
 from swarmauri_crypto_ecdh_es_a128kw import ECDHESA128KWCrypto
 
 
@@ -174,7 +174,7 @@ from cryptography.hazmat.primitives.asymmetric import ec
 
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_core.crypto import ICryptoKeyRef
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_standard.records.crypto import CryptoKeyRef
 from swarmauri_crypto_ecdh_es_a128kw import ECDHESA128KWCrypto
 
 

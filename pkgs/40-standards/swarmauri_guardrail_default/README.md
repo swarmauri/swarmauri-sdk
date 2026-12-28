@@ -100,7 +100,7 @@ poetry add /path/to/swarmauri_guardrail_default
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_default/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_standard.records.guardrails import GuardrailContext
 from swarmauri_guardrail_default import Guardrail
 
 policy = Guardrail(allowed_operations=["read"])
@@ -124,7 +124,7 @@ Use exact, case-sensitive operation names. An empty allowlist denies all operati
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_default/docs/readme/usage.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_standard.records.guardrails import GuardrailContext
 from swarmauri_guardrail_default import Guardrail
 
 policy = Guardrail(allowed_operations=["read"])

@@ -6,7 +6,7 @@ import pytest
 from swarmauri_core.crypto.types import Alg
 from swarmauri_core.crypto import ICryptoKeyRef
 from swarmauri_core.signing import ISignature
-from swarmauri_signingrecords_default import Signature
+from swarmauri_standard.records.signing import Signature
 from swarmauri_signing_dsse import DSSESigner
 from swarmauri_signing_dsse.types import DSSEEnvelope
 from swarmauri_base.signing.SigningBase import SigningBase, _stream_to_bytes

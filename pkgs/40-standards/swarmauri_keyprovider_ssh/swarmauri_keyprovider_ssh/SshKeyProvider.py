@@ -28,7 +28,7 @@ from swarmauri_keyspec_default import KeySpec
 from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
 from swarmauri_base.crypto.enums import ExportPolicy
 from swarmauri_core.crypto import ICryptoKeyRef
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_standard.records.crypto import CryptoKeyRef
 
 
 def _b64u(b: bytes) -> str:

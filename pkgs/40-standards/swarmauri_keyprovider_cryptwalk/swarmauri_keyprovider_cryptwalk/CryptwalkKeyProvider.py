@@ -4,7 +4,7 @@ from pydantic import ConfigDict, PrivateAttr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.key_providers.KeyProviderBase import KeyProviderBase
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
-from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_standard.records.crypto import CryptoKeyRef as KeyRef
 
 
 @ComponentBase.register_model()

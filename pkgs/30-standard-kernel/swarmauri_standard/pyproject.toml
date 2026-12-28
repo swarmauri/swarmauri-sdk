@@ -45,8 +45,6 @@ classifiers = [
 requires-python = ">=3.11,<3.16"
 dependencies = [
     "swarmauri_modelcapabilities_default>=0.1.0,<0.2",
-    "swarmauri_guardrailrecords_default>=0.1.0,<0.2",
-    "swarmauri_cryptorecords_default>=0.1.0,<0.2",
     "swarmauri_toolstep_default>=0.1.0,<0.2",
     "swarmauri_document_default>=0.1.1,<0.2",
     "swarmauri_retry_http>=0.1.1,<0.2",
@@ -67,9 +65,79 @@ dependencies = [
 license-files = ["LICENSE", "NOTICE"]
 
 
+[project.entry-points."swarmauri.key_summaries"]
+KeySummary = "swarmauri_standard.records.crypto:KeySummary"
+
+[project.entry-points."swarmauri.key_version_info"]
+KeyVersionInfo = "swarmauri_standard.records.crypto:KeyVersionInfo"
+
+[project.entry-points."swarmauri.key_descriptors"]
+KeyDescriptor = "swarmauri_standard.records.crypto:KeyDescriptor"
+
+[project.entry-points."swarmauri.key_summary_pages"]
+KeySummaryPage = "swarmauri_standard.records.crypto:KeySummaryPage"
+
+[project.entry-points."swarmauri.crypto_key_refs"]
+CryptoKeyRef = "swarmauri_standard.records.crypto:CryptoKeyRef"
+
+[project.entry-points."swarmauri.aead_ciphertexts"]
+AEADCiphertext = "swarmauri_standard.records.crypto:AEADCiphertext"
+
+[project.entry-points."swarmauri.wrapped_keys"]
+WrappedKey = "swarmauri_standard.records.crypto:WrappedKey"
+
+[project.entry-points."swarmauri.guardrail_contexts"]
+GuardrailContext = "swarmauri_standard.records.guardrails:GuardrailContext"
+
+[project.entry-points."swarmauri.guardrail_results"]
+GuardrailResult = "swarmauri_standard.records.guardrails:GuardrailResult"
+
+[project.entry-points."swarmauri.agent_guardrail_contexts"]
+AgentGuardrailContext = "swarmauri_standard.records.guardrails:AgentGuardrailContext"
+
+[project.entry-points."swarmauri.tool_guardrail_contexts"]
+ToolGuardrailContext = "swarmauri_standard.records.guardrails:ToolGuardrailContext"
+
+[project.entry-points."swarmauri.model_guardrail_contexts"]
+ModelGuardrailContext = "swarmauri_standard.records.guardrails:ModelGuardrailContext"
+
+[project.entry-points."swarmauri.model_provider_guardrail_contexts"]
+ModelProviderGuardrailContext = "swarmauri_standard.records.guardrails:ModelProviderGuardrailContext"
+
+[project.entry-points."swarmauri.pipeline_guardrail_contexts"]
+PipelineGuardrailContext = "swarmauri_standard.records.guardrails:PipelineGuardrailContext"
+
+[project.entry-points."swarmauri.workflow_guardrail_contexts"]
+WorkflowGuardrailContext = "swarmauri_standard.records.guardrails:WorkflowGuardrailContext"
+
+[project.entry-points."swarmauri.artifacts"]
+Artifact = "swarmauri_standard.records.provenance:Artifact"
+
+[project.entry-points."swarmauri.provenance_manifests"]
+ProvenanceManifest = "swarmauri_standard.records.provenance:ProvenanceManifest"
+
+[project.entry-points."swarmauri.signed_artifacts"]
+SignedArtifact = "swarmauri_standard.records.provenance:SignedArtifact"
+
+[project.entry-points."swarmauri.provenance_capabilities"]
+ProvenanceCapabilities = "swarmauri_standard.records.provenance:ProvenanceCapabilities"
+
+[project.entry-points."swarmauri.verification_policies"]
+VerificationPolicy = "swarmauri_standard.records.provenance:VerificationPolicy"
+
+[project.entry-points."swarmauri.verification_results"]
+VerificationResult = "swarmauri_standard.records.provenance:VerificationResult"
+
+[project.entry-points."swarmauri.signatures"]
+Signature = "swarmauri_standard.records.signing:Signature"
+
+[project.entry-points."swarmauri.sign_intents"]
+SignIntent = "swarmauri_standard.records.signing:SignIntent"
+
+[project.entry-points."swarmauri.verify_intents"]
+VerifyIntent = "swarmauri_standard.records.signing:VerifyIntent"
+
 [tool.uv.sources]
-swarmauri_cryptorecords_default = { workspace = true }
-swarmauri_guardrailrecords_default = { workspace = true }
 swarmauri_keyspec_default = { workspace = true }
 swarmauri_modelcapabilities_default = { workspace = true }
 swarmauri_toolstep_default = { workspace = true }

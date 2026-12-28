@@ -1,4 +1,4 @@
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_standard.records.guardrails import GuardrailContext
 from swarmauri_guardrail_toolcallcount import ToolCallCountGuardrail
 
 policy = ToolCallCountGuardrail(max_calls=2)

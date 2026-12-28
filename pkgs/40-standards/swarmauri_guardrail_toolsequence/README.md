@@ -100,7 +100,7 @@ poetry add /path/to/swarmauri_guardrail_toolsequence
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_toolsequence/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_standard.records.guardrails import GuardrailContext
 from swarmauri_guardrail_toolsequence import ToolSequenceGuardrail
 
 policy = ToolSequenceGuardrail(sequence=["read", "submit"])
@@ -129,7 +129,7 @@ Use completed_tools to supply an ordered list of successful tool names. AgentRun
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_toolsequence/docs/readme/usage.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_standard.records.guardrails import GuardrailContext
 from swarmauri_guardrail_toolsequence import ToolSequenceGuardrail
 
 policy = ToolSequenceGuardrail(sequence=["read", "submit"])

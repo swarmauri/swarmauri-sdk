@@ -18,7 +18,6 @@ classifiers = [
 ]
 dependencies = [
     "swarmauri_imageartifact_default",
-    "swarmauri_signingrecords_default",
     "swarmauri_standard>=0.12.0,<0.13",
 
     "swarmauri_base>=0.12.0,<0.13",
@@ -36,7 +35,6 @@ SignImageTool = "swarmauri_tool_signimage:SignImageTool"
 
 [tool.uv.sources]
 swarmauri_imageartifact_default = { workspace = true }
-swarmauri_signingrecords_default = { workspace = true }
 swarmauri_standard = { workspace = true }
 MediaSigner = { workspace = true }
 swarmauri_base = { workspace = true }

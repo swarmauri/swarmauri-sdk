@@ -20,7 +20,7 @@ from swarmauri_core.crypto import ICryptoKeyRef
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
 from swarmauri_core.signing.ISigning import Canon, Envelope, StreamLike
 from swarmauri_core.signing import ISignature
-from swarmauri_signingrecords_default import Signature
+from swarmauri_standard.records.signing import Signature
 
 from .JwsSignerVerifier import JwsResult, JwsSignerVerifier
 

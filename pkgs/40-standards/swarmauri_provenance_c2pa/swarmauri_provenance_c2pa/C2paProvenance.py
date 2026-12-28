@@ -13,9 +13,9 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from pydantic import Field, InstanceOf
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.provenance import ProvenanceBase
-from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_core.crypto import ICryptoKeyRef as KeyRef
 from swarmauri_base.crypto.enums import KeyType, KeyUse
-from swarmauri_provenancerecords_default import (
+from swarmauri_standard.records.provenance import (
     Artifact,
     ProvenanceCapabilities,
     ProvenanceManifest,

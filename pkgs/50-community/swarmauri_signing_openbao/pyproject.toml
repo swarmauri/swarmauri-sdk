@@ -23,8 +23,7 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "swarmauri_cryptorecords_default>=0.1.0,<0.2",
-    "swarmauri_signingrecords_default>=0.1.0,<0.2",
+    "swarmauri_standard>=0.12.0,<0.13",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
     "cryptography>=46",
@@ -40,8 +39,7 @@ Documentation = "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/50-
 OpenBaoSigner = "swarmauri_signing_openbao:OpenBaoSigner"
 
 [tool.uv.sources]
-swarmauri_cryptorecords_default = { workspace = true }
-swarmauri_signingrecords_default = { workspace = true }
+swarmauri_standard = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 

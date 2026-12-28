@@ -18,7 +18,6 @@ classifiers = [
 ]
 dependencies = [
     "swarmauri_standard>=0.12.0,<0.13",
-    "swarmauri_guardrailrecords_default>=0.1.0,<0.2",
     "swarmauri_toolstep_default>=0.1.0,<0.2",
     "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_core>=0.12.0,<0.13",
@@ -33,7 +32,6 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 ImageToolkit = "swarmauri_toolkit_image:ImageToolkit"
 
 [tool.uv.sources]
-swarmauri_guardrailrecords_default = { workspace = true }
 swarmauri_standard = { workspace = true }
 swarmauri_toolstep_default = { workspace = true }
 swarmauri_base = { workspace = true }

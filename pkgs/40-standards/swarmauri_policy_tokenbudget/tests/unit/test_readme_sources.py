@@ -31,7 +31,7 @@ def test_examples(script, expected, capsys):
 def test_contract():
     from tempfile import TemporaryDirectory
     from pathlib import Path
-    from swarmauri_guardrailrecords_default import GuardrailContext
+    from swarmauri_standard.records.guardrails import GuardrailContext
 
     with TemporaryDirectory() as temp:
         policy = TokenBudgetPolicy(ledger=Path(temp) / "budget.sqlite")

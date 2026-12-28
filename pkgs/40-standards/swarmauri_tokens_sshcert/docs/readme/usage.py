@@ -7,7 +7,7 @@ from typing import Iterable, Mapping
 from swarmauri_tokens_sshcert import SshCertTokenService
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_core.crypto import ICryptoKeyRef
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_standard.records.crypto import CryptoKeyRef
 from swarmauri_core.key_providers import IKeyProvider
 
 

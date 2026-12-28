@@ -1,6 +1,6 @@
 import pytest
 from swarmauri_core.guardrails import IGuardrail
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_standard.records.guardrails import GuardrailContext
 from swarmauri_guardrail_composite import CompositeGuardrail
 from swarmauri_guardrail_default import Guardrail
 

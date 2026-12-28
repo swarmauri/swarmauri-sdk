@@ -10,17 +10,15 @@ import pytest
 def test_no_concrete_execution_imports():
     root = Path(__file__).parents[2] / "swarmauri_base"
     forbidden = (
+        "swarmauri_standard",
         "swarmauri_decisionrecords_default",
         "swarmauri_executionrecords_default",
         "swarmauri_intent_default",
         "swarmauri_invocationrecords_default",
         "swarmauri_runcheckpoint_default",
         "swarmauri_workflowrecords_default",
-        "swarmauri_guardrailrecords_default",
         "swarmauri_billingrecords_default",
-        "swarmauri_cryptorecords_default",
         "swarmauri_keyspec_default",
-        "swarmauri_signingrecords_default",
         "swarmauri_transportcapabilities_default",
         "swarmauri_compactionplan_default",
         "swarmauri_georecords_default",

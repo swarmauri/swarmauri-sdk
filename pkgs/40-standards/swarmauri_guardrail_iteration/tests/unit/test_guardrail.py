@@ -1,5 +1,5 @@
 import pytest
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_standard.records.guardrails import GuardrailContext
 from swarmauri_guardrail_iteration import IterationGuardrail
 
 pytestmark = pytest.mark.unit

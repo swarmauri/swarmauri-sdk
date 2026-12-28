@@ -171,7 +171,7 @@ import asyncio
 from pathlib import Path
 from sys import argv
 
-from swarmauri_signingrecords_default import Signature
+from swarmauri_standard.records.signing import Signature
 
 from MediaSigner import MediaVerifier
 

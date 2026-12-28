@@ -3,7 +3,7 @@
 import pytest
 
 from swarmauri_certs_cfssl import CfsslCertService
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_standard.records.crypto import CryptoKeyRef
 from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 
 

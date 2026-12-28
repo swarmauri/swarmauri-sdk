@@ -100,7 +100,7 @@ poetry add /path/to/swarmauri_guardrail_time
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_time/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_standard.records.guardrails import GuardrailContext
 from swarmauri_guardrail_time import TimeGuardrail
 
 policy = TimeGuardrail(max_seconds=5)
@@ -125,7 +125,7 @@ Supply elapsed_seconds as a finite nonnegative duration. This admission check ca
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_time/docs/readme/usage.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_standard.records.guardrails import GuardrailContext
 from swarmauri_guardrail_time import TimeGuardrail
 
 policy = TimeGuardrail(max_seconds=5)

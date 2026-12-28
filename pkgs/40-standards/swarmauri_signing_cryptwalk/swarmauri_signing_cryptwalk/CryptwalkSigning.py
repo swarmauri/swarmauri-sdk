@@ -25,7 +25,7 @@ class CryptwalkSigning(SigningBase):
         return {"sign_bytes": ("ED25519",), "verify_bytes": ("ED25519",)}
 
     async def sign_bytes(self, key, payload, *, alg=None, opts=None):
-        from swarmauri_signingrecords_default import Signature
+        from swarmauri_standard.records.signing import Signature
 
         if alg not in (None, "ED25519") or opts:
             raise ValueError("unsupported signing options")

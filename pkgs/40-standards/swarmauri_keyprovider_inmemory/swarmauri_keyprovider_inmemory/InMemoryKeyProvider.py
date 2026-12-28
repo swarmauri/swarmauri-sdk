@@ -9,7 +9,7 @@ import hmac
 
 from swarmauri_base.key_providers.KeyProviderBase import KeyProviderBase
 from swarmauri_core.crypto import ICryptoKeyRef
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_standard.records.crypto import CryptoKeyRef
 from swarmauri_base.crypto.enums import KeyType, ExportPolicy
 from swarmauri_core.key_providers import IKeySpec
 from swarmauri_base.key_providers.enums import KeyClass

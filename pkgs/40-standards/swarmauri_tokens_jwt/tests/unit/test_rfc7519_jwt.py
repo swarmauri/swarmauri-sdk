@@ -3,7 +3,7 @@ import pytest
 from swarmauri_tokens_jwt import JWTTokenService
 from swarmauri_base.crypto.enums import ExportPolicy, JWAAlg, KeyType, KeyUse
 from swarmauri_core.crypto import ICryptoKeyRef
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_standard.records.crypto import CryptoKeyRef
 from swarmauri_core.key_providers import IKeyProvider
 
 

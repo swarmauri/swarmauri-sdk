@@ -1,5 +1,5 @@
 from swarmauri_cipher_suite_jwa import JwaCipherSuite
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_standard.records.crypto import CryptoKeyRef
 from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 
 # Construct a key reference representative of the caller's key inventory

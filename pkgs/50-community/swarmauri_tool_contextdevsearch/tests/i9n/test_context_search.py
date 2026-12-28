@@ -370,7 +370,7 @@ def test_documented_restore_retains_explicit_policy(
 ):
     from swarmauri_core.guards import IGuard
     from swarmauri_core.guardrails import IGuardrail
-    from swarmauri_guardrailrecords_default import GuardrailResult
+    from swarmauri_standard.records.guardrails import GuardrailResult
     import swarmauri_tool_contextdevsearch
 
     class DenyGuard(IGuard):

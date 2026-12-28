@@ -1,5 +1,5 @@
 import pytest
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_standard.records.guardrails import GuardrailContext
 from swarmauri_guardrail_tooldependency import ToolDependencyGuardrail
 
 policy = ToolDependencyGuardrail(requires={"submit": ["read"]})

@@ -14,9 +14,9 @@ from typing import (
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 from swarmauri_base.signing.SigningBase import SigningBase
 from swarmauri_core.crypto.types import Alg
-from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_core.crypto import ICryptoKeyRef as KeyRef
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
-from swarmauri_signingrecords_default import Signature
+from swarmauri_standard.records.signing import Signature
 
 StreamPayload = AsyncIterable[bytes] | Iterable[bytes]
 

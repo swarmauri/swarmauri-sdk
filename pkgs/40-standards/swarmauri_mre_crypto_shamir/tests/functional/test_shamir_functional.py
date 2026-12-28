@@ -1,5 +1,5 @@
 import asyncio
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_standard.records.crypto import CryptoKeyRef
 from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 
 from swarmauri_mre_crypto_shamir import ShamirMreCrypto

@@ -27,7 +27,6 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
-    "swarmauri_cryptorecords_default>=0.1.0,<0.2",
     "hvac>=2.1.0",
     "cryptography>=41.0.0",
     "swarmauri_core>=0.12.0,<0.13",
@@ -60,7 +59,6 @@ vault = ["hvac>=2.1.0"]
 crypto = ["cryptography>=41.0.0"]
 
 [tool.uv.sources]
-swarmauri_cryptorecords_default = { workspace = true }
 swarmauri_keyspec_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }

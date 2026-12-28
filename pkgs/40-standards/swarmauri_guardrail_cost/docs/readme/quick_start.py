@@ -1,4 +1,4 @@
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_standard.records.guardrails import GuardrailContext
 from swarmauri_guardrail_cost import CostGuardrail
 
 policy = CostGuardrail(budget="10.00", currency="USD")

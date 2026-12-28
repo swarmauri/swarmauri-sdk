@@ -3,7 +3,7 @@ from nacl.public import PrivateKey
 
 from swarmauri_crypto_nacl_pkcs11 import NaClPkcs11Crypto
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_standard.records.crypto import CryptoKeyRef
 
 
 @pytest.fixture

@@ -20,7 +20,7 @@ dependencies = [
     "swarmauri_certs_x509verify==0.11.0",
     "swarmauri_cipher_suite_tls13==0.11.1",
     "swarmauri_core>=0.12.0,<0.13",
-    "swarmauri_cryptorecords_default==0.1.0",
+    "swarmauri_standard==0.12.0",
     "swarmauri_middleware_httpsig==0.11.1",
     "swarmauri_signing_ecdsa==0.12.0",
     "swarmauri_signing_ed25519==0.12.0",
@@ -38,12 +38,19 @@ license-files = ["LICENSE", "NOTICE"]
 demo-http-ip-trust = "swarmauri_demo_http_ip_trust.demo:main"
 
 [tool.uv.sources]
+swarmauri_document_default = { path = "../../30-standard-kernel/swarmauri_document_default", editable = true }
+swarmauri_metric_hamming = { path = "../../30-standard-kernel/swarmauri_metric_hamming", editable = true }
+swarmauri_modelcapabilities_default = { path = "../../30-standard-kernel/swarmauri_modelcapabilities_default", editable = true }
+swarmauri_retry_http = { path = "../../30-standard-kernel/swarmauri_retry_http", editable = true }
+swarmauri_toolstep_default = { path = "../../30-standard-kernel/swarmauri_toolstep_default", editable = true }
+swarmauri_utils_image = { path = "../../30-standard-kernel/swarmauri_utils_image", editable = true }
+swarmauri_vector_default = { path = "../../30-standard-kernel/swarmauri_vector_default", editable = true }
 swarmauri_base = { path = "../../20-bases/swarmauri_base", editable = true }
 swarmauri_certs_self_signed = { path = "../../40-standards/swarmauri_certs_self_signed", editable = true }
 swarmauri_certs_x509verify = { path = "../../40-standards/swarmauri_certs_x509verify", editable = true }
 swarmauri_cipher_suite_tls13 = { path = "../../40-standards/swarmauri_cipher_suite_tls13", editable = true }
 swarmauri_core = { path = "../../10-interfaces/swarmauri_core", editable = true }
-swarmauri_cryptorecords_default = { path = "../../30-standard-kernel/swarmauri_cryptorecords_default", editable = true }
+swarmauri_standard = { path = "../../30-standard-kernel/swarmauri_standard", editable = true }
 swarmauri_middleware_httpsig = { path = "../../40-standards/swarmauri_middleware_httpsig", editable = true }
 swarmauri_signing_ecdsa = { path = "../../40-standards/swarmauri_signing_ecdsa", editable = true }
 swarmauri_signing_ed25519 = { path = "../../40-standards/swarmauri_signing_ed25519", editable = true }

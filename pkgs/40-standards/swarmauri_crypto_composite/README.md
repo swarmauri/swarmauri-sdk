@@ -100,7 +100,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 import asyncio
 
 from swarmauri_core.crypto.ICrypto import ICrypto
-from swarmauri_cryptorecords_default import AEADCiphertext, CryptoKeyRef
+from swarmauri_standard.records.crypto import AEADCiphertext, CryptoKeyRef
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_crypto_composite import CompositeCrypto
 
@@ -200,7 +200,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 import asyncio
 
 from swarmauri_core.crypto.ICrypto import ICrypto
-from swarmauri_cryptorecords_default import AEADCiphertext, CryptoKeyRef
+from swarmauri_standard.records.crypto import AEADCiphertext, CryptoKeyRef
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_crypto_composite import CompositeCrypto
 

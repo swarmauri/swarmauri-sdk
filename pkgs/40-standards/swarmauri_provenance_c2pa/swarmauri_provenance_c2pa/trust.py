@@ -10,7 +10,7 @@ from tempfile import NamedTemporaryFile
 
 from cryptography import x509
 from cryptography.hazmat.primitives.serialization import Encoding
-from swarmauri_provenancerecords_default import VerificationPolicy
+from swarmauri_standard.records.provenance import VerificationPolicy
 from swarmauri_core.transports import IHttpClient
 
 _BASE = "https://raw.githubusercontent.com/c2pa-org/conformance-public/main/trust-list/"

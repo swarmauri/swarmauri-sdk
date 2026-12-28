@@ -20,7 +20,7 @@ from swarmauri_signing_openpgp.openpgp_signer import (
     _stream_to_bytes,
 )
 from swarmauri_core.signing import ISignature
-from swarmauri_signingrecords_default import Signature
+from swarmauri_standard.records.signing import Signature
 
 
 @pytest.fixture(scope="module")

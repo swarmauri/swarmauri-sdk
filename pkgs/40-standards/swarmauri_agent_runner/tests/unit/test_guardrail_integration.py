@@ -2,7 +2,7 @@ import pytest
 from swarmauri_agent_runner import AgentRunner, SqliteRunStore
 from swarmauri_base.guardrails import GuardrailDenied
 from swarmauri_core.guardrails import IGuardrail
-from swarmauri_guardrailrecords_default import GuardrailResult
+from swarmauri_standard.records.guardrails import GuardrailResult
 
 pytestmark = pytest.mark.unit
 
