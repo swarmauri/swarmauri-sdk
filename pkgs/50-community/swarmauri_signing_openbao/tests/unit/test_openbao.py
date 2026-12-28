@@ -98,7 +98,13 @@ def test_malformed(value):
 
 
 @pytest.mark.parametrize(
-    "kwargs", [dict(kid="other"), dict(version=2), dict(uses=())]
+    "kwargs",
+    [
+        dict(kid="other"),
+        dict(version=2),
+        dict(uses=()),
+        dict(key_type=KeyType.RSA),
+    ],
 )
 def test_key_policy(kwargs):
     signer = make()
