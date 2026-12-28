@@ -95,3 +95,5 @@ dev = ["httpx>=0.27", "pytest", "ruff==0.15.21", "readme-standards==0.1.6; pytho
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = ["unit: offline checks"]
+pythonpath = ["../../../tools/pytest-demo-contract/src"]
+addopts = "-p pytest_demo_contract"
