@@ -67,10 +67,17 @@ class CryptoBase(ICrypto, ComponentBase):
         dek: bytes | None = None,
         wrap_alg: Alg | None = None,
         nonce: bytes | None = None,
+        aad: bytes | None = None,
     ) -> IWrappedKey:
         self._unsupported_operation("wrap")
 
-    async def unwrap(self, kek: ICryptoKeyRef, wrapped: IWrappedKey) -> bytes:
+    async def unwrap(
+        self,
+        kek: ICryptoKeyRef,
+        wrapped: IWrappedKey,
+        *,
+        aad: bytes | None = None,
+    ) -> bytes:
         self._unsupported_operation("unwrap")
 
     # ─────────────────────────── seal / unseal ──────────────────────────

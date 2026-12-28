@@ -43,12 +43,10 @@ def test_optional_capabilities_fail_closed():
         def supports(self):
             return {"encrypt": ("example",)}
 
-        async def wrap(self, *args, **kwargs):
-            pytest.fail("unexpected wrap")
-
-        async def unwrap(self, *args, **kwargs):
-            pytest.fail("unexpected unwrap")
-
+    with pytest.raises(NotImplementedError, match="wrap unsupported"):
+        asyncio.run(Wrapper().wrap(None, aad=b"context"))
+    with pytest.raises(NotImplementedError, match="unwrap unsupported"):
+        asyncio.run(Wrapper().unwrap(None, None, aad=b"context"))
     with pytest.raises(NotImplementedError):
         asyncio.run(ParseOnly().sign_cert())
     with pytest.raises(RuntimeError, match="advertises"):
