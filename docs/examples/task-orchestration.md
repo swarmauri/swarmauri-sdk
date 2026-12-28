@@ -8,8 +8,8 @@ From the repository root in PowerShell, use the checkout versions of core and ba
 
 ```powershell
 Set-Location pkgs
-$execution = "40-standards/swarmauri_agent_execution"
-uv run --package swarmauri_agent_execution --directory $execution python docs/readme/usage.py --interactive
+$execution = "90-demos/swarmauri_demo_execution_agent"
+uv run --locked --directory $execution demo-execution-agent --interactive
 ```
 
 Enter `stable` as the channel. Confirm the objective, then approve the two driver steps. Look for the pause and resume messages and the final result `stable / Winter update`. A negative reply stops the task. The example makes no external release.
@@ -19,11 +19,11 @@ Enter `stable` as the channel. Confirm the objective, then approve the two drive
 From the same `pkgs` directory, run
 
 ```powershell
-$supervisor = "40-standards/swarmauri_agent_supervisor"
+$supervisor = "90-demos/swarmauri_demo_supervisor_agent"
 foreach ($stock in 8, 3, 1) {
-    uv run --package swarmauri_agent_supervisor --directory $supervisor python docs/readme/usage.py --stock $stock
+    uv run --locked --directory $supervisor demo-supervisor-agent --stock $stock
 }
-uv run --package swarmauri_agent_supervisor --directory $supervisor python docs/readme/usage.py --interactive
+uv run --locked --directory $supervisor demo-supervisor-agent --interactive
 ```
 
 | Available units | Decision for a three-unit order | Expected result |
@@ -48,8 +48,8 @@ The LLM adapters use an injected async function accepting a prompt and returning
 
 ## Packages and runnable examples
 
-- [ExecutionAgent](../../pkgs/40-standards/swarmauri_agent_execution/docs/readme/usage.py) — Coordinate bounded task decisions, checkpoints and human review.
-- [SupervisorAgent](../../pkgs/40-standards/swarmauri_agent_supervisor/docs/readme/usage.py) — Assign task-scoped work to SDK agents and coordinate their results.
+- [ExecutionAgent](../../pkgs/90-demos/swarmauri_demo_execution_agent/README.md) — Coordinate bounded task decisions, checkpoints and human review.
+- [SupervisorAgent](../../pkgs/90-demos/swarmauri_demo_supervisor_agent/README.md) — Assign task-scoped work to SDK agents and coordinate their results.
 - [RuleDecisionProvider](../../pkgs/40-standards/swarmauri_decisionprovider_rule/docs/readme/usage.py) — Select task transitions with ordered rules and deterministic fallback.
 - [LLMDecisionProvider](../../pkgs/40-standards/swarmauri_decisionprovider_llm/docs/readme/usage.py) — Resolve structured task decisions from an asynchronous model completion.
 - [CompositeDecisionProvider](../../pkgs/40-standards/swarmauri_decisionprovider_composite/docs/readme/usage.py) — Consult decision providers in priority order until one proposes an action.

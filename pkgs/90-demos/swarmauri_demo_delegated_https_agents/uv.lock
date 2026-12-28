@@ -1551,9 +1551,12 @@ dev = [
     { name = "pytest-asyncio" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
     { name = "ruff", specifier = "==0.15.21" },
+    { name = "swarmauri-grantstore-sqlite", editable = "../../40-standards/swarmauri_grantstore_sqlite" },
     { name = "swarmauri-permission-default", editable = "../../30-standard-kernel/swarmauri_permission_default" },
+    { name = "swarmauri-permission-explicit", editable = "../../40-standards/swarmauri_permission_explicit" },
     { name = "swarmauri-taskrecord-default", editable = "../../30-standard-kernel/swarmauri_taskrecord_default" },
-    { name = "swarmauri-workflow-documentassistant", editable = "../../40-standards/swarmauri_workflow_documentassistant" },
+    { name = "swarmauri-taskstore-sqlite", editable = "../../40-standards/swarmauri_taskstore_sqlite" },
+    { name = "swarmauri-workflowfixtures-local", editable = "../../40-standards/swarmauri_workflowfixtures_local" },
 ]
 
 [[package]]
@@ -1608,6 +1611,7 @@ dependencies = [
     { name = "swarmauri-transport-asgi" },
     { name = "swarmauri-transport-httpx" },
     { name = "swarmauri-workflow-documentassistant" },
+    { name = "swarmauri-workflowfixtures-local" },
 ]
 
 [package.dev-dependencies]
@@ -1641,6 +1645,7 @@ requires-dist = [
     { name = "swarmauri-transport-asgi", editable = "../../40-standards/swarmauri_transport_asgi" },
     { name = "swarmauri-transport-httpx", editable = "../../40-standards/swarmauri_transport_httpx" },
     { name = "swarmauri-workflow-documentassistant", editable = "../../40-standards/swarmauri_workflow_documentassistant" },
+    { name = "swarmauri-workflowfixtures-local", editable = "../../40-standards/swarmauri_workflowfixtures_local" },
 ]
 
 [package.metadata.requires-dev]
@@ -1884,6 +1889,7 @@ dev = [
     { name = "ruff", specifier = "==0.15.21" },
     { name = "swarmauri-transport-httpx", editable = "../../40-standards/swarmauri_transport_httpx" },
     { name = "swarmauri-workflow-documentassistant", editable = "../../40-standards/swarmauri_workflow_documentassistant" },
+    { name = "swarmauri-workflowfixtures-local", editable = "../../40-standards/swarmauri_workflowfixtures_local" },
 ]
 
 [[package]]
@@ -1914,6 +1920,7 @@ dev = [
     { name = "swarmauri-invocationrecords-default", editable = "../../30-standard-kernel/swarmauri_invocationrecords_default" },
     { name = "swarmauri-permission-default", editable = "../../30-standard-kernel/swarmauri_permission_default" },
     { name = "swarmauri-workflow-documentassistant", editable = "../../40-standards/swarmauri_workflow_documentassistant" },
+    { name = "swarmauri-workflowfixtures-local", editable = "../../40-standards/swarmauri_workflowfixtures_local" },
 ]
 
 [[package]]
@@ -2963,6 +2970,7 @@ dependencies = [
     { name = "swarmauri-taskstore-sqlite" },
     { name = "swarmauri-tokens-jwt" },
     { name = "swarmauri-transport-httpx" },
+    { name = "swarmauri-workflowfixtures-local" },
     { name = "swarmauri-workflowrecords-default" },
 ]
 
@@ -2987,6 +2995,7 @@ requires-dist = [
     { name = "swarmauri-taskstore-sqlite", editable = "../../40-standards/swarmauri_taskstore_sqlite" },
     { name = "swarmauri-tokens-jwt", editable = "../../40-standards/swarmauri_tokens_jwt" },
     { name = "swarmauri-transport-httpx", editable = "../../40-standards/swarmauri_transport_httpx" },
+    { name = "swarmauri-workflowfixtures-local", editable = "../../40-standards/swarmauri_workflowfixtures_local" },
     { name = "swarmauri-workflowrecords-default", editable = "../../30-standard-kernel/swarmauri_workflowrecords_default" },
 ]
 
@@ -2994,6 +3003,32 @@ requires-dist = [
 dev = [
     { name = "pytest", specifier = ">=8" },
     { name = "pytest-asyncio" },
+    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
+    { name = "ruff", specifier = "==0.15.21" },
+]
+
+[[package]]
+name = "swarmauri-workflowfixtures-local"
+version = "0.1.0"
+source = { editable = "../../40-standards/swarmauri_workflowfixtures_local" }
+dependencies = [
+    { name = "swarmauri-base" },
+    { name = "swarmauri-keyprovider-local" },
+    { name = "swarmauri-keyspec-default" },
+    { name = "swarmauri-tokens-jwt" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "swarmauri-base", editable = "../../20-bases/swarmauri_base" },
+    { name = "swarmauri-keyprovider-local", editable = "../../40-standards/swarmauri_keyprovider_local" },
+    { name = "swarmauri-keyspec-default", editable = "../../30-standard-kernel/swarmauri_keyspec_default" },
+    { name = "swarmauri-tokens-jwt", editable = "../../40-standards/swarmauri_tokens_jwt" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
     { name = "ruff", specifier = "==0.15.21" },
 ]

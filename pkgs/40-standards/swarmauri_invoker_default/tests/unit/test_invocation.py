@@ -9,16 +9,16 @@ from swarmauri_invocationrecords_default import (
 from swarmauri_permission_default import Permission
 from swarmauri_transport_httpx import HttpxClient
 from swarmauri_workflow_documentassistant import DocumentAssistantWorkflow
-from swarmauri_workflow_documentassistant.demo import (
+from swarmauri_workflowfixtures_local import (
     ScriptedDocumentModel,
-    demo_tokens,
+    ephemeral_tokens,
 )
 
 pytestmark = pytest.mark.unit
 
 
 async def setup_workflow(tmp_path):
-    tokens, kid, issuer = await demo_tokens()
+    tokens, kid, issuer = await ephemeral_tokens()
     permission = Permission("documents:read", "document:123", "tenant")
     workflow = DocumentAssistantWorkflow.create(
         tmp_path,

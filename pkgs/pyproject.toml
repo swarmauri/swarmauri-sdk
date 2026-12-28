@@ -917,6 +917,7 @@ members = [
     "40-standards/swarmauri_tts_together",
     "40-standards/swarmauri_vectorstore_doc2vec",
     "70-experimental/swarmauri_workflow_delegatedresearch",
+    "40-standards/swarmauri_workflowfixtures_local",
     "40-standards/swarmauri_workflow_documentassistant",
     "40-standards/swarmauri_xmp_gif",
     "40-standards/swarmauri_xmp_jpeg",
@@ -1315,6 +1316,7 @@ swarmauri_permission_explicit = { workspace = true }
 swarmauri_taskmanager_default = { workspace = true }
 swarmauri_taskstore_sqlite = { workspace = true }
 swarmauri_workflow_delegatedresearch = { workspace = true }
+swarmauri_workflowfixtures_local = { workspace = true }
 swarmauri_workflow_documentassistant = { workspace = true }
 # 6w = { workspace = true }
 # 6x = { workspace = true }

@@ -184,11 +184,11 @@ The first example prints `completed`. The usage example ends with `completed`.
 
 A decision provider selects among host-approved transitions. Human responses are single-use and never dispatch work by themselves. Resume with the same agent instance. The task and execution stores retain checkpoints, while pending decisions and ownership are process-local.
 
-The example runs locally using temporary SQLite stores and a rule provider. Default answers are scripted. Run these commands in the installed development environment from this package directory.
+The example runs locally using temporary SQLite stores and a rule provider. Default answers are scripted. Run the [interactive demo](../../90-demos/swarmauri_demo_execution_agent/README.md) from the repository root.
 
 ```powershell
-python docs/readme/usage.py --interactive
-python docs/readme/usage.py --deny
+uv run --locked --directory pkgs/90-demos/swarmauri_demo_execution_agent demo-execution-agent --interactive
+uv run --locked --directory pkgs/90-demos/swarmauri_demo_execution_agent demo-execution-agent --deny
 ```
 
 Enter a channel, confirm the objective, then approve or reject each checkpoint. The example records a local preview and never contacts a release service. A pause during review invalidates pending execution approval.
@@ -197,14 +197,12 @@ Enter a channel, confirm the objective, then approve or reject each checkpoint. 
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_execution/docs/readme/usage.py).
 
 ```python
-import argparse
 import asyncio
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from swarmauri_agent_execution import ExecutionAgent, WorkBinding
 from swarmauri_base.executions import ExecutionDriverBase
-from swarmauri_decisionrecords_default import Decision
 from swarmauri_executionrecords_default import (
     DriverStep,
     ExecutionCapabilities,
@@ -213,7 +211,6 @@ from swarmauri_permission_default import Permission
 from swarmauri_decisionprovider_rule import RuleDecisionProvider
 from swarmauri_execution_default import DefaultExecutionController
 from swarmauri_runstore_sqlite import SqliteRunStore
-from swarmauri_skill_human_interaction import HumanInteractionSkill
 from swarmauri_taskmanager_default import DefaultTaskManager
 from swarmauri_taskstore_sqlite import SqliteTaskStore
 
@@ -234,18 +231,7 @@ class ReleaseDriver(ExecutionDriverBase):
         return DriverStep(state, completed=True, result=state["preview"])
 
 
-def policy(view):
-    if not view.answers:
-        return Decision("clarify", question="Which release channel?")
-    if len(view.answers) == 1:
-        return Decision(
-            "confirm",
-            question=f"Prepare {view.objective} for {view.answers[0][1]}?",
-        )
-    return None
-
-
-async def main(interactive=False, deny=False):
+async def main():
     with TemporaryDirectory() as folder:
         drivers = {"release": ReleaseDriver()}
         bindings = (
@@ -253,7 +239,7 @@ async def main(interactive=False, deny=False):
                 "preview",
                 "release",
                 Permission("prepare", "release", "studio"),
-                approval=True,
+                approval=False,
             ),
         )
         store = SqliteTaskStore(path=Path(folder) / "tasks.db")
@@ -270,41 +256,16 @@ async def main(interactive=False, deny=False):
             subject="operator",
             tenant="studio",
             bindings=bindings,
-            skills=(HumanInteractionSkill.from_default(),),
-            provider=RuleDecisionProvider(rules=(policy,)),
+            provider=RuleDecisionProvider(),
         )
-        task_id = agent.submit("Winter update")
-        print("Task", task_id)
-        progress = await agent.run(task_id)
-        while progress.pending:
-            pending = progress.pending
-            question = pending.decision
-            print(question.action, question.question)
-            if question.action == "clarify":
-                answer = input("Channel > ") if interactive else "beta"
-            else:
-                answer = (
-                    input("Approve? [yes/no] > ").strip().lower() == "yes"
-                    if interactive
-                    else not (deny and question.action == "approve")
-                )
-            agent.respond(task_id, pending.interaction_id, answer)
-            if question.action == "confirm" and answer:
-                print("Operator pause", agent.pause(task_id).status)
-                print("Operator resume", agent.resume(task_id).status)
-            progress = await agent.run(task_id)
-        for choice in progress.history:
-            print("Decision", choice.action, choice.target)
-        print("Results", progress.results)
+        progress = await agent.aexec("Winter update")
+        for decision in progress.history:
+            print(decision.action, decision.target)
         print(progress.status)
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--interactive", action="store_true")
-    parser.add_argument("--deny", action="store_true")
-
-    asyncio.run(main(**vars(parser.parse_args())))
+    asyncio.run(main())
 ```
 <!-- readme-standards:end example.usage -->
 

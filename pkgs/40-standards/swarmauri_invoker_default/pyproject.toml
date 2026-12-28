@@ -25,6 +25,7 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 DefaultInvoker = "swarmauri_invoker_default:DefaultInvoker"
 
 [tool.uv.sources]
+swarmauri_workflowfixtures_local = { workspace = true }
 swarmauri_invocationendpoint_default = { workspace = true }
 swarmauri_authoritystrategy_workload = { workspace = true }
 swarmauri_authoritystrategy_delegated = { workspace = true }
@@ -86,7 +87,8 @@ url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLIC
 label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
-dev = ["pytest>=8", "pytest-asyncio", "ruff==0.15.21", "swarmauri_workflow_documentassistant", "swarmauri_transport_httpx", "readme-standards==0.1.6; python_version >= \"3.11\""]
+dev = [
+    "swarmauri_workflowfixtures_local","pytest>=8", "pytest-asyncio", "ruff==0.15.21", "swarmauri_workflow_documentassistant", "swarmauri_transport_httpx", "readme-standards==0.1.6; python_version >= \"3.11\""]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

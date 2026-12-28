@@ -6,13 +6,13 @@ from swarmauri_taskstore_sqlite import SqliteTaskStore
 from swarmauri_grantstore_sqlite import SqliteGrantStore
 from swarmauri_permission_explicit import ExplicitPermissionPolicy
 from swarmauri_delegation_attenuating import AttenuatingDelegationService
-from swarmauri_workflow_documentassistant.demo import demo_tokens
+from swarmauri_workflowfixtures_local import ephemeral_tokens
 
 pytestmark = pytest.mark.unit
 
 
 async def setup_service(tmp_path):
-    tokens, kid, issuer = await demo_tokens()
+    tokens, kid, issuer = await ephemeral_tokens()
     tasks = SqliteTaskStore(path=tmp_path / "tasks.db")
     permission = Permission("read", "doc:123", "tenant")
     tasks.create(

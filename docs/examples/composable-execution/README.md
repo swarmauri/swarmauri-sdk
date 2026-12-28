@@ -6,6 +6,17 @@ workflow, checkpoint store, token services and transport contracts. It does not
 add an authenticator or transport family. Nothing is deprecated or published
 by this change.
 
+## Run the scenarios
+
+From the repository root, run the offline scenarios with temporary keys.
+
+~~~sh
+uv run --locked --directory pkgs/90-demos/swarmauri_demo_document_assistant demo-document-assistant
+uv run --locked --directory pkgs/90-demos/swarmauri_demo_delegated_research demo-delegated-research
+~~~
+
+See the [demo catalog](../../../pkgs/90-demos/README.md) for the live HTTPS version.
+
 ## Package inventory
 
 | Kind | Package | Responsibility |

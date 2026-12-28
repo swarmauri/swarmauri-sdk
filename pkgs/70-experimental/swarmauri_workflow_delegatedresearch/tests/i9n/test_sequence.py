@@ -1,9 +1,9 @@
 import pytest
 
 from swarmauri_permission_default import Permission
-from swarmauri_workflow_documentassistant.demo import (
+from swarmauri_workflowfixtures_local import (
     ScriptedDocumentModel,
-    demo_tokens,
+    ephemeral_tokens,
 )
 from swarmauri_workflow_delegatedresearch import DelegatedResearchWorkflow
 
@@ -13,7 +13,7 @@ pytestmark = pytest.mark.i9n
 async def test_three_hop_chain_has_real_agent_runs_and_narrowed_grants(
     tmp_path,
 ):
-    tokens, kid, issuer = await demo_tokens()
+    tokens, kid, issuer = await ephemeral_tokens()
     workflow = DelegatedResearchWorkflow.create(
         tmp_path,
         tokens=tokens,
@@ -54,7 +54,7 @@ async def test_three_hop_chain_has_real_agent_runs_and_narrowed_grants(
 
 
 async def test_state_driven_pause_resume_after_coordinator(tmp_path):
-    tokens, kid, issuer = await demo_tokens()
+    tokens, kid, issuer = await ephemeral_tokens()
     kwargs = dict(
         tokens=tokens,
         kid=kid,

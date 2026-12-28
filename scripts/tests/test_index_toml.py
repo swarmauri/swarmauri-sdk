@@ -83,15 +83,22 @@ def test_demo_layer_and_standalone_project():
     assert layers["60-plugins"] < layers["80-facades"] < layers["90-demos"]
     assert layers["90-demos"] < layers["95-tests"]
 
-    (demo,) = (
-        entry for entry in index["packages"]
-        if entry["id"] == "swarmauri-demo-delegated-https-agents"
-    )
-    assert demo["layer"] == "90-demos"
-    directory = ROOT / demo["path"]
-    assert (directory / "uv.lock").is_file()
-    manifest = tomllib.loads((directory / "pyproject.toml").read_text(encoding="utf-8"))
-    paths = {entry["path"] for entry in index["packages"]}
-    for source in manifest["tool"]["uv"]["sources"].values():
-        target = (directory / source["path"]).resolve()
-        assert target.relative_to(ROOT).as_posix() in paths
+    demos = [p for p in index["packages"] if p["layer"] == "90-demos"]
+    assert any(p["id"] == "swarmauri-demo-delegated-https-agents" for p in demos)
+    lower = {
+        p["path"]
+        for p in index["packages"]
+        if layers[p["layer"]] < layers["90-demos"]
+    }
+    for demo in demos:
+        directory = ROOT / demo["path"]
+        assert demo["metadata"]["swarmauri"]["workspace"] is False
+        assert (directory / "uv.lock").is_file()
+        manifest = tomllib.loads(
+            (directory / "pyproject.toml").read_text(encoding="utf-8")
+        )
+        assert manifest["project"]["name"] == demo["id"]
+        assert manifest["project"]["scripts"]
+        for source in manifest["tool"]["uv"]["sources"].values():
+            target = (directory / source["path"]).resolve()
+            assert target.relative_to(ROOT).as_posix() in lower

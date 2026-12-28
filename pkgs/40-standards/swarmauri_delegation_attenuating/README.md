@@ -120,11 +120,11 @@ This quick start is explicitly an import smoke check for `swarmauri_delegation_a
 
 ### Common Workflows
 
-Run the [local delegation demo](examples/delegation_demo.py) from the SDK
+Run the [local delegation demo](../../90-demos/swarmauri_demo_attenuating_delegation/README.md) from the SDK
 repository root with the package development dependencies.
 
 ```bash
-uv run --package swarmauri_delegation_attenuating --directory pkgs/40-standards/swarmauri_delegation_attenuating python examples/delegation_demo.py
+uv run --locked --directory pkgs/90-demos/swarmauri_demo_attenuating_delegation demo-attenuating-delegation
 ```
 
 The editor delegates read access for one document. The demo checks two

@@ -8192,11 +8192,24 @@ maturity = "experimental"
 workspace = true
 
 [[packages]]
+id = "swarmauri-workflowfixtures-local"
+path = "pkgs/40-standards/swarmauri_workflowfixtures_local"
+layer = "40-standards"
+order = 3
+order_reason = "Generate local credentials using the JWT service."
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "workflow"
+role = "fixture"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-workflow-documentassistant"
 path = "pkgs/40-standards/swarmauri_workflow_documentassistant"
 layer = "40-standards"
-order = 3
-order_reason = "Follows swarmauri-tokens-jwt within the layer."
+order = 4
+order_reason = "Follows the local workflow fixtures."
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "workflow"
@@ -11720,6 +11733,19 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-demo-attenuating-delegation"
+path = "pkgs/90-demos/swarmauri_demo_attenuating_delegation"
+layer = "90-demos"
+order_reason = "standalone demo composed from lower SDK layers"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "delegation"
+role = "demo"
+maturity = "demo"
+workspace = false
+
+[[packages]]
 id = "swarmauri-demo-delegated-https-agents"
 path = "pkgs/90-demos/swarmauri_demo_delegated_https_agents"
 layer = "90-demos"
@@ -11728,6 +11754,110 @@ order = 0
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "delegation"
+role = "demo"
+maturity = "demo"
+workspace = false
+
+[[packages]]
+id = "swarmauri-demo-delegated-research"
+path = "pkgs/90-demos/swarmauri_demo_delegated_research"
+layer = "90-demos"
+order_reason = "standalone demo composed from lower SDK layers"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "workflow"
+role = "demo"
+maturity = "demo"
+workspace = false
+
+[[packages]]
+id = "swarmauri-demo-document-assistant"
+path = "pkgs/90-demos/swarmauri_demo_document_assistant"
+layer = "90-demos"
+order_reason = "standalone demo composed from lower SDK layers"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "workflow"
+role = "demo"
+maturity = "demo"
+workspace = false
+
+[[packages]]
+id = "swarmauri-demo-execution-agent"
+path = "pkgs/90-demos/swarmauri_demo_execution_agent"
+layer = "90-demos"
+order_reason = "standalone demo composed from lower SDK layers"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "agent"
+role = "demo"
+maturity = "demo"
+workspace = false
+
+[[packages]]
+id = "swarmauri-demo-groq-skill-agent"
+path = "pkgs/90-demos/swarmauri_demo_groq_skill_agent"
+layer = "90-demos"
+order_reason = "standalone demo composed from lower SDK layers"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "agent"
+role = "demo"
+maturity = "demo"
+workspace = false
+
+[[packages]]
+id = "swarmauri-demo-http-ip-trust"
+path = "pkgs/90-demos/swarmauri_demo_http_ip_trust"
+layer = "90-demos"
+order_reason = "standalone demo composed from lower SDK layers"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "transport"
+role = "demo"
+maturity = "demo"
+workspace = false
+
+[[packages]]
+id = "swarmauri-demo-layout-engine"
+path = "pkgs/90-demos/swarmauri_demo_layout_engine"
+layer = "90-demos"
+order_reason = "standalone demo composed from lower SDK layers"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "layout"
+role = "demo"
+maturity = "demo"
+workspace = false
+
+[[packages]]
+id = "swarmauri-demo-package-maintenance"
+path = "pkgs/90-demos/swarmauri_demo_package_maintenance"
+layer = "90-demos"
+order_reason = "standalone demo composed from lower SDK layers"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "agent"
+role = "demo"
+maturity = "demo"
+workspace = false
+
+[[packages]]
+id = "swarmauri-demo-supervisor-agent"
+path = "pkgs/90-demos/swarmauri_demo_supervisor_agent"
+layer = "90-demos"
+order_reason = "standalone demo composed from lower SDK layers"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "agent"
 role = "demo"
 maturity = "demo"
 workspace = false

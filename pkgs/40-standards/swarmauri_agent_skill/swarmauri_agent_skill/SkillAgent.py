@@ -27,6 +27,7 @@ from swarmauri_base.conversations.ConversationBase import ConversationBase
 from swarmauri_base.llms.LLMBase import LLMBase
 from swarmauri_base.skills.SkillBase import SkillBase
 from swarmauri_base.skills.SkillMetadata import SkillMetadata
+from swarmauri_base.tool_llms.ToolLLMBase import ToolLLMBase
 from swarmauri_base.tools.ToolBase import ToolBase
 from swarmauri_core.messages.IMessage import IMessage
 from swarmauri_core.skills.ISkillLoader import ISkillLoader
@@ -42,7 +43,7 @@ from swarmauri_tool_skill_execution import SkillExecutionTool
 @ComponentBase.register_type(AgentBase, "SkillAgent")
 class SkillAgent(AgentSystemContextMixin, AgentConversationMixin, AgentBase):
     message_factory = SystemMessage
-    llm: SubclassUnion[LLMBase]
+    llm: Union[SubclassUnion[LLMBase], SubclassUnion[ToolLLMBase]]
     conversation: SubclassUnion[ConversationBase] = Field(
         default_factory=lambda: MaxSystemContextConversation(
             system_context="", max_size=100
@@ -136,7 +137,7 @@ class SkillAgent(AgentSystemContextMixin, AgentConversationMixin, AgentBase):
     @classmethod
     def from_skill_roots(
         cls,
-        llm: LLMBase,
+        llm: Union[LLMBase, ToolLLMBase],
         roots: Iterable[str],
         loader_cls: Any,
         **kwargs: Any,

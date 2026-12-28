@@ -1,7 +1,3 @@
-import subprocess
-import sys
-from pathlib import Path
-
 import pytest
 from swarmauri_agent_supervisor import AgentWorkerDriver
 from swarmauri_base.agents.AgentBase import AgentBase
@@ -41,38 +37,3 @@ async def test_worker_rejects_wrong_task_and_released_binding():
     driver.release("task", "inventory")
     with pytest.raises(PermissionError):
         await driver.step(snapshot("task"))
-
-
-@pytest.mark.unit
-@pytest.mark.parametrize(
-    "args,asked", [(["--deny"], True), (["--stock", "1"], False)]
-)
-def test_rejection_or_insufficient_stock_blocks_packing(args, asked):
-    script = Path(__file__).parents[2] / "docs/readme/usage.py"
-    run = subprocess.run(
-        [sys.executable, str(script), *args],
-        capture_output=True,
-        text=True,
-        timeout=30,
-        check=True,
-    )
-    assert "Inventory worker" in run.stdout
-    assert "Packing worker" not in run.stdout
-    assert ("approve Allow" in run.stdout) == asked
-    assert run.stdout.strip().endswith("stopped")
-
-
-@pytest.mark.unit
-def test_supervisor_routes_last_units_to_reservation():
-    script = Path(__file__).parents[2] / "docs/readme/usage.py"
-    run = subprocess.run(
-        [sys.executable, str(script), "--stock", "3"],
-        capture_output=True,
-        text=True,
-        timeout=30,
-        check=True,
-    )
-    assert "Reservation worker" in run.stdout
-    assert "Packing worker" not in run.stdout
-    assert "Decision start fulfill reserve" in run.stdout
-    assert run.stdout.strip().endswith("completed")

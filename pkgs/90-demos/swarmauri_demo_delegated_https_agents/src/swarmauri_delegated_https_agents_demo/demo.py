@@ -39,7 +39,7 @@ from swarmauri_invocationrecords_default import (
 )
 from swarmauri_permission_default import Permission
 from swarmauri_workflow_documentassistant.composition import create_runtime
-from swarmauri_workflow_documentassistant.demo import demo_tokens
+from swarmauri_workflowfixtures_local import ephemeral_tokens
 from swarmauri_workflow_documentassistant.tools import AuthorizedDocumentTool
 
 from swarmauri_invoker_default import DefaultInvoker
@@ -512,7 +512,7 @@ async def supervisor(folder, stack):
         "compared to the previous quarter.\nSource: demo data."
     )
     (folder / "private.txt").write_text("Internal draft.")
-    tokens, kid, issuer = await demo_tokens()
+    tokens, kid, issuer = await ephemeral_tokens()
     runtime = create_runtime(
         folder,
         tokens=tokens,

@@ -7,23 +7,17 @@ import json
 
 from swarmauri_permission_default import Permission
 from .DocumentAssistantWorkflow import DocumentAssistantWorkflow
-from .demo import ScriptedDocumentModel, demo_tokens
+from swarmauri_workflowfixtures_local import run_document_workflow
 
 
 async def run(directory):
-    tokens, kid, issuer = await demo_tokens()
-    workflow = DocumentAssistantWorkflow.create(
+    return await run_document_workflow(
+        DocumentAssistantWorkflow,
         directory,
-        tokens=tokens,
-        kid=kid,
-        issuer=issuer,
-        model_factory=ScriptedDocumentModel,
-        authorize=lambda subject, permission: subject == "demo:alice",
-        documents={"document:123": "Revenue increased by 12%."},
-        permission=Permission("documents:read", "document:123", "demo"),
+        Permission("documents:read", "document:123", "demo"),
+        "Revenue increased by 12%.",
+        "demo:alice",
     )
-    result = await workflow.run("demo:alice")
-    return result, workflow.runtime.events
 
 
 def main():

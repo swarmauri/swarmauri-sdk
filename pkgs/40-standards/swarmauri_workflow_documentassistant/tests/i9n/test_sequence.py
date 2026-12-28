@@ -1,9 +1,9 @@
 import pytest
 from swarmauri_permission_default import Permission
 from swarmauri_workflow_documentassistant import DocumentAssistantWorkflow
-from swarmauri_workflow_documentassistant.demo import (
+from swarmauri_workflowfixtures_local import (
     ScriptedDocumentModel,
-    demo_tokens,
+    ephemeral_tokens,
 )
 from swarmauri_workflow_documentassistant.login import OIDCAdmission
 
@@ -11,7 +11,7 @@ pytestmark = pytest.mark.i9n
 
 
 async def test_real_agent_tool_grants_and_restart(tmp_path):
-    tokens, kid, issuer = await demo_tokens()
+    tokens, kid, issuer = await ephemeral_tokens()
     kwargs = dict(
         tokens=tokens,
         kid=kid,
