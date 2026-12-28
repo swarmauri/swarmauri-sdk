@@ -16,7 +16,7 @@ covered 217 packages. The different scopes preclude a direct growth comparison.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 20 base | 1 | 1 | 1 | 1 | 0 |
 | 30 kernel | 40 | 5 | 5 | 40 | 2 |
-| 40 standards | 599 | 377 | 267 | 597 | 164 |
+| 40 standards | 599 | 257 | 267 | 597 | 164 |
 | Total | 640 | 263 | 273 | 638 | 166 |
 
 Each count refers to packages. The direct requirements span 52 distinct
