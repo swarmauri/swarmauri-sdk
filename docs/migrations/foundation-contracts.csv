@@ -251,7 +251,7 @@ Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/divergences/mixins.py,FDivergen
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/divergences/mixins.py,BregmanDivergenceMixin,evaluate
 Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/document_stores/DocumentStoreBase.py,DocumentStoreBase,"add_document, add_documents, get_document, get_all_documents, update_document, delete_document, document_count, dump, load"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/embeddings/EmbeddingBase.py,EmbeddingBase,
-Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/embeddings/VisionEmbeddingBase.py,VisionEmbeddingBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/embeddings/VisionEmbeddingBase.py,VisionEmbeddingBase,
 Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/ensembles/EnsembleBase.py,EnsembleBase,"add_model, remove_model, list_models, route_by_provider, aroute_by_provider, route, aroute, broadcast, abroadcast"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/evaluators/CompositeEvaluatorBase.py,CompositeEvaluatorBase,aggregate
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/evaluators/EvaluatorBase.py,EvaluatorBase,"evaluate, aggregate_scores, reset"
@@ -375,7 +375,7 @@ Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/tts/TTSBase.py,TTSBase,"add_all
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/vaults/VaultBase.py,VaultBase,"__init__, client"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/vector_stores/VectorStoreRetrieveMixin.py,VectorStoreRetrieveMixin,"vector_values, similarity_scores, top_k_indices"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/vector_stores/VectorStoreSaveLoadMixin.py,VectorStoreSaveLoadMixin,"save_store, load_store, save_parts, load_parts"
-Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/vector_stores/VisionVectorStoreBase.py,VisionVectorStoreBase,
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/vector_stores/VisionVectorStoreBase.py,VisionVectorStoreBase,
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/video_lipsync/LipSyncBase.py,LipSyncBase,"predict, apredict"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/vlms/VLMBase.py,VLMBase,"add_allowed_model, remove_allowed_model, predict_vision, apredict_vision, batch, abatch"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/workflows/WorkflowDefinitionBase.py,WorkflowDefinitionBase,
@@ -383,3 +383,9 @@ Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/xmp/EmbedXmpBase.py,EmbedXmpBas
 Hold,pkgs/50-community/swarmauri_tool_importmemorymodule/swarmauri_tool_importmemorymodule/ImportMemoryModuleTool.py,ImportMemoryModuleTool,"__call__, ensure_module"
 Hold,pkgs/40-standards/swarmauri_reflection/swarmauri_reflection/memoize.py,MemoizingMeta,__new__
 Hold,pkgs/40-standards/swarmauri_reflection/swarmauri_reflection/sql_log.py,SqlLogMeta,__new__
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/agents/IRealtimeInputAdapter.py,IRealtimeInputAdapter,adapt
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/agents/RealtimeInputAdapterBase.py,RealtimeInputAdapterBase,
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/agents/IRealtimeOutputAdapter.py,IRealtimeOutputAdapter,"handle, ahandle"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/agents/RealtimeOutputAdapterBase.py,RealtimeOutputAdapterBase,
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/embeddings/IVisionEmbedding.py,IVisionEmbedding,represent
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/vector_stores/IVisionVectorStore.py,IVisionVectorStore,find

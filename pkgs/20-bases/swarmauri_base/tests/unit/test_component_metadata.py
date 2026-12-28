@@ -84,6 +84,8 @@ def test_observer_family_contracts():
         assert model.__mro__.count(_ComponentMetadata) == 1
         assert DynamicBase._registry[model.__name__]["model_cls"] is model
     assert "_ComponentMetadata" not in DynamicBase._registry
+    assert "id" in ServiceMixin.__annotations__
+    assert ServiceMixin().id != ServiceMixin().id
     assert "_Identity" not in DynamicBase._registry
     assert DynamicBase._registry["ServiceMixin"]["mixin"]
     assert ComponentBase().id != ObserveBase().id
