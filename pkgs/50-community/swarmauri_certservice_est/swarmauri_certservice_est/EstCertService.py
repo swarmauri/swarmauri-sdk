@@ -16,6 +16,8 @@ from swarmauri_base.certs import CertificateEnrollmentBase
 from swarmauri_core.certs import CertificateOrder, EnrollmentStatus
 from swarmauri_core.transports import IHttpClient
 
+from .enrollment import bind_chain, load_request
+
 _LIMIT = 1024 * 1024
 
 
@@ -43,36 +45,6 @@ def _decode(headers, body):
     if not 1 <= len(certs) <= 64 or len(set(certs)) != len(certs):
         raise ValueError("Invalid certificate set")
     return certs
-
-
-def _order_chain(certs, request):
-    # This binds the response to the request. It does not grant trust.
-    matches = [c for c in certs if c.public_key() == request.public_key()]
-    if len(matches) != 1:
-        raise ValueError("Expected one certificate for the requested key")
-    leaf = matches[0]
-    try:
-        if leaf.extensions.get_extension_for_class(
-            x509.BasicConstraints
-        ).value.ca:
-            raise ValueError("Unexpected CA certificate")
-    except x509.ExtensionNotFound:
-        pass
-    chain = [leaf]
-    remaining = set(certs) - {leaf}
-    while remaining:
-        parents = [c for c in remaining if c.subject == chain[-1].issuer]
-        if len(parents) != 1:
-            raise ValueError("Ambiguous or unrelated issuer")
-        issuer = parents[0]
-        if not issuer.extensions.get_extension_for_class(
-            x509.BasicConstraints
-        ).value.ca:
-            raise ValueError("Issuer is not a CA")
-        chain[-1].verify_directly_issued_by(issuer)
-        chain.append(issuer)
-        remaining.remove(issuer)
-    return tuple(c.public_bytes(Encoding.DER) for c in chain)
 
 
 @ComponentBase.register_type(CertificateEnrollmentBase, "EstCertService")
@@ -117,14 +89,24 @@ class EstCertService(CertificateEnrollmentBase):
     def supports(self):
         return {"features": ("submit_csr", "renew_certificate", "cacerts")}
 
-    async def _exchange(self, op, csr=None):
+    def _reference_scope(self, op):
+        return f"{self.origin}|{self.label or ''}|{op}|".encode()
+
+    def _endpoint(self, op):
         prefix = f"{self.origin}.well-known/est/"
-        url = prefix + (self.label + "/" if self.label else "") + op
+        return prefix + (self.label + "/" if self.label else "") + op
+
+    async def _authorization(self, csr):
+        return {}
+
+    async def _exchange(self, op, csr=None):
+        url = self._endpoint(op)
         headers = {
             "Accept": "application/pkcs7-mime",
             "Accept-Encoding": "identity",
         }
         if csr is not None:
+            headers.update(await self._authorization(csr))
             headers["Content-Type"] = "application/pkcs10"
         async with self.client.astream(
             "GET" if csr is None else "POST",
@@ -162,19 +144,9 @@ class EstCertService(CertificateEnrollmentBase):
         return tuple(c.public_bytes(Encoding.DER) for c in certs)
 
     async def _enroll(self, op, csr):
-        if not 0 < len(csr) <= 65536:
-            raise ValueError("Invalid CSR length")
-        request = (
-            x509.load_pem_x509_csr
-            if csr.startswith(b"-----")
-            else x509.load_der_x509_csr
-        )(csr)
-        if not request.is_signature_valid:
-            raise ValueError("Invalid CSR signature")
+        request = load_request(csr)
         der = request.public_bytes(Encoding.DER)
-        ref = sha256(
-            f"{self.origin}|{self.label or ''}|{op}|".encode() + der
-        ).hexdigest()
+        ref = sha256(self._reference_scope(op) + der).hexdigest()
         status, headers, body = await self._exchange(op, der)
         if status == 202:
             return CertificateOrder(
@@ -186,7 +158,7 @@ class EstCertService(CertificateEnrollmentBase):
             return CertificateOrder(ref, EnrollmentStatus.DENIED)
         if status != 200:
             raise ValueError(f"EST enrollment failed ({status})")
-        chain = _order_chain(_decode(headers, body), request)
+        chain = bind_chain(_decode(headers, body), request)
         return CertificateOrder(ref, EnrollmentStatus.ISSUED, chain)
 
     async def submit_csr(self, csr: bytes) -> CertificateOrder:

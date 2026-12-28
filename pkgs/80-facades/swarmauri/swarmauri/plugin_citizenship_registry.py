@@ -1428,6 +1428,10 @@ class PluginCitizenshipRegistry:
         "swarmauri.cert_services.OpenBaoCertService": (
             "swarmauri_certservice_openbao.OpenBaoCertService"
         ),
+        "swarmauri.cert_services.TrufoCertService": "swarmauri_certservice_trufo.TrufoCertService",
+        "swarmauri.cert_services.SslComCertService": "swarmauri_certservice_sslcom.SslComCertService",
+        "swarmauri.cert_services.DigiCertCertService": "swarmauri_certservice_digicert.DigiCertCertService",
+        "swarmauri.cert_services.TrustAsiaCertService": "swarmauri_certservice_trustasia.TrustAsiaCertService",
         "swarmauri.cert_services.EstCertService": (
             "swarmauri_certservice_est.EstCertService"
         ),

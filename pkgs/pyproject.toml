@@ -337,6 +337,10 @@ members = [
     "50-community/swarmauri_certs_ocspverify",
     "50-community/swarmauri_certservice_aws_kms",
     "50-community/swarmauri_certservice_est",
+    "50-community/swarmauri_certservice_digicert",
+    "50-community/swarmauri_certservice_sslcom",
+    "50-community/swarmauri_certservice_trufo",
+    "50-community/swarmauri_certservice_trustasia",
     "50-community/swarmauri_certservice_gcpkms",
     "50-community/swarmauri_certservice_ms_adcs",
     "50-community/swarmauri_certservice_openbao",
@@ -1371,6 +1375,10 @@ swarmauri_certs_x509 = { workspace = true }
 swarmauri_certs_x509verify = { workspace = true }
 swarmauri_certservice_aws_kms = { workspace = true }
 swarmauri_certservice_est = { workspace = true }
+swarmauri_certservice_digicert = { workspace = true }
+swarmauri_certservice_sslcom = { workspace = true }
+swarmauri_certservice_trufo = { workspace = true }
+swarmauri_certservice_trustasia = { workspace = true }
 swarmauri_certservice_gcpkms = { workspace = true }
 swarmauri_certservice_ms_adcs = { workspace = true }
 swarmauri_certservice_openbao = { workspace = true }

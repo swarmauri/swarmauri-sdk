@@ -12,6 +12,10 @@ def test_cert_service_namespaces():
         )
     registry = PluginCitizenshipRegistry.SECOND_CLASS_REGISTRY
     for cls, pkg in [
+        ("TrufoCertService", "swarmauri_certservice_trufo"),
+        ("SslComCertService", "swarmauri_certservice_sslcom"),
+        ("DigiCertCertService", "swarmauri_certservice_digicert"),
+        ("TrustAsiaCertService", "swarmauri_certservice_trustasia"),
         ("EstCertService", "swarmauri_certservice_est"),
         ("OpenBaoCertService", "swarmauri_certservice_openbao"),
         ("C2paCertService", "swarmauri_certs_c2pa"),

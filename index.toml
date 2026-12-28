@@ -7966,6 +7966,58 @@ maturity = "community"
 workspace = true
 
 [[packages]]
+id = "swarmauri-certservice-digicert"
+path = "pkgs/50-community/swarmauri_certservice_digicert"
+layer = "50-community"
+order_reason = "uses swarmauri-certservice-est enrollment utilities"
+order = 1
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "certservice"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
+id = "swarmauri-certservice-sslcom"
+path = "pkgs/50-community/swarmauri_certservice_sslcom"
+layer = "50-community"
+order_reason = "uses swarmauri-certservice-est enrollment utilities"
+order = 1
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "certservice"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
+id = "swarmauri-certservice-trufo"
+path = "pkgs/50-community/swarmauri_certservice_trufo"
+layer = "50-community"
+order_reason = "uses swarmauri-certservice-est enrollment utilities"
+order = 1
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "certservice"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
+id = "swarmauri-certservice-trustasia"
+path = "pkgs/50-community/swarmauri_certservice_trustasia"
+layer = "50-community"
+order_reason = "uses swarmauri-certservice-est enrollment utilities"
+order = 1
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "certservice"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
 id = "swarmauri-certservice-gcpkms"
 path = "pkgs/50-community/swarmauri_certservice_gcpkms"
 layer = "50-community"
