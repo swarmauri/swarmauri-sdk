@@ -31,12 +31,12 @@ from swarmauri_base.tool_llms.ToolLLMBase import ToolLLMBase
 from swarmauri_base.tools.ToolBase import ToolBase
 from swarmauri_core.messages.IMessage import IMessage
 from swarmauri_core.skills.ISkillLoader import ISkillLoader
-from swarmauri_standard.conversations.MaxSystemContextConversation import (
+from swarmauri_conversation_maxsystemcontext import (
     MaxSystemContextConversation,
 )
-from swarmauri_standard.messages.HumanMessage import HumanMessage
-from swarmauri_standard.messages.SystemMessage import SystemMessage
-from swarmauri_standard.toolkits.Toolkit import Toolkit
+from swarmauri_message_human.HumanMessage import HumanMessage
+from swarmauri_message_system.SystemMessage import SystemMessage
+from swarmauri_toolkit_default.Toolkit import Toolkit
 from swarmauri_tool_skill_execution import SkillExecutionTool
 
 

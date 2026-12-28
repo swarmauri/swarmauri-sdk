@@ -4,10 +4,10 @@ from swarmauri_base.agents.AgentBase import AgentBase
 from swarmauri_base.ComponentBase import ComponentBase, SubclassUnion
 from swarmauri_base.conversations.ConversationBase import ConversationBase
 
-from swarmauri_standard.conversations.MaxSystemContextConversation import (
+from swarmauri_conversation_maxsystemcontext import (
     MaxSystemContextConversation,
 )
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_message_human.HumanMessage import HumanMessage
 
 
 @ComponentBase.register_type(AgentBase, "QAAgent")

@@ -1,8 +1,8 @@
 import pytest
 import os
 from swarmauri_llm_hyperbolic.HyperbolicVLM import HyperbolicVLM
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
 from dotenv import load_dotenv
 
 

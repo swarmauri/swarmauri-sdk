@@ -80,7 +80,7 @@ def test_small_dependency_family_selection():
 def test_ram_capacity_boundary():
     from scripts.sdk_ram import eligible
 
-    member = "30-standard-kernel/swarmauri_utils_image"
+    member = "40-standards/swarmauri_utils_image"
     assert not eligible(member, 96 * 1024**2 - 1, versions=["3.12"])
     assert eligible(member, 96 * 1024**2, versions=["3.12"])
 
@@ -103,7 +103,7 @@ def test_vector_stores_reuse_the_job_cache():
     [
         "40-standards/swarmauri_middleware_session",
         "40-standards/swarmauri_measurement_coverage",
-        "30-standard-kernel/swarmauri_utils_image",
+        "40-standards/swarmauri_utils_image",
     ],
 )
 def test_multiple_versions_keep_one_job_cache(member):

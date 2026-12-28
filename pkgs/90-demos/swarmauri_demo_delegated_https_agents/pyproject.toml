@@ -15,6 +15,8 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
+    "swarmauri_conversation_default>=0.1.0,<0.2",
+    "swarmauri_toolkit_default>=0.1.0,<0.2",
     "swarmauri_keyprovider_local==0.11.1",
     "swarmauri_tokens_jwt==0.11.0",
     "cryptography>=43",
@@ -31,7 +33,7 @@ dependencies = [
     "swarmauri_runstore_sqlite==0.1.0",
     "swarmauri_schemaconverter_chatcompletions==0.1.0",
     "swarmauri_serviceregistry_default==0.1.0",
-    "swarmauri_standard==0.12.0",
+
     "swarmauri_toolllm_default==0.1.0",
     "swarmauri_transport_asgi==0.11.0",
     "swarmauri_transport_httpx==0.1.1",
@@ -44,6 +46,8 @@ license-files = ["LICENSE", "NOTICE"]
 delegated-https-agents = "swarmauri_delegated_https_agents_demo.demo:cli"
 
 [tool.uv.sources]
+swarmauri_conversation_default = { path = "../../40-standards/swarmauri_conversation_default", editable = true }
+swarmauri_toolkit_default = { path = "../../40-standards/swarmauri_toolkit_default", editable = true }
 swarmauri_keyprovider_local = { path = "../../40-standards/swarmauri_keyprovider_local", editable = true }
 swarmauri_tokens_jwt = { path = "../../40-standards/swarmauri_tokens_jwt", editable = true }
 swarmauri_agent_tool = { path = "../../40-standards/swarmauri_agent_tool", editable = true }
@@ -59,7 +63,6 @@ swarmauri_permission_explicit = { path = "../../40-standards/swarmauri_permissio
 swarmauri_runstore_sqlite = { path = "../../40-standards/swarmauri_runstore_sqlite", editable = true }
 swarmauri_schemaconverter_chatcompletions = { path = "../../40-standards/swarmauri_schemaconverter_chatcompletions", editable = true }
 swarmauri_serviceregistry_default = { path = "../../40-standards/swarmauri_serviceregistry_default", editable = true }
-swarmauri_standard = { path = "../../30-standard-kernel/swarmauri_standard", editable = true }
 swarmauri_toolllm_default = { path = "../../40-standards/swarmauri_toolllm_default", editable = true }
 swarmauri_transport_asgi = { path = "../../40-standards/swarmauri_transport_asgi", editable = true }
 swarmauri_transport_httpx = { path = "../../40-standards/swarmauri_transport_httpx", editable = true }

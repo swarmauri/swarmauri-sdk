@@ -5,7 +5,7 @@ from typing import List, Literal
 from pydantic import SecretStr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.vlms.VLMBase import VLMBase
-from swarmauri_standard.conversations.Conversation import Conversation
+from swarmauri_conversation_default.Conversation import Conversation
 from swarmauri_llm_mistral.MistralModel import MistralModel
 
 

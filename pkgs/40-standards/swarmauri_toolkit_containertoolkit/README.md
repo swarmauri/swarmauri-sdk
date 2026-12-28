@@ -249,7 +249,6 @@ The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/b
 - [swarmauri_tool_runbashscript](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_runbashscript/README.md): Start an explicit Bash script and return its process handle.
 - [swarmauri_tool_runcommand](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_runcommand/README.md): Start a command and return its process handle.
 - [swarmauri_tool_writestdin](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_writestdin/README.md): Write text to an existing process or close its input.
-- [swarmauri_standard](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/README.md): First-party Swarmauri standard components for agents, tools, parsers, vectors, model adapters, and composable intelligence workflows.
 
 ### Project Links
 

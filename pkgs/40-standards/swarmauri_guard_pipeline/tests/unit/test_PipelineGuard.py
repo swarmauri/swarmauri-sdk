@@ -52,10 +52,10 @@ def test_child_denial():
 @pytest.mark.unit
 def test_before_task_dispatch():
     from swarmauri_base.guardrails import GuardrailDenied
-    from swarmauri_base.pipelines.PipelineBase import PipelineBase
+    from swarmauri_pipeline_default import Pipeline
 
     calls = []
-    pipeline = PipelineBase(guard=policy)
+    pipeline = Pipeline(guard=policy)
     pipeline.add_task(calls.append, 1)
     with pytest.raises(GuardrailDenied):
         pipeline.execute()

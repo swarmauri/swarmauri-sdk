@@ -3,7 +3,7 @@
 import pytest
 from swarmauri_base.tools.ToolBase import ToolBase
 from swarmauri_base.tools.ToolExecutionPolicy import ToolExecutionPolicy
-from swarmauri_base.tools.ToolExecutorBase import ToolExecutorBase
+from swarmauri_toolexecutor_default import ToolExecutor
 from swarmauri_base.invocations import (
     EdgeAuthorizationBinding,
     InvocationContext,
@@ -37,7 +37,7 @@ async def test_tool_preserves_approval_and_call_id(approved):
         require_approval=True, approval_callback=lambda req: approved
     )
     invoker = ToolInvoker(
-        edge=edge, tool=Reader(), executor=ToolExecutorBase(policy=policy)
+        edge=edge, tool=Reader(), executor=ToolExecutor(policy=policy)
     )
     outcome = await invoker.invoke(request, context)
     assert outcome.invocation_id == outcome.value.call_id == "id"

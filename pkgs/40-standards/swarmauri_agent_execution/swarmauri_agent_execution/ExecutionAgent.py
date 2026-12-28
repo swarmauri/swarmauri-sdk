@@ -1,5 +1,6 @@
 """Coordinate bounded task decisions, checkpoints and human review."""
 
+import asyncio
 import json
 import time
 from dataclasses import dataclass, field
@@ -77,6 +78,14 @@ class ExecutionAgent(ExecutionAgentBase):
     skills: tuple[ISkill, ...] = Field(default=(), exclude=True)
     lifetime: int = Field(default=600, gt=0)
     _runs: dict[str, _Run] = PrivateAttr(default_factory=dict)
+
+    def exec(self, input_str="", llm_kwargs=None):
+        return asyncio.run(self.aexec(input_str, llm_kwargs))
+
+    async def aexec(self, input_str="", llm_kwargs=None):
+        if llm_kwargs:
+            raise ValueError("Configure the decision provider directly")
+        return await self.run(self.submit(input_str))
 
     def submit(self, objective):
         """Admit an objective within the configured permissions."""

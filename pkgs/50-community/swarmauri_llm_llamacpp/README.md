@@ -104,8 +104,8 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from swarmauri_llm_llamacpp import LlamaCppModel
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
 
 conversation = Conversation()
 conversation.add_message(
@@ -134,8 +134,8 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from swarmauri_llm_llamacpp import LlamaCppModel
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
 
 conversation = Conversation()
 conversation.add_message(
@@ -158,8 +158,8 @@ Start a `llama.cpp` server that exposes an OpenAI-compatible API before creating
 
 ```python
 from swarmauri_llm_llamacpp import LlamaCppModel
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
 
 conversation = Conversation()
 conversation.add_message(HumanMessage(content="Write a short haiku about local inference."))
@@ -176,8 +176,8 @@ for token in model.stream(conversation=conversation):
 import asyncio
 
 from swarmauri_llm_llamacpp import LlamaCppModel
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
 
 
 async def main() -> None:

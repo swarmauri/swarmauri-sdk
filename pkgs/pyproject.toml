@@ -50,12 +50,12 @@ requires-dist = ["numpy>=1.18.5", "scipy>=1.7.0", "smart_open>=1.8.1"]
 [tool.uv.workspace]
 members = [
     "40-standards/swarmauri_guardrail_default",
-    "30-standard-kernel/swarmauri_message_agent",
-    "30-standard-kernel/swarmauri_message_answer",
-    "30-standard-kernel/swarmauri_message_question",
-    "30-standard-kernel/swarmauri_parameter_default",
-    "30-standard-kernel/swarmauri_tool_dynamic",
-    "30-standard-kernel/swarmauri_toolexecutor_default",
+    "40-standards/swarmauri_message_agent",
+    "40-standards/swarmauri_message_answer",
+    "40-standards/swarmauri_message_question",
+    "40-standards/swarmauri_parameter_default",
+    "40-standards/swarmauri_tool_dynamic",
+    "40-standards/swarmauri_toolexecutor_default",
     "40-standards/media_signer",
     "40-standards/swarmauri_toolkit_gsvault",
     "40-standards/swarmauri_authenticator_tba",
@@ -78,7 +78,7 @@ members = [
     "40-standards/swarmauri_chunker_sentence",
     "40-standards/swarmauri_chunker_slidingwindow",
     "40-standards/swarmauri_dataconnector_googledrive",
-    "30-standard-kernel/swarmauri_document_default",
+    "40-standards/swarmauri_document_default",
     "40-standards/swarmauri_embedding_cohere",
     "40-standards/swarmauri_embedding_gemini",
     "40-standards/swarmauri_embedding_local_tfidf",
@@ -302,7 +302,7 @@ members = [
     "40-standards/swarmauri_pseudometric_projectionpseudometricr2",
     "40-standards/swarmauri_pseudometric_zero",
     "40-standards/swarmauri_ratelimit_tokenbucket",
-    "30-standard-kernel/swarmauri_retry_http",
+    "40-standards/swarmauri_retry_http",
     "40-standards/swarmauri_seminorm_coordinateprojection",
     "40-standards/swarmauri_seminorm_lp",
     "40-standards/swarmauri_seminorm_partialsum",
@@ -324,7 +324,7 @@ members = [
     "40-standards/swarmauri_swarm_default",
     "40-standards/swarmauri_taskstrategy_roundrobin",
     "40-standards/swarmauri_transport_pubsub",
-    "30-standard-kernel/swarmauri_vector_default",
+    "40-standards/swarmauri_vector_default",
     "40-standards/swarmauri_vectorstore_local_tfidf",
     "15-values/swarmauri_values",
     "20-bases/swarmauri_base",
@@ -393,7 +393,7 @@ members = [
     "50-community/swarmauri_matrix_hamming74",
     "50-community/swarmauri_measurement_mutualinformation",
     "50-community/swarmauri_measurement_tokencountestimator",
-    "30-standard-kernel/swarmauri_metric_hamming",
+    "40-standards/swarmauri_metric_hamming",
     "50-community/swarmauri_middleware_circuitbreaker",
     "50-community/swarmauri_middleware_ratepolicy",
     "50-community/swarmauri_ocr_pytesseract",
@@ -690,7 +690,7 @@ members = [
     "40-standards/swarmauri_tracing",
     "40-standards/swarmauri_tts_hyperbolic",
     "40-standards/swarmauri_tts_playht_retired",
-    "30-standard-kernel/swarmauri_utils_image",
+    "40-standards/swarmauri_utils_image",
     "40-standards/swarmauri_embedding_nmf",
     "40-standards/swarmauri_evaluator_abstractmethods",
     "40-standards/swarmauri_evaluator_anyusage",
@@ -897,7 +897,26 @@ members = [
     "80-facades/swarmauri",
     "95-tests/swarmauri_tests_lean_proof",
     "95-tests/swarmauri_tests_workflow",
-    "30-standard-kernel/swarmauri_standard",
+    "40-standards/swarmauri_conversation_default",
+    "40-standards/swarmauri_conversation_maxsize",
+    "40-standards/swarmauri_conversation_maxsystemcontext",
+    "40-standards/swarmauri_conversation_sessioncache",
+    "40-standards/swarmauri_message_human",
+    "40-standards/swarmauri_message_function",
+    "40-standards/swarmauri_message_system",
+    "40-standards/swarmauri_factory_resource",
+    "40-standards/swarmauri_factory_agent",
+    "40-standards/swarmauri_toolkit_default",
+    "40-standards/swarmauri_tool_addition",
+    "40-standards/swarmauri_tool_calculator",
+    "40-standards/swarmauri_tool_codeextractor",
+    "50-community/swarmauri_tool_codeinterpreter",
+    "50-community/swarmauri_tool_importmemorymodule",
+    "50-community/swarmauri_tool_jsonrequests",
+    "40-standards/swarmauri_tool_temperatureconverter",
+    "40-standards/swarmauri_chat_support",
+    "60-plugins/swarmauri_test_support",
+    "40-standards/swarmauri_reflection",
     "00-typing/swarmauri_typing",
 ]
 
@@ -1315,7 +1334,26 @@ swarmauri_core = { workspace = true }
 swarmauri_process_docker = { workspace = true }
 swarmauri_process_kubernetes = { workspace = true }
 swarmauri_process_subprocess = { workspace = true }
-swarmauri_standard = { workspace = true }
+swarmauri_conversation_default = { workspace = true }
+swarmauri_conversation_maxsize = { workspace = true }
+swarmauri_conversation_maxsystemcontext = { workspace = true }
+swarmauri_conversation_sessioncache = { workspace = true }
+swarmauri_message_human = { workspace = true }
+swarmauri_message_function = { workspace = true }
+swarmauri_message_system = { workspace = true }
+swarmauri_factory_resource = { workspace = true }
+swarmauri_factory_agent = { workspace = true }
+swarmauri_toolkit_default = { workspace = true }
+swarmauri_tool_addition = { workspace = true }
+swarmauri_tool_calculator = { workspace = true }
+swarmauri_tool_codeextractor = { workspace = true }
+swarmauri_tool_codeinterpreter = { workspace = true }
+swarmauri_tool_importmemorymodule = { workspace = true }
+swarmauri_tool_jsonrequests = { workspace = true }
+swarmauri_tool_temperatureconverter = { workspace = true }
+swarmauri_chat_support = { workspace = true }
+swarmauri_test_support = { workspace = true }
+swarmauri_reflection = { workspace = true }
 swarmauri_agent_skill = { workspace = true }
 swarmauri_agent_realtime = { workspace = true }
 swarmauri_tool_activateskill = { workspace = true }

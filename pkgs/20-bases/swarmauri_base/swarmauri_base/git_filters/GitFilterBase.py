@@ -5,11 +5,18 @@ import io
 from abc import abstractmethod
 from typing import BinaryIO
 
+from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
+from typing import Literal
+from pydantic import Field
 from swarmauri_core.git_filters import IGitFilter
 
 
-class GitFilterBase(IGitFilter):
+@ComponentBase.register_model()
+class GitFilterBase(IGitFilter, ComponentBase):
     """Base class providing ``clean`` and ``smudge`` helpers."""
+
+    resource: str = Field(default=ResourceTypes.GIT_FILTER.value, frozen=True)
+    type: Literal["GitFilterBase"] = "GitFilterBase"
 
     @abstractmethod
     def upload(

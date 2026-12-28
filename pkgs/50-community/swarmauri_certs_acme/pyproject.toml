@@ -32,7 +32,6 @@ dependencies = [
     "cryptography",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_standard>=0.12.0,<0.13",
 ]
 keywords = [
     "swarmauri",
@@ -61,7 +60,6 @@ perf = ["pytest-benchmark>=4.0.0"]
 [tool.uv.sources]
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 
 [tool.pytest.ini_options]
 norecursedirs = ["combined", "scripts"]

@@ -50,6 +50,8 @@ class ComponentBase(LoggerMixin, _ComponentMetadata):
 class ResourceTypes(Enum):
     """Enumeration of built-in resource type names."""
 
+    GIT_FILTER = "GitFilter"
+    PROCESS_BACKEND = "ProcessBackend"
     CREDENTIAL_PROVIDER = "CredentialProvider"
     CREDENTIAL_BROKER = "CredentialBroker"
     AUTHENTICATOR = "Authenticator"

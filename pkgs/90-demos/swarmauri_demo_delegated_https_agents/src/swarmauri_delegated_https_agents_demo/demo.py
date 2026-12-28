@@ -29,9 +29,9 @@ from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_base.crypto import CryptoKeyRef
 
 
-from swarmauri_standard.toolkits.Toolkit import Toolkit
+from swarmauri_toolkit_default.Toolkit import Toolkit
 from swarmauri_agent_tool.ToolAgent import ToolAgent
-from swarmauri_standard.conversations.Conversation import Conversation
+from swarmauri_conversation_default.Conversation import Conversation
 from swarmauri_base.invocations import (
     EdgeAuthorizationBinding,
     InvocationContext,
@@ -496,7 +496,8 @@ async def supervisor(folder, stack):
         "swarmauri_authoritystrategy_broker",
         "swarmauri_invocationendpoint_default",
         "swarmauri_inference_chatcompletions",
-        "swarmauri_standard",
+        "swarmauri_conversation_default",
+        "swarmauri_toolkit_default",
         "swarmauri_schemaconverter_tool",
         "swarmauri_schemaconverter_chatcompletions",
         "swarmauri_llm_llamacpp",

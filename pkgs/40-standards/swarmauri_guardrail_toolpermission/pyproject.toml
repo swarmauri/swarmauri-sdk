@@ -26,6 +26,7 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 ToolPermissionGuardrail = "swarmauri_guardrail_toolpermission:ToolPermissionGuardrail"
 
 [tool.uv.sources]
+swarmauri_toolexecutor_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 
@@ -84,6 +85,7 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "swarmauri_toolexecutor_default",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "pytest-timeout>=2.3.1",

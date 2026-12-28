@@ -2,9 +2,8 @@ import httpx
 import yaml
 from typing import Dict, List, Optional, Any, Literal
 from pydantic import Field, PrivateAttr
-from importlib import import_module
 
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_parameter_default.Parameter import Parameter
 from swarmauri_base.tools.ToolBase import ToolBase
 from swarmauri_base.ComponentBase import ComponentBase
 
@@ -77,12 +76,6 @@ class HTTPLoadedTool(ToolBase):
             if not isinstance(entry, dict):
                 raise ValueError("Each component entry must be a mapping")
 
-            comp_type = entry.get("type")
-            if isinstance(comp_type, str):
-                try:
-                    import_module(f"swarmauri_standard.tools.{comp_type}")
-                except Exception:  # pragma: no cover - optional import failure
-                    pass
             loaded_components.append(self._hydrate_tool(entry))
         return loaded_components
 

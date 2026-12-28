@@ -967,6 +967,7 @@ dependencies = [
     { name = "pyyaml" },
     { name = "swarmauri-core" },
     { name = "swarmauri-typing" },
+    { name = "swarmauri-values" },
     { name = "toml" },
 ]
 
@@ -979,6 +980,7 @@ requires-dist = [
     { name = "pyyaml", specifier = ">=6.0.2" },
     { name = "swarmauri-core", editable = "../../10-interfaces/swarmauri_core" },
     { name = "swarmauri-typing", editable = "../../00-typing/swarmauri_typing" },
+    { name = "swarmauri-values", editable = "../../15-values/swarmauri_values" },
     { name = "toml", specifier = ">=0.10.2" },
     { name = "tomli", marker = "python_full_version < '3.11'", specifier = ">=2.0" },
 ]
@@ -1188,7 +1190,6 @@ dev = [
     { name = "swarmauri-execution-default", editable = "../../40-standards/swarmauri_execution_default" },
     { name = "swarmauri-runstore-sqlite", editable = "../../40-standards/swarmauri_runstore_sqlite" },
     { name = "swarmauri-serviceregistry-default", editable = "../../40-standards/swarmauri_serviceregistry_default" },
-    { name = "swarmauri-standard", editable = "../../30-standard-kernel/swarmauri_standard" },
     { name = "swarmauri-taskstore-sqlite", editable = "../../40-standards/swarmauri_taskstore_sqlite" },
     { name = "swarmauri-taskstrategy-roundrobin", editable = "../../40-standards/swarmauri_taskstrategy_roundrobin" },
 ]
@@ -1237,6 +1238,28 @@ dev = [
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
     { name = "ruff", specifier = ">=0.9.9" },
     { name = "toml", specifier = ">=0.10.2" },
+]
+
+[[package]]
+name = "swarmauri-values"
+version = "0.1.0"
+source = { editable = "../../15-values/swarmauri_values" }
+dependencies = [
+    { name = "pydantic" },
+    { name = "swarmauri-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "pydantic", specifier = ">=2.0" },
+    { name = "swarmauri-core", editable = "../../10-interfaces/swarmauri_core" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest", specifier = ">=8" },
+    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
+    { name = "ruff", specifier = ">=0.9.9" },
 ]
 
 [[package]]

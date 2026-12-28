@@ -12,14 +12,14 @@ from swarmauri_base.llms.LLMBase import LLMBase
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
 from swarmauri_core.messages import IMessage
 
-from swarmauri_standard.conversations.MaxSystemContextConversation import (
+from swarmauri_conversation_maxsystemcontext import (
     MaxSystemContextConversation,
 )
-from swarmauri_standard.conversations.SessionCacheConversation import (
+from swarmauri_conversation_sessioncache.SessionCacheConversation import (
     SessionCacheConversation,
 )
-from swarmauri_standard.messages.HumanMessage import HumanMessage
-from swarmauri_standard.messages.SystemMessage import SystemMessage
+from swarmauri_message_human.HumanMessage import HumanMessage
+from swarmauri_message_system.SystemMessage import SystemMessage
 
 
 @ComponentBase.register_type(AgentBase, "RagAgent")

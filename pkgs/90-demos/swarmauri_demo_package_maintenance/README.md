@@ -247,7 +247,6 @@ The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/b
 - [swarmauri_agent_runner](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_runner/README.md): Run model tool calls and resume checkpointed human interactions.
 - [swarmauri_runstore_sqlite](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_runstore_sqlite/README.md): SQLite checkpoint storage for resumable Swarmauri agent runs.
 - [swarmauri_toolkit_containertoolkit](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_toolkit_containertoolkit/README.md): Toolkit bundling container management tools.
-- [swarmauri_standard](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/README.md): First-party Swarmauri standard components for agents, tools, parsers, vectors, model adapters, and composable intelligence workflows.
 
 ### Project Links
 

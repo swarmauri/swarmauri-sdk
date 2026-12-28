@@ -34,7 +34,6 @@ dependencies = [
     "spacy-lookups-data>=1.0.5",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_standard>=0.12.0,<0.13",
 ]
 keywords = [
     "swarmauri",
@@ -55,7 +54,6 @@ swarmauri_document_default = { workspace = true }
 swarmauri_tests_pylicense = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 # en-core-web-sm = { git = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.0.0/en_core_web_sm-3.0.0.tar.gz" }
 
 

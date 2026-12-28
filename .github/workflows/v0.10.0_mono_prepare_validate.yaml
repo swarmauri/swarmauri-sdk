@@ -54,7 +54,7 @@ jobs:
               for member in members
               if member.split("/", 1)[0] in {
                   "00-typing", "10-interfaces", "15-values", "20-bases",
-                  "30-standard-kernel", "80-facades",
+                  "80-facades",
               }
           ]
           remaining = [member for member in members if member not in first_batch]

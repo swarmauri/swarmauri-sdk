@@ -3,6 +3,9 @@ from collections.abc import Callable
 from threading import Lock, Timer
 from uuid import uuid4
 
+from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
+from typing import Literal
+from pydantic import Field, PrivateAttr
 from swarmauri_core.processes import (
     IProcessBackend,
     IProcessHandle,
@@ -57,8 +60,21 @@ if root.exists():
 """
 
 
-class ContainerProcessBackendBase(IProcessBackend):
+@ComponentBase.register_model()
+class ContainerProcessBackendBase(IProcessBackend, ComponentBase):
     """Share process control across container command transports."""
+
+    resource: str = Field(
+        default=ResourceTypes.PROCESS_BACKEND.value, frozen=True
+    )
+    type: Literal["ContainerProcessBackendBase"] = (
+        "ContainerProcessBackendBase"
+    )
+
+    _request_factory: Callable[..., IProcessRequest] = PrivateAttr()
+    _lock = PrivateAttr(default_factory=Lock)
+    _runs: dict = PrivateAttr(default_factory=dict)
+    transport: IProcessBackend = Field(exclude=True)
 
     def __init__(
         self,
@@ -66,10 +82,8 @@ class ContainerProcessBackendBase(IProcessBackend):
         *,
         request_factory: Callable[..., IProcessRequest],
     ):
+        super().__init__(transport=transport)
         self._request_factory = request_factory
-        self.transport = transport
-        self._runs = {}
-        self._lock = Lock()
 
     def _exec(self, workspace: str, argv: tuple[str, ...], interactive=False):
         raise NotImplementedError

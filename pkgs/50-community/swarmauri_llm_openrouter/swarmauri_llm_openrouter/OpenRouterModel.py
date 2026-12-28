@@ -14,7 +14,7 @@ from swarmauri_provider_openrouter import (
     OpenRouterProvider,
     OpenRouterProviderPreferences,
 )
-from swarmauri_standard.messages.AgentMessage import AgentMessage
+from swarmauri_message_agent.AgentMessage import AgentMessage
 
 from ._client import (
     aclose_client,

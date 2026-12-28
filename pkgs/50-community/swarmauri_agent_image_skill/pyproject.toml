@@ -40,7 +40,6 @@ swarmauri_skill_image_generation = { workspace = true }
 swarmauri_skill_image_signing = { workspace = true }
 swarmauri_storage_memory = { workspace = true }
 swarmauri_storage_file = { workspace = true }
-swarmauri_standard = { workspace = true }
 
 [tool.pytest.ini_options]
 markers = ["unit: Unit tests", "i9n: Integration tests"]
@@ -52,7 +51,7 @@ build-backend = "poetry.core.masonry.api"
 [dependency-groups]
 dev = [
     "swarmauri_llm_openai",
-"pytest>=8", "ruff>=0.9.9", "readme-standards==0.1.6; python_version >= '3.11'", "swarmauri_keyprovider_inmemory", "swarmauri_storage_memory", "swarmauri_storage_file", "swarmauri_standard>=0.12.0,<0.13; python_version >= '3.11'"]
+"pytest>=8", "ruff>=0.9.9", "readme-standards==0.1.6; python_version >= '3.11'", "swarmauri_keyprovider_inmemory", "swarmauri_storage_memory", "swarmauri_storage_file", ]
 
 [tool.readme_standards]
 policy = "package-guide-v1"

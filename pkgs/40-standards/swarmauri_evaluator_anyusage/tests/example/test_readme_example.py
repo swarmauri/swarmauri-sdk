@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from swarmauri_base.programs.ProgramBase import ProgramBase
+from swarmauri_program_default import Program
 from swarmauri_evaluator_anyusage import AnyTypeUsageEvaluator
 
 
@@ -24,7 +24,7 @@ def test_readme_usage_example(tmp_path: Path) -> None:
         encoding="utf-8",
     )
 
-    program = ProgramBase()
+    program = Program()
     program.name = tmp_path.name
     program.path = str(tmp_path)
 

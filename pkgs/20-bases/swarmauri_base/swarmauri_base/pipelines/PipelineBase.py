@@ -1,9 +1,6 @@
-from collections.abc import Callable
-from typing import Any
 
 from pydantic import ConfigDict, Field
 from swarmauri_core.pipelines.IPipeline import IPipeline
-from swarmauri_base.pipelines.enums import PipelineStatus
 
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 from swarmauri_base.guardrails import GuardrailMixin
@@ -11,10 +8,7 @@ from swarmauri_base.guardrails import GuardrailMixin
 
 @ComponentBase.register_model()
 class PipelineBase(GuardrailMixin, IPipeline, ComponentBase):
-    """
-    Base class providing default behavior for task orchestration,
-    error handling, and result aggregation.
-    """
+    """Shared component identity and execution guard boundary."""
 
     _guard_operations = {"execute": "pipeline.execute"}
     resource: str | None = Field(
@@ -22,79 +16,3 @@ class PipelineBase(GuardrailMixin, IPipeline, ComponentBase):
     )
     model_config = ConfigDict(extra="forbid", arbitrary_types_allowed=True)
     type: str = "PipelineBase"
-
-    # Pydantic model fields
-    tasks: list[dict[str, Any]] = Field(default_factory=list)
-    parallel: bool = Field(default=False)
-    _results: list[Any] = list
-    _status: PipelineStatus = PipelineStatus.PENDING
-    _error_handler: Callable[[Exception], Any] | None = None
-
-    def add_task(self, task: Callable, *args: Any, **kwargs: Any) -> None:
-        """
-        Add a task to the pipeline.
-
-        :param task: Callable task to be executed
-        :param args: Positional arguments for the task
-        :param kwargs: Keyword arguments for the task
-        """
-        task_entry = {"callable": task, "args": args, "kwargs": kwargs}
-        self.tasks.append(task_entry)
-
-    def execute(self, *args: Any, **kwargs: Any) -> list[Any]:
-        """
-        Execute pipeline tasks.
-
-        :return: List of results from pipeline execution
-        """
-        try:
-            self._status = PipelineStatus.RUNNING
-            self._results = []
-
-            if self.parallel:
-                # Implement parallel execution logic
-                from concurrent.futures import ThreadPoolExecutor
-
-                with ThreadPoolExecutor() as executor:
-                    futures = [
-                        executor.submit(
-                            task["callable"], *task["args"], **task["kwargs"]
-                        )
-                        for task in self.tasks
-                    ]
-                    self._results = [future.result() for future in futures]
-            else:
-                # Sequential execution
-                for task in self.tasks:
-                    result = task["callable"](*task["args"], **task["kwargs"])
-                    self._results.append(result)
-
-            self._status = PipelineStatus.COMPLETED
-            return self._results
-
-        except Exception as e:
-            self._status = PipelineStatus.FAILED
-            raise RuntimeError(f"Pipeline execution failed: {e}")
-
-    def get_status(self) -> PipelineStatus:
-        """
-        Get the current status of the pipeline.
-
-        :return: Current pipeline status
-        """
-        return self._status
-
-    def reset(self) -> None:
-        """
-        Reset the pipeline to its initial state.
-        """
-        self._results = []
-        self._status = PipelineStatus.PENDING
-
-    def get_results(self) -> list[Any]:
-        """
-        Get the results of the pipeline execution.
-
-        :return: List of results
-        """
-        return self._results

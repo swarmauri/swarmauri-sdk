@@ -279,7 +279,7 @@ See the [README policy](https://github.com/swarmauri/swarmauri-sdk/blob/master/t
 
 ### Lifecycle and Migration
 
-Use this scalar measurement for the former min_length result from MiscMeasurement. See the [migration guide](../../30-standard-kernel/swarmauri_standard/COMPONENTS.md).
+Use this scalar measurement for the former min_length result from MiscMeasurement. See the [migration guide](../../../docs/migrations/standard-components.md).
 
 ---
 

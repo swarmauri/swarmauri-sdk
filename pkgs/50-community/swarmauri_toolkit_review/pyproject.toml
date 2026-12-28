@@ -36,7 +36,6 @@ swarmauri-review-mcp = "swarmauri_toolkit_review.mcp_server:main"
 
 [tool.uv.sources]
 swarmauri_parameter_default = { workspace = true }
-swarmauri_standard = { workspace = true }
 swarmauri_knowledgearchive_capability = { workspace = true }
 swarmauri_measurement_normalizeddeficiency = { workspace = true }
 swarmauri_evaluator_convergence = { workspace = true }
@@ -97,7 +96,7 @@ label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
 dev = [
-    "swarmauri_standard>=0.12.0,<0.13","mcp>=1.30,<2", "pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= '3.11'"]
+    "mcp>=1.30,<2", "pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= '3.11'"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

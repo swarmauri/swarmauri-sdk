@@ -19,10 +19,10 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
+    "swarmauri_message_human>=0.1.0,<0.2",
     "pydantic>=2.9.2",
     "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_core>=0.12.0,<0.13",
-    "swarmauri_standard>=0.12.0,<0.13",
 ]
 keywords = ["swarmauri", "agents", "toolagent", "tool", "python sdk", "ai components"]
 license-files = ["LICENSE", "NOTICE"]
@@ -102,6 +102,10 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "swarmauri_conversation_default>=0.1.0,<0.2",
+    "swarmauri_message_agent>=0.1.0,<0.2",
+    "swarmauri_tool_addition>=0.1.0,<0.2",
+    "swarmauri_toolkit_default>=0.1.0,<0.2",
     "swarmauri_schemaconverter_openai>=0.1.0,<0.2",
 
     "pytest>=8.0",
@@ -118,10 +122,14 @@ dev = [
 ]
 
 [tool.uv.sources]
+swarmauri_conversation_default = { workspace = true }
+swarmauri_message_agent = { workspace = true }
+swarmauri_message_human = { workspace = true }
+swarmauri_tool_addition = { workspace = true }
+swarmauri_toolkit_default = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_schemaconverter_openai = { workspace = true }
-swarmauri_standard = { workspace = true }
 
 [project.entry-points."swarmauri.agents"]
 ToolAgent = "swarmauri_agent_tool.ToolAgent:ToolAgent"

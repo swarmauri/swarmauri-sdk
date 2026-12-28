@@ -105,8 +105,8 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 import os
 
 from swarmauri_llm_mistral import MistralModel
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
 
 conversation = Conversation()
 conversation.add_message(
@@ -140,8 +140,8 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 import os
 
 from swarmauri_llm_mistral import MistralModel
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
 
 conversation = Conversation()
 conversation.add_message(
@@ -169,8 +169,8 @@ Set `MISTRAL_API_KEY` in your environment before creating the model.
 import os
 
 from swarmauri_llm_mistral import MistralModel
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
 
 conversation = Conversation()
 conversation.add_message(HumanMessage(content="Write a short haiku about AI tooling."))
@@ -187,10 +187,10 @@ for token in model.stream(conversation=conversation):
 import os
 
 from swarmauri_llm_mistral import MistralToolModel
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
-from swarmauri_standard.toolkits.Toolkit import Toolkit
-from swarmauri_standard.tools.AdditionTool import AdditionTool
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
+from swarmauri_toolkit_default.Toolkit import Toolkit
+from swarmauri_tool_addition.AdditionTool import AdditionTool
 
 conversation = Conversation()
 conversation.add_message(HumanMessage(content="What is 19 + 23? Use the tool."))

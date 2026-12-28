@@ -442,7 +442,7 @@ class PluginCitizenshipRegistry:
         # key providers
         ###
         "swarmauri.key_providers.InMemoryKeyProvider": (
-            "swarmauri_standard.key_providers.InMemoryKeyProvider"
+            "swarmauri_keyprovider_inmemory.InMemoryKeyProvider"
         ),
         "swarmauri.metrics.HaversineMetric": (
             "swarmauri_metric_haversine.HaversineMetric"
@@ -535,16 +535,16 @@ class PluginCitizenshipRegistry:
             "swarmauri_conversation_compacting.CompactingConversation"
         ),
         "swarmauri.conversations.Conversation": (
-            "swarmauri_standard.conversations.Conversation"
+            "swarmauri_conversation_default.Conversation"
         ),
         "swarmauri.conversations.MaxSizeConversation": (
-            "swarmauri_standard.conversations.MaxSizeConversation"
+            "swarmauri_conversation_maxsize.MaxSizeConversation"
         ),
         "swarmauri.conversations.MaxSystemContextConversation": (
-            "swarmauri_standard.conversations.MaxSystemContextConversation"
+            "swarmauri_conversation_maxsystemcontext.MaxSystemContextConversation"
         ),
         "swarmauri.conversations.SessionCacheConversation": (
-            "swarmauri_standard.conversations.SessionCacheConversation"
+            "swarmauri_conversation_sessioncache.SessionCacheConversation"
         ),
         "swarmauri.dataconnectors.GoogleDriveDataConnector": (
             "swarmauri_dataconnector_googledrive.GoogleDriveDataConnector"
@@ -579,7 +579,6 @@ class PluginCitizenshipRegistry:
             "swarmauri_embedding_mistral.MistralEmbedding"
         ),
         # "swarmauri.embeddings.NmfEmbedding":
-        # "swarmauri_standard.embeddings.NmfEmbedding",
         "swarmauri.embeddings.OpenAIEmbedding": (
             "swarmauri_embedding_openai.OpenAIEmbedding"
         ),
@@ -589,13 +588,10 @@ class PluginCitizenshipRegistry:
         "swarmauri.embeddings.VoyageEmbedding": (
             "swarmauri_embedding_voyage.VoyageEmbedding"
         ),
-        "swarmauri.exceptions.IndexErrorWithContext": (
-            "swarmauri_standard.exceptions.IndexErrorWithContext"
-        ),
         "swarmauri.factories.AgentFactory": (
-            "swarmauri_standard.factories.AgentFactory"
+            "swarmauri_factory_agent.AgentFactory"
         ),
-        "swarmauri.factories.Factory": "swarmauri_standard.factories.Factory",
+        "swarmauri.factories.Factory": "swarmauri_factory_resource.Factory",
         "swarmauri.image_gens.BlackForestImgGenModel": (
             "swarmauri_imagegen_blackforest.BlackForestImgGenModel"
         ),
@@ -1002,22 +998,20 @@ class PluginCitizenshipRegistry:
             "swarmauri_message_agent.AgentMessage"
         ),
         "swarmauri.messages.FunctionMessage": (
-            "swarmauri_standard.messages.FunctionMessage"
+            "swarmauri_message_function.FunctionMessage"
         ),
         "swarmauri.messages.HumanMessage": (
-            "swarmauri_standard.messages.HumanMessage"
+            "swarmauri_message_human.HumanMessage"
         ),
         "swarmauri.messages.SystemMessage": (
-            "swarmauri_standard.messages.SystemMessage"
+            "swarmauri_message_system.SystemMessage"
         ),
         # "swarmauri.parsers.BeautifulSoupElementParser":
-        # "swarmauri_standard.parsers.BeautifulSoupElementParser",
         "swarmauri.parsers.CSVParser": "swarmauri_parser_csv.CSVParser",
         "swarmauri.parsers.HTMLTagStripParser": (
             "swarmauri_parser_htmltagstrip.HTMLTagStripParser"
         ),
         # "swarmauri.parsers.KeywordExtractorParser":
-        # "swarmauri_standard.parsers.KeywordExtractorParser",
         "swarmauri.parsers.Md2HtmlParser": (
             "swarmauri_parser_md2html.Md2HtmlParser"
         ),
@@ -1082,21 +1076,18 @@ class PluginCitizenshipRegistry:
         "swarmauri.toolkits.AccessibilityToolkit": (
             "swarmauri_toolkit_accessibility.AccessibilityToolkit"
         ),
-        "swarmauri.toolkits.Toolkit": "swarmauri_standard.toolkits.Toolkit",
+        "swarmauri.toolkits.Toolkit": "swarmauri_toolkit_default.Toolkit",
         "swarmauri.tools.AdditionTool": (
-            "swarmauri_standard.tools.AdditionTool"
+            "swarmauri_tool_addition.AdditionTool"
         ),
         "swarmauri.tools.AutomatedReadabilityIndexTool": (
             "swarmauri_tool_automatedreadabilityindex.AutomatedReadabilityIndexTool"
         ),
         "swarmauri.tools.CalculatorTool": (
-            "swarmauri_standard.tools.CalculatorTool"
+            "swarmauri_tool_calculator.CalculatorTool"
         ),
         "swarmauri.tools.CodeExtractorTool": (
-            "swarmauri_standard.tools.CodeExtractorTool"
-        ),
-        "swarmauri.tools.CodeInterpreterTool": (
-            "swarmauri_standard.tools.CodeInterpreterTool"
+            "swarmauri_tool_codeextractor.CodeExtractorTool"
         ),
         "swarmauri.tools.ColemanLiauIndexTool": (
             "swarmauri_tool_colemanliauindex.ColemanLiauIndexTool"
@@ -1110,16 +1101,8 @@ class PluginCitizenshipRegistry:
         "swarmauri.tools.GunningFogTool": (
             "swarmauri_tool_gunningfog.GunningFogTool"
         ),
-        "swarmauri.tools.ImportMemoryModuleTool": (
-            "swarmauri_standard.tools.ImportMemoryModuleTool"
-        ),
-        "swarmauri.tools.JSONRequestsTool": (
-            "swarmauri_standard.tools.JSONRequestsTool"
-        ),
         # "swarmauri.tools.MatplotlibCsvTool":
-        # "swarmauri_standard.tools.MatplotlibCsvTool",
         # "swarmauri.tools.MatplotlibTool":
-        # "swarmauri_standard.tools.MatplotlibTool",
         "swarmauri.tools.SubprocessTool": (
             "swarmauri_tool_subprocess.SubprocessTool"
         ),
@@ -1127,17 +1110,9 @@ class PluginCitizenshipRegistry:
         "swarmauri.tool_executors.ToolExecutor": "swarmauri_toolexecutor_default.ToolExecutor",
         "swarmauri.tools.ExpressionTool": "swarmauri_tool_dynamic.ExpressionTool",
         "swarmauri.tools.Parameter": "swarmauri_parameter_default.Parameter",
-        "swarmauri.tools.RequestsTool": (
-            "swarmauri_standard.tools.RequestsTool"
-        ),
-        "swarmauri.tools.SentenceComplexityTool": (
-            "swarmauri_standard.tools.SentenceComplexityTool"
-        ),
         "swarmauri.tools.TemperatureConverterTool": (
-            "swarmauri_standard.tools.TemperatureConverterTool"
+            "swarmauri_tool_temperatureconverter.TemperatureConverterTool"
         ),
-        "swarmauri.tools.TestTool": "swarmauri_standard.tools.TestTool",
-        "swarmauri.tools.WeatherTool": "swarmauri_standard.tools.WeatherTool",
         "swarmauri.tracing.CallableTracer": (
             "swarmauri_tracing.CallableTracer"
         ),
@@ -1164,82 +1139,73 @@ class PluginCitizenshipRegistry:
         ###
         # Utils
         ##
-        "swarmauri.utils.LazyLoader": "swarmauri_standard.utils.LazyLoader",
         "swarmauri.utils._get_subclasses": (
-            "swarmauri_standard.utils._get_subclasses"
+            "swarmauri_reflection._get_subclasses"
         ),
-        "swarmauri.utils._lazy_import": (
-            "swarmauri_standard.utils._lazy_import"
-        ),
+        "swarmauri.utils._lazy_import": ("swarmauri_reflection._lazy_import"),
         "swarmauri.utils.apply_metaclass": (
-            "swarmauri_standard.utils.apply_metaclass"
+            "swarmauri_reflection.apply_metaclass"
         ),
         "swarmauri.utils.base64_encoder": (
-            "swarmauri_standard.utils.base64_encoder"
+            "swarmauri_utils_image.base64_encoder"
         ),
         "swarmauri.utils.base64_to_file_path": (
-            "swarmauri_standard.utils.base64_to_file_path"
+            "swarmauri_utils_image.base64_to_file_path"
         ),
         "swarmauri.utils.base64_to_in_memory_img": (
-            "swarmauri_standard.utils.base64_to_in_memory_img"
+            "swarmauri_utils_image.base64_to_in_memory_img"
         ),
-        "swarmauri.utils.decorate": "swarmauri_standard.utils.decorate",
-        "swarmauri.utils.duration_manager": (
-            "swarmauri_standard.utils.duration_manager"
-        ),
+        "swarmauri.utils.decorate": "swarmauri_reflection.decorate",
         "swarmauri.utils.file_path_to_base64": (
-            "swarmauri_standard.utils.file_path_to_base64"
+            "swarmauri_utils_image.file_path_to_base64"
         ),
         "swarmauri.utils.file_path_to_in_memory_img": (
-            "swarmauri_standard.utils.file_path_to_in_memory_img"
+            "swarmauri_utils_image.file_path_to_in_memory_img"
         ),
         "swarmauri.utils.get_class_hash": (
-            "swarmauri_standard.utils.get_class_hash"
+            "swarmauri_reflection.get_class_hash"
         ),
         "swarmauri.utils.img_url_to_base64": (
-            "swarmauri_standard.utils.img_url_to_base64"
+            "swarmauri_utils_image.img_url_to_base64"
         ),
         "swarmauri.utils.img_url_to_file_path": (
-            "swarmauri_standard.utils.img_url_to_file_path"
+            "swarmauri_utils_image.img_url_to_file_path"
         ),
         "swarmauri.utils.img_url_to_in_memory_img": (
-            "swarmauri_standard.utils.img_url_to_in_memory_img"
+            "swarmauri_utils_image.img_url_to_in_memory_img"
         ),
         "swarmauri.utils.in_memory_img_to_base64": (
-            "swarmauri_standard.utils.in_memory_img_to_base64"
+            "swarmauri_utils_image.in_memory_img_to_base64"
         ),
         "swarmauri.utils.in_memory_img_to_file_path": (
-            "swarmauri_standard.utils.in_memory_img_to_file_path"
+            "swarmauri_utils_image.in_memory_img_to_file_path"
         ),
         "swarmauri.utils.json_validator": (
-            "swarmauri_standard.utils.json_validator"
+            "swarmauri_reflection.json_validator"
         ),
         "swarmauri.utils.load_documents_from_folder": (
-            "swarmauri_standard.utils.load_documents_from_folder"
+            "swarmauri_document_default.load_documents_from_folder"
         ),
         "swarmauri.utils.load_documents_from_json": (
-            "swarmauri_standard.utils.load_documents_from_json"
+            "swarmauri_document_default.load_documents_from_json"
         ),
-        "swarmauri.utils.memoize": "swarmauri_standard.utils.memoize",
+        "swarmauri.utils.memoize": "swarmauri_reflection.memoize",
         "swarmauri.utils.method_signature_extractor_decorator": (
-            "swarmauri_standard.utils.method_signature_extractor_decorator"
+            "swarmauri_reflection.method_signature_extractor_decorator"
         ),
         "swarmauri.utils.print_notebook_metadata": (
-            "swarmauri_standard.utils.print_notebook_metadata"
+            "swarmauri_reflection.print_notebook_metadata"
         ),
         "swarmauri.utils.retry_decorator": (
             "swarmauri_retry_http.retry_decorator"
         ),
-        "swarmauri.utils.sql_log": "swarmauri_standard.utils.sql_log",
+        "swarmauri.utils.sql_log": "swarmauri_reflection.sql_log",
         "swarmauri.utils.timeout_wrapper": (
-            "swarmauri_standard.utils.timeout_wrapper"
+            "swarmauri_test_support.timeout_wrapper"
         ),
         ###
         # Vector Stores
         ###
-        "swarmauri.vector_stores.SqliteVectorStore": (
-            "swarmauri_standard.vector_stores.SqliteVectorStore"
-        ),
         "swarmauri.vector_stores.TfidfVectorStore": (
             "swarmauri_vectorstore_local_tfidf.TfidfVectorStore"
         ),
@@ -1331,6 +1297,18 @@ class PluginCitizenshipRegistry:
     }
     _KNOWN_GROUPS_CACHE: set[str] | None = None
     SECOND_CLASS_REGISTRY: dict[str, str] = {
+        "swarmauri.tools.RequestsTool": (
+            "swarmauri_tool_jsonrequests.JSONRequestsTool"
+        ),
+        "swarmauri.tools.JSONRequestsTool": (
+            "swarmauri_tool_jsonrequests.JSONRequestsTool"
+        ),
+        "swarmauri.tools.ImportMemoryModuleTool": (
+            "swarmauri_tool_importmemorymodule.ImportMemoryModuleTool"
+        ),
+        "swarmauri.tools.CodeInterpreterTool": (
+            "swarmauri_tool_codeinterpreter.CodeInterpreterTool"
+        ),
         "swarmauri.agents.WimseResearchAgent": (
             "swarmauri_agent_wimse.WimseResearchAgent"
         ),

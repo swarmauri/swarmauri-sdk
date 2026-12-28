@@ -1,10 +1,17 @@
+from typing import Literal
+from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.processes import ContainerProcessBackendBase
 from swarmauri_base.processes import ProcessRequest
 from swarmauri_process_subprocess import SubprocessBackend
 
 
+@ComponentBase.register_type(
+    ContainerProcessBackendBase, "DockerProcessBackend"
+)
 class DockerProcessBackend(ContainerProcessBackendBase):
     """Run and control processes in a docker workspace."""
+
+    type: Literal["DockerProcessBackend"] = "DockerProcessBackend"
 
     def __init__(self, *, transport=None):
         super().__init__(

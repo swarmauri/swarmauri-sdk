@@ -3,7 +3,7 @@
 import json
 from typing import Any
 
-from swarmauri_standard.messages.AgentMessage import AgentMessage, UsageData
+from swarmauri_message_agent.AgentMessage import AgentMessage, UsageData
 
 
 def format_messages(messages: list[Any]) -> list[dict[str, Any]]:

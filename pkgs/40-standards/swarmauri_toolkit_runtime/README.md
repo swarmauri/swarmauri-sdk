@@ -306,7 +306,6 @@ The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/b
 - [swarmauri_tool_registerruntimetool](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_registerruntimetool/README.md): Register a tool in a runtime toolkit.
 - [swarmauri_tool_replaceruntimetool](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_replaceruntimetool/README.md): Replace a tool in a runtime toolkit.
 - [swarmauri_tool_unregisterruntimetool](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_unregisterruntimetool/README.md): Remove a tool from a runtime toolkit.
-- [swarmauri_standard](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/README.md): First-party Swarmauri standard components for agents, tools, parsers, vectors, model adapters, and composable intelligence workflows.
 
 ### Project Links
 

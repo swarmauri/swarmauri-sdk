@@ -2,4 +2,8 @@
 
 from .Signature import Signature
 
-__all__ = ["Signature"]
+from .SignIntent import SignIntent
+
+from .VerifyIntent import VerifyIntent
+
+__all__ = ["VerifyIntent", "SignIntent", "Signature"]

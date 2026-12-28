@@ -11,7 +11,10 @@ from .subjects import EvaluationReport
 from .subjects import RepositorySnapshot
 from .subjects import Candidate
 
+from .AssessmentResult import AssessmentResult
+
 __all__ = [
+    "AssessmentResult",
     "CheckResult",
     "EvalResult",
     "EvaluationContext",

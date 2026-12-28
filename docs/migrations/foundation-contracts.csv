@@ -128,7 +128,7 @@ Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/pop/isigner.py,IPoPSigner,
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/processes/IProcessBackend.py,IProcessBackend,"start, read, write_stdin, cancel, release"
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/programs/IProgram.py,IProgram,"diff, apply_diff, validate, clone"
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/prompt_samplers/IPromptSampler.py,IPromptSampler,"sample, sample_many"
-Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/prompt_templates/IPromptTemplate.py,IPromptTemplate,"__call__, set_template, set_variables, generate_prompt"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/prompt_templates/IPromptTemplate.py,IPromptTemplate,__call__
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/provenance/IProvenance.py,IProvenance,"supports, create, sign, inspect, verify"
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/pseudometrics/IPseudometric.py,IPseudometric,
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/publishers/IPublish.py,IPublish,publish
@@ -229,10 +229,10 @@ Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/conversations/ConversationBase.
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/conversations/ConversationCompactionMixin.py,ConversationCompactionMixin,"compaction_trigger_tokens, history, plan_compaction, preview_compaction, apply_compaction, clear_history"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/credential_brokers/CredentialBrokerBase.py,CredentialBrokerBase,"__init__, client"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/credential_providers/CredentialProviderBase.py,CredentialProviderBase,"__init__, client"
-Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/crypto/KeyDescriptor.py,KeyDescriptor,"__init__, to_payload, revised, __eq__, __hash__"
-Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/crypto/KeySummary.py,KeySummary,"__init__, to_payload, revised, __eq__, __hash__"
-Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/crypto/KeySummaryPage.py,KeySummaryPage,"__init__, to_payload, revised, __eq__, __hash__"
-Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/crypto/KeyVersionInfo.py,KeyVersionInfo,"__init__, to_payload, revised, __eq__, __hash__"
+Keep,pkgs/15-values/swarmauri_values/swarmauri_values/crypto/KeyDescriptor.py,KeyDescriptor,"__init__, to_payload, revised, __eq__, __hash__"
+Keep,pkgs/15-values/swarmauri_values/swarmauri_values/crypto/KeySummary.py,KeySummary,"__init__, to_payload, revised, __eq__, __hash__"
+Keep,pkgs/15-values/swarmauri_values/swarmauri_values/crypto/KeySummaryPage.py,KeySummaryPage,"__init__, to_payload, revised, __eq__, __hash__"
+Keep,pkgs/15-values/swarmauri_values/swarmauri_values/crypto/KeyVersionInfo.py,KeyVersionInfo,"__init__, to_payload, revised, __eq__, __hash__"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/crypto/errors.py,KmsError,
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/crypto/errors.py,NotFound,
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/crypto/errors.py,Disabled,
@@ -258,7 +258,7 @@ Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/evaluators/CompositeEvaluatorBa
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/evaluators/EvaluatorBase.py,EvaluatorBase,"evaluate, aggregate_scores, reset"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/evaluators/StructuredEvaluatorBase.py,_EvaluatorComponent,
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/evaluators/StructuredEvaluatorBase.py,StructuredEvaluatorBase,
-Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/evaluators/ThresholdEvaluatorBase.py,AssessmentResult,combine
+Keep,pkgs/15-values/swarmauri_values/swarmauri_values/evaluator_results/AssessmentResult.py,AssessmentResult,combine
 Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/evaluators/ThresholdEvaluatorBase.py,ThresholdEvaluatorBase,"validate_thresholds, evaluate"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/evaluators/dimensions.py,DimensionEvaluatorBase,"measure, evaluate"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/evaluators/errors.py,EvaluationError,
@@ -336,8 +336,8 @@ Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/run_stores/errors.py,RunConflic
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/schema_converters/SchemaConverterBase.py,SchemaConverterBase,"convert, function_definition"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/search_strategies/SearchStrategyBase.py,SearchStrategyBase,
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/semimetrics/SemimetricBase.py,SemimetricBase,
-Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/signing/SignIntent.py,SignIntent,"__init__, to_payload, revised, __eq__, __hash__"
-Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/signing/VerifyIntent.py,VerifyIntent,"__init__, to_payload, revised, __eq__, __hash__"
+Keep,pkgs/15-values/swarmauri_values/swarmauri_values/signing/SignIntent.py,SignIntent,"__init__, to_payload, revised, __eq__, __hash__"
+Keep,pkgs/15-values/swarmauri_values/swarmauri_values/signing/VerifyIntent.py,VerifyIntent,"__init__, to_payload, revised, __eq__, __hash__"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/skills/FileSystemSkillMixin.py,FileSystemSkillMixin,"discover, load, activate, from_path, load_resource, read_resource"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/skills/LocalSkillMixin.py,LocalSkillMixin,"discover, from_name"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/state/StateBase.py,StateBase,"read, write, update, reset, deep_copy"
@@ -381,6 +381,6 @@ Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/video_lipsync/LipSyncBase.py,Li
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/vlms/VLMBase.py,VLMBase,"add_allowed_model, remove_allowed_model, predict_vision, apredict_vision, batch, abatch"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/workflows/WorkflowDefinitionBase.py,WorkflowDefinitionBase,
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/xmp/EmbedXmpBase.py,EmbedXmpBase,"supports, read_xmp, write_xmp, remove_xmp"
-Hold,pkgs/30-standard-kernel/swarmauri_standard/swarmauri_standard/tools/ImportMemoryModuleTool.py,ImportMemoryModuleTool,"__call__, ensure_module"
-Hold,pkgs/30-standard-kernel/swarmauri_standard/swarmauri_standard/utils/memoize.py,MemoizingMeta,__new__
-Hold,pkgs/30-standard-kernel/swarmauri_standard/swarmauri_standard/utils/sql_log.py,SqlLogMeta,__new__
+Hold,pkgs/50-community/swarmauri_tool_importmemorymodule/swarmauri_tool_importmemorymodule/ImportMemoryModuleTool.py,ImportMemoryModuleTool,"__call__, ensure_module"
+Hold,pkgs/40-standards/swarmauri_reflection/swarmauri_reflection/memoize.py,MemoizingMeta,__new__
+Hold,pkgs/40-standards/swarmauri_reflection/swarmauri_reflection/sql_log.py,SqlLogMeta,__new__

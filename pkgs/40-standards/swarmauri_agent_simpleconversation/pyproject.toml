@@ -19,8 +19,8 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
+    "swarmauri_message_human>=0.1.0,<0.2",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_standard>=0.12.0,<0.13",
 ]
 keywords = ["swarmauri", "agents", "simpleconversationagent", "simpleconversation", "python sdk", "ai components"]
 license-files = ["LICENSE", "NOTICE"]
@@ -100,6 +100,7 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "swarmauri_conversation_default>=0.1.0,<0.2",
     "swarmauri_llm_groq",
 
     "pytest>=8.0",
@@ -116,9 +117,10 @@ dev = [
 ]
 
 [tool.uv.sources]
+swarmauri_conversation_default = { workspace = true }
+swarmauri_message_human = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_llm_groq = { workspace = true }
-swarmauri_standard = { workspace = true }
 
 [project.entry-points."swarmauri.agents"]
 SimpleConversationAgent = "swarmauri_agent_simpleconversation.SimpleConversationAgent:SimpleConversationAgent"
