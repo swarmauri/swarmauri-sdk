@@ -174,6 +174,7 @@ class ResourceTypes(Enum):
     TRACER = "Tracer"
     TENSOR = "Tensor"
     TOKEN_SERVICE = "TokenService"
+    INFERENCE_SERVER = "InferenceServer"
     STORAGE_ADAPTER = "StorageAdapter"
     SST = "SST"
     OAuth20AppClient = "OAuth20AppClient"

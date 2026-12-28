@@ -744,6 +744,13 @@ members = [
     "40-standards/swarmauri_invoker_task",
     "40-standards/swarmauri_invoker_tool",
     "40-standards/swarmauri_invoker_workflow",
+    "40-standards/swarmauri_authoritystrategy_broker",
+    "40-standards/swarmauri_authoritystrategy_workload",
+    "40-standards/swarmauri_authoritystrategy_delegated",
+    "40-standards/swarmauri_invocationendpoint_default",
+    "40-standards/swarmauri_schemaconverter_tool",
+    "40-standards/swarmauri_schemaconverter_chatcompletions",
+    "40-standards/swarmauri_inference_chatcompletions",
     "40-standards/swarmauri_invoker_default",
     "40-standards/swarmauri_keyprovider_file",
     "40-standards/swarmauri_keyprovider_hierarchical",
@@ -893,6 +900,13 @@ members = [
 ]
 
 [tool.uv.sources]
+swarmauri_inference_chatcompletions = { workspace = true }
+swarmauri_schemaconverter_chatcompletions = { workspace = true }
+swarmauri_schemaconverter_tool = { workspace = true }
+swarmauri_invocationendpoint_default = { workspace = true }
+swarmauri_authoritystrategy_delegated = { workspace = true }
+swarmauri_authoritystrategy_workload = { workspace = true }
+swarmauri_authoritystrategy_broker = { workspace = true }
 swarmauri_toolkit_gsvault = { workspace = true }
 swarmauri_authenticator_tba = { workspace = true }
 swarmauri_vault_gsvault = { workspace = true }

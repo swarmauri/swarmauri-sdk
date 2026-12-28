@@ -210,11 +210,21 @@ class PluginCitizenshipRegistry:
         "swarmauri.workflows.DelegatedResearchWorkflow": (
             "swarmauri_workflow_delegatedresearch.DelegatedResearchWorkflow"
         ),
+        "swarmauri.authority_strategies.BrokerAuthorityStrategy": (
+            "swarmauri_authoritystrategy_broker.BrokerAuthorityStrategy"
+        ),
+        "swarmauri.schema_converters.ToolSchemaConverter": (
+            "swarmauri_schemaconverter_tool.ToolSchemaConverter"
+        ),
+        "swarmauri.schema_converters.ChatCompletionsSchemaConverter": (
+            "swarmauri_schemaconverter_chatcompletions."
+            "ChatCompletionsSchemaConverter"
+        ),
         "swarmauri.authority_strategies.DelegatedAuthorityStrategy": (
-            "swarmauri_invoker_default.DelegatedAuthorityStrategy"
+            "swarmauri_authoritystrategy_delegated.DelegatedAuthorityStrategy"
         ),
         "swarmauri.authority_strategies.WorkloadAuthorityStrategy": (
-            "swarmauri_invoker_default.WorkloadAuthorityStrategy"
+            "swarmauri_authoritystrategy_workload.WorkloadAuthorityStrategy"
         ),
         "swarmauri.execution_drivers.AgentRunnerExecutionDriver": (
             "swarmauri_agent_runner.AgentRunnerExecutionDriver"
@@ -1649,6 +1659,9 @@ class PluginCitizenshipRegistry:
             "swarmauri_llm_hyperbolic.HyperbolicVisionModel"
         ),
         "swarmauri.llms.LeptonAIModel": "swarmauri_llm_leptonai.LeptonAIModel",
+        "swarmauri.inference_servers.LlamaCppInferenceServer": (
+            "swarmauri_llm_llamacpp.LlamaCppInferenceServer"
+        ),
         "swarmauri.llms.LlamaCppModel": "swarmauri_llm_llamacpp.LlamaCppModel",
         "swarmauri.llms.MistralModel": "swarmauri_llm_mistral.MistralModel",
         "swarmauri.llms.MistralToolModel": (

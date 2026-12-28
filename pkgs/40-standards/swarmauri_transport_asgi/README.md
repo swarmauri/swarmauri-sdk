@@ -195,7 +195,7 @@ This package declares no command-line, GUI, or plugin entry points in its manife
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_transport_asgi` are `swarmauri-base`, `swarmauri-core`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_transport_asgi/swarmauri_transport_asgi/__init__.py).
+The transport runs Uvicorn with a caller-supplied SSL context. Set client certificate verification on that context to authenticate peers. The application receives the connection’s TLS metadata from the ASGI scope. See the [delegation example](../../../docs/examples/delegated-https-agents/README.md).
 
 ### Protocol Consumers
 

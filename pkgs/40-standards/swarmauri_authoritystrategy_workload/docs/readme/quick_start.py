@@ -1,0 +1,3 @@
+from swarmauri_authoritystrategy_workload import WorkloadAuthorityStrategy
+
+print(WorkloadAuthorityStrategy.__name__)

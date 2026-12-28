@@ -5378,7 +5378,7 @@ workspace = true
 id = "swarmauri-invoker-delegated"
 path = "pkgs/40-standards/swarmauri_invoker_delegated"
 layer = "40-standards"
-order = 1
+order = 2
 order_reason = "compose the default invoker with delegated authority"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
@@ -5469,8 +5469,8 @@ workspace = true
 id = "swarmauri-invoker-default"
 path = "pkgs/40-standards/swarmauri_invoker_default"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "built after invocation dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "invoker"
@@ -11177,6 +11177,97 @@ order = 0
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "toolkits"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-authoritystrategy-broker"
+path = "pkgs/40-standards/swarmauri_authoritystrategy_broker"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 1
+order_reason = "build after same-layer component dependencies"
+[packages.metadata.swarmauri]
+family = "authoritystrategy"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-authoritystrategy-workload"
+path = "pkgs/40-standards/swarmauri_authoritystrategy_workload"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "authoritystrategy"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-authoritystrategy-delegated"
+path = "pkgs/40-standards/swarmauri_authoritystrategy_delegated"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "authoritystrategy"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-invocationendpoint-default"
+path = "pkgs/40-standards/swarmauri_invocationendpoint_default"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "invocationendpoint"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-schemaconverter-tool"
+path = "pkgs/40-standards/swarmauri_schemaconverter_tool"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "schemaconverter"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-schemaconverter-chatcompletions"
+path = "pkgs/40-standards/swarmauri_schemaconverter_chatcompletions"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 1
+order_reason = "build after the tool schema converter"
+[packages.metadata.swarmauri]
+family = "schemaconverter"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-inference-chatcompletions"
+path = "pkgs/40-standards/swarmauri_inference_chatcompletions"
+ecosystem = "pypi"
+layer = "40-standards"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "inference"
 role = "atomic-concrete"
 maturity = "standard"
 workspace = true

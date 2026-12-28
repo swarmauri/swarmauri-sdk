@@ -1,0 +1,3 @@
+from swarmauri_invocationendpoint_default import InvocationEndpoint
+
+print(InvocationEndpoint.__name__)
