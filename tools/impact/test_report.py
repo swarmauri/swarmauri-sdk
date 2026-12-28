@@ -36,6 +36,7 @@ def test_separate_and_read_only():
 def test_pin_and_summary_only_scope():
     steps = workflow("blastimpact.yml")["jobs"]["report"]["steps"]
     assert steps[0]["id"] == "access"
+    assert steps[0]["env"] == {"HAS_KEY": "${{ secrets.BLASTIMPACT_READ_KEY != '' }}"}
     assert all(s["if"] == "steps.access.outputs.ready == 'true'" for s in steps[1:3])
     assert steps[2]["id"] == "wrapper"
     assert "test -f sdk/tools/impact/report.py" in steps[2]["run"]
@@ -48,11 +49,16 @@ def test_pin_and_summary_only_scope():
     assert sdk["persist-credentials"] == analyzer["persist-credentials"] == "false"
     assert re.fullmatch(r"[0-9a-f]{40}", ENGINE)
     assert analyzer["ref"] == ENGINE
+    assert "token" not in analyzer
+    assert analyzer["ssh-key"] == "${{ secrets.BLASTIMPACT_READ_KEY }}"
+    assert "ssh-key" not in sdk
+    assert "ssh-strict" not in analyzer or analyzer["ssh-strict"] == "true"
     assert analyzer["sparse-checkout"] == "packages/blastimpact"
     assert analyzer["repository"] == "swarmauri/blastimpact"
     assert not any("upload-artifact" in step.get("uses", "") for step in steps)
     assert "python -I -S sdk/tools/impact/report.py" in steps[-1]["run"]
-    assert '--summary "$GITHUB_STEP_SUMMARY"' in steps[-1]["run"]
+    assert '--summary "$summary"' in steps[-1]["run"]
+    assert 'cat "$summary" >> "$GITHUB_STEP_SUMMARY"' in steps[-1]["run"]
     assert "--json" not in steps[-1]["run"]
     assert "secrets" not in str(steps[-1])
     assert "outputs" not in workflow("blastimpact.yml")["jobs"]["report"]

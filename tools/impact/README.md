@@ -13,8 +13,10 @@ PR. Forks are excluded. The optional report runs on a GitHub-hosted runner
 with read-only permissions and its own concurrency group.
 
 The analyzer stays in the private BlastImpact repository. The workflow
-requires `BLASTIMPACT_READ_TOKEN` with read-only contents access limited to
-that repository. Without the secret, the job records a skip. It also skips
+uses a dedicated read-only SSH deploy key registered only on BlastImpact.
+The SDK Actions secret `BLASTIMPACT_READ_KEY` holds its private half.
+Only the private checkout step receives the key. The access check receives
+a boolean. Without the secret, the job records a skip. It also skips
 when the SDK base revision lacks the wrapper, including the PR that first
 introduces this workflow. Never substitute the PR version of the wrapper.
 

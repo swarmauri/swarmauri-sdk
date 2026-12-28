@@ -30,9 +30,9 @@ jobs:
       - name: Check private analyzer access
         id: access
         env:
-          TOKEN: ${{ secrets.BLASTIMPACT_READ_TOKEN }}
+          HAS_KEY: ${{ secrets.BLASTIMPACT_READ_KEY != '' }}
         run: |
-          if test -n "$TOKEN"; then
+          if test "$HAS_KEY" = true; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo 'BlastImpact skipped. Private analyzer access is not configured.' >> "$GITHUB_STEP_SUMMARY"
@@ -67,7 +67,7 @@ jobs:
         with:
           repository: swarmauri/blastimpact
           ref: d2aa9abc123e2f974dd2a8136b081942e219babd  # v0.1.0a1
-          token: ${{ secrets.BLASTIMPACT_READ_TOKEN }}
+          ssh-key: ${{ secrets.BLASTIMPACT_READ_KEY }}
           path: analyzer
           persist-credentials: false
           sparse-checkout: packages/blastimpact
@@ -78,8 +78,11 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
+          summary="$RUNNER_TEMP/blastimpact-summary.md"
           if ! python -I -S sdk/tools/impact/report.py --engine analyzer --base "$BASE" --head "$HEAD_SHA" \
-            --summary "$GITHUB_STEP_SUMMARY" > /dev/null 2>&1; then
+            --summary "$summary" > /dev/null 2>&1; then
             echo 'BlastImpact could not produce a report. Required checks are unchanged.' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
+          cat "$summary" >> "$GITHUB_STEP_SUMMARY"
+          grep -E '^\| (Direct packages|Total including fallback) \| [0-9]+ \|$' "$summary"
