@@ -182,23 +182,36 @@ def retry_on_status_codes(
     def decorator(func: Callable[..., Any]) -> Callable[..., Any]:
         # Creating a generator does not start the request. Retry the first
         # iteration, then consume the rest outside the retry loop.
-        end = object()
         if inspect.isgeneratorfunction(func):
 
             @wraps(func)
             def start(*args: Any, **kwargs: Any) -> tuple[Any, Any]:
                 stream = func(*args, **kwargs)
-                return stream, next(stream, end)
+                try:
+                    return stream, next(stream)
+                except StopIteration as done:
+                    return None, done.value
 
             retry_start = retry_call(start, preserve_status=True)
 
             @wraps(func)
             def stream_wrapper(*args: Any, **kwargs: Any) -> Any:
-                stream, first = retry_start(*args, **kwargs)
+                stream, item = retry_start(*args, **kwargs)
+                if stream is None:
+                    return item
                 with closing(stream):
-                    if first is not end:
-                        yield first
-                        yield from stream
+                    while True:
+                        try:
+                            try:
+                                value = yield item
+                            except GeneratorExit:
+                                raise
+                            except BaseException as exc:
+                                item = stream.throw(exc)
+                            else:
+                                item = stream.send(value)
+                        except StopIteration as done:
+                            return done.value
 
             return stream_wrapper
 
@@ -207,18 +220,31 @@ def retry_on_status_codes(
             @wraps(func)
             async def astart(*args: Any, **kwargs: Any) -> tuple[Any, Any]:
                 stream = func(*args, **kwargs)
-                return stream, await anext(stream, end)
+                try:
+                    return stream, await anext(stream)
+                except StopAsyncIteration:
+                    return None, None
 
             retry_astart = retry_call(astart, preserve_status=True)
 
             @wraps(func)
             async def astream_wrapper(*args: Any, **kwargs: Any) -> Any:
-                stream, first = await retry_astart(*args, **kwargs)
+                stream, item = await retry_astart(*args, **kwargs)
+                if stream is None:
+                    return
                 async with aclosing(stream):
-                    if first is not end:
-                        yield first
-                        async for item in stream:
-                            yield item
+                    while True:
+                        try:
+                            try:
+                                value = yield item
+                            except GeneratorExit:
+                                raise
+                            except BaseException as exc:
+                                item = await stream.athrow(exc)
+                            else:
+                                item = await stream.asend(value)
+                        except StopAsyncIteration:
+                            return
 
             return astream_wrapper
 

@@ -176,3 +176,66 @@ async def test_stream_keeps_http_error_with_one_attempt(method):
             await anext(model.astream("a"))
     assert error.value.response.status_code == 429
     assert model.calls == ["a"]
+
+
+@pytest.mark.unit
+def test_stream_delegates_and_preserves_return_value():
+    closed = []
+
+    @retry_on_status_codes()
+    def stream(empty=False):
+        try:
+            if not empty:
+                value = yield None
+                try:
+                    yield value
+                except ValueError:
+                    yield "handled"
+            return 42
+        finally:
+            closed.append(True)
+
+    it = stream()
+    assert next(it) is None
+    assert it.send("ack") == "ack"
+    assert it.throw(ValueError()) == "handled"
+    for candidate in (it, stream(empty=True)):
+        with pytest.raises(StopIteration) as done:
+            next(candidate)
+        assert done.value.value == 42
+
+    early = stream()
+    next(early)
+    early.close()
+    assert closed == [True] * 3
+
+
+@pytest.mark.unit
+@pytest.mark.asyncio
+async def test_astream_delegates_and_closes():
+    closed = []
+
+    @retry_on_status_codes()
+    async def stream(empty=False):
+        try:
+            if not empty:
+                value = yield None
+                try:
+                    yield value
+                except ValueError:
+                    yield "handled"
+        finally:
+            closed.append(True)
+
+    it = stream()
+    assert await anext(it) is None
+    assert await it.asend("ack") == "ack"
+    assert await it.athrow(ValueError()) == "handled"
+    for candidate in (it, stream(empty=True)):
+        with pytest.raises(StopAsyncIteration):
+            await anext(candidate)
+
+    early = stream()
+    await anext(early)
+    await early.aclose()
+    assert closed == [True] * 3
