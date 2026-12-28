@@ -21,7 +21,7 @@ class DocumentStoreBase(IDocumentStore, ComponentBase):
     are to be implemented by concrete subclasses.
     """
 
-    resource: ResourceTypes = Field(default=ResourceTypes.DOCUMENT_STORE.value)
+    resource: str = Field(default=ResourceTypes.DOCUMENT_STORE.value)
     model_config = ConfigDict(extra="forbid", arbitrary_types_allowed=True)
     type: Literal["DocumentStoreBase"] = "DocumentStoreBase"
 

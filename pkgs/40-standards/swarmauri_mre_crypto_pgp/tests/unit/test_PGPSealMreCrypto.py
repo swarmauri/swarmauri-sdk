@@ -40,7 +40,7 @@ def crypto():
 
 @pytest.mark.unit
 def test_resource_and_type(crypto):
-    assert crypto.resource == "Crypto"
+    assert crypto.resource == "MreCrypto"
     assert crypto.type == "PGPSealMreCrypto"
 
 

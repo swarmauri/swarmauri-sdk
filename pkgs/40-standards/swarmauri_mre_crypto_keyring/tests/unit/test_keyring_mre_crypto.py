@@ -10,7 +10,7 @@ def keyring_crypto():
 @pytest.mark.unit
 def test_basic_properties(keyring_crypto):
     assert keyring_crypto.type == "KeyringMreCrypto"
-    assert keyring_crypto.resource == "Crypto"
+    assert keyring_crypto.resource == "MreCrypto"
 
 
 @pytest.mark.unit

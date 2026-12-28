@@ -23,10 +23,8 @@ from typing import (
 )
 
 import httpx
-from pydantic import Field
 
 from swarmauri_base.certs.CertServiceBase import CertServiceBase
-from swarmauri_base.ComponentBase import ResourceTypes
 from swarmauri_core.certs.ICertService import (
     AltNameSpec,
     CertBytes,
@@ -167,9 +165,6 @@ class StepCaCertService(CertServiceBase):
     Implements portions of RFC 2986 (CSRs) and RFC 5280 (X.509 certificates).
     """
 
-    resource: Optional[str] = Field(
-        default=ResourceTypes.CRYPTO.value, frozen=True
-    )
     type: Literal["StepCaCertService"] = "StepCaCertService"
 
     ca_url: str

@@ -10,6 +10,7 @@ from typing import (
 
 from pydantic import ConfigDict, Field
 
+from swarmauri_base._component_metadata import _ComponentMetadata
 from swarmauri_base.DynamicBase import DynamicBase
 
 ###########################################
@@ -17,10 +18,11 @@ from swarmauri_base.DynamicBase import DynamicBase
 ###########################################
 from swarmauri_base.DynamicBase import (
     SubclassIntersection as SubclassIntersection,
+)
+from swarmauri_base.DynamicBase import (
     SubclassUnion as SubclassUnion,  # noqa: PLC0414
 )
 from swarmauri_base.LoggerMixin import LoggerMixin
-from swarmauri_base._component_metadata import _ComponentMetadata
 
 ###########################################
 # ComponentBase
@@ -117,6 +119,8 @@ class ResourceTypes(Enum):
     TOOLKIT = "Toolkit"
     TOOL = "Tool"
     SKILL = "Skill"
+    SKILL_LOADER = "SkillLoader"
+    EMBED_XMP = "EmbedXMP"
     PARAMETER = "Parameter"
     TRACE = "Trace"
     UTIL = "Util"

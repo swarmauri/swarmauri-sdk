@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from abc import abstractmethod
 from collections.abc import Iterable, Mapping, Sequence
+from typing import Annotated, Literal
 
 from pydantic import Field
 from swarmauri_core.crypto.ICryptoKeyRef import ICryptoKeyRef
@@ -13,19 +14,20 @@ from swarmauri_core.mre_crypto.IMreCrypto import (
     IMultiRecipientEnvelope,
     RecipientId,
 )
-from swarmauri_base.mre_crypto.enums import MreMode
 
+from swarmauri_base._component_metadata import resource_aliases
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
+from swarmauri_base.mre_crypto.enums import MreMode
 
 
 @ComponentBase.register_model()
 class MreCryptoBase(IMreCrypto, ComponentBase):
     """Default NotImplemented implementations for :class:`IMreCrypto`."""
 
-    resource: str | None = Field(
-        default=ResourceTypes.CRYPTO.value, frozen=True
-    )
-    type: str = "MreCryptoBase"
+    resource: Annotated[
+        str, resource_aliases(ResourceTypes.MRE_CRYPTO.value, "Crypto")
+    ] = Field(default=ResourceTypes.MRE_CRYPTO.value, frozen=True)
+    type: Literal["MreCryptoBase"] = "MreCryptoBase"
 
     # ------------------------------------------------------------------
     @abstractmethod

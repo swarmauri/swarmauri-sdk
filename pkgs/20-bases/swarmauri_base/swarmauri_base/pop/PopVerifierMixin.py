@@ -5,22 +5,15 @@ from __future__ import annotations
 from abc import abstractmethod
 from collections.abc import Iterable, Mapping
 from datetime import datetime, timezone
-from typing import Type
-from typing import ClassVar
+from typing import ClassVar, Literal, Type
 
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
-from swarmauri_base.pop.enums import BindType, Feature, PoPKind
 from swarmauri_core.pop import (
     ICnfBinding,
     IHttpParts,
+    IPoPVerifyPolicy,
     KeyResolver,
     ReplayHooks,
-    IPoPVerifyPolicy,
-)
-from swarmauri_base.pop.errors import (
-    PoPBindingError,
-    PoPParseError,
-    PoPVerificationError,
 )
 from swarmauri_core.pop import (
     IPoPVerifier as IPopVerifier,
@@ -28,6 +21,12 @@ from swarmauri_core.pop import (
 
 from swarmauri_base import register_model
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
+from swarmauri_base.pop.enums import BindType, Feature, PoPKind
+from swarmauri_base.pop.errors import (
+    PoPBindingError,
+    PoPParseError,
+    PoPVerificationError,
+)
 
 from .binding import normalize_cnf
 from .PopSignerMixin import RequestContext
@@ -212,7 +211,7 @@ class PopVerifierBase(PopVerifierMixin, ComponentBase):
     resource: str | None = Field(
         default=ResourceTypes.CRYPTO.value, frozen=True
     )
-    type: str = "PopVerifierBase"
+    type: Literal["PopVerifierBase"] = "PopVerifierBase"
 
 
 # Backwards compatibility alias

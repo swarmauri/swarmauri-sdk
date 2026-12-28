@@ -35,7 +35,7 @@ class AgentBase(GuardrailMixin, IAgent, ComponentBase):
         "batch": "agent.batch",
         "abatch": "agent.abatch",
     }
-    resource: ResourceTypes = Field(default=ResourceTypes.AGENT.value)
+    resource: str = Field(default=ResourceTypes.AGENT.value)
     model_config = ConfigDict(extra="forbid", arbitrary_types_allowed=True)
     type: Literal["AgentBase"] = "AgentBase"
 

@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import ConfigDict, Field
 from swarmauri_core.pipelines.IPipeline import IPipeline
 
@@ -14,4 +16,4 @@ class PipelineBase(GuardrailMixin, IPipeline, ComponentBase):
         default=ResourceTypes.PIPELINE.value, frozen=True
     )
     model_config = ConfigDict(extra="forbid", arbitrary_types_allowed=True)
-    type: str = "PipelineBase"
+    type: Literal["PipelineBase"] = "PipelineBase"

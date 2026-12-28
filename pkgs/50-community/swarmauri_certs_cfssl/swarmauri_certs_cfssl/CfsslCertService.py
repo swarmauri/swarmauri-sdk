@@ -27,7 +27,7 @@ from cryptography import x509
 from cryptography.hazmat.primitives import serialization
 from cryptography.x509.oid import ExtendedKeyUsageOID, NameOID
 
-from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
+from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.certs.CertServiceBase import CertServiceBase
 from swarmauri_core.certs.ICertService import (
     AltNameSpec,
@@ -37,7 +37,6 @@ from swarmauri_core.certs.ICertService import (
     SubjectSpec,
 )
 from swarmauri_core.crypto import ICryptoKeyRef
-from pydantic import Field
 
 
 def _pem_to_der(pem_or_der: bytes) -> bytes:
@@ -116,9 +115,6 @@ def _ext_key_usage_to_oids(eku: x509.ExtendedKeyUsage) -> Sequence[str]:
 class CfsslCertService(CertServiceBase):
     """Cloudflare CFSSL-backed X.509 signer and validator."""
 
-    resource: Optional[str] = Field(
-        default=ResourceTypes.CRYPTO.value, frozen=True
-    )
     type: Literal["CfsslCertService"] = "CfsslCertService"
 
     def __init__(

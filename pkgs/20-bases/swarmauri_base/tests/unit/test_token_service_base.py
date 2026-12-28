@@ -1,6 +1,5 @@
 import pytest
 
-from swarmauri_base.ComponentBase import ResourceTypes
 from swarmauri_base.tokens import TokenServiceBase
 
 
@@ -34,5 +33,5 @@ class DummyTokenService(TokenServiceBase):
 @pytest.mark.unit
 def test_base_defaults() -> None:
     svc = DummyTokenService()
-    assert svc.resource == ResourceTypes.CRYPTO.value
+    assert svc.resource == "TokenService"
     assert svc.type == "DummyTokenService"

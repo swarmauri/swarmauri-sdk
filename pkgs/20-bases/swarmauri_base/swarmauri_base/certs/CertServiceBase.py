@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 from abc import abstractmethod
-from typing import Literal, Never
+from typing import Annotated, Literal, Never
 
 from pydantic import Field
 from swarmauri_core.certs.ICertService import ICertService
 
+from swarmauri_base._component_metadata import resource_aliases
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
@@ -14,9 +15,9 @@ class CertServiceBase(ICertService, ComponentBase):
     """Abstract base class for certificate services compliant with RFC 5280 and
     RFC 2986."""
 
-    resource: str | None = Field(
-        default=ResourceTypes.CRYPTO.value, frozen=True
-    )
+    resource: Annotated[
+        str, resource_aliases(ResourceTypes.CERT_SERVICE.value, "Crypto")
+    ] = Field(default=ResourceTypes.CERT_SERVICE.value, frozen=True)
     type: Literal["CertServiceBase"] = "CertServiceBase"
 
     # Capability probe

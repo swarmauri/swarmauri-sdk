@@ -11,7 +11,7 @@ from swarmauri_core.crypto.types import Alg
 from swarmauri_core.crypto import ICryptoKeyRef
 from swarmauri_core.signing.ISigning import ByteStream, Canon, Envelope
 from swarmauri_core.signing import ISignature
-from swarmauri_base.ComponentBase import ResourceTypes, SubclassUnion
+from swarmauri_base.ComponentBase import SubclassUnion
 from swarmauri_base.signing.SigningBase import SigningBase
 
 from .codec_json import DSSEJsonCodec
@@ -54,7 +54,6 @@ class DSSESigner(SigningBase):
     """Wrap an inner :class:`SigningBase` with DSSE envelope support."""
 
     type: str = "DSSESigner"
-    resource: Optional[str] = ResourceTypes.CRYPTO.value
 
     inner: SubclassUnion[SigningBase]
     codec: DSSEJsonCodec = Field(default_factory=DSSEJsonCodec)

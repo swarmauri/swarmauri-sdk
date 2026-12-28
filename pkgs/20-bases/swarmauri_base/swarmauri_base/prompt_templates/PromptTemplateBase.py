@@ -1,9 +1,10 @@
 import warnings
-from typing import Literal, Union
+from typing import Annotated, Literal, Union
 
 from pydantic import Field
 from swarmauri_core.prompt_templates.IPromptTemplate import IPromptTemplate
 
+from swarmauri_base._component_metadata import resource_aliases
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
@@ -17,9 +18,9 @@ class PromptTemplateBase(IPromptTemplate, ComponentBase):
 
     template: str = ""
     variables: Union[list[dict[str, str]], dict[str, str]] = {}
-    resource: str | None = Field(
-        default=ResourceTypes.PROMPT.value, frozen=True
-    )
+    resource: Annotated[
+        str, resource_aliases(ResourceTypes.PROMPT_TEMPLATE.value, "Prompt")
+    ] = Field(default=ResourceTypes.PROMPT_TEMPLATE.value, frozen=True)
     type: Literal["PromptTemplateBase"] = "PromptTemplateBase"
 
     def set_template(self, template: str) -> None:

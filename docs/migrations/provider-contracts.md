@@ -29,3 +29,22 @@ implement computation and their diagnostics.
 - Implement verify_http on proof verifiers. Header-based implementations call
   _verify_header with their verification callback. Full-request verifiers
   retain their own request processing.
+
+## Resource identity
+
+Existing family models normalize historical tags when a payload is loaded
+through that family. Select the family with the registry and the type tag
+before migration. The old Crypto tag alone cannot identify a signing,
+certificate, key, MRE or token service.
+
+| Historical resource | Current resource |
+| --- | --- |
+| Crypto | CertService, KeyProvider, MreCrypto, Signing or TokenService |
+| ComponentBase | DataConnector, SkillLoader or Client |
+| Transport on AwsEventStreamClient | Client |
+| Prompt on templates | PromptTemplate |
+| Formatter or Handler | LoggerFormatter or LoggerHandler |
+
+EmbedXMP keeps its existing tag. Agent and document store resources remain
+strings during validation. Observer resources stay excluded from dumps.
+Use the registered subtype name for type and reject arbitrary discriminators.

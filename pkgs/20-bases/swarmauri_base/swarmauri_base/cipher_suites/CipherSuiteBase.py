@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from abc import abstractmethod
 from collections.abc import Iterable, Mapping, Sequence
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import Field
 from swarmauri_core.cipher_suites import (
@@ -25,7 +25,7 @@ class CipherSuiteBase(ICipherSuite, ComponentBase):
     resource: str = Field(
         default=ResourceTypes.CIPHER_SUITE.value, frozen=True
     )
-    type: str = "CipherSuiteBase"
+    type: Literal["CipherSuiteBase"] = "CipherSuiteBase"
 
     @abstractmethod
     def suite_id(self) -> str:  # pragma: no cover - abstract placeholder

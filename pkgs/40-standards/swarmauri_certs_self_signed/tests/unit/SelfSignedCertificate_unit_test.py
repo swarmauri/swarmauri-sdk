@@ -42,7 +42,7 @@ def _rsa_keyref(kid: str = "k1") -> ICryptoKeyRef:
 
 @pytest.mark.unit
 def test_ubc_resource(self_signed_cert):
-    assert self_signed_cert.resource == "Crypto"
+    assert self_signed_cert.resource == "CertService"
 
 
 @pytest.mark.unit

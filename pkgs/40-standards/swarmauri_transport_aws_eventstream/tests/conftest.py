@@ -50,7 +50,7 @@ def pytest_swarmauri_component_specs():
         ComponentSpec(
             AwsEventStreamClient,
             {},
-            "Transport",
+            "Client",
             None,
             BidirectionalStreamClientBase,
             excluded_fields=("sdk_client_factory",),
