@@ -1,3 +1,4 @@
+from pydantic import Field
 import logging
 from typing import Union
 
@@ -10,26 +11,6 @@ from swarmauri_base.ObserveBase import ObserveBase
 
 @ObserveBase.register_model()
 class HandlerBase(IHandler, ObserveBase):
+    resource: str = Field(default="Handler", exclude=True)
     level: int = logging.INFO
     formatter: Union[str, FullUnion[FormatterBase]] | None = None
-
-    def compile_handler(self) -> logging.Handler:
-        """
-        Compiles a logging handler using the specified level and format.
-        In this example, a StreamHandler is created.
-        """
-        handler = logging.StreamHandler()
-        handler.setLevel(self.level)
-
-        if self.formatter:
-            if isinstance(self.formatter, str):
-                handler.setFormatter(logging.Formatter(self.formatter))
-            else:
-                handler.setFormatter(self.formatter.compile_formatter())
-        else:
-            default_formatter = logging.Formatter(
-                "[%(name)s][%(levelname)s] %(message)s"
-            )
-            handler.setFormatter(default_formatter)
-
-        return handler

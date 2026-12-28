@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from abc import abstractmethod
 import errno
 import io
 import mmap
@@ -96,10 +97,12 @@ class StorageAdapterBase(IStorageAdapter, ComponentBase):
         return target
 
     # ------------------------------------------------------------------
+    @abstractmethod
     def upload(self, key: str, data: BinaryIO) -> str:
         raise NotImplementedError("upload() must be implemented by subclass")
 
     # ------------------------------------------------------------------
+    @abstractmethod
     def download(self, key: str) -> BinaryIO:
         raise NotImplementedError("download() must be implemented by subclass")
 
@@ -364,9 +367,11 @@ class StorageAdapterBase(IStorageAdapter, ComponentBase):
 
     # ------------------------------------------------------------------
     def download_dir(self, prefix: str, dest_dir: str | os.PathLike) -> None:
-        raise NotImplementedError(
-            "download_dir() must be implemented by subclass"
-        )
+        """Use the prefix transfer API exposed by Git storage filters."""
+        download = getattr(self, "download_prefix", None)
+        if not callable(download):
+            raise NotImplementedError("Directory transfer unsupported")
+        download(self.normalize_prefix(prefix), dest_dir)
 
     # ------------------------------------------------------------------
     def pull(self, prefix: str, dest_dir: str | os.PathLike) -> None:
@@ -456,11 +461,14 @@ class StorageAdapterBase(IStorageAdapter, ComponentBase):
 
     # ------------------------------------------------------------------
     async def remove_object(self, object_key: str) -> None:
+        """Reject unsafe keys even on providers without deletion support."""
+        self.normalize_key(object_key)
         raise NotImplementedError(
-            "remove_object() must be implemented by subclass"
+            f"{type(self).__name__} does not support object deletion"
         )
 
     # ------------------------------------------------------------------
     @classmethod
+    @abstractmethod
     def from_uri(cls, uri: str) -> StorageAdapterBase:
         raise NotImplementedError("from_uri() must be implemented by subclass")

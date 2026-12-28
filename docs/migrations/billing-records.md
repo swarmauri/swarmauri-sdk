@@ -1,10 +1,10 @@
 # Migrating billing records
 
-Install the workspace version of `swarmauri_billingrecords_default` alongside your provider. Code that used concrete classes from `swarmauri_base.billing`, `.specs` or `.refs` now imports the same class names from the new package. Use `swarmauri_core.billing` for annotations and `swarmauri_base.billing` for the registered bases.
+Use `swarmauri_core.billing` for annotations and `swarmauri_base.billing` for constructors. The billing provider remains a registered component. Its requests, references and specifications are shared values.
 
 ```python
 from swarmauri_billing_mock import MockBillingProvider
-from swarmauri_billingrecords_default import ProductRef, ProductSpec
+from swarmauri_base.billing import ProductRef, ProductSpec
 from swarmauri_core.billing import IProductRef, IProductSpec
 
 provider = MockBillingProvider(api_key="mock-key")
@@ -16,15 +16,15 @@ assert ProductRef(**product.to_payload()) == product
 
 ## Payloads
 
-Use `to_payload()` to obtain billing fields and provider extensions without SDK metadata. Use Pydantic serialization for the full component. Billing identifiers such as `ProductRef.id` remain the provider identifiers. Store credentials separately and keep raw provider responses out of logs.
+Use `to_payload()` to obtain billing fields and provider extensions without SDK metadata. Billing identifiers such as `ProductRef.id` remain the provider identifiers. Store credentials separately and keep raw provider responses out of logs.
 
-`PaymentMethodSpec`, `PaymentMethodRef`, `SplitSpec` and `WebhookEventRef` use `billing_type` for the provider's value. Their constructors also accept the existing `type` wire key. The Python attribute `type` identifies the SDK component.
+`PaymentMethodSpec`, `PaymentMethodRef`, `SplitSpec` and `WebhookEventRef` use `billing_type` for the provider's value. Their constructors also accept the existing `type` wire key.
 
 ```python
-from swarmauri_billingrecords_default import PaymentMethodSpec
+from swarmauri_base.billing import PaymentMethodSpec
 
 method = PaymentMethodSpec(type="card")
-assert method.type == "PaymentMethodSpec"
+assert not hasattr(method, "type")
 assert method.billing_type == method.to_payload()["type"] == "card"
 ```
 
@@ -64,4 +64,4 @@ The old `swarmauri_core.billing.protos` module has been removed. The common cont
 | `CouponSpecProto` | `ICouponSpec` | `CouponSpec` |
 | `PromotionSpecProto` | `IPromotionSpec` | `PromotionSpec` |
 
-For the three nested classes use `ISubscriptionItemSpec`, `IInvoiceLineItemSpec` and `ISplitEntrySpec`. Every concrete class has a matching registered base with the suffix `Base`.
+For the three nested classes use `ISubscriptionItemSpec`, `IInvoiceLineItemSpec` and `ISplitEntrySpec`.

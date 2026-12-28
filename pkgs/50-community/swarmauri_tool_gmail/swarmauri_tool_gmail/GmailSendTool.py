@@ -5,7 +5,7 @@ from google.oauth2 import service_account
 from googleapiclient.discovery import build, Resource
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_parameter_default.Parameter import Parameter
 from typing import List, Dict, Literal
 from pydantic import Field
 

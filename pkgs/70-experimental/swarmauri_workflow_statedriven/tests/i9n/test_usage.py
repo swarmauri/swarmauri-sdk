@@ -71,8 +71,8 @@ def test_usage():
             "Accessibility (WCAG) compliance is essential for a good UI.",
         ],
         "QA Engineer": [
-            "Test cases should cover both functional and "
-            "non-functional requirements.",
+            "Test cases should cover both functional "
+            "and non-functional requirements.",
             "Integration tests validate interactions "
             "between system components.",
             "Use tools like Selenium for automated UI testing.",

@@ -6,7 +6,7 @@ import pytest
 from dotenv import load_dotenv
 
 from swarmauri_stt_openai.OpenaiSTT import OpenaiSTT
-from swarmauri_standard.utils.timeout_wrapper import timeout
+from swarmauri_test_support.timeout_wrapper import timeout
 
 # Load environment variables
 load_dotenv()

@@ -19,9 +19,14 @@ class LocalSkillMixin(ISkillLoader, BaseModel):
 
     @classmethod
     def discover(
-        cls, roots: Iterable[str | Path] | str | Path
+        cls,
+        source: Iterable[str | Path] | str | Path | None = None,
+        *,
+        roots: Iterable[str | Path] | str | Path | None = None,
     ) -> list[SkillMetadata]:
-        expanded_roots = cls._roots(roots)
+        if (source is None) == (roots is None):
+            raise TypeError("Supply exactly one of source or roots")
+        expanded_roots = cls._roots(source if source is not None else roots)
         discovered: list[SkillMetadata] = []
         locations: dict[str, str] = {}
         for root in expanded_roots:

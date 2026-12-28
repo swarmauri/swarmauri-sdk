@@ -1,5 +1,5 @@
 import pytest
-from swarmauri_decisionrecords_default import Decision, DecisionObservation
+from swarmauri_base.decisions import Decision, DecisionObservation
 from swarmauri_decisionprovider_llm import LLMDecisionProvider
 
 

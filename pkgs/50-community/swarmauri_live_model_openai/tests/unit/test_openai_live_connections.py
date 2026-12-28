@@ -2,7 +2,7 @@ from importlib import import_module
 from unittest.mock import AsyncMock
 
 import pytest
-from swarmauri_base.live_models.LiveConfigBase import LiveConfigBase
+from swarmauri_base.live_models.LiveConfig import LiveConfig
 from swarmauri_live_model_openai import (
     OpenAIRealtimeModel,
     OpenAIResponsesWSModel,
@@ -32,7 +32,7 @@ async def test_realtime_uses_prepared_provider_connection(monkeypatch):
     model = OpenAIRealtimeModel(
         provider=OpenAIProvider(api_key="secret"), transport=transport
     )
-    await model.aconnect(LiveConfigBase())
+    await model.aconnect(LiveConfig())
 
     url, kwargs = transport.calls[0]
     assert url.endswith("?model=gpt-realtime")
@@ -55,7 +55,7 @@ async def test_responses_uses_prepared_provider_connection(monkeypatch):
     model = OpenAIResponsesWSModel(
         provider=OpenAIProvider(api_key="secret"), transport=transport
     )
-    await model.aconnect(LiveConfigBase())
+    await model.aconnect(LiveConfig())
 
     url, kwargs = transport.calls[0]
     assert url == "wss://api.openai.com/v1/responses"

@@ -1,4 +1,4 @@
-from swarmauri_runcheckpoint_default import RunCheckpoint
+from swarmauri_base.run_stores import RunCheckpoint
 from swarmauri_runstore_sqlite import SqliteRunStore
 
 store = SqliteRunStore(path="runs.db")

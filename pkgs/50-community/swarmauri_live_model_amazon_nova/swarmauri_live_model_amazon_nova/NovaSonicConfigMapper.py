@@ -1,8 +1,8 @@
-from swarmauri_base.live_models.LiveConfigBase import LiveConfigBase
+from swarmauri_base.live_models.LiveConfig import LiveConfig
 
 
 class NovaSonicConfigMapper:
-    def map(self, model: str, config: LiveConfigBase) -> list[dict]:
+    def map(self, model: str, config: LiveConfig) -> list[dict]:
         return [
             {
                 "event": {

@@ -1,10 +1,10 @@
 """Application-directed Solid storage for detached or embedded evidence."""
 
 from typing import Any, Literal, Mapping
-from swarmauri_provenancerecords_default import (
-    Artifact,
-    ProvenanceManifest,
-    ProvenanceCapabilities,
+from swarmauri_core.provenance import (
+    IArtifact as Artifact,
+    IProvenanceManifest as ProvenanceManifest,
+    IProvenanceCapabilities as ProvenanceCapabilities,
 )
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.provenance import ProvenanceBase
@@ -13,12 +13,12 @@ from hashlib import sha256
 import re
 import httpx
 from pydantic import Field, InstanceOf
-from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_core.crypto import ICryptoKeyRef as KeyRef
 from swarmauri_core.provenance import IProvenance
-from swarmauri_provenancerecords_default import (
-    SignedArtifact,
-    VerificationResult,
-    VerificationPolicy,
+from swarmauri_core.provenance import (
+    ISignedArtifact as SignedArtifact,
+    IVerificationResult as VerificationResult,
+    IVerificationPolicy as VerificationPolicy,
 )
 from swarmauri_provenance_jws import JwsProvenance
 

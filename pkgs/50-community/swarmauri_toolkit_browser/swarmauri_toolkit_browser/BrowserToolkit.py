@@ -4,7 +4,7 @@ from swarmauri_base.tools.ToolBase import ToolBase
 from swarmauri_base.toolkits.ToolkitBase import ToolkitBase
 from swarmauri_toolkit_client import ClientTool
 from swarmauri_toolkit_client.ClientToolkit import _parameters, validate
-from swarmauri_tooldefinition_default import ToolDefinition
+from swarmauri_base.tools import ToolDefinition
 
 
 class BrowserTool(ClientTool):

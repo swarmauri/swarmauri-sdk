@@ -7,8 +7,8 @@ requires-python = ">=3.11,<3.16"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 license = "Apache-2.0"
 dependencies = [
-    "swarmauri_compactionplan_default>=0.1.0,<0.2",
-"swarmauri_base>=0.12.0,<0.13", "swarmauri_standard>=0.12.0,<0.13"]
+    "swarmauri_message_agent>=0.1.0,<0.2",
+"swarmauri_base>=0.12.0,<0.13", ]
 classifiers = [
     "Development Status :: 1 - Planning",
     "Programming Language :: Python :: 3.11",
@@ -27,9 +27,13 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 CompactingConversation = "swarmauri_conversation_compacting:CompactingConversation"
 
 [tool.uv.sources]
-swarmauri_compactionplan_default = { workspace = true }
+swarmauri_conversation_default = { workspace = true }
+swarmauri_core = { workspace = true }
+swarmauri_message_function = { workspace = true }
+swarmauri_message_human = { workspace = true }
+swarmauri_message_system = { workspace = true }
+swarmauri_message_agent = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 
 [tool.readme_standards]
 policy = "package-guide-v1"
@@ -87,7 +91,13 @@ build-backend = "poetry.core.masonry.api"
 include = [{ path = "NOTICE", format = ["sdist", "wheel"] }]
 
 [dependency-groups]
-dev = ["pytest>=8.0", "ruff>=0.9.9", "readme-standards==0.1.6; python_version >= \"3.11\""]
+dev = [
+    "swarmauri_conversation_default>=0.1.0,<0.2",
+    "swarmauri_core>=0.12.0,<0.13",
+    "swarmauri_message_function>=0.1.0,<0.2",
+    "swarmauri_message_human>=0.1.0,<0.2",
+    "swarmauri_message_system>=0.1.0,<0.2",
+    "pytest>=8.0", "ruff>=0.9.9", "readme-standards==0.1.6; python_version >= \"3.11\""]
 
 [tool.ruff]
 extend = "../../pyproject.toml"

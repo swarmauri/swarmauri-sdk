@@ -148,7 +148,7 @@ from cose.keys import OKPKey
 from cose.keys.curves import Ed25519
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from swarmauri_pop_cwt import CwtPoPSigner, CwtPoPVerifier
-from swarmauri_poprecords_default import HttpParts, PoPVerifyPolicy
+from swarmauri_base.pop import HttpParts, PoPVerifyPolicy
 
 key = Ed25519PrivateKey.generate()
 public_key = OKPKey(crv=Ed25519, x=key.public_key().public_bytes_raw())
@@ -184,7 +184,7 @@ asyncio.run(
 ```python
 import asyncio
 from cose.keys import CoseKey
-from swarmauri_poprecords_default import CnfBinding, HttpParts, PoPVerifyPolicy
+from swarmauri_base.pop import CnfBinding, HttpParts, PoPVerifyPolicy
 from swarmauri_pop_cwt import CwtPoPVerifier
 
 

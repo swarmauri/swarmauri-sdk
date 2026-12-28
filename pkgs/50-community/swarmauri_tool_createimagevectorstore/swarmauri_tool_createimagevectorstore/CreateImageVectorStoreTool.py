@@ -18,7 +18,7 @@ from pydantic import ConfigDict, Field, PrivateAttr
 from pydantic.json_schema import SkipJsonSchema
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_parameter_default.Parameter import Parameter
 
 
 @runtime_checkable

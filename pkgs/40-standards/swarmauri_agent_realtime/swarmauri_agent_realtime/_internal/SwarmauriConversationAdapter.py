@@ -1,4 +1,4 @@
-from swarmauri_standard.messages.AgentMessage import AgentMessage
+from swarmauri_message_agent.AgentMessage import AgentMessage
 from swarmauri_base.conversations.ConversationBase import ConversationBase
 
 from .RealtimeTurn import RealtimeTurn

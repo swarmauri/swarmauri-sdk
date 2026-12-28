@@ -2,10 +2,9 @@ import logging
 from typing import Literal
 
 from swarmauri_base.logger_handlers.HandlerBase import HandlerBase
-from swarmauri_base.ObserveBase import ObserveBase
 
 
-@ObserveBase.register_model()
+@HandlerBase.register_type(HandlerBase)
 class NullLoggingHandler(HandlerBase):
     """
     A no-op handler that silently ignores all logging records.

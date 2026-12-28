@@ -1,5 +1,5 @@
 from swarmauri_billing_stripe import StripeBillingProvider
-from swarmauri_billingrecords_default import (
+from swarmauri_base.billing import (
     CheckoutRequest,
     PriceSpec,
     ProductSpec,

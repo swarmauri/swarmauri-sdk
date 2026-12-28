@@ -1,14 +1,5 @@
-from typing import Literal
+"""Compatibility imports for shared values."""
 
-from pydantic import Field
+from swarmauri_values.live_models.events.AudioDeltaEvent import AudioDeltaEvent
 
-from swarmauri_base.live_models.LiveEventBase import LiveEventBase
-
-
-class AudioDeltaEvent(LiveEventBase):
-    kind: Literal["audio_delta"] = "audio_delta"
-    payload: bytes
-    mime_type: str = "audio/pcm"
-    sample_rate: int = Field(default=24000, gt=0)
-    channels: int = Field(default=1, gt=0)
-    type: Literal["AudioDeltaEvent"] = "AudioDeltaEvent"
+__all__ = ["AudioDeltaEvent"]

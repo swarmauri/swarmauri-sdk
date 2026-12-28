@@ -3,13 +3,13 @@ from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.tool_llms.ToolLLMBase import ToolLLMBase
 
 from swarmauri_agent_tool.ToolAgent import ToolAgent
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.AgentMessage import AgentMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_agent.AgentMessage import AgentMessage
 from swarmauri_schemaconverter_openai.OpenAISchemaConverter import (
     OpenAISchemaConverter,
 )
-from swarmauri_standard.toolkits.Toolkit import Toolkit
-from swarmauri_standard.tools.AdditionTool import AdditionTool
+from swarmauri_toolkit_default.Toolkit import Toolkit
+from swarmauri_tool_addition.AdditionTool import AdditionTool
 
 
 @ComponentBase.register_type(ToolLLMBase, "DeterministicToolLLM")

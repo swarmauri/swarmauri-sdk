@@ -1,8 +1,8 @@
 from swarmauri_evaluator_candidate import CandidateEvaluator
-from swarmauri_evaluationrecords_default import EvaluationContext, SubjectRef
+from swarmauri_base.evaluator_results import EvaluationContext, SubjectRef
 
-from swarmauri_evaluationrecords_default.subjects import Candidate
-from swarmauri_evaluationrecords_default import (
+from swarmauri_base.evaluator_results.subjects import Candidate
+from swarmauri_base.evaluator_results import (
     CheckResult,
     Expectation,
     EvaluationObservation as Observation,

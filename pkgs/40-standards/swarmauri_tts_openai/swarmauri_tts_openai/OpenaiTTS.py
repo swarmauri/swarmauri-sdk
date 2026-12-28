@@ -1,6 +1,6 @@
 """Provide OpenAI speech synthesis as a standalone alpha component."""
 
-from swarmauri_modelcapabilities_default import ModelCapabilities
+from swarmauri_base.models import ModelCapabilities
 import warnings
 from typing import Any, ClassVar, Literal
 

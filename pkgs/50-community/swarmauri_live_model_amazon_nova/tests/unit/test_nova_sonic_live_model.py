@@ -2,7 +2,7 @@ from importlib import import_module
 from unittest.mock import AsyncMock
 
 import pytest
-from swarmauri_base.live_models.LiveConfigBase import LiveConfigBase
+from swarmauri_base.live_models.LiveConfig import LiveConfig
 from swarmauri_core.transports.i_bidirectional_stream import (
     IBidirectionalStreamClient,
 )
@@ -39,7 +39,7 @@ async def test_model_uses_prepared_aws_eventstream_connection(monkeypatch):
         transport=Transport(),
     )
 
-    await model.aconnect(LiveConfigBase())
+    await model.aconnect(LiveConfig())
 
     endpoint, options = calls[0]
     assert endpoint.startswith(

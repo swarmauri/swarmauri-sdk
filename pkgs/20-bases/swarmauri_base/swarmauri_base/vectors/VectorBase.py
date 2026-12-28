@@ -1,24 +1,21 @@
-from typing import Annotated, Literal
+from typing import Literal
 
 import numpy as np
-from pydantic import BeforeValidator, ConfigDict, Field, FiniteFloat
+from pydantic import ConfigDict, Field
 from swarmauri_core.vectors.IVector import IVector
 
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
-def _normalize_integer(value):
-    # Pydantic can otherwise select the float branch for NumPy integers.
-    return int(value) if isinstance(value, np.integer) else value
-
-
-Coordinate = Annotated[int | FiniteFloat, BeforeValidator(_normalize_integer)]
+from swarmauri_values.vectors.Vector import Coordinate as Coordinate
+from swarmauri_values.vectors import Vector as VectorData
 
 
 @ComponentBase.register_model()
-class VectorBase(IVector, ComponentBase):
+class VectorBase(VectorData, ComponentBase):
+    """Compatibility adapter for registered Vector components."""
+
     model_config = ConfigDict(validate_assignment=True)
-    value: list[Coordinate]
     resource: str | None = Field(
         default=ResourceTypes.VECTOR.value, frozen=True
     )
@@ -39,10 +36,6 @@ class VectorBase(IVector, ComponentBase):
             return np.array(self.value, dtype=object)
         return array
 
-    @property
-    def shape(self):
-        return self.to_numpy().shape
-
     def dot(self, other: IVector) -> float:
         """
         Computes the dot product with another vector.
@@ -58,6 +51,3 @@ class VectorBase(IVector, ComponentBase):
             # Accumulate with Python integers to avoid fixed-width overflow.
             left, right = left.astype(object), right.astype(object)
         return float(np.dot(left, right))
-
-    def __len__(self) -> int:
-        return len(self.value)

@@ -2,11 +2,11 @@ import subprocess
 from typing import List, Literal
 from swarmauri_base.processes.collect_process import collect_process
 from swarmauri_core.processes import IProcessBackend
-from swarmauri_processrecords_default import ProcessRequest
+from swarmauri_base.processes import ProcessRequest
 
 from pydantic import Field
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_parameter_default import Parameter
 from swarmauri_base.ComponentBase import ComponentBase
 
 

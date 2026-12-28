@@ -94,7 +94,7 @@ poetry add swarmauri_toolkit_skillset
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_toolkit_skillset/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_base.skills.SkillCatalog import SkillCatalog
+from swarmauri_toolkit_skillset import SkillCatalog
 from swarmauri_toolkit_skillset import SkillsetToolkit
 
 toolkit = SkillsetToolkit(catalog=SkillCatalog([]))
@@ -116,7 +116,7 @@ The example demonstrates the documented `swarmauri_toolkit_skillset` source boun
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_toolkit_skillset/docs/readme/usage.py).
 
 ```python
-from swarmauri_base.skills.SkillCatalog import SkillCatalog
+from swarmauri_toolkit_skillset import SkillCatalog
 from swarmauri_toolkit_skillset import SkillsetToolkit
 
 toolkit = SkillsetToolkit(catalog=SkillCatalog([]))

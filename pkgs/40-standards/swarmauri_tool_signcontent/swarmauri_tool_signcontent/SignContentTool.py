@@ -5,11 +5,11 @@ from typing import Any, Literal
 from pydantic import Field, InstanceOf
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_provenancerecords_default import Artifact
+from swarmauri_core.provenance import IArtifact as Artifact
 from swarmauri_core.provenance import IProvenance
 from collections.abc import Callable
-from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
-from swarmauri_provenancerecords_default import SignedArtifact
+from swarmauri_core.crypto import ICryptoKeyRef as KeyRef
+from swarmauri_core.provenance import ISignedArtifact as SignedArtifact
 
 
 @ComponentBase.register_type(ToolBase, "SignContentTool")

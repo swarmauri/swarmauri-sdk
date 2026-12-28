@@ -49,40 +49,13 @@ requires-dist = ["numpy>=1.18.5", "scipy>=1.7.0", "smart_open>=1.8.1"]
 
 [tool.uv.workspace]
 members = [
-    "30-standard-kernel/swarmauri_billingrecords_default",
-    "30-standard-kernel/swarmauri_compactionplan_default",
-    "30-standard-kernel/swarmauri_cryptorecords_default",
-    "30-standard-kernel/swarmauri_decisionrecords_default",
-    "30-standard-kernel/swarmauri_delegationrecords_default",
-    "30-standard-kernel/swarmauri_evaluationrecords_default",
-    "30-standard-kernel/swarmauri_executionrecords_default",
-    "30-standard-kernel/swarmauri_georecords_default",
-    "30-standard-kernel/swarmauri_guardrailrecords_default",
-    "30-standard-kernel/swarmauri_imageartifact_default",
-    "30-standard-kernel/swarmauri_intent_default",
-    "30-standard-kernel/swarmauri_invocationrecords_default",
-    "30-standard-kernel/swarmauri_keyspec_default",
-    "30-standard-kernel/swarmauri_livecapabilities_default",
-    "30-standard-kernel/swarmauri_credentialrecords_default",
-    "30-standard-kernel/swarmauri_benchmarkrecords_default",
-    "30-standard-kernel/swarmauri_experimentrecords_default",
-    "30-standard-kernel/swarmauri_measurementrecords_default",
-    "30-standard-kernel/swarmauri_modelrecords_default",
-    "30-standard-kernel/swarmauri_provenancerecords_default",
-    "30-standard-kernel/swarmauri_liveconfig_default",
-    "30-standard-kernel/swarmauri_modelcapabilities_default",
-    "30-standard-kernel/swarmauri_mrerecords_default",
-    "30-standard-kernel/swarmauri_permission_default",
-    "30-standard-kernel/swarmauri_poprecords_default",
-    "30-standard-kernel/swarmauri_processrecords_default",
-    "30-standard-kernel/swarmauri_runcheckpoint_default",
-    "30-standard-kernel/swarmauri_signingrecords_default",
-    "30-standard-kernel/swarmauri_storedimage_default",
-    "30-standard-kernel/swarmauri_taskrecord_default",
-    "30-standard-kernel/swarmauri_tooldefinition_default",
-    "30-standard-kernel/swarmauri_toolstep_default",
-    "30-standard-kernel/swarmauri_transportcapabilities_default",
-    "30-standard-kernel/swarmauri_workflowrecords_default",
+    "40-standards/swarmauri_guardrail_default",
+    "40-standards/swarmauri_message_agent",
+    "40-standards/swarmauri_message_answer",
+    "40-standards/swarmauri_message_question",
+    "40-standards/swarmauri_parameter_default",
+    "40-standards/swarmauri_tool_dynamic",
+    "40-standards/swarmauri_toolexecutor_default",
     "40-standards/media_signer",
     "40-standards/swarmauri_toolkit_gsvault",
     "40-standards/swarmauri_authenticator_tba",
@@ -105,7 +78,7 @@ members = [
     "40-standards/swarmauri_chunker_sentence",
     "40-standards/swarmauri_chunker_slidingwindow",
     "40-standards/swarmauri_dataconnector_googledrive",
-    "30-standard-kernel/swarmauri_document_default",
+    "40-standards/swarmauri_document_default",
     "40-standards/swarmauri_embedding_cohere",
     "40-standards/swarmauri_embedding_gemini",
     "40-standards/swarmauri_embedding_local_tfidf",
@@ -329,7 +302,7 @@ members = [
     "40-standards/swarmauri_pseudometric_projectionpseudometricr2",
     "40-standards/swarmauri_pseudometric_zero",
     "40-standards/swarmauri_ratelimit_tokenbucket",
-    "30-standard-kernel/swarmauri_retry_http",
+    "40-standards/swarmauri_retry_http",
     "40-standards/swarmauri_seminorm_coordinateprojection",
     "40-standards/swarmauri_seminorm_lp",
     "40-standards/swarmauri_seminorm_partialsum",
@@ -351,8 +324,9 @@ members = [
     "40-standards/swarmauri_swarm_default",
     "40-standards/swarmauri_taskstrategy_roundrobin",
     "40-standards/swarmauri_transport_pubsub",
-    "30-standard-kernel/swarmauri_vector_default",
+    "40-standards/swarmauri_vector_default",
     "40-standards/swarmauri_vectorstore_local_tfidf",
+    "15-values/swarmauri_values",
     "20-bases/swarmauri_base",
     "50-community/swarmauri_billing_adyen",
     "50-community/swarmauri_billing_authorize_net",
@@ -419,7 +393,7 @@ members = [
     "50-community/swarmauri_matrix_hamming74",
     "50-community/swarmauri_measurement_mutualinformation",
     "50-community/swarmauri_measurement_tokencountestimator",
-    "30-standard-kernel/swarmauri_metric_hamming",
+    "40-standards/swarmauri_metric_hamming",
     "50-community/swarmauri_middleware_circuitbreaker",
     "50-community/swarmauri_middleware_ratepolicy",
     "50-community/swarmauri_ocr_pytesseract",
@@ -526,6 +500,7 @@ members = [
     "50-community/swarmauri_vectorstore_qdrant",
     "50-community/swarmauri_vectorstore_redis",
     "50-community/swm_example_community_package",
+    "05-specs/swarmauri_specs",
     "10-interfaces/swarmauri_core",
     # "70-experimental/6w",
     # "70-experimental/6x",
@@ -717,7 +692,7 @@ members = [
     "40-standards/swarmauri_tracing",
     "40-standards/swarmauri_tts_hyperbolic",
     "40-standards/swarmauri_tts_playht_retired",
-    "30-standard-kernel/swarmauri_utils_image",
+    "40-standards/swarmauri_utils_image",
     "40-standards/swarmauri_embedding_nmf",
     "40-standards/swarmauri_evaluator_abstractmethods",
     "40-standards/swarmauri_evaluator_anyusage",
@@ -761,7 +736,6 @@ members = [
     "40-standards/swarmauri_guardrail_toolconcurrency",
     "40-standards/swarmauri_guardrail_tooldependency",
     "40-standards/swarmauri_guardrail_toolsequence",
-    "40-standards/swarmauri_guardrail_default",
     "40-standards/swarmauri_guardrail_toolpermission",
     "40-standards/swarmauri_guardrail_token",
     "40-standards/swarmauri_guardrail_time",
@@ -925,52 +899,44 @@ members = [
     "80-facades/swarmauri",
     "95-tests/swarmauri_tests_lean_proof",
     "95-tests/swarmauri_tests_workflow",
-    "30-standard-kernel/swarmauri_standard",
+    "40-standards/swarmauri_conversation_default",
+    "40-standards/swarmauri_conversation_maxsize",
+    "40-standards/swarmauri_conversation_maxsystemcontext",
+    "40-standards/swarmauri_conversation_sessioncache",
+    "40-standards/swarmauri_message_human",
+    "40-standards/swarmauri_message_function",
+    "40-standards/swarmauri_message_system",
+    "40-standards/swarmauri_factory_resource",
+    "40-standards/swarmauri_factory_agent",
+    "40-standards/swarmauri_toolkit_default",
+    "40-standards/swarmauri_tool_addition",
+    "40-standards/swarmauri_tool_calculator",
+    "40-standards/swarmauri_tool_codeextractor",
+    "50-community/swarmauri_tool_codeinterpreter",
+    "50-community/swarmauri_tool_importmemorymodule",
+    "50-community/swarmauri_tool_jsonrequests",
+    "40-standards/swarmauri_tool_temperatureconverter",
+    "40-standards/swarmauri_chat_support",
+    "60-plugins/swarmauri_test_support",
+    "40-standards/swarmauri_reflection",
     "00-typing/swarmauri_typing",
 ]
 
 [tool.uv.sources]
 swarmauri_inference_chatcompletions = { workspace = true }
+swarmauri_message_agent = { workspace = true }
+swarmauri_message_answer = { workspace = true }
+swarmauri_message_question = { workspace = true }
+swarmauri_parameter_default = { workspace = true }
 swarmauri_schemaconverter_chatcompletions = { workspace = true }
 swarmauri_schemaconverter_tool = { workspace = true }
 swarmauri_invocationendpoint_default = { workspace = true }
 swarmauri_authoritystrategy_delegated = { workspace = true }
 swarmauri_authoritystrategy_workload = { workspace = true }
 swarmauri_authoritystrategy_broker = { workspace = true }
-swarmauri_provenancerecords_default = { workspace = true }
-swarmauri_modelrecords_default = { workspace = true }
-swarmauri_measurementrecords_default = { workspace = true }
-swarmauri_experimentrecords_default = { workspace = true }
-swarmauri_benchmarkrecords_default = { workspace = true }
-swarmauri_credentialrecords_default = { workspace = true }
-swarmauri_billingrecords_default = { workspace = true }
-swarmauri_compactionplan_default = { workspace = true }
-swarmauri_cryptorecords_default = { workspace = true }
-swarmauri_decisionrecords_default = { workspace = true }
-swarmauri_delegationrecords_default = { workspace = true }
-swarmauri_evaluationrecords_default = { workspace = true }
-swarmauri_executionrecords_default = { workspace = true }
-swarmauri_georecords_default = { workspace = true }
-swarmauri_guardrailrecords_default = { workspace = true }
-swarmauri_imageartifact_default = { workspace = true }
-swarmauri_intent_default = { workspace = true }
-swarmauri_invocationrecords_default = { workspace = true }
-swarmauri_keyspec_default = { workspace = true }
-swarmauri_livecapabilities_default = { workspace = true }
-swarmauri_liveconfig_default = { workspace = true }
-swarmauri_modelcapabilities_default = { workspace = true }
-swarmauri_mrerecords_default = { workspace = true }
-swarmauri_permission_default = { workspace = true }
-swarmauri_poprecords_default = { workspace = true }
-swarmauri_processrecords_default = { workspace = true }
-swarmauri_runcheckpoint_default = { workspace = true }
-swarmauri_signingrecords_default = { workspace = true }
-swarmauri_storedimage_default = { workspace = true }
-swarmauri_taskrecord_default = { workspace = true }
-swarmauri_tooldefinition_default = { workspace = true }
-swarmauri_toolstep_default = { workspace = true }
-swarmauri_transportcapabilities_default = { workspace = true }
-swarmauri_workflowrecords_default = { workspace = true }
+swarmauri_guardrail_default = { workspace = true }
+swarmauri_tool_dynamic = { workspace = true }
+swarmauri_toolexecutor_default = { workspace = true }
 swarmauri_toolkit_gsvault = { workspace = true }
 swarmauri_authenticator_tba = { workspace = true }
 swarmauri_vault_gsvault = { workspace = true }
@@ -1289,7 +1255,6 @@ swarmauri_guardrail_toolcallcount = { workspace = true }
 swarmauri_guardrail_toolconcurrency = { workspace = true }
 swarmauri_guardrail_tooldependency = { workspace = true }
 swarmauri_guardrail_toolsequence = { workspace = true }
-swarmauri_guardrail_default = { workspace = true }
 swarmauri_guardrail_toolpermission = { workspace = true }
 swarmauri_guardrail_token = { workspace = true }
 swarmauri_guardrail_time = { workspace = true }
@@ -1365,12 +1330,33 @@ swarmauri_skill_human_interaction = { workspace = true }
 swarmauri_skill_replanning = { workspace = true }
 swarmauri_agent_runner = { workspace = true }
 swarmauri_agent_wimse = { workspace = true }
+swarmauri_values = { workspace = true }
 swarmauri_base = { workspace = true }
+swarmauri_specs = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_process_docker = { workspace = true }
 swarmauri_process_kubernetes = { workspace = true }
 swarmauri_process_subprocess = { workspace = true }
-swarmauri_standard = { workspace = true }
+swarmauri_conversation_default = { workspace = true }
+swarmauri_conversation_maxsize = { workspace = true }
+swarmauri_conversation_maxsystemcontext = { workspace = true }
+swarmauri_conversation_sessioncache = { workspace = true }
+swarmauri_message_human = { workspace = true }
+swarmauri_message_function = { workspace = true }
+swarmauri_message_system = { workspace = true }
+swarmauri_factory_resource = { workspace = true }
+swarmauri_factory_agent = { workspace = true }
+swarmauri_toolkit_default = { workspace = true }
+swarmauri_tool_addition = { workspace = true }
+swarmauri_tool_calculator = { workspace = true }
+swarmauri_tool_codeextractor = { workspace = true }
+swarmauri_tool_codeinterpreter = { workspace = true }
+swarmauri_tool_importmemorymodule = { workspace = true }
+swarmauri_tool_jsonrequests = { workspace = true }
+swarmauri_tool_temperatureconverter = { workspace = true }
+swarmauri_chat_support = { workspace = true }
+swarmauri_test_support = { workspace = true }
+swarmauri_reflection = { workspace = true }
 swarmauri_agent_skill = { workspace = true }
 swarmauri_agent_realtime = { workspace = true }
 swarmauri_tool_activateskill = { workspace = true }

@@ -3,7 +3,7 @@
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.permissions import PermissionPolicyBase
-from swarmauri_permission_default import AuthorizationDecision
+from swarmauri_base.permissions import AuthorizationDecision
 
 
 @ComponentBase.register_type(PermissionPolicyBase, "ExplicitPermissionPolicy")

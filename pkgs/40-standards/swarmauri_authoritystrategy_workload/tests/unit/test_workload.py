@@ -4,7 +4,7 @@ import pytest
 from swarmauri_authoritystrategy_workload import WorkloadAuthorityStrategy
 from swarmauri_core.permissions import IPermissionPolicy
 from swarmauri_core.tokens import ITokenService
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 
 
 @pytest.mark.unit

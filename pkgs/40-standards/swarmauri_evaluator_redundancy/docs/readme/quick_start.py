@@ -1,6 +1,6 @@
 from swarmauri_evaluator_redundancy import RedundancyEvaluator
 from swarmauri_base.evaluators.dimensions import Assessment, Criterion
-from swarmauri_evaluationrecords_default import (
+from swarmauri_base.evaluator_results import (
     EvaluationContext,
     SubjectRef,
     Expectation,

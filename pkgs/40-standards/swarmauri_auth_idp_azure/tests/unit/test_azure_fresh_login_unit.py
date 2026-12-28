@@ -3,7 +3,7 @@
 import httpx
 import pytest
 from pydantic import SecretStr
-from swarmauri_base.auth_idp.http import RetryingAsyncClient
+from swarmauri_retry_http import RetryingAsyncClient
 
 from swarmauri_auth_idp_azure import AzureOAuth20Login, AzureOAuth21Login
 

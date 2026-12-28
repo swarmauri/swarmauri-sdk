@@ -1,6 +1,7 @@
 """Shared bounded decoding for local causal language models."""
 
-from abc import ABC, abstractmethod
+from abc import abstractmethod
+from swarmauri_core.models import IBoundedGeneration
 from pathlib import Path
 from typing import Any
 import json
@@ -8,7 +9,7 @@ import json
 from pydantic import BaseModel, PrivateAttr
 
 
-class BoundedGenerationMixin(ABC, BaseModel):
+class BoundedGenerationMixin(IBoundedGeneration, BaseModel):
     """Load local weights once and count all framing and stop tokens."""
 
     checkpoint: Path

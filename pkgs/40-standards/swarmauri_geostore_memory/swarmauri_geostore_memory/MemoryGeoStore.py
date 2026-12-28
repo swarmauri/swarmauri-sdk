@@ -6,7 +6,7 @@ from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.geo_stores import GeoStoreBase
 from swarmauri_base.metrics.MetricBase import MetricBase
 from swarmauri_core.geo_stores import IGeoBounds, IGeoPoint, IGeoRecord
-from swarmauri_georecords_default import GeoHit
+from swarmauri_base.geo_stores import GeoHit
 from swarmauri_metric_haversine import HaversineMetric
 
 

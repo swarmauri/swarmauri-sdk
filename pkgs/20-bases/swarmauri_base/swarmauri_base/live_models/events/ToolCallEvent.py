@@ -1,13 +1,5 @@
-from typing import Any, Literal
+"""Compatibility imports for shared values."""
 
-from pydantic import Field
+from swarmauri_values.live_models.events.ToolCallEvent import ToolCallEvent
 
-from swarmauri_base.live_models.LiveEventBase import LiveEventBase
-
-
-class ToolCallEvent(LiveEventBase):
-    kind: Literal["tool_call"] = "tool_call"
-    call_id: str
-    tool_name: str
-    arguments: dict[str, Any] = Field(default_factory=dict)
-    type: Literal["ToolCallEvent"] = "ToolCallEvent"
+__all__ = ["ToolCallEvent"]

@@ -4,13 +4,13 @@ import logging
 import pytest
 import os
 from swarmauri_llm_groq import GroqModel as LLM
-from swarmauri_standard.conversations.Conversation import Conversation
+from swarmauri_conversation_default.Conversation import Conversation
 
-from swarmauri_standard.messages.HumanMessage import HumanMessage
-from swarmauri_standard.messages.SystemMessage import SystemMessage
+from swarmauri_message_human.HumanMessage import HumanMessage
+from swarmauri_message_system.SystemMessage import SystemMessage
 from dotenv import load_dotenv
 
-from swarmauri_standard.messages.AgentMessage import UsageData
+from swarmauri_message_agent.AgentMessage import UsageData
 
 
 load_dotenv()

@@ -25,6 +25,7 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 Logger = "swarmauri_logger_default:Logger"
 
 [tool.uv.sources]
+swarmauri_loggerhandler_stream = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_loggerformatter_logger = { workspace = true }
 
@@ -83,6 +84,7 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "swarmauri_loggerhandler_stream>=0.1.0,<0.2",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "pytest-timeout>=2.3.1",

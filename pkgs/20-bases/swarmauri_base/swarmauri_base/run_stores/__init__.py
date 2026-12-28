@@ -1,5 +1,5 @@
 from .RunStoreBase import RunStoreBase
 
-from .RunCheckpointBase import RunCheckpointBase
+from .RunCheckpoint import RunCheckpoint
 
-__all__ = ["RunCheckpointBase", "RunStoreBase"]
+__all__ = ["RunCheckpoint", "RunStoreBase"]

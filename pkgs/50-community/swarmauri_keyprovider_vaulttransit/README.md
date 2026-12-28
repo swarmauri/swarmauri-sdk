@@ -120,7 +120,7 @@ import asyncio
 from swarmauri_keyprovider_vaulttransit import VaultTransitKeyProvider
 from swarmauri_base.crypto.enums import ExportPolicy
 from swarmauri_base.key_providers.enums import KeyAlg
-from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers import KeySpec
 
 
 async def main() -> None:
@@ -166,7 +166,7 @@ import asyncio
 from swarmauri_keyprovider_vaulttransit import VaultTransitKeyProvider
 from swarmauri_base.crypto.enums import ExportPolicy
 from swarmauri_base.key_providers.enums import KeyAlg
-from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers import KeySpec
 
 
 async def main() -> None:
@@ -289,7 +289,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_keyprovider_vaulttransit` are `hvac`, `cryptography`, `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_keyprovider_vaulttransit/swarmauri_keyprovider_vaulttransit/__init__.py).
+Direct dependencies include `hvac`, `cryptography`, `swarmauri-core`, `swarmauri-base`.
 
 ### Protocol Consumers
 

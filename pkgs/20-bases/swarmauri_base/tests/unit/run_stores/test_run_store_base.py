@@ -2,7 +2,7 @@ import pytest
 from pydantic import PrivateAttr
 from swarmauri_base.run_stores.errors import RunConflictError
 
-from swarmauri_base.run_stores import RunStoreBase, RunCheckpointBase
+from swarmauri_base.run_stores import RunStoreBase, RunCheckpoint
 
 
 class ExampleStore(RunStoreBase):
@@ -31,8 +31,8 @@ def test_shared_revision_behavior():
     with pytest.raises(KeyError):
         store.load("run")
     with pytest.raises(ValueError, match="revision zero"):
-        store.create(RunCheckpointBase("run", 1, "data"))
-    initial = RunCheckpointBase("run", 0, "data")
+        store.create(RunCheckpoint("run", 1, "data"))
+    initial = RunCheckpoint("run", 0, "data")
     store.create(initial)
     with pytest.raises(RunConflictError):
         store.create(initial)

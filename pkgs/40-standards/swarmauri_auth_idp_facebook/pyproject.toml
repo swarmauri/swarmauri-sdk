@@ -34,6 +34,7 @@ keywords = [
     "meta",
 ]
 dependencies = [
+    "swarmauri_retry_http>=0.1.1,<0.2",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
     "httpx>=0.27",
@@ -50,6 +51,7 @@ FacebookOIDC10AppClient = "swarmauri_auth_idp_facebook:FacebookOIDC10AppClient"
 FacebookOIDC10Login = "swarmauri_auth_idp_facebook:FacebookOIDC10Login"
 
 [tool.uv.sources]
+swarmauri_retry_http = { workspace = true }
 swarmauri_tests_pylicense = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }

@@ -3,7 +3,7 @@ import asyncio
 import pytest
 
 from swarmauri_keyprovider_ssh import SshKeyProvider
-from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers import KeySpec
 from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
 from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
 

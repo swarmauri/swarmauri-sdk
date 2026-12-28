@@ -1,5 +1,5 @@
 import pytest
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_workflow_documentassistant import DocumentAssistantWorkflow
 from swarmauri_workflow_documentassistant.login import OIDCAdmission
 

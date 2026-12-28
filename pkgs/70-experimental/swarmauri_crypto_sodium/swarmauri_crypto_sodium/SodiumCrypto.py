@@ -30,14 +30,14 @@ from functools import lru_cache
 from typing import Any, Dict, Iterable, Literal, Optional
 
 from swarmauri_core.crypto import IAEADCiphertext, ICryptoKeyRef, IWrappedKey
-from swarmauri_cryptorecords_default import (
+from swarmauri_base.crypto import (
     AEADCiphertext,
     CryptoKeyRef,
     WrappedKey,
 )
 from swarmauri_core.crypto.types import Alg
 from swarmauri_base.crypto.errors import IntegrityError, UnsupportedAlgorithm
-from swarmauri_mrerecords_default import MultiRecipientEnvelope, RecipientInfo
+from swarmauri_base.mre_crypto import MultiRecipientEnvelope, RecipientInfo
 from swarmauri_base.crypto.enums import (
     KeyType,
     KeyUse,

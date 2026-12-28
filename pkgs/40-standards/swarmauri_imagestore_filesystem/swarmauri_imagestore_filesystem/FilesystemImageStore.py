@@ -7,7 +7,7 @@ from typing import Literal
 from pydantic import Field, PrivateAttr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.image_stores import ImageStoreBase
-from swarmauri_storedimage_default import StoredImage
+from swarmauri_base.image_stores import StoredImage
 from swarmauri_storage_file import FileStorageAdapter
 
 

@@ -3,7 +3,7 @@ import pytest
 from unittest.mock import patch, MagicMock
 
 from swarmauri_tool_githubloader import GithubLoadedTool
-from swarmauri_standard.tools.AdditionTool import AdditionTool
+from swarmauri_tool_addition.AdditionTool import AdditionTool
 from swarmauri_base.ComponentBase import ComponentBase
 
 

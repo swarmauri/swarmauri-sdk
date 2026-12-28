@@ -15,27 +15,25 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
+    "swarmauri_conversation_default>=0.1.0,<0.2",
+    "swarmauri_toolkit_default>=0.1.0,<0.2",
     "swarmauri_keyprovider_local==0.11.1",
-    "swarmauri_keyspec_default==0.1.0",
     "swarmauri_tokens_jwt==0.11.0",
     "cryptography>=43",
     "swarmauri_agent_tool==0.1.0",
     "swarmauri_authoritystrategy_broker==0.1.0",
     "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_certs_x509==0.11.0",
-    "swarmauri_cryptorecords_default==0.1.0",
     "swarmauri_inference_chatcompletions==0.1.0",
     "swarmauri_invocationendpoint_default==0.1.0",
-    "swarmauri_invocationrecords_default==0.1.0",
     "swarmauri_invoker_default==0.1.1",
     "swarmauri_invoker_delegated==0.1.0",
     "swarmauri_llm_llamacpp==0.11.1",
-    "swarmauri_permission_default==0.1.0",
     "swarmauri_permission_explicit==0.1.1",
     "swarmauri_runstore_sqlite==0.1.0",
     "swarmauri_schemaconverter_chatcompletions==0.1.0",
     "swarmauri_serviceregistry_default==0.1.0",
-    "swarmauri_standard==0.12.0",
+
     "swarmauri_toolllm_default==0.1.0",
     "swarmauri_transport_asgi==0.11.0",
     "swarmauri_transport_httpx==0.1.1",
@@ -48,26 +46,23 @@ license-files = ["LICENSE", "NOTICE"]
 delegated-https-agents = "swarmauri_delegated_https_agents_demo.demo:cli"
 
 [tool.uv.sources]
+swarmauri_conversation_default = { path = "../../40-standards/swarmauri_conversation_default", editable = true }
+swarmauri_toolkit_default = { path = "../../40-standards/swarmauri_toolkit_default", editable = true }
 swarmauri_keyprovider_local = { path = "../../40-standards/swarmauri_keyprovider_local", editable = true }
-swarmauri_keyspec_default = { path = "../../30-standard-kernel/swarmauri_keyspec_default", editable = true }
 swarmauri_tokens_jwt = { path = "../../40-standards/swarmauri_tokens_jwt", editable = true }
 swarmauri_agent_tool = { path = "../../40-standards/swarmauri_agent_tool", editable = true }
 swarmauri_authoritystrategy_broker = { path = "../../40-standards/swarmauri_authoritystrategy_broker", editable = true }
 swarmauri_base = { path = "../../20-bases/swarmauri_base", editable = true }
 swarmauri_certs_x509 = { path = "../../40-standards/swarmauri_certs_x509", editable = true }
-swarmauri_cryptorecords_default = { path = "../../30-standard-kernel/swarmauri_cryptorecords_default", editable = true }
 swarmauri_inference_chatcompletions = { path = "../../40-standards/swarmauri_inference_chatcompletions", editable = true }
 swarmauri_invocationendpoint_default = { path = "../../40-standards/swarmauri_invocationendpoint_default", editable = true }
-swarmauri_invocationrecords_default = { path = "../../30-standard-kernel/swarmauri_invocationrecords_default", editable = true }
 swarmauri_invoker_default = { path = "../../40-standards/swarmauri_invoker_default", editable = true }
 swarmauri_invoker_delegated = { path = "../../40-standards/swarmauri_invoker_delegated", editable = true }
 swarmauri_llm_llamacpp = { path = "../../50-community/swarmauri_llm_llamacpp", editable = true }
-swarmauri_permission_default = { path = "../../30-standard-kernel/swarmauri_permission_default", editable = true }
 swarmauri_permission_explicit = { path = "../../40-standards/swarmauri_permission_explicit", editable = true }
 swarmauri_runstore_sqlite = { path = "../../40-standards/swarmauri_runstore_sqlite", editable = true }
 swarmauri_schemaconverter_chatcompletions = { path = "../../40-standards/swarmauri_schemaconverter_chatcompletions", editable = true }
 swarmauri_serviceregistry_default = { path = "../../40-standards/swarmauri_serviceregistry_default", editable = true }
-swarmauri_standard = { path = "../../30-standard-kernel/swarmauri_standard", editable = true }
 swarmauri_toolllm_default = { path = "../../40-standards/swarmauri_toolllm_default", editable = true }
 swarmauri_transport_asgi = { path = "../../40-standards/swarmauri_transport_asgi", editable = true }
 swarmauri_transport_httpx = { path = "../../40-standards/swarmauri_transport_httpx", editable = true }

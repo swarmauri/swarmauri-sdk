@@ -4,7 +4,7 @@ from swarmauri_invocationendpoint_default.codec import (
     decode_result,
     encode_result,
 )
-from swarmauri_invocationrecords_default import InvocationResult
+from swarmauri_base.invocations import InvocationResult
 
 
 @pytest.mark.unit

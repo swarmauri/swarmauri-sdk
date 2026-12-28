@@ -18,10 +18,7 @@ dependencies = [
     "swarmauri_agent_execution==0.1.0",
     "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_decisionprovider_rule==0.1.0",
-    "swarmauri_decisionrecords_default==0.1.0",
     "swarmauri_execution_default==0.1.1",
-    "swarmauri_executionrecords_default==0.1.0",
-    "swarmauri_permission_default==0.1.0",
     "swarmauri_runstore_sqlite==0.1.0",
     "swarmauri_skill_human_interaction==0.1.0",
     "swarmauri_taskmanager_default==0.1.1",
@@ -37,10 +34,7 @@ demo-execution-agent = "swarmauri_demo_execution_agent.demo:cli"
 swarmauri_agent_execution = { path = "../../40-standards/swarmauri_agent_execution", editable = true }
 swarmauri_base = { path = "../../20-bases/swarmauri_base", editable = true }
 swarmauri_decisionprovider_rule = { path = "../../40-standards/swarmauri_decisionprovider_rule", editable = true }
-swarmauri_decisionrecords_default = { path = "../../30-standard-kernel/swarmauri_decisionrecords_default", editable = true }
 swarmauri_execution_default = { path = "../../40-standards/swarmauri_execution_default", editable = true }
-swarmauri_executionrecords_default = { path = "../../30-standard-kernel/swarmauri_executionrecords_default", editable = true }
-swarmauri_permission_default = { path = "../../30-standard-kernel/swarmauri_permission_default", editable = true }
 swarmauri_runstore_sqlite = { path = "../../40-standards/swarmauri_runstore_sqlite", editable = true }
 swarmauri_skill_human_interaction = { path = "../../40-standards/swarmauri_skill_human_interaction", editable = true }
 swarmauri_taskmanager_default = { path = "../../40-standards/swarmauri_taskmanager_default", editable = true }

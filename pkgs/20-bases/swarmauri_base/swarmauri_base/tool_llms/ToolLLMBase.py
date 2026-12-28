@@ -86,6 +86,7 @@ class ToolLLMBase(IToolPredict, ModelBase):
         converter = self.get_schema_converter()
         return [converter.convert(tools[tool]) for tool in tools]
 
+    @abstractmethod
     def _format_messages(
         self, messages: list[builtins.type[MessageBase]]
     ) -> list[dict[str, str]]:

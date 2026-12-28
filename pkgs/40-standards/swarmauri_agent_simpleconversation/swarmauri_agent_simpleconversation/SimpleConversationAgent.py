@@ -6,7 +6,7 @@ from swarmauri_base.ComponentBase import ComponentBase, SubclassUnion
 from swarmauri_base.conversations.ConversationBase import ConversationBase
 from swarmauri_base.llms.LLMBase import LLMBase
 
-from swarmauri_standard.messages.HumanMessage import HumanMessage, contentItem
+from swarmauri_message_human.HumanMessage import HumanMessage, contentItem
 
 
 @ComponentBase.register_type(AgentBase, "SimpleConversationAgent")

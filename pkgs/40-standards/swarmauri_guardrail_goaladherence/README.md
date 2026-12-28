@@ -100,7 +100,7 @@ poetry add /path/to/swarmauri_guardrail_goaladherence
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_goaladherence/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_goaladherence import GoalAdherenceGuardrail
 
 
@@ -131,7 +131,7 @@ Inject a synchronous scorer that receives the full context and returns a number 
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_goaladherence/docs/readme/usage.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_goaladherence import GoalAdherenceGuardrail
 
 

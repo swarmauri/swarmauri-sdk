@@ -106,8 +106,8 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 import os
 
 from swarmauri_llm_openai import OpenAIModel
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
 
 conversation = Conversation()
 conversation.add_message(
@@ -141,8 +141,8 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 import os
 
 from swarmauri_llm_openai import OpenAIModel
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
 
 conversation = Conversation()
 conversation.add_message(
@@ -170,8 +170,8 @@ Set `OPENAI_API_KEY` in your environment before creating any of the OpenAI adapt
 import os
 
 from swarmauri_llm_openai import OpenAIReasonModel
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
 
 conversation = Conversation()
 conversation.add_message(HumanMessage(content="Reason through a release rollback plan step by step."))
@@ -191,10 +191,10 @@ print(result.get_last().content)
 import os
 
 from swarmauri_llm_openai import OpenAIToolModel
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
-from swarmauri_standard.toolkits.Toolkit import Toolkit
-from swarmauri_standard.tools.AdditionTool import AdditionTool
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
+from swarmauri_toolkit_default.Toolkit import Toolkit
+from swarmauri_tool_addition.AdditionTool import AdditionTool
 
 conversation = Conversation()
 conversation.add_message(HumanMessage(content="What is 19 + 23? Use the tool."))

@@ -11,13 +11,9 @@ from swarmauri_base.ObserveBase import ObserveBase
 
 @ObserveBase.register_model()
 class LoggerBase(ILogger, ObserveBase):
-    """
-    LoggerBase is an implementation of ILogger that wraps Python's built-in
-    logging module.
+    """Shared logger configuration and delegation to a compiled logger."""
 
-    It compiles a logger with a specified name and attaches either
-    user-provided or default handlers.
-    """
+    resource: str = Field(default="Logger", exclude=True)
 
     name: str = __name__
     handlers: list[FullUnion[HandlerBase]] = []
@@ -39,29 +35,6 @@ class LoggerBase(ILogger, ObserveBase):
             Keyword arguments.
         """
         self.logger = self.compile_logger(logger_name=self.name)
-
-    def compile_logger(self, logger_name: str = __name__) -> logging.Logger:
-        logger = logging.getLogger(logger_name)
-        logger.setLevel(self.default_level)
-
-        # Clear existing handlers to avoid stale configurations
-        logger.handlers.clear()
-
-        if self.handlers:
-            for handler_model in self.handlers:
-                handler = handler_model.compile_handler()
-                handler.setLevel(self.default_level)
-                logger.addHandler(handler)
-        else:
-            default_handler = logging.StreamHandler()
-            default_handler.setLevel(self.default_level)
-            default_handler.setFormatter(
-                logging.Formatter(self.default_format)
-            )
-            logger.addHandler(default_handler)
-
-        logger.propagate = False
-        return logger
 
     def set_level(self, level: int = 20) -> None:
         self.default_level = level

@@ -1,12 +1,16 @@
 """Reusable numerical checks for metrics with a typed input domain."""
 
+from abc import abstractmethod
 from math import isclose
+
+from swarmauri_base.measurements.pairwise import DistanceCompatibilityMixin
 from typing import Any, Sequence
 
 
-class MetricChecksMixin:
+class MetricChecksMixin(DistanceCompatibilityMixin):
     """Default batch and axiom checks for a distance implementation."""
 
+    @abstractmethod
     def distance(self, x: Any, y: Any) -> float:
         raise NotImplementedError
 

@@ -20,12 +20,12 @@ from swarmauri_base.schema_converters.SchemaConverterBase import (
 from swarmauri_base.tool_llms.ToolLLMBase import ToolLLMBase
 from swarmauri_core.conversations.IConversation import IConversation
 
-from swarmauri_standard.messages.AgentMessage import AgentMessage
-from swarmauri_standard.messages.FunctionMessage import FunctionMessage
+from swarmauri_message_agent.AgentMessage import AgentMessage
+from swarmauri_message_function.FunctionMessage import FunctionMessage
 from swarmauri_schemaconverter_openai.OpenAISchemaConverter import (
     OpenAISchemaConverter,
 )
-from swarmauri_standard.toolkits.Toolkit import Toolkit
+from swarmauri_toolkit_default.Toolkit import Toolkit
 from swarmauri_retry_http import retry_on_status_codes
 
 

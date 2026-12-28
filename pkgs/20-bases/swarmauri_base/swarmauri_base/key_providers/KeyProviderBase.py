@@ -11,7 +11,7 @@ from urllib.parse import parse_qs
 
 from pydantic import Field
 from swarmauri_core.crypto.ICryptoKeyRef import ICryptoKeyRef
-from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_values.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
 
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes

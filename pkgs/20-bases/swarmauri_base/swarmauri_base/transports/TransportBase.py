@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from abc import abstractmethod
 from contextlib import AbstractAsyncContextManager
 from typing import Any, Literal
 
@@ -52,6 +53,7 @@ class TransportBase(ITransport, ComponentBase):
     # ------------------------------------------------------------------
     # Core capability advertisement
     # ------------------------------------------------------------------
+    @abstractmethod
     def supports(self) -> ITransportCapabilities:
         """Advertise the capabilities of the concrete transport."""
 
@@ -101,14 +103,18 @@ class TransportBase(ITransport, ComponentBase):
     # ------------------------------------------------------------------
     # lifecycle hooks implemented by concrete transports
     # ------------------------------------------------------------------
+    @abstractmethod
     async def _start_server(self, **bind_kwargs: Any) -> None:
         raise NotImplementedError
 
+    @abstractmethod
     async def _stop_server(self) -> None:
         raise NotImplementedError
 
+    @abstractmethod
     async def _open_client(self, **connect_kwargs: Any) -> None:
         raise NotImplementedError
 
+    @abstractmethod
     async def _close_client(self) -> None:
         raise NotImplementedError

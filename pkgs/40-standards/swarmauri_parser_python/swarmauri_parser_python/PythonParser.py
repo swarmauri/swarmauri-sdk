@@ -12,7 +12,7 @@ from swarmauri_document_default import Document
 class PythonParser(ParserBase):
     """
     A parser that processes Python source code to extract structural elements
-    such as functions, classes, and their docstrings.
+    such as sync and async functions, classes, and their docstrings.
 
     This parser utilizes the `ast` module to parse the Python code into an
     abstract syntax tree (AST)
@@ -36,11 +36,13 @@ class PythonParser(ParserBase):
         if not isinstance(data, str):
             raise ValueError("PythonParser expects a string input.")
 
-        documents = []
+        documents: List[IDocument] = []
         tree = ast.parse(data)
 
         for node in ast.walk(tree):
-            if isinstance(node, (ast.FunctionDef, ast.ClassDef)):
+            if isinstance(
+                node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+            ):
                 element_name = node.name
                 docstring = ast.get_docstring(node)
 
@@ -50,7 +52,9 @@ class PythonParser(ParserBase):
                 # Create a metadata dictionary
                 metadata = {
                     "type": "function"
-                    if isinstance(node, ast.FunctionDef)
+                    if isinstance(
+                        node, (ast.FunctionDef, ast.AsyncFunctionDef)
+                    )
                     else "class",
                     "name": element_name,
                     "docstring": docstring,
@@ -58,7 +62,7 @@ class PythonParser(ParserBase):
                 }
 
                 # Create a Document for each structural element
-                document = Document(content=docstring, metadata=metadata)
+                document = Document(content=docstring or "", metadata=metadata)
                 documents.append(document)
 
         return documents

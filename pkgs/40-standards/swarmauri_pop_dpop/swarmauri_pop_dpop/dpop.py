@@ -15,7 +15,7 @@ from swarmauri_base.pop.errors import (
     PoPParseError,
     PoPVerificationError,
 )
-from swarmauri_poprecords_default import CnfBinding, PoPVerifyPolicy
+from swarmauri_base.pop import CnfBinding, PoPVerifyPolicy
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.pop import (
     PopSigningBase,

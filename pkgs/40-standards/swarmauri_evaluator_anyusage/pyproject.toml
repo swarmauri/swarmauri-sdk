@@ -50,7 +50,6 @@ license-files = ["LICENSE", "NOTICE"]
 swarmauri_program_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 
 [tool.readme_standards]
 policy = "package-guide-v1"

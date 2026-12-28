@@ -2,7 +2,7 @@ import os
 from uuid import uuid4
 
 import pytest
-from swarmauri_georecords_default import GeoPoint, GeoRecord
+from swarmauri_base.geo_stores import GeoPoint, GeoRecord
 from swarmauri_geostore_postgis import PostgisGeoStore
 
 

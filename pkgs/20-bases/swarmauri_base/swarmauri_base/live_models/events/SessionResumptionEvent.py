@@ -1,10 +1,7 @@
-from typing import Literal
+"""Compatibility imports for shared values."""
 
-from swarmauri_base.live_models.LiveEventBase import LiveEventBase
+from swarmauri_values.live_models.events.SessionResumptionEvent import (
+    SessionResumptionEvent,
+)
 
-
-class SessionResumptionEvent(LiveEventBase):
-    kind: Literal["session_resumption"] = "session_resumption"
-    token: str | None = None
-    resumable: bool = False
-    type: Literal["SessionResumptionEvent"] = "SessionResumptionEvent"
+__all__ = ["SessionResumptionEvent"]

@@ -58,7 +58,7 @@ Choose `swarmauri_tool_askuser` when your integration needs collect validated hu
 
 ### Prerequisites
 
-Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_askuser/pyproject.toml) declares runtime dependencies including `swarmauri-base`, `swarmauri-standard`, `jsonschema`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_askuser/pyproject.toml) declares runtime dependencies including `swarmauri-message-question`, `swarmauri-message-answer`, `swarmauri-parameter-default`, `swarmauri-base`, `jsonschema`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -160,7 +160,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_tool_askuser` are `swarmauri-base`, `swarmauri-standard`, `jsonschema`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_askuser/swarmauri_tool_askuser/__init__.py).
+Direct dependencies include `swarmauri-message-question`, `swarmauri-message-answer`, `swarmauri-parameter-default`, `swarmauri-base`, `jsonschema`.
 
 ### Protocol Consumers
 
@@ -237,7 +237,6 @@ The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/b
 ### Related Packages
 
 - [swarmauri_base](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/README.md): Reusable Swarmauri base classes, mixins, and dynamic Pydantic component models for composable intelligence infrastructure.
-- [swarmauri_standard](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/README.md): First-party Swarmauri standard components for agents, tools, parsers, vectors, model adapters, and composable intelligence workflows.
 
 ### Project Links
 

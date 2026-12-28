@@ -3,6 +3,7 @@
 from abc import abstractmethod
 from collections.abc import AsyncIterator
 
+from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_core.transports.i_http_stream_response import (
     IAsyncHttpStreamResponse,
 )
@@ -10,7 +11,8 @@ from swarmauri_core.transports.i_http_stream_response import (
 from .HttpResponseBase import HttpResponseBase
 
 
-class AsyncHttpStreamResponseBase(HttpResponseBase, IAsyncHttpStreamResponse):
+@ComponentBase.register_model()
+class AsyncHttpStreamResponseBase(IAsyncHttpStreamResponse, HttpResponseBase):
     @abstractmethod
     def aiter_bytes(self) -> AsyncIterator[bytes]: ...
 

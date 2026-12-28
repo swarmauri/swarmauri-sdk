@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from swarmauri_stt_groq.GroqSTT import GroqSTT
-from swarmauri_standard.utils.timeout_wrapper import timeout
+from swarmauri_test_support.timeout_wrapper import timeout
 
 # Retrieve API key from environment variable
 API_KEY = os.getenv("GROQ_API_KEY")

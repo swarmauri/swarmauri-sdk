@@ -1,6 +1,6 @@
 import asyncio
 
-from swarmauri_decisionrecords_default import Decision, DecisionObservation
+from swarmauri_base.decisions import Decision, DecisionObservation
 from swarmauri_decisionprovider_composite import CompositeDecisionProvider
 from swarmauri_decisionprovider_rule import RuleDecisionProvider
 

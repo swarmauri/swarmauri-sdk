@@ -4,10 +4,10 @@ import os
 import pytest
 from dotenv import load_dotenv
 
-from swarmauri_standard.conversations.Conversation import Conversation
+from swarmauri_conversation_default.Conversation import Conversation
 from swarmauri_llm_default.LLM import LLM
-from swarmauri_standard.messages.HumanMessage import HumanMessage
-from swarmauri_standard.utils.timeout_wrapper import timeout
+from swarmauri_message_human.HumanMessage import HumanMessage
+from swarmauri_test_support.timeout_wrapper import timeout
 
 load_dotenv()
 

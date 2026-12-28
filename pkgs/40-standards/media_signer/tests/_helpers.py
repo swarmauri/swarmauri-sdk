@@ -9,9 +9,9 @@ from typing import AsyncIterator, Callable
 
 from MediaSigner import MediaSigner
 from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
-from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_base.crypto import CryptoKeyRef as KeyRef
 from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
-from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers import KeySpec
 from swarmauri_keyprovider_inmemory import InMemoryKeyProvider
 
 CMS_FORMAT = "CMSSigner"

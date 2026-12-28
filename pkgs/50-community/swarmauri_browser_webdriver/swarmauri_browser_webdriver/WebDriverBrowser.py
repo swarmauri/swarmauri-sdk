@@ -1,8 +1,10 @@
-from typing import Literal
+from swarmauri_base.browsers import BrowserContextBase
+from pydantic import Field
+from typing import Literal, Any
 from swarmauri_base.browsers import BrowserBase
 from swarmauri_base.browsers.BrowserPageBase import BrowserPageBase
 from swarmauri_base.browsers.SessionBrowserBase import (
-    BrowserContextBase,
+    SessionBrowserContextBase,
     SessionBrowserBase,
 )
 from swarmauri_base.ComponentBase import ComponentBase
@@ -10,7 +12,11 @@ import asyncio
 from urllib.parse import quote
 
 
-class Page(BrowserPageBase):
+@ComponentBase.register_type(BrowserPageBase, "WebDriverPage")
+class WebDriverPage(BrowserPageBase):
+    type: Literal["WebDriverPage"] = "WebDriverPage"
+    context: Any = Field(exclude=True, repr=False)
+    handle: Any = Field(exclude=True, repr=False)
     actions = frozenset(
         {
             "navigate",
@@ -27,8 +33,7 @@ class Page(BrowserPageBase):
     )
 
     def __init__(self, context, handle):
-        self.context = context
-        self.handle = handle
+        super().__init__(context=context, handle=handle)
 
     async def _command(self, method, path, payload=None):
         async with self.context.lock:
@@ -86,8 +91,11 @@ class Page(BrowserPageBase):
         await self._command("POST", path + "/value", {"text": value})
 
 
-class Context(BrowserContextBase):
-    first = True
+@ComponentBase.register_type(BrowserContextBase, "WebDriverContext")
+class WebDriverContext(SessionBrowserContextBase):
+    type: Literal["WebDriverContext"] = "WebDriverContext"
+    first: bool = Field(default=True, exclude=True)
+    lock: Any = Field(default_factory=asyncio.Lock, exclude=True, repr=False)
 
     async def command(self, *args):
         return await self.client.command(self.identifier, *args)
@@ -101,7 +109,7 @@ class Context(BrowserContextBase):
                 handle = (
                     await self.command("POST", "/window/new", {"type": "tab"})
                 )["handle"]
-            return Page(self, handle)
+            return WebDriverPage(self, handle)
 
     async def _release(self):
         await self.client.end_session(self.identifier)
@@ -113,6 +121,10 @@ class WebDriverBrowser(SessionBrowserBase):
 
     async def _create(self, **options):
         session = await self._client.start_session(**options)
-        context = Context(self._client, session["sessionId"])
-        context.lock = asyncio.Lock()
+        context = WebDriverContext(self._client, session["sessionId"])
         return context
+
+
+# Keep existing provider-local imports while using unique registry tags.
+Page = WebDriverPage
+Context = WebDriverContext

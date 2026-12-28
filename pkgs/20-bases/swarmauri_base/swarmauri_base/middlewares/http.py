@@ -10,14 +10,27 @@ from collections.abc import (
     Mapping,
     MutableMapping,
 )
-from typing import Any, Literal, NamedTuple, Protocol, overload
-from urllib.parse import SplitResult, urlunsplit
+from typing import Any
 
 from swarmauri_core.middlewares.IMiddleware import (
     Message,
     ReceiveCallable,
     Scope,
     SendCallable,
+)
+
+
+from swarmauri_values.middlewares.http import Address as Address, URL as URL
+
+
+from swarmauri_core.middlewares.http import (
+    _URLProtocol as _URLProtocol,
+    _AddressProtocol as _AddressProtocol,
+    RequestProtocol as RequestProtocol,
+    _MutableHeadersProtocol as _MutableHeadersProtocol,
+    StreamingResponseProtocol as StreamingResponseProtocol,
+    ResponseProtocol as ResponseProtocol,
+    CallNext as CallNext,
 )
 
 
@@ -84,131 +97,9 @@ class Headers(MutableMapping[str, str]):
         )
 
 
-class Address(NamedTuple):
-    """Represent the peer address supplied in the ASGI scope."""
-
-    host: str
-    port: int
-
-
-class URL(SplitResult):
-    """Expose the parts and string representation of the incoming URL."""
-
-    def __str__(self) -> str:
-        return urlunsplit(self)
-
-
 class _State:
     def __init__(self, values: dict[str, Any]) -> None:
         self.__dict__ = values
-
-
-class _URLProtocol(Protocol):
-    @property
-    def path(self) -> str: ...
-
-    @property
-    def scheme(self) -> str: ...
-
-    @property
-    def query(self) -> str: ...
-
-
-class _AddressProtocol(Protocol):
-    @property
-    def host(self) -> str: ...
-
-    @property
-    def port(self) -> int: ...
-
-
-class RequestProtocol(Protocol):
-    """Describe the request interface used by dispatch middleware."""
-
-    @property
-    def scope(self) -> Scope: ...
-
-    @property
-    def receive(self) -> ReceiveCallable: ...
-
-    @property
-    def method(self) -> str: ...
-
-    @property
-    def url(self) -> _URLProtocol: ...
-
-    @property
-    def headers(self) -> Mapping[str, str]: ...
-
-    @property
-    def client(self) -> _AddressProtocol | None: ...
-
-    @property
-    def state(self) -> Any: ...
-
-    def stream(self) -> AsyncIterator[bytes]: ...
-
-    async def body(self) -> bytes: ...
-
-    async def json(self) -> Any: ...
-
-
-class _MutableHeadersProtocol(Protocol):
-    def __getitem__(self, key: str) -> str: ...
-
-    def __setitem__(self, key: str, value: str) -> None: ...
-
-    def __delitem__(self, key: str) -> None: ...
-
-    def __iter__(self) -> Iterator[str]: ...
-
-    def keys(self) -> Iterable[str]: ...
-
-    def items(self) -> Iterable[tuple[str, str]]: ...
-
-    def get(self, key: str, default: str | None = None) -> str | None: ...
-
-    def getlist(self, key: str) -> list[str]: ...
-
-    def append(self, key: str, value: str) -> None: ...
-
-
-class StreamingResponseProtocol(Protocol):
-    """Describe the response metadata available before a response is sent."""
-
-    @property
-    def status_code(self) -> int: ...
-
-    @property
-    def media_type(self) -> str | None: ...
-
-    @property
-    def headers(self) -> _MutableHeadersProtocol: ...
-
-    async def __call__(
-        self, scope: Scope, receive: ReceiveCallable, send: SendCallable
-    ) -> None: ...
-
-
-class ResponseProtocol(StreamingResponseProtocol, Protocol):
-    """Describe a buffered response whose body is available during dispatch."""
-
-    @property
-    def body(self) -> bytes | memoryview: ...
-
-
-class CallNext(Protocol):
-    """Invoke the downstream HTTP app and choose how its response is sent."""
-
-    @overload
-    async def __call__(
-        self, request: RequestProtocol, *, stream: Literal[False] = False
-    ) -> ResponseProtocol: ...
-
-    @overload
-    async def __call__(
-        self, request: RequestProtocol, *, stream: Literal[True]
-    ) -> StreamingResponseProtocol: ...
 
 
 class Request(Mapping[str, Any]):

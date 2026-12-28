@@ -6,8 +6,8 @@ from typing import Any, Callable, Dict, Mapping
 
 from pydantic import ConfigDict, Field, PrivateAttr, SecretStr
 
+from swarmauri_retry_http import RetryingAsyncClient
 from swarmauri_base.auth_idp import (
-    RetryingAsyncClient,
     make_pkce_pair,
     sign_state,
     verify_state,

@@ -6,7 +6,7 @@ from swarmauri_base.tool_llms.ToolLLMBase import ToolLLMBase
 from swarmauri_core.transports.i_http_client import IHttpClient
 from swarmauri_core.transports.i_http_retry_policy import IHttpRetryPolicy
 from swarmauri_provider_xai import XAIProvider, XAIToolSchemaConverter
-from swarmauri_standard.utils.provider_chat_transport import (
+from swarmauri_chat_support.provider_chat_transport import (
     abatch_tools,
     apredict_tools,
     astream_tools,

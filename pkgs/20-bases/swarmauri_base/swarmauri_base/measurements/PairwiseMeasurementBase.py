@@ -1,7 +1,9 @@
-from abc import ABC, abstractmethod
+from abc import abstractmethod
+
+from swarmauri_core.axioms import IDissimilarity
 
 
-class PairwiseMeasurementBase(ABC):
+class PairwiseMeasurementMixin(IDissimilarity):
     """Cartesian batches and sample diagnostics for a scalar measurement."""
 
     @abstractmethod
@@ -24,3 +26,6 @@ class PairwiseMeasurementBase(ABC):
 
     def check_symmetry(self, x, y):
         return self.evaluate(x, y) == self.evaluate(y, x)
+
+
+PairwiseMeasurementBase = PairwiseMeasurementMixin

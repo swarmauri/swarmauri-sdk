@@ -1,11 +1,11 @@
-from .GrantBase import GrantBase
-from .DelegatedCredentialBase import DelegatedCredentialBase
+from .Grant import Grant
+from .DelegatedCredential import DelegatedCredential
 from .GrantStoreBase import GrantStoreBase
 from .DelegationServiceBase import DelegationServiceBase
 
 __all__ = [
-    "GrantBase",
-    "DelegatedCredentialBase",
+    "Grant",
+    "DelegatedCredential",
     "GrantStoreBase",
     "DelegationServiceBase",
 ]

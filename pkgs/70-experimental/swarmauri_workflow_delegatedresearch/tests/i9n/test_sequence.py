@@ -1,6 +1,6 @@
 import pytest
 
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_workflow_delegatedresearch import DelegatedResearchWorkflow
 
 pytestmark = pytest.mark.i9n

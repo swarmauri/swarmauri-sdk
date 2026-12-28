@@ -6,7 +6,7 @@ from pydantic import Field
 
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_parameter_default.Parameter import Parameter
 
 
 def _unparse(node: Optional[ast.expr]) -> Optional[str]:

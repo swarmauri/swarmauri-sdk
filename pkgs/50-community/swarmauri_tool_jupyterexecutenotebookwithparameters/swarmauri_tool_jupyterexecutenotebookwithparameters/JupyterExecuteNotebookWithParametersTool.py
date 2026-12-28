@@ -2,7 +2,7 @@ from typing import List, Literal, Dict, Any, Optional
 import logging
 import papermill as pm
 from pydantic import Field
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_parameter_default.Parameter import Parameter
 from swarmauri_base.tools.ToolBase import ToolBase
 from swarmauri_base.ComponentBase import ComponentBase
 

@@ -1,9 +1,7 @@
-from typing import Literal
+"""Compatibility imports for shared values."""
 
-from swarmauri_base.live_models.LiveEventBase import LiveEventBase
+from swarmauri_values.live_models.events.SessionLifecycleEvent import (
+    SessionLifecycleEvent,
+)
 
-
-class SessionLifecycleEvent(LiveEventBase):
-    kind: Literal["session_lifecycle"] = "session_lifecycle"
-    state: str
-    type: Literal["SessionLifecycleEvent"] = "SessionLifecycleEvent"
+__all__ = ["SessionLifecycleEvent"]

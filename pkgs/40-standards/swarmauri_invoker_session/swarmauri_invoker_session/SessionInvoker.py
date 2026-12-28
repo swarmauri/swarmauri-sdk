@@ -4,7 +4,7 @@ import asyncio
 from typing import Any, Literal, Protocol, runtime_checkable
 
 from pydantic import Field, PrivateAttr
-from swarmauri_invocationrecords_default import (
+from swarmauri_base.invocations import (
     InvocationResult,
     EdgeAuthorizationBinding,
 )

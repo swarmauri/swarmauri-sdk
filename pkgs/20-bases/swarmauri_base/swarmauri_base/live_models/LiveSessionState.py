@@ -1,10 +1,5 @@
-from enum import Enum
+"""Compatibility imports for shared values."""
 
+from swarmauri_values.live_models.LiveSessionState import LiveSessionState
 
-class LiveSessionState(str, Enum):
-    NEW = "new"
-    CONNECTING = "connecting"
-    OPEN = "open"
-    CLOSING = "closing"
-    CLOSED = "closed"
-    FAILED = "failed"
+__all__ = ["LiveSessionState"]

@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 
 import pytest
 from swarmauri_base.guardrails.enforcement import GuardrailDenied
-from swarmauri_guardrailrecords_default import GuardrailResult
+from swarmauri_base.guardrails import GuardrailResult
 from swarmauri_core.guardrails import IGuardrail
 from swarmauri_core.guards import IGuard
 

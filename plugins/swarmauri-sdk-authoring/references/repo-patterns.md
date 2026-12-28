@@ -6,7 +6,7 @@ Use these rules before changing SDK package surfaces.
 
 - Core interfaces live in `pkgs/10-interfaces/swarmauri_core/swarmauri_core`.
 - Base classes and mixins live in `pkgs/20-bases/swarmauri_base/swarmauri_base`.
-- Built-in concretes live in `pkgs/30-standard-kernel/swarmauri_standard/swarmauri_standard`.
+- Shared records live in the domain modules of swarmauri_values under pkgs/15-values.
 - First-class standalone packages live in `pkgs/40-standards`.
 - Second-class community packages live in `pkgs/50-community`.
 - Experimental packages live in `pkgs/70-experimental`.

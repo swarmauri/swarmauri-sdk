@@ -1,22 +1,6 @@
-"""Shared lightweight typing definitions for lip-sync jobs."""
+"""Compatibility exports from swarmauri_specs."""
 
-from typing import Literal, TypedDict
-
-LipSyncJobStatus = Literal[
-    "QUEUED",
-    "RUNNING",
-    "COMPLETED",
-    "FAILED",
-    "REJECTED",
-]
-
-
-class LipSyncJobEvent(TypedDict, total=False):
-    """Normalized state emitted by a queued lip-sync provider."""
-
-    job_id: str
-    status: LipSyncJobStatus
-    progress: float
-    message: str
-    output_url: str
-    error_code: str
+from swarmauri_specs.video_lipsync import (
+    LipSyncJobEvent as LipSyncJobEvent,
+    LipSyncJobStatus as LipSyncJobStatus,
+)

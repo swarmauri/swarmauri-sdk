@@ -100,7 +100,7 @@ poetry add /path/to/swarmauri_guardrail_recursion
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_recursion/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_recursion import RecursionGuardrail
 
 policy = RecursionGuardrail(max_depth=2)
@@ -126,7 +126,7 @@ Supply an authoritative recursion_depth integer starting at zero for the root ca
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_recursion/docs/readme/usage.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_recursion import RecursionGuardrail
 
 policy = RecursionGuardrail(max_depth=2)

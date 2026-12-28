@@ -1,3 +1,4 @@
+from abc import abstractmethod
 import logging
 from collections.abc import Iterator, Sequence
 from typing import Union
@@ -28,6 +29,7 @@ class MatrixBase(IMatrix, ComponentBase):
 
     resource: str | None = Field(default=ResourceTypes.MATRIX.value)
 
+    @abstractmethod
     def __getitem__(self, key: Index) -> Union["IMatrix", IVector, T]:
         """
         Get an element, row, column, or submatrix using indexing/slicing.
@@ -51,6 +53,7 @@ class MatrixBase(IMatrix, ComponentBase):
             "__getitem__ must be implemented by a concrete subclass"
         )
 
+    @abstractmethod
     def __setitem__(
         self,
         key: Index,
@@ -76,6 +79,7 @@ class MatrixBase(IMatrix, ComponentBase):
         )
 
     @property
+    @abstractmethod
     def shape(self) -> tuple[int, int]:
         """
         Get the shape of the matrix.
@@ -94,6 +98,7 @@ class MatrixBase(IMatrix, ComponentBase):
             "shape property must be implemented by a concrete subclass"
         )
 
+    @abstractmethod
     def reshape(self, shape: tuple[int, int]) -> "IMatrix":
         """
         Reshape the matrix to the specified dimensions.
@@ -118,6 +123,7 @@ class MatrixBase(IMatrix, ComponentBase):
         )
 
     @property
+    @abstractmethod
     def dtype(self) -> type:
         """
         Get the data type of the matrix elements.
@@ -136,6 +142,7 @@ class MatrixBase(IMatrix, ComponentBase):
             "dtype property must be implemented by a concrete subclass"
         )
 
+    @abstractmethod
     def tolist(self) -> list[list[T]]:
         """
         Convert the matrix to a nested list.
@@ -154,6 +161,7 @@ class MatrixBase(IMatrix, ComponentBase):
             "tolist must be implemented by a concrete subclass"
         )
 
+    @abstractmethod
     def row(self, index: int) -> IVector:
         """
         Get a specific row of the matrix.
@@ -177,6 +185,7 @@ class MatrixBase(IMatrix, ComponentBase):
             "row must be implemented by a concrete subclass"
         )
 
+    @abstractmethod
     def column(self, index: int) -> IVector:
         """
         Get a specific column of the matrix.
@@ -200,6 +209,7 @@ class MatrixBase(IMatrix, ComponentBase):
             "column must be implemented by a concrete subclass"
         )
 
+    @abstractmethod
     def __add__(self, other: Union["IMatrix", T]) -> "IMatrix":
         """
         Add another matrix or scalar to this matrix.
@@ -223,6 +233,7 @@ class MatrixBase(IMatrix, ComponentBase):
             "__add__ must be implemented by a concrete subclass"
         )
 
+    @abstractmethod
     def __sub__(self, other: Union["IMatrix", T]) -> "IMatrix":
         """
         Subtract another matrix or scalar from this matrix.
@@ -246,6 +257,7 @@ class MatrixBase(IMatrix, ComponentBase):
             "__sub__ must be implemented by a concrete subclass"
         )
 
+    @abstractmethod
     def __mul__(self, other: Union["IMatrix", T]) -> "IMatrix":
         """
         Element-wise multiply this matrix by another matrix or scalar.
@@ -269,6 +281,7 @@ class MatrixBase(IMatrix, ComponentBase):
             "__mul__ must be implemented by a concrete subclass"
         )
 
+    @abstractmethod
     def __matmul__(self, other: "IMatrix") -> "IMatrix":
         """
         Perform matrix multiplication with another matrix.
@@ -292,6 +305,7 @@ class MatrixBase(IMatrix, ComponentBase):
             "__matmul__ must be implemented by a concrete subclass"
         )
 
+    @abstractmethod
     def __truediv__(self, other: Union["IMatrix", T]) -> "IMatrix":
         """
         Element-wise divide this matrix by another matrix or scalar.
@@ -315,6 +329,7 @@ class MatrixBase(IMatrix, ComponentBase):
             "__truediv__ must be implemented by a concrete subclass"
         )
 
+    @abstractmethod
     def __neg__(self) -> "IMatrix":
         """
         Negate all elements in the matrix.
@@ -333,6 +348,7 @@ class MatrixBase(IMatrix, ComponentBase):
             "__neg__ must be implemented by a concrete subclass"
         )
 
+    @abstractmethod
     def __eq__(self, other: object) -> bool:
         """
         Check if this matrix is equal to another matrix.
@@ -356,6 +372,7 @@ class MatrixBase(IMatrix, ComponentBase):
             "__eq__ must be implemented by a concrete subclass"
         )
 
+    @abstractmethod
     def __iter__(self) -> Iterator[IVector]:
         """
         Iterate over the rows of the matrix.
@@ -374,6 +391,7 @@ class MatrixBase(IMatrix, ComponentBase):
             "__iter__ must be implemented by a concrete subclass"
         )
 
+    @abstractmethod
     def transpose(self) -> "IMatrix":
         """
         Transpose the matrix.
@@ -392,6 +410,7 @@ class MatrixBase(IMatrix, ComponentBase):
             "transpose must be implemented by a concrete subclass"
         )
 
+    @abstractmethod
     def __array__(self) -> "IMatrix":
         """
         Support for numpy's array protocol.

@@ -34,19 +34,17 @@ def verify(args):
 
 
 def sign(args):
-    from dataclasses import asdict
-
     from cryptography.hazmat.primitives.asymmetric.ed25519 import (
         Ed25519PrivateKey,
     )
     from cryptography.hazmat.primitives.serialization import (
         load_pem_private_key,
     )
-    from swarmauri_imageartifact_default import ImageArtifact
+    from swarmauri_base.image_gens import ImageArtifact
     from swarmauri_base.image_gens.keys import image_artifact_key
     from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
     from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
-    from swarmauri_keyspec_default import KeySpec
+    from swarmauri_base.key_providers import KeySpec
     from swarmauri_keyprovider_inmemory import InMemoryKeyProvider
     from swarmauri_skill_image_signing import ImageSigningSkill
     from swarmauri_storage_memory import MemoryStorageAdapter
@@ -82,7 +80,7 @@ def sign(args):
     prefix = image_artifact_key(scope, artifact_id)
     store.put_blob(prefix + "/image", image)
     store.put_blob(
-        prefix + "/artifact.json", json.dumps(asdict(record)).encode()
+        prefix + "/artifact.json", json.dumps(record.to_payload()).encode()
     )
     store.put_blob(prefix.rpartition("/")[0] + "/published", b"1")
     tool = SignImageTool(

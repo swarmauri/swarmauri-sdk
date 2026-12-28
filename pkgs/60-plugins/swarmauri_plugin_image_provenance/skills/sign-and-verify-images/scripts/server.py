@@ -174,7 +174,7 @@ async def main():
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--check"]:
-        from swarmauri_keyspec_default import KeySpec
+        from swarmauri_base.key_providers import KeySpec
         from swarmauri_skill_image_signing import ImageSigningSkill
         from swarmauri_skill_image_verification import ImageVerificationSkill
         from swarmauri_tool_signimage import SignImageTool

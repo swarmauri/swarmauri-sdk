@@ -75,38 +75,8 @@ StreamLike = Union[Iterable[bytes], AsyncIterable[bytes]]
 ByteStream = Union[bytes, bytearray, Iterable[bytes], AsyncIterable[bytes]]
 
 
-class ISigning(ABC):
-    @abstractmethod
-    def supports(self) -> Mapping[str, Iterable[str]]:
-        """
-        Return capability information.
-
-        Keys (omit if unsupported):
-          - "algs": iterable of signature algorithms (e.g., "Ed25519",
-            "RSA-PSS-SHA256", "OpenPGP").
-          - "canons": iterable of canonicalization identifiers (e.g., "json",
-            "cbor", "json-c14n").
-          - "signs": iterable describing supported signing surfaces. Expected
-            tokens include
-                • "bytes"    → :meth:`sign_bytes`
-                • "digest"   → :meth:`sign_digest`
-                • "envelope" → :meth:`sign_envelope`
-                • "stream"   → :meth:`sign_stream`
-          - "verifies": iterable describing supported verification surfaces
-            using the
-            same tokens as "signs".
-          - "envelopes": iterable describing supported envelope shapes (e.g.,
-            "mapping", "aead_ciphertext", "multi_recipient").
-          - "features": optional iterable of flags, e.g.:
-                • "multi"          → optimized for multi‑signature sets
-                • "detached_only"  → only detached signatures (default)
-                • "attest"         → can include attestation chains in
-                ISignature["chain"]
-        """
-        ...
-
-    # ────────────────────────────────── Bytes
-    # ──────────────────────────────────
+class IByteSigning(ABC):
+    """Support sign_bytes, verify_bytes."""
 
     @abstractmethod
     async def sign_bytes(
@@ -125,18 +95,6 @@ class ISigning(ABC):
           returned if the provider is configured to co‑sign (e.g., hardware +
           software).
         """
-        ...
-
-    @abstractmethod
-    async def sign_digest(
-        self,
-        key: ICryptoKeyRef,
-        digest: bytes,
-        *,
-        alg: Alg | None = None,
-        opts: Mapping[str, object] | None = None,
-    ) -> Sequence[ISignature]:
-        """Produce detached signatures over a pre-computed message digest."""
         ...
 
     @abstractmethod
@@ -161,8 +119,37 @@ class ISigning(ABC):
         """
         ...
 
-    # ────────────────────────────────── Streams
-    # ──────────────────────────────────
+
+class IDigestSigning(ABC):
+    """Support sign_digest, verify_digest."""
+
+    @abstractmethod
+    async def sign_digest(
+        self,
+        key: ICryptoKeyRef,
+        digest: bytes,
+        *,
+        alg: Alg | None = None,
+        opts: Mapping[str, object] | None = None,
+    ) -> Sequence[ISignature]:
+        """Produce detached signatures over a pre-computed message digest."""
+        ...
+
+    @abstractmethod
+    async def verify_digest(
+        self,
+        digest: bytes,
+        signatures: Sequence[ISignature],
+        *,
+        require: Mapping[str, object] | None = None,
+        opts: Mapping[str, object] | None = None,
+    ) -> bool:
+        """Verify detached signatures produced over a pre-computed digest."""
+        ...
+
+
+class IStreamSigning(ABC):
+    """Support sign_stream, verify_stream."""
 
     @abstractmethod
     async def sign_stream(
@@ -190,8 +177,9 @@ class ISigning(ABC):
         opts: Mapping[str, object] | None = None,
     ) -> bool: ...
 
-    # ────────────────────────────────── Envelopes
-    # ──────────────────────────────────
+
+class IEnvelopeSigning(ABC):
+    """Support canonicalize_envelope, sign_envelope, verify_envelope."""
 
     @abstractmethod
     async def canonicalize_envelope(
@@ -246,17 +234,33 @@ class ISigning(ABC):
         """
         ...
 
-    # ────────────────────────────────── Digests
-    # ──────────────────────────────────
 
+class ISigning(IByteSigning, IDigestSigning, IStreamSigning, IEnvelopeSigning):
     @abstractmethod
-    async def verify_digest(
-        self,
-        digest: bytes,
-        signatures: Sequence[ISignature],
-        *,
-        require: Mapping[str, object] | None = None,
-        opts: Mapping[str, object] | None = None,
-    ) -> bool:
-        """Verify detached signatures produced over a pre-computed digest."""
+    def supports(self) -> Mapping[str, Iterable[str]]:
+        """
+        Return capability information.
+
+        Keys (omit if unsupported):
+          - "algs": iterable of signature algorithms (e.g., "Ed25519",
+            "RSA-PSS-SHA256", "OpenPGP").
+          - "canons": iterable of canonicalization identifiers (e.g., "json",
+            "cbor", "json-c14n").
+          - "signs": iterable describing supported signing surfaces. Expected
+            tokens include
+                • "bytes"    → :meth:`sign_bytes`
+                • "digest"   → :meth:`sign_digest`
+                • "envelope" → :meth:`sign_envelope`
+                • "stream"   → :meth:`sign_stream`
+          - "verifies": iterable describing supported verification surfaces
+            using the
+            same tokens as "signs".
+          - "envelopes": iterable describing supported envelope shapes (e.g.,
+            "mapping", "aead_ciphertext", "multi_recipient").
+          - "features": optional iterable of flags, e.g.:
+                • "multi"          → optimized for multi‑signature sets
+                • "detached_only"  → only detached signatures (default)
+                • "attest"         → can include attestation chains in
+                ISignature["chain"]
+        """
         ...

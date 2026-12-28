@@ -1,11 +1,11 @@
 from typing import Any
 
-from swarmauri_base.live_models.LiveConfigBase import LiveConfigBase
+from swarmauri_base.live_models.LiveConfig import LiveConfig
 from swarmauri_provider_openai import OpenAIToolSchemaConverter
 
 
 class OpenAIRealtimeConfigMapper:
-    def map(self, config: LiveConfigBase) -> dict[str, Any]:
+    def map(self, config: LiveConfig) -> dict[str, Any]:
         session: dict[str, Any] = {
             "type": "realtime",
             "output_modalities": config.requested_modalities,

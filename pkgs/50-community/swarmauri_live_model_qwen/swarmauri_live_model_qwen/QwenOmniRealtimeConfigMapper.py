@@ -1,8 +1,8 @@
-from swarmauri_base.live_models.LiveConfigBase import LiveConfigBase
+from swarmauri_base.live_models.LiveConfig import LiveConfig
 
 
 class QwenOmniRealtimeConfigMapper:
-    def map(self, config: LiveConfigBase) -> dict:
+    def map(self, config: LiveConfig) -> dict:
         return {
             "event_id": "swarmauri-setup",
             "type": "session.update",

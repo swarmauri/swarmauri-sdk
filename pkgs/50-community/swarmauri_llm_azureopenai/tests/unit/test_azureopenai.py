@@ -5,8 +5,8 @@ import pytest
 from swarmauri_base.llms.LLMBase import LLMBase
 from swarmauri_base.tool_llms.ToolLLMBase import ToolLLMBase
 from swarmauri_core.transports.i_http_client import IHttpClient
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
 
 from swarmauri_llm_azureopenai import (
     AzureOpenAIChatRetryPolicy,

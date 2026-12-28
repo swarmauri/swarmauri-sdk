@@ -3,7 +3,7 @@ from typing import ClassVar
 
 import httpx
 from swarmauri_core.tool_llms import IToolStepModel
-from swarmauri_toolstep_default import ProposedToolCall, ToolStep
+from swarmauri_base.tool_llms import ProposedToolCall, ToolStep
 
 
 class OpenAIToolStepMixin(IToolStepModel):

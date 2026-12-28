@@ -1,6 +1,6 @@
 """Implement single-speaker Gemini 3.8 TTS through Interactions only."""
 
-from swarmauri_modelcapabilities_default import ModelCapabilities
+from swarmauri_base.models import ModelCapabilities
 import base64
 import binascii
 import json

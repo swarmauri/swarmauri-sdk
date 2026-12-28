@@ -1,9 +1,9 @@
-from .PermissionBase import PermissionBase
-from .AuthorizationDecisionBase import AuthorizationDecisionBase
+from .Permission import Permission
+from .AuthorizationDecision import AuthorizationDecision
 from .PermissionPolicyBase import PermissionPolicyBase
 
 __all__ = [
-    "PermissionBase",
-    "AuthorizationDecisionBase",
+    "Permission",
+    "AuthorizationDecision",
     "PermissionPolicyBase",
 ]

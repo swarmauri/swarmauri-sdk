@@ -100,7 +100,7 @@ poetry add /path/to/swarmauri_guardrail_pii
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_pii/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_pii import PIIGuardrail
 
 policy = PIIGuardrail()
@@ -126,7 +126,7 @@ Detect email addresses, US Social Security numbers and common North American pho
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_pii/docs/readme/usage.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_pii import PIIGuardrail
 
 policy = PIIGuardrail()

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from abc import abstractmethod
 from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
 
@@ -26,9 +27,11 @@ class CipherSuiteBase(ICipherSuite, ComponentBase):
     )
     type: str = "CipherSuiteBase"
 
+    @abstractmethod
     def suite_id(self) -> str:  # pragma: no cover - abstract placeholder
         raise NotImplementedError
 
+    @abstractmethod
     def supports(
         self,
     ) -> Mapping[
@@ -36,11 +39,13 @@ class CipherSuiteBase(ICipherSuite, ComponentBase):
     ]:  # pragma: no cover - abstract placeholder
         raise NotImplementedError
 
+    @abstractmethod
     def default_alg(
         self, op: CipherOp, *, for_key: KeyRef | None = None
     ) -> Alg:  # pragma: no cover - abstract placeholder
         raise NotImplementedError
 
+    @abstractmethod
     def normalize(
         self,
         *,

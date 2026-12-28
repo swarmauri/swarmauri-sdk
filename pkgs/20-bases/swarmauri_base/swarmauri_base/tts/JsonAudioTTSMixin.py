@@ -2,8 +2,7 @@
 
 import base64
 import binascii
-from collections.abc import AsyncIterator, Iterator
-from typing import Any
+from typing import Any, ClassVar
 
 import httpx
 
@@ -12,6 +11,8 @@ from .HttpTTSMixin import HttpTTSMixin
 
 class JsonAudioTTSMixin(HttpTTSMixin):
     """Decode an audio field; never fetch URLs returned by an audio service."""
+
+    _supports_streaming: ClassVar[bool] = False
 
     def _check_response(
         self, response: httpx.Response, streaming: bool = False
@@ -56,12 +57,3 @@ class JsonAudioTTSMixin(HttpTTSMixin):
 
     async def apredict(self, text: str, audio_path: str = "output.wav") -> str:
         return await super().apredict(text, audio_path)
-
-    def stream(self, text: str) -> Iterator[bytes]:
-        raise NotImplementedError(
-            "This JSON audio adapter has no verified streaming contract."
-        )
-
-    async def astream(self, text: str) -> AsyncIterator[bytes]:
-        for chunk in self.stream(text):
-            yield chunk

@@ -4,10 +4,9 @@ from typing import Any, Dict, Literal, Optional
 
 from swarmauri_base import FullUnion
 from swarmauri_base.logger_handlers.HandlerBase import HandlerBase
-from swarmauri_base.ObserveBase import ObserveBase
 
 
-@ObserveBase.register_model()
+@HandlerBase.register_type(HandlerBase)
 class MemoryLoggingHandler(HandlerBase):
     """
     A handler that stores logging records in memory until a capacity is

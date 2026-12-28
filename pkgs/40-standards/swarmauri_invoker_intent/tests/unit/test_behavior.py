@@ -1,10 +1,10 @@
 import pytest
-from swarmauri_invocationrecords_default import (
+from swarmauri_base.invocations import (
     InvocationContext,
     InvocationRequest,
 )
 from swarmauri_core.invocations import IInvoker
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_intentresolver_rule import RuleIntentResolver
 from swarmauri_invoker_intent import IntentInvoker
 

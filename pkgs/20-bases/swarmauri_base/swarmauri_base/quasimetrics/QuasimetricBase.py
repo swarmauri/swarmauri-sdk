@@ -2,14 +2,14 @@ from typing import Literal
 from swarmauri_core.quasimetrics import IQuasimetric
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 from swarmauri_base.measurements.pairwise import (
-    DistanceCompatibility,
+    DistanceCompatibilityMixin,
     _MeasurementComponent,
 )
 
 
 @ComponentBase.register_model()
 class QuasimetricBase(
-    DistanceCompatibility, IQuasimetric, _MeasurementComponent
+    DistanceCompatibilityMixin, IQuasimetric, _MeasurementComponent
 ):
     """Evaluate directed costs without interchanging the two operands."""
 

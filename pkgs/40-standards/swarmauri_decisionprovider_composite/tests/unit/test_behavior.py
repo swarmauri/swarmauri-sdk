@@ -1,5 +1,5 @@
 import pytest
-from swarmauri_decisionrecords_default import DecisionObservation
+from swarmauri_base.decisions import DecisionObservation
 from swarmauri_decisionprovider_composite import CompositeDecisionProvider
 from swarmauri_decisionprovider_rule import RuleDecisionProvider
 

@@ -44,7 +44,7 @@ Use the namespace package when composing installed components through stable pub
 - Stable `swarmauri.*` namespace imports through the namespace package.
 - Interface-first package architecture through `swarmauri_core`.
 - Pydantic-backed base classes, serialization helpers, and dynamic component registration through `swarmauri_base`.
-- First-party standard components through `swarmauri_standard`.
+- First-party components through individual standards packages.
 - Independently installable community, plugin, experimental, and standards packages.
 - Component families for agents, chains, conversations, documents, embeddings, LLMs, parsers, prompts, schema converters, tools, toolkits, vector stores, signing, crypto, key providers, transports, middleware, storage, XMP, billing, and more.
 - Python 3.11, 3.12, 3.13, 3.14, and 3.15 support.
@@ -150,11 +150,11 @@ signer = Ed25519EnvelopeSigner()
 print(signer.type)
 ```
 
-**Import an implementation directly.** Install `swarmauri_standard` to use its document and tool classes through their package imports.
+**Import an implementation directly.** Install the document and addition tool packages used below.
 
 ```python
 from swarmauri_document_default import Document
-from swarmauri_standard.tools.AdditionTool import AdditionTool
+from swarmauri_tool_addition.AdditionTool import AdditionTool
 
 doc = Document(content="Direct package import")
 tool = AdditionTool()
@@ -230,13 +230,13 @@ The repository contains separately installable distributions with distinct respo
 - [swarmauri](https://pypi.org/project/swarmauri/) provides the namespace importer and plugin discovery layer.
 - [swarmauri_core](https://pypi.org/project/swarmauri_core/) provides interface contracts and shared types.
 - [swarmauri_base](https://pypi.org/project/swarmauri_base/) provides reusable base classes, serialization helpers, and component registration behavior.
-- [swarmauri_standard](https://pypi.org/project/swarmauri_standard/) provides first-party standard components.
+- Shared records and domain validation live in swarmauri_values.
 - [swarmauri_typing](https://pypi.org/project/swarmauri_typing/) provides dynamic typing utilities used by Swarmauri base classes.
 
 **Repository package areas**
 
 - `pkgs/10-interfaces/swarmauri_core`, `pkgs/20-bases/swarmauri_base`, `pkgs/00-typing/swarmauri_typing`, and `pkgs/80-facades/swarmauri` contain foundational packages.
-- `pkgs/30-standard-kernel/swarmauri_standard` contains first-party standard components.
+- pkgs/15-values/swarmauri_values contains portable domain records.
 - `pkgs/50-community` contains community-maintained packages and provider integrations.
 - `pkgs/60-plugins` contains plugin packages.
 - `pkgs/40-standards` contains standard-interface and standards-oriented packages.
@@ -254,7 +254,7 @@ The repository contains separately installable distributions with distinct respo
 
 ### Public API and Import Surfaces
 
-Applications can import registered classes through `swarmauri.*` or import directly from package paths such as `swarmauri_standard.documents` and `swarmauri_standard.tools`. Component authors use the contracts and base classes from `swarmauri_core` and `swarmauri_base`.
+Applications can import registered classes through `swarmauri.*` or import directly from package paths such as `swarmauri_document_default` and `swarmauri_tool_addition`. Component authors use the contracts and base classes from `swarmauri_core` and `swarmauri_base`.
 
 ### Entry Points
 
@@ -343,7 +343,7 @@ Use the package test suite to verify behavior in a source checkout. Distribution
 
 ### When
 
-**When should I install a component package?** Use `swarmauri_standard` for ready-to-use first-party components, or choose a focused community, plugin, or standards package for a specific provider or component kind. [Standard components on PyPI](https://pypi.org/project/swarmauri_standard/)
+**When should I install a component package?** Install the specific provider or variant your application uses. The facade discovers installed variants.
 
 **Which Python versions can I use?** The documented range for the SDK workflows above is Python 3.11 through 3.15. See [Compatibility](#compatibility) for package-level constraints.
 

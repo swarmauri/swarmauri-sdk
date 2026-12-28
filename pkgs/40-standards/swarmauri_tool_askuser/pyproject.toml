@@ -15,7 +15,10 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["swarmauri_base>=0.12.0,<0.13","swarmauri_standard>=0.12.0,<0.13","jsonschema>=4.18"]
+dependencies = [
+    "swarmauri_message_question>=0.1.0,<0.2",
+    "swarmauri_message_answer>=0.1.0,<0.2",
+    "swarmauri_parameter_default>=0.1.0,<0.2","swarmauri_base>=0.12.0,<0.13","jsonschema>=4.18"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
@@ -25,8 +28,10 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 AskUserTool = "swarmauri_tool_askuser:AskUserTool"
 
 [tool.uv.sources]
+swarmauri_message_question = { workspace = true }
+swarmauri_message_answer = { workspace = true }
+swarmauri_parameter_default = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 
 [tool.pytest.ini_options]
 markers = ["unit: Unit tests", "i9n: Integration tests"]

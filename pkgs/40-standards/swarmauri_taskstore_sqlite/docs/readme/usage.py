@@ -1,6 +1,6 @@
 import time
-from swarmauri_permission_default import Permission
-from swarmauri_taskrecord_default import TaskRecord
+from swarmauri_base.permissions import Permission
+from swarmauri_base.tasks import TaskRecord
 from swarmauri_taskstore_sqlite import SqliteTaskStore
 
 store = SqliteTaskStore(path="tasks.db")

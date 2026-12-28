@@ -16,7 +16,6 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "swarmauri_invocationrecords_default>=0.1.0,<0.2",
 "swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13", "pydantic>=2.10,<3"]
 license-files = ["LICENSE", "NOTICE"]
 
@@ -27,10 +26,6 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 TaskInvoker = "swarmauri_invoker_task:TaskInvoker"
 
 [tool.uv.sources]
-swarmauri_executionrecords_default = { workspace = true }
-swarmauri_invocationrecords_default = { workspace = true }
-swarmauri_permission_default = { workspace = true }
-swarmauri_taskrecord_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_execution_default = { workspace = true }
@@ -87,9 +82,6 @@ label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
 dev = [
-    "swarmauri_executionrecords_default>=0.1.0,<0.2",
-    "swarmauri_taskrecord_default>=0.1.0,<0.2",
-    "swarmauri_permission_default>=0.1.0,<0.2",
 "pytest>=8", "pytest-asyncio", "ruff==0.15.21", "swarmauri_execution_default", "swarmauri_taskstore_sqlite", "swarmauri_runstore_sqlite", "readme-standards==0.1.6; python_version >= \"3.11\""]
 
 [tool.pytest.ini_options]

@@ -10,8 +10,8 @@ from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.invocations import AuthorityStrategyBase
 from swarmauri_core.transports.i_http_client import IHttpClient
 from swarmauri_invocationendpoint_default.codec import decode_request
-from swarmauri_invocationrecords_default import InvocationContext
-from swarmauri_permission_default import Permission
+from swarmauri_base.invocations import InvocationContext
+from swarmauri_base.permissions import Permission
 from swarmauri_authoritystrategy_delegated import DelegatedAuthorityStrategy
 
 

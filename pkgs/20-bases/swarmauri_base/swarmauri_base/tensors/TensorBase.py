@@ -1,3 +1,4 @@
+from abc import abstractmethod
 import logging
 from collections.abc import Iterator, Sequence
 from typing import Literal, Union
@@ -30,6 +31,7 @@ class TensorBase(ITensor, ComponentBase):
 
     resource: str | None = ResourceTypes.TENSOR.value
 
+    @abstractmethod
     def __getitem__(self, key: Index) -> Union["ITensor", IMatrix, IVector, T]:
         """
         Get an element, slice, or subtensor using indexing/slicing.
@@ -53,6 +55,7 @@ class TensorBase(ITensor, ComponentBase):
             "__getitem__ must be implemented by subclasses"
         )
 
+    @abstractmethod
     def __setitem__(
         self,
         key: Index,
@@ -78,6 +81,7 @@ class TensorBase(ITensor, ComponentBase):
         )
 
     @property
+    @abstractmethod
     def shape(self) -> Shape:
         """
         Get the shape of the tensor.
@@ -96,6 +100,7 @@ class TensorBase(ITensor, ComponentBase):
             "shape property must be implemented by subclasses"
         )
 
+    @abstractmethod
     def reshape(self, shape: Shape) -> "ITensor":
         """
         Reshape the tensor to the specified dimensions.
@@ -120,6 +125,7 @@ class TensorBase(ITensor, ComponentBase):
         )
 
     @property
+    @abstractmethod
     def dtype(self) -> type:
         """
         Get the data type of the tensor elements.
@@ -138,6 +144,7 @@ class TensorBase(ITensor, ComponentBase):
             "dtype property must be implemented by subclasses"
         )
 
+    @abstractmethod
     def tolist(self) -> list:
         """
         Convert the tensor to a nested list.
@@ -156,6 +163,7 @@ class TensorBase(ITensor, ComponentBase):
             "tolist method must be implemented by subclasses"
         )
 
+    @abstractmethod
     def __add__(self, other: Union["ITensor", T]) -> "ITensor":
         """
         Add another tensor or scalar to this tensor.
@@ -179,6 +187,7 @@ class TensorBase(ITensor, ComponentBase):
             "__add__ method must be implemented by subclasses"
         )
 
+    @abstractmethod
     def __sub__(self, other: Union["ITensor", T]) -> "ITensor":
         """
         Subtract another tensor or scalar from this tensor.
@@ -202,6 +211,7 @@ class TensorBase(ITensor, ComponentBase):
             "__sub__ method must be implemented by subclasses"
         )
 
+    @abstractmethod
     def __mul__(self, other: Union["ITensor", T]) -> "ITensor":
         """
         Element-wise multiply this tensor by another tensor or scalar.
@@ -225,6 +235,7 @@ class TensorBase(ITensor, ComponentBase):
             "__mul__ method must be implemented by subclasses"
         )
 
+    @abstractmethod
     def __matmul__(self, other: "ITensor") -> "ITensor":
         """
         Perform tensor contraction with another tensor.
@@ -248,6 +259,7 @@ class TensorBase(ITensor, ComponentBase):
             "__matmul__ method must be implemented by subclasses"
         )
 
+    @abstractmethod
     def __truediv__(self, other: Union["ITensor", T]) -> "ITensor":
         """
         Element-wise divide this tensor by another tensor or scalar.
@@ -271,6 +283,7 @@ class TensorBase(ITensor, ComponentBase):
             "__truediv__ method must be implemented by subclasses"
         )
 
+    @abstractmethod
     def __neg__(self) -> "ITensor":
         """
         Negate all elements in the tensor.
@@ -289,6 +302,7 @@ class TensorBase(ITensor, ComponentBase):
             "__neg__ method must be implemented by subclasses"
         )
 
+    @abstractmethod
     def __eq__(self, other: object) -> bool:
         """
         Check if this tensor is equal to another tensor.
@@ -312,6 +326,7 @@ class TensorBase(ITensor, ComponentBase):
             "__eq__ method must be implemented by subclasses"
         )
 
+    @abstractmethod
     def __iter__(self) -> Iterator[Union["ITensor", IMatrix, IVector]]:
         """
         Iterate over the first dimension of the tensor.
@@ -330,6 +345,7 @@ class TensorBase(ITensor, ComponentBase):
             "__iter__ method must be implemented by subclasses"
         )
 
+    @abstractmethod
     def transpose(
         self, axes: Union[None, tuple[int, ...]] = None
     ) -> "ITensor":
@@ -355,6 +371,7 @@ class TensorBase(ITensor, ComponentBase):
             "transpose method must be implemented by subclasses"
         )
 
+    @abstractmethod
     def broadcast(self, shape: Shape) -> "ITensor":
         """
         Broadcast the tensor to a new shape.
@@ -378,6 +395,7 @@ class TensorBase(ITensor, ComponentBase):
             "broadcast method must be implemented by subclasses"
         )
 
+    @abstractmethod
     def __array__(self) -> "ITensor":
         """
         Support for array protocol.
@@ -396,6 +414,7 @@ class TensorBase(ITensor, ComponentBase):
             "__array__ method must be implemented by subclasses"
         )
 
+    @abstractmethod
     def astype(self, dtype: type) -> "ITensor":
         """
         Cast the tensor to a specified data type.
@@ -419,6 +438,7 @@ class TensorBase(ITensor, ComponentBase):
             "astype method must be implemented by subclasses"
         )
 
+    @abstractmethod
     def to_matrix(self) -> Literal[IMatrix]:
         """
         Convert the tensor to a matrix if possible.
@@ -437,6 +457,7 @@ class TensorBase(ITensor, ComponentBase):
             "to_matrix method must be implemented by subclasses"
         )
 
+    @abstractmethod
     def to_vector(self) -> Literal[IVector]:
         """
         Convert the tensor to a vector if possible.

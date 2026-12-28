@@ -1,9 +1,5 @@
-from typing import Literal
+"""Compatibility imports for shared values."""
 
-from swarmauri_base.live_models.LiveInputBase import LiveInputBase
+from swarmauri_values.live_models.inputs.CommitTurnInput import CommitTurnInput
 
-
-class CommitTurnInput(LiveInputBase):
-    kind: Literal["commit_turn"] = "commit_turn"
-    payload: None = None
-    type: Literal["CommitTurnInput"] = "CommitTurnInput"
+__all__ = ["CommitTurnInput"]

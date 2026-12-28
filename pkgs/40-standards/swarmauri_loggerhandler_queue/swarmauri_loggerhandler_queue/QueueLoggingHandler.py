@@ -7,10 +7,9 @@ from pydantic import Field
 from swarmauri_base import FullUnion
 from swarmauri_base.logger_formatters.FormatterBase import FormatterBase
 from swarmauri_base.logger_handlers.HandlerBase import HandlerBase
-from swarmauri_base.ObserveBase import ObserveBase
 
 
-@ObserveBase.register_model()
+@HandlerBase.register_type(HandlerBase)
 class QueueLoggingHandler(HandlerBase):
     """
     A logging handler that puts log records onto a queue for asynchronous

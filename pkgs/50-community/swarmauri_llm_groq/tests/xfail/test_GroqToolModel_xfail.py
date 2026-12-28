@@ -1,12 +1,12 @@
 import pytest
 import os
 from swarmauri_llm_groq import GroqToolModel as LLM
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
-from swarmauri_standard.tools.AdditionTool import AdditionTool
-from swarmauri_standard.toolkits.Toolkit import Toolkit
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
+from swarmauri_tool_addition.AdditionTool import AdditionTool
+from swarmauri_toolkit_default.Toolkit import Toolkit
 from dotenv import load_dotenv
-from swarmauri_standard.utils.timeout_wrapper import timeout
+from swarmauri_test_support.timeout_wrapper import timeout
 
 load_dotenv()
 

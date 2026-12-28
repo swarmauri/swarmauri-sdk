@@ -13,14 +13,14 @@ from swarmauri_base.schema_converters.SchemaConverterBase import (
 )
 from swarmauri_base.tool_llms.ToolLLMBase import ToolLLMBase
 
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.AgentMessage import AgentMessage
-from swarmauri_standard.messages.FunctionMessage import FunctionMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_agent.AgentMessage import AgentMessage
+from swarmauri_message_function.FunctionMessage import FunctionMessage
 from swarmauri_schemaconverter_gemini.GeminiSchemaConverter import (
     GeminiSchemaConverter,
 )
 from swarmauri_llm_gemini._gemini_tool_step import GeminiToolStepMixin
-from swarmauri_standard.toolkits.Toolkit import Toolkit
+from swarmauri_toolkit_default.Toolkit import Toolkit
 from swarmauri_retry_http import retry_on_status_codes
 
 

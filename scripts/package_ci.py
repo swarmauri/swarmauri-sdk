@@ -35,7 +35,6 @@ def select_packages(packages, changes: bytes):
 # from completed uncached jobs. Hints affect order only, never selection.
 LONG_JOBS = {
     "20-bases/swarmauri_base": 140,
-    "30-standard-kernel/swarmauri_standard": 268,
     "40-standards/swarmauri_embedding_doc2vec": 367,
     "40-standards/swarmauri_embedding_nmf": 150,
     "40-standards/swarmauri_evaluatorpool_accessibility": 336,

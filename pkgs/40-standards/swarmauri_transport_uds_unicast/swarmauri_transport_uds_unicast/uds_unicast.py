@@ -19,7 +19,7 @@ from swarmauri_base.transports.mixins import (
     PeerTransportMixin,
     UnicastTransportMixin,
 )
-from swarmauri_transportcapabilities_default import TransportCapabilities
+from swarmauri_base.transports import TransportCapabilities
 
 
 class UdsUnicastTransport(

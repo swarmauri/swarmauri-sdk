@@ -17,9 +17,7 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "swarmauri_imageartifact_default",
-    "swarmauri_signingrecords_default",
-    "swarmauri_standard>=0.12.0,<0.13",
+    "swarmauri_parameter_default>=0.1.0,<0.2",
 
     "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_core>=0.12.0,<0.13",
@@ -35,9 +33,7 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 SignImageTool = "swarmauri_tool_signimage:SignImageTool"
 
 [tool.uv.sources]
-swarmauri_imageartifact_default = { workspace = true }
-swarmauri_signingrecords_default = { workspace = true }
-swarmauri_standard = { workspace = true }
+swarmauri_parameter_default = { workspace = true }
 MediaSigner = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_core = { workspace = true }

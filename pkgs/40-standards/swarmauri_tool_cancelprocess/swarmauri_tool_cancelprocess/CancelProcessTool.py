@@ -1,11 +1,11 @@
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_parameter_default import Parameter
 from typing import Literal
 
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.tools.ToolBase import ToolBase
 from swarmauri_core.processes import IProcessBackend
-from swarmauri_processrecords_default import ProcessHandle
+from swarmauri_base.processes import ProcessHandle
 
 
 @ComponentBase.register_type(ToolBase, "CancelProcessTool")

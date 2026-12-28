@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from swarmauri_agent_simpleconversation.SimpleConversationAgent import (
     SimpleConversationAgent,
 )
-from swarmauri_standard.conversations.Conversation import Conversation
+from swarmauri_conversation_default.Conversation import Conversation
 from swarmauri_llm_groq.GroqModel import GroqModel
 
 load_dotenv()

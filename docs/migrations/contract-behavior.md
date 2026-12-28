@@ -30,7 +30,7 @@ Existing SDK bases provide the accessors below. Third-party implementations that
 | `IMaxSize` | `ConversationMaxSizeMixin` | `get_max_size()` |
 | `ISystemContext` | `ConversationSystemContextMixin` | `get_system_context()` |
 | `IDocument` | `DocumentBase` | `get_content()` |
-| `ILiveConfig` | `LiveConfigBase` | `get_requested_modalities()` |
+| `ILiveConfig` | `LiveConfig` | `get_requested_modalities()` |
 | `ILiveEvent` | `LiveEventBase` | `get_payload()` |
 | `ILiveInput` | `LiveInputBase` | `get_payload()` |
 | `IThreshold` | `MeasurementThresholdMixin` | `get_k()` |
