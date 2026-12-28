@@ -68,6 +68,9 @@ jobs:
             ./pkgs/10-interfaces/swarmauri_core
             ./pkgs/20-bases/swarmauri_base
           )
+          if [[ -f ./pkgs/05-specs/swarmauri_specs/pyproject.toml ]]; then
+            packages+=( ./pkgs/05-specs/swarmauri_specs )
+          fi
           if [[ -f ./pkgs/15-values/swarmauri_values/pyproject.toml ]]; then
             packages+=( ./pkgs/15-values/swarmauri_values )
           fi
