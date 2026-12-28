@@ -84,3 +84,33 @@ def test_component_layers_and_workspace_membership():
         < entries["swarmauri-agent-image-tool"]["order"]
         < entries["swarmauri-agent-image-skill"]["order"]
     )
+
+
+def test_community_integrations_and_schema_exception():
+    with (ROOT / "index.toml").open("rb") as stream:
+        entries = {row["id"]: row for row in tomllib.load(stream)["packages"]}
+    with (ROOT / "pkgs/pyproject.toml").open("rb") as stream:
+        members = tomllib.load(stream)["tool"]["uv"]["workspace"]["members"]
+    for name, layer in (
+        ("agent-missingness", "50-community"),
+        ("agent-wimse", "50-community"),
+        ("tool-matplotlib", "50-community"),
+        ("agent-runner", "40-standards"),
+        ("agent-package-maintenance", "40-standards"),
+        ("tool-askuser", "40-standards"),
+    ):
+        row = entries[f"swarmauri-{name}"]
+        package = "swarmauri_" + name.replace("-", "_")
+        assert row["layer"] == layer
+        assert row["path"] == f"pkgs/{layer}/{package}"
+        assert f"{layer}/{package}" in members
+        with (ROOT / row["path"] / "pyproject.toml").open("rb") as stream:
+            metadata = tomllib.load(stream)["tool"]["readme_standards"]
+        assert metadata["layer"] == layer.split("-", 1)[1]
+
+    with (ROOT / "pkgs/80-facades/swarmauri/pyproject.toml").open(
+        "rb"
+    ) as stream:
+        extras = tomllib.load(stream)["project"]["optional-dependencies"]
+    assert "swarmauri_tool_matplotlib" not in extras["default"]
+    assert "swarmauri_tool_matplotlib" in extras["full"]

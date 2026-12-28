@@ -24,7 +24,7 @@ path = "pkgs/30-standard-kernel"
 
 [[layers]]
 id = "40-standards"
-description = "first-party split standard packages"
+description = "First-party standard packages. JSON Schema validation with jsonschema is allowed."
 path = "pkgs/40-standards"
 
 [[layers]]
@@ -34,7 +34,7 @@ path = "pkgs/50-community"
 
 [[layers]]
 id = "60-plugins"
-description = "Standalone plugins without a ComponentBase-compatible top-level export, plus EmbedXMP. Codex plugins belong here except swarmauri-sdk-authoring. Tools, agents and toolkits belong in 40-standards or 50-community. Required third-party dependencies beyond swarmauri_core and swarmauri_base imply layer 50."
+description = "Standalone plugins without a ComponentBase-compatible top-level export, plus EmbedXMP. Codex plugins belong here except swarmauri-sdk-authoring. Tools, agents and toolkits belong in 40-standards or 50-community. Required third-party dependencies beyond swarmauri_core, swarmauri_base and the jsonschema exception imply layer 50."
 path = "pkgs/60-plugins"
 
 [[layers]]
@@ -1231,15 +1231,15 @@ workspace = true
 
 [[packages]]
 id = "swarmauri-agent-wimse"
-path = "pkgs/40-standards/swarmauri_agent_wimse"
-layer = "40-standards"
+path = "pkgs/50-community/swarmauri_agent_wimse"
+layer = "50-community"
 order_reason = "after swarmauri-agent-tool"
 order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "agent"
 role = "atomic-concrete"
-maturity = "standard"
+maturity = "community"
 workspace = true
 
 [[packages]]
@@ -3519,15 +3519,15 @@ workspace = true
 
 [[packages]]
 id = "swarmauri-agent-missingness"
-path = "pkgs/40-standards/swarmauri_agent_missingness"
+path = "pkgs/50-community/swarmauri_agent_missingness"
 ecosystem = "pypi"
-layer = "40-standards"
+layer = "50-community"
 order = 2
 order_reason = "delegates to the missingness evaluator"
 [packages.metadata.swarmauri]
 family = "agent"
 role = "orchestrator"
-maturity = "standard"
+maturity = "community"
 workspace = true
 
 [[packages]]
@@ -7271,15 +7271,15 @@ workspace = true
 
 [[packages]]
 id = "swarmauri-tool-matplotlib"
-path = "pkgs/40-standards/swarmauri_tool_matplotlib"
-layer = "40-standards"
+path = "pkgs/50-community/swarmauri_tool_matplotlib"
+layer = "50-community"
 order_reason = "single-capability package by default"
 order = 0
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
 role = "atomic-concrete"
-maturity = "standard"
+maturity = "community"
 workspace = true
 
 [[packages]]
