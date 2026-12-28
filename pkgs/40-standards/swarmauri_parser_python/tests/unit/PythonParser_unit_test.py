@@ -136,3 +136,47 @@ def example_function():
 
     logging.info(Parser().parse(python_code)[0].metadata)
     assert Parser().parse(python_code)[1].resource == "Document"
+
+
+@pytest.mark.unit
+def test_parse_async_and_undocumented_definitions() -> None:
+    python_code = '''async def fetch():
+    """Fetch one record."""
+    return 1
+
+class Client:
+    async def close(self):
+        pass
+
+def reset():
+    pass
+'''
+    documents = Parser().parse(python_code)
+    assert len(documents) == 4
+    by_name = {document.metadata["name"]: document for document in documents}
+    assert set(by_name) == {"fetch", "Client", "close", "reset"}
+    assert by_name["fetch"].metadata == {
+        "type": "function",
+        "name": "fetch",
+        "docstring": "Fetch one record.",
+        "source_code": (
+            'async def fetch():\n    """Fetch one record."""\n    return 1'
+        ),
+    }
+    assert by_name["fetch"].content == "Fetch one record."
+    for name, kind, source in [
+        (
+            "Client",
+            "class",
+            "class Client:\n    async def close(self):\n        pass",
+        ),
+        ("close", "function", "async def close(self):\n        pass"),
+        ("reset", "function", "def reset():\n    pass"),
+    ]:
+        assert by_name[name].metadata == {
+            "type": kind,
+            "name": name,
+            "docstring": None,
+            "source_code": source,
+        }
+        assert by_name[name].content == ""
