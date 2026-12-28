@@ -1507,6 +1507,9 @@ class PluginCitizenshipRegistry:
         "swarmauri.signings.MlDsaSigner": (
             "swarmauri_signing_mldsa.MlDsaSigner"
         ),
+        "swarmauri.signings.OpenBaoSigner": (
+            "swarmauri_signing_openbao.OpenBaoSigner"
+        ),
         "swarmauri.signings.SlhDsaSigner": (
             "swarmauri_signing_slhdsa.SlhDsaSigner"
         ),
