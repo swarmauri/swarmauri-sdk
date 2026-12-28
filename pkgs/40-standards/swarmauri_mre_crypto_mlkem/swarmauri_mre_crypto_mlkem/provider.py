@@ -8,7 +8,7 @@ from typing import ClassVar, Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.mre_crypto.MreCryptoBase import MreCryptoBase
 from swarmauri_base.crypto.enums import KeyUse, KeyType, ExportPolicy
-from swarmauri_standard.records.crypto import CryptoKeyRef as KeyRef
+from swarmauri_crypto_default import CryptoKeyRef as KeyRef
 from swarmauri_base.crypto.errors import (
     IntegrityError,
     PermissionDenied,

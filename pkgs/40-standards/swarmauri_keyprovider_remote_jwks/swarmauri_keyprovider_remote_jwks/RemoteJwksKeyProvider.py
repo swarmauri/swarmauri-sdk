@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import time
 import threading
-from swarmauri_standard.records.crypto import CryptoKeyRef
+from swarmauri_crypto_default import CryptoKeyRef
 from typing import Iterable, Mapping, Optional, Tuple, Dict, Any, Literal
 from urllib.parse import urljoin
 from urllib.request import Request, urlopen

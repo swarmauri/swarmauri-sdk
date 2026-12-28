@@ -6,7 +6,7 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from swarmauri_certs_local_ca import LocalCaCertService
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_core.crypto import ICryptoKeyRef
-from swarmauri_standard.records.crypto import CryptoKeyRef
+from swarmauri_crypto_default import CryptoKeyRef
 
 
 def _keyref(name: str) -> ICryptoKeyRef:

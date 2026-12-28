@@ -102,7 +102,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 ```python
 from pathlib import Path
 
-from swarmauri_standard.records.guardrails import GuardrailContext
+from swarmauri_guardrail_default import GuardrailContext
 from swarmauri_guardrail_path import PathGuardrail
 
 root = Path(__file__).resolve().parent
@@ -132,7 +132,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 ```python
 from pathlib import Path
 
-from swarmauri_standard.records.guardrails import GuardrailContext
+from swarmauri_guardrail_default import GuardrailContext
 from swarmauri_guardrail_path import PathGuardrail
 
 root = Path(__file__).resolve().parent

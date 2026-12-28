@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from EmbeddedSigner import cli
-from swarmauri_standard.records.signing import Signature
+from swarmauri_signing_default import Signature
 
 
 class _StubSigner:

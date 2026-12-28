@@ -2,7 +2,7 @@ import asyncio
 
 from swarmauri_crypto_nacl_pkcs11 import NaClPkcs11Crypto
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
-from swarmauri_standard.records.crypto import CryptoKeyRef
+from swarmauri_crypto_default import CryptoKeyRef
 
 
 async def main() -> None:

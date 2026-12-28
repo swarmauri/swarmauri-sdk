@@ -1,7 +1,7 @@
 import pytest
 
 from swarmauri_core.certs import ICertService
-from swarmauri_standard.records.crypto import CryptoKeyRef
+from swarmauri_crypto_default import CryptoKeyRef
 from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 from swarmauri_certs_composite import CompositeCertService
 

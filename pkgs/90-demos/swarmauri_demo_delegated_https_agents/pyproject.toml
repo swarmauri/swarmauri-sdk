@@ -23,6 +23,7 @@ dependencies = [
     "swarmauri_authoritystrategy_broker==0.1.0",
     "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_certs_x509==0.11.0",
+    "swarmauri_crypto_default==0.1.0",
     "swarmauri_inference_chatcompletions==0.1.0",
     "swarmauri_invocationendpoint_default==0.1.0",
     "swarmauri_invocationrecords_default==0.1.0",
@@ -47,13 +48,7 @@ license-files = ["LICENSE", "NOTICE"]
 delegated-https-agents = "swarmauri_delegated_https_agents_demo.demo:cli"
 
 [tool.uv.sources]
-swarmauri_document_default = { path = "../../30-standard-kernel/swarmauri_document_default", editable = true }
-swarmauri_metric_hamming = { path = "../../30-standard-kernel/swarmauri_metric_hamming", editable = true }
-swarmauri_modelcapabilities_default = { path = "../../30-standard-kernel/swarmauri_modelcapabilities_default", editable = true }
-swarmauri_retry_http = { path = "../../30-standard-kernel/swarmauri_retry_http", editable = true }
-swarmauri_toolstep_default = { path = "../../30-standard-kernel/swarmauri_toolstep_default", editable = true }
-swarmauri_utils_image = { path = "../../30-standard-kernel/swarmauri_utils_image", editable = true }
-swarmauri_vector_default = { path = "../../30-standard-kernel/swarmauri_vector_default", editable = true }
+swarmauri_guardrail_default = { path = "../../30-standard-kernel/swarmauri_guardrail_default", editable = true }
 swarmauri_keyprovider_local = { path = "../../40-standards/swarmauri_keyprovider_local", editable = true }
 swarmauri_keyspec_default = { path = "../../30-standard-kernel/swarmauri_keyspec_default", editable = true }
 swarmauri_tokens_jwt = { path = "../../40-standards/swarmauri_tokens_jwt", editable = true }
@@ -61,6 +56,7 @@ swarmauri_agent_tool = { path = "../../40-standards/swarmauri_agent_tool", edita
 swarmauri_authoritystrategy_broker = { path = "../../40-standards/swarmauri_authoritystrategy_broker", editable = true }
 swarmauri_base = { path = "../../20-bases/swarmauri_base", editable = true }
 swarmauri_certs_x509 = { path = "../../40-standards/swarmauri_certs_x509", editable = true }
+swarmauri_crypto_default = { path = "../../30-standard-kernel/swarmauri_crypto_default", editable = true }
 swarmauri_inference_chatcompletions = { path = "../../40-standards/swarmauri_inference_chatcompletions", editable = true }
 swarmauri_invocationendpoint_default = { path = "../../40-standards/swarmauri_invocationendpoint_default", editable = true }
 swarmauri_invocationrecords_default = { path = "../../30-standard-kernel/swarmauri_invocationrecords_default", editable = true }

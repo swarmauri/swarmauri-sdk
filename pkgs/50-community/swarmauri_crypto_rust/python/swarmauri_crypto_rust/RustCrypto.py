@@ -16,7 +16,7 @@ import warnings
 from typing import Dict, Iterable, Literal, Optional
 
 from swarmauri_core.crypto import IAEADCiphertext, ICryptoKeyRef, IWrappedKey
-from swarmauri_standard.records.crypto import (
+from swarmauri_crypto_default import (
     AEADCiphertext,
     CryptoKeyRef,
     WrappedKey,

@@ -4,7 +4,7 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 
 from swarmauri_certs_acme import AcmeCertService
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
-from swarmauri_standard.records.crypto import CryptoKeyRef
+from swarmauri_crypto_default import CryptoKeyRef
 
 
 @pytest.mark.perf

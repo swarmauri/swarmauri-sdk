@@ -3,7 +3,7 @@ from typing import Literal
 from pydantic import ConfigDict, PrivateAttr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.crypto.CryptoBase import CryptoBase
-from swarmauri_standard.records.crypto import AEADCiphertext, WrappedKey
+from swarmauri_crypto_default import AEADCiphertext, WrappedKey
 
 
 @ComponentBase.register_model()

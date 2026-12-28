@@ -1,7 +1,7 @@
 from hashlib import sha256
 import httpx
 import pytest
-from swarmauri_standard.records.provenance import SignedArtifact, Artifact
+from swarmauri_provenance_default import SignedArtifact, Artifact
 from swarmauri_provenance_solid import SolidProvenance
 
 

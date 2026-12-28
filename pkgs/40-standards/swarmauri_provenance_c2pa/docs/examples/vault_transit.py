@@ -4,10 +4,10 @@ from base64 import b64decode, b64encode
 
 from pydantic import Field, HttpUrl, InstanceOf
 from swarmauri_base.signing.SigningBase import SigningBase
-from swarmauri_standard.records.crypto import CryptoKeyRef as KeyRef
+from swarmauri_crypto_default import CryptoKeyRef as KeyRef
 from swarmauri_base.crypto.enums import KeyType, KeyUse
-from swarmauri_standard.records.provenance import Artifact, SignedArtifact
-from swarmauri_standard.records.signing import Signature
+from swarmauri_provenance_default import Artifact, SignedArtifact
+from swarmauri_signing_default import Signature
 from swarmauri_core.transports import IHttpClient
 from swarmauri_provenance_c2pa import C2paProvenance
 

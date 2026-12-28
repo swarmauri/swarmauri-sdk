@@ -23,7 +23,7 @@ from swarmauri_certs_x509verify import X509VerifyService
 from swarmauri_cipher_suite_tls13 import Tls13CipherSuite
 from swarmauri_base.crypto.enums import ExportPolicy, JWAAlg, KeyType, KeyUse
 from swarmauri_core.crypto import ICryptoKeyRef
-from swarmauri_standard.records.crypto import CryptoKeyRef
+from swarmauri_crypto_default import CryptoKeyRef
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
 from swarmauri_core.key_providers import IKeySpec
 from swarmauri_middleware_httpsig import HttpSigMiddleware

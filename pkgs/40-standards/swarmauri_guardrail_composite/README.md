@@ -101,7 +101,7 @@ poetry add /path/to/swarmauri_guardrail_composite
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_composite/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_standard.records.guardrails import GuardrailContext
+from swarmauri_guardrail_default import GuardrailContext
 from swarmauri_guardrail_composite import CompositeGuardrail
 from swarmauri_guardrail_default import Guardrail
 
@@ -131,7 +131,7 @@ Supply at least one guardrail. Child exceptions propagate to the caller. Enforce
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_composite/docs/readme/usage.py).
 
 ```python
-from swarmauri_standard.records.guardrails import GuardrailContext
+from swarmauri_guardrail_default import GuardrailContext
 from swarmauri_guardrail_composite import CompositeGuardrail
 from swarmauri_guardrail_default import Guardrail
 

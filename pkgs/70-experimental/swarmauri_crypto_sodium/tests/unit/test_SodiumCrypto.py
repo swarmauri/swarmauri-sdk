@@ -2,7 +2,7 @@ import ctypes
 
 import pytest
 
-from swarmauri_standard.records.crypto import (
+from swarmauri_crypto_default import (
     AEADCiphertext,
     CryptoKeyRef,
     WrappedKey,

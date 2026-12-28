@@ -2,7 +2,7 @@ import pytest
 import secrets
 from importlib.metadata import distribution
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
-from swarmauri_standard.records.crypto import (
+from swarmauri_crypto_default import (
     CryptoKeyRef,
     AEADCiphertext,
     WrappedKey,

@@ -17,6 +17,7 @@ classifiers = [
 ]
 dependencies = [
     "swarmauri_toolstep_default>=0.1.0,<0.2",
+    "swarmauri_guardrail_default>=0.1.1,<0.2",
     "swarmauri_runcheckpoint_default>=0.1.0,<0.2",
     "swarmauri_executionrecords_default>=0.1.0,<0.2",
 "swarmauri_core>=0.12.0,<0.13","swarmauri_base>=0.12.0,<0.13","swarmauri_standard>=0.12.0,<0.13","swarmauri_tool_askuser>=0.1.0,<0.2"]
@@ -33,6 +34,7 @@ AgentRunnerExecutionDriver = "swarmauri_agent_runner:AgentRunnerExecutionDriver"
 
 [tool.uv.sources]
 swarmauri_executionrecords_default = { workspace = true }
+swarmauri_guardrail_default = { workspace = true }
 swarmauri_runcheckpoint_default = { workspace = true }
 swarmauri_toolstep_default = { workspace = true }
 swarmauri_llm_gemini = { workspace = true }

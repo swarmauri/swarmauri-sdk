@@ -128,7 +128,7 @@ from cryptography.hazmat.primitives.serialization import (
 
 from swarmauri_tokens_paseto_v4 import PasetoV4TokenService
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
-from swarmauri_standard.records.crypto import CryptoKeyRef
+from swarmauri_crypto_default import CryptoKeyRef
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
 from swarmauri_base.key_providers.enums import KeyAlg
 
@@ -286,7 +286,7 @@ from cryptography.hazmat.primitives.serialization import (
 
 from swarmauri_tokens_paseto_v4 import PasetoV4TokenService
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
-from swarmauri_standard.records.crypto import CryptoKeyRef
+from swarmauri_crypto_default import CryptoKeyRef
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
 from swarmauri_base.key_providers.enums import KeyAlg
 
@@ -581,7 +581,7 @@ Work from the `pkgs/40-standards/swarmauri_tokens_paseto_v4` checkout. Synchroni
 - Supply an Ed25519 JWK via `jwks()` so that public tokens can be verified
   without direct access to the signing key material.
 - Optionally provide a default issuer, implicit assertions, and key rotation
-  metadata using the `CryptoKeyRef` structure from `swarmauri_standard.records.crypto`.
+  metadata using the `CryptoKeyRef` structure from `swarmauri_crypto_default`.
 
 **Claim handling**
 

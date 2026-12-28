@@ -6,7 +6,7 @@ from swarmauri_tokens_sshsig import SshSigTokenService
 from swarmauri_core.key_providers import IKeyProvider
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_core.crypto import ICryptoKeyRef
-from swarmauri_standard.records.crypto import CryptoKeyRef
+from swarmauri_crypto_default import CryptoKeyRef
 
 
 class DummyKeyProvider(IKeyProvider):

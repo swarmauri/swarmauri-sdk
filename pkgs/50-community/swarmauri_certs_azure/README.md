@@ -153,7 +153,7 @@ from pathlib import Path
 from azure.identity import DefaultAzureCredential
 
 from swarmauri_certs_azure.certs import AzureKeyVaultCertService
-from swarmauri_standard.records.crypto import CryptoKeyRef
+from swarmauri_crypto_default import CryptoKeyRef
 
 
 async def main() -> None:

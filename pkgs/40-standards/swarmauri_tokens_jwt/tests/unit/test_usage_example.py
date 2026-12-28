@@ -7,7 +7,7 @@ from swarmauri_base.crypto.enums import JWAAlg, KeyType
 from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
 from swarmauri_core.key_providers import IKeyProvider, IKeySpec
 from swarmauri_core.crypto import ICryptoKeyRef
-from swarmauri_standard.records.crypto import CryptoKeyRef
+from swarmauri_crypto_default import CryptoKeyRef
 
 
 class InMemoryKeyProvider(IKeyProvider):

@@ -2,7 +2,7 @@ import asyncio
 
 import pytest
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType
-from swarmauri_standard.records.crypto import CryptoKeyRef as KeyRef
+from swarmauri_crypto_default import CryptoKeyRef as KeyRef
 from swarmauri_signing_cryptwalk import CryptwalkSigning
 
 

@@ -101,7 +101,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from swarmauri_core.guardrails import IGuardrail
-from swarmauri_standard.records.guardrails import (
+from swarmauri_guardrail_default import (
     GuardrailResult,
     ToolGuardrailContext,
 )
@@ -137,7 +137,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from swarmauri_core.guardrails import IGuardrail
-from swarmauri_standard.records.guardrails import (
+from swarmauri_guardrail_default import (
     GuardrailResult,
     ToolGuardrailContext,
 )

@@ -55,7 +55,7 @@ async def test_output_only_guardrails_still_run():
 @pytest.mark.asyncio
 async def test_custom_policy_cannot_be_bypassed_by_empty_bindings():
     from swarmauri_base.guardrails import GuardrailDenied
-    from swarmauri_standard.records.guardrails import GuardrailResult
+    from swarmauri_guardrail_default import GuardrailResult
 
     class Deny(ToolExecutionPolicy):
         def enforce_guardrails(self, context):

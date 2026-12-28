@@ -100,7 +100,7 @@ poetry add /path/to/swarmauri_guardrail_cost
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_cost/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_standard.records.guardrails import GuardrailContext
+from swarmauri_guardrail_default import GuardrailContext
 from swarmauri_guardrail_cost import CostGuardrail
 
 policy = CostGuardrail(budget="10.00", currency="USD")

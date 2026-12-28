@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from swarmauri_certs_acme import AcmeCertService
-from swarmauri_standard.records.crypto import CryptoKeyRef
+from swarmauri_crypto_default import CryptoKeyRef
 
 account_key = CryptoKeyRef(
     kid="example",

@@ -1,7 +1,7 @@
 """SLSA v1 build predicate over the SDK in-toto profile."""
 
 from typing import Any, Literal, Mapping
-from swarmauri_standard.records.provenance import (
+from swarmauri_provenance_default import (
     Artifact,
     ProvenanceManifest,
     ProvenanceCapabilities,

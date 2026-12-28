@@ -1,15 +1,19 @@
 order,member,version,action,service,runtime_workspace_dependencies
 1,00-typing/swarmauri_typing,0.11.3,reuse,yes,
 1,10-interfaces/swarmauri_core,0.12.0,build,yes,
-1,30-standard-kernel/swarmauri_utils_image,0.1.0,reuse,yes,
+1,30-standard-kernel/swarmauri_utils_image,0.1.0,reuse,no,
 2,20-bases/swarmauri_base,0.12.0,build,yes,swarmauri_core swarmauri_typing
-3,30-standard-kernel/swarmauri_document_default,0.1.1,build,yes,swarmauri_base
+3,30-standard-kernel/swarmauri_crypto_default,0.1.0,build,yes,swarmauri_base swarmauri_core
+3,30-standard-kernel/swarmauri_document_default,0.1.1,build,no,swarmauri_base
 3,30-standard-kernel/swarmauri_experimentrecords_default,0.1.0,build,no,swarmauri_base swarmauri_core
-3,30-standard-kernel/swarmauri_metric_hamming,0.12.0,build,yes,swarmauri_base swarmauri_core
-3,30-standard-kernel/swarmauri_modelcapabilities_default,0.1.0,build,yes,swarmauri_base swarmauri_core
-3,30-standard-kernel/swarmauri_retry_http,0.1.1,build,yes,swarmauri_base swarmauri_core
-3,30-standard-kernel/swarmauri_toolstep_default,0.1.0,build,yes,swarmauri_base swarmauri_core
-3,30-standard-kernel/swarmauri_vector_default,0.1.1,build,yes,swarmauri_base
+3,30-standard-kernel/swarmauri_guardrail_default,0.1.1,build,yes,swarmauri_base swarmauri_core
+3,30-standard-kernel/swarmauri_metric_hamming,0.12.0,build,no,swarmauri_base swarmauri_core
+3,30-standard-kernel/swarmauri_modelcapabilities_default,0.1.0,build,no,swarmauri_base swarmauri_core
+3,30-standard-kernel/swarmauri_provenance_default,0.1.0,build,yes,swarmauri_base swarmauri_core
+3,30-standard-kernel/swarmauri_retry_http,0.1.1,build,no,swarmauri_base swarmauri_core
+3,30-standard-kernel/swarmauri_signing_default,0.1.0,build,yes,swarmauri_base swarmauri_core
+3,30-standard-kernel/swarmauri_toolstep_default,0.1.0,build,no,swarmauri_base swarmauri_core
+3,30-standard-kernel/swarmauri_vector_default,0.1.1,build,no,swarmauri_base
 3,40-standards/swarmauri_ratelimit_tokenbucket,0.1.1,build,yes,swarmauri_base
 3,40-standards/swarmauri_signing_ecdsa,0.12.0,build,no,swarmauri_base swarmauri_core
 3,40-standards/swarmauri_signing_ed25519,0.12.0,build,no,swarmauri_base swarmauri_core
@@ -20,23 +24,23 @@ order,member,version,action,service,runtime_workspace_dependencies
 3,50-community/swarmauri_certs_ocspverify,0.12.0,build,no,swarmauri_base swarmauri_core
 3,50-community/swarmauri_certservice_est,0.2.0,build,no,swarmauri_base swarmauri_core
 3,50-community/swarmauri_certservice_openbao,0.2.0,build,no,swarmauri_base swarmauri_core
-4,30-standard-kernel/swarmauri_standard,0.12.0,build,yes,swarmauri_base swarmauri_core swarmauri_document_default swarmauri_metric_hamming swarmauri_modelcapabilities_default swarmauri_retry_http swarmauri_toolstep_default swarmauri_utils_image swarmauri_vector_default
+4,30-standard-kernel/swarmauri_standard,0.12.0,build,no,swarmauri_base swarmauri_core swarmauri_crypto_default swarmauri_document_default swarmauri_guardrail_default swarmauri_metric_hamming swarmauri_modelcapabilities_default swarmauri_retry_http swarmauri_toolstep_default swarmauri_utils_image swarmauri_vector_default
+4,40-standards/swarmauri_provenance_c2pa,0.3.0,build,yes,swarmauri_base swarmauri_core swarmauri_provenance_default
+4,40-standards/swarmauri_provenance_intoto,0.2.0,build,no,swarmauri_base swarmauri_core swarmauri_provenance_default
+4,40-standards/swarmauri_provenance_vc,0.2.0,build,no,swarmauri_base swarmauri_core swarmauri_provenance_default
+4,40-standards/swarmauri_signing_jws,0.12.0,build,no,swarmauri_base swarmauri_core swarmauri_signing_default swarmauri_signing_ecdsa swarmauri_signing_ed25519 swarmauri_signing_hmac swarmauri_signing_rsa
+4,40-standards/swarmauri_tool_inspectcontent,0.2.0,build,no,swarmauri_base swarmauri_core swarmauri_guardrail_default
+4,40-standards/swarmauri_tool_signcontent,0.2.0,build,yes,swarmauri_base swarmauri_core swarmauri_guardrail_default
+4,40-standards/swarmauri_tool_verifycontent,0.2.0,build,yes,swarmauri_base swarmauri_core swarmauri_guardrail_default
 4,50-community/swarmauri_certs_c2pa,0.2.0,build,no,swarmauri_base swarmauri_certs_ocspverify swarmauri_core
 4,50-community/swarmauri_certservice_digicert,0.2.0,build,no,swarmauri_base swarmauri_certservice_est swarmauri_core
 4,50-community/swarmauri_certservice_sslcom,0.2.0,build,no,swarmauri_base swarmauri_certservice_est swarmauri_core
 4,50-community/swarmauri_certservice_trufo,0.2.0,build,no,swarmauri_base swarmauri_certservice_est swarmauri_core
 4,50-community/swarmauri_certservice_trustasia,0.2.0,build,no,swarmauri_base swarmauri_certservice_est swarmauri_core
-5,40-standards/swarmauri_provenance_c2pa,0.3.0,build,yes,swarmauri_base swarmauri_core swarmauri_standard
-5,40-standards/swarmauri_provenance_intoto,0.2.0,build,no,swarmauri_base swarmauri_core swarmauri_standard
-5,40-standards/swarmauri_provenance_vc,0.2.0,build,no,swarmauri_base swarmauri_core swarmauri_standard
-5,40-standards/swarmauri_signing_jws,0.12.0,build,no,swarmauri_base swarmauri_core swarmauri_signing_ecdsa swarmauri_signing_ed25519 swarmauri_signing_hmac swarmauri_signing_rsa swarmauri_standard
-5,40-standards/swarmauri_tool_inspectcontent,0.2.0,build,no,swarmauri_base swarmauri_core swarmauri_standard
-5,40-standards/swarmauri_tool_signcontent,0.2.0,build,yes,swarmauri_base swarmauri_core swarmauri_standard
-5,40-standards/swarmauri_tool_verifycontent,0.2.0,build,yes,swarmauri_base swarmauri_core swarmauri_standard
-5,50-community/swarmauri_keyprovider_vaulttransit,0.12.0,build,no,swarmauri_base swarmauri_core swarmauri_standard
-5,50-community/swarmauri_signing_openbao,0.2.0,build,yes,swarmauri_base swarmauri_core swarmauri_standard
+4,50-community/swarmauri_signing_openbao,0.2.0,build,yes,swarmauri_base swarmauri_core swarmauri_signing_default
+5,40-standards/swarmauri_provenance_jws,0.2.0,build,no,swarmauri_base swarmauri_core swarmauri_provenance_default swarmauri_signing_default swarmauri_signing_jws
+5,40-standards/swarmauri_provenance_slsa,0.2.0,build,no,swarmauri_base swarmauri_core swarmauri_provenance_default swarmauri_provenance_intoto
+5,50-community/swarmauri_keyprovider_vaulttransit,0.12.0,build,no,swarmauri_base swarmauri_core swarmauri_crypto_default swarmauri_standard
 5,80-facades/swarmauri,0.12.0,build,no,swarmauri_base swarmauri_core swarmauri_experimentrecords_default swarmauri_standard
-6,40-standards/swarmauri_provenance_jws,0.2.0,build,no,swarmauri_base swarmauri_core swarmauri_signing_jws swarmauri_standard
-6,40-standards/swarmauri_provenance_slsa,0.2.0,build,no,swarmauri_base swarmauri_core swarmauri_provenance_intoto swarmauri_standard
-7,40-standards/swarmauri_provenance_solid,0.2.0,build,no,swarmauri_base swarmauri_core swarmauri_provenance_jws
-7,40-standards/swarmauri_provenance_w3c,0.2.0,build,no,swarmauri_base swarmauri_core swarmauri_provenance_jws swarmauri_standard
+6,40-standards/swarmauri_provenance_solid,0.2.0,build,no,swarmauri_base swarmauri_core swarmauri_provenance_jws
+6,40-standards/swarmauri_provenance_w3c,0.2.0,build,no,swarmauri_base swarmauri_core swarmauri_provenance_default swarmauri_provenance_jws

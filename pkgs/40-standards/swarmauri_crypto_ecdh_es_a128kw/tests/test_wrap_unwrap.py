@@ -2,7 +2,7 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives import serialization
 import pytest
 
-from swarmauri_standard.records.crypto import CryptoKeyRef
+from swarmauri_crypto_default import CryptoKeyRef
 from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 from swarmauri_crypto_ecdh_es_a128kw import ECDHESA128KWCrypto
 

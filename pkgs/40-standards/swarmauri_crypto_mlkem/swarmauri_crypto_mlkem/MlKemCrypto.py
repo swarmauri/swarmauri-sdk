@@ -17,7 +17,7 @@ from swarmauri_base.crypto.errors import (
 )
 from swarmauri_base.crypto.enums import KeyType, KeyUse
 from swarmauri_core.crypto import ICryptoKeyRef, IWrappedKey
-from swarmauri_standard.records.crypto import WrappedKey
+from swarmauri_crypto_default import WrappedKey
 
 _SUFFIX = "+HKDF-SHA256+A256GCM"
 

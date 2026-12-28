@@ -1,7 +1,7 @@
 """A constrained W3C PROV-O JSON-LD graph inside a signed sidecar."""
 
 from typing import Any, Literal, Mapping
-from swarmauri_standard.records.provenance import (
+from swarmauri_provenance_default import (
     Artifact,
     ProvenanceManifest,
     ProvenanceCapabilities,

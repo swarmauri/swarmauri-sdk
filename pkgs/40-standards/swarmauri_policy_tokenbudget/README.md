@@ -103,7 +103,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 from swarmauri_policy_tokenbudget import TokenBudgetPolicy
 from tempfile import TemporaryDirectory
 from pathlib import Path
-from swarmauri_standard.records.guardrails import GuardrailContext
+from swarmauri_guardrail_default import GuardrailContext
 
 with TemporaryDirectory() as temp:
     policy = TokenBudgetPolicy(ledger=Path(temp) / "budget.sqlite")
@@ -136,7 +136,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 from swarmauri_policy_tokenbudget import TokenBudgetPolicy
 from tempfile import TemporaryDirectory
 from pathlib import Path
-from swarmauri_standard.records.guardrails import GuardrailContext
+from swarmauri_guardrail_default import GuardrailContext
 
 with TemporaryDirectory() as temp:
     policy = TokenBudgetPolicy(ledger=Path(temp) / "budget.sqlite")

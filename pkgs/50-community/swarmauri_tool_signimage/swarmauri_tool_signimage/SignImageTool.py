@@ -23,7 +23,7 @@ from swarmauri_base.crypto.enums import KeyUse
 from swarmauri_imageartifact_default import ImageArtifact
 from swarmauri_base.image_gens.keys import image_artifact_key
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
-from swarmauri_standard.records.signing import Signature
+from swarmauri_signing_default import Signature
 from swarmauri_core.storage.IStorageAdapter import IStorageAdapter
 
 _FORMAT = "JWSSigner"

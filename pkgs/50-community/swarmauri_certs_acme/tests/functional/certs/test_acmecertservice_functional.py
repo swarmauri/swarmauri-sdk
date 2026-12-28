@@ -9,7 +9,7 @@ from cryptography.x509.oid import NameOID
 from swarmauri_certs_acme import AcmeCertService
 from swarmauri_core.certs.ICertService import SubjectSpec
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
-from swarmauri_standard.records.crypto import CryptoKeyRef
+from swarmauri_crypto_default import CryptoKeyRef
 
 
 @pytest.mark.acceptance

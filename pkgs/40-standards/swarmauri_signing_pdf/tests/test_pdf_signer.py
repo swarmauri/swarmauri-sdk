@@ -1,5 +1,5 @@
 import pytest
-from swarmauri_standard.records.signing import Signature
+from swarmauri_signing_default import Signature
 from swarmauri_signing_pdf.pdf_signer import (
     PDFSigner,
     _adapt_signature,

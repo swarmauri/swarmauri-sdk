@@ -1,7 +1,7 @@
 """W3C VC 2.0 profile for SHA-256 subjects secured with compact JOSE."""
 
 from typing import Any, Literal, Mapping
-from swarmauri_standard.records.provenance import (
+from swarmauri_provenance_default import (
     Artifact,
     ProvenanceManifest,
     ProvenanceCapabilities,
@@ -20,7 +20,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
 from pydantic import AnyUrl, TypeAdapter, field_validator, Field
 from swarmauri_core.crypto import ICryptoKeyRef as KeyRef
 from swarmauri_base.crypto.enums import KeyType
-from swarmauri_standard.records.provenance import SignedArtifact
+from swarmauri_provenance_default import SignedArtifact
 from swarmauri_base.provenance.DetachedProvenanceBase import (
     DetachedProvenanceBase,
 )

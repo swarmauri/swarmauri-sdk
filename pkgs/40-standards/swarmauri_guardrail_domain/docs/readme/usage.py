@@ -1,4 +1,4 @@
-from swarmauri_standard.records.guardrails import GuardrailContext
+from swarmauri_guardrail_default import GuardrailContext
 from swarmauri_guardrail_domain import DomainGuardrail
 
 policy = DomainGuardrail(allowed_domains=["example.org"])

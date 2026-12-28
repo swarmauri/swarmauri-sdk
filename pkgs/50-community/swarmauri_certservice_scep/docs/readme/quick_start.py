@@ -2,7 +2,7 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certservice_scep import ScepCertService
-from swarmauri_standard.records.crypto import CryptoKeyRef
+from swarmauri_crypto_default import CryptoKeyRef
 
 
 async def main() -> None:

@@ -1,5 +1,5 @@
 import pytest
-from swarmauri_standard.records.guardrails import GuardrailContext
+from swarmauri_guardrail_default import GuardrailContext
 from swarmauri_guardrail_progress import ProgressGuardrail
 
 policy = ProgressGuardrail(max_stalled_steps=3)

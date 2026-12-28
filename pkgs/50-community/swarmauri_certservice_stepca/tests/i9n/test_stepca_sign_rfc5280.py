@@ -11,7 +11,7 @@ from cryptography.x509.oid import NameOID
 
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_core.crypto import ICryptoKeyRef
-from swarmauri_standard.records.crypto import CryptoKeyRef
+from swarmauri_crypto_default import CryptoKeyRef
 from swarmauri_certservice_stepca import StepCaCertService
 
 

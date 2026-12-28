@@ -8,7 +8,7 @@ from referencing.exceptions import Unresolvable
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails import GuardrailBase
 from swarmauri_core.guardrails import IGuardrailContext, IGuardrailResult
-from swarmauri_standard.records.guardrails import GuardrailResult
+from swarmauri_guardrail_default import GuardrailResult
 
 
 @ComponentBase.register_type(GuardrailBase, "SchemaGuardrail")

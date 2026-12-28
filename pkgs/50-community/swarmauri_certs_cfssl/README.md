@@ -307,7 +307,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from swarmauri_certs_cfssl import CfsslCertService
-from swarmauri_standard.records.crypto import CryptoKeyRef
+from swarmauri_crypto_default import CryptoKeyRef
 
 
 async def main() -> None:

@@ -70,7 +70,7 @@ def test_installed_record_factory(module, group):
 
 
 def test_record_results_have_concrete_identity():
-    from swarmauri_standard.records.guardrails import GuardrailResult
+    from swarmauri_guardrail_default import GuardrailResult
     from swarmauri_poprecords_default import CnfBinding
     from swarmauri_base.pop.enums import BindType
 
@@ -105,7 +105,7 @@ def test_empty_policy_set_is_denied():
         GuardrailDenied,
         enforce_all,
     )
-    from swarmauri_standard.records.guardrails import GuardrailResult
+    from swarmauri_guardrail_default import GuardrailResult
 
     with pytest.raises(GuardrailDenied) as exc:
         enforce_all((), None, result_factory=GuardrailResult)

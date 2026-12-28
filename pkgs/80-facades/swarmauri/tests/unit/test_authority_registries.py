@@ -97,32 +97,32 @@ from swarmauri.plugin_citizenship_registry import PluginCitizenshipRegistry
         (
             "swarmauri.artifacts",
             "Artifact",
-            "swarmauri_standard.records.provenance",
+            "swarmauri_provenance_default",
         ),
         (
             "swarmauri.provenance_manifests",
             "ProvenanceManifest",
-            "swarmauri_standard.records.provenance",
+            "swarmauri_provenance_default",
         ),
         (
             "swarmauri.signed_artifacts",
             "SignedArtifact",
-            "swarmauri_standard.records.provenance",
+            "swarmauri_provenance_default",
         ),
         (
             "swarmauri.provenance_capabilities",
             "ProvenanceCapabilities",
-            "swarmauri_standard.records.provenance",
+            "swarmauri_provenance_default",
         ),
         (
             "swarmauri.verification_policies",
             "VerificationPolicy",
-            "swarmauri_standard.records.provenance",
+            "swarmauri_provenance_default",
         ),
         (
             "swarmauri.verification_results",
             "VerificationResult",
-            "swarmauri_standard.records.provenance",
+            "swarmauri_provenance_default",
         ),
         (
             "swarmauri.live_configs",
@@ -272,53 +272,53 @@ from swarmauri.plugin_citizenship_registry import PluginCitizenshipRegistry
         (
             "swarmauri.key_summaries",
             "KeySummary",
-            "swarmauri_standard.records.crypto",
+            "swarmauri_crypto_default",
         ),
         (
             "swarmauri.key_version_info",
             "KeyVersionInfo",
-            "swarmauri_standard.records.crypto",
+            "swarmauri_crypto_default",
         ),
         (
             "swarmauri.key_descriptors",
             "KeyDescriptor",
-            "swarmauri_standard.records.crypto",
+            "swarmauri_crypto_default",
         ),
         (
             "swarmauri.key_summary_pages",
             "KeySummaryPage",
-            "swarmauri_standard.records.crypto",
+            "swarmauri_crypto_default",
         ),
         (
             "swarmauri.crypto_key_refs",
             "CryptoKeyRef",
-            "swarmauri_standard.records.crypto",
+            "swarmauri_crypto_default",
         ),
         (
             "swarmauri.aead_ciphertexts",
             "AEADCiphertext",
-            "swarmauri_standard.records.crypto",
+            "swarmauri_crypto_default",
         ),
         (
             "swarmauri.wrapped_keys",
             "WrappedKey",
-            "swarmauri_standard.records.crypto",
+            "swarmauri_crypto_default",
         ),
         ("swarmauri.key_specs", "KeySpec", "swarmauri_keyspec_default"),
         (
             "swarmauri.signatures",
             "Signature",
-            "swarmauri_standard.records.signing",
+            "swarmauri_signing_default",
         ),
         (
             "swarmauri.sign_intents",
             "SignIntent",
-            "swarmauri_standard.records.signing",
+            "swarmauri_signing_default",
         ),
         (
             "swarmauri.verify_intents",
             "VerifyIntent",
-            "swarmauri_standard.records.signing",
+            "swarmauri_signing_default",
         ),
         (
             "swarmauri.transport_capabilities",
@@ -404,42 +404,42 @@ from swarmauri.plugin_citizenship_registry import PluginCitizenshipRegistry
         (
             "swarmauri.guardrail_contexts",
             "GuardrailContext",
-            "swarmauri_standard.records.guardrails",
+            "swarmauri_guardrail_default",
         ),
         (
             "swarmauri.guardrail_results",
             "GuardrailResult",
-            "swarmauri_standard.records.guardrails",
+            "swarmauri_guardrail_default",
         ),
         (
             "swarmauri.agent_guardrail_contexts",
             "AgentGuardrailContext",
-            "swarmauri_standard.records.guardrails",
+            "swarmauri_guardrail_default",
         ),
         (
             "swarmauri.tool_guardrail_contexts",
             "ToolGuardrailContext",
-            "swarmauri_standard.records.guardrails",
+            "swarmauri_guardrail_default",
         ),
         (
             "swarmauri.model_guardrail_contexts",
             "ModelGuardrailContext",
-            "swarmauri_standard.records.guardrails",
+            "swarmauri_guardrail_default",
         ),
         (
             "swarmauri.model_provider_guardrail_contexts",
             "ModelProviderGuardrailContext",
-            "swarmauri_standard.records.guardrails",
+            "swarmauri_guardrail_default",
         ),
         (
             "swarmauri.pipeline_guardrail_contexts",
             "PipelineGuardrailContext",
-            "swarmauri_standard.records.guardrails",
+            "swarmauri_guardrail_default",
         ),
         (
             "swarmauri.workflow_guardrail_contexts",
             "WorkflowGuardrailContext",
-            "swarmauri_standard.records.guardrails",
+            "swarmauri_guardrail_default",
         ),
         (
             "swarmauri.decisions",

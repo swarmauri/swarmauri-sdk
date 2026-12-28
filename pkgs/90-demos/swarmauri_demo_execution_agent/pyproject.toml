@@ -34,14 +34,7 @@ license-files = ["LICENSE", "NOTICE"]
 demo-execution-agent = "swarmauri_demo_execution_agent.demo:cli"
 
 [tool.uv.sources]
-swarmauri_standard = { path = "../../30-standard-kernel/swarmauri_standard", editable = true }
-swarmauri_document_default = { path = "../../30-standard-kernel/swarmauri_document_default", editable = true }
-swarmauri_metric_hamming = { path = "../../30-standard-kernel/swarmauri_metric_hamming", editable = true }
-swarmauri_modelcapabilities_default = { path = "../../30-standard-kernel/swarmauri_modelcapabilities_default", editable = true }
-swarmauri_retry_http = { path = "../../30-standard-kernel/swarmauri_retry_http", editable = true }
-swarmauri_toolstep_default = { path = "../../30-standard-kernel/swarmauri_toolstep_default", editable = true }
-swarmauri_utils_image = { path = "../../30-standard-kernel/swarmauri_utils_image", editable = true }
-swarmauri_vector_default = { path = "../../30-standard-kernel/swarmauri_vector_default", editable = true }
+swarmauri_guardrail_default = { path = "../../30-standard-kernel/swarmauri_guardrail_default", editable = true }
 swarmauri_agent_execution = { path = "../../40-standards/swarmauri_agent_execution", editable = true }
 swarmauri_base = { path = "../../20-bases/swarmauri_base", editable = true }
 swarmauri_decisionprovider_rule = { path = "../../40-standards/swarmauri_decisionprovider_rule", editable = true }

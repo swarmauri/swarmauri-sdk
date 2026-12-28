@@ -3,7 +3,7 @@ from typing import Literal
 from pydantic import Field, StrictStr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guards import GuardBase
-from swarmauri_standard.records.guardrails import GuardrailResult
+from swarmauri_guardrail_default import GuardrailResult
 from swarmauri_core.guardrails import (
     IGuardrail,
     IAgentGuardrailContext,

@@ -2,9 +2,9 @@ from swarmauri_provenance_jws import JwsProvenance
 
 import asyncio
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-from swarmauri_standard.records.crypto import CryptoKeyRef as KeyRef
+from swarmauri_crypto_default import CryptoKeyRef as KeyRef
 from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
-from swarmauri_standard.records.provenance import Artifact, VerificationPolicy
+from swarmauri_provenance_default import Artifact, VerificationPolicy
 
 private = Ed25519PrivateKey.generate()
 key = KeyRef(

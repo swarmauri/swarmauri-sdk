@@ -280,18 +280,18 @@ Install the concrete package for the operation you use. The base distribution
 does not depend on its implementations. An unguarded tool call needs no
 guardrail provider. SDK guards install their record package and supply their
 own result constructor. For a custom guard, install
-`swarmauri_standard.records.guardrails` or override the resource or policy's
+`swarmauri_guardrail_default` or override the resource or policy's
 `guardrail_factory(base, group)` static method to return a context or result
 class. Missing or ambiguous providers fail closed.
 
 Callers of the low-level helpers now pass constructors explicitly. For
 example, with `swarmauri_poprecords_default` and
-`swarmauri_standard.records.guardrails` installed, use the following pattern.
+`swarmauri_guardrail_default` installed, use the following pattern.
 
 ```python
 from swarmauri_base.guardrails.enforcement import evaluate_all
 from swarmauri_base.pop import normalize_cnf
-from swarmauri_standard.records.guardrails import GuardrailContext, GuardrailResult
+from swarmauri_guardrail_default import GuardrailContext, GuardrailResult
 from swarmauri_poprecords_default import CnfBinding
 
 binding = normalize_cnf({"jkt": "abc"}, binding_factory=CnfBinding)

@@ -9,7 +9,7 @@ from typing import AsyncIterator, Callable
 
 from MediaSigner import MediaSigner
 from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
-from swarmauri_standard.records.crypto import CryptoKeyRef as KeyRef
+from swarmauri_crypto_default import CryptoKeyRef as KeyRef
 from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
 from swarmauri_keyspec_default import KeySpec
 from swarmauri_keyprovider_inmemory import InMemoryKeyProvider

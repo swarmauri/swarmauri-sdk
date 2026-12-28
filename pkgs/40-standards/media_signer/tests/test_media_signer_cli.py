@@ -5,7 +5,7 @@ from typing import Dict
 
 import pytest
 
-from swarmauri_standard.records.signing import Signature
+from swarmauri_signing_default import Signature
 
 import MediaSigner.cli as cli
 from MediaSigner import MediaSigner

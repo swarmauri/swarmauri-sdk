@@ -100,7 +100,7 @@ poetry add /path/to/swarmauri_guardrail_domain
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_domain/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_standard.records.guardrails import GuardrailContext
+from swarmauri_guardrail_default import GuardrailContext
 from swarmauri_guardrail_domain import DomainGuardrail
 
 policy = DomainGuardrail(allowed_domains=["example.org"])
@@ -128,7 +128,7 @@ Use absolute HTTP or HTTPS URLs. Domain names match exactly after IDNA normaliza
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_domain/docs/readme/usage.py).
 
 ```python
-from swarmauri_standard.records.guardrails import GuardrailContext
+from swarmauri_guardrail_default import GuardrailContext
 from swarmauri_guardrail_domain import DomainGuardrail
 
 policy = DomainGuardrail(allowed_domains=["example.org"])

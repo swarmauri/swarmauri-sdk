@@ -1,4 +1,4 @@
-from swarmauri_standard.records.guardrails import GuardrailContext
+from swarmauri_guardrail_default import GuardrailContext
 from swarmauri_guardrail_sideeffect import SideEffectGuardrail
 
 policy = SideEffectGuardrail(allowed_effects=["read"])

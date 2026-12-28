@@ -229,6 +229,19 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-guardrail-default"
+path = "pkgs/30-standard-kernel/swarmauri_guardrail_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "guardrail"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-compactionplan-default"
 path = "pkgs/30-standard-kernel/swarmauri_compactionplan_default"
 ecosystem = "pypi"
@@ -385,6 +398,19 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
+id = "swarmauri-crypto-default"
+path = "pkgs/30-standard-kernel/swarmauri_crypto_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "crypto"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
 id = "swarmauri-keyspec-default"
 path = "pkgs/30-standard-kernel/swarmauri_keyspec_default"
 ecosystem = "pypi"
@@ -393,6 +419,19 @@ order = 0
 order_reason = "single-capability package by default"
 [packages.metadata.swarmauri]
 family = "keyspec"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-signing-default"
+path = "pkgs/30-standard-kernel/swarmauri_signing_default"
+ecosystem = "pypi"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+[packages.metadata.swarmauri]
+family = "signing"
 role = "atomic-concrete"
 maturity = "standard"
 workspace = true
@@ -523,6 +562,19 @@ order_reason = "single-capability package by default"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "modelrecords"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-provenance-default"
+path = "pkgs/30-standard-kernel/swarmauri_provenance_default"
+layer = "30-standard-kernel"
+order = 0
+order_reason = "single-capability package by default"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "provenance"
 role = "atomic-concrete"
 maturity = "standard"
 workspace = true
@@ -4990,19 +5042,6 @@ workspace = true
 [[packages]]
 id = "swarmauri-guardrail-toolsequence"
 path = "pkgs/40-standards/swarmauri_guardrail_toolsequence"
-layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "guardrail"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-guardrail-default"
-path = "pkgs/40-standards/swarmauri_guardrail_default"
 layer = "40-standards"
 order_reason = "single-capability package by default"
 order = 0

@@ -9,7 +9,7 @@ from swarmauri_core.guardrails import (
     IGuardrailContext,
     IGuardrailResult,
 )
-from swarmauri_standard.records.guardrails import GuardrailResult
+from swarmauri_guardrail_default import GuardrailResult
 
 
 @ComponentBase.register_type(GuardrailBase, "ConditionalGuardrail")
