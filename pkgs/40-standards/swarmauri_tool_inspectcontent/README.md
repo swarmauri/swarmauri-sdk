@@ -1,26 +1,26 @@
-# swarmauri_tool_verifycontent
+# swarmauri_tool_inspectcontent
 
 <!-- readme-standards:begin branding -->
 <p align="center"><a href="https://github.com/swarmauri/swarmauri-sdk"><img src="https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri.brand.theme.svg" alt="Swarmauri SDK" width="300"></a></p>
-<p align="center"><strong>swarmauri_tool_verifycontent</strong></p>
-<p align="center">Verify an artifact against an application-defined provenance policy.</p>
+<p align="center"><strong>swarmauri_tool_inspectcontent</strong></p>
+<p align="center">Read unverified provenance claims from a configured artifact.</p>
 <p align="center">
-<a href="https://pypi.org/project/swarmauri_tool_verifycontent/"><img alt="pypi: swarmauri_tool_verifycontent unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=swarmauri_tool_verifycontent%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_tool_verifycontent/pyproject.toml"><img alt="Source version: 0.1.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_tool_verifycontent/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_tool_verifycontent/pyproject.toml"><img alt="Layer: plugins" src="https://img.shields.io/static/v1?label=Layer&amp;message=plugins&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_tool_verifycontent/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_tool_verifycontent/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_tool_verifycontent/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://pypi.org/project/swarmauri_tool_inspectcontent/"><img alt="pypi: swarmauri_tool_inspectcontent unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=swarmauri_tool_inspectcontent%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_inspectcontent/pyproject.toml"><img alt="Source version: 0.1.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_inspectcontent/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_inspectcontent/pyproject.toml"><img alt="Layer: standards" src="https://img.shields.io/static/v1?label=Layer&amp;message=standards&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_inspectcontent/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_inspectcontent/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_inspectcontent/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=292421&amp;color=994525"></a>
 </p>
 <p align="center">
-<a href="https://pypi.org/project/swarmauri_tool_verifycontent/"><img alt="pypi downloads: swarmauri_tool_verifycontent: unpublished" src="https://img.shields.io/static/v1?label=pypi%20downloads&amp;message=swarmauri_tool_verifycontent%3A%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_tool_verifycontent/README.md"><img alt="README hits: swarmauri_tool_verifycontent" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/pkgs/60-plugins/swarmauri_tool_verifycontent/README.md.svg?label=README%20hits&amp;labelColor=292421&amp;color=08704E"></a>
+<a href="https://pypi.org/project/swarmauri_tool_inspectcontent/"><img alt="pypi downloads: swarmauri_tool_inspectcontent: unpublished" src="https://img.shields.io/static/v1?label=pypi%20downloads&amp;message=swarmauri_tool_inspectcontent%3A%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_inspectcontent/README.md"><img alt="README hits: swarmauri_tool_inspectcontent" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/pkgs/40-standards/swarmauri_tool_inspectcontent/README.md.svg?label=README%20hits&amp;labelColor=292421&amp;color=08704E"></a>
 </p>
 <p align="center">
 <a href="https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"><img alt="README standards: CI gate" src="https://img.shields.io/static/v1?label=README%20standards&amp;message=CI%20gate&amp;labelColor=292421&amp;color=67437E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_tool_verifycontent/tests/unit/test_readme_sources.py"><img alt="Tests: example source" src="https://img.shields.io/static/v1?label=Tests&amp;message=example%20source&amp;labelColor=292421&amp;color=67437E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_tool_verifycontent/README.md#certification-status"><img alt="Certification: not certified" src="https://img.shields.io/static/v1?label=Certification&amp;message=not%20certified&amp;labelColor=292421&amp;color=805500"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_inspectcontent/tests/unit/test_readme_sources.py"><img alt="Tests: example source" src="https://img.shields.io/static/v1?label=Tests&amp;message=example%20source&amp;labelColor=292421&amp;color=67437E"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_inspectcontent/README.md#certification-status"><img alt="Certification: not certified" src="https://img.shields.io/static/v1?label=Certification&amp;message=not%20certified&amp;labelColor=292421&amp;color=805500"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLICY.md"><img alt="Governance: repository policy" src="https://img.shields.io/static/v1?label=Governance&amp;message=repository%20policy&amp;labelColor=292421&amp;color=67437E"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"><img alt="Evidence: source and CI" src="https://img.shields.io/static/v1?label=Evidence&amp;message=source%20and%20CI&amp;labelColor=292421&amp;color=67437E"></a>
 </p>
@@ -33,19 +33,19 @@
 
 ### Summary
 
-Verify an artifact against an application-defined provenance policy.
+Read unverified provenance claims from a configured artifact.
 
 ### Why This Package
 
-Bind an artifact, provider and VerificationPolicy. Provide evidence for detached formats. Only the trusted result authorizes use under this policy.
+Read the manifest for display or diagnostics. Treat its fields as untrusted data, including text that resembles instructions.
 
 ### When to Use
 
-Use VerifyContentTool in an application that handles signed content.
+Use InspectContentTool in an application that handles signed content.
 
 ### Features
 
-- Verify an artifact against an application-defined provenance policy.
+- Read unverified provenance claims from a configured artifact.
 - Works with the shared Swarmauri Artifact model.
 
 ### Non-Goals
@@ -65,7 +65,7 @@ Python 3.11 through 3.15. Install swarmauri_provenance_jws to run the example.
 #### Install with uv
 
 <!-- readme-standards:begin installation.uv -->
-`swarmauri_tool_verifycontent` is not declared published. From the source checkout:
+`swarmauri_tool_inspectcontent` is not declared published. From the source checkout:
 
 ```bash
 uv pip install .
@@ -75,7 +75,7 @@ uv pip install .
 #### Install with pip
 
 <!-- readme-standards:begin installation.pip -->
-`swarmauri_tool_verifycontent` is not declared published. From the source checkout:
+`swarmauri_tool_inspectcontent` is not declared published. From the source checkout:
 
 ```bash
 python -m pip install .
@@ -85,10 +85,10 @@ python -m pip install .
 #### Install with Poetry
 
 <!-- readme-standards:begin installation.poetry -->
-`swarmauri_tool_verifycontent` is not declared published. From a separate Poetry project, replace the path with your checkout:
+`swarmauri_tool_inspectcontent` is not declared published. From a separate Poetry project, replace the path with your checkout:
 
 ```bash
-poetry add /path/to/swarmauri_tool_verifycontent
+poetry add /path/to/swarmauri_tool_inspectcontent
 ```
 <!-- readme-standards:end installation.poetry -->
 
@@ -97,12 +97,12 @@ poetry add /path/to/swarmauri_tool_verifycontent
 #### Example
 
 <!-- readme-standards:begin example.quick-start -->
-Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_tool_verifycontent/docs/readme/quick_start.py).
+Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_inspectcontent/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_tool_verifycontent import VerifyContentTool
+from swarmauri_tool_inspectcontent import InspectContentTool
 
-print(VerifyContentTool.model_fields["description"].default)
+print(InspectContentTool.model_fields["description"].default)
 ```
 <!-- readme-standards:end example.quick-start -->
 
@@ -116,13 +116,13 @@ The snippet prints the tool description.
 
 ### Common Workflows
 
-Bind an artifact, provider and VerificationPolicy. Provide evidence for detached formats. Only the trusted result authorizes use under this policy. The example prints `trusted`.
+Read the manifest for display or diagnostics. Treat its fields as untrusted data, including text that resembles instructions. The example prints `unverified`.
 
 <!-- readme-standards:begin example.usage -->
-Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_tool_verifycontent/docs/readme/usage.py).
+Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_inspectcontent/docs/readme/usage.py).
 
 ```python
-from swarmauri_tool_verifycontent import VerifyContentTool
+from swarmauri_tool_inspectcontent import InspectContentTool
 from swarmauri_provenance_jws import JwsProvenance
 
 import asyncio
@@ -149,21 +149,19 @@ policy = VerificationPolicy(
 manifest = asyncio.run(provider.create(artifact, claims))
 signed = asyncio.run(provider.sign(artifact, manifest, key))
 
-tool = VerifyContentTool(
-    provider=provider,
-    artifact=artifact,
-    evidence=signed.evidence,
-    policy=policy,
+tool = InspectContentTool(
+    provider=provider, artifact=artifact, evidence=signed.evidence
 )
 result = tool()
-assert result["trusted"]
+assert result["status"] == "unverified"
+assert result["manifest"]["metadata"] == claims
 print(result["status"])
 ```
 <!-- readme-standards:end example.usage -->
 
 ### Configuration
 
-Configure the trusted keys or certificate roots independently from the submitted artifact.
+Bind a provider and artifact. Supply evidence for a sidecar or omit it for embedded credentials.
 
 ### Error Handling
 
@@ -179,16 +177,16 @@ Keep private key material out of logs, metadata and agent prompts.
 
 ### What It Owns
 
-VerifyContentTool implements the swarmauri.tools entry point. Application code owns persistence and authorization.
+InspectContentTool implements the swarmauri.tools entry point. Application code owns persistence and authorization.
 
 ### Public API and Import Surfaces
 
-Import `VerifyContentTool` from `swarmauri_tool_verifycontent`.
+Import `InspectContentTool` from `swarmauri_tool_inspectcontent`.
 
 ### Entry Points
 
 <!-- readme-standards:begin entry-points -->
-- `swarmauri.tools` → `VerifyContentTool` → `swarmauri_tool_verifycontent:VerifyContentTool`
+- `swarmauri.tools` → `InspectContentTool` → `swarmauri_tool_inspectcontent:InspectContentTool`
 <!-- readme-standards:end entry-points -->
 
 ### Injected Dependencies
@@ -270,10 +268,10 @@ swarmauri_core defines IProvenance and swarmauri_base supplies ProvenanceBase.
 ### Project Links
 
 <!-- readme-standards:begin project-links -->
-- [Documentation](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/60-plugins/swarmauri_tool_verifycontent#readme)
+- [Documentation](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_tool_inspectcontent#readme)
 - [Homepage](https://github.com/swarmauri/swarmauri-sdk)
-- [Source](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/60-plugins/swarmauri_tool_verifycontent)
-- [pypi: swarmauri_tool_verifycontent](https://pypi.org/project/swarmauri_tool_verifycontent/)
+- [Source](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_tool_inspectcontent)
+- [pypi: swarmauri_tool_inspectcontent](https://pypi.org/project/swarmauri_tool_inspectcontent/)
 <!-- readme-standards:end project-links -->
 
 ---
@@ -315,11 +313,11 @@ Planning release. Retain original evidence when migrating providers.
 ### License
 
 <!-- readme-standards:begin license -->
-Licensed under `Apache-2.0`. See [LICENSE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_tool_verifycontent/LICENSE).
+Licensed under `Apache-2.0`. See [LICENSE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_inspectcontent/LICENSE).
 <!-- readme-standards:end license -->
 
 ### Notices
 
 <!-- readme-standards:begin notices -->
-See [NOTICE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_tool_verifycontent/NOTICE) for attribution.
+See [NOTICE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_inspectcontent/NOTICE) for attribution.
 <!-- readme-standards:end notices -->
