@@ -8192,24 +8192,11 @@ maturity = "experimental"
 workspace = true
 
 [[packages]]
-id = "swarmauri-workflowfixtures-local"
-path = "pkgs/40-standards/swarmauri_workflowfixtures_local"
-layer = "40-standards"
-order = 3
-order_reason = "Generate local credentials using the JWT service."
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "workflow"
-role = "fixture"
-maturity = "standard"
-workspace = true
-
-[[packages]]
 id = "swarmauri-workflow-documentassistant"
 path = "pkgs/40-standards/swarmauri_workflow_documentassistant"
 layer = "40-standards"
-order = 4
-order_reason = "Follows the local workflow fixtures."
+order = 3
+order_reason = "Follows the runtime invocation and delegation services."
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "workflow"
@@ -11115,6 +11102,19 @@ ecosystem = "pypi"
 family = "vectorstore"
 role = "atomic-concrete"
 maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tests-workflow"
+path = "pkgs/95-tests/swarmauri_tests_workflow"
+layer = "95-tests"
+order = 0
+order_reason = "Provide pytest fixtures for isolated workflow tests."
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tests"
+role = "pytest-plugin"
+maturity = "experimental"
 workspace = true
 
 [[packages]]

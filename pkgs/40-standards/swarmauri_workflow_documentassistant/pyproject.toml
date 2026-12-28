@@ -16,13 +16,11 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "swarmauri_workflowfixtures_local",
-    "swarmauri_keyspec_default>=0.1.0,<0.2",
     "swarmauri_workflowrecords_default>=0.1.0,<0.2",
     "swarmauri_invocationrecords_default>=0.1.0,<0.2",
     "swarmauri_permission_default>=0.1.0,<0.2",
     "swarmauri_serviceregistry_default>=0.1.0,<0.2",
-"swarmauri_core>=0.11.0.dev8,<0.12", "swarmauri_base>=0.11.0.dev13,<0.12", "swarmauri_standard>=0.11.0.dev13,<0.12", "swarmauri_execution_default>=0.1.1,<0.2", "swarmauri_taskmanager_default>=0.1.1,<0.2", "swarmauri_taskstore_sqlite>=0.1.1,<0.2", "swarmauri_permission_explicit>=0.1.1,<0.2", "swarmauri_delegation_attenuating>=0.1.1,<0.2", "swarmauri_grantstore_sqlite>=0.1.1,<0.2", "swarmauri_invoker_default>=0.1.1,<0.2", "swarmauri_agent_runner>=0.1.2,<0.2", "swarmauri_runstore_sqlite>=0.1.0,<0.2", "swarmauri_tokens_jwt>=0.11.0.dev3,<0.12", "swarmauri_keyprovider_local>=0.11.0.dev1,<0.12", "swarmauri_transport_httpx>=0.1.0.dev6,<0.2"]
+"swarmauri_core>=0.11.0.dev8,<0.12", "swarmauri_base>=0.11.0.dev13,<0.12", "swarmauri_standard>=0.11.0.dev13,<0.12", "swarmauri_execution_default>=0.1.1,<0.2", "swarmauri_taskmanager_default>=0.1.1,<0.2", "swarmauri_taskstore_sqlite>=0.1.1,<0.2", "swarmauri_permission_explicit>=0.1.1,<0.2", "swarmauri_delegation_attenuating>=0.1.1,<0.2", "swarmauri_grantstore_sqlite>=0.1.1,<0.2", "swarmauri_invoker_default>=0.1.1,<0.2", "swarmauri_agent_runner>=0.1.2,<0.2", "swarmauri_runstore_sqlite>=0.1.0,<0.2", "swarmauri_transport_httpx>=0.1.0.dev6,<0.2"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
@@ -31,13 +29,9 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 [project.entry-points."swarmauri.workflows"]
 DocumentAssistantWorkflow = "swarmauri_workflow_documentassistant:DocumentAssistantWorkflow"
 
-[project.scripts]
-swarmauri-workflow-documentassistant = "swarmauri_workflow_documentassistant.cli:main"
-
 [tool.uv.sources]
-swarmauri_workflowfixtures_local = { workspace = true }
+swarmauri_tests_workflow = { workspace = true }
 swarmauri_invocationrecords_default = { workspace = true }
-swarmauri_keyspec_default = { workspace = true }
 swarmauri_permission_default = { workspace = true }
 swarmauri_workflowrecords_default = { workspace = true }
 swarmauri_serviceregistry_default = { workspace = true }
@@ -53,8 +47,6 @@ swarmauri_grantstore_sqlite = { workspace = true }
 swarmauri_invoker_default = { workspace = true }
 swarmauri_agent_runner = { workspace = true }
 swarmauri_runstore_sqlite = { workspace = true }
-swarmauri_tokens_jwt = { workspace = true }
-swarmauri_keyprovider_local = { workspace = true }
 swarmauri_transport_httpx = { workspace = true }
 
 [tool.readme_standards]
@@ -106,7 +98,7 @@ url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLIC
 label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
-dev = ["pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= \"3.11\""]
+dev = ["swarmauri_tests_workflow", "pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= \"3.11\""]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

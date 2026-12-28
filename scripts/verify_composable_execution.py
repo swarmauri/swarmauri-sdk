@@ -11,7 +11,8 @@ Editable support members: core, base, typing, swarmauri_standard, swarmauri;
 swarmauri_tool_askuser, swarmauri_tokens_jwt, swarmauri_keyprovider_local,
 swarmauri_transport_httpx, swarmauri_signing_jws, swarmauri_signing_hmac,
 swarmauri_signing_rsa, swarmauri_signing_ecdsa, swarmauri_signing_ed25519;
-70-experimental/swarmauri_workflow_statedriven; and all nine MEMBERS below.
+70-experimental/swarmauri_workflow_statedriven;
+95-tests/swarmauri_tests_workflow; and all nine MEMBERS below.
 
 The explicit --no-sync uses these installed workspace revisions rather than
 resolving every unrelated provider. On Windows, asyncio needs loopback access.
@@ -40,13 +41,18 @@ def main():
     environment = dict(os.environ)
     environment["UV_PROJECT_ENVIRONMENT"] = sys.prefix
     for member in MEMBERS:
+        layer = (
+            "70-experimental"
+            if member == "swarmauri_workflow_delegatedresearch"
+            else "40-standards"
+        )
         subprocess.run(
             [
                 "uv",
                 "run",
                 "--no-sync",
                 "--directory",
-                str(root / "pkgs" / "40-standards" / member),
+                str(root / "pkgs" / layer / member),
                 "--package",
                 member,
                 "pytest",

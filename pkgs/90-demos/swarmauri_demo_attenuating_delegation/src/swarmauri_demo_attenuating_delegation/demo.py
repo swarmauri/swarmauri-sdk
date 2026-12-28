@@ -11,11 +11,27 @@ from swarmauri_taskstore_sqlite import SqliteTaskStore
 from swarmauri_grantstore_sqlite import SqliteGrantStore
 from swarmauri_permission_explicit import ExplicitPermissionPolicy
 from swarmauri_delegation_attenuating import AttenuatingDelegationService
-from swarmauri_workflowfixtures_local import ephemeral_tokens
+from swarmauri_keyprovider_local import LocalKeyProvider
+from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_base.crypto.enums import KeyUse, ExportPolicy
+from swarmauri_tokens_jwt import JWTTokenService
 
 
 async def run(path):
-    tokens, kid, issuer = await ephemeral_tokens()
+    keys = LocalKeyProvider()
+    ref = await keys.create_key(
+        KeySpec(
+            klass=KeyClass.asymmetric,
+            alg=KeyAlg.RSA_PSS_SHA256,
+            uses=(KeyUse.SIGN, KeyUse.VERIFY),
+            export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
+            size_bits=2048,
+        )
+    )
+    issuer = "https://reference.local"
+    tokens = JWTTokenService(keys, default_issuer=issuer)
+    kid = ref.kid
     tasks = SqliteTaskStore(path=path / "tasks.db")
     read = Permission("read", "doc:123", "acme")
     write = Permission("write", "doc:123", "acme")

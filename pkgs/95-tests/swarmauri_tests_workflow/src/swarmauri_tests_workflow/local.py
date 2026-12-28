@@ -51,22 +51,3 @@ async def ephemeral_tokens():
     )
     issuer = "https://reference.local"
     return JWTTokenService(keys, default_issuer=issuer), ref.kid, issuer
-
-
-async def run_document_workflow(
-    workflow_type, directory, permission, text, actor
-):
-    """Exercise an injected workflow with an isolated actor and document."""
-    tokens, kid, issuer = await ephemeral_tokens()
-    workflow = workflow_type.create(
-        directory,
-        tokens=tokens,
-        kid=kid,
-        issuer=issuer,
-        model_factory=ScriptedDocumentModel,
-        authorize=lambda subject, requested: subject == actor,
-        documents={permission.target: text},
-        permission=permission,
-    )
-    result = await workflow.run(actor)
-    return result, workflow.runtime.events

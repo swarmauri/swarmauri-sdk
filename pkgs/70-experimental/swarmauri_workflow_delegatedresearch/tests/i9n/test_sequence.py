@@ -1,25 +1,21 @@
 import pytest
 
 from swarmauri_permission_default import Permission
-from swarmauri_workflowfixtures_local import (
-    ScriptedDocumentModel,
-    ephemeral_tokens,
-)
 from swarmauri_workflow_delegatedresearch import DelegatedResearchWorkflow
 
 pytestmark = pytest.mark.i9n
 
 
 async def test_three_hop_chain_has_real_agent_runs_and_narrowed_grants(
-    tmp_path,
+    tmp_path, workflow_tokens, document_model_factory
 ):
-    tokens, kid, issuer = await ephemeral_tokens()
+    tokens, kid, issuer = workflow_tokens
     workflow = DelegatedResearchWorkflow.create(
         tmp_path,
         tokens=tokens,
         kid=kid,
         issuer=issuer,
-        model_factory=ScriptedDocumentModel,
+        model_factory=document_model_factory,
         authorize=lambda subject, p: subject == "alice",
         documents={"document:123": "verified content"},
         permission=Permission("documents:read", "document:123", "tenant"),
@@ -53,13 +49,15 @@ async def test_three_hop_chain_has_real_agent_runs_and_narrowed_grants(
     assert children[1].parent_id == children[0].execution_id
 
 
-async def test_state_driven_pause_resume_after_coordinator(tmp_path):
-    tokens, kid, issuer = await ephemeral_tokens()
+async def test_state_driven_pause_resume_after_coordinator(
+    tmp_path, workflow_tokens, document_model_factory
+):
+    tokens, kid, issuer = workflow_tokens
     kwargs = dict(
         tokens=tokens,
         kid=kid,
         issuer=issuer,
-        model_factory=ScriptedDocumentModel,
+        model_factory=document_model_factory,
         authorize=lambda subject, p: True,
         documents={"document:123": "content"},
         permission=Permission("documents:read", "document:123", "tenant"),

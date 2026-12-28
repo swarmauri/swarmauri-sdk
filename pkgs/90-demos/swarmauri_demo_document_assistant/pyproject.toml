@@ -17,7 +17,10 @@ classifiers = [
 dependencies = [
     "swarmauri_permission_default==0.1.0",
     "swarmauri_workflow_documentassistant==0.1.2",
-    "swarmauri_workflowfixtures_local==0.1.0",
+    "swarmauri_base>=0.11.9,<0.12",
+    "swarmauri_keyprovider_local==0.11.1",
+    "swarmauri_keyspec_default==0.1.0",
+    "swarmauri_tokens_jwt==0.11.0",
 ]
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
@@ -28,7 +31,10 @@ demo-document-assistant = "swarmauri_demo_document_assistant.demo:main"
 [tool.uv.sources]
 swarmauri_permission_default = { path = "../../30-standard-kernel/swarmauri_permission_default", editable = true }
 swarmauri_workflow_documentassistant = { path = "../../40-standards/swarmauri_workflow_documentassistant", editable = true }
-swarmauri_workflowfixtures_local = { path = "../../40-standards/swarmauri_workflowfixtures_local", editable = true }
+swarmauri_base = { path = "../../20-bases/swarmauri_base", editable = true }
+swarmauri_keyprovider_local = { path = "../../40-standards/swarmauri_keyprovider_local", editable = true }
+swarmauri_keyspec_default = { path = "../../30-standard-kernel/swarmauri_keyspec_default", editable = true }
+swarmauri_tokens_jwt = { path = "../../40-standards/swarmauri_tokens_jwt", editable = true }
 
 [build-system]
 requires = ["hatchling"]

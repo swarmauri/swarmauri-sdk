@@ -76,12 +76,10 @@ works when its full dependency set is available.
 From an environment containing the workspace packages:
 
 ```sh
-python -m swarmauri_workflow_documentassistant.cli
-python -m swarmauri_workflow_delegatedresearch.cli
 python scripts/verify_composable_execution.py
 ```
 
-Both commands explicitly run offline fixtures: ScriptedDocumentModel and a
+The two standalone demos above use local scripted models and a
 host-admitted demo:alice subject. They do not fake an IdP exchange. The
 LocalKeyProvider, JWTTokenService/JWS verification, SQLite records, agent tool
 execution, graph conditions and delegation checks are real. Keys are generated

@@ -15,7 +15,7 @@ async def main():
     from tempfile import TemporaryDirectory
 
     from swarmauri_workflow_documentassistant import DocumentAssistantWorkflow
-    from swarmauri_workflowfixtures_local import (
+    from swarmauri_tests_workflow.local import (
         ScriptedDocumentModel,
         ephemeral_tokens,
     )

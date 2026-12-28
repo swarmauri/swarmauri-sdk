@@ -15,7 +15,9 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "swarmauri_workflowfixtures_local==0.1.0",
+    "swarmauri_keyprovider_local==0.11.1",
+    "swarmauri_keyspec_default==0.1.0",
+    "swarmauri_tokens_jwt==0.11.0",
     "cryptography>=43",
     "swarmauri_agent_tool==0.1.0",
     "swarmauri_authoritystrategy_broker==0.1.0",
@@ -46,7 +48,9 @@ license-files = ["LICENSE", "NOTICE"]
 delegated-https-agents = "swarmauri_delegated_https_agents_demo.demo:cli"
 
 [tool.uv.sources]
-swarmauri_workflowfixtures_local = { path = "../../40-standards/swarmauri_workflowfixtures_local", editable = true }
+swarmauri_keyprovider_local = { path = "../../40-standards/swarmauri_keyprovider_local", editable = true }
+swarmauri_keyspec_default = { path = "../../30-standard-kernel/swarmauri_keyspec_default", editable = true }
+swarmauri_tokens_jwt = { path = "../../40-standards/swarmauri_tokens_jwt", editable = true }
 swarmauri_agent_tool = { path = "../../40-standards/swarmauri_agent_tool", editable = true }
 swarmauri_authoritystrategy_broker = { path = "../../40-standards/swarmauri_authoritystrategy_broker", editable = true }
 swarmauri_base = { path = "../../20-bases/swarmauri_base", editable = true }

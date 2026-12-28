@@ -131,15 +131,9 @@ assert package.__name__ == "swarmauri_workflow_delegatedresearch"
 ```
 <!-- readme-standards:end example.usage -->
 
-The following is composition code. Injected dependency names are host configuration, not bundled mock providers. Async statements run inside an async function.
+Run the [standalone example](../../90-demos/swarmauri_demo_delegated_research/README.md) for the offline scenario. The following is composition code. Injected dependency names are host configuration, not bundled mock providers. Async statements run inside an async function.
 
 ```python
-# Explicit offline mode: scripted model and host-admitted demo identity.
-# Real local keys, JWT verification, SQLite records and authority checks.
-# No live IdP or model provider is impersonated.
-# Run the installed reference command:
-# swarmauri-workflow-delegatedresearch
-
 from swarmauri_workflow_delegatedresearch import DelegatedResearchWorkflow
 
 workflow = DelegatedResearchWorkflow.create(
@@ -184,7 +178,6 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 ### Entry Points
 
 <!-- readme-standards:begin entry-points -->
-- `console_scripts` → `swarmauri-workflow-delegatedresearch` → `swarmauri_workflow_delegatedresearch.cli:main`
 - `swarmauri.workflows` → `DelegatedResearchWorkflow` → `swarmauri_workflow_delegatedresearch:DelegatedResearchWorkflow`
 <!-- readme-standards:end entry-points -->
 

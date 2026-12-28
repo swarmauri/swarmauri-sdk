@@ -1247,7 +1247,7 @@ dev = [
     { name = "swarmauri-permission-explicit", editable = "../../40-standards/swarmauri_permission_explicit" },
     { name = "swarmauri-taskrecord-default", editable = "../../30-standard-kernel/swarmauri_taskrecord_default" },
     { name = "swarmauri-taskstore-sqlite", editable = "../../40-standards/swarmauri_taskstore_sqlite" },
-    { name = "swarmauri-workflowfixtures-local", editable = "../../40-standards/swarmauri_workflowfixtures_local" },
+    { name = "swarmauri-tests-workflow", editable = "../../95-tests/swarmauri_tests_workflow" },
 ]
 
 [[package]]
@@ -1280,13 +1280,16 @@ name = "swarmauri-demo-attenuating-delegation"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "swarmauri-base" },
     { name = "swarmauri-delegation-attenuating" },
     { name = "swarmauri-grantstore-sqlite" },
+    { name = "swarmauri-keyprovider-local" },
+    { name = "swarmauri-keyspec-default" },
     { name = "swarmauri-permission-default" },
     { name = "swarmauri-permission-explicit" },
     { name = "swarmauri-taskrecord-default" },
     { name = "swarmauri-taskstore-sqlite" },
-    { name = "swarmauri-workflowfixtures-local" },
+    { name = "swarmauri-tokens-jwt" },
 ]
 
 [package.dev-dependencies]
@@ -1298,13 +1301,16 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "swarmauri-base", editable = "../../20-bases/swarmauri_base" },
     { name = "swarmauri-delegation-attenuating", editable = "../../40-standards/swarmauri_delegation_attenuating" },
     { name = "swarmauri-grantstore-sqlite", editable = "../../40-standards/swarmauri_grantstore_sqlite" },
+    { name = "swarmauri-keyprovider-local", editable = "../../40-standards/swarmauri_keyprovider_local" },
+    { name = "swarmauri-keyspec-default", editable = "../../30-standard-kernel/swarmauri_keyspec_default" },
     { name = "swarmauri-permission-default", editable = "../../30-standard-kernel/swarmauri_permission_default" },
     { name = "swarmauri-permission-explicit", editable = "../../40-standards/swarmauri_permission_explicit" },
     { name = "swarmauri-taskrecord-default", editable = "../../30-standard-kernel/swarmauri_taskrecord_default" },
     { name = "swarmauri-taskstore-sqlite", editable = "../../40-standards/swarmauri_taskstore_sqlite" },
-    { name = "swarmauri-workflowfixtures-local", editable = "../../40-standards/swarmauri_workflowfixtures_local" },
+    { name = "swarmauri-tokens-jwt", editable = "../../40-standards/swarmauri_tokens_jwt" },
 ]
 
 [package.metadata.requires-dev]
@@ -1745,32 +1751,6 @@ dev = [
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
     { name = "ruff", specifier = ">=0.9.9" },
     { name = "toml", specifier = ">=0.10.2" },
-]
-
-[[package]]
-name = "swarmauri-workflowfixtures-local"
-version = "0.1.0"
-source = { editable = "../../40-standards/swarmauri_workflowfixtures_local" }
-dependencies = [
-    { name = "swarmauri-base" },
-    { name = "swarmauri-keyprovider-local" },
-    { name = "swarmauri-keyspec-default" },
-    { name = "swarmauri-tokens-jwt" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "swarmauri-base", editable = "../../20-bases/swarmauri_base" },
-    { name = "swarmauri-keyprovider-local", editable = "../../40-standards/swarmauri_keyprovider_local" },
-    { name = "swarmauri-keyspec-default", editable = "../../30-standard-kernel/swarmauri_keyspec_default" },
-    { name = "swarmauri-tokens-jwt", editable = "../../40-standards/swarmauri_tokens_jwt" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest" },
-    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
-    { name = "ruff", specifier = "==0.15.21" },
 ]
 
 [[package]]
