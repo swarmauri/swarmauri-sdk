@@ -3,6 +3,10 @@ name: v0.10.0-Single-Prepare-Validate-Publish
 on:
   workflow_dispatch:
     inputs:
+      certificate_maintenance:
+        description: "Publish an approved 0.11 certificate package from the pinned maintenance source"
+        type: boolean
+        default: false
       bump_type:
         description: "Bump type {major,minor,patch,finalize,preserve}"
         required: false
@@ -43,13 +47,46 @@ jobs:
       contents: read
     runs-on: ubuntu-latest
     outputs:
+      source: ${{ steps.source.outputs.sha }}
       package_name: ${{ steps.package_metadata.outputs.package_name }}
       new_package: ${{ steps.package_metadata.outputs.new_package }}
       publish_environment: ${{ steps.package_metadata.outputs.publish_environment }}
       requires_approval: ${{ steps.package_metadata.outputs.requires_approval }}
     steps:
+      - name: Select immutable release source
+        id: source
+        env:
+          MAINTENANCE: ${{ inputs.certificate_maintenance }}
+          SAFE_MODE: ${{ github.ref == 'refs/heads/master' && inputs.project_scoped && inputs.publish_mode == 'trusted' && inputs.bump_type == 'preserve' && inputs.set_version == '' }}
+          MEMBER: ${{ inputs.member }}
+        run: |
+          sha="$GITHUB_SHA"
+          if [[ "$MAINTENANCE" == true ]]; then
+            [[ "$SAFE_MODE" == true ]] || exit 1
+            case "$MEMBER" in
+              10-interfaces/swarmauri_core) ;;
+              20-bases/swarmauri_base) ;;
+              50-community/swarmauri_keyprovider_vaulttransit) ;;
+              50-community/swarmauri_certs_ocspverify) ;;
+              50-community/swarmauri_certservice_openbao) ;;
+              50-community/swarmauri_certservice_est) ;;
+              50-community/swarmauri_certs_c2pa) ;;
+              80-facades/swarmauri) ;;
+              50-community/swarmauri_certs_azure) ;;
+              50-community/swarmauri_certservice_trufo) ;;
+              50-community/swarmauri_certservice_sslcom) ;;
+              50-community/swarmauri_certservice_digicert) ;;
+              50-community/swarmauri_certservice_trustasia) ;;
+              *) echo "::error::Not a certificate maintenance member"; exit 1 ;;
+            esac
+            sha=1af1561fe5b681fc9d1344a9cdbc958af5cc94db
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.source.outputs.sha }}
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -79,6 +116,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.package-info.outputs.source }}
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -211,7 +250,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          ref: ${{ needs.commit.outputs.release_sha || github.sha }}
+          ref: ${{ needs.commit.outputs.release_sha || needs.package-info.outputs.source }}
           fetch-depth: 0
           filter: blob:none
 
