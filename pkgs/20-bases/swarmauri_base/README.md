@@ -280,18 +280,18 @@ Install the concrete package for the operation you use. The base distribution
 does not depend on its implementations. An unguarded tool call needs no
 guardrail provider. SDK guards install their record package and supply their
 own result constructor. For a custom guard, install
-`swarmauri_guardrail_default` or override the resource or policy's
+`swarmauri_base.guardrails` or override the resource or policy's
 `guardrail_factory(base, group)` static method to return a context or result
 class. Missing or ambiguous providers fail closed.
 
 Callers of the low-level helpers now pass constructors explicitly. For
 example, with `swarmauri_poprecords_default` and
-`swarmauri_guardrail_default` installed, use the following pattern.
+`swarmauri_base.guardrails` installed, use the following pattern.
 
 ```python
 from swarmauri_base.guardrails.enforcement import evaluate_all
 from swarmauri_base.pop import normalize_cnf
-from swarmauri_guardrail_default import GuardrailContext, GuardrailResult
+from swarmauri_base.guardrails import GuardrailContext, GuardrailResult
 from swarmauri_poprecords_default import CnfBinding
 
 binding = normalize_cnf({"jkt": "abc"}, binding_factory=CnfBinding)
@@ -323,7 +323,43 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 ### Entry Points
 
 <!-- readme-standards:begin entry-points -->
-This package declares no command-line, GUI, or plugin entry points in its manifest.
+- `swarmauri.aead_ciphertexts` → `AEADCiphertext` → `swarmauri_base.crypto:AEADCiphertext`
+- `swarmauri.agent_guardrail_contexts` → `AgentGuardrailContext` → `swarmauri_base.guardrails:AgentGuardrailContext`
+- `swarmauri.artifacts` → `Artifact` → `swarmauri_base.provenance:Artifact`
+- `swarmauri.crypto_key_refs` → `CryptoKeyRef` → `swarmauri_base.crypto:CryptoKeyRef`
+- `swarmauri.embedding_requests` → `EmbeddingRequest` → `swarmauri_base.models:EmbeddingRequest`
+- `swarmauri.embedding_results` → `EmbeddingResult` → `swarmauri_base.models:EmbeddingResult`
+- `swarmauri.experiment_plans` → `ExperimentPlan` → `swarmauri_base.experiments:ExperimentPlan`
+- `swarmauri.experiment_results` → `ExperimentResult` → `swarmauri_base.experiments:ExperimentResult`
+- `swarmauri.generation_requests` → `GenerationRequest` → `swarmauri_base.models:GenerationRequest`
+- `swarmauri.generation_results` → `GenerationResult` → `swarmauri_base.models:GenerationResult`
+- `swarmauri.guardrail_contexts` → `GuardrailContext` → `swarmauri_base.guardrails:GuardrailContext`
+- `swarmauri.guardrail_results` → `GuardrailResult` → `swarmauri_base.guardrails:GuardrailResult`
+- `swarmauri.holdout_results` → `HoldoutResult` → `swarmauri_base.experiments:HoldoutResult`
+- `swarmauri.key_descriptors` → `KeyDescriptor` → `swarmauri_base.crypto:KeyDescriptor`
+- `swarmauri.key_summaries` → `KeySummary` → `swarmauri_base.crypto:KeySummary`
+- `swarmauri.key_summary_pages` → `KeySummaryPage` → `swarmauri_base.crypto:KeySummaryPage`
+- `swarmauri.key_version_info` → `KeyVersionInfo` → `swarmauri_base.crypto:KeyVersionInfo`
+- `swarmauri.live_capabilities` → `LiveCapabilities` → `swarmauri_base.live_models:LiveCapabilities`
+- `swarmauri.live_configs` → `LiveConfig` → `swarmauri_base.live_models:LiveConfig`
+- `swarmauri.model_capabilities` → `ModelCapabilities` → `swarmauri_base.models:ModelCapabilities`
+- `swarmauri.model_guardrail_contexts` → `ModelGuardrailContext` → `swarmauri_base.guardrails:ModelGuardrailContext`
+- `swarmauri.model_provider_guardrail_contexts` → `ModelProviderGuardrailContext` → `swarmauri_base.guardrails:ModelProviderGuardrailContext`
+- `swarmauri.pipeline_guardrail_contexts` → `PipelineGuardrailContext` → `swarmauri_base.guardrails:PipelineGuardrailContext`
+- `swarmauri.proposed_tool_calls` → `ProposedToolCall` → `swarmauri_base.tool_llms:ProposedToolCall`
+- `swarmauri.provenance_capabilities` → `ProvenanceCapabilities` → `swarmauri_base.provenance:ProvenanceCapabilities`
+- `swarmauri.provenance_manifests` → `ProvenanceManifest` → `swarmauri_base.provenance:ProvenanceManifest`
+- `swarmauri.sign_intents` → `SignIntent` → `swarmauri_base.signing:SignIntent`
+- `swarmauri.signatures` → `Signature` → `swarmauri_base.signing:Signature`
+- `swarmauri.signed_artifacts` → `SignedArtifact` → `swarmauri_base.provenance:SignedArtifact`
+- `swarmauri.tool_guardrail_contexts` → `ToolGuardrailContext` → `swarmauri_base.guardrails:ToolGuardrailContext`
+- `swarmauri.tool_step_results` → `ToolStepResult` → `swarmauri_base.tool_llms:ToolStepResult`
+- `swarmauri.tool_steps` → `ToolStep` → `swarmauri_base.tool_llms:ToolStep`
+- `swarmauri.verification_policies` → `VerificationPolicy` → `swarmauri_base.provenance:VerificationPolicy`
+- `swarmauri.verification_results` → `VerificationResult` → `swarmauri_base.provenance:VerificationResult`
+- `swarmauri.verify_intents` → `VerifyIntent` → `swarmauri_base.signing:VerifyIntent`
+- `swarmauri.workflow_guardrail_contexts` → `WorkflowGuardrailContext` → `swarmauri_base.guardrails:WorkflowGuardrailContext`
+- `swarmauri.wrapped_keys` → `WrappedKey` → `swarmauri_base.crypto:WrappedKey`
 <!-- readme-standards:end entry-points -->
 
 ### Injected Dependencies

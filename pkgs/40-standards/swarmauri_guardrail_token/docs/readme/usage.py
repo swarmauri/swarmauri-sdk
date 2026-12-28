@@ -1,4 +1,4 @@
-from swarmauri_guardrail_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_token import TokenGuardrail
 
 policy = TokenGuardrail(max_tokens=10)

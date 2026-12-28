@@ -1,6 +1,6 @@
 import pytest
 from swarmauri_core.guardrails import IGuardrail
-from swarmauri_guardrail_default import (
+from swarmauri_base.guardrails import (
     GuardrailContext,
     GuardrailResult,
     PipelineGuardrailContext,

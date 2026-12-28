@@ -1,12 +1,12 @@
 # Migrating key, signing and transport records
 
-Use the interfaces below for annotations and the corresponding kernel package for construction. Declare the top-level distribution you import. The old concrete imports from `swarmauri_core` have been removed.
+Use the interfaces below for annotations and the constructor module in the table for construction. Declare the top-level distribution you import. The old concrete imports from `swarmauri_core` have been removed.
 
 | Contracts | Constructors | Import from |
 | --- | --- | --- |
-| `swarmauri_core.crypto` | `KeySummary`, `KeyVersionInfo`, `KeyDescriptor`, `KeySummaryPage`, `CryptoKeyRef`, `AEADCiphertext`, `WrappedKey` | `swarmauri_crypto_default` |
+| `swarmauri_core.crypto` | `KeySummary`, `KeyVersionInfo`, `KeyDescriptor`, `KeySummaryPage`, `CryptoKeyRef`, `AEADCiphertext`, `WrappedKey` | `swarmauri_base.crypto` |
 | `swarmauri_core.key_providers` | `KeySpec` | `swarmauri_keyspec_default` |
-| `swarmauri_core.signing` | `Signature`, `SignIntent`, `VerifyIntent` | `swarmauri_signing_default` |
+| `swarmauri_core.signing` | `Signature`, `SignIntent`, `VerifyIntent` | `swarmauri_base.signing` |
 | `swarmauri_core.transports` | `TransportCapabilities` | `swarmauri_transportcapabilities_default` |
 
 Prefix each constructor name with `I` for its contract. The crypto inventory `Page` becomes `KeySummaryPage` and crypto `KeyRef` becomes `CryptoKeyRef`. The separate cipher-suite `KeyRef` stays unchanged. Replace `Ciphertext` and `WrapResult` with `AEADCiphertext` and `WrappedKey`.
@@ -14,7 +14,7 @@ Prefix each constructor name with `I` for its contract. The crypto inventory `Pa
 ```python
 from swarmauri_core.crypto import ICryptoKeyRef
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
-from swarmauri_crypto_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 
 key: ICryptoKeyRef = CryptoKeyRef(
     "demo", 1, KeyType.OPAQUE, (KeyUse.SIGN,), ExportPolicy.NONE

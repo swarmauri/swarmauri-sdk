@@ -1,5 +1,5 @@
 from typing import Literal
-from swarmauri_guardrail_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_policy_negativeknowledge import NegativeKnowledgePolicy
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.search_strategies.SearchStrategyBase import (

@@ -1,5 +1,5 @@
 from swarmauri_policy_negativeknowledge import NegativeKnowledgePolicy
-from swarmauri_guardrail_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 
 policy = NegativeKnowledgePolicy(scope="v1", rejected=frozenset({"bad"}))
 print(

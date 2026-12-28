@@ -2,9 +2,9 @@ import json
 from base64 import b64decode
 import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-from swarmauri_crypto_default import CryptoKeyRef as KeyRef
+from swarmauri_base.crypto import CryptoKeyRef as KeyRef
 from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
-from swarmauri_provenance_default import Artifact, VerificationPolicy
+from swarmauri_base.provenance import Artifact, VerificationPolicy
 from swarmauri_base.provenance.enums import Status
 from swarmauri_provenance_slsa import SlsaProvenance
 from swarmauri_provenance_intoto import InTotoProvenance

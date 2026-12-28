@@ -10,7 +10,7 @@ from contextlib import contextmanager
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.key_providers.KeyProviderBase import KeyProviderBase
-from swarmauri_crypto_default import CryptoKeyRef as KeyRef
+from swarmauri_base.crypto import CryptoKeyRef as KeyRef
 from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 from swarmauri_base.crypto.errors import PermissionDenied
 

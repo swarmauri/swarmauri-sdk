@@ -15,7 +15,7 @@ from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.provenance import ProvenanceBase
 from swarmauri_core.crypto import ICryptoKeyRef as KeyRef
 from swarmauri_base.crypto.enums import KeyType, KeyUse
-from swarmauri_provenance_default import (
+from swarmauri_base.provenance import (
     Artifact,
     ProvenanceCapabilities,
     ProvenanceManifest,

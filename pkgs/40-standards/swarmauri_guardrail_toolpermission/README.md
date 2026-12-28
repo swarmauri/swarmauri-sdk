@@ -100,7 +100,7 @@ poetry add /path/to/swarmauri_guardrail_toolpermission
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_toolpermission/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_guardrail_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_toolpermission import ToolPermissionGuardrail
 
 policy = ToolPermissionGuardrail(allowed_tools=["search"])
@@ -125,7 +125,7 @@ Attach to ToolExecutionPolicy. The executor supplies tool_name from the selected
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_toolpermission/docs/readme/usage.py).
 
 ```python
-from swarmauri_guardrail_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_toolpermission import ToolPermissionGuardrail
 
 policy = ToolPermissionGuardrail(allowed_tools=["search"])

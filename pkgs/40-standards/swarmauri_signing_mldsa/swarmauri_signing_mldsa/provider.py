@@ -4,9 +4,9 @@ from typing import Literal
 from . import composite
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.signing.SigningBase import SigningBase
-from swarmauri_signing_default import Signature
+from swarmauri_base.signing import Signature
 from swarmauri_base.crypto.enums import KeyUse, KeyType, ExportPolicy
-from swarmauri_crypto_default import CryptoKeyRef as KeyRef
+from swarmauri_base.crypto import CryptoKeyRef as KeyRef
 from swarmauri_base.crypto.errors import PermissionDenied, UnsupportedAlgorithm
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import serialization

@@ -29,7 +29,7 @@ def test_examples(script, expected, capsys):
 
 @pytest.mark.unit
 def test_contract():
-    from swarmauri_guardrail_default import GuardrailContext
+    from swarmauri_base.guardrails import GuardrailContext
 
     policy = NegativeKnowledgePolicy(scope="v1", rejected=frozenset({"bad"}))
     assert not policy.evaluate(GuardrailContext("propose", "bad"))

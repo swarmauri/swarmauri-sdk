@@ -2,7 +2,7 @@ import pytest
 import httpx
 
 from swarmauri_certservice_scep import ScepCertService
-from swarmauri_crypto_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 
 

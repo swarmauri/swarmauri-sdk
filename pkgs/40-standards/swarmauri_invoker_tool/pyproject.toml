@@ -17,7 +17,6 @@ classifiers = [
 ]
 dependencies = [
     "swarmauri_standard>=0.12.0,<0.13",
-    "swarmauri_guardrail_default>=0.1.1,<0.2",
     "swarmauri_invocationrecords_default>=0.1.0,<0.2",
 "swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13", "pydantic>=2.10,<3"]
 license-files = ["LICENSE", "NOTICE"]
@@ -29,7 +28,6 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 ToolInvoker = "swarmauri_invoker_tool:ToolInvoker"
 
 [tool.uv.sources]
-swarmauri_guardrail_default = { workspace = true }
 swarmauri_invocationrecords_default = { workspace = true }
 swarmauri_permission_default = { workspace = true }
 swarmauri_standard = { workspace = true }

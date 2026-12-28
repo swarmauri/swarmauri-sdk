@@ -7,13 +7,13 @@ from swarmauri_base.provenance.DetachedProvenanceBase import (
 )
 from swarmauri_core.crypto import ICryptoKeyRef as KeyRef
 from swarmauri_base.crypto.enums import KeyType
-from swarmauri_provenance_default import (
+from swarmauri_base.provenance import (
     Artifact,
     ProvenanceManifest,
     ProvenanceCapabilities,
     SignedArtifact,
 )
-from swarmauri_signing_default import Signature
+from swarmauri_base.signing import Signature
 from swarmauri_signing_jws import JWSSigner
 
 

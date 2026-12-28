@@ -13,7 +13,7 @@ from cryptography.hazmat.primitives.serialization.pkcs12 import (
 )
 from lxml import etree
 
-from swarmauri_signing_default import Signature
+from swarmauri_base.signing import Signature
 from swarmauri_signing_xmld.xmld_signer import (
     XMLDSigner,
     _canon_xml,

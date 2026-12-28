@@ -15,7 +15,7 @@ from pydantic import (
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails import GuardrailBase
 from swarmauri_core.guardrails import IGuardrailContext, IGuardrailResult
-from swarmauri_guardrail_default import GuardrailResult
+from swarmauri_base.guardrails import GuardrailResult
 
 
 def _amount(value: object, *, digits: int = 27) -> Decimal:

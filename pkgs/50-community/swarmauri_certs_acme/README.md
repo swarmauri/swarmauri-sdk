@@ -107,7 +107,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 from pathlib import Path
 
 from swarmauri_certs_acme import AcmeCertService
-from swarmauri_crypto_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 
 account_key = CryptoKeyRef(
     kid="example",
@@ -143,7 +143,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 from pathlib import Path
 
 from swarmauri_certs_acme import AcmeCertService
-from swarmauri_crypto_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 
 account_key = CryptoKeyRef(
     kid="example",
@@ -172,7 +172,7 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certs_acme import AcmeCertService
-from swarmauri_crypto_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 
 
 async def main() -> None:
@@ -198,7 +198,7 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certs_acme import AcmeCertService
-from swarmauri_crypto_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 
 
 async def main() -> None:
@@ -222,7 +222,7 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certs_acme import AcmeCertService
-from swarmauri_crypto_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 
 
 async def main() -> None:

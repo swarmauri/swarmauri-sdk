@@ -29,7 +29,6 @@ license-files = ["LICENSE", "NOTICE"]
 demo-document-assistant = "swarmauri_demo_document_assistant.demo:main"
 
 [tool.uv.sources]
-swarmauri_guardrail_default = { path = "../../30-standard-kernel/swarmauri_guardrail_default", editable = true }
 swarmauri_permission_default = { path = "../../30-standard-kernel/swarmauri_permission_default", editable = true }
 swarmauri_workflow_documentassistant = { path = "../../40-standards/swarmauri_workflow_documentassistant", editable = true }
 swarmauri_base = { path = "../../20-bases/swarmauri_base", editable = true }

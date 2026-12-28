@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any, Mapping, MutableMapping, Sequence
 
 from . import MediaSigner, MediaVerifier
-from swarmauri_signing_default import Signature
+from swarmauri_base.signing import Signature
 
 BytesLike = bytes | bytearray
 

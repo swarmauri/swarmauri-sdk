@@ -21,7 +21,7 @@ from swarmauri_core.crypto import ICryptoKeyRef
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
 from swarmauri_core.signing.ISigning import Canon, Envelope, StreamLike
 from swarmauri_core.signing import ISignature
-from swarmauri_signing_default import Signature
+from swarmauri_base.signing import Signature
 
 try:  # pragma: no cover - runtime import guard
     import pgpy

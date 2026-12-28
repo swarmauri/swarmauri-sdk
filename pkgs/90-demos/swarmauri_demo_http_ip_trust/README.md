@@ -170,7 +170,7 @@ Use `demo-http-ip-trust` after installation.
 
 ### Injected Dependencies
 
-`swarmauri_base`, `swarmauri_certs_self_signed`, `swarmauri_certs_x509verify`, `swarmauri_cipher_suite_tls13`, `swarmauri_core`, `swarmauri_crypto_default`, `swarmauri_middleware_httpsig`, `swarmauri_signing_ecdsa`, `swarmauri_signing_ed25519`, `swarmauri_signing_hmac`, `swarmauri_signing_jws`, `swarmauri_signing_rsa`, `swarmauri_tokens_jwt`.
+`swarmauri_base`, `swarmauri_certs_self_signed`, `swarmauri_certs_x509verify`, `swarmauri_cipher_suite_tls13`, `swarmauri_core`, `swarmauri_base.crypto`, `swarmauri_middleware_httpsig`, `swarmauri_signing_ecdsa`, `swarmauri_signing_ed25519`, `swarmauri_signing_hmac`, `swarmauri_signing_jws`, `swarmauri_signing_rsa`, `swarmauri_tokens_jwt`.
 
 ### Protocol Consumers
 

@@ -150,10 +150,6 @@ def test_sdk_runtime_dependencies():
             for dep in group
         )
         required = imports[package] & modules - {package.name}
-        if package.name != "swarmauri_guardrail_default" and package.name.startswith(
-            ("swarmauri_guard_", "swarmauri_guardrail_")
-        ):
-            required.add("swarmauri_guardrail_default")
         if package.name in {"swarmauri_core", "swarmauri_base"}:
             allowed = {"swarmauri_typing"}
             if package.name == "swarmauri_base":

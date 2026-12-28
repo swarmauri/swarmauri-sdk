@@ -18,7 +18,6 @@ classifiers = [
 dependencies = [
 
     "swarmauri_core>=0.12.0,<0.13",
-    "swarmauri_guardrail_default",
 "swarmauri_base>=0.12.0,<0.13"]
 license-files = ["LICENSE", "NOTICE"]
 
@@ -30,7 +29,6 @@ TokenBudgetPolicy = "swarmauri_policy_tokenbudget:TokenBudgetPolicy"
 
 [tool.uv.sources]
 swarmauri_core = { workspace = true }
-swarmauri_guardrail_default = { workspace = true }
 swarmauri_base = { workspace = true }
 
 [tool.readme_standards]

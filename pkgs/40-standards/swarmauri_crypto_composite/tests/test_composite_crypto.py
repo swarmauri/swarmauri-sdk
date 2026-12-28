@@ -2,7 +2,7 @@ import pytest
 
 from swarmauri_crypto_composite import CompositeCrypto
 from swarmauri_core.crypto.ICrypto import ICrypto
-from swarmauri_crypto_default import AEADCiphertext, CryptoKeyRef
+from swarmauri_base.crypto import AEADCiphertext, CryptoKeyRef
 from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 
 

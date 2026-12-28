@@ -94,14 +94,83 @@ ExperimentResult = "swarmauri_base.experiments:ExperimentResult"
 [project.entry-points."swarmauri.holdout_results"]
 HoldoutResult = "swarmauri_base.experiments:HoldoutResult"
 
+[project.entry-points."swarmauri.key_summaries"]
+KeySummary = "swarmauri_base.crypto:KeySummary"
+
+[project.entry-points."swarmauri.key_version_info"]
+KeyVersionInfo = "swarmauri_base.crypto:KeyVersionInfo"
+
+[project.entry-points."swarmauri.key_descriptors"]
+KeyDescriptor = "swarmauri_base.crypto:KeyDescriptor"
+
+[project.entry-points."swarmauri.key_summary_pages"]
+KeySummaryPage = "swarmauri_base.crypto:KeySummaryPage"
+
+[project.entry-points."swarmauri.crypto_key_refs"]
+CryptoKeyRef = "swarmauri_base.crypto:CryptoKeyRef"
+
+[project.entry-points."swarmauri.aead_ciphertexts"]
+AEADCiphertext = "swarmauri_base.crypto:AEADCiphertext"
+
+[project.entry-points."swarmauri.wrapped_keys"]
+WrappedKey = "swarmauri_base.crypto:WrappedKey"
+
+[project.entry-points."swarmauri.guardrail_contexts"]
+GuardrailContext = "swarmauri_base.guardrails:GuardrailContext"
+
+[project.entry-points."swarmauri.guardrail_results"]
+GuardrailResult = "swarmauri_base.guardrails:GuardrailResult"
+
+[project.entry-points."swarmauri.agent_guardrail_contexts"]
+AgentGuardrailContext = "swarmauri_base.guardrails:AgentGuardrailContext"
+
+[project.entry-points."swarmauri.tool_guardrail_contexts"]
+ToolGuardrailContext = "swarmauri_base.guardrails:ToolGuardrailContext"
+
+[project.entry-points."swarmauri.model_guardrail_contexts"]
+ModelGuardrailContext = "swarmauri_base.guardrails:ModelGuardrailContext"
+
+[project.entry-points."swarmauri.model_provider_guardrail_contexts"]
+ModelProviderGuardrailContext = "swarmauri_base.guardrails:ModelProviderGuardrailContext"
+
+[project.entry-points."swarmauri.pipeline_guardrail_contexts"]
+PipelineGuardrailContext = "swarmauri_base.guardrails:PipelineGuardrailContext"
+
+[project.entry-points."swarmauri.workflow_guardrail_contexts"]
+WorkflowGuardrailContext = "swarmauri_base.guardrails:WorkflowGuardrailContext"
+
+[project.entry-points."swarmauri.artifacts"]
+Artifact = "swarmauri_base.provenance:Artifact"
+
+[project.entry-points."swarmauri.provenance_manifests"]
+ProvenanceManifest = "swarmauri_base.provenance:ProvenanceManifest"
+
+[project.entry-points."swarmauri.signed_artifacts"]
+SignedArtifact = "swarmauri_base.provenance:SignedArtifact"
+
+[project.entry-points."swarmauri.provenance_capabilities"]
+ProvenanceCapabilities = "swarmauri_base.provenance:ProvenanceCapabilities"
+
+[project.entry-points."swarmauri.verification_policies"]
+VerificationPolicy = "swarmauri_base.provenance:VerificationPolicy"
+
+[project.entry-points."swarmauri.verification_results"]
+VerificationResult = "swarmauri_base.provenance:VerificationResult"
+
+[project.entry-points."swarmauri.signatures"]
+Signature = "swarmauri_base.signing:Signature"
+
+[project.entry-points."swarmauri.sign_intents"]
+SignIntent = "swarmauri_base.signing:SignIntent"
+
+[project.entry-points."swarmauri.verify_intents"]
+VerifyIntent = "swarmauri_base.signing:VerifyIntent"
+
 [tool.uv.sources]
 swarmauri_benchmarkrecords_default = { workspace = true }
 swarmauri_credentialrecords_default = { workspace = true }
 swarmauri_measurementrecords_default = { workspace = true }
-swarmauri_provenance_default = { workspace = true }
 swarmauri_compactionplan_default = { workspace = true }
-swarmauri_crypto_default = { workspace = true }
-swarmauri_guardrail_default = { workspace = true }
 swarmauri_poprecords_default = { workspace = true }
 swarmauri_processrecords_default = { workspace = true }
 swarmauri_core = { workspace = true }
@@ -161,13 +230,10 @@ dev = [
     "swarmauri_benchmarkrecords_default",
     "swarmauri_credentialrecords_default",
     "swarmauri_measurementrecords_default",
-    "swarmauri_provenance_default>=0.1.0,<0.2",
 
-    "swarmauri_crypto_default>=0.1.0,<0.2",
     "swarmauri_compactionplan_default>=0.1.0,<0.2",
     "swarmauri_processrecords_default>=0.1.0,<0.2",
     "swarmauri_poprecords_default>=0.1.0,<0.2",
-    "swarmauri_guardrail_default>=0.1.1,<0.2",
     "toml>=0.10.2",
     "httpx>=0.27,<0.29",
     "pytest>=8.0.0",

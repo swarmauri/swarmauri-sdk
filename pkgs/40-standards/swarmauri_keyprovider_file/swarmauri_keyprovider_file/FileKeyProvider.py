@@ -29,7 +29,7 @@ from swarmauri_keyspec_default import KeySpec
 from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
 from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
 from swarmauri_core.crypto import ICryptoKeyRef
-from swarmauri_crypto_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 
 
 def _b64u(b: bytes) -> str:

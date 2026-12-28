@@ -1,6 +1,6 @@
 import pytest
 from swarmauri_base.guardrails import GuardrailBase, GuardrailDenied, enforce
-from swarmauri_guardrail_default import (
+from swarmauri_base.guardrails import (
     GuardrailContext,
     GuardrailResult,
 )

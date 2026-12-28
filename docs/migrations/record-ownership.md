@@ -2,22 +2,22 @@
 
 Publication is on hold. The [dependency inventory](record-dependencies.csv) covers the 388 runtime declarations referencing the 34 distributions from #6537 at d60383d355. Changes to the impact reporting tooling through c968f320aa do not change those contracts.
 
-## Phase 2 snapshot before the variant rule
+## Signing path
 
-Reuse the core contracts and matching bases under `pkgs/10-interfaces/swarmauri_core/swarmauri_core` and `pkgs/20-bases/swarmauri_base/swarmauri_base`. The paths below name submodules of those roots. Default distributions live in `pkgs/30-standard-kernel`. They register constructors under the existing record entry points, never as alternative signing or encryption engines.
+Install swarmauri_base 0.12 in a clean environment. Remove previous record distributions when migrating so each discovery key has one owner. The value classes retain their names, bases, serialized fields and entry point groups. The base wheel provides all 24 constructors.
 
-| Domain and representative interface / base | Neighboring implementation inspected | Decision |
+| Constructor module | Shared values | Variant behavior |
 | --- | --- | --- |
-| crypto · ICryptoKeyRef / CryptoKeyRefBase | swarmauri_standard/key_providers/InMemoryKeyProvider.py constructs handles. OpenBaoSigner accepts them. | swarmauri_crypto_default provides seven portable key and ciphertext values. Keep key issuance and custody with their providers. |
-| signing · ISignature / SignatureBase | 50-community/swarmauri_signing_openbao · OpenBaoSigner.sign_bytes and verify_bytes | swarmauri_signing_default provides three signature and intent values. Transit requests, pinned key versions and response processing stay with OpenBao. |
-| provenance · IArtifact / ArtifactBase | 40-standards/swarmauri_provenance_c2pa · C2paProvenance.embed, extract and history | swarmauri_provenance_default provides six portable values. C2PA settings, trust processing and manifest encoding stay in the provider. |
-| guardrails · IGuardrailResult / GuardrailResultBase | 40-standards/swarmauri_guard_default · Guard.result_factory and the existing Guardrail.evaluate implementation | Move swarmauri_guardrail_default to the kernel and extend it with eight contexts and results. Preserve the default allowlist policy and its separate entry point. This avoids a second default package and an upward dependency from kernel consumers. |
+| swarmauri_base.crypto | CryptoKeyRef, KeySummary, KeyVersionInfo, KeyDescriptor, KeySummaryPage, AEADCiphertext, WrappedKey | Key providers issue handles. OpenBao consumes a pinned key reference without exporting private key material. |
+| swarmauri_base.signing | Signature, SignIntent, VerifyIntent | OpenBaoSigner implements SigningBase. Transit requests, key version checks and response handling stay in the provider. |
+| swarmauri_base.provenance | Artifact, SignedArtifact, ProvenanceManifest, ProvenanceCapabilities, VerificationPolicy, VerificationResult | C2paProvenance implements ProvenanceBase. Manifest encoding and C2PA verification stay in the provider. |
+| swarmauri_base.guardrails | GuardrailContext, GuardrailResult and the agent, tool, model, model provider, pipeline and workflow contexts | The allowlist and composite policies implement GuardrailBase. Install swarmauri_guardrail_default only for the allowlist policy. |
 
-Use a clean environment. Mixing previous distributions and new defaults can register duplicate factories. Each constructor keeps its class name, fields, base, discovery group and facade resource. Replace each old distribution suffix `records_default` with `_default`. Callers of the interim standard modules should import directly from the corresponding family package.
+The three interim value-only packages have been removed. The guardrail policy remains in 40-standards. Consumers of the four interim packages should import the values from the modules above. This accounts for 115 declarations in the original dependency inventory.
 
 ```python
 from swarmauri_core.provenance import IArtifact
-from swarmauri_provenance_default import Artifact
+from swarmauri_base.provenance import Artifact
 
 
 def describe(value: IArtifact) -> str:
@@ -27,17 +27,11 @@ def describe(value: IArtifact) -> str:
 assert describe(Artifact(b"example", "text/plain", "test.txt")) == "text/plain"
 ```
 
-## Dependency decisions
-
-Classify the source by the strongest observed use of an imported name in Python code outside tests, examples, docs and scripts. Direct calls account for 204 declarations, other runtime references for 70, annotation-only uses for 17, and declarations without direct imports for 97. Static use cannot prove a dependency is redundant. Check factory lookups, model validation, registries and auxiliary files before dropping a requirement.
-
-The four migrated distributions account for 115 declarations. Annotation-only users depend on core and keep concrete fixtures in development dependencies. Guarded tools require guardrail factories at runtime. The standard package remains a consumer for its own components. The service does not install it. No other users were identified in the local sibling repository scan. Private installations elsewhere remain unknown.
-
 ## Phase 3 · Shared values and interchangeable variants
 
 A `swarmauri-<family>-<variant>` distribution implements the family contract through the family base. Another variant can replace it at the same call site. A request, result or configuration used by multiple implementations belongs in the existing base family module. The shared value keeps its own typed contract, validation and serialized identity. It does not constitute a variant of the component consuming it.
 
-This phase retires six distributions and resolves another 66 declarations. The remaining 207 declarations are deferred. Revisit the phase 2 value packages under this rule separately. The [candidate closure](sdk-0.12-packages.csv) is an inventory and carries no publishing authorization.
+This phase retires six distributions and resolves another 66 declarations. The remaining 207 declarations are deferred. The [candidate closure](sdk-0.12-packages.csv) is an inventory and carries no publishing authorization.
 
 | Family module under swarmauri_base | Shared constructors | Implementations and responsibility |
 | --- | --- | --- |
@@ -50,11 +44,11 @@ The existing `swarmauri_core` interfaces and the matching base classes stay in p
 
 ### Interchangeability check
 
-Install local wheels for typing, core, base, the facade, swarmauri_model_simulated and swarmauri_model_replay together in a clean environment. Run `python -I tools/verification/verify_shared_values.py` from the repository root. This exercises all 13 original discovery keys and shares one GenerationRequest across the two model implementations. Base tests cover the serialized values and examples in `pkgs/20-bases/swarmauri_base/docs/values`.
+Install local wheels for typing, core, base, the facade, swarmauri_model_simulated and swarmauri_model_replay together in a clean environment. Run `python -I tools/verification/verify_shared_values.py` from the repository root. This exercises all 37 migrated discovery keys and shares one GenerationRequest across the two model implementations. Base tests cover the serialized values and examples in `pkgs/20-bases/swarmauri_base/docs/values`.
 
 
 ## Verification and release hold
 
-Run each default package’s tests/unit/test_factory.py using the installed wheels. Together they verify all 24 original factory identities. Also test the facade registry and all nine affected demo locks. The private service stages the 12 local wheels and reuses locked typing. Its Docker build and candidate tests reject swarmauri_standard.
+Run the base factory and value tests, the facade registry tests and the nine affected demo checks. The private service stages eight local wheels and reuses locked typing. Its candidate tests reject swarmauri_standard and all four interim dependencies.
 
 Keep all four previous record distribution names out of release workflows. No publisher or environment change is part of this migration. Reconcile names, registration, ownership and version availability separately before any release.

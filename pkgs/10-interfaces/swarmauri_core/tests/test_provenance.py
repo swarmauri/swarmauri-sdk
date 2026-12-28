@@ -1,6 +1,6 @@
 import pytest
 from swarmauri_core.provenance import IProvenance
-from swarmauri_provenance_default import VerificationResult
+from swarmauri_base.provenance import VerificationResult
 from swarmauri_base.provenance.enums import Status
 
 

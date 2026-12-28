@@ -34,7 +34,6 @@ license-files = ["LICENSE", "NOTICE"]
 demo-supervisor-agent = "swarmauri_demo_supervisor_agent.demo:cli"
 
 [tool.uv.sources]
-swarmauri_guardrail_default = { path = "../../30-standard-kernel/swarmauri_guardrail_default", editable = true }
 swarmauri_agent_execution = { path = "../../40-standards/swarmauri_agent_execution", editable = true }
 swarmauri_agent_supervisor = { path = "../../40-standards/swarmauri_agent_supervisor", editable = true }
 swarmauri_base = { path = "../../20-bases/swarmauri_base", editable = true }

@@ -14,7 +14,7 @@ from swarmauri_base.signing.SigningBase import SigningBase
 from swarmauri_core.crypto import ICryptoKeyRef
 from swarmauri_core.signing import ISignature
 from swarmauri_core.transports import IHttpClient
-from swarmauri_signing_default import Signature
+from swarmauri_base.signing import Signature
 
 
 @ComponentBase.register_type(SigningBase, "OpenBaoSigner")

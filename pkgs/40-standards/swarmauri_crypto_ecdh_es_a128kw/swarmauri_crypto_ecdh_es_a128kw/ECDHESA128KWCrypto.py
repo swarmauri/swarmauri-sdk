@@ -15,7 +15,7 @@ from cryptography.hazmat.primitives.keywrap import aes_key_wrap, aes_key_unwrap
 from swarmauri_core.crypto.types import Alg
 from swarmauri_base.crypto.errors import UnsupportedAlgorithm
 from swarmauri_core.crypto import ICryptoKeyRef, IWrappedKey
-from swarmauri_crypto_default import WrappedKey
+from swarmauri_base.crypto import WrappedKey
 from swarmauri_base.crypto.CryptoBase import CryptoBase
 
 

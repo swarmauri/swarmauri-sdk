@@ -66,11 +66,17 @@ def test_installed_record_factory(module, group):
     factory = record_factory(base, group)
     assert factory.__bases__ == (base,)
     assert factory.__name__ == base.__name__.removesuffix("Base")
-    assert not factory.__module__.startswith("swarmauri_base.")
+    family = module.rsplit(".", 1)[0]
+    if family in {"swarmauri_base.crypto", "swarmauri_base.guardrails"}:
+        assert factory is getattr(
+            importlib.import_module(family), factory.__name__
+        )
+    else:
+        assert not factory.__module__.startswith("swarmauri_base.")
 
 
 def test_record_results_have_concrete_identity():
-    from swarmauri_guardrail_default import GuardrailResult
+    from swarmauri_base.guardrails import GuardrailResult
     from swarmauri_poprecords_default import CnfBinding
     from swarmauri_base.pop.enums import BindType
 
@@ -105,7 +111,7 @@ def test_empty_policy_set_is_denied():
         GuardrailDenied,
         enforce_all,
     )
-    from swarmauri_guardrail_default import GuardrailResult
+    from swarmauri_base.guardrails import GuardrailResult
 
     with pytest.raises(GuardrailDenied) as exc:
         enforce_all((), None, result_factory=GuardrailResult)

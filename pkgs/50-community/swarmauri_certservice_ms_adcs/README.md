@@ -110,7 +110,7 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certservice_ms_adcs import MsAdcsCertService, _AuthCfg
-from swarmauri_crypto_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 
 
 async def main() -> None:
@@ -158,7 +158,7 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certservice_ms_adcs import MsAdcsCertService, _AuthCfg
-from swarmauri_crypto_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 
 
 async def main() -> None:
@@ -198,7 +198,7 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certservice_ms_adcs import MsAdcsCertService, _AuthCfg
-from swarmauri_crypto_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 
 
 async def main() -> None:

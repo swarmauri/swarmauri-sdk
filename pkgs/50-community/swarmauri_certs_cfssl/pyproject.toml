@@ -60,7 +60,6 @@ license-files = ["LICENSE", "NOTICE"]
 perf = ["pytest-benchmark>=4.0.0"]
 
 [tool.uv.sources]
-swarmauri_crypto_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_standard = { workspace = true }
@@ -142,7 +141,6 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
-    "swarmauri_crypto_default>=0.1.0,<0.2",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "pytest-xdist>=3.6.1",

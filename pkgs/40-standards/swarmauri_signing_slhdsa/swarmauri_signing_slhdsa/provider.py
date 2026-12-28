@@ -3,9 +3,9 @@
 from typing import Literal, ClassVar
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.signing.SigningBase import SigningBase
-from swarmauri_signing_default import Signature
+from swarmauri_base.signing import Signature
 from swarmauri_base.crypto.enums import KeyUse, KeyType, ExportPolicy
-from swarmauri_crypto_default import CryptoKeyRef as KeyRef
+from swarmauri_base.crypto import CryptoKeyRef as KeyRef
 from swarmauri_base.crypto.errors import PermissionDenied, UnsupportedAlgorithm
 from swarmauri_crypto_openssl.native import generate, signature
 

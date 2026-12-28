@@ -16,13 +16,22 @@ from swarmauri_model_simulated import SimulatedModel
 def verify() -> None:
     if find_spec("swarmauri_standard") is not None:
         raise RuntimeError("Use a clean environment without swarmauri_standard")
-    domains = {"models", "live_models", "tool_llms", "experiments"}
+    domains = {
+        "models",
+        "live_models",
+        "tool_llms",
+        "experiments",
+        "crypto",
+        "signing",
+        "provenance",
+        "guardrails",
+    }
     entries = [
         e
         for e in distribution("swarmauri-base").entry_points
         if e.module in {f"swarmauri_base.{d}" for d in domains}
     ]
-    assert len(entries) == 13
+    assert len(entries) == 37
     for entry in entries:
         (unique,) = entry_points(group=entry.group, name=entry.name)
         base = InterfaceRegistry.get_interface_for_resource(entry.group)
@@ -44,7 +53,7 @@ def verify() -> None:
         assert isinstance(result, GenerationResult)
         assert result.text == expected
         assert GenerationResult(**result.to_payload()) == result
-    print("13 shared values and two interchangeable model variants verified.")
+    print("37 shared values and two interchangeable model variants verified.")
 
 
 if __name__ == "__main__":

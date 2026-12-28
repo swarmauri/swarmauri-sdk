@@ -100,7 +100,7 @@ poetry add /path/to/swarmauri_guardrail_content
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_content/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_guardrail_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_content import ContentGuardrail
 
 policy = ContentGuardrail(blocked_terms=["private"])
@@ -125,7 +125,7 @@ Inspect text, lists, mappings and Pydantic objects. This literal filter does not
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_content/docs/readme/usage.py).
 
 ```python
-from swarmauri_guardrail_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_content import ContentGuardrail
 
 policy = ContentGuardrail(blocked_terms=["private"])

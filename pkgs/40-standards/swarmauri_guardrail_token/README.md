@@ -100,7 +100,7 @@ poetry add /path/to/swarmauri_guardrail_token
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_token/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_guardrail_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_token import TokenGuardrail
 
 policy = TokenGuardrail(max_tokens=10)
@@ -127,7 +127,7 @@ Supply trusted integer input_tokens and output_tokens. Include previous_tokens f
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_token/docs/readme/usage.py).
 
 ```python
-from swarmauri_guardrail_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_token import TokenGuardrail
 
 policy = TokenGuardrail(max_tokens=10)

@@ -5,7 +5,7 @@ from pydantic import Field, PrivateAttr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails import GuardrailBase, GuardrailDenied
 from swarmauri_core.guardrails import IGuardrailContext, IGuardrailResult
-from swarmauri_guardrail_default import GuardrailResult
+from swarmauri_base.guardrails import GuardrailResult
 from swarmauri_ratelimit_tokenbucket import TokenBucketRateLimit
 
 

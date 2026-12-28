@@ -8,7 +8,6 @@ authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 license = "Apache-2.0"
 dependencies = [
     "swarmauri_standard>=0.12.0,<0.13",
-    "swarmauri_guardrail_default>=0.1.1,<0.2",
 "swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13"]
 classifiers = [
     "Development Status :: 1 - Planning",
@@ -21,7 +20,6 @@ classifiers = [
 keywords = ["swarmauri", "agent", "realtime", "audio", "tools", "multimodal"]
 license-files = ["LICENSE", "NOTICE"]
 [tool.uv.sources]
-swarmauri_guardrail_default = { workspace = true }
 swarmauri_standard = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }

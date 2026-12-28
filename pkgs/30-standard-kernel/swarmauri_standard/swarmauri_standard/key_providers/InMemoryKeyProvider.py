@@ -8,7 +8,7 @@ from typing import Dict, Iterable, Literal, Mapping, Optional, Tuple
 from swarmauri_base.key_providers.KeyProviderBase import KeyProviderBase
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType
 from swarmauri_core.crypto import ICryptoKeyRef
-from swarmauri_crypto_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 from swarmauri_base.key_providers.enums import KeyClass
 from swarmauri_core.key_providers import IKeySpec
 

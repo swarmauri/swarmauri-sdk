@@ -9,7 +9,7 @@ from swarmauri_base.guardrails.enforcement import enforce_all
 from swarmauri_base.guardrails.GuardrailMixin import GuardrailMixin
 from swarmauri_base.tools.ToolBase import ToolBase
 from swarmauri_core.guardrails import IGuardrail
-from swarmauri_guardrail_default import (
+from swarmauri_base.guardrails import (
     AgentGuardrailContext,
     ModelGuardrailContext,
 )

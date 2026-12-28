@@ -29,7 +29,6 @@ license-files = ["LICENSE", "NOTICE"]
 demo-delegated-research = "swarmauri_demo_delegated_research.demo:main"
 
 [tool.uv.sources]
-swarmauri_guardrail_default = { path = "../../30-standard-kernel/swarmauri_guardrail_default", editable = true }
 swarmauri_permission_default = { path = "../../30-standard-kernel/swarmauri_permission_default", editable = true }
 swarmauri_workflow_delegatedresearch = { path = "../../70-experimental/swarmauri_workflow_delegatedresearch", editable = true }
 swarmauri_base = { path = "../../20-bases/swarmauri_base", editable = true }

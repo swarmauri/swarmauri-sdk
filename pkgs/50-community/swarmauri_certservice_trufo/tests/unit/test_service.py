@@ -133,14 +133,14 @@ async def test_instance_jws():
     from cryptography.hazmat.primitives.asymmetric.utils import (
         encode_dss_signature,
     )
-    from swarmauri_crypto_default import CryptoKeyRef as KeyRef
+    from swarmauri_base.crypto import CryptoKeyRef as KeyRef
     from swarmauri_base.crypto.enums import (
         ExportPolicy,
         KeyType,
         KeyUse,
     )
     from swarmauri_core.signing import ISigning
-    from swarmauri_signing_default import Signature
+    from swarmauri_base.signing import Signature
     from swarmauri_certservice_trufo import instance_assertion
 
     key = KeyRef("instance", 1, KeyType.EC, (KeyUse.SIGN,), ExportPolicy.NONE)

@@ -110,7 +110,7 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certservice_stepca import StepCaCertService
-from swarmauri_crypto_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 
 
 async def main() -> None:
@@ -168,7 +168,7 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certservice_stepca import StepCaCertService
-from swarmauri_crypto_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 
 
 async def main() -> None:
@@ -218,7 +218,7 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certservice_stepca import StepCaCertService
-from swarmauri_crypto_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 
 
 async def token_provider(claims: dict) -> str:

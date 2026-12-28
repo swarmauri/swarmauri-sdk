@@ -26,7 +26,6 @@ license-files = ["LICENSE", "NOTICE"]
 demo-groq-skill-agent = "swarmauri_demo_groq_skill_agent.demo:main"
 
 [tool.uv.sources]
-swarmauri_guardrail_default = { path = "../../30-standard-kernel/swarmauri_guardrail_default", editable = true }
 swarmauri_agent_skill = { path = "../../40-standards/swarmauri_agent_skill", editable = true }
 swarmauri_llm_groq = { path = "../../50-community/swarmauri_llm_groq", editable = true }
 swarmauri_skill_local = { path = "../../40-standards/swarmauri_skill_local", editable = true }

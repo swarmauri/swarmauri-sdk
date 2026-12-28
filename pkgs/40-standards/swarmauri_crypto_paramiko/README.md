@@ -135,7 +135,7 @@ assert package.__name__ == "swarmauri_crypto_paramiko"
 
 ```python
 from swarmauri_crypto_paramiko import ParamikoCrypto
-from swarmauri_crypto_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 
 crypto = ParamikoCrypto()
@@ -158,7 +158,7 @@ pt = await crypto.decrypt(sym, ct)
 ```python
 import paramiko
 from cryptography.hazmat.primitives import serialization
-from swarmauri_crypto_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 
 crypto = ParamikoCrypto()

@@ -7,7 +7,7 @@ from swarmauri_base.provenance.DetachedProvenanceBase import (
 )
 from swarmauri_core.crypto import ICryptoKeyRef as KeyRef
 from swarmauri_base.crypto.enums import KeyType
-from swarmauri_provenance_default import (
+from swarmauri_base.provenance import (
     Artifact,
     ProvenanceManifest,
     ProvenanceCapabilities,

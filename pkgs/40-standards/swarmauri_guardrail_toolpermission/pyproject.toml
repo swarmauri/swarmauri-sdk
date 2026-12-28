@@ -16,7 +16,6 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "swarmauri_guardrail_default>=0.1.1,<0.2",
 "swarmauri_base>=0.12.0,<0.13", "swarmauri_core>=0.12.0,<0.13", "pydantic>=2,<3"]
 license-files = ["LICENSE", "NOTICE"]
 
@@ -27,7 +26,6 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 ToolPermissionGuardrail = "swarmauri_guardrail_toolpermission:ToolPermissionGuardrail"
 
 [tool.uv.sources]
-swarmauri_guardrail_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 

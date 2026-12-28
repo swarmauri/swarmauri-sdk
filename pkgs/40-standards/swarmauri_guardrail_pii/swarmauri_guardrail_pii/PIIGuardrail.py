@@ -5,7 +5,7 @@ from pydantic import BaseModel
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails import GuardrailBase
 from swarmauri_core.guardrails import IGuardrailContext, IGuardrailResult
-from swarmauri_guardrail_default import GuardrailResult
+from swarmauri_base.guardrails import GuardrailResult
 
 _PATTERNS = (
     re.compile(r"[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}"),

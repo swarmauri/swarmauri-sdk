@@ -2,7 +2,7 @@ import pytest
 
 from swarmauri_crypto_pgp import PGPCrypto
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
-from swarmauri_crypto_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 
 
 @pytest.mark.asyncio

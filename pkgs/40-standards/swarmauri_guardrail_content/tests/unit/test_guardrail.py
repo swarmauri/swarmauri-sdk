@@ -1,7 +1,7 @@
 from pydantic import Field
 from swarmauri_base.models import ModelCapabilities
 import pytest
-from swarmauri_guardrail_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_content import ContentGuardrail
 
 pytestmark = pytest.mark.unit

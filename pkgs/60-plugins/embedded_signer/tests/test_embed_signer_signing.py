@@ -12,7 +12,7 @@ import pytest
 from EmbeddedSigner import EmbedSigner
 from swarmauri_core.key_providers import IKeyProvider, IKeyReferenceResolver
 from swarmauri_core.signing import ISignature
-from swarmauri_signing_default import Signature
+from swarmauri_base.signing import Signature
 
 
 @dataclass
