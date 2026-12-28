@@ -3,7 +3,8 @@ import json
 from typing import Any, AsyncIterator, Dict, Iterator, List, Optional
 
 import httpx
-from pydantic import PrivateAttr
+from pydantic import Field
+from swarmauri_core.inference import IBufferedInference
 from swarmauri_base.ComponentBase import ComponentBase, SubclassUnion
 from swarmauri_base.llms.LLMBase import LLMBase
 from swarmauri_base.messages.MessageBase import MessageBase
@@ -15,53 +16,78 @@ from swarmauri_retry_http import retry_on_status_codes
 
 @ComponentBase.register_type(LLMBase, "LlamaCppModel")
 class LlamaCppModel(LLMBase):
-    """
-    A class for interacting with LlamaCpp's model API for text generation.
+    """Connect to a running llama.cpp endpoint or inject buffered inference.
 
-    This implementation uses httpx for both synchronous and asynchronous HTTP
-    requests,
-    providing support for predictions, streaming responses, and batch
-    processing.
-
-    Attributes:
-        api_key (Optional[SecretStr]): API key for authentication (optional for
-        local LlamaCpp)
-        allowed_models (List[str]): List of supported model identifiers
-        name (str): The currently selected model name
-        type (Literal["LlamaCppModel"]): Type identifier for the model class
-        timeout (float): Request timeout in seconds
+    Set BASE_URL to the API root including /v1. With an injected client,
+    configure allowed_models explicitly and manage the transport externally.
     """
 
-    _BASE_URL: str = PrivateAttr("http://localhost:8080/v1")
-    _client: httpx.Client = PrivateAttr(default=None)
-    _async_client: httpx.AsyncClient = PrivateAttr(default=None)
+    BASE_URL: str = "http://localhost:8080/v1"
+    inference: IBufferedInference | None = Field(
+        default=None, exclude=True, repr=False
+    )
 
     def __init__(self, **data):
-        """
-        Initializes the LlamaCppModel instance and sets up httpx clients
-        for both sync and async operations.
-
-        Args:
-            **data (Dict[str, Any]): Keyword arguments for model
-            initialization.
-        """
         super().__init__(**data)
-        if self.api_key:
-            headers = {
-                "Content-Type": "application/json",
-                "Authorization": f"Bearer {self.api_key.get_secret_value()}",
-            }
-        else:
-            headers = {"Content-Type": "application/json"}
-        self._client = httpx.Client(
-            headers=headers, base_url=self._BASE_URL, timeout=self.timeout
-        )
-        self._async_client = httpx.AsyncClient(
-            headers=headers, base_url=self._BASE_URL, timeout=self.timeout
-        )
-
         self.allowed_models = self.allowed_models or self.get_allowed_models()
+        if not self.allowed_models:
+            raise ValueError("No models available")
         self.name = self.name or self.allowed_models[0]
+
+    def _options(self):
+        if self.inference is not None:
+            raise NotImplementedError(
+                "Injected inference supports buffered requests only"
+            )
+        return {
+            "base_url": self.BASE_URL,
+            "timeout": self.timeout,
+            "headers": self._auth_headers(),
+        }
+
+    def _auth_headers(self):
+        if self.api_key:
+            return {
+                "Authorization": f"Bearer {self.api_key.get_secret_value()}"
+            }
+        return {}
+
+    def _bound_payload(self, payload):
+        if payload.get("model", self.name) != self.name:
+            raise ValueError("Requested model differs from configured model")
+        if payload.get("stream"):
+            raise ValueError("Use stream or astream for streaming")
+        return {**payload, "model": self.name}
+
+    def complete(self, payload: dict, *, headers: dict | None = None) -> dict:
+        """Return the full assistant message, including tool calls."""
+        payload = self._bound_payload(payload)
+        if self.inference is not None:
+            return self.inference.complete(
+                payload, headers={**self._auth_headers(), **(headers or {})}
+            )
+        with httpx.Client(**self._options()) as client:
+            response = client.post(
+                "/chat/completions", json=payload, headers=headers
+            )
+            response.raise_for_status()
+            return response.json()["choices"][0]["message"]
+
+    async def acomplete(
+        self, payload: dict, *, headers: dict | None = None
+    ) -> dict:
+        """Return an assistant message using the asynchronous transport."""
+        payload = self._bound_payload(payload)
+        if self.inference is not None:
+            return await self.inference.acomplete(
+                payload, headers={**self._auth_headers(), **(headers or {})}
+            )
+        async with httpx.AsyncClient(**self._options()) as client:
+            response = await client.post(
+                "/chat/completions", json=payload, headers=headers
+            )
+            response.raise_for_status()
+            return response.json()["choices"][0]["message"]
 
     def _format_messages(
         self, messages: List[SubclassUnion[MessageBase]]
@@ -154,11 +180,7 @@ class LlamaCppModel(LLMBase):
             formatted_messages, temperature, max_tokens, enable_json, stop
         )
 
-        response = self._client.post("/chat/completions", json=payload)
-        response.raise_for_status()
-
-        result = response.json()
-        message_content = result["choices"][0]["message"]["content"]
+        message_content = (self.complete(payload))["content"]
         conversation.add_message(AgentMessage(content=message_content))
 
         return conversation
@@ -191,13 +213,7 @@ class LlamaCppModel(LLMBase):
             formatted_messages, temperature, max_tokens, enable_json, stop
         )
 
-        response = await self._async_client.post(
-            "/chat/completions", json=payload
-        )
-        response.raise_for_status()
-
-        result = response.json()
-        message_content = result["choices"][0]["message"]["content"]
+        message_content = (await self.acomplete(payload))["content"]
         conversation.add_message(AgentMessage(content=message_content))
 
         return conversation
@@ -233,9 +249,12 @@ class LlamaCppModel(LLMBase):
             stream=True,
         )
 
-        with self._client.stream(
-            "POST", "/chat/completions", json=payload
-        ) as response:
+        with (
+            httpx.Client(**self._options()) as client,
+            client.stream(
+                "POST", "/chat/completions", json=payload
+            ) as response,
+        ):
             response.raise_for_status()
             collected_content = []
 
@@ -287,9 +306,12 @@ class LlamaCppModel(LLMBase):
             stream=True,
         )
 
-        async with self._async_client.stream(
-            "POST", "/chat/completions", json=payload
-        ) as response:
+        async with (
+            httpx.AsyncClient(**self._options()) as client,
+            client.stream(
+                "POST", "/chat/completions", json=payload
+            ) as response,
+        ):
             response.raise_for_status()
             collected_content = []
 
@@ -386,7 +408,14 @@ class LlamaCppModel(LLMBase):
         Returns:
             List[str]: List of allowed model identifiers.
         """
-        response = self._client.get("/models")
-        response.raise_for_status()
-        models = response.json()
+        if self.inference is not None:
+            if not self.allowed_models:
+                raise ValueError("Set allowed_models for injected inference")
+            return list(self.allowed_models)
+        with httpx.Client(**self._options()) as client:
+            response = client.get("/models")
+            response.raise_for_status()
+            models = response.json()
+        if isinstance(models, dict):
+            models = models["data"]
         return [model["id"] for model in models]

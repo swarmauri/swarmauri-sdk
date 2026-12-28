@@ -1,0 +1,3 @@
+from swarmauri_schemaconverter_tool import ToolSchemaConverter
+
+print(ToolSchemaConverter.__name__)

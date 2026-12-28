@@ -207,3 +207,11 @@ def test_upload_dir_rejects_windows_junction(tmp_path):
     with pytest.raises(ValueError, match="reparse"):
         adapter.upload_dir(source)
     assert adapter._store == {}
+
+
+@pytest.mark.skipif(os.name == "nt", reason="non-Windows discovery")
+def test_windows_upload_imports_without_windows_bindings(tmp_path):
+    from swarmauri_base.storage._windows_upload import iter_files
+
+    with pytest.raises(OSError, match="requires Windows"):
+        next(iter_files(tmp_path))

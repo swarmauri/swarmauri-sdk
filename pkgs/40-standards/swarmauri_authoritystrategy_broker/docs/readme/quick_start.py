@@ -1,0 +1,3 @@
+from swarmauri_authoritystrategy_broker import BrokerAuthorityStrategy
+
+print(BrokerAuthorityStrategy.__name__)
