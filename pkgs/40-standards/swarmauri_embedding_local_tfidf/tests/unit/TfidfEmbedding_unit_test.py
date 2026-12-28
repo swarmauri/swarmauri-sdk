@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pytest
 
 from swarmauri_embedding_local_tfidf import TfidfEmbedding
@@ -31,6 +33,23 @@ def test_fit_transform():
     documents = ["test", "test1", "test2"]
     embedder.fit_transform(documents)
     assert documents == embedder.extract_features()
+
+
+@pytest.mark.unit
+def test_save_and_load_model(tmp_path: Path) -> None:
+    embedder = TfidfEmbedding.model_validate({})
+    embedder.fit(["red green blue", "red green", "red"])
+    query = ["red green blue blue"]
+    expected = embedder.transform(query)[0].value
+
+    path = tmp_path / "tfidf.joblib"
+    embedder.save_model(str(path))
+    assert path.is_file()
+
+    restored = TfidfEmbedding.model_validate({})
+    restored.load_model(str(path))
+    assert restored.extract_features() == embedder.extract_features()
+    assert restored.transform(query)[0].value == expected
 
 
 @pytest.mark.unit
