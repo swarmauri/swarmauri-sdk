@@ -1,13 +1,13 @@
 [project]
 name = "swarmauri_live_model_xai"
-version = "0.1.0"
+version = "0.1.1"
 description = "xAI realtime bidirectional model adapter for Swarmauri."
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 license = "Apache-2.0"
 dependencies = [
-"swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13", "swarmauri_provider_xai>=0.1.0", "swarmauri_transport_websocket>=0.1.0"]
+"swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13", "swarmauri_provider_xai>=0.1.2,<0.2", "swarmauri_transport_websocket>=0.1.1,<0.2"]
 classifiers = [
     "Development Status :: 1 - Planning",
     "Programming Language :: Python :: 3.11",

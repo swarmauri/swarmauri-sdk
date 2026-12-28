@@ -6,7 +6,7 @@
 <p align="center">Rotating JWT token service for Swarmauri</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_tokens_rotatingjwt/"><img alt="pypi: swarmauri_tokens_rotatingjwt" src="https://img.shields.io/pypi/v/swarmauri_tokens_rotatingjwt?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tokens_rotatingjwt/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tokens_rotatingjwt/pyproject.toml"><img alt="Source version: 0.12.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.12.0&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tokens_rotatingjwt/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tokens_rotatingjwt/pyproject.toml"><img alt="Layer: standards" src="https://img.shields.io/static/v1?label=Layer&amp;message=standards&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tokens_rotatingjwt/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
@@ -310,7 +310,7 @@ Changes to `swarmauri_tokens_rotatingjwt` follow the maintainer review process o
 
 ### Lifecycle and Migration
 
-The `swarmauri_tokens_rotatingjwt` source version is `0.11.0`.
+The `swarmauri_tokens_rotatingjwt` source version is `0.12.0`.
 
 ---
 

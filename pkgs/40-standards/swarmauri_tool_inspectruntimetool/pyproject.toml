@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_tool_inspectruntimetool"
-version = "0.1.0"
+version = "0.1.1"
 description = "Inspect a runtime tool and its declared inputs."
 readme = "README.md"
 license = "Apache-2.0"

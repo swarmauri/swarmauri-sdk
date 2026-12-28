@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_reconciliationgap"
-version = "0.1.0"
+version = "0.1.1"
 description = "Count current failures with a successful reference revision."
 readme = "README.md"
 license = "Apache-2.0"

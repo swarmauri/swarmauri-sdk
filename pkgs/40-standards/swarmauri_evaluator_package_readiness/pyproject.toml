@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_evaluator_package_readiness"
-version = "0.1.0"
+version = "0.1.1"
 description = "Inspect SDK package declarations, workspace membership and evidence without executing package code."
 readme = "README.md"
 license = "Apache-2.0"

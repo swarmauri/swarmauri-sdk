@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_crypto_mlkem"
-version = "0.1.1"
+version = "0.1.2"
 description = "ML-KEM-768 key encapsulation and authenticated encryption for Swarmauri"
 license = "Apache-2.0"
 readme = "README.md"
@@ -109,7 +109,7 @@ url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLIC
 label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [project.optional-dependencies]
-openssl = ["swarmauri_crypto_openssl>=0.1.0"]
+openssl = ["swarmauri_crypto_openssl>=0.1.1,<0.2"]
 
 [dependency-groups]
 dev = [

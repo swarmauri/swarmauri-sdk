@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_schemaconverter_cohere"
-version = "0.1.0"
+version = "0.1.1"
 description = "Convert Swarmauri tool definitions with CohereSchemaConverter."
 license = "Apache-2.0"
 readme = "README.md"

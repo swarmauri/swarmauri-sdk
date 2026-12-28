@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_evaluatorpool_default"
-version = "0.1.0"
+version = "0.1.1"
 description = "Concrete evaluator pool with no additional behavior."
 readme = "README.md"
 license = "Apache-2.0"
@@ -16,7 +16,7 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "swarmauri_evaluatorresult_evalresult",
+    "swarmauri_evaluatorresult_evalresult>=0.1.1,<0.2",
 "swarmauri_base>=0.12.0,<0.13"]
 license-files = ["LICENSE", "NOTICE"]
 

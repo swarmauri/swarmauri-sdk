@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_throughput"
-version = "0.1.0"
+version = "0.1.1"
 description = "Measure completed outcomes per unit of elapsed time."
 readme = "README.md"
 license = "Apache-2.0"

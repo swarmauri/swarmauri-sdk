@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_guardrail_cost"
-version = "0.1.0"
+version = "0.1.1"
 description = "Check estimated costs and reserve funds against a fixed or periodically renewed budget."
 readme = "README.md"
 license = "Apache-2.0"

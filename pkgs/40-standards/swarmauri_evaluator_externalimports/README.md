@@ -6,7 +6,7 @@
 <p align="center">Evaluator that detects and penalizes non-built-in Python imports in source files</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_evaluator_externalimports/"><img alt="pypi: swarmauri_evaluator_externalimports" src="https://img.shields.io/pypi/v/swarmauri_evaluator_externalimports?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_evaluator_externalimports/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_evaluator_externalimports/pyproject.toml"><img alt="Source version: 0.12.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.12.0&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_evaluator_externalimports/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_evaluator_externalimports/pyproject.toml"><img alt="Layer: standards" src="https://img.shields.io/static/v1?label=Layer&amp;message=standards&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_evaluator_externalimports/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
@@ -411,7 +411,7 @@ Changes to `swarmauri_evaluator_externalimports` follow the maintainer review pr
 
 ### Lifecycle and Migration
 
-The `swarmauri_evaluator_externalimports` source version is `0.11.0`.
+The `swarmauri_evaluator_externalimports` source version is `0.12.0`.
 
 ---
 

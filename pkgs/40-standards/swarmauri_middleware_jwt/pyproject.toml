@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_middleware_jwt"
-version = "0.11.1"
+version = "0.12.0"
 description = "ASGI Bearer JWT authentication middleware for Swarmauri applications."
 license = "Apache-2.0"
 readme = "README.md"
@@ -22,7 +22,7 @@ dependencies = [
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_signing_jws>=0.12.0,<0.13",
-    "swarmauri_tokens_jwt",
+    "swarmauri_tokens_jwt>=0.12.0,<0.13",
 ]
 keywords = [
     'swarmauri',

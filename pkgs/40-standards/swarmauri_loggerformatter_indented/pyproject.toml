@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_loggerformatter_indented"
-version = "0.1.0"
+version = "0.1.1"
 description = "A formatter that adds indentation to each line of a log message."
 readme = "README.md"
 license = "Apache-2.0"

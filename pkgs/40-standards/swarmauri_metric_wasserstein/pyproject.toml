@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_metric_wasserstein"
-version = "0.1.0"
+version = "0.1.1"
 description = "First Wasserstein distance between finite empirical distributions on the real line."
 readme = "README.md"
 license = "Apache-2.0"

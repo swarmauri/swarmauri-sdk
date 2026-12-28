@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_guardrail_token"
-version = "0.1.0"
+version = "0.1.1"
 description = "Limit input, planned output and cumulative token usage."
 readme = "README.md"
 license = "Apache-2.0"

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_stt_groq"
-version = "0.1.0"
+version = "0.1.1"
 description = "Transcribe audio with GroqSTT."
 license = "Apache-2.0"
 readme = "README.md"
@@ -23,7 +23,7 @@ dependencies = [
     "httpx>=0.27,<0.29",
     "pydantic>=2.9.2",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_retry_http",
+    "swarmauri_retry_http>=0.1.1,<0.2",
 ]
 keywords = ["swarmauri", "stt", "groqstt", "groq", "python sdk", "ai components"]
 license-files = ["LICENSE", "NOTICE"]

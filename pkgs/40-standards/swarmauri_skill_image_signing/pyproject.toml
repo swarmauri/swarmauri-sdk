@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_skill_image_signing"
-version = "0.1.0"
+version = "0.1.1"
 description = "Package the Agent Skill for signing generated images with SignImageTool."
 readme = "README.md"
 license = "Apache-2.0"

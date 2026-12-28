@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_improvement"
-version = "0.1.0"
+version = "0.1.1"
 description = "Measure the share of prior failures repaired by the latest change."
 readme = "README.md"
 license = "Apache-2.0"

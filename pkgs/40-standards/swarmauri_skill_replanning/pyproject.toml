@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_skill_replanning"
-version = "0.1.0"
+version = "0.1.1"
 description = "Revise remaining work when inputs, outcomes or constraints change."
 readme = "README.md"
 license = "Apache-2.0"

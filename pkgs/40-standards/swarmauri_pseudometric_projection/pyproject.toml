@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_pseudometric_projection"
-version = "0.1.0"
+version = "0.1.1"
 description = "Compare vectors after a rectangular linear projection."
 readme = "README.md"
 license = "Apache-2.0"

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_storage_webdav"
-version = "0.11.0"
+version = "0.12.0"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 description = "WebDAV client storage adapter for SwarmauriSDK"
 readme = "README.md"

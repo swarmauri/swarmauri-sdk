@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_evaluator_convergence"
-version = "0.1.0"
+version = "0.1.1"
 description = "Choose inspection, reconciliation, discovery or completion from aligned evidence."
 readme = "README.md"
 license = "Apache-2.0"

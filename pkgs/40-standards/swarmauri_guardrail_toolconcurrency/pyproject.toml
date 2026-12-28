@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_guardrail_toolconcurrency"
-version = "0.1.0"
+version = "0.1.1"
 description = "Bound simultaneous tool calls on one shared policy."
 readme = "README.md"
 license = "Apache-2.0"

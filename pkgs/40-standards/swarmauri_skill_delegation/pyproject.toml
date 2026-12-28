@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_skill_delegation"
-version = "0.1.0"
+version = "0.1.1"
 description = "Delegate bounded responsibility under an existing authorization grant."
 readme = "README.md"
 license = "Apache-2.0"

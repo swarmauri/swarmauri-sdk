@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_tool_fleschkincaid"
-version = "0.1.0"
+version = "0.1.1"
 description = "Calculate text readability with FleschKincaidTool."
 license = "Apache-2.0"
 readme = "README.md"

@@ -5,7 +5,7 @@ from .GSvaultToolkit import GSvaultToolkit as GSvaultToolkit
 try:
     __version__ = version("swarmauri_toolkit_gsvault")
 except PackageNotFoundError:
-    __version__ = "0.11.0"
+    __version__ = "0.12.0"
 
 from .tools import VaultAuthenticateTool as VaultAuthenticateTool
 from .tools import VaultAuthorizedRequestTool as VaultAuthorizedRequestTool

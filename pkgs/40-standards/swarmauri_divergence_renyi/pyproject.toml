@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_divergence_renyi"
-version = "0.1.0"
+version = "0.1.1"
 description = "Measure information loss in nats for positive finite orders including the KL limit at one."
 readme = "README.md"
 license = "Apache-2.0"

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_imagestore_memory"
-version = "0.1.0"
+version = "0.1.1"
 description = "In-memory image payload and metadata storage."
 readme = "README.md"
 license = "Apache-2.0"

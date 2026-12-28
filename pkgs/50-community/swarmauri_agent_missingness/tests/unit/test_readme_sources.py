@@ -11,7 +11,7 @@ from swarmauri_agent_missingness import MissingnessAgent
 
 @pytest.mark.unit
 def test_entry_point():
-    assert distribution("swarmauri_agent_missingness").version == "0.1.0"
+    assert distribution("swarmauri_agent_missingness").version == "0.1.1"
     (entry,) = distribution("swarmauri_agent_missingness").entry_points.select(
         group="swarmauri.agents", name="MissingnessAgent"
     )

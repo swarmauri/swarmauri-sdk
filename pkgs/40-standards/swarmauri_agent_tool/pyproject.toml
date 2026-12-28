@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_agent_tool"
-version = "0.1.0"
+version = "0.1.1"
 description = "Run conversational workflows with ToolAgent."
 license = "Apache-2.0"
 readme = "README.md"
@@ -106,7 +106,7 @@ dev = [
     "swarmauri_message_agent>=0.1.0,<0.2",
     "swarmauri_tool_addition>=0.1.0,<0.2",
     "swarmauri_toolkit_default>=0.1.0,<0.2",
-    "swarmauri_schemaconverter_openai>=0.1.0,<0.2",
+    "swarmauri_schemaconverter_openai>=0.1.1,<0.2",
 
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",

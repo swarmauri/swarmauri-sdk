@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_semimetric_symmetrized"
-version = "0.1.0"
+version = "0.1.1"
 description = "Average both directions of a divergence on a domain with finite costs."
 readme = "README.md"
 license = "Apache-2.0"

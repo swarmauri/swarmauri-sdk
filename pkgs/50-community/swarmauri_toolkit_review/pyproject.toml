@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_toolkit_review"
-version = "0.1.0"
+version = "0.1.1"
 description = "Check repository requirements, work evidence and missing data through Python, CLI and local MCP tools."
 readme = "README.md"
 license = "Apache-2.0"
@@ -17,7 +17,7 @@ classifiers = [
 ]
 dependencies = [
     "swarmauri_parameter_default>=0.1.0,<0.2",
-"swarmauri_knowledgearchive_capability>=0.1.0,<0.2", "swarmauri_measurement_normalizeddeficiency>=0.1.0,<0.2", "swarmauri_evaluator_convergence>=0.1.0,<0.2", "swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13", "pydantic>=2.10,<3", "swarmauri_evaluator_composite>=0.1.0,<0.2", "swarmauri_evaluatorpool_default>=0.1.0,<0.2", "swarmauri_evaluator_missingness>=0.1.0,<0.2", "swarmauri_evaluator_package_readiness>=0.1.0,<0.2"]
+"swarmauri_knowledgearchive_capability>=0.1.1,<0.2", "swarmauri_measurement_normalizeddeficiency>=0.1.1,<0.2", "swarmauri_evaluator_convergence>=0.1.1,<0.2", "swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13", "pydantic>=2.10,<3", "swarmauri_evaluator_composite>=0.1.1,<0.2", "swarmauri_evaluatorpool_default>=0.1.1,<0.2", "swarmauri_evaluator_missingness>=0.1.1,<0.2", "swarmauri_evaluator_package_readiness>=0.1.1,<0.2"]
 
 license-files = ["LICENSE", "NOTICE"]
 

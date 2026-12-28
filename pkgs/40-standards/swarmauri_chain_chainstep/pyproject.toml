@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_chain_chainstep"
-version = "0.1.0"
+version = "0.1.1"
 description = "Represents a single step within an execution chain."
 readme = "README.md"
 license = "Apache-2.0"

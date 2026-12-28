@@ -1,6 +1,6 @@
 [project]
 name = "EmbedXMP"
-version = "0.11.0"
+version = "0.12.0"
 description = "Dynamic XMP embed/read/remove orchestration for Swarmauri handlers."
 license = "Apache-2.0"
 readme = "README.md"
@@ -27,7 +27,7 @@ authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_xmp_png",
+    "swarmauri_xmp_png>=0.12.0,<0.13",
 ]
 
 keywords = [
@@ -60,23 +60,23 @@ license-files = ["LICENSE", "NOTICE"]
 
 [project.optional-dependencies]
 all = [
-    "swarmauri_xmp_gif",
-    "swarmauri_xmp_jpeg",
-    "swarmauri_xmp_mp4",
-    "swarmauri_xmp_pdf",
-    "swarmauri_xmp_png",
-    "swarmauri_xmp_svg",
-    "swarmauri_xmp_tiff",
-    "swarmauri_xmp_webp",
+    "swarmauri_xmp_gif>=0.12.0,<0.13",
+    "swarmauri_xmp_jpeg>=0.12.0,<0.13",
+    "swarmauri_xmp_mp4>=0.12.0,<0.13",
+    "swarmauri_xmp_pdf>=0.12.0,<0.13",
+    "swarmauri_xmp_png>=0.12.0,<0.13",
+    "swarmauri_xmp_svg>=0.12.0,<0.13",
+    "swarmauri_xmp_tiff>=0.12.0,<0.13",
+    "swarmauri_xmp_webp>=0.12.0,<0.13",
 ]
-gif = ["swarmauri_xmp_gif"]
-jpeg = ["swarmauri_xmp_jpeg"]
-mp4 = ["swarmauri_xmp_mp4"]
-pdf = ["swarmauri_xmp_pdf"]
-png = ["swarmauri_xmp_png"]
-svg = ["swarmauri_xmp_svg"]
-tiff = ["swarmauri_xmp_tiff"]
-webp = ["swarmauri_xmp_webp"]
+gif = ["swarmauri_xmp_gif>=0.12.0,<0.13"]
+jpeg = ["swarmauri_xmp_jpeg>=0.12.0,<0.13"]
+mp4 = ["swarmauri_xmp_mp4>=0.12.0,<0.13"]
+pdf = ["swarmauri_xmp_pdf>=0.12.0,<0.13"]
+png = ["swarmauri_xmp_png>=0.12.0,<0.13"]
+svg = ["swarmauri_xmp_svg>=0.12.0,<0.13"]
+tiff = ["swarmauri_xmp_tiff>=0.12.0,<0.13"]
+webp = ["swarmauri_xmp_webp>=0.12.0,<0.13"]
 
 [project.urls]
 Homepage = "https://github.com/swarmauri/swarmauri-sdk"

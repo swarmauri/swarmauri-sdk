@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_pop_wimse"
-version = "0.1.0"
+version = "0.1.1"
 description = "Ed25519 workload proof signing and verification"
 license = "Apache-2.0"
 readme = "README.md"
@@ -25,7 +25,7 @@ dependencies = [
     "pydantic>=2",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_crypto_openssl",
+    "swarmauri_crypto_openssl>=0.1.1,<0.2",
 ]
 keywords = [
     'swarmauri',

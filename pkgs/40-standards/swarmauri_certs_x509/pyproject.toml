@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_certs_x509"
-version = "0.11.0"
+version = "0.12.0"
 description = "X.509 certificate service for Swarmauri"
 license = "Apache-2.0"
 readme = "README.md"
@@ -23,8 +23,8 @@ classifiers = [
 dependencies = [
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_keyprovider_local",
-    "swarmauri_keyprovider_inmemory",
+    "swarmauri_keyprovider_local>=0.12.0,<0.13",
+    "swarmauri_keyprovider_inmemory>=0.12.0,<0.13",
     "cryptography",
 ]
 keywords = [

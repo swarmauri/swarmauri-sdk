@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_transport_h2"
-version = "0.11.0"
+version = "0.12.0"
 description = "HTTP/2 transport adapter built on the Swarmauri H2 mux." 
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
@@ -9,7 +9,7 @@ license = "Apache-2.0"
 dependencies = [
     "swarmauri-base>=0.12.0,<0.13",
     "swarmauri-core>=0.12.0,<0.13",
-    "swarmauri_transport_h2mux",
+    "swarmauri_transport_h2mux>=0.12.0,<0.13",
 ]
 keywords = [
     "swarmauri",

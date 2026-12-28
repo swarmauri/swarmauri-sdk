@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_model_boundedllama"
-version = "0.1.1"
+version = "0.1.2"
 description = "Generate text offline from a local Llama checkpoint with bounded greedy decoding."
 readme = "README.md"
 license = "Apache-2.0"

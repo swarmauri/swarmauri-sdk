@@ -8,7 +8,7 @@ from swarmauri_similarity_simplematching import SimpleMatchingSimilarity
 @pytest.mark.unit
 def test_registration():
     dist = distribution("swarmauri_similarity_simplematching")
-    assert dist.version == "0.1.0"
+    assert dist.version == "0.1.1"
     (entry,) = dist.entry_points.select(
         group="swarmauri.similarities", name="SimpleMatchingSimilarity"
     )

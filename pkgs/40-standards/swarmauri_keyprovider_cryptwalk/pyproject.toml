@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_keyprovider_cryptwalk"
-version = "0.11.0"
+version = "0.12.0"
 description = "Adapt create, metadata lookup and destroy to opaque Cryptwalk references"
 readme = "README.md"
 requires-python = ">=3.11,<3.16"

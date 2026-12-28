@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_regression"
-version = "0.1.0"
+version = "0.1.1"
 description = "Measure the share of prior successes lost after a change."
 readme = "README.md"
 license = "Apache-2.0"

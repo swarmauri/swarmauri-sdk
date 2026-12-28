@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_browser_webdriver"
-version = "0.1.0"
+version = "0.1.1"
 description = "Navigate and interact through WebDriver Classic sessions."
 readme = "README.md"
 license = "Apache-2.0"
@@ -17,7 +17,7 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["swarmauri_base>=0.12.0,<0.13", "swarmauri_core>=0.12.0,<0.13", "swarmauri_client_webdriver"]
+dependencies = ["swarmauri_base>=0.12.0,<0.13", "swarmauri_core>=0.12.0,<0.13", "swarmauri_client_webdriver>=0.1.1,<0.2"]
 
 [project.urls]
 Repository = "https://github.com/swarmauri/swarmauri-sdk"

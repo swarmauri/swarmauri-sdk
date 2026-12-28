@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_toolkit_skillset"
-version = "0.1.0"
+version = "0.1.1"
 description = "Compose tools that discover, activate, and read agent skills."
 readme = "README.md"
 license = "Apache-2.0"
@@ -17,7 +17,7 @@ classifiers = [
 ]
 dependencies = [
     "swarmauri_core>=0.12.0,<0.13",
-"swarmauri_base>=0.12.0,<0.13","swarmauri_tool_listskills>=0.1.0,<0.2","swarmauri_tool_inspectskill>=0.1.0,<0.2","swarmauri_tool_activateskill>=0.1.0,<0.2","swarmauri_tool_readskillresource>=0.1.0,<0.2"]
+"swarmauri_base>=0.12.0,<0.13","swarmauri_tool_listskills>=0.1.1,<0.2","swarmauri_tool_inspectskill>=0.1.1,<0.2","swarmauri_tool_activateskill>=0.1.1,<0.2","swarmauri_tool_readskillresource>=0.1.1,<0.2"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]

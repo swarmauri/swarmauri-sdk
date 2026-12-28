@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_norm_generallp"
-version = "0.1.1"
+version = "0.1.2"
 description = "General Lp norm implementation with parameter p in [1, ∞)."
 readme = "README.md"
 license = "Apache-2.0"

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_tool_getmethodsignature"
-version = "0.11.0"
+version = "0.12.0"
 description = "A tool that retrieves method signatures from Python source code."
 license = "Apache-2.0"
 readme = "README.md"

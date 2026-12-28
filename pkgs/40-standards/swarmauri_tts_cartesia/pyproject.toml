@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_tts_cartesia"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "Alpha Swarmauri Cartesia text-to-speech provider with file synthesis, async execution, streaming and bounded batches; live API verification pending."
 license = "Apache-2.0"
 readme = "README.md"

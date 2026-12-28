@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_innerproduct_euclidean"
-version = "0.1.0"
+version = "0.1.1"
 description = "Euclidean Inner Product implementation for real-valued vectors."
 readme = "README.md"
 license = "Apache-2.0"

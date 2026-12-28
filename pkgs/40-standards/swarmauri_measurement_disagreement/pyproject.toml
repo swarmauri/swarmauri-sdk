@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_disagreement"
-version = "0.1.0"
+version = "0.1.1"
 description = "Measure disagreement on aligned boolean vectors."
 readme = "README.md"
 license = "Apache-2.0"

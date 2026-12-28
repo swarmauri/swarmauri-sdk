@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_crypto_openssl"
-version = "0.1.0"
+version = "0.1.1"
 description = "OpenSSL EVP authenticated encryption and key wrapping"
 license = "Apache-2.0"
 readme = "README.md"

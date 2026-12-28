@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_evaluator_missingness"
-version = "0.1.0"
+version = "0.1.1"
 description = "Measure missing data, work and package expectations against aligned reference rates."
 readme = "README.md"
 license = "Apache-2.0"
@@ -15,7 +15,7 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["swarmauri_divergence_jensen_shannon>=0.1.0,<0.2", "swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13", "pydantic>=2.10,<3", "pandas", "swarmauri_measurement_missingness>=0.1.0,<0.2", "swarmauri_metric_euclidean>=0.1.0,<0.2", "swarmauri_divergence_kl>=0.1.0,<0.2"]
+dependencies = ["swarmauri_divergence_jensen_shannon>=0.1.1,<0.2", "swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13", "pydantic>=2.10,<3", "pandas", "swarmauri_measurement_missingness>=0.1.3,<0.2", "swarmauri_metric_euclidean>=0.1.3,<0.2", "swarmauri_divergence_kl>=0.1.1,<0.2"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]

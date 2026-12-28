@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_optimizer_utility"
-version = "0.1.0"
+version = "0.1.1"
 description = "Rank feasible actions by expected weighted benefit per unit of cost."
 readme = "README.md"
 license = "Apache-2.0"

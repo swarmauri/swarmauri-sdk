@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_knowledgecompleteness"
-version = "0.1.0"
+version = "0.1.1"
 description = "Measure the share of criteria ever demonstrated in aligned history."
 readme = "README.md"
 license = "Apache-2.0"

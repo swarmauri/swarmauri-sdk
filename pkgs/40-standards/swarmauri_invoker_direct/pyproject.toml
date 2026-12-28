@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_invoker_direct"
-version = "0.1.0"
+version = "0.1.1"
 description = "Call a synchronous or asynchronous Python handler with scoped arguments."
 readme = "README.md"
 license = "Apache-2.0"

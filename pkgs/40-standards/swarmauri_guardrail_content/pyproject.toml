@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_guardrail_content"
-version = "0.1.0"
+version = "0.1.1"
 description = "Reject case-insensitive literal substrings in nested text values."
 readme = "README.md"
 license = "Apache-2.0"

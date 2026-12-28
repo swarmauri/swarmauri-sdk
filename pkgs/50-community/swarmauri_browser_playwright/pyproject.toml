@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_browser_playwright"
-version = "0.1.0"
+version = "0.1.1"
 description = "Control Chromium, Firefox and WebKit pages with Playwright."
 readme = "README.md"
 license = "Apache-2.0"

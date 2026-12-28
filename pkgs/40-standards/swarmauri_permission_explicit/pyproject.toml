@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_permission_explicit"
-version = "0.1.1"
+version = "0.1.2"
 description = "Evaluate exact action resource and tenant permissions."
 readme = "README.md"
 license = "Apache-2.0"

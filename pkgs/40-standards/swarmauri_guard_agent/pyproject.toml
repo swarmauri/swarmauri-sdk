@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_guard_agent"
-version = "0.1.0"
+version = "0.1.1"
 description = "Apply agent policies to matching contexts."
 readme = "README.md"
 license = "Apache-2.0"

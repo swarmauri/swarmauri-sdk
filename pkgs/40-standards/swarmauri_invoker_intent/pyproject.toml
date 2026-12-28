@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_invoker_intent"
-version = "0.1.0"
+version = "0.1.1"
 description = "Route resolved prompts through an authorized invocation binding."
 readme = "README.md"
 license = "Apache-2.0"

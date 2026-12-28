@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_guardrail_tooldependency"
-version = "0.1.0"
+version = "0.1.1"
 description = "Require successful prerequisite tools."
 readme = "README.md"
 license = "Apache-2.0"

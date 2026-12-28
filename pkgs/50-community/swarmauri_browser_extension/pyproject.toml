@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_browser_extension"
-version = "0.1.0"
+version = "0.1.1"
 description = "Control an authorized tab through an extension messaging bridge."
 readme = "README.md"
 license = "Apache-2.0"

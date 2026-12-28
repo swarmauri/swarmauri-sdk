@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_divergence_itakura_saito"
-version = "0.1.0"
+version = "0.1.1"
 description = "Compare strictly positive finite power spectra using scale invariant directed costs."
 readme = "README.md"
 license = "Apache-2.0"

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_innerproduct_frobeniusreal"
-version = "0.1.0"
+version = "0.1.1"
 description = "Implementation of the Frobenius inner product for real-valued matrices."
 readme = "README.md"
 license = "Apache-2.0"

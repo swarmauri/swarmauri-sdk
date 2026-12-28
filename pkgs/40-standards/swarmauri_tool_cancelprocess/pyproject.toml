@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_tool_cancelprocess"
-version = "0.1.0"
+version = "0.1.1"
 description = "Cancel a running process by handle."
 readme = "README.md"
 license = "Apache-2.0"

@@ -15,7 +15,7 @@ def test_readme_example_sources():
 @pytest.mark.unit
 def test_component_entry_point():
     distribution = metadata.distribution("swarmauri_skill_image_signing")
-    assert distribution.version == "0.1.0"
+    assert distribution.version == "0.1.1"
     entry = next(
         ep
         for ep in distribution.entry_points

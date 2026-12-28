@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_policy_negativeknowledge"
-version = "0.1.0"
+version = "0.1.1"
 description = "Exclude rejected candidate identities only within their matching evidence scope."
 readme = "README.md"
 license = "Apache-2.0"

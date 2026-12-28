@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_benchmark_evolution"
-version = "0.1.0"
+version = "0.1.1"
 description = "Measure verified check coverage after non-regressing selection across tasks."
 readme = "README.md"
 license = "Apache-2.0"
@@ -18,7 +18,7 @@ classifiers = [
 dependencies = [
 
     "swarmauri_core>=0.12.0,<0.13",
-"swarmauri_experiment_paired>=0.1.0", "swarmauri_base>=0.12.0,<0.13"]
+"swarmauri_experiment_paired>=0.1.1,<0.2", "swarmauri_base>=0.12.0,<0.13"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]

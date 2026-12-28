@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_taskstrategy_roundrobin"
-version = "0.1.0"
+version = "0.1.1"
 description = "Round-robin task assignment strategy."
 readme = "README.md"
 license = "Apache-2.0"

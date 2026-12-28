@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_semimetric_jensen_shannon"
-version = "0.1.0"
+version = "0.1.1"
 description = "Compare aligned probability vectors using Jensen-Shannon divergence in nats."
 readme = "README.md"
 license = "Apache-2.0"

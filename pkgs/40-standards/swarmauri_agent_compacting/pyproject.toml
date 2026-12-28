@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_agent_compacting"
-version = "0.1.0"
+version = "0.1.1"
 description = "Swarmauri text agent with manual and token-triggered conversation compaction."
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
@@ -12,7 +12,7 @@ dependencies = [
     "swarmauri_message_human>=0.1.0,<0.2",
     "swarmauri_message_system>=0.1.0,<0.2",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_conversation_compacting>=0.1.0",
+    "swarmauri_conversation_compacting>=0.1.1,<0.2",
     "swarmauri_core>=0.12.0,<0.13",
 ]
 classifiers = [

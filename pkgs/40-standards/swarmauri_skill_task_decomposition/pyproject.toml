@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_skill_task_decomposition"
-version = "0.1.0"
+version = "0.1.1"
 description = "Break an objective into ordered units with observable completion criteria."
 readme = "README.md"
 license = "Apache-2.0"

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_prompt_promptmatrix"
-version = "0.1.0"
+version = "0.1.1"
 description = "Prompt Matrix implementation for Swarmauri prompts."
 readme = "README.md"
 license = "Apache-2.0"

@@ -11,7 +11,7 @@ from swarmauri_evaluator_conformance import ConformanceEvaluator
 
 @pytest.mark.unit
 def test_entry_point():
-    assert distribution("swarmauri_evaluator_conformance").version == "0.1.0"
+    assert distribution("swarmauri_evaluator_conformance").version == "0.1.1"
     (entry,) = distribution(
         "swarmauri_evaluator_conformance"
     ).entry_points.select(

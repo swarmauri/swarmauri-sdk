@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_guard_default"
-version = "0.1.0"
+version = "0.1.1"
 description = "Apply a fixed sequence of guardrails to every operation."
 readme = "README.md"
 license = "Apache-2.0"

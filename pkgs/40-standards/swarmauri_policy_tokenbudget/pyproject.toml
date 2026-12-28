@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_policy_tokenbudget"
-version = "0.1.0"
+version = "0.1.1"
 description = "Reserve up to three model calls per persistent ledger with framed input and output limits."
 readme = "README.md"
 license = "Apache-2.0"

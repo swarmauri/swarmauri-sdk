@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_promptsampler_default"
-version = "0.1.0"
+version = "0.1.1"
 description = "Select prompts in input order. Each call starts at the first entry and replacement cycles through the list."
 readme = "README.md"
 license = "Apache-2.0"

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_searchstrategy_grammar"
-version = "0.1.0"
+version = "0.1.1"
 description = "Enumerate a finite product of named grammar slots subject to a predicate."
 readme = "README.md"
 license = "Apache-2.0"

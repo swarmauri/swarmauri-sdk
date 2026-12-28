@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_vectorstore_persistentchromadb"
-version = "0.11.1"
+version = "0.12.0"
 description = "A Persistent ChromaDB based Vector Store"
 license = "Apache-2.0"
 readme = "README.md"
@@ -22,14 +22,14 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
-    "swarmauri_document_default>=0.1.0,<0.2",
+    "swarmauri_document_default>=0.1.1,<0.2",
 
     "chromadb>=0.5.17; python_version < '3.15'",
     # Embedded Chroma requires ONNX Runtime, which has no CPython 3.15 wheel.
     "chromadb-client>=1.5.9; python_version >= '3.15'",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_embedding_doc2vec",
+    "swarmauri_embedding_doc2vec>=0.12.0,<0.13",
 ]
 keywords = [
     "swarmauri",

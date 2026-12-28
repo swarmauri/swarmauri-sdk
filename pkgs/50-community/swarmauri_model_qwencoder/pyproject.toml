@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_model_qwencoder"
-version = "0.1.1"
+version = "0.1.2"
 description = "Generate code offline with the pinned Qwen2.5-Coder-1.5B-Instruct checkpoint and ChatML framing."
 readme = "README.md"
 license = "Apache-2.0"

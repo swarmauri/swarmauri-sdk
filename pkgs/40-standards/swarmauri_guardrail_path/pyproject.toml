@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_guardrail_path"
-version = "0.1.0"
+version = "0.1.1"
 description = "Restrict resolved paths to configured local roots."
 readme = "README.md"
 license = "Apache-2.0"

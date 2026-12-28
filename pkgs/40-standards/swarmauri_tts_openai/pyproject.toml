@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_tts_openai"
-version = "0.1.0a3"
+version = "0.1.0a4"
 description = "Alpha compatibility adapter for deprecated OpenAI Speech models (shutdown 2027-01-06) with file synthesis, async execution, streaming and bounded batches; live API verification pending."
 license = "Apache-2.0"
 readme = "README.md"

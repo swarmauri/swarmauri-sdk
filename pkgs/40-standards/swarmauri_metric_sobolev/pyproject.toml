@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_metric_sobolev"
-version = "0.1.1"
+version = "0.1.2"
 description = "A metric derived from the Sobolev norm."
 readme = "README.md"
 license = "Apache-2.0"
@@ -15,7 +15,7 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["numpy", "pydantic>=2.9.2", "swarmauri_base>=0.12.0,<0.13", "swarmauri_core>=0.12.0,<0.13", "swarmauri_norm_sobolev>=0.1.0,<0.2", "swarmauri_vector_default>=0.1.0,<0.2"]
+dependencies = ["numpy", "pydantic>=2.9.2", "swarmauri_base>=0.12.0,<0.13", "swarmauri_core>=0.12.0,<0.13", "swarmauri_norm_sobolev>=0.1.2,<0.2", "swarmauri_vector_default>=0.1.1,<0.2"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]

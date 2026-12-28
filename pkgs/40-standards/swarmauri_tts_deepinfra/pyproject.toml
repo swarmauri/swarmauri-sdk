@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_tts_deepinfra"
-version = "0.1.0a2"
+version = "0.1.0a3"
 description = "Alpha Swarmauri deepinfra text-to-speech provider with file synthesis, async execution, streaming and bounded batches; live API verification pending."
 license = "Apache-2.0"
 readme = "README.md"

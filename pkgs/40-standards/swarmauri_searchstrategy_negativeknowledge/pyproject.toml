@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_searchstrategy_negativeknowledge"
-version = "0.1.0"
+version = "0.1.1"
 description = "Skip disproven edits only in the matching archived evaluation context."
 readme = "README.md"
 license = "Apache-2.0"
@@ -17,7 +17,7 @@ classifiers = [
 ]
 dependencies = [
     "swarmauri_core>=0.12.0,<0.13",
-"swarmauri_policy_negativeknowledge>=0.1.0", "swarmauri_knowledgearchive_negative>=0.1.0", "swarmauri_base>=0.12.0,<0.13"]
+"swarmauri_policy_negativeknowledge>=0.1.1,<0.2", "swarmauri_knowledgearchive_negative>=0.1.1,<0.2", "swarmauri_base>=0.12.0,<0.13"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]

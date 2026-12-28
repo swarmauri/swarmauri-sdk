@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_tool_writestdin"
-version = "0.1.0"
+version = "0.1.1"
 description = "Write text to an existing process or close its input."
 readme = "README.md"
 license = "Apache-2.0"

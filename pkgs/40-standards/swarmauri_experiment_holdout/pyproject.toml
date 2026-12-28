@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_experiment_holdout"
-version = "0.1.0"
+version = "0.1.1"
 description = "Score a frozen development winner once on separate validation checks."
 readme = "README.md"
 license = "Apache-2.0"

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_tool_registerruntimetool"
-version = "0.1.0"
+version = "0.1.1"
 description = "Register a tool in a runtime toolkit."
 readme = "README.md"
 license = "Apache-2.0"

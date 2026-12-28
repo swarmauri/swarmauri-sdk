@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_guard_operation"
-version = "0.1.0"
+version = "0.1.1"
 description = "Select guardrails by exact operation name and deny unconfigured operations."
 readme = "README.md"
 license = "Apache-2.0"

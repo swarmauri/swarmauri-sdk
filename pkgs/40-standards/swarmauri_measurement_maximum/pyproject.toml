@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_maximum"
-version = "0.1.2"
+version = "0.1.3"
 description = "Find the largest number in a list or pandas Series."
 readme = "README.md"
 license = "Apache-2.0"

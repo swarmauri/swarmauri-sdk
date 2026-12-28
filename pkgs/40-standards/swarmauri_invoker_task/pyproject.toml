@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_invoker_task"
-version = "0.1.0"
+version = "0.1.1"
 description = "Start a checkpointed execution under an existing task and named driver."
 readme = "README.md"
 license = "Apache-2.0"

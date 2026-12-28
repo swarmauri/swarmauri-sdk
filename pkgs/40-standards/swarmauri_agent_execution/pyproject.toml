@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_agent_execution"
-version = "0.1.0"
+version = "0.1.1"
 description = "Coordinate bounded task decisions, checkpoints and human review."
 readme = "README.md"
 license = "Apache-2.0"

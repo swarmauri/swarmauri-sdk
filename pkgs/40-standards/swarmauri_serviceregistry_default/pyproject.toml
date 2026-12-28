@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_serviceregistry_default"
-version = "0.1.0"
+version = "0.1.1"
 description = "Concrete implementation of the ServiceRegistryBase."
 readme = "README.md"
 license = "Apache-2.0"

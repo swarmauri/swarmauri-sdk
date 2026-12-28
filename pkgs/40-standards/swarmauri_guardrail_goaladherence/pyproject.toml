@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_guardrail_goaladherence"
-version = "0.1.0"
+version = "0.1.1"
 description = "Require a minimum goal alignment score."
 readme = "README.md"
 license = "Apache-2.0"

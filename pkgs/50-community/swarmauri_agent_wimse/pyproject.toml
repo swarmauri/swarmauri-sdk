@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_agent_wimse"
-version = "0.1.1"
+version = "0.1.2"
 description = "Run a WIMSE-authenticated research agent with a delegated file read tool."
 readme = "README.md"
 license = "Apache-2.0"
@@ -20,7 +20,7 @@ dependencies = [
     "swarmauri_conversation_default>=0.1.0,<0.2",
     "swarmauri_parameter_default>=0.1.0,<0.2",
     "swarmauri_toolkit_default>=0.1.0,<0.2",
-    "swarmauri_agent_tool>=0.1.0,<0.2",
+    "swarmauri_agent_tool>=0.1.1,<0.2",
 
     "swarmauri_base>=0.12.0,<0.13",
     "pydantic>=2",
@@ -57,7 +57,7 @@ build-backend = "poetry.core.masonry.api"
 dev = [
     "readme-standards==0.1.6; python_version >= '3.11'",
     "swarmauri_message_agent>=0.1.0,<0.2",
-    "swarmauri_agent_simpleconversation>=0.1.0,<0.2",
+    "swarmauri_agent_simpleconversation>=0.1.1,<0.2",
     "swarmauri_llm_openai",
 "pytest>=8.0", "ruff>=0.9.9"]
 
