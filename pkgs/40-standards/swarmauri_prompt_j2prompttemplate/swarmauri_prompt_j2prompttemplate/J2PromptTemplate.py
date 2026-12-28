@@ -181,25 +181,6 @@ class J2PromptTemplate(PromptTemplateBase):
 
         self.template = fallback_env.get_template(template_name)
 
-    def generate_prompt(self, variables: Dict[str, Any] = None) -> str:
-        """
-        Generates a prompt by rendering the current template with the provided
-        variables.
-
-        - If `template` is a literal string, it is compiled on the fly.
-        - If it is already a compiled Template (loaded via FilePath), it is
-          rendered directly.
-        """
-        variables = variables if variables else self.variables
-        return self.fill(variables)
-
-    def __call__(self, variables: Optional[Dict[str, Any]] = None) -> str:
-        """
-        Allows the instance to be called directly to generate a prompt.
-        """
-        variables = variables if variables else self.variables
-        return self.fill(variables)
-
     def fill(self, variables: Dict[str, Any] = None) -> str:
         """
         Renders the template with the provided variables.

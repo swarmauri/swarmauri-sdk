@@ -9,7 +9,7 @@ class IParameter(ABC):
     name: str
     description: str
     required: bool
-    input_type: str
+    input_type: str | list[str]
 
     @abstractmethod
     def get_name(self) -> str:

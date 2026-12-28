@@ -1,6 +1,6 @@
 from abc import abstractmethod
 import logging
-from typing import Any, Literal, TypeVar
+from typing import Any, TypeVar
 
 from pydantic import BaseModel, ConfigDict, PrivateAttr
 from swarmauri_core.inner_products.IInnerProduct import IInnerProduct
@@ -53,7 +53,7 @@ class UseInnerProductMixin(IUseInnerProduct, BaseModel):
             f"{inner_product}"
         )
 
-    def get_inner_product(self) -> Literal[IInnerProduct]:
+    def get_inner_product(self) -> IInnerProduct:
         """
         Get the inner product implementation used by this component.
 

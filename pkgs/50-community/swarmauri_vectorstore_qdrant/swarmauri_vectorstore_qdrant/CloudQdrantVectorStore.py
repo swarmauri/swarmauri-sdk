@@ -11,7 +11,10 @@ from qdrant_client.models import (
 
 from swarmauri_document_default import Document
 
-from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
+from swarmauri_base.vector_stores.VectorStoreBase import (
+    VectorStoreBase,
+    document_keywords,
+)
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
     VectorStoreRetrieveMixin,
 )
@@ -150,12 +153,13 @@ class CloudQdrantVectorStore(
         ]
         self.client.upsert(self.collection_name, points=points)
 
-    def get_document(self, id: str) -> Union[Document, None]:
+    @document_keywords
+    def get_document(self, doc_id: str) -> Union[Document, None]:
         """
         Retrieve a single document by its identifier.
 
         Parameters:
-            id (str): The unique identifier of the document to retrieve.
+            doc_id (str): The unique identifier of the document to retrieve.
 
         Returns:
             Union[Document, None]: The requested document if found; otherwise,
@@ -163,12 +167,14 @@ class CloudQdrantVectorStore(
         """
         response = self.client.retrieve(
             collection_name=self.collection_name,
-            ids=[id],
+            ids=[doc_id],
         )
         if response:
             payload = response[0].payload
             return Document(
-                id=id, content=payload["content"], metadata=payload["metadata"]
+                id=doc_id,
+                content=payload["content"],
+                metadata=payload["metadata"],
             )
         return None
 
@@ -192,21 +198,23 @@ class CloudQdrantVectorStore(
             for doc in response[0]
         ]
 
-    def delete_document(self, id: str) -> None:
+    @document_keywords
+    def delete_document(self, doc_id: str) -> None:
         """
         Delete a document from the document store by its identifier.
 
         Parameters:
-            id (str): The unique identifier of the document to delete.
+            doc_id (str): The unique identifier of the document to delete.
         """
-        self.client.delete(self.collection_name, points_selector=[id])
+        self.client.delete(self.collection_name, points_selector=[doc_id])
 
-    def update_document(self, id: str, updated_document: Document) -> None:
+    @document_keywords
+    def update_document(self, doc_id: str, updated_document: Document) -> None:
         """
         Update a document in the document store.
 
         Parameters:
-            id (str): The unique identifier of the document to update.
+            doc_id (str): The unique identifier of the document to update.
             updated_document (Document): The updated document instance.
         """
         # Precompute the embedding outside the update process
@@ -224,7 +232,7 @@ class CloudQdrantVectorStore(
             self.collection_name,
             points=[
                 PointStruct(
-                    id=id,
+                    id=doc_id,
                     vector=document_vector,
                     payload={
                         "content": updated_document.content,

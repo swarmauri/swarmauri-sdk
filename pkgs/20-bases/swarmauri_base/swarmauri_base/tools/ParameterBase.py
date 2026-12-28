@@ -11,5 +11,4 @@ class ParameterBase(ParameterData, ComponentBase):
     """Compatibility adapter for registered Parameter components."""
 
     resource: str | None = Field(default=ResourceTypes.PARAMETER.value)
-    input_type: str
     type: str = "ComponentBase"

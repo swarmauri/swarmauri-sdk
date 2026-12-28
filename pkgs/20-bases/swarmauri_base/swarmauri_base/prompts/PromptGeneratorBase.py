@@ -26,7 +26,9 @@ class PromptGeneratorBase(IPrompt, ITemplate, ComponentBase):
     def set_template(self, template: str) -> None:
         self.template = template
 
-    def set_variables(self, variables: list[dict[str, Any]]) -> None:
+    def set_variables(
+        self, variables: list[dict[str, Any]] | dict[str, Any]
+    ) -> None:
         self.variables = variables
 
     def generate_prompt(
@@ -44,12 +46,17 @@ class PromptGeneratorBase(IPrompt, ITemplate, ComponentBase):
         variables = {**(variables or {}), **kwargs}
         return self.template.format(**variables)
 
-    def __call__(self) -> Generator[str, None, None]:
-        """
-        Returns a generator that yields prompts constructed from the template
-        and
-        each set of variables in the variables list.
-        """
-        for variables_set in self.variables:
-            yield self.generate_prompt(variables_set)
-        self.variables = []
+    def __call__(self, **kwargs: Any) -> str:
+        """Render a single prompt, consuming one stored row if needed."""
+        return self.generate_prompt(**kwargs)
+
+    def iter_prompts(self) -> Generator[str, None, None]:
+        """Consume stored bindings one prompt at a time."""
+        if isinstance(self.variables, dict):
+            yield self.generate_prompt(self.variables)
+            return
+        while self.variables:
+            yield self.generate_prompt()
+
+    def __iter__(self):
+        return self.iter_prompts()

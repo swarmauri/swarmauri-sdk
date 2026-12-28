@@ -1,0 +1,31 @@
+# Provider contract migration
+
+## Execution and evaluation
+
+Swarm returns one status record per task in input order. A timeout may be
+retried up to max_retries times after the initial attempt. Other exceptions
+produce a failed task. Only use timeout retries for operations safe to replay.
+Rebind agent_class when loading a dump. Class objects are local configuration.
+
+Evaluators accept subject or the legacy program keyword and return a score
+and metadata pair. Accessibility evaluators now share this contract. Implement
+_compute_score for custom evaluators. State providers supply deep_copy and
+container backends supply _exec. Inner product and seminorm providers must
+implement computation and their diagnostics.
+
+## Calling conventions
+
+- Call a prompt for one string. Use iter_prompts() or iter(generator) for the
+  former batch iteration behavior. Templates also accept a mapping.
+- Vector stores use doc_id and updated_document. Existing id, document and
+  new_document call forms remain available on migrated providers. Supplying
+  the same argument twice raises TypeError.
+- Pass a step to add_step. Extra bindings are scoped to the added step.
+  ContextChain also accepts its existing key and method arguments.
+- The measurement calculation contract carries its concrete input signature
+  through ParamSpec. Use typed evaluate methods for portable measurements.
+- A storage provider may reject deletion with NotImplementedError. Validate
+  keys first and never interpret rejection as a successful deletion.
+- Implement verify_http on proof verifiers. Header-based implementations call
+  _verify_header with their verification callback. Full-request verifiers
+  retain their own request processing.

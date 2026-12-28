@@ -6,7 +6,10 @@ from typing import List, Literal, Optional, Union
 import numpy as np
 from annoy import AnnoyIndex
 from pydantic import PrivateAttr
-from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
+from swarmauri_base.vector_stores.VectorStoreBase import (
+    VectorStoreBase,
+    document_keywords,
+)
 from swarmauri_base.vector_stores.VectorStoreCloudMixin import (
     VectorStoreCloudMixin,
 )
@@ -209,14 +212,15 @@ class AnnoyVectorStore(
         except Exception as e:
             raise RuntimeError(f"Failed to add documents: {str(e)}")
 
+    @document_keywords
     def get_document(
-        self, id: str, namespace: Optional[str] = ""
+        self, doc_id: str, namespace: Optional[str] = ""
     ) -> Union[Document, None]:
         """
         Retrieve a single document by its ID.
 
         Args:
-            id (str): The ID of the document to retrieve.
+            doc_id (str): The ID of the document to retrieve.
             namespace (Optional[str]): Not used in Annoy but kept for
             compatibility.
 
@@ -224,7 +228,7 @@ class AnnoyVectorStore(
             Union[Document, None]: The retrieved document, or None if not
             found.
         """
-        return self._documents.get(id)
+        return self._documents.get(doc_id)
 
     def get_all_documents(
         self, namespace: Optional[str] = ""
@@ -241,22 +245,25 @@ class AnnoyVectorStore(
         """
         return list(self._documents.values())
 
-    def delete_document(self, id: str, namespace: Optional[str] = "") -> None:
+    @document_keywords
+    def delete_document(
+        self, doc_id: str, namespace: Optional[str] = ""
+    ) -> None:
         """
         Delete a single document.
         Note: This requires rebuilding the index.
 
         Args:
-            id (str): The ID of the document to delete.
+            doc_id (str): The ID of the document to delete.
             namespace (Optional[str]): Not used in Annoy but kept for
             compatibility.
         """
         try:
-            if id in self._documents:
+            if doc_id in self._documents:
                 index_path = self._index_path()
-                del self._documents[id]
-                index = self._id_to_index[id]
-                del self._id_to_index[id]
+                del self._documents[doc_id]
+                index = self._id_to_index[doc_id]
+                del self._id_to_index[doc_id]
                 del self._index_to_id[index]
                 # Rebuild index with remaining documents
                 self.client = AnnoyIndex(self.vector_size, "angular")
@@ -266,7 +273,7 @@ class AnnoyVectorStore(
                 self.client.build(10)
                 self.client.save(index_path)
         except Exception as e:
-            raise RuntimeError(f"Failed to delete document {id}: {str(e)}")
+            raise RuntimeError(f"Failed to delete document {doc_id}: {str(e)}")
 
     def clear_documents(self, namespace: Optional[str] = "") -> None:
         """
@@ -282,24 +289,28 @@ class AnnoyVectorStore(
         except Exception as e:
             raise RuntimeError(f"Failed to clear documents: {str(e)}")
 
+    @document_keywords
     def update_document(
-        self, id: str, document: Document, namespace: Optional[str] = ""
+        self,
+        doc_id: str,
+        updated_document: Document,
+        namespace: Optional[str] = "",
     ) -> None:
         """
         Update a document.
         Note: This requires rebuilding the index.
 
         Args:
-            id (str): The ID of the document to update.
+            doc_id (str): The ID of the document to update.
             document (Document): The updated document.
             namespace (Optional[str]): Not used in Annoy but kept for
             compatibility.
         """
         try:
-            self.delete_document(id, namespace)
-            self.add_document(document, namespace)
+            self.delete_document(doc_id, namespace)
+            self.add_document(updated_document, namespace)
         except Exception as e:
-            raise RuntimeError(f"Failed to update document {id}: {str(e)}")
+            raise RuntimeError(f"Failed to update document {doc_id}: {str(e)}")
 
     def document_count(self, namespace: Optional[str] = "") -> int:
         """

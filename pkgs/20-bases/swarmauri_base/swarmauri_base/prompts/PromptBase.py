@@ -21,7 +21,7 @@ class PromptBase(IPrompt, ComponentBase):
     )
     type: Literal["PromptBase"] = "PromptBase"
 
-    def __call__(self):
+    def __call__(self, **kwargs: object) -> str:
         """
         Enables the instance to be callable, allowing direct retrieval of the
         message.
@@ -32,7 +32,7 @@ class PromptBase(IPrompt, ComponentBase):
         Returns:
         - str: The current message stored in the prompt.
         """
-        return self.prompt
+        return self.prompt.format(**kwargs) if kwargs else self.prompt
 
     def set_prompt(self, prompt: str):
         """

@@ -6,7 +6,10 @@ from pinecone import ServerlessSpec
 
 from swarmauri_document_default import Document
 
-from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
+from swarmauri_base.vector_stores.VectorStoreBase import (
+    VectorStoreBase,
+    document_keywords,
+)
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
     VectorStoreRetrieveMixin,
 )
@@ -194,14 +197,15 @@ class PineconeVectorStore(
                     )
                 )
 
+    @document_keywords
     def get_document(
-        self, id: str, namespace: Optional[str] = ""
+        self, doc_id: str, namespace: Optional[str] = ""
     ) -> Union[Document, None]:
         """
         Retrieve a single document from the Pinecone index by its ID.
 
         Args:
-            id (str): The ID of the document to retrieve.
+            doc_id (str): The ID of the document to retrieve.
             namespace (Optional[str]): The namespace to search in. Defaults to
             "".
 
@@ -211,17 +215,17 @@ class PineconeVectorStore(
 
         """
         try:
-            result = self.client.fetch(ids=[id], namespace=namespace)
-            if id in result["vectors"]:
-                vector = result["vectors"][id]
+            result = self.client.fetch(ids=[doc_id], namespace=namespace)
+            if doc_id in result["vectors"]:
+                vector = result["vectors"][doc_id]
                 return Document(
-                    id=id,
+                    id=doc_id,
                     content=vector["metadata"].get("content", ""),
                     metadata=vector["metadata"] or {},
                 )
             return None
         except Exception as e:
-            raise RuntimeError(f"Failed to get document {id}: {str(e)}")
+            raise RuntimeError(f"Failed to get document {doc_id}: {str(e)}")
 
     def _get_ids_from_query(self, input_vector):
         """
@@ -290,20 +294,23 @@ class PineconeVectorStore(
         except Exception as e:
             raise RuntimeError(f"Failed to get all documents: {str(e)}")
 
-    def delete_document(self, id: str, namespace: Optional[str] = "") -> None:
+    @document_keywords
+    def delete_document(
+        self, doc_id: str, namespace: Optional[str] = ""
+    ) -> None:
         """
         Delete a single document from the Pinecone index.
 
         Args:
-            id (str): The ID of the document to delete.
+            doc_id (str): The ID of the document to delete.
             namespace (Optional[str]): The namespace to delete from. Defaults
             to "".
 
         """
         try:
-            self.client.delete(ids=[id], namespace=namespace)
+            self.client.delete(ids=[doc_id], namespace=namespace)
         except Exception as e:
-            raise RuntimeError(f"Failed to delete document {id}: {str(e)}")
+            raise RuntimeError(f"Failed to delete document {doc_id}: {str(e)}")
 
     def clear_documents(self, namespace: Optional[str] = "") -> None:
         """
@@ -320,14 +327,18 @@ class PineconeVectorStore(
                 f"Failed to clear documents in namespace {namespace}: {str(e)}"
             )
 
+    @document_keywords
     def update_document(
-        self, id: str, document: Document, namespace: Optional[str] = ""
+        self,
+        doc_id: str,
+        updated_document: Document,
+        namespace: Optional[str] = "",
     ) -> None:
         """
         Update a document in the Pinecone index.
 
         Args:
-            id (str): The ID of the document to update.
+            doc_id (str): The ID of the document to update.
             document (Document): The updated document.
             namespace (Optional[str]): The namespace of the document. Defaults
             to "".
@@ -335,19 +346,19 @@ class PineconeVectorStore(
         """
         try:
             embedding = (
-                self._embedder.transform([document.content])[0]
+                self._embedder.transform([updated_document.content])[0]
                 .to_numpy()
                 .tolist()
             )
-            document.metadata["content"] = document.content
+            updated_document.metadata["content"] = updated_document.content
             self.client.update(
-                id=id,
+                id=doc_id,
                 values=embedding,
-                set_metadata=document.metadata,
+                set_metadata=updated_document.metadata,
                 namespace=namespace,
             )
         except Exception as e:
-            raise RuntimeError(f"Failed to update document {id}: {str(e)}")
+            raise RuntimeError(f"Failed to update document {doc_id}: {str(e)}")
 
     def document_count(self, namespace: Optional[str] = "") -> int:
         """

@@ -18,7 +18,10 @@ except ImportError:
         IndexDefinition,
         IndexType,
     )
-from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
+from swarmauri_base.vector_stores.VectorStoreBase import (
+    VectorStoreBase,
+    document_keywords,
+)
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
     VectorStoreRetrieveMixin,
 )
@@ -172,8 +175,9 @@ class RedisVectorStore(
             )
         pipeline.execute()
 
-    def get_document(self, id: str) -> Union[Document, None]:
-        doc_key = self._doc_key(id)
+    @document_keywords
+    def get_document(self, doc_id: str) -> Union[Document, None]:
+        doc_key = self._doc_key(doc_id)
         data = self._redis_client.hgetall(doc_key)
         if not data:
             return None
@@ -192,7 +196,7 @@ class RedisVectorStore(
         else:
             embedding = None
         return Document(
-            id=id, content=content, metadata=metadata, embedding=embedding
+            id=doc_id, content=content, metadata=metadata, embedding=embedding
         )
 
     def get_all_documents(self) -> List[Document]:
@@ -228,16 +232,32 @@ class RedisVectorStore(
                 documents.append(document)
         return documents
 
-    def delete_document(self, id: str) -> None:
-        doc_key = self._doc_key(id)
+    @document_keywords
+    def delete_document(self, doc_id: str) -> None:
+        doc_key = self._doc_key(doc_id)
         self._redis_client.delete(doc_key)
 
-    def update_document(self, document: Document) -> None:
-        doc_key = self._doc_key(document.id)
-        if not self._redis_client.exists(doc_key):
-            raise ValueError(f"Document with id {document.id} does not exist.")
-        # Update the document by re-adding it
-        self.add_documents([document])
+    @document_keywords
+    def update_document(
+        self,
+        doc_id: str | Document | None = None,
+        updated_document: Document | None = None,
+    ) -> None:
+        """Also accept the legacy document-only call."""
+        if isinstance(doc_id, Document):
+            if updated_document is not None:
+                raise TypeError("Duplicate document")
+            updated_document = doc_id
+            doc_id = updated_document.id
+        if updated_document is None:
+            raise TypeError("An updated document is required")
+        if doc_id is not None and updated_document.id != doc_id:
+            raise ValueError("Document ID mismatch")
+        if not self._redis_client.exists(self._doc_key(updated_document.id)):
+            raise ValueError(
+                f"Document with id {updated_document.id} does not exist."
+            )
+        self.add_documents([updated_document])
 
     def cosine_similarity(self, vec1, vec2):
         # Preserve Redis's neutral score for missing vector magnitude.

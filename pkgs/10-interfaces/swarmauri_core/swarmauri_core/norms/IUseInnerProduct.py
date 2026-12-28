@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from typing import Literal, TypeVar
+from typing import TypeVar
 
 from swarmauri_core.inner_products.IInnerProduct import IInnerProduct
 
@@ -19,7 +19,7 @@ class IUseInnerProduct(ABC):
     """
 
     @abstractmethod
-    def get_inner_product(self) -> Literal[IInnerProduct]:
+    def get_inner_product(self) -> IInnerProduct:
         """
         Get the inner product implementation used by this component.
 

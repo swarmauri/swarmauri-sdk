@@ -39,10 +39,20 @@ def test_calls():
     pg = PromptGenerator(
         template="We have {number} items", variables=variables_list
     )
-    pg_generator = pg()
+    pg_generator = pg.iter_prompts()
     generated_list = [next(pg_generator) for _ in range(len(pg.variables))]
     assert generated_list == [
         "We have 100 items",
         "We have 200 items",
         "We have -1 items",
     ]
+
+
+@pytest.mark.unit
+def test_single_prompt_and_iteration():
+    pg = PromptGenerator(
+        template="{name}", variables=[{"name": "first"}, {"name": "last"}]
+    )
+    assert pg(name="override") == "override"
+    assert pg() == "first"
+    assert list(pg) == ["last"]

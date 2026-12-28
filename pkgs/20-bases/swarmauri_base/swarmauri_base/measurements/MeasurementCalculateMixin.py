@@ -4,10 +4,11 @@ from typing import Any
 from pydantic import BaseModel
 from swarmauri_core.measurements.IMeasurementCalculate import (
     IMeasurementCalculate,
+    Parameters,
 )
 
 
-class MeasurementCalculateMixin(IMeasurementCalculate, BaseModel):
+class MeasurementCalculateMixin(BaseModel, IMeasurementCalculate[Parameters]):
     """
     A base implementation of the IMeasurement interface that provides the
     foundation
@@ -23,7 +24,9 @@ class MeasurementCalculateMixin(IMeasurementCalculate, BaseModel):
         self.value = value
 
     @abstractmethod
-    def calculate(self, **kwargs) -> Any:
+    def calculate(
+        self, *args: Parameters.args, **kwargs: Parameters.kwargs
+    ) -> Any:
         """
         Calculate the measurement based on the provided data.
         This method must be implemented by subclasses to define specific
@@ -31,10 +34,12 @@ class MeasurementCalculateMixin(IMeasurementCalculate, BaseModel):
         """
         raise NotImplementedError("calculate is not implemented yet.")
 
-    def __call__(self, **kwargs) -> Any:
+    def __call__(
+        self, *args: Parameters.args, **kwargs: Parameters.kwargs
+    ) -> Any:
         """
         Calculates the measurement, updates the value, and returns the current
         value.
         """
-        self.calculate(**kwargs)
+        self.calculate(*args, **kwargs)
         return self.value

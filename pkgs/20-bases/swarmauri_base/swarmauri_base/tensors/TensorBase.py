@@ -1,7 +1,7 @@
 from abc import abstractmethod
 import logging
 from collections.abc import Iterator, Sequence
-from typing import Literal, Union
+from typing import Union
 
 from swarmauri_core.matrices.IMatrix import IMatrix
 from swarmauri_core.tensors.ITensor import Index, ITensor, Shape, T
@@ -439,7 +439,7 @@ class TensorBase(ITensor, ComponentBase):
         )
 
     @abstractmethod
-    def to_matrix(self) -> Literal[IMatrix]:
+    def to_matrix(self) -> IMatrix:
         """
         Convert the tensor to a matrix if possible.
 
@@ -458,7 +458,7 @@ class TensorBase(ITensor, ComponentBase):
         )
 
     @abstractmethod
-    def to_vector(self) -> Literal[IVector]:
+    def to_vector(self) -> IVector:
         """
         Convert the tensor to a vector if possible.
 

@@ -1,13 +1,11 @@
 from abc import ABC, abstractmethod
-from typing import Callable, Literal, Sequence, TypeVar, Union
+from typing import Callable, Sequence, TypeVar, Union
 
 from swarmauri_core.matrices.IMatrix import IMatrix
 from swarmauri_core.vectors.IVector import IVector
 
 T = TypeVar("T", bound=Union[int, float, complex])
-InputType = Union[
-    Literal[IVector, IMatrix], Sequence[T], str, Callable[..., T]
-]
+InputType = Union[IVector | IMatrix, Sequence[T], str, Callable[..., T]]
 
 
 class ISeminorm(ABC):

@@ -36,7 +36,7 @@ class ITemplate(ABC):
         """
 
     @abstractmethod
-    def generate_prompt(self, **kwargs: dict[str, Any]) -> str:
+    def generate_prompt(self, **kwargs: Any) -> str:
         """
         Generates a prompt string based on the current template and provided
         keyword arguments.

@@ -1,21 +1,15 @@
-from abc import ABC, abstractmethod
-from typing import Any
+from abc import ABCMeta, abstractmethod
+from typing import Any, Generic, ParamSpec
+
+Parameters = ParamSpec("Parameters")
 
 
-class IMeasurementCalculate(ABC):
+class IMeasurementCalculate(Generic[Parameters], metaclass=ABCMeta):
     @abstractmethod
     def calculate(
-        self, *args: tuple[Any, ...], **kwargs: dict[str, Any]
+        self, *args: Parameters.args, **kwargs: Parameters.kwargs
     ) -> Any:
-        """
-        Calculate the measurement based on the provided data.
-
-        Args:
-            *args tuple[Any, ...]: Variable length argument list that the
-            measurement calculation might require.
-            **kwargs dict[str, Any]: Arbitrary keyword arguments that the
-            measurement calculation might require.
-        """
+        """Calculate using the concrete measurement's input signature."""
 
     @abstractmethod
     def update(self, value: float) -> None:

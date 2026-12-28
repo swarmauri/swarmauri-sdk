@@ -10,7 +10,10 @@ from swarmauri_vector_default import Vector
 from swarmauri_document_default import Document
 from swarmauri_similarity_cosine import CosineSimilarity
 
-from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
+from swarmauri_base.vector_stores.VectorStoreBase import (
+    VectorStoreBase,
+    document_keywords,
+)
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
     VectorStoreRetrieveMixin,
 )
@@ -206,16 +209,17 @@ class DuckDBVectorStore(
             with duckdb.connect(self._database_path) as conn:
                 conn.executemany(query, data_list)
 
-    def get_document(self, id: str) -> Optional[Document]:
+    @document_keywords
+    def get_document(self, doc_id: str) -> Optional[Document]:
         query = (
             f"SELECT id, content, metadata FROM {self._table_identifier} "
             "WHERE id = ?"
         )
         if self.database_name == ":memory:":
-            result = self._conn.execute(query, [id]).fetchone()
+            result = self._conn.execute(query, [doc_id]).fetchone()
         else:
             with duckdb.connect(self._database_path) as conn:
-                result = conn.execute(query, [id]).fetchone()
+                result = conn.execute(query, [doc_id]).fetchone()
 
         if result:
             return Document(
@@ -256,13 +260,14 @@ class DuckDBVectorStore(
             for row in top_results
         ]
 
-    def delete_document(self, id: str) -> None:
+    @document_keywords
+    def delete_document(self, doc_id: str) -> None:
         query = f"DELETE FROM {self._table_identifier} WHERE id = ?"
         if self.database_name == ":memory:":
-            self._conn.execute(query, [id])
+            self._conn.execute(query, [doc_id])
         else:
             with duckdb.connect(self._database_path) as conn:
-                conn.execute(query, [id])
+                conn.execute(query, [doc_id])
 
     def get_all_documents(self) -> List[Document]:
         query = f"SELECT id, content, metadata FROM {self._table_identifier}"
@@ -277,10 +282,11 @@ class DuckDBVectorStore(
             for row in results
         ]
 
-    def update_document(self, id: str, new_document: Document) -> None:
+    @document_keywords
+    def update_document(self, doc_id: str, updated_document: Document) -> None:
         """Update an existing document in the DuckDB store."""
         try:
-            data = self._prepare_document(new_document)
+            data = self._prepare_document(updated_document)
             query = f"""
                 UPDATE {self._table_identifier}
                 SET content = ?, embedding = ?, metadata = ?
@@ -289,7 +295,12 @@ class DuckDBVectorStore(
             if self.database_name == ":memory:":
                 self._conn.execute(
                     query,
-                    [data["content"], data["embedding"], data["metadata"], id],
+                    [
+                        data["content"],
+                        data["embedding"],
+                        data["metadata"],
+                        doc_id,
+                    ],
                 )
             else:
                 with duckdb.connect(self._database_path) as conn:
@@ -299,11 +310,11 @@ class DuckDBVectorStore(
                             data["content"],
                             data["embedding"],
                             data["metadata"],
-                            id,
+                            doc_id,
                         ],
                     )
         except Exception as e:
-            raise RuntimeError(f"Failed to update document {id}: {str(e)}")
+            raise RuntimeError(f"Failed to update document {doc_id}: {str(e)}")
 
     @classmethod
     def from_local(

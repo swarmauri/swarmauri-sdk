@@ -8,7 +8,10 @@ from typing import Dict, Iterable, List, Literal, Optional, Tuple, Union
 from pydantic import Field, PrivateAttr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.documents.DocumentBase import DocumentBase
-from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
+from swarmauri_base.vector_stores.VectorStoreBase import (
+    VectorStoreBase,
+    document_keywords,
+)
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
     VectorStoreRetrieveMixin,
 )
@@ -66,21 +69,24 @@ class FsVectorStore(VectorStoreRetrieveMixin, VectorStoreBase):
         self.documents = list(self._document_map.values())
         self._reindex_documents()
 
-    def get_document(self, id: str) -> Union[Document, None]:
-        return self._document_map.get(id)
+    @document_keywords
+    def get_document(self, doc_id: str) -> Union[Document, None]:
+        return self._document_map.get(doc_id)
 
     def get_all_documents(self) -> List[Document]:
         return list(self.documents)
 
-    def update_document(self, id: str, updated_document: Document) -> None:
-        if id not in self._document_map:
-            raise KeyError(f"Document '{id}' not found")
-        self._document_map[id] = updated_document
+    @document_keywords
+    def update_document(self, doc_id: str, updated_document: Document) -> None:
+        if doc_id not in self._document_map:
+            raise KeyError(f"Document '{doc_id}' not found")
+        self._document_map[doc_id] = updated_document
         self.documents = list(self._document_map.values())
         self._reindex_documents()
 
-    def delete_document(self, id: str) -> None:
-        self._document_map.pop(id, None)
+    @document_keywords
+    def delete_document(self, doc_id: str) -> None:
+        self._document_map.pop(doc_id, None)
         self.documents = list(self._document_map.values())
         self._reindex_documents()
 
