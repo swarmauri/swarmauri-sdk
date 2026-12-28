@@ -64,3 +64,115 @@ def test_retry_sync_unhandled_status():
         fail()
 
     assert call_count == 1
+
+
+class _Model:
+    """Exercise the LLM call patterns without contacting a provider."""
+
+    max_retries = 2
+    retry_delay = 0
+
+    def __init__(self, fail_on=1):
+        self.calls = []
+        self.fail_on = fail_on
+
+    def _read(self, prompt):
+        self.calls.append(prompt)
+        if len(self.calls) == self.fail_on:
+            request = httpx.Request("POST", "https://test.invalid")
+            httpx.Response(429, request=request).raise_for_status()
+        return prompt.upper()
+
+    @retry_on_status_codes()
+    def predict(self, prompt):
+        return self._read(prompt)
+
+    @retry_on_status_codes()
+    async def apredict(self, prompt):
+        return self._read(prompt)
+
+    def batch(self, prompts):
+        return [self.predict(prompt) for prompt in prompts]
+
+    async def abatch(self, prompts):
+        return [await self.apredict(prompt) for prompt in prompts]
+
+    @retry_on_status_codes()
+    def stream(self, prompt):
+        for token in prompt:
+            yield self._read(token)
+
+    @retry_on_status_codes()
+    async def astream(self, prompt):
+        for token in prompt:
+            yield self._read(token)
+
+
+@pytest.mark.unit
+def test_batch_retries_only_the_failed_prediction():
+    model = _Model(fail_on=2)
+    assert model.batch(["one", "two"]) == ["ONE", "TWO"]
+    assert model.calls == ["one", "two", "two"]
+
+
+@pytest.mark.unit
+@pytest.mark.asyncio
+async def test_abatch_retries_only_the_failed_prediction():
+    model = _Model(fail_on=2)
+    assert await model.abatch(["one", "two"]) == ["ONE", "TWO"]
+    assert model.calls == ["one", "two", "two"]
+
+
+@pytest.mark.unit
+def test_stream_retries_before_first_chunk():
+    model = _Model()
+    stream = model.stream("ab")
+    assert model.calls == []
+    assert list(stream) == ["A", "B"]
+    assert model.calls == ["a", "a", "b"]
+
+
+@pytest.mark.unit
+@pytest.mark.asyncio
+async def test_astream_retries_before_first_chunk():
+    model = _Model()
+    stream = model.astream("ab")
+    assert model.calls == []
+    assert [chunk async for chunk in stream] == ["A", "B"]
+    assert model.calls == ["a", "a", "b"]
+
+
+@pytest.mark.unit
+def test_stream_does_not_replay_partial_output():
+    model = _Model(fail_on=2)
+    stream = model.stream("ab")
+    assert next(stream) == "A"
+    with pytest.raises(httpx.HTTPStatusError):
+        next(stream)
+    assert model.calls == ["a", "b"]
+
+
+@pytest.mark.unit
+@pytest.mark.asyncio
+async def test_astream_does_not_replay_partial_output():
+    model = _Model(fail_on=2)
+    stream = model.astream("ab")
+    assert await anext(stream) == "A"
+    with pytest.raises(httpx.HTTPStatusError):
+        await anext(stream)
+    assert model.calls == ["a", "b"]
+
+
+@pytest.mark.unit
+@pytest.mark.asyncio
+@pytest.mark.parametrize("method", ["stream", "astream"])
+async def test_stream_keeps_http_error_with_one_attempt(method):
+    model = _Model()
+    model.max_retries = 1
+    with pytest.raises(httpx.HTTPStatusError) as error:
+        if method == "stream":
+            next(model.stream("a"))
+        else:
+            await anext(model.astream("a"))
+    assert error.value.response.status_code == 429
+    assert model.calls == ["a"]
