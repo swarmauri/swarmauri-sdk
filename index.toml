@@ -8993,6 +8993,19 @@ maturity = "community"
 workspace = true
 
 [[packages]]
+id = "swarmauri-signing-openbao"
+path = "pkgs/50-community/swarmauri_signing_openbao"
+layer = "50-community"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "signing"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
 id = "swarmauri-state-clipboard"
 path = "pkgs/50-community/swarmauri_state_clipboard"
 layer = "50-community"

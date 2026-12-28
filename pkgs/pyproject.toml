@@ -419,6 +419,7 @@ members = [
     "50-community/swarmauri_parser_slate",
     "50-community/swarmauri_parser_textblob",
     "50-community/swarmauri_signing_dsse",
+    "50-community/swarmauri_signing_openbao",
     "50-community/swarmauri_state_clipboard",
     "50-community/swarmauri_storage_floo",
     "50-community/swarmauri_tests_griffe",
@@ -1614,6 +1615,7 @@ swarmauri_signing_ca = { workspace = true }
 swarmauri_signing_cms = { workspace = true }
 swarmauri_signing_dpop = { workspace = true }
 swarmauri_signing_dsse = { workspace = true }
+swarmauri_signing_openbao = { workspace = true }
 swarmauri_signing_ecdsa = { workspace = true }
 swarmauri_provenance_c2pa = { workspace = true }
 swarmauri_provenance_intoto = { workspace = true }
