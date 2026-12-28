@@ -15,11 +15,11 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "swarmauri_base==0.11.9",
+    "swarmauri_base>=0.11.9,<0.12",
     "swarmauri_certs_self_signed==0.11.0",
     "swarmauri_certs_x509verify==0.11.0",
     "swarmauri_cipher_suite_tls13==0.11.1",
-    "swarmauri_core==0.11.9",
+    "swarmauri_core>=0.11.9,<0.12",
     "swarmauri_cryptorecords_default==0.1.0",
     "swarmauri_middleware_httpsig==0.11.1",
     "swarmauri_signing_ecdsa==0.11.0",

@@ -17,7 +17,7 @@ classifiers = [
 dependencies = [
     "swarmauri_agent_execution==0.1.0",
     "swarmauri_agent_supervisor==0.1.0",
-    "swarmauri_base==0.11.9",
+    "swarmauri_base>=0.11.9,<0.12",
     "swarmauri_decisionprovider_rule==0.1.0",
     "swarmauri_decisionrecords_default==0.1.0",
     "swarmauri_execution_default==0.1.1",
