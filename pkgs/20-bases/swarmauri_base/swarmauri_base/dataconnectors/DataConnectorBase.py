@@ -1,3 +1,4 @@
+from abc import abstractmethod
 from swarmauri_core.dataconnectors.IDataConnector import IDataConnector
 
 from swarmauri_base.ComponentBase import ComponentBase
@@ -11,6 +12,7 @@ class DataConnectorBase(IDataConnector, ComponentBase):
     classes.
     """
 
+    @abstractmethod
     def authenticate(self, **kwargs):
         """
         Raises NotImplementedError to enforce implementation in child classes.
@@ -23,6 +25,7 @@ class DataConnectorBase(IDataConnector, ComponentBase):
             "Authenticate method must be implemented by child classes."
         )
 
+    @abstractmethod
     def fetch_data(self, query: str, **kwargs):
         """
         Raises NotImplementedError to enforce implementation in child classes.
@@ -36,6 +39,7 @@ class DataConnectorBase(IDataConnector, ComponentBase):
             "Fetch data method must be implemented by child classes."
         )
 
+    @abstractmethod
     def insert_data(self, data, **kwargs):
         """
         Raises NotImplementedError to enforce implementation in child classes.
@@ -49,6 +53,7 @@ class DataConnectorBase(IDataConnector, ComponentBase):
             "Insert data method must be implemented by child classes."
         )
 
+    @abstractmethod
     def update_data(self, identifier, data, **kwargs):
         """
         Raises NotImplementedError to enforce implementation in child classes.
@@ -63,6 +68,7 @@ class DataConnectorBase(IDataConnector, ComponentBase):
             "Update data method must be implemented by child classes."
         )
 
+    @abstractmethod
     def delete_data(self, identifier, **kwargs):
         """
         Raises NotImplementedError to enforce implementation in child classes.
@@ -76,6 +82,7 @@ class DataConnectorBase(IDataConnector, ComponentBase):
             "Delete data method must be implemented by child classes."
         )
 
+    @abstractmethod
     def test_connection(self, **kwargs):
         """
         Raises NotImplementedError to enforce implementation in child classes.

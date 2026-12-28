@@ -12,6 +12,10 @@ class JensenShannonSimilarity(SimilarityBase):
 
     type: Literal["JensenShannonSimilarity"] = "JensenShannonSimilarity"
 
+    def check_bounded(self) -> bool:
+        """Scores for valid inputs lie in the unit interval."""
+        return True
+
     def similarity(self, x, y):
         d = JensenShannonDivergence().evaluate(x, y)
         return 1 - d / log(2)

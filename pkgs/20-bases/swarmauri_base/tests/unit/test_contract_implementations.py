@@ -117,6 +117,12 @@ def test_validation_preserves_error_types():
 
 def test_lint_collects_issues_without_stopping_at_first_error():
     class Suite(CipherSuiteBase):
+        def suite_id(self):
+            return "lint-test"
+
+        def normalize(self, **kwargs):
+            return kwargs
+
         def supports(self):
             return {"ok": ["a"], "bad": ["b"], "missing": []}
 

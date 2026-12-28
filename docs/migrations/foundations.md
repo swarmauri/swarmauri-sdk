@@ -5,7 +5,7 @@ The phase 6 baseline is the phase 5 worktree at `5c49dd5e77`. The [contract inve
 ## Ownership
 
 - Keep the [generic typing machinery](../typing-layer-audit.md) in 00 without runtime dependencies. Preserve both intersection operations. Core may use typing. A future values package can use core and typing. Base may use those lower layers. No values package is introduced in this change.
-- Keep service ownership fields on ServiceMixin. Its private identity parent generates IDs. The private shared metadata root uses the existing YAML, TOML, service and dynamic registration infrastructure. It does not create a registry namespace. ComponentBase and ObserveBase remain separately registered. Only ComponentBase mixes in LoggerMixin. FormatterBase, HandlerBase and LoggerBase remain on the logging-free branch so building a logger cannot request another logger.
+- Keep service ownership fields on ServiceMixin. ServiceMixin generates IDs directly. The private shared metadata root uses the existing YAML, TOML, service and dynamic registration infrastructure. It does not create a registry namespace. ComponentBase and ObserveBase remain separately registered. Only ComponentBase mixes in LoggerMixin. FormatterBase, HandlerBase and LoggerBase remain on the logging-free branch so building a logger cannot request another logger.
 - Preserve the public model fields and discriminator values. Model equality and decoded payloads are the compatibility boundary. Do not rely on JSON object key order. Compare signed payload bytes separately where a consumer signs serialized output.
 - Preserve the existing C2PA and OpenBao dependency paths without swarmauri_standard. No provider, variant or publication workflow changes are included.
 

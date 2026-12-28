@@ -83,6 +83,8 @@ class ResourceTypes(Enum):
     MODEL_PROVIDER = "ModelProvider"
     LIVE_MODEL = "LiveModel"
     LIVE_SESSION = "LiveSession"
+    REALTIME_INPUT_ADAPTER = "RealtimeInputAdapter"
+    REALTIME_OUTPUT_ADAPTER = "RealtimeOutputAdapter"
     CHAIN = "Chain"
     CHAIN_METHOD = "ChainMethod"
     CHUNKER = "Chunker"

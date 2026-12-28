@@ -8,6 +8,7 @@ from typing import ClassVar
 from pydantic import BaseModel, Field, model_validator
 from pydantic.json_schema import SkipJsonSchema
 from swarmauri_core.guardrails import (
+    IGuardrailHost,
     IGuardrail,
     IGuardrailContext,
     IGuardrailResult,
@@ -36,7 +37,7 @@ from swarmauri_core.guards import IGuard
 from .enforcement import enforce_all, evaluate_all, tool_scope
 
 
-class GuardrailMixin:
+class GuardrailMixin(IGuardrailHost):
     """Share admission and output checks without changing provider APIs."""
 
     guard: SkipJsonSchema[IGuard | None] = Field(

@@ -7,6 +7,9 @@ from .MeasurementBase import MeasurementBase
 from .MeasurementCalculateMixin import MeasurementCalculateMixin
 
 
+_UNSET = object()
+
+
 @ComponentBase.register_model()
 class FractionMeasurementBase(MeasurementCalculateMixin, MeasurementBase):
     """One tuple per observation. Declare whether events are defects."""
@@ -36,7 +39,12 @@ class FractionMeasurementBase(MeasurementCalculateMixin, MeasurementBase):
         self.update(sum(events) / len(events))
         return events
 
-    def calculate(self, data) -> float:
+    def calculate(self, data=_UNSET) -> float:
+        """Use supplied observations or read the last calculated fraction."""
+        if data is _UNSET:
+            if self.value is None:
+                raise ValueError("No observations")
+            return self.value
         self.classify(data)
         return self.value
 

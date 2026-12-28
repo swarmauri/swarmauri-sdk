@@ -31,6 +31,10 @@ class AlternateAgent(ExecutionAgentBase):
 def test_subclass_inherits_both_entry_points():
     agent = AlternateAgent()
     assert agent.exec("sync") == ("task-sync", 32)
+    assert agent.exec(input_data="new") == ("task-new", 32)
+    assert agent.exec(input_str="old") == ("task-old", 32)
+    with pytest.raises(TypeError, match="input_data"):
+        agent.exec(input_data="new", input_str="old")
     assert asyncio.run(agent.aexec("async")) == ("task-async", 32)
     with pytest.raises(ValueError, match="decision provider"):
         agent.exec("bad", {"model": "unexpected"})

@@ -45,6 +45,10 @@ class StdioTransport(
             "STDIO transport launches child processes only"
         )
 
+    async def _stop_server(self) -> None:
+        """There is no server to tear down on this client-only transport."""
+        return None
+
     async def _open_client(self) -> None:
         self._process = await asyncio.create_subprocess_exec(
             *self._argv,

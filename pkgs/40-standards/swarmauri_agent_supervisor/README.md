@@ -122,8 +122,8 @@ class InventoryAgent(AgentBase):
     llm: None = None
     units: int = 8
 
-    async def aexec(self, input_str, llm_kwargs=None):
-        print("Inventory worker", input_str.binding, input_str.task_id)
+    def exec(self, input_data="", llm_kwargs=None):
+        print("Inventory worker", input_data.binding, input_data.task_id)
         return {"available": self.units}
 
 
@@ -132,11 +132,11 @@ class FulfillmentAgent(AgentBase):
 
     llm: None = None
 
-    async def aexec(self, input_str, llm_kwargs=None):
-        stock = input_str.inputs["inventory"]["available"]
+    def exec(self, input_data="", llm_kwargs=None):
+        stock = input_data.inputs["inventory"]["available"]
         if stock < 3:
             raise ValueError("Not enough inventory")
-        print("Packing worker", input_str.binding, input_str.task_id)
+        print("Packing worker", input_data.binding, input_data.task_id)
         return {"packed": 3, "remaining": stock - 3}
 
 
@@ -233,8 +233,8 @@ class InventoryAgent(AgentBase):
     llm: None = None
     units: int = 8
 
-    async def aexec(self, input_str, llm_kwargs=None):
-        print("Inventory worker", input_str.binding, input_str.task_id)
+    def exec(self, input_data="", llm_kwargs=None):
+        print("Inventory worker", input_data.binding, input_data.task_id)
         return {"available": self.units}
 
 
@@ -243,11 +243,11 @@ class FulfillmentAgent(AgentBase):
 
     llm: None = None
 
-    async def aexec(self, input_str, llm_kwargs=None):
-        stock = input_str.inputs["inventory"]["available"]
+    def exec(self, input_data="", llm_kwargs=None):
+        stock = input_data.inputs["inventory"]["available"]
         if stock < 3:
             raise ValueError("Not enough inventory")
-        print("Packing worker", input_str.binding, input_str.task_id)
+        print("Packing worker", input_data.binding, input_data.task_id)
         return {"packed": 3, "remaining": stock - 3}
 
 

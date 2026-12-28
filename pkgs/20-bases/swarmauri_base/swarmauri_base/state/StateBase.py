@@ -1,3 +1,4 @@
+from abc import abstractmethod
 from typing import Any, Literal
 
 from pydantic import ConfigDict, Field
@@ -22,24 +23,28 @@ class StateBase(IState, ComponentBase):
     )
     type: Literal["StateBase"] = "StateBase"
 
+    @abstractmethod
     def read(self) -> dict[str, Any]:
         """
         Reads and returns the current state as a dictionary.
         """
         raise NotImplementedError("Subclasses must implement 'read'.")
 
+    @abstractmethod
     def write(self, data: dict[str, Any]) -> None:
         """
         Replaces the current state with the given data.
         """
         raise NotImplementedError("Subclasses must implement 'write'.")
 
+    @abstractmethod
     def update(self, data: dict[str, Any]) -> None:
         """
         Updates the state with the given data.
         """
         raise NotImplementedError("Subclasses must implement 'update'.")
 
+    @abstractmethod
     def reset(self) -> None:
         """
         Resets the state to its initial state.

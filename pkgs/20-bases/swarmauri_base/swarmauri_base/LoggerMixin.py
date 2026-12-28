@@ -10,8 +10,7 @@ from swarmauri_core.loggers.ILogger import ILogger
 
 
 def _validate_logger(value: Any) -> ILogger:
-    # Observers are components themselves. Resolve the current set of
-    # registered logger implementations only when a logger is supplied.
+    # Keep logger imports lazy during registry initialization.
     from swarmauri_base.loggers.LoggerBase import LoggerBase
 
     return TypeAdapter(FullUnion[LoggerBase]).validate_python(value)

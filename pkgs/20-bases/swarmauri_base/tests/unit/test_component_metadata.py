@@ -15,6 +15,7 @@ from swarmauri_base.logger_handlers.HandlerBase import HandlerBase
 from swarmauri_base.loggers.LoggerBase import LoggerBase
 from swarmauri_core.logger_formatters.IFormatter import IFormatter
 from swarmauri_core.logger_handlers.IHandler import IHandler
+from swarmauri_core.loggers.ILogger import ILogger
 
 
 @DynamicBase.register_model()
@@ -73,12 +74,18 @@ def test_observer_family_contracts():
         assert inspect.isabstract(model)
     assert issubclass(FormatterBase, IFormatter)
     assert issubclass(HandlerBase, IHandler)
-    assert issubclass(ObserveBase, LoggerMixin)
+    assert issubclass(LoggerBase, ILogger)
+    assert issubclass(ComponentBase, LoggerMixin)
     assert not issubclass(ComponentBase, ObserveBase)
     for model in (ObserveBase, FormatterBase, HandlerBase, LoggerBase):
-        assert model.__mro__.count(ComponentBase) == 1
+        assert not issubclass(model, (ComponentBase, LoggerMixin))
+        assert model.__mro__.count(ObserveBase) == 1
+        assert model.__mro__.count(DynamicBase) == 1
+        assert model.__mro__.count(_ComponentMetadata) == 1
         assert DynamicBase._registry[model.__name__]["model_cls"] is model
     assert "_ComponentMetadata" not in DynamicBase._registry
+    assert "id" in ServiceMixin.__annotations__
+    assert ServiceMixin().id != ServiceMixin().id
     assert "_Identity" not in DynamicBase._registry
     assert DynamicBase._registry["ServiceMixin"]["mixin"]
     assert ComponentBase().id != ObserveBase().id
