@@ -29,6 +29,7 @@ requires-python = ">=3.11,<3.16"
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_test_support = { workspace = true }
 swarmauri_specs = { workspace = true }
 swarmauri_core = { workspace = true }
 
@@ -82,6 +83,7 @@ label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
 dev = [
+    "swarmauri_test_support",
     "pytest>=8",
     "ruff>=0.9.9",
     "readme-standards==0.1.6; python_version >= '3.11'",
