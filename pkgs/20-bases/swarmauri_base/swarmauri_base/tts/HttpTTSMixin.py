@@ -1,5 +1,6 @@
 """Share binary HTTP transport without coupling TTS provider packages."""
 
+from abc import abstractmethod
 import asyncio
 from collections.abc import AsyncIterator, Iterator, Mapping
 from pathlib import Path
@@ -7,8 +8,10 @@ from typing import Any, ClassVar
 
 import httpx
 
+from swarmauri_core.tts.ITextToSpeech import ITextToSpeech
 
-class HttpTTSMixin:
+
+class HttpTTSMixin(ITextToSpeech):
     """Implement file, streaming and bounded batch execution for speech APIs.
 
     Providers supply their fixed URL and payload. Requests are not retried
@@ -16,8 +19,10 @@ class HttpTTSMixin:
     """
 
     _speech_url: ClassVar[str]
+    _supports_streaming: ClassVar[bool] = True
     _sse_stream: ClassVar[bool] = False
 
+    @abstractmethod
     def _speech_payload(self, text: str, streaming: bool) -> dict[str, Any]:
         raise NotImplementedError
 
@@ -103,7 +108,19 @@ class HttpTTSMixin:
         async for chunk in response.aiter_bytes():
             yield chunk
 
-    def stream(self, text: str) -> Iterator[bytes]:
+    def _require_streaming(self, options: dict[str, Any]) -> None:
+        if not self._supports_streaming:
+            raise NotImplementedError(
+                f"{type(self).__name__} does not support streaming audio."
+            )
+        if options:
+            raise TypeError("Unsupported speech stream options")
+
+    def stream(self, text: str, **kwargs: Any) -> Iterator[bytes]:
+        self._require_streaming(kwargs)
+        return self._stream_audio(text)
+
+    def _stream_audio(self, text: str) -> Iterator[bytes]:
         payload = self._payload(text, streaming=True)
         received = False
         with httpx.Client(timeout=self.timeout) as client:
@@ -120,7 +137,8 @@ class HttpTTSMixin:
         if not received:
             raise ValueError("Speech API returned empty audio.")
 
-    async def astream(self, text: str) -> AsyncIterator[bytes]:
+    async def astream(self, text: str, **kwargs: Any) -> AsyncIterator[bytes]:
+        self._require_streaming(kwargs)
         payload = self._payload(text, streaming=True)
         received = False
         async with httpx.AsyncClient(timeout=self.timeout) as client:

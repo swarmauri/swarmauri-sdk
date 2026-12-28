@@ -18,11 +18,11 @@ class ITextToSpeech(ABC):
 
     @abstractmethod
     def stream(self, text: str, **kwargs: Any) -> Iterator[bytes]:
-        """Stream synthesized audio chunks for text."""
+        """Stream chunks or raise NotImplementedError for unary audio."""
 
     @abstractmethod
-    async def astream(self, text: str, **kwargs: Any) -> AsyncIterator[bytes]:
-        """Asynchronously stream synthesized audio chunks for text."""
+    def astream(self, text: str, **kwargs: Any) -> AsyncIterator[bytes]:
+        """Return an async iterator with the same rules as stream."""
 
     @abstractmethod
     def batch(self, text_path_dict: Mapping[str, str]) -> list[str]:

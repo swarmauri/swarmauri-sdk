@@ -77,6 +77,7 @@ Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/experiments/IExperiment.py
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/experiments/IHoldoutExperiment.py,IHoldoutExperiment,run
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/geo_stores/IGeoStore.py,IGeoStore,"put, get, delete, nearest, within_radius, within_bbox"
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/git_filters/IGitFilter.py,IGitFilter,"from_uri, upload, download, clean, smudge"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/guardrails/IGuardrailHost.py,IGuardrailHost,"evaluate_guardrails, enforce_guardrails, aevaluate_guardrails, aenforce_guardrails"
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/guardrails/IGuardrail.py,IGuardrail,evaluate
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/guards/IGuard.py,IGuard,"evaluate, enforce, aevaluate, aenforce"
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/image_stores/IImageStore.py,IImageStore,"put, get, delete"
@@ -110,6 +111,7 @@ Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/middlewares/IMiddleware.py
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/middlewares/IMiddleware.py,SendCallable,__call__
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/middlewares/IMiddleware.py,IMiddleware,"on_scope, on_receive, on_send, __call__"
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/model_providers/IModelCatalog.py,IModelCatalog,"list_models, get_model, refresh, arefresh"
+Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/models/IBoundedGeneration.py,IBoundedGeneration,"encode, complete"
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/models/IEmbeddingModel.py,IEmbeddingModel,embed
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/models/IModel.py,IModel,get_capabilities
 Keep,pkgs/10-interfaces/swarmauri_core/swarmauri_core/models/ITextGenerationModel.py,ITextGenerationModel,generate
@@ -370,7 +372,7 @@ Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/transports/runnable_mixin.py,Ru
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/transports/websocket/WebSocketConnectionBase.py,WebSocketConnectionBase,"send, asend, receive, areceive, iter_messages, aiter_messages, ping, aping, close, aclose"
 Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/transports/websocket/WebSocketMultiplexConnectionBase.py,WebSocketMultiplexConnectionBase,
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/tts/HttpTTSMixin.py,HttpTTSMixin,"predict, apredict, stream, astream, batch, abatch, get_allowed_models"
-Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/tts/JsonAudioTTSMixin.py,JsonAudioTTSMixin,"predict, apredict, stream, astream"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/tts/JsonAudioTTSMixin.py,JsonAudioTTSMixin,"predict, apredict"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/tts/TTSBase.py,TTSBase,"add_allowed_model, remove_allowed_model, predict, apredict, stream, astream, batch, abatch"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/vaults/VaultBase.py,VaultBase,"__init__, client"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/vector_stores/VectorStoreRetrieveMixin.py,VectorStoreRetrieveMixin,"vector_values, similarity_scores, top_k_indices"

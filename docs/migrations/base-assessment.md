@@ -61,3 +61,35 @@ a provider. Certificate enrollment and crypto operations vary by advertised
 capability. Unavailable operations fail explicitly and conflicting capability
 claims are implementation errors. Envelope signing requires explicit opt-in
 and a concrete canonicalization method. Byte-only signers remain byte-only.
+
+## Mixin contract review
+
+A host owns its resource and discriminator. A capability mixin supplies
+operations under the host's identity. Existing hosts can keep their imports.
+
+| Mixin | Contract or infrastructure role |
+| --- | --- |
+| PairwiseMeasurementMixin | IDissimilarity supplies the scalar and Cartesian batch contract. The mixin implements the batch and leaves evaluate abstract. |
+| DistanceCompatibilityMixin | Inherits IDissimilarity and adapts legacy scalar distance implementations to evaluate. |
+| LegacyPairwiseOperationsMixin | Inherits the distance adapter to preserve existing multiple inheritance order. |
+| MetricChecksMixin | Uses the distance adapter and requires distance. The host supplies IMetric. The legacy distances method returns one row. |
+| ProbabilityValidationMixin | IProbabilityDivergence defines the aligned probability inputs used by its hosts. |
+| FDivergenceMixin | Inherits IProbabilityDivergence and requires a convex generator. |
+| BregmanDivergenceMixin | Uses IDivergence and requires a potential and gradient. Its domain can extend beyond probabilities. |
+| HttpTTSMixin | Implements ITextToSpeech and requires a provider payload builder. |
+| JsonAudioTTSMixin | Inherits both streaming methods from HttpTTSMixin. Unary providers reject streams before building a request. |
+| GuardrailMixin | IGuardrailHost covers evaluation and enforcement on a component. IGuard and IGuardrail are injected policies. |
+| BoundedGenerationMixin | Shares IBoundedGeneration with TextGenerationModelBase for token encoding and bounded completion. The host implements request-level generation. |
+| LoggerMixin | Injects an ILogger. Keep it outside the observation hierarchy. |
+| ServiceMixin | Provides identity and service ownership fields shared by both roots. |
+| TomlMixin | Provides TOML serialization on its host. |
+| YamlMixin | Provides YAML serialization on its host. |
+
+The final four are registered as infrastructure with `mixin=True` and have
+no provider namespace. A configuration helper does not need a new family.
+
+Speech consumers iterate `astream(text)` directly with `async for`. An
+async generator satisfies the iterator contract. Unary providers raise
+`NotImplementedError` on the first async iteration or at the synchronous
+`stream(text)` call. Existing HTTP adapters must implement `_speech_payload`
+even when they customize `_payload` to accept additional input types.

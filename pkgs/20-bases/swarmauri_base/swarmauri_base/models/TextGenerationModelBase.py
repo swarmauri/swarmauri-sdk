@@ -5,6 +5,7 @@ from swarmauri_base.guardrails.GuardrailContext import GuardrailContext
 from swarmauri_core.guardrails import IGuardrail
 from swarmauri_base.guardrails.enforcement import enforce_all
 from pydantic import Field
+from swarmauri_core.models import IBoundedGeneration
 from .ModelBase import ModelBase
 from swarmauri_core.models.ITextGenerationModel import (
     IGenerationRequest,
@@ -14,7 +15,9 @@ from swarmauri_core.models.ITextGenerationModel import (
 
 
 @ComponentBase.register_model()
-class TextGenerationModelBase(ITextGenerationModel, ModelBase):
+class TextGenerationModelBase(
+    ITextGenerationModel, IBoundedGeneration, ModelBase
+):
     """Count frames before generation and reject invalid usage."""
 
     token_policy: IGuardrail | None = Field(

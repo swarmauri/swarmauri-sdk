@@ -1,7 +1,9 @@
-from abc import ABC, abstractmethod
+from abc import abstractmethod
+
+from swarmauri_core.axioms import IDissimilarity
 
 
-class PairwiseMeasurementMixin(ABC):
+class PairwiseMeasurementMixin(IDissimilarity):
     """Cartesian batches and sample diagnostics for a scalar measurement."""
 
     @abstractmethod

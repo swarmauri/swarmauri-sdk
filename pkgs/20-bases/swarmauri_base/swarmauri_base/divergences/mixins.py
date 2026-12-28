@@ -3,8 +3,15 @@
 from math import fsum, isclose, isfinite, inf
 from abc import abstractmethod
 
+from swarmauri_core.axioms import IDivergence
+from swarmauri_core.divergences.IProbabilityDivergence import (
+    IProbabilityDivergence,
+)
 
-class ProbabilityValidationMixin:
+
+class ProbabilityValidationMixin(IProbabilityDivergence):
+    """Validate operands for providers comparing probability vectors."""
+
     @staticmethod
     def probabilities(x, y):
         """Require aligned distributions without silently rescaling counts."""
@@ -44,7 +51,7 @@ class FDivergenceMixin(ProbabilityValidationMixin):
         )
 
 
-class BregmanDivergenceMixin:
+class BregmanDivergenceMixin(IDivergence):
     """Use a differentiable strictly convex potential on a convex domain."""
 
     @abstractmethod
