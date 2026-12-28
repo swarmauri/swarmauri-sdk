@@ -7,8 +7,8 @@ from swarmauri_base.executions import ExecutionSnapshot
 class Worker(AgentBase):
     llm: None = None
 
-    async def aexec(self, input_str, llm_kwargs=None):
-        return input_str.binding
+    def exec(self, input_data="", llm_kwargs=None):
+        return input_data.binding
 
 
 @pytest.mark.unit
