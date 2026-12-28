@@ -46,3 +46,41 @@ def test_image_tools_follow_signing_providers():
             metadata = tomllib.load(stream)["tool"]["readme_standards"]
         assert metadata["package_path"] == row["path"]
         assert metadata["layer"] == layer.split("-", 1)[1]
+
+
+def test_component_layers_and_workspace_membership():
+    with (ROOT / "index.toml").open("rb") as stream:
+        entries = {row["id"]: row for row in tomllib.load(stream)["packages"]}
+    with (ROOT / "pkgs/pyproject.toml").open("rb") as stream:
+        members = tomllib.load(stream)["tool"]["uv"]["workspace"]["members"]
+
+    for name in (
+        "tool_inspectcontent",
+        "tool_signcontent",
+        "tool_verifycontent",
+        "tool_generateimage",
+        "toolkit_review",
+        "toolkit_image",
+        "agent_image_tool",
+        "agent_image_skill",
+    ):
+        layer = "40-standards" if name.endswith("content") else "50-community"
+        package = f"swarmauri_{name}"
+        row = entries[package.replace("_", "-")]
+        assert row["layer"] == layer
+        member = f"{layer}/{package}"
+        assert row["path"] == f"pkgs/{member}"
+        assert [m for m in members if m.endswith(f"/{package}")] == [member]
+        with (ROOT / row["path"] / "pyproject.toml").open("rb") as stream:
+            metadata = tomllib.load(stream)["tool"]["readme_standards"]
+        assert metadata["package_path"] == row["path"]
+        assert metadata["layer"] == layer.split("-", 1)[1]
+
+    toolkit = entries["swarmauri-toolkit-image"]["order"]
+    for tool in ("generateimage", "signimage"):
+        assert entries[f"swarmauri-tool-{tool}"]["order"] < toolkit
+    assert (
+        toolkit
+        < entries["swarmauri-agent-image-tool"]["order"]
+        < entries["swarmauri-agent-image-skill"]["order"]
+    )

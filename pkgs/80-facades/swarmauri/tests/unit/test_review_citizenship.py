@@ -19,6 +19,6 @@ def test_review_components():
         == "swarmauri_evaluator_package_readiness.PackageReadinessEvaluator"
     )
     assert (
-        Registry.THIRD_CLASS_REGISTRY["swarmauri.toolkits.ReviewToolkit"]
+        Registry.SECOND_CLASS_REGISTRY["swarmauri.toolkits.ReviewToolkit"]
         == "swarmauri_toolkit_review.ReviewToolkit"
     )

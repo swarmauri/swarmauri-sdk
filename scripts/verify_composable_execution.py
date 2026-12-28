@@ -4,7 +4,7 @@ Use a Python 3.11-3.15 virtual environment with uv on PATH. Install selected
 workspace members below editable and with --no-deps, then install:
 pydantic pyyaml toml numpy httpx starlette jsonschema cryptography PyJWT
 poetry-core pytest pytest-asyncio pytest-timeout pytest-mock pytest-json-report
-python-dotenv pyppeteer ruff==0.15.21
+python-dotenv ruff==0.15.21
 
 Editable support members: core, base, typing, swarmauri_standard, swarmauri;
 40-standards/swarmauri_agent_runner, swarmauri_runstore_sqlite,

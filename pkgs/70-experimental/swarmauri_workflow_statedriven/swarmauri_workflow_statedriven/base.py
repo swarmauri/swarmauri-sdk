@@ -1,5 +1,6 @@
 # File: swarmauri/workflows/base.py
 
+import logging
 import threading
 from typing import Any, Dict, List, Tuple, Optional
 from concurrent.futures import ThreadPoolExecutor, FIRST_COMPLETED, wait
@@ -11,6 +12,8 @@ from swarmauri_workflow_statedriven.exceptions import InvalidTransitionError
 from swarmauri_workflow_statedriven.conditions.base import Condition
 from swarmauri_workflow_statedriven.join_strategies.base import JoinStrategy
 from swarmauri_workflow_statedriven.merge_strategies.base import MergeStrategy
+
+logger = logging.getLogger(__name__)
 
 
 class WorkflowBase:
@@ -93,9 +96,10 @@ class WorkflowBase:
 
             # ① Run the node. It handles input mode, split, merge, and batch
             # internally.
-            print(
-                f"[DEBUG] Running {node.name} with \n\tdata: "
-                f"{data}\n\tresults: {results}"
+            logger.debug(
+                "workflow.node.start queue_size=%d completed_count=%d",
+                len(queue),
+                len(results),
             )
             output = node.run(self.state_manager, data, results)
 
