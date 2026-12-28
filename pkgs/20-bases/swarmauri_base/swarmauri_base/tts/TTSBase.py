@@ -67,7 +67,7 @@ class TTSBase(ITextToSpeech, ModelBase):
         raise NotImplementedError("stream() not implemented in subclass yet.")
 
     @abstractmethod
-    async def astream(self, text: str, **kwargs: Any) -> AsyncIterator[bytes]:
+    def astream(self, text: str, **kwargs: Any) -> AsyncIterator[bytes]:
         raise NotImplementedError("astream() not implemented in subclass yet.")
 
     @abstractmethod

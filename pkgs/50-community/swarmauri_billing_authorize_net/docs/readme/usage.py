@@ -1,5 +1,5 @@
 from swarmauri_billing_authorize_net import AuthorizeNetBillingProvider
-from swarmauri_billingrecords_default import (
+from swarmauri_base.billing import (
     PaymentIntentRequest,
     RefundRequest,
 )

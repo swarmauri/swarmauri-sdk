@@ -164,17 +164,24 @@ class PromptContextChainBase(
                 print(str(e))
         return steps
 
-    def resolve_dependencies(self, sequence: list[str | None]) -> list[int]:
-        """
-        Resolve dependencies within a specific sequence of the prompt matrix.
-
-        Args:
-            sequence (List[Optional[str]]): The sequence of prompts to resolve
-            dependencies for.
-
-        Returns:
-            List[int]: The execution order of the agents for the given
-            sequence.
-        """
-
-        return [x for x in range(0, len(sequence), 1)]
+    def resolve_dependencies(
+        self,
+        matrix: list[list[str | None]] | list[str | None] | None = None,
+        sequence_index: int | None = None,
+        *,
+        sequence: list[str | None] | None = None,
+    ) -> list[int]:
+        """Resolve one matrix row, also accepting a legacy single row."""
+        if sequence is not None:
+            if matrix is not None or sequence_index is not None:
+                raise TypeError("Supply a matrix and index or one sequence")
+            row = sequence
+        elif matrix is None:
+            raise TypeError("Missing prompt matrix or sequence")
+        elif sequence_index is None:
+            row = matrix
+        else:
+            row = matrix[sequence_index]
+            if not isinstance(row, list):
+                raise TypeError("Expected a matrix of prompt sequences")
+        return list(range(len(row)))

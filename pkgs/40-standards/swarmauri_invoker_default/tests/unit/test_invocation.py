@@ -2,11 +2,11 @@ from uuid import uuid4
 
 import httpx
 import pytest
-from swarmauri_invocationrecords_default import (
+from swarmauri_base.invocations import (
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_transport_httpx import HttpxClient
 from swarmauri_workflow_documentassistant import DocumentAssistantWorkflow
 
@@ -164,7 +164,7 @@ def test_permission_wire_format():
 async def test_delegated_edge_rejects_wrong_mode_before_issuance(mode):
     from unittest.mock import AsyncMock
     from swarmauri_invoker_default import DefaultInvoker
-    from swarmauri_invocationrecords_default import EdgeAuthorizationBinding
+    from swarmauri_base.invocations import EdgeAuthorizationBinding
 
     permission = Permission("read", "doc", "tenant")
     edge = EdgeAuthorizationBinding("edge", "a", "b", "read", (permission,))

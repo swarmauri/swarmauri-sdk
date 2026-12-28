@@ -8,7 +8,8 @@ from typing import Any, Callable, Dict, Literal, Mapping, Optional, Tuple
 from pydantic import ConfigDict, Field, PrivateAttr
 
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.auth_idp import OIDC10AppClientBase, RetryingAsyncClient
+from swarmauri_base.auth_idp import OIDC10AppClientBase
+from swarmauri_retry_http import RetryingAsyncClient
 
 from .SalesforceOAuth20AppClient import (
     SalesforceOAuth20AppClient,

@@ -121,7 +121,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from swarmauri_certservice_gcpkms import GcpKmsCertService
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 
 service = GcpKmsCertService()
 key = CryptoKeyRef(
@@ -151,7 +151,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from swarmauri_certservice_gcpkms import GcpKmsCertService
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 
 service = GcpKmsCertService()
 key = CryptoKeyRef(
@@ -175,7 +175,7 @@ Generate a CSR:
 import asyncio
 
 from swarmauri_certservice_gcpkms import GcpKmsCertService
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 
 
 async def main() -> None:
@@ -202,7 +202,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from swarmauri_certservice_gcpkms import GcpKmsCertService
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 
 
 async def main() -> None:

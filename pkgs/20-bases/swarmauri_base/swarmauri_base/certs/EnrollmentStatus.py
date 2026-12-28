@@ -1,8 +1,5 @@
-from enum import Enum
+"""Compatibility imports from the shared values layer."""
 
+from swarmauri_values.certs.EnrollmentStatus import EnrollmentStatus
 
-class EnrollmentStatus(str, Enum):
-    PENDING = "pending"
-    ISSUED = "issued"
-    DENIED = "denied"
-    FAILED = "failed"
+__all__ = ["EnrollmentStatus"]

@@ -10,14 +10,14 @@ from pydantic import Field, PrivateAttr
 from swarmauri_base.agents.AgentBase import AgentBase
 from swarmauri_base.agents.ExecutionAgentBase import ExecutionAgentBase
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_decisionrecords_default import (
+from swarmauri_base.decisions import (
     Decision,
     DecisionObservation,
     PendingInteraction,
 )
 from swarmauri_core.decisions import IDecisionProvider
 from swarmauri_core.executions import IExecutionController
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_core.skills.ISkill import ISkill
 from swarmauri_core.tasks import ITaskManager, ITaskStore
 

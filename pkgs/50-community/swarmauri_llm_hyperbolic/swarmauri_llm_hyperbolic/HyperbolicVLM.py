@@ -1,5 +1,5 @@
 from pydantic import Field
-from swarmauri_modelcapabilities_default import ModelCapabilities
+from swarmauri_base.models import ModelCapabilities
 import asyncio
 import json
 from typing import (
@@ -19,9 +19,9 @@ from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.messages.MessageBase import MessageBase
 from swarmauri_base.vlms.VLMBase import VLMBase
 
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.AgentMessage import AgentMessage, UsageData
-from swarmauri_standard.utils.file_path_to_base64 import file_path_to_base64
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_agent.AgentMessage import AgentMessage, UsageData
+from swarmauri_utils_image.file_path_to_base64 import file_path_to_base64
 from swarmauri_retry_http import retry_on_status_codes
 
 

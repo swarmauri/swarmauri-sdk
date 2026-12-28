@@ -128,7 +128,7 @@ from swarmauri_pop_wimse import WimseVerifier
 
 from swarmauri_pop_wimse import WimseSigner
 from swarmauri_crypto_openssl.native import generate, signature
-from swarmauri_poprecords_default import HttpParts, CnfBinding
+from swarmauri_base.pop import HttpParts, CnfBinding
 from swarmauri_base.pop.enums import BindType
 import base64
 import hashlib

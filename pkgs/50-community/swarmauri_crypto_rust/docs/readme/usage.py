@@ -1,5 +1,5 @@
 from swarmauri_crypto_rust import RustCrypto
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 import asyncio
 

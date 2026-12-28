@@ -29,7 +29,7 @@ def test_examples(script, expected, capsys):
 
 @pytest.mark.unit
 def test_contract():
-    from swarmauri_evaluationrecords_default import (
+    from swarmauri_base.evaluator_results import (
         EvaluationContext,
         SubjectRef,
     )
@@ -37,8 +37,8 @@ def test_contract():
     ctx = EvaluationContext(
         SubjectRef("repo", "demo", "r1"), "files", "v1", "run"
     )
-    from swarmauri_evaluationrecords_default.subjects import Candidate
-    from swarmauri_evaluationrecords_default import (
+    from swarmauri_base.evaluator_results.subjects import Candidate
+    from swarmauri_base.evaluator_results import (
         CheckResult,
         Expectation,
         EvaluationObservation as Observation,

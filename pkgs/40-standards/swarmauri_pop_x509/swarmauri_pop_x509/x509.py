@@ -6,7 +6,7 @@ from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.pop import PopVerifierBase, RequestContext, sha256_b64u
 from swarmauri_base.pop.enums import BindType, Feature, PoPKind
 from swarmauri_base.pop.errors import PoPBindingError, PoPParseError
-from swarmauri_poprecords_default import CnfBinding, PoPVerifyPolicy
+from swarmauri_base.pop import CnfBinding, PoPVerifyPolicy
 from swarmauri_core.pop import ICnfBinding
 
 

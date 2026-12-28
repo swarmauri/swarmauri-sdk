@@ -24,7 +24,7 @@ from swarmauri_base.billing import (
     SubscriptionsMixin,
     WebhooksMixin,
 )
-from swarmauri_billingrecords_default import (
+from swarmauri_base.billing import (
     CheckoutIntentRef,
     CustomerRef,
     PaymentMethodRef,

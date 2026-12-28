@@ -16,7 +16,7 @@ from swarmauri_measurement_hitrateatk import HitRateAtKMeasurement
 from swarmauri_measurement_relativereduction import (
     RelativeReductionMeasurement,
 )
-from swarmauri_measurementrecords_default import ConfusionMatrix
+from swarmauri_base.measurements import ConfusionMatrix
 
 
 def detection(cases):

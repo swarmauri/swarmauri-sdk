@@ -28,7 +28,6 @@ EvaluatorPool = "swarmauri_evaluatorpool_default:EvaluatorPool"
 
 [tool.uv.sources]
 swarmauri_evaluatorresult_evalresult = { workspace = true }
-swarmauri_evaluationrecords_default = { workspace = true }
 swarmauri_program_default = { workspace = true }
 swarmauri_evaluator_abstractmethods = { workspace = true }
 swarmauri_base = { workspace = true }
@@ -88,7 +87,6 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
-    "swarmauri_evaluationrecords_default>=0.1.0,<0.2",
     "swarmauri_program_default",
     "swarmauri_evaluator_abstractmethods",
     "pytest>=8.0",

@@ -1,6 +1,5 @@
 """Base classes for identity provider clients and logins."""
 
-from .http import RetryingAsyncClient
 from .OAuth20AppClientBase import OAuth20AppClientBase
 from .OAuth20LoginBase import OAuth20LoginBase
 from .OAuth21AppClientBase import OAuth21AppClientBase
@@ -22,7 +21,6 @@ __all__ = [
     "OAuth21LoginBase",
     "OIDC10AppClientBase",
     "OIDC10LoginBase",
-    "RetryingAsyncClient",
     "base64url_encode",
     "make_nonce",
     "make_pkce_pair",

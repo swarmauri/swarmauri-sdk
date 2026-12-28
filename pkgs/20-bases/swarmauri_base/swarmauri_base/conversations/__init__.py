@@ -1,7 +1,7 @@
 from .ConversationMaxSizeMixin import ConversationMaxSizeMixin
-from .CompactionPlanBase import CompactionPlanBase
+from .CompactionPlan import CompactionPlan
 
 __all__ = [
     "ConversationMaxSizeMixin",
-    "CompactionPlanBase",
+    "CompactionPlan",
 ]

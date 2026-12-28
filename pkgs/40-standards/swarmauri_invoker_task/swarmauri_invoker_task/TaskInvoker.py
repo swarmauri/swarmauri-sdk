@@ -3,7 +3,7 @@
 from typing import Literal
 
 from pydantic import Field
-from swarmauri_invocationrecords_default import (
+from swarmauri_base.invocations import (
     InvocationResult,
     EdgeAuthorizationBinding,
 )

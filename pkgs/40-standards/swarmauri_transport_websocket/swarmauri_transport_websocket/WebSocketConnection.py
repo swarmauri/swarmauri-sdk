@@ -9,6 +9,9 @@ from swarmauri_base.transports.websocket.WebSocketState import WebSocketState
 from swarmauri_core.transports.i_websocket_connection import WebSocketMessage
 
 
+@WebSocketConnectionBase.register_type(
+    WebSocketConnectionBase, "WebSocketConnection"
+)
 class WebSocketConnection(WebSocketConnectionBase):
     _sync_socket: Any = PrivateAttr(default=None)
     _async_socket: Any = PrivateAttr(default=None)

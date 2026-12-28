@@ -3,8 +3,8 @@ import sqlite3
 import time
 from contextlib import closing
 import pytest
-from swarmauri_permission_default import Permission
-from swarmauri_delegationrecords_default import Grant
+from swarmauri_base.permissions import Permission
+from swarmauri_base.delegation import Grant
 from swarmauri_base.delegation.errors import GrantConflictError
 from swarmauri_grantstore_sqlite import SqliteGrantStore
 

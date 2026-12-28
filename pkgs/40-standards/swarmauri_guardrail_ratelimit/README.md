@@ -100,7 +100,7 @@ poetry add /path/to/swarmauri_guardrail_ratelimit
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_ratelimit/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_ratelimit import RateLimitGuardrail
 
 policy = RateLimitGuardrail(capacity=1, refill_rate=0.0)
@@ -125,7 +125,7 @@ Use enforce(policy, context) to consume units. Evaluation only checks availabili
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_ratelimit/docs/readme/usage.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_ratelimit import RateLimitGuardrail
 
 policy = RateLimitGuardrail(capacity=1, refill_rate=0.0)

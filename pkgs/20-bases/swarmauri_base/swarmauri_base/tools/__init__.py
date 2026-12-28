@@ -1,5 +1,5 @@
-from .ToolDefinitionBase import ToolDefinitionBase
+from .ToolDefinition import ToolDefinition
 
 __all__ = [
-    "ToolDefinitionBase",
+    "ToolDefinition",
 ]

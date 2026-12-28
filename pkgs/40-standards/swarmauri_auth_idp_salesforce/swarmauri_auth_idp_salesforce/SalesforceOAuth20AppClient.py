@@ -18,7 +18,8 @@ import jwt
 from pydantic import ConfigDict, Field, PrivateAttr, SecretBytes, SecretStr
 
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.auth_idp import OAuth20AppClientBase, RetryingAsyncClient
+from swarmauri_base.auth_idp import OAuth20AppClientBase
+from swarmauri_retry_http import RetryingAsyncClient
 
 
 PrivateKeySecret = SecretStr | SecretBytes

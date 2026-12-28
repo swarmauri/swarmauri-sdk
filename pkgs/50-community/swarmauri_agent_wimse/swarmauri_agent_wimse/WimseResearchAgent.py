@@ -9,7 +9,7 @@ from swarmauri_base.ComponentBase import ComponentBase, SubclassUnion
 from swarmauri_base.agents.AgentBase import AgentBase
 from swarmauri_base.conversations.ConversationBase import ConversationBase
 from swarmauri_agent_tool.ToolAgent import ToolAgent
-from swarmauri_standard.conversations.Conversation import Conversation
+from swarmauri_conversation_default.Conversation import Conversation
 
 
 @ComponentBase.register_type(AgentBase, "WimseResearchAgent")

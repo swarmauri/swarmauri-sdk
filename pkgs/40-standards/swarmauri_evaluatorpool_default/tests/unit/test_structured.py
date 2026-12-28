@@ -1,7 +1,7 @@
 from swarmauri_evaluatorresult_evalresult import EvalResult
 import pytest
-import swarmauri_evaluationrecords_default as default_records
-from swarmauri_evaluationrecords_default import (
+import swarmauri_base.evaluator_results as default_records
+from swarmauri_base.evaluator_results import (
     result_schema,
     CheckResult,
     EvaluationContext,

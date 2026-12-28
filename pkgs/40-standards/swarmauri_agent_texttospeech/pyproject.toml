@@ -39,7 +39,6 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
-swarmauri_modelcapabilities_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_tts_openai = { workspace = true }
 swarmauri_base = { workspace = true }
@@ -108,7 +107,6 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
-    "swarmauri_modelcapabilities_default",
     "swarmauri_tts_openai<0.2,>=0.1.0a3",
     "swarmauri_tts_elevenlabs_dialogue>=0.1.0a1,<0.2",
     "swarmauri_tts_gemini_dialogue>=0.1.0a1,<0.2",

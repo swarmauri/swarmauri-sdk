@@ -1,3 +1,4 @@
+from abc import abstractmethod
 import logging
 from collections.abc import Callable, Sequence
 from typing import TypeVar, Union
@@ -37,6 +38,7 @@ class NormBase(INorm, ComponentBase):
 
     resource: str | None = Field(default=ResourceTypes.NORM.value)
 
+    @abstractmethod
     def compute(
         self,
         x: Union[
@@ -70,6 +72,7 @@ class NormBase(INorm, ComponentBase):
             "The compute method must be implemented by subclasses."
         )
 
+    @abstractmethod
     def check_non_negativity(
         self,
         x: Union[
@@ -100,6 +103,7 @@ class NormBase(INorm, ComponentBase):
             "subclasses."
         )
 
+    @abstractmethod
     def check_definiteness(
         self,
         x: Union[
@@ -133,6 +137,7 @@ class NormBase(INorm, ComponentBase):
             "The check_definiteness method must be implemented by subclasses."
         )
 
+    @abstractmethod
     def check_triangle_inequality(
         self,
         x: Union[
@@ -174,6 +179,7 @@ class NormBase(INorm, ComponentBase):
             "subclasses."
         )
 
+    @abstractmethod
     def check_absolute_homogeneity(
         self,
         x: Union[

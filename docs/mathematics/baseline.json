@@ -530,7 +530,7 @@
         "check_triangle_inequality(self, x: MetricInput, y: MetricInput, z: MetricInput)"
       ]
     },
-    "path": "pkgs/50-community/swarmauri_metric_hamming",
+    "path": "pkgs/40-standards/swarmauri_metric_hamming",
     "plugins": {
       "swarmauri.metrics": {
         "HammingMetric": "swarmauri_metric_hamming.HammingMetric:HammingMetric"

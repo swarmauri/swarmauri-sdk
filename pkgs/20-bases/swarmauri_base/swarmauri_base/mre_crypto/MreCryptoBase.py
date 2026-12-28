@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from abc import abstractmethod
 from collections.abc import Iterable, Mapping, Sequence
 
 from pydantic import Field
@@ -27,10 +28,12 @@ class MreCryptoBase(IMreCrypto, ComponentBase):
     type: str = "MreCryptoBase"
 
     # ------------------------------------------------------------------
+    @abstractmethod
     def supports(self) -> dict[str, Iterable[str | MreMode]]:
         raise NotImplementedError("supports() must be implemented by subclass")
 
     # ------------------------------------------------------------------
+    @abstractmethod
     async def encrypt_for_many(
         self,
         recipients: Sequence[ICryptoKeyRef],
@@ -48,6 +51,7 @@ class MreCryptoBase(IMreCrypto, ComponentBase):
         )
 
     # ------------------------------------------------------------------
+    @abstractmethod
     async def open_for(
         self,
         my_identity: ICryptoKeyRef,
@@ -59,6 +63,7 @@ class MreCryptoBase(IMreCrypto, ComponentBase):
         raise NotImplementedError("open_for() must be implemented by subclass")
 
     # ------------------------------------------------------------------
+    @abstractmethod
     async def open_for_many(
         self,
         my_identities: Sequence[ICryptoKeyRef],
@@ -72,6 +77,7 @@ class MreCryptoBase(IMreCrypto, ComponentBase):
         )
 
     # ------------------------------------------------------------------
+    @abstractmethod
     async def rewrap(
         self,
         env: IMultiRecipientEnvelope,

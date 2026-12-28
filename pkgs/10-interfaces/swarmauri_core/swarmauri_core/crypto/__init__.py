@@ -6,7 +6,13 @@ from .ICryptoKeyRef import ICryptoKeyRef
 from .IAEADCiphertext import IAEADCiphertext
 from .IWrappedKey import IWrappedKey
 
+from .ICrypto import IEncryption, IKeyWrapping, ISealing, IKeyEncapsulation
+
 __all__ = [
+    "IEncryption",
+    "IKeyWrapping",
+    "ISealing",
+    "IKeyEncapsulation",
     "IKeySummary",
     "IKeyVersionInfo",
     "IKeyDescriptor",

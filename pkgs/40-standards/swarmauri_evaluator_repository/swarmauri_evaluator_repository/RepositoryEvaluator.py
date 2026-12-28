@@ -4,7 +4,7 @@ from swarmauri_core.evaluator_results.IEvaluationResult import (
 from swarmauri_core.evaluators.subjects import (
     RepositorySnapshot as CoreRepositorySnapshot,
 )
-import swarmauri_evaluationrecords_default as default_records
+import swarmauri_base.evaluator_results as default_records
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.evaluators.StructuredEvaluatorBase import (
@@ -14,7 +14,7 @@ from swarmauri_base.evaluators.CompositeEvaluatorBase import (
     CompositeEvaluatorBase,
 )
 from swarmauri_core.evaluators.IRepositoryEvaluator import IRepositoryEvaluator
-from swarmauri_evaluationrecords_default import (
+from swarmauri_base.evaluator_results import (
     CheckResult,
     Expectation,
     EvaluationObservation as Observation,

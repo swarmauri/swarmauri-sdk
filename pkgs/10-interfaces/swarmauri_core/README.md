@@ -48,7 +48,7 @@ Use `swarmauri_core` when you are designing or implementing a Swarmauri-compatib
 The credential_use module defines opaque references and request outcomes for credential_providers, credential_brokers, authenticators and vaults. Never put secret material into request fields.
 
 - IGuard separates advisory evaluation from admission. Agent, tool, model and provider contexts carry typed operation details.
-- IGuardrail evaluates an IGuardrailContext and reports an IGuardrailResult. Construct these records with `swarmauri_guardrailrecords_default`.
+- IGuardrail evaluates an IGuardrailContext and reports an IGuardrailResult. Construct these records with `swarmauri_base.guardrails`.
 - IPromptSampler defines single and batch selection from stored or per-call candidates.
 The package is intentionally implementation-light. It defines contracts, protocol shapes, enums, and shared types so implementation packages can interoperate without depending on each other directly.
 
@@ -64,7 +64,7 @@ Major interface families include:
 
 - Stable abstract interfaces for Swarmauri component packages.
 - Shared types for crypto, signing, key management, transports, billing, and proof-of-possession workflows.
-- Zero runtime dependencies.
+- One runtime dependency, `swarmauri_specs`, for shared wire shapes.
 - Interface-first design for packages that later inherit reusable behavior from `swarmauri_base`.
 - Python 3.11, 3.12, 3.13, 3.14, and 3.15 support.
 
@@ -78,7 +78,7 @@ Major interface families include:
 
 ### Prerequisites
 
-Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/pyproject.toml) declares no direct runtime dependencies. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/pyproject.toml) declares `swarmauri_specs` as the only direct runtime dependency. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -265,7 +265,7 @@ This package declares no command-line, GUI, or plugin entry points in its manife
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_core` are empty in the manifest. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/swarmauri_core/billing/__init__.py).
+Core depends on `swarmauri_specs` for dictionary layouts used by public interfaces. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/swarmauri_core/billing/__init__.py).
 
 ### Protocol Consumers
 
@@ -410,7 +410,7 @@ See the [composition guide](../../../docs/examples/composable-execution/README.m
 `RunConflictError`. Checkpoints have an opaque text payload and a revision
 guarded by an atomic save. `swarmauri_core.tool_llms.IToolStepModel` is the
 opt-in contract for proposing tool calls and formatting their results.
-Construct calls, steps and results with `swarmauri_toolstep_default`.
+Construct calls, steps and results with `swarmauri_base.tool_llms`.
 
 ---
 

@@ -103,8 +103,7 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
-    "swarmauri_standard>=0.12.0,<0.13",
-
+    "swarmauri_test_support>=0.1.0,<0.2",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "pytest-xdist>=3.6.1",
@@ -119,9 +118,9 @@ dev = [
 ]
 
 [tool.uv.sources]
+swarmauri_test_support = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_retry_http = { workspace = true }
-swarmauri_standard = { workspace = true }
 
 [project.entry-points."swarmauri.stt"]
 GroqSTT = "swarmauri_stt_groq.GroqSTT:GroqSTT"

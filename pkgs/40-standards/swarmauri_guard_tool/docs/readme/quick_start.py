@@ -1,5 +1,5 @@
 from swarmauri_core.guardrails import IGuardrail
-from swarmauri_guardrailrecords_default import (
+from swarmauri_base.guardrails import (
     GuardrailResult,
     ToolGuardrailContext,
 )

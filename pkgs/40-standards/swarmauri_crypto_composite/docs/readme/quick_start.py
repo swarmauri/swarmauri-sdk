@@ -3,7 +3,7 @@
 import asyncio
 
 from swarmauri_core.crypto.ICrypto import ICrypto
-from swarmauri_cryptorecords_default import AEADCiphertext, CryptoKeyRef
+from swarmauri_base.crypto import AEADCiphertext, CryptoKeyRef
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_crypto_composite import CompositeCrypto
 

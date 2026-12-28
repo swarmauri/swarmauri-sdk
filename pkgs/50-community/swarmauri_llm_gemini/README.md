@@ -119,8 +119,8 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from swarmauri_llm_gemini import GeminiProModel
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
 
 conversation = Conversation()
 conversation.add_message(
@@ -149,8 +149,8 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from swarmauri_llm_gemini import GeminiProModel
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
 
 conversation = Conversation()
 conversation.add_message(
@@ -168,8 +168,8 @@ print(result.get_last().content)
 
 ```python
 from swarmauri_llm_gemini import GeminiProModel
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
 
 conversation = Conversation()
 conversation.add_message(HumanMessage(content="List three risks for an AI release."))
@@ -184,9 +184,9 @@ for token in model.stream(conversation=conversation, max_tokens=200):
 
 ```python
 from swarmauri_llm_gemini import GeminiToolModel
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
-from swarmauri_standard.toolkits.Toolkit import Toolkit
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
+from swarmauri_toolkit_default.Toolkit import Toolkit
 
 conversation = Conversation()
 conversation.add_message(HumanMessage(content="Use the available tool if needed."))

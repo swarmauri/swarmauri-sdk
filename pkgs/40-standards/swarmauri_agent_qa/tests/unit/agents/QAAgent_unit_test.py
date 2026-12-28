@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 
 from swarmauri_agent_qa.QAAgent import QAAgent
 from swarmauri_llm_groq.GroqModel import GroqModel
-from swarmauri_standard.messages.SystemMessage import SystemMessage
+from swarmauri_message_system.SystemMessage import SystemMessage
 
 load_dotenv()
 

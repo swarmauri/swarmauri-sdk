@@ -5,15 +5,15 @@ from swarmauri_base.provenance import ProvenanceBase
 from swarmauri_base.provenance.DetachedProvenanceBase import (
     DetachedProvenanceBase,
 )
-from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_core.crypto import ICryptoKeyRef as KeyRef
 from swarmauri_base.crypto.enums import KeyType
-from swarmauri_provenancerecords_default import (
+from swarmauri_base.provenance import (
     Artifact,
     ProvenanceManifest,
     ProvenanceCapabilities,
     SignedArtifact,
 )
-from swarmauri_signingrecords_default import Signature
+from swarmauri_base.signing import Signature
 from swarmauri_signing_jws import JWSSigner
 
 

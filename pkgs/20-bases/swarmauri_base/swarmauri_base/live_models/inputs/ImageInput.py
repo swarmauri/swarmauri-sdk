@@ -1,10 +1,5 @@
-from typing import Literal
+"""Compatibility imports for shared values."""
 
-from swarmauri_base.live_models.LiveInputBase import LiveInputBase
+from swarmauri_values.live_models.inputs.ImageInput import ImageInput
 
-
-class ImageInput(LiveInputBase):
-    kind: Literal["image"] = "image"
-    payload: bytes
-    mime_type: str = "image/jpeg"
-    type: Literal["ImageInput"] = "ImageInput"
+__all__ = ["ImageInput"]

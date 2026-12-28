@@ -4,7 +4,7 @@ import importlib
 
 from swarmauri_core.key_providers import IKeyProvider
 from swarmauri_base.key_providers.enums import KeyAlg
-from swarmauri_base.key_providers.KeySpecBase import KeySpecBase
+from swarmauri_base.key_providers.KeySpec import KeySpec
 
 
 def test_legacy_keys_module_imports() -> None:
@@ -12,4 +12,4 @@ def test_legacy_keys_module_imports() -> None:
 
     assert keys_module.IKeyProvider is IKeyProvider
     assert not hasattr(keys_module, "KeyAlg")
-    assert KeySpecBase.model_fields["alg"].annotation is KeyAlg
+    assert KeySpec.model_fields["alg"].annotation is KeyAlg

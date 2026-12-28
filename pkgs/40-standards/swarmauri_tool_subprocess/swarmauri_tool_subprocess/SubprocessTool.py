@@ -11,7 +11,7 @@ runs a command in a subprocess and returns a structured result containing
 commands (split via ``shlex``) and explicit argument vectors.
 """
 
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_parameter_default.Parameter import Parameter
 from typing import Dict, List, Literal, Optional, Union
 
 from pydantic import Field

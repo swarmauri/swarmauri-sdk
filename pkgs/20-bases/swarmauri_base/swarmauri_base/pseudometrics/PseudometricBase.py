@@ -1,14 +1,14 @@
 from swarmauri_core.pseudometrics.IPseudometric import IPseudometric
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 from swarmauri_base.measurements.pairwise import (
-    DistanceCompatibility,
+    DistanceCompatibilityMixin,
     _MeasurementComponent,
 )
 
 
 @ComponentBase.register_model()
 class PseudometricBase(
-    DistanceCompatibility, IPseudometric, _MeasurementComponent
+    DistanceCompatibilityMixin, IPseudometric, _MeasurementComponent
 ):
     """Implement evaluate for new providers. Existing distance methods work."""
 

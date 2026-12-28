@@ -1,6 +1,6 @@
 """Registration and validation across inherited capabilities."""
 
-from typing import TYPE_CHECKING, Annotated
+from typing import TYPE_CHECKING, Annotated, get_args
 
 import pytest
 from pydantic import ValidationError
@@ -13,6 +13,7 @@ from swarmauri_base import (
     register_type,
 )
 from swarmauri_base.DynamicBase import DynamicBase
+from swarmauri_typing import Intersection, IntersectionMetadata
 
 
 if TYPE_CHECKING:
@@ -336,3 +337,39 @@ def test_postponed_union_override_tracks_late_registration():
 
     child = Child.model_validate_json('{"model": {"type": "Text"}}')
     assert isinstance(child.model, Text)
+
+
+@pytest.mark.unit
+def test_ancestor_intersection_and_registered_subtype_selection():
+    @register_model()
+    class Model(DynamicBase): ...
+
+    @register_model(mixin=True)
+    class Vision: ...
+
+    @register_type()
+    class Text(Model): ...
+
+    @register_type()
+    class Camera(Model, Vision): ...
+
+    shared, metadata = get_args(Intersection[Model, Vision])
+    assert shared is object
+    assert isinstance(metadata, IntersectionMetadata)
+    assert metadata.classes == (Model, Vision)
+
+    @register_model()
+    class Request(DynamicBase):
+        any_model: SubclassUnion[Model]
+        vision_model: SubclassIntersection[Model, Vision]
+
+    request = Request(
+        any_model={"type": "Text"}, vision_model={"type": "Camera"}
+    )
+    assert isinstance(request.any_model, Text)
+    assert isinstance(request.vision_model, Camera)
+    with pytest.raises(ValidationError) as exc:
+        Request(any_model={"type": "Camera"}, vision_model={"type": "Text"})
+    assert [error["loc"] for error in exc.value.errors()] == [
+        ("vision_model",)
+    ]

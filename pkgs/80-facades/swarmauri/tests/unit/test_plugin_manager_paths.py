@@ -10,7 +10,7 @@ def test_process_plugin_happy_path():
     """Processing a real plugin succeeds."""
     valid_ep = EntryPoint(
         name="CalculatorTool",
-        value="swarmauri_standard.tools.calculator_tool:CalculatorTool",
+        value="swarmauri_tool_calculator.CalculatorTool:CalculatorTool",
         group="swarmauri.tools",
     )
     assert process_plugin(valid_ep)

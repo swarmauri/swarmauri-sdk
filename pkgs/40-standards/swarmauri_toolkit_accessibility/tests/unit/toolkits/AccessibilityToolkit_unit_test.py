@@ -3,7 +3,7 @@ import pytest
 from swarmauri_toolkit_accessibility.AccessibilityToolkit import (
     AccessibilityToolkit,
 )
-from swarmauri_standard.tools.AdditionTool import AdditionTool
+from swarmauri_tool_addition.AdditionTool import AdditionTool
 
 
 @pytest.fixture(scope="module")

@@ -94,7 +94,7 @@ poetry add swarmauri_process_docker
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_process_docker/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_processrecords_default import ProcessRequest
+from swarmauri_base.processes import ProcessRequest
 from swarmauri_process_docker import DockerProcessBackend
 
 backend = DockerProcessBackend()
@@ -120,7 +120,7 @@ The example demonstrates the documented `swarmauri_process_docker` source bounda
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_process_docker/docs/readme/usage.py).
 
 ```python
-from swarmauri_processrecords_default import ProcessRequest
+from swarmauri_base.processes import ProcessRequest
 from swarmauri_process_docker import DockerProcessBackend
 
 backend = DockerProcessBackend()

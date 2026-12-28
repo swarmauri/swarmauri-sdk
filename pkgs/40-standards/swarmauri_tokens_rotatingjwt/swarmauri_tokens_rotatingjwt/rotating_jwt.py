@@ -22,7 +22,7 @@ from abc import ABC
 
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
 from swarmauri_core.key_providers import IKeySpec
-from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers import KeySpec
 from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
 from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
 from swarmauri_base.crypto.enums import JWAAlg

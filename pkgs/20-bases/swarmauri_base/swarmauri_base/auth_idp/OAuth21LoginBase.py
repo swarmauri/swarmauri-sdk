@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from abc import abstractmethod
 from collections.abc import Mapping
 from typing import Any, Literal
 
@@ -18,9 +19,11 @@ class OAuth21LoginBase(IOAuth21Login, ComponentBase):
     )
     type: Literal["OAuth21LoginBase"] = "OAuth21LoginBase"
 
+    @abstractmethod
     async def auth_url(self) -> Mapping[str, str]:
         raise NotImplementedError("auth_url must be implemented by subclasses")
 
+    @abstractmethod
     async def exchange_and_identity(
         self, code: str, state: str
     ) -> Mapping[str, Any]:

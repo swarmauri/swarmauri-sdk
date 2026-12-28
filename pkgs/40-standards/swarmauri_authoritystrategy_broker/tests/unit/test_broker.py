@@ -5,12 +5,12 @@ import pytest
 from swarmauri_core.delegation import IDelegationService
 from swarmauri_core.tokens import ITokenService
 from swarmauri_core.transports.i_http_client import IHttpClient
-from swarmauri_invocationrecords_default import (
+from swarmauri_base.invocations import (
     InvocationRequest,
     InvocationContext,
     EdgeAuthorizationBinding,
 )
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_authoritystrategy_broker import (
     DelegationBroker,
     BrokerAuthorityStrategy,

@@ -16,16 +16,16 @@ class CertificateEnrollmentBase(CertServiceBase, ICertificateEnrollment):
         return {"features": ()}
 
     async def submit_csr(self, csr: bytes) -> ICertificateOrder:
-        raise NotImplementedError("CSR submission unsupported")
+        self._unsupported_certificate_operation("submit_csr")
 
     async def get_order(self, order_id: str) -> ICertificateOrder:
-        raise NotImplementedError("Order lookup unsupported")
+        self._unsupported_certificate_operation("get_order")
 
     async def retrieve_certificate(self, order_id: str) -> tuple[bytes, ...]:
-        raise NotImplementedError("Order retrieval unsupported")
+        self._unsupported_certificate_operation("retrieve_certificate")
 
     async def renew_certificate(self, csr: bytes) -> ICertificateOrder:
-        raise NotImplementedError("Re-enrollment unsupported")
+        self._unsupported_certificate_operation("renew_certificate")
 
     async def revoke_certificate(self, order_id: str, *, reason: str) -> None:
-        raise NotImplementedError("Revocation unsupported")
+        self._unsupported_certificate_operation("revoke_certificate")

@@ -22,6 +22,7 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
+    "swarmauri_tool_dynamic>=0.1.0,<0.2",
     "swarmauri_tool_registerruntimetool>=0.1.0,<0.2",
     "swarmauri_tool_inspectruntimetool>=0.1.0,<0.2",
     "swarmauri_tool_listruntimetools>=0.1.0,<0.2",
@@ -30,7 +31,6 @@ dependencies = [
     "pydantic",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_standard>=0.12.0,<0.13",
 ]
 keywords = [
     "swarmauri",
@@ -54,6 +54,7 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_tool_dynamic = { workspace = true }
 swarmauri_tool_registerruntimetool = { workspace = true }
 swarmauri_tool_inspectruntimetool = { workspace = true }
 swarmauri_tool_listruntimetools = { workspace = true }
@@ -61,7 +62,6 @@ swarmauri_tool_replaceruntimetool = { workspace = true }
 swarmauri_tool_unregisterruntimetool = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 
 [tool.pytest.ini_options]
 norecursedirs = ["combined", "scripts"]

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from abc import abstractmethod
 from collections.abc import Mapping
 from typing import Any, Literal
 
@@ -18,8 +19,10 @@ class OIDC10LoginBase(IOIDC10Login, ComponentBase):
     )
     type: Literal["OIDC10LoginBase"] = "OIDC10LoginBase"
 
+    @abstractmethod
     async def auth_url(self) -> Mapping[str, str]:
         raise NotImplementedError("auth_url must be implemented by subclasses")
 
+    @abstractmethod
     async def exchange(self, code: str, state: str) -> Mapping[str, Any]:
         raise NotImplementedError("exchange must be implemented by subclasses")

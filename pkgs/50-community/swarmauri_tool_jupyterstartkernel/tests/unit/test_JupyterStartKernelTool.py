@@ -12,7 +12,6 @@ error scenarios.
 
 from importlib import import_module
 import pytest
-from typing import Dict, Any
 from unittest.mock import patch, MagicMock
 
 from swarmauri_tool_jupyterstartkernel.JupyterStartKernelTool import (
@@ -165,31 +164,19 @@ def test_tool_parameters() -> None:
 
 
 def test_call_with_kernel_spec() -> None:
-    """
-    Tests that calling the tool with a kernel specification does not raise an
-    error
-    and returns the correct dictionary structure. This test does not mock the
-    kernel
-    manager and is intended for demonstration; in real usage, a mock would be
-    used.
-    """
+    """Exercise a real kernel without leaving a child on the CI output pipe."""
     tool = JupyterStartKernelTool()
-    result: Dict[str, Any] = tool(
-        kernel_name="python3", kernel_spec={"env": {"KEY": "VALUE"}}
-    )
-
-    # Since no actual kernel is started in many CI environments, this could
-    # fail in real scenarios,
-    # but we include it here to demonstrate potential usage.
-    if "error" in result:
-        assert "error" in result, (
-            "If an error occurred due to environment constraints, the "
-            "result should contain 'error'."
+    try:
+        result = tool(
+            kernel_name="python3", kernel_spec={"env": {"KEY": "VALUE"}}
         )
-    else:
-        assert "kernel_id" in result, (
-            "A successful call should return a 'kernel_id'."
-        )
-        assert "kernel_name" in result, (
-            "A successful call should return a 'kernel_name'."
-        )
+        assert "error" not in result, result
+        assert result["kernel_name"] == "python3"
+        manager = tool.get_kernel_manager()
+        assert manager is not None
+        assert result["kernel_id"] == manager.kernel_id
+        assert manager.is_alive()
+    finally:
+        manager = tool.get_kernel_manager()
+        if manager is not None:
+            manager.shutdown_kernel(now=True)

@@ -20,8 +20,6 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "swarmauri_cryptorecords_default>=0.1.0,<0.2",
-    "swarmauri_mrerecords_default>=0.1.0,<0.2",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
 ]
@@ -37,8 +35,6 @@ license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
-swarmauri_cryptorecords_default = { workspace = true }
-swarmauri_mrerecords_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 

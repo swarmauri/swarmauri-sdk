@@ -170,7 +170,7 @@ Use `demo-attenuating-delegation` after installation.
 
 ### Injected Dependencies
 
-`swarmauri_delegation_attenuating`, `swarmauri_grantstore_sqlite`, `swarmauri_permission_default`, `swarmauri_permission_explicit`, `swarmauri_taskrecord_default`, `swarmauri_taskstore_sqlite`, `swarmauri_tokens_jwt`.
+`swarmauri_delegation_attenuating`, `swarmauri_grantstore_sqlite`, `swarmauri_base.permissions`, `swarmauri_permission_explicit`, `swarmauri_base.tasks`, `swarmauri_taskstore_sqlite`, `swarmauri_tokens_jwt`.
 
 ### Protocol Consumers
 

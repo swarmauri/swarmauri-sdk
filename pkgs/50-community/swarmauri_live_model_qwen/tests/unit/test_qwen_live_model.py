@@ -2,7 +2,7 @@ from importlib import import_module
 from unittest.mock import AsyncMock
 
 import pytest
-from swarmauri_base.live_models.LiveConfigBase import LiveConfigBase
+from swarmauri_base.live_models.LiveConfig import LiveConfig
 from swarmauri_live_model_qwen import QwenOmniRealtimeModel
 from swarmauri_provider_qwen import QwenProvider
 
@@ -25,7 +25,7 @@ async def test_model_uses_prepared_provider_connection(monkeypatch):
     model = QwenOmniRealtimeModel(
         provider=QwenProvider(api_key="secret"), transport=Transport()
     )
-    await model.aconnect(LiveConfigBase())
+    await model.aconnect(LiveConfig())
 
     assert calls[0][0].startswith("wss://")
     assert calls[0][1]["headers"]["Authorization"] == "Bearer secret"

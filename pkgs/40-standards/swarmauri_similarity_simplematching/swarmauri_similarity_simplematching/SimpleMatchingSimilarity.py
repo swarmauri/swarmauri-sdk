@@ -13,6 +13,10 @@ class SimpleMatchingSimilarity(SimilarityBase, IBinaryVectorSimilarity):
 
     type: Literal["SimpleMatchingSimilarity"] = "SimpleMatchingSimilarity"
 
+    def check_bounded(self) -> bool:
+        """Scores for valid inputs lie in the unit interval."""
+        return True
+
     def similarity(self, x, y):
         pairs = list(zip(x, y, strict=True))
         if not pairs:

@@ -1,5 +1,5 @@
 import pytest
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_humanapproval import HumanApprovalGuardrail
 
 policy = HumanApprovalGuardrail()
@@ -25,16 +25,14 @@ def test_unbound_operation():
 @pytest.mark.unit
 def test_executor_checks_approval_callback():
     from swarmauri_base.tools.ToolExecutionPolicy import ToolExecutionPolicy
-    from swarmauri_base.tools.ToolExecutorBase import ToolExecutorBase
+    from swarmauri_toolexecutor_default import ToolExecutor
 
     calls = []
 
     def task():
         calls.append(1)
 
-    executor = ToolExecutorBase(
-        policy=ToolExecutionPolicy(guardrails=[policy])
-    )
+    executor = ToolExecutor(policy=ToolExecutionPolicy(guardrails=[policy]))
     assert (
         executor.execute(task, {}, context={"human_approved": True}).status
         == "denied"

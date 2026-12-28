@@ -1,4 +1,4 @@
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_parameter_default import Parameter
 from collections.abc import Callable
 from typing import Any, Literal
 
@@ -6,8 +6,8 @@ from jsonschema import Draft202012Validator
 from pydantic import Field, JsonValue
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_standard.messages.AnswerMessage import AnswerMessage
-from swarmauri_standard.messages.QuestionMessage import QuestionMessage
+from swarmauri_message_answer import AnswerMessage
+from swarmauri_message_question import QuestionMessage
 
 
 def validate_answer(question: QuestionMessage, answer: AnswerMessage) -> None:

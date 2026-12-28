@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from abc import abstractmethod
 from collections.abc import AsyncIterable, Iterable, Mapping, Sequence
 
 from pydantic import Field
@@ -49,7 +50,7 @@ async def _stream_to_bytes(stream: ByteStream) -> bytes:
 
 @ComponentBase.register_model()
 class SigningBase(ISigning, ComponentBase):
-    """Default NotImplemented implementations for :class:`ISigning`."""
+    """Shared signing adapters with explicit envelope opt-in."""
 
     resource: str | None = Field(
         default=ResourceTypes.CRYPTO.value, frozen=True
@@ -57,10 +58,12 @@ class SigningBase(ISigning, ComponentBase):
     type: str = "SigningBase"
 
     # ------------------------------------------------------------------
+    @abstractmethod
     def supports(self) -> Mapping[str, Iterable[str]]:
         raise NotImplementedError("supports() must be implemented by subclass")
 
     # ------------------------------------------------------------------
+    @abstractmethod
     async def sign_bytes(
         self,
         key: ICryptoKeyRef,
@@ -92,6 +95,7 @@ class SigningBase(ISigning, ComponentBase):
         return await self.sign_bytes(key, digest, alg=alg, opts=opts)
 
     # ------------------------------------------------------------------
+    @abstractmethod
     async def verify_bytes(
         self,
         payload: bytes,
@@ -161,9 +165,10 @@ class SigningBase(ISigning, ComponentBase):
         canon: Canon | None = None,
         opts: Mapping[str, object] | None = None,
     ) -> bytes:
-        raise NotImplementedError(
-            "canonicalize_envelope() must be implemented by subclass"
-        )
+        caps = self.supports()
+        if any("envelope" in caps.get(k, ()) for k in ("signs", "verifies")):
+            raise RuntimeError("Missing envelope canonicalizer")
+        raise NotImplementedError("Envelope canonicalization unsupported")
 
     # ------------------------------------------------------------------
     async def sign_envelope(
@@ -175,9 +180,10 @@ class SigningBase(ISigning, ComponentBase):
         canon: Canon | None = None,
         opts: Mapping[str, object] | None = None,
     ) -> Sequence[ISignature]:
-        raise NotImplementedError(
-            "sign_envelope() must be implemented by subclass"
-        )
+        if "envelope" not in self.supports().get("signs", ()):
+            raise NotImplementedError("sign_envelope unsupported")
+        payload = await self.canonicalize_envelope(env, canon=canon, opts=opts)
+        return await self.sign_bytes(key, payload, alg=alg, opts=opts)
 
     # ------------------------------------------------------------------
     async def verify_envelope(
@@ -189,6 +195,9 @@ class SigningBase(ISigning, ComponentBase):
         require: Mapping[str, object] | None = None,
         opts: Mapping[str, object] | None = None,
     ) -> bool:
-        raise NotImplementedError(
-            "verify_envelope() must be implemented by subclass"
+        if "envelope" not in self.supports().get("verifies", ()):
+            raise NotImplementedError("verify_envelope unsupported")
+        payload = await self.canonicalize_envelope(env, canon=canon, opts=opts)
+        return await self.verify_bytes(
+            payload, signatures, require=require, opts=opts
         )

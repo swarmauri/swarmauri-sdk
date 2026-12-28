@@ -3,7 +3,7 @@ from hashlib import sha256
 import pytest
 from rdflib import Graph, URIRef
 from rdflib.namespace import PROV, RDF
-from swarmauri_provenancerecords_default import Artifact
+from swarmauri_base.provenance import Artifact
 from swarmauri_provenance_w3c import W3cProvenance
 
 

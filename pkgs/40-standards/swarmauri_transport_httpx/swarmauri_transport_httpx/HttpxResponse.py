@@ -8,6 +8,7 @@ from swarmauri_base.transports.http.HttpResponseBase import HttpResponseBase
 from swarmauri_base.transports.http_errors import HttpStatusError
 
 
+@HttpResponseBase.register_type(HttpResponseBase, "HttpxResponse")
 class HttpxResponse(HttpResponseBase):
     _response: Any = PrivateAttr(default=None)
 

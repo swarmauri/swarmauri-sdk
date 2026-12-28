@@ -2,7 +2,7 @@
 
 from .MreCryptoBase import MreCryptoBase
 
-from .RecipientInfoBase import RecipientInfoBase
-from .MultiRecipientEnvelopeBase import MultiRecipientEnvelopeBase
+from .RecipientInfo import RecipientInfo
+from .MultiRecipientEnvelope import MultiRecipientEnvelope
 
-__all__ = ["RecipientInfoBase", "MultiRecipientEnvelopeBase", "MreCryptoBase"]
+__all__ = ["RecipientInfo", "MultiRecipientEnvelope", "MreCryptoBase"]

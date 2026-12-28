@@ -13,7 +13,7 @@ from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.mre_crypto.MreCryptoBase import MreCryptoBase
 from swarmauri_core.crypto.types import Alg
 from swarmauri_core.crypto import ICryptoKeyRef
-from swarmauri_mrerecords_default import RecipientInfo, MultiRecipientEnvelope
+from swarmauri_base.mre_crypto import RecipientInfo, MultiRecipientEnvelope
 from swarmauri_base.mre_crypto.enums import MreMode
 from swarmauri_core.mre_crypto.types import RecipientId
 

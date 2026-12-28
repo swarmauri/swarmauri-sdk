@@ -1,3 +1,5 @@
+import logging
+
 from swarmauri_base import register_type
 from swarmauri_base.logger_formatters.FormatterBase import FormatterBase
 
@@ -29,3 +31,6 @@ class LoggerFormatter(FormatterBase):
         format_parts.append("%(message)s")
 
         self.format = " ".join(format_parts)
+
+    def compile_formatter(self) -> logging.Formatter:
+        return super().compile_formatter()

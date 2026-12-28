@@ -2,7 +2,7 @@
 
 from typing import Any, Dict
 from swarmauri_workflow_statedriven.conditions.base import Condition
-from swarmauri_workflowrecords_default import EdgeDefinition
+from swarmauri_base.workflows import EdgeDefinition
 
 
 class Transition:

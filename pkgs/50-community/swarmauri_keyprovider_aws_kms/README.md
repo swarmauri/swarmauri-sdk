@@ -110,7 +110,7 @@ import asyncio
 from swarmauri_keyprovider_aws_kms import AwsKmsKeyProvider
 from swarmauri_base.crypto.enums import ExportPolicy
 from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
-from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers import KeySpec
 
 
 async def main() -> None:
@@ -156,7 +156,7 @@ import asyncio
 from swarmauri_keyprovider_aws_kms import AwsKmsKeyProvider
 from swarmauri_base.crypto.enums import ExportPolicy
 from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
-from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers import KeySpec
 
 
 async def main() -> None:
@@ -272,7 +272,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_keyprovider_aws_kms` are `boto3`, `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `cryptography`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_keyprovider_aws_kms/swarmauri_keyprovider_aws_kms/__init__.py).
+Direct dependencies include `boto3`, `swarmauri-core`, `swarmauri-base`, `cryptography`.
 
 ### Protocol Consumers
 

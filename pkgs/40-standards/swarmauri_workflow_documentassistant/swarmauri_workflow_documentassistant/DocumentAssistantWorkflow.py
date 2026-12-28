@@ -8,13 +8,13 @@ from uuid import uuid4
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.workflows import WorkflowDefinitionBase
-from swarmauri_invocationrecords_default import (
+from swarmauri_base.invocations import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_permission_default import Permission
-from swarmauri_workflowrecords_default import (
+from swarmauri_base.permissions import Permission
+from swarmauri_base.workflows import (
     GraphDefinition,
     NodeDefinition,
     EdgeDefinition,

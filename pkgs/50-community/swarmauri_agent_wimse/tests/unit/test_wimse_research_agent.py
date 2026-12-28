@@ -5,9 +5,9 @@ from importlib.metadata import entry_points
 
 import pytest
 from swarmauri_base.toolkits.ToolkitBase import ToolkitBase
-from swarmauri_standard.messages.AgentMessage import AgentMessage
+from swarmauri_message_agent.AgentMessage import AgentMessage
 from swarmauri_llm_openai.OpenAIToolModel import OpenAIToolModel
-from swarmauri_standard.toolkits.Toolkit import Toolkit
+from swarmauri_toolkit_default.Toolkit import Toolkit
 
 from swarmauri_agent_wimse import WimseFileTool, WimseResearchAgent
 from swarmauri_agent_wimse.proof import Rejected

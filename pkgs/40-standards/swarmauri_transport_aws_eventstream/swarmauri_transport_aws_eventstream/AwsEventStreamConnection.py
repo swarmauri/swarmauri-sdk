@@ -14,6 +14,9 @@ from swarmauri_base.transports.bidirectional.BidirectionalStreamState import (
 from .AwsEventStreamCodec import AwsEventStreamCodec
 
 
+@BidirectionalStreamConnectionBase.register_type(
+    BidirectionalStreamConnectionBase, "AwsEventStreamConnection"
+)
 class AwsEventStreamConnection(BidirectionalStreamConnectionBase):
     """Swarmauri connection adapter for a Smithy duplex event stream."""
 

@@ -16,7 +16,7 @@ from cryptography.hazmat.primitives.serialization import (
 )
 
 from swarmauri_tokens_paseto_v4 import PasetoV4TokenService
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
 from swarmauri_base.key_providers.enums import KeyAlg

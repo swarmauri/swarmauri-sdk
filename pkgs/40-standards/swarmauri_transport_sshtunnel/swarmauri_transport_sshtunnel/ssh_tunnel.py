@@ -8,7 +8,7 @@ from swarmauri_base.transports.runnable_mixin import RunnableMixin
 from swarmauri_base.transports.TransportBase import TransportBase
 from swarmauri_base.transports.unicast_mixin import UnicastTransportMixin
 from swarmauri_core.transports import ITransportCapabilities
-from swarmauri_transportcapabilities_default import TransportCapabilities
+from swarmauri_base.transports import TransportCapabilities
 from swarmauri_base.transports.enums import (
     AddressScheme,
     Cast,
@@ -56,6 +56,10 @@ class SSHTunnelTransport(
 
     async def _start_server(self, **kwargs) -> None:
         raise NotImplementedError("SSH tunnel acts as a client")
+
+    async def _stop_server(self) -> None:
+        """There is no server to tear down on this client-only transport."""
+        return None
 
     async def _open_client(self) -> None:
         args = [

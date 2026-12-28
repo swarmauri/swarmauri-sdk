@@ -7,10 +7,10 @@ from contextlib import asynccontextmanager, contextmanager
 
 import pytest
 from swarmauri_core.transports.i_http_client import IHttpClient
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
-from swarmauri_standard.toolkits.Toolkit import Toolkit
-from swarmauri_standard.tools.CalculatorTool import CalculatorTool
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
+from swarmauri_toolkit_default.Toolkit import Toolkit
+from swarmauri_tool_calculator.CalculatorTool import CalculatorTool
 
 from swarmauri_llm_openrouter import (
     OpenRouterImgGenModel,

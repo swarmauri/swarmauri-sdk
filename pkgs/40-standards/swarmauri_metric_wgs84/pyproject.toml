@@ -25,7 +25,6 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 WGS84GeodesicMetric = "swarmauri_metric_wgs84:WGS84GeodesicMetric"
 
 [tool.uv.sources]
-swarmauri_georecords_default = { workspace = true }
 swarmauri_tests_lean_proof = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
@@ -84,7 +83,6 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
-    "swarmauri_georecords_default>=0.1.0,<0.2",
 "pytest>=8.0", "swarmauri_tests_lean_proof", "ruff>=0.9.9", "readme-standards==0.1.6; python_version >= \"3.11\""]
 
 [tool.poetry]

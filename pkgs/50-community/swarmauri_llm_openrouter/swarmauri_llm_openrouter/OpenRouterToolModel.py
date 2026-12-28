@@ -20,8 +20,8 @@ from swarmauri_provider_openrouter import (
     OpenRouterProviderPreferences,
     OpenRouterToolSchemaConverter,
 )
-from swarmauri_standard.messages.AgentMessage import AgentMessage, UsageData
-from swarmauri_standard.messages.FunctionMessage import FunctionMessage
+from swarmauri_message_agent.AgentMessage import AgentMessage, UsageData
+from swarmauri_message_function.FunctionMessage import FunctionMessage
 
 from ._client import (
     aclose_client,
@@ -110,13 +110,16 @@ class OpenRouterToolModel(ToolLLMBase):
         converter = self.get_schema_converter()()
         return [converter.convert(tool) for tool in tools.values()]
 
+    def _format_messages(self, messages):
+        return format_messages(messages)
+
     def _payload(
         self, conversation: Any, toolkit: Any, tool_choice: Any, **kwargs: Any
     ) -> dict[str, Any]:
         return compact(
             {
                 "model": self.name,
-                "messages": format_messages(conversation.history),
+                "messages": self._format_messages(conversation.history),
                 "tools": self._schema_convert_tools(toolkit.tools)
                 if toolkit
                 else None,

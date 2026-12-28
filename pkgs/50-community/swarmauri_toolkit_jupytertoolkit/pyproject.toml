@@ -25,7 +25,6 @@ dependencies = [
     "pydantic",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_standard>=0.12.0,<0.13",
     "swarmauri_tool_jupyterclearoutput",
     "swarmauri_tool_jupyterdisplay",
     "swarmauri_tool_jupyterdisplayhtml",
@@ -63,7 +62,6 @@ license-files = ["LICENSE", "NOTICE"]
 [tool.uv.sources]
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 swarmauri_tool_jupyterclearoutput = { workspace = true }
 swarmauri_tool_jupyterdisplay = { workspace = true }
 swarmauri_tool_jupyterdisplayhtml = { workspace = true }

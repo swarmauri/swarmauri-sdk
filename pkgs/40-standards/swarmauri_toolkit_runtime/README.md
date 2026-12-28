@@ -63,7 +63,7 @@ Choose `swarmauri_toolkit_runtime` when your integration needs runtime toolkit f
 
 ### Prerequisites
 
-Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_toolkit_runtime/pyproject.toml) declares runtime dependencies including `swarmauri-tool-registerruntimetool`, `swarmauri-tool-inspectruntimetool`, `swarmauri-tool-listruntimetools`, `swarmauri-tool-replaceruntimetool`, `swarmauri-tool-unregisterruntimetool`, `pydantic`, `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_toolkit_runtime/pyproject.toml) declares runtime dependencies including `swarmauri-tool-dynamic`, `swarmauri-tool-registerruntimetool`, `swarmauri-tool-inspectruntimetool`, `swarmauri-tool-listruntimetools`, `swarmauri-tool-replaceruntimetool`, `swarmauri-tool-unregisterruntimetool`, `pydantic`, `swarmauri-core`, `swarmauri-base`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -223,7 +223,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_toolkit_runtime` are `swarmauri-tool-registerruntimetool`, `swarmauri-tool-inspectruntimetool`, `swarmauri-tool-listruntimetools`, `swarmauri-tool-replaceruntimetool`, `swarmauri-tool-unregisterruntimetool`, `pydantic`, `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_toolkit_runtime/swarmauri_toolkit_runtime/__init__.py).
+Direct dependencies include `swarmauri-tool-dynamic`, `swarmauri-tool-registerruntimetool`, `swarmauri-tool-inspectruntimetool`, `swarmauri-tool-listruntimetools`, `swarmauri-tool-replaceruntimetool`, `swarmauri-tool-unregisterruntimetool`, `pydantic`, `swarmauri-core`, `swarmauri-base`.
 
 ### Protocol Consumers
 
@@ -306,7 +306,6 @@ The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/b
 - [swarmauri_tool_registerruntimetool](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_registerruntimetool/README.md): Register a tool in a runtime toolkit.
 - [swarmauri_tool_replaceruntimetool](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_replaceruntimetool/README.md): Replace a tool in a runtime toolkit.
 - [swarmauri_tool_unregisterruntimetool](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_unregisterruntimetool/README.md): Remove a tool from a runtime toolkit.
-- [swarmauri_standard](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/README.md): First-party Swarmauri standard components for agents, tools, parsers, vectors, model adapters, and composable intelligence workflows.
 
 ### Project Links
 

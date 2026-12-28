@@ -13,9 +13,9 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from pydantic import Field, InstanceOf
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.provenance import ProvenanceBase
-from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
-from swarmauri_base.crypto.enums import KeyType, KeyUse
-from swarmauri_provenancerecords_default import (
+from swarmauri_core.crypto import ICryptoKeyRef as KeyRef
+from swarmauri_values.crypto.enums import KeyType, KeyUse
+from swarmauri_values.provenance import (
     Artifact,
     ProvenanceCapabilities,
     ProvenanceManifest,
@@ -24,8 +24,8 @@ from swarmauri_provenancerecords_default import (
     VerificationResult,
 )
 from swarmauri_core.provenance import IEmbeddedProvenance, IProvenanceHistory
-from swarmauri_base.provenance.enums import Status
-from swarmauri_core.signing import ISigning
+from swarmauri_values.provenance.enums import Status
+from swarmauri_core.signing import IByteSigning
 
 from .trust import C2paVerificationPolicy
 
@@ -60,7 +60,7 @@ class C2paProvenance(ProvenanceBase, IEmbeddedProvenance, IProvenanceHistory):
     source_type: str | None = None
     timestamp_url: str | None = None
 
-    signer: InstanceOf[ISigning] | None = Field(
+    signer: InstanceOf[IByteSigning] | None = Field(
         default=None, exclude=True, repr=False
     )
     signing_timeout: float = Field(default=30, gt=0, allow_inf_nan=False)
@@ -167,7 +167,7 @@ class C2paProvenance(ProvenanceBase, IEmbeddedProvenance, IProvenanceHistory):
         )
 
     def _remote_factory(
-        self, key: KeyRef, signer: ISigning
+        self, key: KeyRef, signer: IByteSigning
     ) -> Callable[[], c2pa.Signer]:
         chain = self.certificate_chain.decode("ascii")
         public = x509.load_pem_x509_certificate(

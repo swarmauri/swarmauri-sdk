@@ -2,7 +2,7 @@ import pytest
 from swarmauri_evaluator_correctness import CorrectnessEvaluator
 from dataclasses import replace
 from swarmauri_base.evaluators.dimensions import Assessment, Criterion
-from swarmauri_evaluationrecords_default import (
+from swarmauri_base.evaluator_results import (
     EvaluationContext,
     SubjectRef,
     Expectation,

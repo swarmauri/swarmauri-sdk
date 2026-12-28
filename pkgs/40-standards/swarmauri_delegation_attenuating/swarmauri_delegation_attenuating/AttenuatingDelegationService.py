@@ -7,7 +7,7 @@ from uuid import uuid4
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.delegation import DelegationServiceBase
-from swarmauri_delegationrecords_default import DelegatedCredential, Grant
+from swarmauri_base.delegation import DelegatedCredential, Grant
 from swarmauri_core.delegation import IGrantStore
 from swarmauri_core.permissions import IPermissionPolicy
 from swarmauri_core.tasks import ITaskStore

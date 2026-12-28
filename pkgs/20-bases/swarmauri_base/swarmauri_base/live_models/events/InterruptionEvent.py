@@ -1,9 +1,7 @@
-from typing import Literal
+"""Compatibility imports for shared values."""
 
-from swarmauri_base.live_models.LiveEventBase import LiveEventBase
+from swarmauri_values.live_models.events.InterruptionEvent import (
+    InterruptionEvent,
+)
 
-
-class InterruptionEvent(LiveEventBase):
-    kind: Literal["interruption"] = "interruption"
-    reason: str | None = None
-    type: Literal["InterruptionEvent"] = "InterruptionEvent"
+__all__ = ["InterruptionEvent"]

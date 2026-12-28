@@ -15,9 +15,9 @@ import pytest
 from swarmauri_agent_simpleconversation.SimpleConversationAgent import (
     SimpleConversationAgent,
 )
-from swarmauri_standard.conversations.Conversation import Conversation
+from swarmauri_conversation_default.Conversation import Conversation
 from swarmauri_llm_openai.OpenAIModel import OpenAIModel
-from swarmauri_standard.messages.AgentMessage import AgentMessage
+from swarmauri_message_agent.AgentMessage import AgentMessage
 from swarmauri_llm_openai.OpenAIToolModel import OpenAIToolModel
 from tba_concrete_jwt import decode_jwt_unverified
 from tba_profile_workload_credential_wimse_wit import issue_wit

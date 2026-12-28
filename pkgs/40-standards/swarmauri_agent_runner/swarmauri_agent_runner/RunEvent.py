@@ -1,7 +1,7 @@
 from typing import Literal
 
 from pydantic import BaseModel
-from swarmauri_standard.messages.QuestionMessage import QuestionMessage
+from swarmauri_message_question import QuestionMessage
 
 from .ApprovalRequest import ApprovalRequest
 

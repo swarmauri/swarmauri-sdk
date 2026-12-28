@@ -29,18 +29,19 @@ class PromptGeneratorBase(IPrompt, ITemplate, ComponentBase):
     def set_variables(self, variables: list[dict[str, Any]]) -> None:
         self.variables = variables
 
-    def generate_prompt(self, variables: dict[str, Any]) -> str:
+    def generate_prompt(
+        self, variables: dict[str, Any] | None = None, **kwargs: Any
+    ) -> str:
         """
         Generates a prompt using the provided variables if any
         else uses the next variables set in the list.
         """
-        variables = (
-            variables
-            if variables
-            else self.variables.pop(0)
-            if self.variables
-            else {}
-        )
+        if variables is None and not kwargs:
+            if isinstance(self.variables, list):
+                variables = self.variables.pop(0) if self.variables else {}
+            else:
+                variables = self.variables
+        variables = {**(variables or {}), **kwargs}
         return self.template.format(**variables)
 
     def __call__(self) -> Generator[str, None, None]:

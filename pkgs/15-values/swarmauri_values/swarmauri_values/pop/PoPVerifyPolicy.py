@@ -1,0 +1,47 @@
+"""Runtime policy controls applied during PoP verification."""
+
+from typing import Self
+
+from pydantic import BaseModel, ConfigDict
+from swarmauri_core.pop import IPoPVerifyPolicy
+
+from swarmauri_values._record_fields import bind_fields, identity
+from swarmauri_values.pop.enums import BindType
+
+
+class PoPVerifyPolicy(IPoPVerifyPolicy, BaseModel):
+    """Runtime policy controls applied during PoP verification."""
+
+    model_config = ConfigDict(
+        frozen=True, extra="forbid", arbitrary_types_allowed=True
+    )
+    alg_allow: tuple[str, ...] = ()
+    max_skew_s: int = 300
+    require_ath: bool = False
+    require_bind: BindType | None = None
+    htu_exact: bool = False
+
+    def __init__(self, *args, **data):
+        bind_fields(IPoPVerifyPolicy, args, data)
+        super().__init__(**data)
+
+    def to_payload(self) -> dict[str, object]:
+        return {
+            "alg_allow": self.alg_allow,
+            "max_skew_s": self.max_skew_s,
+            "require_ath": self.require_ath,
+            "require_bind": self.require_bind,
+            "htu_exact": self.htu_exact,
+        }
+
+    def revised(self, **changes: object) -> Self:
+        fields = {key: getattr(self, key) for key in type(self).model_fields}
+        return type(self)(**(fields | changes))
+
+    def __eq__(self, other):
+        return type(self) is type(other) and identity(
+            IPoPVerifyPolicy, self
+        ) == identity(IPoPVerifyPolicy, other)
+
+    def __hash__(self):
+        return hash(identity(IPoPVerifyPolicy, self))

@@ -16,7 +16,6 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "swarmauri_guardrailrecords_default>=0.1.0,<0.2",
 "swarmauri_base>=0.12.0,<0.13", "swarmauri_core>=0.12.0,<0.13", "pydantic>=2,<3"]
 license-files = ["LICENSE", "NOTICE"]
 
@@ -27,7 +26,7 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 ToolConcurrencyGuardrail = "swarmauri_guardrail_toolconcurrency:ToolConcurrencyGuardrail"
 
 [tool.uv.sources]
-swarmauri_guardrailrecords_default = { workspace = true }
+swarmauri_toolexecutor_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 
@@ -86,6 +85,7 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "swarmauri_toolexecutor_default",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "pytest-timeout>=2.3.1",

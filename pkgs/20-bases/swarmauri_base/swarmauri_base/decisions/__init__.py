@@ -1,12 +1,12 @@
 from .DecisionProviderBase import DecisionProviderBase
 
-from .DecisionBase import DecisionBase
-from .DecisionObservationBase import DecisionObservationBase
-from .PendingInteractionBase import PendingInteractionBase
+from .Decision import Decision
+from .DecisionObservation import DecisionObservation
+from .PendingInteraction import PendingInteraction
 
 __all__ = [
-    "DecisionBase",
-    "DecisionObservationBase",
-    "PendingInteractionBase",
+    "Decision",
+    "DecisionObservation",
+    "PendingInteraction",
     "DecisionProviderBase",
 ]

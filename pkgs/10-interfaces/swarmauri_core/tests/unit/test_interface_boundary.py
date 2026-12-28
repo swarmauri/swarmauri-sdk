@@ -4,7 +4,6 @@ import ast
 import importlib
 import inspect
 from pathlib import Path
-from typing import is_typeddict
 
 import pytest
 import swarmauri_core
@@ -31,14 +30,12 @@ def test_no_new_concrete_classes_or_upward_imports():
                 root = dependency.split(".")[0]
                 if (
                     root.startswith("swarmauri_") or root == "swarmauri"
-                ) and root not in {"swarmauri_core", "swarmauri_typing"}:
+                ) and root not in {"swarmauri_core", "swarmauri_specs"}:
                     violations.append(f"{module} imports {dependency}")
             if isinstance(node, ast.ClassDef):
                 cls = getattr(importlib.import_module(module), node.name, None)
-                if (
-                    inspect.isabstract(cls)
-                    or getattr(cls, "_is_protocol", False)
-                    or is_typeddict(cls)
+                if inspect.isabstract(cls) or getattr(
+                    cls, "_is_protocol", False
                 ):
                     continue
                 violations.append(f"{module}.{node.name}")

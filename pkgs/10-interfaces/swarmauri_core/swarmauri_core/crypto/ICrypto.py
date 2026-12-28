@@ -50,34 +50,8 @@ from .IWrappedKey import IWrappedKey
 from .types import Alg
 
 
-class ICrypto(ABC):
-    @abstractmethod
-    def supports(self) -> dict[str, Iterable[Alg]]:
-        """
-        Return a capability map describing supported algorithms.
-
-        Expected keys (all optional; omit if unsupported):
-          - "encrypt" / "decrypt": AEAD algorithms for each direction
-          - "wrap" / "unwrap": key-wrapping algorithms
-          - "seal" / "unseal": sealed-box style algorithms
-          - "encaps" / "decaps": key-encapsulation mechanism algorithms
-
-        Example::
-
-            return {
-                "encrypt": ("AES-256-GCM", "XCHACHA20-POLY1305"),
-                "decrypt": ("AES-256-GCM",),
-                "wrap": ("AES-KW", "RSA-OAEP-SHA256"),
-                "unwrap": ("AES-KW", "RSA-OAEP-SHA256"),
-                "seal": ("X25519-SEALEDBOX",),
-                "unseal": ("X25519-SEALEDBOX",),
-                "encaps": ("ML-KEM-768",),
-                "decaps": ("ML-KEM-768",),
-            }
-        """
-        ...
-
-    # ────────────────────────── Symmetric AEAD ──────────────────────────
+class IEncryption(ABC):
+    """Support encrypt, decrypt."""
 
     @abstractmethod
     async def encrypt(
@@ -122,7 +96,9 @@ class ICrypto(ABC):
         """
         ...
 
-    # ─────────────────────────── Wrap / Unwrap ──────────────────────────
+
+class IKeyWrapping(ABC):
+    """Provider capability for wrap, unwrap. Encapsulates no provider state."""
 
     @abstractmethod
     async def wrap(
@@ -181,7 +157,9 @@ class ICrypto(ABC):
         """
         ...
 
-    # ─────────────────────────── Seal / Unseal ──────────────────────────
+
+class ISealing(ABC):
+    """Provider capability for seal, unseal. Encapsulates no provider state."""
 
     @abstractmethod
     async def seal(
@@ -225,7 +203,9 @@ class ICrypto(ABC):
         """
         ...
 
-    # ─────────────────────────── Encaps / Decaps ─────────────────────────
+
+class IKeyEncapsulation(ABC):
+    """Support encaps, decaps."""
 
     @abstractmethod
     async def encaps(
@@ -262,5 +242,33 @@ class ICrypto(ABC):
           bytes: shared secret produced by the encapsulation mechanism.
 
         Raises on authentication/decryption failure.
+        """
+        ...
+
+
+class ICrypto(IEncryption, IKeyWrapping, ISealing, IKeyEncapsulation):
+    @abstractmethod
+    def supports(self) -> dict[str, Iterable[Alg]]:
+        """
+        Return a capability map describing supported algorithms.
+
+        Expected keys (all optional; omit if unsupported):
+          - "encrypt" / "decrypt": AEAD algorithms for each direction
+          - "wrap" / "unwrap": key-wrapping algorithms
+          - "seal" / "unseal": sealed-box style algorithms
+          - "encaps" / "decaps": key-encapsulation mechanism algorithms
+
+        Example::
+
+            return {
+                "encrypt": ("AES-256-GCM", "XCHACHA20-POLY1305"),
+                "decrypt": ("AES-256-GCM",),
+                "wrap": ("AES-KW", "RSA-OAEP-SHA256"),
+                "unwrap": ("AES-KW", "RSA-OAEP-SHA256"),
+                "seal": ("X25519-SEALEDBOX",),
+                "unseal": ("X25519-SEALEDBOX",),
+                "encaps": ("ML-KEM-768",),
+                "decaps": ("ML-KEM-768",),
+            }
         """
         ...

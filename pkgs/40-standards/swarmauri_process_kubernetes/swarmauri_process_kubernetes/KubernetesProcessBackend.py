@@ -1,10 +1,17 @@
+from typing import Literal
+from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.processes import ContainerProcessBackendBase
-from swarmauri_processrecords_default import ProcessRequest
+from swarmauri_base.processes import ProcessRequest
 from swarmauri_process_subprocess import SubprocessBackend
 
 
+@ComponentBase.register_type(
+    ContainerProcessBackendBase, "KubernetesProcessBackend"
+)
 class KubernetesProcessBackend(ContainerProcessBackendBase):
     """Run and control processes in a kubernetes workspace."""
+
+    type: Literal["KubernetesProcessBackend"] = "KubernetesProcessBackend"
 
     def __init__(self, *, namespace: str | None = None, transport=None):
         super().__init__(

@@ -102,7 +102,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 ```python
 import asyncio
 
-from swarmauri_storedimage_default import StoredImage
+from swarmauri_base.image_stores import StoredImage
 from swarmauri_imagestore_memory import MemoryImageStore
 
 
@@ -133,7 +133,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 ```python
 import asyncio
 
-from swarmauri_storedimage_default import StoredImage
+from swarmauri_base.image_stores import StoredImage
 from swarmauri_imagestore_memory import MemoryImageStore
 
 

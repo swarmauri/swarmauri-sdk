@@ -1,3 +1,4 @@
+from abc import abstractmethod
 from typing import Any, Literal
 
 from pydantic import ConfigDict, Field
@@ -21,6 +22,7 @@ class ChainBase(IChain, ComponentBase):
     def add_step(self, step: ChainStepBase) -> None:
         self.steps.append(step)
 
+    @abstractmethod
     def remove_step(self, step: ChainStepBase) -> None:
         """
         Removes an existing step from the chain. This alters the chain's
@@ -35,5 +37,6 @@ class ChainBase(IChain, ComponentBase):
 
         raise NotImplementedError("This is not yet implemented")
 
+    @abstractmethod
     def execute(self, *args, **kwargs) -> dict[str, Any]:
         raise NotImplementedError("This is not yet implemented")

@@ -14,7 +14,7 @@ from swarmauri_base.auth_idp import (
     sign_state,
     verify_state,
 )
-from swarmauri_base.auth_idp.http import RetryingAsyncClient
+from swarmauri_retry_http import RetryingAsyncClient
 
 
 @ComponentBase.register_type(OIDC10LoginBase, "GiteaOIDC10Login")

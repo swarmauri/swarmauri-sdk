@@ -24,10 +24,10 @@ from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 from swarmauri_core.crypto import IAEADCiphertext, IWrappedKey, ICryptoKeyRef
-from swarmauri_cryptorecords_default import AEADCiphertext, WrappedKey
+from swarmauri_base.crypto import AEADCiphertext, WrappedKey
 from swarmauri_core.crypto.types import Alg
 from swarmauri_base.crypto.errors import UnsupportedAlgorithm, IntegrityError
-from swarmauri_mrerecords_default import MultiRecipientEnvelope, RecipientInfo
+from swarmauri_base.mre_crypto import MultiRecipientEnvelope, RecipientInfo
 
 from swarmauri_base.crypto.CryptoBase import CryptoBase
 from swarmauri_base.ComponentBase import ComponentBase

@@ -6,9 +6,9 @@ import pytest
 from swarmauri_schemaconverter_anthropic.AnthropicSchemaConverter import (
     AnthropicSchemaConverter as Schema,
 )
-from swarmauri_standard.toolkits.Toolkit import Toolkit
-from swarmauri_standard.tools.AdditionTool import AdditionTool
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_toolkit_default.Toolkit import Toolkit
+from swarmauri_tool_addition.AdditionTool import AdditionTool
+from swarmauri_parameter_default.Parameter import Parameter
 
 
 @pytest.mark.unit

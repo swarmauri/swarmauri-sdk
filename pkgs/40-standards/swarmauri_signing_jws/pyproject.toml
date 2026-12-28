@@ -36,7 +36,6 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "swarmauri_signingrecords_default>=0.1.0,<0.2",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_signing_hmac>=0.12.0,<0.13",
@@ -56,7 +55,6 @@ cbor = ["cbor2"]
 secp256k1 = ["swarmauri_signing_secp256k1"]
 
 [tool.uv.sources]
-swarmauri_signingrecords_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_signing_hmac = { workspace = true }

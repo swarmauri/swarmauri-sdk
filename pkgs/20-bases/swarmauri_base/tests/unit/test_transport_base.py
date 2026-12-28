@@ -10,7 +10,7 @@ from swarmauri_base.transports.enums import (
     SecurityMode,
 )
 from swarmauri_core.transports import ITransportCapabilities
-from swarmauri_base.transports import TransportCapabilitiesBase
+from swarmauri_base.transports import TransportCapabilities
 from swarmauri_core.transports.ITransport import ITransport
 
 from swarmauri_base.ComponentBase import ComponentBase
@@ -34,7 +34,7 @@ class DummyTransport(TransportBase):
         self.closed = 0
 
     def supports(self) -> ITransportCapabilities:
-        return TransportCapabilitiesBase(
+        return TransportCapabilities(
             protocols=frozenset({Protocol.UDP}),
             io=IOModel.DATAGRAM,
             casts=frozenset({Cast.UNICAST}),

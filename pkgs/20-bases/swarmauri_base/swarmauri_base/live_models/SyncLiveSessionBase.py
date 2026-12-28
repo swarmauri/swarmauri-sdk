@@ -2,23 +2,40 @@
 
 import asyncio
 from collections.abc import AsyncIterator, Awaitable, Callable, Iterator
-from typing import Any
+from typing import Any, ClassVar, Literal
+
+from pydantic import PrivateAttr
+from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 from swarmauri_core.live_models import ILiveConfig, ILiveInput, ILiveSession
 
 from .LiveSessionRuntime import LiveSessionRuntime
 
 
-class SyncLiveSessionBase(ILiveSession):
+@ComponentBase.register_model()
+class SyncLiveSessionBase(ILiveSession, ComponentBase):
+    """Own one event loop and keep its transport handles private."""
+
+    type: Literal["SyncLiveSessionBase"] = "SyncLiveSessionBase"
+    resource: Literal["LiveSession"] = ResourceTypes.LIVE_SESSION.value
+    # ILiveSession annotates these attributes. Keep the descriptors out
+    # of Pydantic's stored fields so every read observes the async session.
+    session_id: ClassVar[property]
+    state: ClassVar[property]
+    terminal_error: ClassVar[property]
+    _runtime: LiveSessionRuntime = PrivateAttr()
+    _session: ILiveSession = PrivateAttr()
+    _iterator: AsyncIterator[Any] | None = PrivateAttr(default=None)
+    _closed: bool = PrivateAttr(default=False)
+
     def __init__(
         self,
         runtime: LiveSessionRuntime,
         session: ILiveSession,
     ) -> None:
+        super().__init__()
         self._runtime = runtime
         self._session = session
-        self._iterator: AsyncIterator[Any] | None = None
-        self._closed = False
 
     @classmethod
     def create(

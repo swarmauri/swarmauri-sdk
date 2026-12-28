@@ -108,7 +108,12 @@ from swarmauri_tool_jupyterstartkernel import JupyterStartKernelTool
 tool = JupyterStartKernelTool()
 result = tool(kernel_name="python3")
 
-print(result)
+try:
+    print(result)
+finally:
+    manager = tool.get_kernel_manager()
+    if manager is not None:
+        manager.shutdown_kernel(now=True)
 ```
 <!-- readme-standards:end example.quick-start -->
 
@@ -131,7 +136,12 @@ from swarmauri_tool_jupyterstartkernel import JupyterStartKernelTool
 tool = JupyterStartKernelTool()
 result = tool(kernel_name="python3")
 
-print(result)
+try:
+    print(result)
+finally:
+    manager = tool.get_kernel_manager()
+    if manager is not None:
+        manager.shutdown_kernel(now=True)
 ```
 <!-- readme-standards:end example.usage -->
 

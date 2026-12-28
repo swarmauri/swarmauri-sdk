@@ -10,7 +10,7 @@ import jwt
 from pydantic import ConfigDict, Field, PrivateAttr, SecretStr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.auth_idp import OAuth21AppClientBase
-from swarmauri_base.auth_idp.http import RetryingAsyncClient
+from swarmauri_retry_http import RetryingAsyncClient
 
 
 @ComponentBase.register_type(OAuth21AppClientBase, "CognitoOAuth21AppClient")
