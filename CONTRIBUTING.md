@@ -312,3 +312,10 @@ Before submitting a pull request run `scripts/license_scan.py` to
 generate the dependency licence report. The script fails if any GPL or
 AGPL licensed packages are detected and optionally emits an SPDX SBOM
 if `trivy` is installed.
+
+## Shared contribution workflow
+
+See the [swarmauri contribution guide](https://github.com/swarmauri/.github/blob/master/CONTRIBUTING.md)
+for finding an issue, preparing a change and reporting checks. Follow the
+project-specific instructions above wherever they differ. The pull request
+discovery question is optional.
