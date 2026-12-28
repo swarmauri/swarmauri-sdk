@@ -8652,6 +8652,19 @@ maturity = "community"
 workspace = true
 
 [[packages]]
+id = "swarmauri-parser-camelot"
+path = "pkgs/50-community/swarmauri_parser_camelot"
+layer = "50-community"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "parser"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
 id = "swarmauri-parser-entityrecognition"
 path = "pkgs/50-community/swarmauri_parser_entityrecognition"
 layer = "50-community"
