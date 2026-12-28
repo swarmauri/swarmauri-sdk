@@ -1225,8 +1225,12 @@ dev = [
 name = "swarmauri-core"
 version = "0.12.0"
 source = { editable = "../../10-interfaces/swarmauri_core" }
+dependencies = [
+    { name = "swarmauri-specs" },
+]
 
 [package.metadata]
+requires-dist = [{ name = "swarmauri-specs", editable = "../../05-specs/swarmauri_specs" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -1486,6 +1490,20 @@ dev = [
     { name = "pytest-json-report", specifier = ">=1.5.0" },
     { name = "pytest-timeout", specifier = ">=2.3.1" },
     { name = "pytest-xdist", specifier = ">=3.6.1" },
+    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
+    { name = "ruff", specifier = ">=0.9.9" },
+]
+
+[[package]]
+name = "swarmauri-specs"
+version = "0.1.0"
+source = { editable = "../../05-specs/swarmauri_specs" }
+
+[package.metadata]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest", specifier = ">=8" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
     { name = "ruff", specifier = ">=0.9.9" },
 ]

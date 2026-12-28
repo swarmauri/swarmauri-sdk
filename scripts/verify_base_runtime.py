@@ -4,7 +4,6 @@ import asyncio
 import inspect
 import pkgutil
 from pathlib import Path
-from typing import is_typeddict
 from importlib import import_module
 from importlib.util import find_spec
 
@@ -60,11 +59,10 @@ def verify_core_contracts():
             assert (
                 inspect.isabstract(cls)
                 or getattr(cls, "_is_protocol", False)
-                or is_typeddict(cls)
             ), f"Concrete core class: {cls!r}"
             seen.add(cls)
     assert IGuardrail in seen and IKeyReferenceResolver in seen
-    print(f"Verified {len(seen)} core contracts and wire shapes")
+    print(f"Verified {len(seen)} core contracts")
 
 
 def verify_component_bases():

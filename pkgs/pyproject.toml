@@ -499,6 +499,7 @@ members = [
     "50-community/swarmauri_vectorstore_qdrant",
     "50-community/swarmauri_vectorstore_redis",
     "50-community/swm_example_community_package",
+    "05-specs/swarmauri_specs",
     "10-interfaces/swarmauri_core",
     # "70-experimental/6w",
     # "70-experimental/6x",
@@ -1330,6 +1331,7 @@ swarmauri_agent_runner = { workspace = true }
 swarmauri_agent_wimse = { workspace = true }
 swarmauri_values = { workspace = true }
 swarmauri_base = { workspace = true }
+swarmauri_specs = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_process_docker = { workspace = true }
 swarmauri_process_kubernetes = { workspace = true }

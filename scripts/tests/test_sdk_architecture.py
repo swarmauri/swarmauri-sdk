@@ -27,6 +27,7 @@ def sources():
 
 
 def test_core_consumer_imports(monkeypatch):
+    monkeypatch.syspath_prepend(str(PACKAGES / "05-specs/swarmauri_specs"))
     monkeypatch.syspath_prepend(str(PACKAGES / "10-interfaces/swarmauri_core"))
     errors = []
     for path in sources():
@@ -173,7 +174,8 @@ def test_sdk_runtime_dependencies():
     errors = []
     allowed_layers = {
         "swarmauri_typing": set(),
-        "swarmauri_core": {"swarmauri_typing"},
+        "swarmauri_specs": set(),
+        "swarmauri_core": {"swarmauri_specs"},
         "swarmauri_values": {"swarmauri_typing", "swarmauri_core"},
         "swarmauri_base": {
             "swarmauri_typing",
@@ -200,7 +202,7 @@ def test_sdk_runtime_dependencies():
                 - allowed_layers[package.name]
                 - {package.name}
             )
-            if package.name == "swarmauri_typing" and dependencies:
+            if package.name in {"swarmauri_typing", "swarmauri_specs"} and dependencies:
                 errors.append(
                     (package.name, "runtime dependencies", sorted(dependencies))
                 )

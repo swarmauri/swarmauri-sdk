@@ -8,6 +8,11 @@ description = "typing helpers and generic type composition primitives"
 path = "pkgs/00-typing"
 
 [[layers]]
+id = "05-specs"
+description = "standard library wire shapes for interface contracts"
+path = "pkgs/05-specs"
+
+[[layers]]
 id = "10-interfaces"
 description = "interface and protocol contracts"
 path = "pkgs/10-interfaces"
@@ -81,6 +86,19 @@ order = 0
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "typing"
+role = "atomic-foundation"
+maturity = "foundation"
+workspace = true
+
+[[packages]]
+id = "swarmauri-specs"
+path = "pkgs/05-specs/swarmauri_specs"
+layer = "05-specs"
+order_reason = "foundation layers are atomic by policy"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "specs"
 role = "atomic-foundation"
 maturity = "foundation"
 workspace = true

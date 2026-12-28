@@ -1,3 +1,4 @@
+from swarmauri_specs.middlewares import ASGIMessage as Message
 from abc import ABC, abstractmethod
 from typing import (
     Any,
@@ -5,7 +6,6 @@ from typing import (
     Callable,
     MutableMapping,
     Protocol,
-    TypedDict,
 )
 
 """Middleware interface module.
@@ -15,16 +15,6 @@ Defines the core interface for all middleware implementations.
 
 Scope = MutableMapping[str, Any]
 """Type alias representing an ASGI scope."""
-
-
-class Message(TypedDict, total=False):
-    """A minimal representation of an ASGI message."""
-
-    type: str
-    body: bytes
-    more_body: bool
-    status: int
-    headers: "list[tuple[bytes, bytes]]"
 
 
 class ReceiveCallable(Protocol):
