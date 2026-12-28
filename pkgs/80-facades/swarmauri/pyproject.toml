@@ -81,7 +81,7 @@ standard = [
     "swarmauri_tool_temperatureconverter>=0.1.0,<0.2",
     "swarmauri_toolexecutor_default>=0.1.0,<0.2",
     "swarmauri_toolkit_default>=0.1.0,<0.2",
-    "swarmauri_utils_image>=0.1.0,<0.2",
+    "swarmauri_utils_image>=0.1.1,<0.2",
     "swarmauri_vector_default>=0.1.1,<0.2",
 ]
 default = [

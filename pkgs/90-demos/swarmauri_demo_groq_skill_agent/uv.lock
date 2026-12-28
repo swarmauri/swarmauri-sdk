@@ -1411,7 +1411,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-typing"
-version = "0.11.3"
+version = "0.11.4"
 source = { editable = "../../00-typing/swarmauri_typing" }
 
 [package.metadata]
