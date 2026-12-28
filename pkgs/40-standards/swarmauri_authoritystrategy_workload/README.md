@@ -244,7 +244,7 @@ See the runnable source under `docs/readme`.
 
 ### Related Packages
 
-`swarmauri_base`, `swarmauri_core`, `swarmauri_permission_default`.
+`swarmauri_base`, `swarmauri_core`, `swarmauri_base.permissions`.
 
 ### Project Links
 

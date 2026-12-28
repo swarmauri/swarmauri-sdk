@@ -122,7 +122,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 import asyncio
 from swarmauri_certs_x509 import X509CertService
 from swarmauri_keyprovider_local import LocalKeyProvider
-from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers import KeySpec
 from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
 from swarmauri_base.crypto.enums import KeyUse, ExportPolicy
 
@@ -164,7 +164,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 import asyncio
 from swarmauri_certs_x509 import X509CertService
 from swarmauri_keyprovider_local import LocalKeyProvider
-from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers import KeySpec
 from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
 from swarmauri_base.crypto.enums import KeyUse, ExportPolicy
 
@@ -203,7 +203,7 @@ parties can validate the certificate purpose.
 import asyncio
 from swarmauri_base.crypto.enums import KeyUse, ExportPolicy
 from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
-from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers import KeySpec
 from swarmauri_certs_x509 import X509CertService
 from swarmauri_keyprovider_local import LocalKeyProvider
 

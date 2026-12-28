@@ -1,7 +1,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
 
-from swarmauri_runcheckpoint_default import RunCheckpoint
+from swarmauri_base.run_stores import RunCheckpoint
 from swarmauri_core.run_stores import IRunStore
 from swarmauri_base.run_stores.errors import RunConflictError
 from swarmauri_runstore_sqlite import SqliteRunStore

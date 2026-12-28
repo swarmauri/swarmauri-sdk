@@ -1,5 +1,5 @@
 import pytest
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_delegation import DelegationGuardrail
 
 policy = DelegationGuardrail(allowed_delegates=["reviewer"])

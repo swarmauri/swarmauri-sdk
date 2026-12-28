@@ -11,9 +11,9 @@ from swarmauri_base.middlewares.http import (
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.middlewares.MiddlewareBase import MiddlewareBase
 
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
-from swarmauri_standard.messages.SystemMessage import SystemMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
+from swarmauri_message_system.SystemMessage import SystemMessage
 
 logger = getLogger(__name__)
 

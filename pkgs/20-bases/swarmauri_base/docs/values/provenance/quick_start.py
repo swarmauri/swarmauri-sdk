@@ -1,0 +1,4 @@
+from swarmauri_base.provenance import Artifact
+
+item = Artifact(b"hello", "text/plain", "note.txt")
+assert item.media_type == "text/plain"

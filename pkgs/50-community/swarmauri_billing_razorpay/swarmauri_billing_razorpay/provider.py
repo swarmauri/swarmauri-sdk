@@ -16,7 +16,7 @@ from swarmauri_base.billing import (
     RiskMixin,
     SubscriptionsMixin,
 )
-from swarmauri_billingrecords_default import (
+from swarmauri_base.billing import (
     CheckoutIntentRef,
     PaymentRef,
     PriceRef,

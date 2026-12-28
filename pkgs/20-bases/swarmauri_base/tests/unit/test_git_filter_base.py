@@ -5,6 +5,7 @@ from swarmauri_base.git_filters import GitFilterBase
 
 class DummyFilter(GitFilterBase):
     def __init__(self):
+        super().__init__()
         self.store: dict[str, bytes] = {}
 
     def upload(self, key: str, data: io.BytesIO) -> str:  # type: ignore[override]

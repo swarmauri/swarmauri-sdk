@@ -1,0 +1,60 @@
+"""Check ownership, registration and domain-only reconstruction."""
+
+from importlib.metadata import distribution
+import pytest
+from swarmauri_core import tool_llms as contracts
+from swarmauri_base.ComponentBase import ComponentBase
+from swarmauri_base.tool_llms import (
+    ProposedToolCall,
+    ToolStep,
+    ToolStepResult,
+)
+
+
+pytestmark = pytest.mark.unit
+
+
+@pytest.mark.parametrize(
+    "name,group,item",
+    [
+        (
+            "ProposedToolCall",
+            "swarmauri.proposed_tool_calls",
+            ProposedToolCall("call", "lookup", {"id": 1}),
+        ),
+        (
+            "ToolStep",
+            "swarmauri.tool_steps",
+            ToolStep([], [ProposedToolCall("call", "lookup", {"id": 1})]),
+        ),
+        (
+            "ToolStepResult",
+            "swarmauri.tool_step_results",
+            ToolStepResult(
+                ProposedToolCall("call", "lookup", {"id": 1}), "found"
+            ),
+        ),
+    ],
+)
+def test_record(name, group, item):
+    assert not distribution("swarmauri-base").entry_points.select(group=group)
+    contract = getattr(contracts, "I" + name)
+    leaf = type(item)
+    assert leaf.__name__ == name
+    assert isinstance(item, contract)
+    assert not issubclass(leaf, ComponentBase)
+    assert leaf.model_validate(item.model_dump()) == item
+    payload = item.to_payload()
+    assert set(payload) == set(contract.__annotations__)
+    assert leaf(**payload) == item == item.revised()
+    with pytest.raises(ValueError):
+        item.type = "other"
+
+
+def test_contract_exposes_provider_items_and_correlated_result():
+    call = ProposedToolCall("runner-id", "echo", {"value": 1}, "provider-id")
+    item = {"role": "model", "parts": [{"thoughtSignature": "opaque"}]}
+    step = ToolStep([item], [call])
+    result = ToolStepResult(step.calls[0], {"status": "denied"})
+    assert step.items == [item]
+    assert result.call.provider_call_id == "provider-id"

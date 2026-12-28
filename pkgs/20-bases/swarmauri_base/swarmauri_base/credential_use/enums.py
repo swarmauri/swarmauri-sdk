@@ -1,10 +1,5 @@
-from enum import StrEnum
+"""Compatibility imports for shared values."""
 
+from swarmauri_values.credential_use.enums import Outcome
 
-class Outcome(StrEnum):
-    COMPLETED = "completed"
-    DENIED = "denied"
-    UNSUPPORTED = "unsupported"
-    EXPIRED = "expired"
-    APPROVAL_REQUIRED = "approval_required"
-    SELECTION_REQUIRED = "selection_required"
+__all__ = ["Outcome"]

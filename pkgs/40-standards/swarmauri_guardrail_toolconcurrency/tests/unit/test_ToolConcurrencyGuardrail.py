@@ -1,5 +1,5 @@
 import pytest
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_toolconcurrency import ToolConcurrencyGuardrail
 
 policy = ToolConcurrencyGuardrail(max_concurrent=1)
@@ -38,11 +38,9 @@ async def test_timeout_keeps_running_worker_slot(asynchronous):
     from threading import Event
 
     from swarmauri_base.tools.ToolExecutionPolicy import ToolExecutionPolicy
-    from swarmauri_base.tools.ToolExecutorBase import ToolExecutorBase
+    from swarmauri_toolexecutor_default import ToolExecutor
 
-    executor = ToolExecutorBase(
-        policy=ToolExecutionPolicy(guardrails=[policy])
-    )
+    executor = ToolExecutor(policy=ToolExecutionPolicy(guardrails=[policy]))
     gate = Event()
     started = Event()
 

@@ -10,7 +10,7 @@ from swarmauri_core.live_models.ILiveSession import ILiveSession
 
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 from swarmauri_base.conversations.ConversationBase import ConversationBase
-from swarmauri_base.live_models.LiveConfigBase import LiveConfigBase
+from swarmauri_base.live_models.LiveConfig import LiveConfig
 from swarmauri_base.live_models.LiveModelBase import LiveModelBase
 from swarmauri_base.toolkits.ToolkitBase import ToolkitBase
 from swarmauri_base.tools.ToolExecutorBase import ToolExecutorBase
@@ -22,7 +22,7 @@ from .RealtimeOutputAdapterBase import RealtimeOutputAdapterBase
 @ComponentBase.register_model()
 class RealtimeAgentBase(IRealtimeAgent, ComponentBase):
     live_model: LiveModelBase
-    config: LiveConfigBase
+    config: LiveConfig
     conversation: ConversationBase | None = None
     toolkit: ToolkitBase | None = None
     tool_executor: ToolExecutorBase

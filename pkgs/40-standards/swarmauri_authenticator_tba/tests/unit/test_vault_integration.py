@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 from swarmauri_authenticator_tba import TbaAuthenticator
-from swarmauri_credentialrecords_default import (
+from swarmauri_base.credential_use import (
     CredentialRef,
     CredentialRequest,
     CredentialTarget,

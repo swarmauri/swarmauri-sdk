@@ -100,7 +100,7 @@ poetry add /path/to/swarmauri_guardrail_iteration
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_iteration/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_iteration import IterationGuardrail
 
 policy = IterationGuardrail(max_iterations=2)
@@ -125,7 +125,7 @@ Supply a positive integer iteration. The runner counts proposals, including thos
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_iteration/docs/readme/usage.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_iteration import IterationGuardrail
 
 policy = IterationGuardrail(max_iterations=2)

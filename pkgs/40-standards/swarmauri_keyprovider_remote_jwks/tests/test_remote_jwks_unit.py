@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 import pytest
 
-from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers import KeySpec
 from swarmauri_base.key_providers.enums import KeyClass, KeyAlg
 from swarmauri_base.crypto.enums import KeyUse, ExportPolicy
 from swarmauri_keyprovider_remote_jwks import RemoteJwksKeyProvider

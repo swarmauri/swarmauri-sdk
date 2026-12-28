@@ -4,7 +4,7 @@ from swarmauri_execution_default import DefaultExecutionController
 from swarmauri_taskmanager_default import DefaultTaskManager
 from swarmauri_taskstore_sqlite import SqliteTaskStore
 from swarmauri_runstore_sqlite import SqliteRunStore
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_taskstrategy_roundrobin import (
     RoundRobinStrategy,
 )

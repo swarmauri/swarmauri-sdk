@@ -6,8 +6,8 @@ import pytest
 from swarmauri_schemaconverter_gemini.GeminiSchemaConverter import (
     GeminiSchemaConverter as Schema,
 )
-from swarmauri_standard.toolkits.Toolkit import Toolkit
-from swarmauri_standard.tools.AdditionTool import AdditionTool
+from swarmauri_toolkit_default.Toolkit import Toolkit
+from swarmauri_tool_addition.AdditionTool import AdditionTool
 
 
 @pytest.mark.unit

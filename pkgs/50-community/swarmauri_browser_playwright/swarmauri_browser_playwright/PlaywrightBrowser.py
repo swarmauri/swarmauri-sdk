@@ -3,18 +3,22 @@
 from typing import Literal, Any
 from uuid import uuid4
 from base64 import b64encode
-from pydantic import PrivateAttr
+from pydantic import PrivateAttr, Field
 from playwright.async_api import async_playwright
 from swarmauri_base.browsers import BrowserBase
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_core.browsers import IBrowserContext, IBrowserPage
+from swarmauri_base.browsers import BrowserContextBase, BrowserPageBase
 
 
-class Page(IBrowserPage):
+@ComponentBase.register_type(BrowserPageBase, "PlaywrightPage")
+class PlaywrightPage(BrowserPageBase):
+    type: Literal["PlaywrightPage"] = "PlaywrightPage"
+    context: Any = Field(exclude=True, repr=False)
+    raw: Any = Field(exclude=True, repr=False)
+    refs: Any = Field(exclude=True, repr=False)
+
     def __init__(self, context, page):
-        self.context = context
-        self.raw = page
-        self.refs = {}
+        super().__init__(context=context, raw=page, refs={})
 
     async def evaluate(self, *args):
         return await self.raw.evaluate(*args)
@@ -142,12 +146,16 @@ e.innerText||e.placeholder||'',
         raise NotImplementedError(action)
 
 
-class Context(IBrowserContext):
+@ComponentBase.register_type(BrowserContextBase, "PlaywrightContext")
+class PlaywrightContext(BrowserContextBase):
+    type: Literal["PlaywrightContext"] = "PlaywrightContext"
+    raw: Any = Field(exclude=True, repr=False)
+
     def __init__(self, raw):
-        self.raw = raw
+        super().__init__(raw=raw)
 
     async def new_page(self):
-        return Page(self, await self.raw.new_page())
+        return PlaywrightPage(self, await self.raw.new_page())
 
     async def close(self):
         await self.raw.close()
@@ -183,7 +191,7 @@ class PlaywrightBrowser(BrowserBase):
     async def new_context(self, **options):
         if self._browser is None:
             raise RuntimeError("Enter browser context first")
-        return Context(await self._browser.new_context(**options))
+        return PlaywrightContext(await self._browser.new_context(**options))
 
     async def close(self):
         try:
@@ -194,3 +202,8 @@ class PlaywrightBrowser(BrowserBase):
             if self._driver:
                 await self._driver.stop()
             self._driver = None
+
+
+# Keep existing provider-local imports while using unique registry tags.
+Page = PlaywrightPage
+Context = PlaywrightContext

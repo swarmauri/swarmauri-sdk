@@ -1,7 +1,7 @@
 import pytest
 from swarmauri_agent_supervisor import AgentWorkerDriver
 from swarmauri_base.agents.AgentBase import AgentBase
-from swarmauri_executionrecords_default import ExecutionSnapshot
+from swarmauri_base.executions import ExecutionSnapshot
 
 
 class Worker(AgentBase):

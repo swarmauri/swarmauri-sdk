@@ -1,5 +1,5 @@
 from pydantic import Field
-from swarmauri_livecapabilities_default import LiveCapabilities
+from swarmauri_base.live_models import LiveCapabilities
 from typing import Literal
 
 from swarmauri_base.live_models.events.TextDeltaEvent import TextDeltaEvent
@@ -7,7 +7,7 @@ from swarmauri_base.live_models.events.TurnCompleteEvent import (
     TurnCompleteEvent,
 )
 from swarmauri_base.live_models.inputs.TextInput import TextInput
-from swarmauri_liveconfig_default import LiveConfig
+from swarmauri_base.live_models import LiveConfig
 from swarmauri_base.live_models.LiveModelBase import LiveModelBase
 from swarmauri_base.live_models.LiveSessionBase import LiveSessionBase
 

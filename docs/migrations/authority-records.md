@@ -1,23 +1,20 @@
 # Migrating authority records
 
-Use the matching SDK workspace versions together. The old concrete imports
-from `swarmauri_core` have been removed. Core exports abstract contracts for
-annotations. Consumers that construct records must declare the owning package
-as a dependency.
+Declare `swarmauri_base` for constructors and `swarmauri_core` for annotations. Shared values no longer have separate component bases, entry points or resource tags. Use the existing behavioral components for permission evaluation, grant issuance, persistence and credential operations.
 
-| Contract in core | Base in swarmauri_base | Concrete import |
-| --- | --- | --- |
-| `permissions.IPermission` | `permissions.PermissionBase` | `swarmauri_permission_default.Permission` |
-| `permissions.IAuthorizationDecision` | `permissions.AuthorizationDecisionBase` | `swarmauri_permission_default.AuthorizationDecision` |
-| `tasks.ITaskRecord` | `tasks.TaskRecordBase` | `swarmauri_taskrecord_default.TaskRecord` |
-| `delegation.IGrant` | `delegation.GrantBase` | `swarmauri_delegationrecords_default.Grant` |
-| `delegation.IDelegatedCredential` | `delegation.DelegatedCredentialBase` | `swarmauri_delegationrecords_default.DelegatedCredential` |
+| Module in swarmauri_base | Shared values |
+| --- | --- |
+| `permissions` | Permission, AuthorizationDecision |
+| `tasks` | TaskRecord |
+| `delegation` | Grant, DelegatedCredential |
+| `credential_use` | CredentialRef, CredentialTarget, CredentialRequest, CredentialUseResult, VaultStatus |
+| `pop` | HttpParts, CnfBinding, PoPVerifyPolicy |
 
 ## Construction and persistence
 
 ```python
-from swarmauri_permission_default import Permission
-from swarmauri_taskrecord_default import TaskRecord
+from swarmauri_base.permissions import Permission
+from swarmauri_base.tasks import TaskRecord
 
 permission = Permission("read", "doc:123", "acme")
 task = TaskRecord("review", "alice", "acme", (permission,), 2000000000)
@@ -29,8 +26,7 @@ assert permission.to_payload()["resource"] == permission.target
 assert TaskRecord(**task.to_payload()) == task
 ```
 
-- Read the protected object from `permission.target`. The SDK reserves
-  `permission.resource` for the component kind. Existing positional arguments
+- Read the protected object from `permission.target`. The component tag has been removed. Existing positional arguments
   and the legacy `resource=` constructor keyword still work.
 - Use `record.to_payload()` in place of `dataclasses.asdict(record)` for
   persistence and signed claims. Component metadata remains outside the wire
@@ -61,5 +57,4 @@ The [interface boundary tests](../../pkgs/10-interfaces/swarmauri_core/tests/uni
 check source imports, runtime abstract status, phase 1 exports and interface
 method bodies. The explicit legacy list covers existing classes outside this
 migration and the retained conflict exceptions. Remove entries as their
-owners migrate. Each kernel package tests its entry points and exact base
-order. The facade tests check namespace and citizenship registration.
+owners migrate. Base tests check value contracts and round trips. The facade retains discovery for behavioral variants.

@@ -6,7 +6,7 @@ from typing import Any, Literal
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.executions import ExecutionDriverBase
-from swarmauri_executionrecords_default import (
+from swarmauri_base.executions import (
     DriverStep,
     ExecutionCapabilities,
 )

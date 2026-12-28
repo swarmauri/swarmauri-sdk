@@ -1,11 +1,5 @@
-from typing import Literal
+"""Compatibility imports for shared values."""
 
-from pydantic import Field
+from swarmauri_values.live_models.events.UsageEvent import UsageEvent
 
-from swarmauri_base.live_models.LiveEventBase import LiveEventBase
-
-
-class UsageEvent(LiveEventBase):
-    kind: Literal["usage"] = "usage"
-    payload: dict[str, int] = Field(default_factory=dict)
-    type: Literal["UsageEvent"] = "UsageEvent"
+__all__ = ["UsageEvent"]

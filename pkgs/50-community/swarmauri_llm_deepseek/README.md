@@ -124,8 +124,8 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from swarmauri_llm_deepseek import DeepSeekModel
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
 
 conversation = Conversation()
 conversation.add_message(
@@ -154,8 +154,8 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from swarmauri_llm_deepseek import DeepSeekModel
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
 
 conversation = Conversation()
 conversation.add_message(
@@ -173,8 +173,8 @@ print(result.get_last().content)
 
 ```python
 from swarmauri_llm_deepseek import DeepSeekModel
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
 
 conversation = Conversation()
 conversation.add_message(HumanMessage(content="Write a three-line release note."))
@@ -191,8 +191,8 @@ for token in model.stream(conversation=conversation):
 import asyncio
 
 from swarmauri_llm_deepseek import DeepSeekModel
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_human.HumanMessage import HumanMessage
 
 
 async def main() -> None:

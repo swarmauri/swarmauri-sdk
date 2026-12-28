@@ -4,7 +4,7 @@ from cryptography.hazmat.primitives import serialization
 
 from swarmauri_crypto_paramiko import ParamikoCrypto
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 
 
 @pytest.mark.asyncio

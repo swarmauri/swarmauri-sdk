@@ -15,6 +15,8 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
+    "swarmauri_toolkit_skillset>=0.1.0,<0.2",
+
     "swarmauri_agent_package_maintenance==0.1.1",
     "swarmauri_agent_runner==0.1.4",
     "swarmauri_base>=0.12.0,<0.13",
@@ -29,6 +31,7 @@ license-files = ["LICENSE", "NOTICE"]
 demo-package-maintenance = "swarmauri_package_maintenance_demo.__main__:main"
 
 [tool.uv.sources]
+swarmauri_toolkit_skillset = { path = "../../40-standards/swarmauri_toolkit_skillset", editable = true }
 swarmauri_agent_package_maintenance = { path = "../../40-standards/swarmauri_agent_package_maintenance", editable = true }
 swarmauri_agent_runner = { path = "../../40-standards/swarmauri_agent_runner", editable = true }
 swarmauri_base = { path = "../../20-bases/swarmauri_base", editable = true }

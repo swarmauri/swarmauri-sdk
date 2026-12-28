@@ -1,6 +1,6 @@
 import pytest
 from swarmauri_billing_square import SquareBillingProvider
-from swarmauri_billingrecords_default import PaymentIntentRequest, PaymentRef
+from swarmauri_base.billing import PaymentIntentRequest, PaymentRef
 
 
 @pytest.mark.unit

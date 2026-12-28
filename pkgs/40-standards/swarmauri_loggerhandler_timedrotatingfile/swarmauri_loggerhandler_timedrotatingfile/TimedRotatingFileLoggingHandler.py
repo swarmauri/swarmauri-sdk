@@ -6,10 +6,9 @@ from typing import Any, Literal, Optional
 from swarmauri_base import FullUnion
 from swarmauri_base.logger_formatters.FormatterBase import FormatterBase
 from swarmauri_base.logger_handlers.HandlerBase import HandlerBase
-from swarmauri_base.ObserveBase import ObserveBase
 
 
-@ObserveBase.register_model()
+@HandlerBase.register_type(HandlerBase)
 class TimedRotatingFileLoggingHandler(HandlerBase):
     """
     A handler that extends FileHandler to rollover log files based on time

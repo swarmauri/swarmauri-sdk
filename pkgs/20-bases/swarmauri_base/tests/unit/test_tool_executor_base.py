@@ -1,32 +1,15 @@
-import asyncio
-
-import pytest
-
+import inspect
 from swarmauri_base.tools.ToolExecutorBase import ToolExecutorBase
+from swarmauri_core.tools.IToolExecutor import IToolExecutor
 
 
-def test_sync_tool_execution_preserves_call_correlation() -> None:
-    result = ToolExecutorBase().execute(
-        lambda value: value + 1, {"value": 1}, call_id="call-1"
+def test_abstract_executor_does_not_allocate_workers():
+    assert inspect.isabstract(ToolExecutorBase)
+    assert (
+        ToolExecutorBase.__abstractmethods__
+        == IToolExecutor.__abstractmethods__
     )
-
-    assert result.call_id == "call-1"
-    assert result.value == 2
-
-
-@pytest.mark.asyncio
-async def test_async_executor_supports_async_and_blocking_tools() -> None:
-    async def async_tool(value: int) -> int:
-        await asyncio.sleep(0)
-        return value + 1
-
-    executor = ToolExecutorBase()
-    async_result = await executor.aexecute(
-        async_tool, {"value": 1}, call_id="async"
+    assert (
+        not {"_thread_pool", "_running", "_running_lock"}
+        & ToolExecutorBase.__private_attributes__.keys()
     )
-    sync_result = await executor.aexecute(
-        lambda value: value + 2, {"value": 1}
-    )
-
-    assert async_result.value == 2
-    assert sync_result.value == 3

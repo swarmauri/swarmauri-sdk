@@ -24,7 +24,6 @@ dependencies = [
     "pycparser<3",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_standard>=0.12.0,<0.13",
 ]
 keywords = [
     "swarmauri",
@@ -42,7 +41,6 @@ license-files = ["LICENSE", "NOTICE"]
 [tool.uv.sources]
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 
 [tool.readme_standards]
 policy = "package-guide-v1"

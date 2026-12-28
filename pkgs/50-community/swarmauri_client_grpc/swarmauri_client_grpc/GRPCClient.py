@@ -6,7 +6,7 @@ from google.protobuf.json_format import MessageToDict, ParseDict
 from google.protobuf.message_factory import GetMessageClass
 from swarmauri_base.clients import ClientBase
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_tooldefinition_default import ToolDefinition
+from swarmauri_base.tools import ToolDefinition
 from swarmauri_core.tools.IToolDiscovery import IToolDiscovery
 from swarmauri_core.tools.IToolInvocation import IToolInvocation
 

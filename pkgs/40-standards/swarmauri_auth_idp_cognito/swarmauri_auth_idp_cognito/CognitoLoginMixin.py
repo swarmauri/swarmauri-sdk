@@ -8,7 +8,7 @@ from typing import Any, Callable, Mapping, Optional
 import jwt
 from pydantic import ConfigDict
 
-from swarmauri_base.auth_idp.http import RetryingAsyncClient
+from swarmauri_retry_http import RetryingAsyncClient
 from swarmauri_base.auth_idp.utils import verify_state
 
 

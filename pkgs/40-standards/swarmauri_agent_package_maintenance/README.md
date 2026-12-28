@@ -58,7 +58,7 @@ Choose `swarmauri_agent_package_maintenance` when your integration needs compose
 
 ### Prerequisites
 
-Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_package_maintenance/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `swarmauri-agent-runner`, `swarmauri-toolkit-skillset`, `swarmauri-toolkit-runtime`, `swarmauri-toolkit-containertoolkit`, `swarmauri-tool-runpackagechecks`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_package_maintenance/pyproject.toml) declares runtime dependencies including `swarmauri-message-answer`, `swarmauri-core`, `swarmauri-base`, `swarmauri-agent-runner`, `swarmauri-toolkit-skillset`, `swarmauri-toolkit-runtime`, `swarmauri-toolkit-containertoolkit`, `swarmauri-tool-runpackagechecks`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -96,7 +96,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 ```python
 from swarmauri_agent_package_maintenance import PackageMaintenanceAgent
 from swarmauri_runstore_sqlite import SqliteRunStore
-from swarmauri_base.skills.SkillCatalog import SkillCatalog
+from swarmauri_toolkit_skillset import SkillCatalog
 from swarmauri_llm_openai.OpenAIToolModel import OpenAIToolModel
 from swarmauri_toolkit_containertoolkit import ContainerToolkit
 
@@ -129,7 +129,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 ```python
 from swarmauri_agent_package_maintenance import PackageMaintenanceAgent
 from swarmauri_runstore_sqlite import SqliteRunStore
-from swarmauri_base.skills.SkillCatalog import SkillCatalog
+from swarmauri_toolkit_skillset import SkillCatalog
 from swarmauri_llm_openai.OpenAIToolModel import OpenAIToolModel
 from swarmauri_toolkit_containertoolkit import ContainerToolkit
 
@@ -189,7 +189,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_agent_package_maintenance` are `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `swarmauri-agent-runner`, `swarmauri-toolkit-skillset`, `swarmauri-toolkit-runtime`, `swarmauri-toolkit-containertoolkit`, `swarmauri-tool-runpackagechecks`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_package_maintenance/swarmauri_agent_package_maintenance/__init__.py).
+Direct dependencies include `swarmauri-message-answer`, `swarmauri-core`, `swarmauri-base`, `swarmauri-agent-runner`, `swarmauri-toolkit-skillset`, `swarmauri-toolkit-runtime`, `swarmauri-toolkit-containertoolkit`, `swarmauri-tool-runpackagechecks`.
 
 ### Protocol Consumers
 
@@ -272,7 +272,6 @@ The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/b
 - [swarmauri_toolkit_containertoolkit](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_toolkit_containertoolkit/README.md): Toolkit bundling container management tools.
 - [swarmauri_toolkit_runtime](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_toolkit_runtime/README.md): Runtime toolkit for explicit-parameter registration, inspection, replacement, listing, and removal of Swarmauri tools during agent execution.
 - [swarmauri_toolkit_skillset](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_toolkit_skillset/README.md): Compose tools that discover, activate, and read agent skills.
-- [swarmauri_standard](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/README.md): First-party Swarmauri standard components for agents, tools, parsers, vectors, model adapters, and composable intelligence workflows.
 
 ### Project Links
 

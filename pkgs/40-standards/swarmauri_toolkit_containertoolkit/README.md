@@ -57,7 +57,7 @@ Choose `swarmauri_toolkit_containertoolkit` when your integration needs toolkit 
 
 ### Prerequisites
 
-Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_toolkit_containertoolkit/pyproject.toml) declares runtime dependencies including `swarmauri-process-docker`, `swarmauri-process-kubernetes`, `swarmauri-tool-runcommand`, `swarmauri-tool-runbashscript`, `swarmauri-tool-readprocessoutput`, `swarmauri-tool-writestdin`, `swarmauri-tool-cancelprocess`, `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `swarmauri-tool-containernewsession`, `swarmauri-tool-containerfeedchars`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_toolkit_containertoolkit/pyproject.toml) declares runtime dependencies including `swarmauri-process-docker`, `swarmauri-process-kubernetes`, `swarmauri-tool-runcommand`, `swarmauri-tool-runbashscript`, `swarmauri-tool-readprocessoutput`, `swarmauri-tool-writestdin`, `swarmauri-tool-cancelprocess`, `swarmauri-core`, `swarmauri-base`, `swarmauri-tool-containernewsession`, `swarmauri-tool-containerfeedchars`, `swarmauri-tool-containermakepr`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -161,7 +161,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_toolkit_containertoolkit` are `swarmauri-process-docker`, `swarmauri-process-kubernetes`, `swarmauri-tool-runcommand`, `swarmauri-tool-runbashscript`, `swarmauri-tool-readprocessoutput`, `swarmauri-tool-writestdin`, `swarmauri-tool-cancelprocess`, `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `swarmauri-tool-containernewsession`, `swarmauri-tool-containerfeedchars`, `swarmauri-tool-containermakepr`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_toolkit_containertoolkit/swarmauri_toolkit_containertoolkit/__init__.py).
+Direct dependencies include `swarmauri-process-docker`, `swarmauri-process-kubernetes`, `swarmauri-tool-runcommand`, `swarmauri-tool-runbashscript`, `swarmauri-tool-readprocessoutput`, `swarmauri-tool-writestdin`, `swarmauri-tool-cancelprocess`, `swarmauri-core`, `swarmauri-base`, `swarmauri-tool-containernewsession`, `swarmauri-tool-containerfeedchars`, `swarmauri-tool-containermakepr`.
 
 ### Protocol Consumers
 
@@ -249,7 +249,6 @@ The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/b
 - [swarmauri_tool_runbashscript](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_runbashscript/README.md): Start an explicit Bash script and return its process handle.
 - [swarmauri_tool_runcommand](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_runcommand/README.md): Start a command and return its process handle.
 - [swarmauri_tool_writestdin](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_writestdin/README.md): Write text to an existing process or close its input.
-- [swarmauri_standard](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/README.md): First-party Swarmauri standard components for agents, tools, parsers, vectors, model adapters, and composable intelligence workflows.
 
 ### Project Links
 

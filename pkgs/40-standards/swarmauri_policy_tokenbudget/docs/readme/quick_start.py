@@ -1,7 +1,7 @@
 from swarmauri_policy_tokenbudget import TokenBudgetPolicy
 from tempfile import TemporaryDirectory
 from pathlib import Path
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 
 with TemporaryDirectory() as temp:
     policy = TokenBudgetPolicy(ledger=Path(temp) / "budget.sqlite")

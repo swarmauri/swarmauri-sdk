@@ -1,8 +1,7 @@
-from swarmauri_base._record_factory import record_factory
-from swarmauri_base.models.GenerationResultBase import GenerationResultBase
+from swarmauri_base.models.GenerationResult import GenerationResult
 from swarmauri_base.ComponentBase import ComponentBase
 from abc import abstractmethod
-from swarmauri_base.guardrails.GuardrailContextBase import GuardrailContextBase
+from swarmauri_base.guardrails.GuardrailContext import GuardrailContext
 from swarmauri_core.guardrails import IGuardrail
 from swarmauri_base.guardrails.enforcement import enforce_all
 from pydantic import Field
@@ -36,9 +35,7 @@ class TextGenerationModelBase(ITextGenerationModel, ModelBase):
         if self.token_policy is not None:
             enforce_all(
                 (self.token_policy,),
-                self.guardrail_factory(
-                    GuardrailContextBase, "swarmauri.guardrail_contexts"
-                )(
+                GuardrailContext(
                     "generate",
                     metadata={
                         "input_tokens": len(ids),
@@ -46,9 +43,9 @@ class TextGenerationModelBase(ITextGenerationModel, ModelBase):
                     },
                 ),
             )
-        result = record_factory(
-            GenerationResultBase, "swarmauri.generation_results"
-        )(*self.complete(ids, max_tokens=request.max_tokens))
+        result = GenerationResult(
+            *self.complete(ids, max_tokens=request.max_tokens)
+        )
         if (
             result.input_tokens != len(ids)
             or result.output_tokens > request.max_tokens

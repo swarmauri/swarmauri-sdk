@@ -1,7 +1,7 @@
 from swarmauri_evaluator_repository import RepositoryEvaluator
-from swarmauri_evaluationrecords_default import EvaluationContext, SubjectRef
+from swarmauri_base.evaluator_results import EvaluationContext, SubjectRef
 
-from swarmauri_evaluationrecords_default.subjects import RepositorySnapshot
+from swarmauri_base.evaluator_results.subjects import RepositorySnapshot
 
 
 ctx = EvaluationContext(SubjectRef("repo", "demo", "r1"), "files", "v1", "run")

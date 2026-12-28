@@ -20,10 +20,11 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
-
+    "swarmauri_conversation_default>=0.1.0,<0.2",
+    "swarmauri_message_human>=0.1.0,<0.2",
+    "swarmauri_message_system>=0.1.0,<0.2",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_standard>=0.12.0,<0.13",
 ]
 keywords = [
     'swarmauri',
@@ -35,10 +36,13 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_conversation_default = { workspace = true }
+swarmauri_message_agent = { workspace = true }
+swarmauri_message_human = { workspace = true }
+swarmauri_message_system = { workspace = true }
 swarmauri_llm_groq = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 
 [tool.pytest.ini_options]
 norecursedirs = ["combined", "scripts"]
@@ -115,6 +119,7 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "swarmauri_message_agent>=0.1.0,<0.2",
     "swarmauri_llm_groq",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",

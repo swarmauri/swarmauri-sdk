@@ -27,22 +27,19 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
-    "swarmauri_guardrailrecords_default",
-
+    "swarmauri_parameter_default>=0.1.0,<0.2",
     "httpx>=0.27,<0.29",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_standard>=0.12.0,<0.13",
 ]
 keywords = ["swarmauri", "tool", "context.dev", "web-search", "retrieval", "highlights", "agent-tools"]
 
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
-swarmauri_guardrailrecords_default = { workspace = true }
+swarmauri_parameter_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 
 [tool.pytest.ini_options]
 norecursedirs = ["combined", "scripts"]

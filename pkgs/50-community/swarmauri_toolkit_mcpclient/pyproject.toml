@@ -37,12 +37,12 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 MCPToolkit = "swarmauri_toolkit_mcpclient:MCPToolkit"
 
 [tool.uv.sources]
+swarmauri_conversation_default = { workspace = true }
 swarmauri_agent_tool = { workspace = true }
 swarmauri_llm_openai = { workspace = true }
 swarmauri_toolkit_client = { workspace = true }
 swarmauri_client_mcp = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 
 [tool.pytest.ini_options]
 markers = ["unit: Unit tests", "i9n: Integration tests"]
@@ -53,12 +53,13 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "swarmauri_conversation_default>=0.1.0,<0.2",
     "swarmauri_agent_tool>=0.1.0,<0.2",
     "swarmauri_llm_openai",
 
     "pytest>=8.0",
     "ruff>=0.9.9",
-    "swarmauri_standard>=0.12.0,<0.13; python_version >= '3.11'",
+
     "readme-standards==0.1.6; python_version >= '3.11'",
 ]
 

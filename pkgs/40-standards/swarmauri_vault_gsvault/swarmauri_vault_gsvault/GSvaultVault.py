@@ -2,7 +2,7 @@ from typing import Literal
 
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.vaults import VaultBase
-from swarmauri_credentialrecords_default import (
+from swarmauri_base.credential_use import (
     CredentialUseResult,
     VaultStatus,
 )

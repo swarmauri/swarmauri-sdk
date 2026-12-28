@@ -6,7 +6,7 @@ from shutil import disk_usage
 # Allow room above the sampled 58 MiB image environment. The controller
 # independently checks cgroup headroom, mount safety and host memory.
 MIN_FREE_MIB = {
-    "30-standard-kernel/swarmauri_utils_image": 96,
+    "40-standards/swarmauri_utils_image": 96,
 }
 
 

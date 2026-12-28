@@ -1,5 +1,5 @@
 import pytest
-from swarmauri_georecords_default import GeoPoint
+from swarmauri_base.geo_stores import GeoPoint
 from swarmauri_metric_wgs84 import WGS84GeodesicMetric
 
 

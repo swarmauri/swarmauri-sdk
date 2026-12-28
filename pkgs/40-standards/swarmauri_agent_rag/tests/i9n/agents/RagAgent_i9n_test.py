@@ -3,12 +3,12 @@ import os
 import pytest
 
 from swarmauri_agent_rag.RagAgent import RagAgent
-from swarmauri_standard.conversations.MaxSystemContextConversation import (
+from swarmauri_conversation_maxsystemcontext import (
     MaxSystemContextConversation,
 )
 from swarmauri_document_default import Document
 from swarmauri_llm_groq.GroqModel import GroqModel as LLM
-from swarmauri_standard.messages.SystemMessage import SystemMessage
+from swarmauri_message_system.SystemMessage import SystemMessage
 from swarmauri_vectorstore_local_tfidf import TfidfVectorStore
 
 

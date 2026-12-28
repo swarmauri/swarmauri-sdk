@@ -1,32 +1,30 @@
 from functools import lru_cache
-from typing import Type, TypeVar, Union, Any, Annotated, Tuple
-
-T = TypeVar("T")
+from typing import Annotated, Union
 
 
 class IntersectionMetadata:
-    def __init__(self, classes: Tuple[Type[T]]):
+    """Original operands in subscription order."""
+
+    def __init__(self, classes: tuple[type, ...]):
         self.classes = classes
 
     def __repr__(self):
-        # Return a more 'developer-focused' string, e.g.:
         return f"IntersectionMetadata(classes={self.classes!r})"
 
 
-# The Intersection metaclass as provided.
 class Intersection(type):
-    """
-    A generic metaclass to create an intersection of discriminated subclasses.
-    Usage:
-        Intersection[TypeA, TypeB, ...]
-    will return an Annotated Union of all registered classes that are common to
-    all given resource types.
+    """Annotate the union of classes shared by the operands' MROs.
+
+    Intersection[A, B] includes object for ordinary classes. Inspect the
+    metadata to recover A and B. For common descendants from a supplied
+    candidate pool, use IntersectionFactory.
     """
 
-    def __class_getitem__(cls, classes: Union[Type, Tuple[Type, ...]]) -> type:
-        # Allow a single type or a tuple of types.
+    def __class_getitem__(cls, classes: type | tuple[type, ...]):
         if not isinstance(classes, tuple):
             classes = (classes,)
+        if not classes or not all(isinstance(c, type) for c in classes):
+            raise TypeError("Intersection requires one or more classes")
 
         # Key on the current hierarchies so changes to __bases__ invalidate
         # the result. Bound retention of dynamically generated classes.
@@ -44,13 +42,6 @@ class Intersection(type):
         # Order the common classes as they appear in the first class's MRO.
         ordered_common = [c for c in mros[0] if c in common]
 
-        if not ordered_common:
-            # Fallback to Any (should not happen as 'object' is always common)
-            return Annotated[Any, IntersectionMetadata(classes=(classes))]
-        else:
-            # Construct a Union type from the ordered common bases.
-            union_type = Union[tuple(ordered_common)]
-            return Annotated[
-                union_type,
-                IntersectionMetadata(classes=(classes)),
-            ]
+        return Annotated[
+            Union[tuple(ordered_common)], IntersectionMetadata(classes)
+        ]

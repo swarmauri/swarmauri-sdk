@@ -1,6 +1,6 @@
 """Generate and store images through an injected SDK image model."""
 
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_parameter_default import Parameter
 import base64
 import json
 from collections.abc import Callable, Sequence
@@ -15,7 +15,7 @@ from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.tools.ToolBase import ToolBase
 from swarmauri_core.image_gens.IGenImage import IGenImage
-from swarmauri_imageartifact_default import ImageArtifact
+from swarmauri_base.image_gens import ImageArtifact
 from swarmauri_base.image_gens.keys import image_artifact_key, image_batch_key
 from swarmauri_core.storage.IStorageAdapter import IStorageAdapter
 

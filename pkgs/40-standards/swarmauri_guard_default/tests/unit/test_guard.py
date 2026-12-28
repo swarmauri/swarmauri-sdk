@@ -1,9 +1,9 @@
 from pydantic import Field
-from swarmauri_modelcapabilities_default import ModelCapabilities
+from swarmauri_base.models import ModelCapabilities
 import pytest
 from swarmauri_base.guardrails import GuardrailDenied
 from swarmauri_core.guardrails import IGuardrail
-from swarmauri_guardrailrecords_default import (
+from swarmauri_base.guardrails import (
     GuardrailContext,
     GuardrailResult,
 )

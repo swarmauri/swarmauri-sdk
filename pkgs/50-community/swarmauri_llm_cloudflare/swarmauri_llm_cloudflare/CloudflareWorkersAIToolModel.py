@@ -9,7 +9,7 @@ from swarmauri_core.transports.i_managed_http_client import IManagedHttpClient
 from swarmauri_schemaconverter_openai.OpenAISchemaConverter import (
     OpenAISchemaConverter,
 )
-from swarmauri_standard.utils.provider_chat_transport import (
+from swarmauri_chat_support.provider_chat_transport import (
     abatch_tools,
     apredict_tools,
     astream_tools,

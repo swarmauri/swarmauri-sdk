@@ -64,7 +64,7 @@ Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/s
 
 ### Installation
 
-Install the package with its declared dependencies. The composable APIs require swarmauri_core 0.11.0.dev8 or newer and swarmauri_base 0.11.0.dev13 or newer within the declared version bounds.
+Install the package with its declared dependencies. Use matching `swarmauri_core` and `swarmauri_base` 0.12.x wheels from this checkout.
 
 ```sh
 uv pip install ./pkgs/40-standards/swarmauri_permission_explicit
@@ -103,7 +103,7 @@ poetry add swarmauri_permission_explicit
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_permission_explicit/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_permission_explicit import ExplicitPermissionPolicy
 
 policy = ExplicitPermissionPolicy()
@@ -128,7 +128,7 @@ The example demonstrates the documented `swarmauri_permission_explicit` source b
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_permission_explicit/docs/readme/usage.py).
 
 ```python
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_permission_explicit import ExplicitPermissionPolicy
 
 policy = ExplicitPermissionPolicy()
@@ -180,7 +180,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_permission_explicit` are `swarmauri-core`, `swarmauri-base` and `swarmauri-permission-default`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_permission_explicit/swarmauri_permission_explicit/__init__.py).
+Direct dependencies include `swarmauri-core`, `swarmauri-base`.
 
 ### Protocol Consumers
 

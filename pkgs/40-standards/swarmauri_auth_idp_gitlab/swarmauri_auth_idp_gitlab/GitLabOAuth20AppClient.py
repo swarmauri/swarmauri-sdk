@@ -9,7 +9,7 @@ from pydantic import ConfigDict, Field, SecretStr
 
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.auth_idp import OAuth20AppClientBase
-from swarmauri_base.auth_idp.http import RetryingAsyncClient
+from swarmauri_retry_http import RetryingAsyncClient
 
 
 @ComponentBase.register_type(OAuth20AppClientBase, "GitLabOAuth20AppClient")

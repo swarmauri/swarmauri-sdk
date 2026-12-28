@@ -4,7 +4,7 @@ from swarmauri_experiment_paired import PairedExperiment
 from swarmauri_experiment_parallel import ParallelExperiment
 from swarmauri_experiment_replay import ReplayExperiment
 from swarmauri_experiment_controlled import ControlledExperiment
-from swarmauri_experimentrecords_default import ExperimentPlan
+from swarmauri_base.experiments import ExperimentPlan
 from swarmauri_core.experiments.IExperiment import IExperiment
 from swarmauri_metric_normalizedhamming import NormalizedHammingMetric
 from swarmauri_similarity_simplematching import SimpleMatchingSimilarity

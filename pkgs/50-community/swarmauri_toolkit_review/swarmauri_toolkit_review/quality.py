@@ -1,6 +1,6 @@
 """Evaluate a bounded series of caller-supplied evidence snapshots."""
 
-from swarmauri_evaluationrecords_default import (
+from swarmauri_base.evaluator_results import (
     EvaluationContext,
     Expectation,
     Evidence,

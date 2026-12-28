@@ -8,10 +8,10 @@ import pytest
 from dotenv import load_dotenv
 
 from swarmauri_llm_cerebras import CerebrasModel as LLM
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.AgentMessage import UsageData
-from swarmauri_standard.messages.HumanMessage import HumanMessage
-from swarmauri_standard.messages.SystemMessage import SystemMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_agent.AgentMessage import UsageData
+from swarmauri_message_human.HumanMessage import HumanMessage
+from swarmauri_message_system.SystemMessage import SystemMessage
 
 load_dotenv()
 API_KEY = os.getenv("CEREBRAS_API_KEY")

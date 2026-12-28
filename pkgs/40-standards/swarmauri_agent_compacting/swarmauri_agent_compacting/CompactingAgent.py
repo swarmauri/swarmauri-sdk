@@ -13,10 +13,10 @@ from swarmauri_base.llms.LLMBase import LLMBase
 from swarmauri_core.agents.IAgentCompaction import CountInputTokens
 from swarmauri_core.conversations import ICompactionPlan
 from swarmauri_core.messages.IMessage import IMessage
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.AgentMessage import AgentMessage
-from swarmauri_standard.messages.HumanMessage import HumanMessage, contentItem
-from swarmauri_standard.messages.SystemMessage import SystemMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_agent.AgentMessage import AgentMessage
+from swarmauri_message_human.HumanMessage import HumanMessage, contentItem
+from swarmauri_message_system.SystemMessage import SystemMessage
 
 from swarmauri_conversation_compacting import CompactingConversation
 

@@ -11,7 +11,7 @@ from swarmauri_schemaconverter_openai.OpenAISchemaConverter import (
 )
 
 from ._client import build_azure_openai_client
-from swarmauri_standard.utils.provider_chat_transport import (
+from swarmauri_chat_support.provider_chat_transport import (
     abatch_tools,
     apredict_tools,
     astream_tools,

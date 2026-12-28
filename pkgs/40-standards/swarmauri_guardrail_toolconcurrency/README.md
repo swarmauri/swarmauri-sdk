@@ -100,7 +100,7 @@ poetry add /path/to/swarmauri_guardrail_toolconcurrency
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_toolconcurrency/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_toolconcurrency import ToolConcurrencyGuardrail
 
 policy = ToolConcurrencyGuardrail(max_concurrent=1)
@@ -126,7 +126,7 @@ Attach to a tool or executor. A nonblocking slot is held through execution and r
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_toolconcurrency/docs/readme/usage.py).
 
 ```python
-from swarmauri_guardrailrecords_default import GuardrailContext
+from swarmauri_base.guardrails import GuardrailContext
 from swarmauri_guardrail_toolconcurrency import ToolConcurrencyGuardrail
 
 policy = ToolConcurrencyGuardrail(max_concurrent=1)

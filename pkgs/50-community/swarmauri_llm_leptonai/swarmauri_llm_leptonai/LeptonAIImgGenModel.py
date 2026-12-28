@@ -1,4 +1,4 @@
-from swarmauri_modelcapabilities_default import ModelCapabilities
+from swarmauri_base.models import ModelCapabilities
 import asyncio
 import httpx
 from io import BytesIO

@@ -1,14 +1,14 @@
 from .GeoStoreBase import GeoStoreBase
 
-from .GeoPointBase import GeoPointBase
-from .GeoBoundsBase import GeoBoundsBase
-from .GeoRecordBase import GeoRecordBase
-from .GeoHitBase import GeoHitBase
+from .GeoPoint import GeoPoint
+from .GeoBounds import GeoBounds
+from .GeoRecord import GeoRecord
+from .GeoHit import GeoHit
 
 __all__ = [
-    "GeoPointBase",
-    "GeoBoundsBase",
-    "GeoRecordBase",
-    "GeoHitBase",
+    "GeoPoint",
+    "GeoBounds",
+    "GeoRecord",
+    "GeoHit",
     "GeoStoreBase",
 ]

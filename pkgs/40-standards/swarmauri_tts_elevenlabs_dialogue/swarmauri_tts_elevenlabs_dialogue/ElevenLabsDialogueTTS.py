@@ -1,6 +1,6 @@
 """Use ordered voice/text turns on ElevenLabs' dialogue endpoints."""
 
-from swarmauri_modelcapabilities_default import ModelCapabilities
+from swarmauri_base.models import ModelCapabilities
 from collections.abc import AsyncIterator, Iterator, Mapping
 from typing import Any, Literal
 

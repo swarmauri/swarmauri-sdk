@@ -7,7 +7,7 @@ from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.geo_stores import GeoStoreBase
 from swarmauri_core.geo_stores import IGeoBounds
-from swarmauri_georecords_default import GeoHit, GeoPoint, GeoRecord
+from swarmauri_base.geo_stores import GeoHit, GeoPoint, GeoRecord
 from swarmauri_metric_wgs84 import WGS84GeodesicMetric
 
 

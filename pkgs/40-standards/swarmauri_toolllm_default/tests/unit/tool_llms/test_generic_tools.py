@@ -4,11 +4,11 @@ import json
 
 import pytest
 from jsonschema import ValidationError
-from swarmauri_standard.toolkits.Toolkit import Toolkit
+from swarmauri_toolkit_default.Toolkit import Toolkit
 from swarmauri_toolllm_default.ToolLLM import ToolLLM
 from swarmauri_agent_tool.ToolAgent import ToolAgent
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.tools.AdditionTool import AdditionTool
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_tool_addition.AdditionTool import AdditionTool
 
 
 def call(arguments='{"x": 1, "y": 2}', name="AdditionTool"):

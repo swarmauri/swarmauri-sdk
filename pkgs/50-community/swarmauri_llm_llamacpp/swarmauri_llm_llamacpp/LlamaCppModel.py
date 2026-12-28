@@ -9,8 +9,8 @@ from swarmauri_base.ComponentBase import ComponentBase, SubclassUnion
 from swarmauri_base.llms.LLMBase import LLMBase
 from swarmauri_base.messages.MessageBase import MessageBase
 
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.AgentMessage import AgentMessage
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_agent.AgentMessage import AgentMessage
 from swarmauri_retry_http import retry_on_status_codes
 
 

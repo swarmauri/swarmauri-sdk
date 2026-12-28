@@ -1,9 +1,7 @@
-from enum import Enum
+"""Compatibility imports for shared values."""
 
+from swarmauri_values.transports.bidirectional import (
+    BidirectionalStreamState,
+)
 
-class BidirectionalStreamState(str, Enum):
-    NEW = "new"
-    OPEN = "open"
-    CLOSING = "closing"
-    CLOSED = "closed"
-    FAILED = "failed"
+__all__ = ["BidirectionalStreamState"]

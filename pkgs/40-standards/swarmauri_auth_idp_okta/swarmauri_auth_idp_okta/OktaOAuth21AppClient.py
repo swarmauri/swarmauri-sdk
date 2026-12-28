@@ -10,7 +10,8 @@ import jwt
 from pydantic import ConfigDict, Field, PrivateAttr, SecretStr
 
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.auth_idp import OAuth21AppClientBase, RetryingAsyncClient
+from swarmauri_base.auth_idp import OAuth21AppClientBase
+from swarmauri_retry_http import RetryingAsyncClient
 
 
 ASSERTION_TYPE = "urn:ietf:params:oauth:client-assertion-type:jwt-bearer"

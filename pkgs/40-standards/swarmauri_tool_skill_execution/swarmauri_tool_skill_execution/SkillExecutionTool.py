@@ -4,7 +4,7 @@ import subprocess
 
 from swarmauri_base.processes.collect_process import collect_process
 from swarmauri_core.processes import IProcessBackend
-from swarmauri_processrecords_default import ProcessRequest
+from swarmauri_base.processes import ProcessRequest
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -15,7 +15,7 @@ from pydantic import ConfigDict, Field
 from swarmauri_base.ComponentBase import ComponentBase, SubclassUnion
 from swarmauri_base.skills.SkillBase import SkillBase
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_parameter_default import Parameter
 
 
 @ComponentBase.register_type(ToolBase, "SkillExecutionTool")

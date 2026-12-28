@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from math import isfinite
 
 from swarmauri_base.evaluators.CompositeEvaluatorBase import leaves
-from swarmauri_evaluationrecords_default import EvaluationResult
+from swarmauri_base.evaluator_results import EvaluationResult
 from swarmauri_evaluator_missingness import MissingnessEvaluator, WorkCheck
 from swarmauri_metric_jaccard import JaccardMetric
 

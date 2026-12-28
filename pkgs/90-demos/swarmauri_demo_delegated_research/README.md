@@ -170,7 +170,7 @@ Use `demo-delegated-research` after installation.
 
 ### Injected Dependencies
 
-`swarmauri_permission_default`, `swarmauri_workflow_delegatedresearch`, `swarmauri_tokens_jwt`.
+`swarmauri_base.permissions`, `swarmauri_workflow_delegatedresearch`, `swarmauri_tokens_jwt`.
 
 ### Protocol Consumers
 

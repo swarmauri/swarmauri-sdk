@@ -1,3 +1,4 @@
+from swarmauri_base.ComponentBase import ComponentBase
 import copy
 import logging
 import uuid
@@ -16,6 +17,7 @@ def _utc_now_iso() -> str:
     return datetime.now(UTC).replace(tzinfo=None).isoformat()
 
 
+@ComponentBase.register_type(ProgramBase, "Program")
 class Program(ProgramBase):
     """
     Concrete implementation of ProgramBase providing an immutable program

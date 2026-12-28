@@ -4,7 +4,7 @@ from typing import ClassVar
 
 from pydantic import ConfigDict, PrivateAttr
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_credentialrecords_default import CredentialRequest
+from swarmauri_base.credential_use import CredentialRequest
 from swarmauri_base.credential_use.enums import Outcome
 
 

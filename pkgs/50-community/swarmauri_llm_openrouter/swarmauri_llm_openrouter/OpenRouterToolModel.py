@@ -20,8 +20,8 @@ from swarmauri_provider_openrouter import (
     OpenRouterProviderPreferences,
     OpenRouterToolSchemaConverter,
 )
-from swarmauri_standard.messages.AgentMessage import AgentMessage, UsageData
-from swarmauri_standard.messages.FunctionMessage import FunctionMessage
+from swarmauri_message_agent.AgentMessage import AgentMessage, UsageData
+from swarmauri_message_function.FunctionMessage import FunctionMessage
 
 from ._client import (
     aclose_client,

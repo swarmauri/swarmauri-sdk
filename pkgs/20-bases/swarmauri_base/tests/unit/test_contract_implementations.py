@@ -35,7 +35,6 @@ pytestmark = pytest.mark.unit
             "conversations.ConversationSystemContextMixin",
         ),
         ("documents.IDocument", "documents.DocumentBase"),
-        ("live_models.ILiveConfig", "live_models.LiveConfigBase"),
         ("live_models.ILiveEvent", "live_models.LiveEventBase"),
         ("live_models.ILiveInput", "live_models.LiveInputBase"),
         ("measurements.IThreshold", "measurements.MeasurementThresholdMixin"),
@@ -54,7 +53,16 @@ def test_implemented_capability(interface, implementation):
         import_module("swarmauri_base." + implementation),
         implementation.split(".")[-1],
     )
-    assert contract in base.__bases__
+    if implementation in {
+        "documents.DocumentBase",
+        "messages.MessageBase",
+        "tools.ParameterBase",
+        "vectors.VectorBase",
+    }:
+        assert base.__bases__[0].__module__.startswith("swarmauri_values.")
+        assert contract in base.__bases__[0].__bases__
+    else:
+        assert contract in base.__bases__
     assert not isabstract(base)
     # Each data contract exposes the same field through its abstract accessor.
     # Bypass validation here so the sentinel tests identity
@@ -66,7 +74,11 @@ def test_implemented_capability(interface, implementation):
             sentinel = object()
             instance = base.model_construct(**{field: sentinel})
             assert getattr(instance, method)() is sentinel
-    if implementation.endswith("Base"):
+    if implementation.startswith("live_models."):
+        assert base.__module__ == "swarmauri_values." + implementation
+        assert not issubclass(base, ComponentBase)
+        assert base.__name__ not in ComponentBase._registry
+    elif implementation.endswith("Base"):
         assert base.__mro__.count(ComponentBase) == 1
         assert base.__mro__.index(contract) < base.__mro__.index(ComponentBase)
 

@@ -1,6 +1,6 @@
 from swarmauri_core.models.IEmbeddingModel import IEmbeddingRequest
 from swarmauri_core.models.IEmbeddingModel import IEmbeddingResult
-from swarmauri_modelcapabilities_default import ModelCapabilities
+from swarmauri_base.models import ModelCapabilities
 from pydantic import Field
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
@@ -8,7 +8,7 @@ from swarmauri_base.models.ModelBase import ModelBase
 from collections import Counter
 from pydantic import field_validator
 from swarmauri_core.models.IEmbeddingModel import IEmbeddingModel
-from swarmauri_modelrecords_default import EmbeddingResult
+from swarmauri_base.models import EmbeddingResult
 
 
 @ComponentBase.register_type(ModelBase, "VocabularyModel")

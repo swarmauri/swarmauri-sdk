@@ -318,7 +318,7 @@ list with `shell=True`, an empty command, or malformed quoting returns
 Existing code can continue to use the original case-sensitive import:
 
 ```python
-from swarmauri_standard.tools.SubprocessTool import SubprocessTool
+from swarmauri_tool_subprocess.SubprocessTool import SubprocessTool
 
 result = SubprocessTool()("echo hello", shell=True)
 assert result["exit_code"] == "0"

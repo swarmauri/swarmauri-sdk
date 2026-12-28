@@ -2,11 +2,11 @@
 
 import asyncio
 
-from swarmauri_invocationrecords_default import (
+from swarmauri_base.invocations import (
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_invoker_delegated import DelegatedInvoker
 
 

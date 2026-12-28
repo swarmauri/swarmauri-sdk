@@ -99,7 +99,7 @@ def test_baseline_entry_points():
             or name == "swamauri-metric-wasserstein"
         )
         path = (
-            Path("pkgs/997_deprecated_pending_migration") / name.replace("-", "_")
+            Path("pkgs/999_deprecated_dead") / name.replace("-", "_")
             if retired
             else Path(row["path"])
         )
@@ -126,7 +126,7 @@ def test_distance_retirement_and_canonical_discovery():
     )
     for legacy, owner in targets.items():
         adapter = by_id[legacy]
-        assert adapter["layer"] == "997_deprecated_pending_migration"
+        assert adapter["layer"] == "999_deprecated_dead"
         assert owner in adapter["dependencies"]
         assert "swarmauri-standard" not in adapter["dependencies"]
         manifest = ROOT / adapter["path"] / "pyproject.toml"
@@ -144,5 +144,4 @@ def test_distance_retirement_and_canonical_discovery():
             "similarity": "similarities",
         }[family]
         assert meta["entry-points"]["swarmauri." + group]
-    kernel = ROOT / by_id["swarmauri-standard"]["path"] / "swarmauri_standard"
-    assert not list((kernel / "distances").glob("*.py"))
+    assert "swarmauri-standard" not in by_id

@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.skills.SkillCatalog import SkillCatalog
+from swarmauri_core.skills import ISkillCatalog
 from swarmauri_base.toolkits.ToolkitBase import ToolkitBase
 from swarmauri_tool_listskills import ListSkills
 from swarmauri_tool_inspectskill import InspectSkill
@@ -15,7 +15,7 @@ class SkillsetToolkit(ToolkitBase):
     """Compose skill tools around one host-provided catalog."""
 
     type: Literal["SkillsetToolkit"] = "SkillsetToolkit"
-    catalog: SkillCatalog = Field(exclude=True)
+    catalog: ISkillCatalog = Field(exclude=True)
 
     def model_post_init(self, context):
         self.add_tools(

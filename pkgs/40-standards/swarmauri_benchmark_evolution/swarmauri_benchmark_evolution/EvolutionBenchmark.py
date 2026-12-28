@@ -3,7 +3,7 @@ from swarmauri_core.benchmarks.types import IBenchmarkReport
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.benchmarks.BenchmarkBase import BenchmarkBase
-from swarmauri_benchmarkrecords_default import BenchmarkReport
+from swarmauri_base.benchmarks import BenchmarkReport
 
 
 @ComponentBase.register_type(BenchmarkBase, "EvolutionBenchmark")

@@ -2,8 +2,8 @@ from swarmauri_invocationendpoint_default.codec import (
     decode_request,
     encode_request,
 )
-from swarmauri_invocationrecords_default import InvocationRequest
-from swarmauri_permission_default import Permission
+from swarmauri_base.invocations import InvocationRequest
+from swarmauri_base.permissions import Permission
 
 request = InvocationRequest(
     "call-1",

@@ -101,10 +101,10 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from swarmauri_evaluator_candidate import CandidateEvaluator
-from swarmauri_evaluationrecords_default import EvaluationContext, SubjectRef
+from swarmauri_base.evaluator_results import EvaluationContext, SubjectRef
 
-from swarmauri_evaluationrecords_default.subjects import Candidate
-from swarmauri_evaluationrecords_default import (
+from swarmauri_base.evaluator_results.subjects import Candidate
+from swarmauri_base.evaluator_results import (
     CheckResult,
     Expectation,
     EvaluationObservation as Observation,
@@ -147,10 +147,10 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from swarmauri_evaluator_candidate import CandidateEvaluator
-from swarmauri_evaluationrecords_default import EvaluationContext, SubjectRef
+from swarmauri_base.evaluator_results import EvaluationContext, SubjectRef
 
-from swarmauri_evaluationrecords_default.subjects import Candidate
-from swarmauri_evaluationrecords_default import (
+from swarmauri_base.evaluator_results.subjects import Candidate
+from swarmauri_base.evaluator_results import (
     CheckResult,
     Expectation,
     EvaluationObservation as Observation,

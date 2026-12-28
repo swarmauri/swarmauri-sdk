@@ -3,10 +3,10 @@ import os
 import pytest
 from dotenv import load_dotenv
 
-from swarmauri_standard.conversations.Conversation import Conversation
+from swarmauri_conversation_default.Conversation import Conversation
 from swarmauri_llm_deepinfra import DeepInfraModel as LLM
-from swarmauri_standard.messages.HumanMessage import HumanMessage
-from swarmauri_standard.messages.SystemMessage import SystemMessage
+from swarmauri_message_human.HumanMessage import HumanMessage
+from swarmauri_message_system.SystemMessage import SystemMessage
 
 load_dotenv()
 

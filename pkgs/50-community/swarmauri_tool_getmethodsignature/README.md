@@ -223,7 +223,7 @@ The inspected `swarmauri_tool_getmethodsignature` source does not establish a pa
 > **Note:** This tool performs static analysis on Python source code
 > strings via the `ast` module. For runtime inspection of
 > already-imported callables, see `MethodSignatureExtractor` in
-> `swarmauri_standard.utils.method_signature_extractor_decorator`.
+> `swarmauri_reflection.method_signature_extractor_decorator`.
 
 ---
 

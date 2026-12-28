@@ -13,7 +13,7 @@ from typing import List, Dict, Literal
 from pydantic import Field
 import IPython.display as ipyd  # Updated import to use namespace
 
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_parameter_default.Parameter import Parameter
 from swarmauri_base.tools.ToolBase import ToolBase
 from swarmauri_base.ComponentBase import ComponentBase
 

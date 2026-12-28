@@ -24,15 +24,15 @@ from swarmauri_base.tool_llms.ToolLLMBase import ToolLLMBase
 from swarmauri_base.tools.ToolBase import ToolBase
 from swarmauri_core.conversations.IConversation import IConversation
 
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.AgentMessage import AgentMessage, UsageData
-from swarmauri_standard.messages.FunctionMessage import FunctionMessage
-from swarmauri_standard.messages.HumanMessage import HumanMessage, contentItem
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_message_agent.AgentMessage import AgentMessage, UsageData
+from swarmauri_message_function.FunctionMessage import FunctionMessage
+from swarmauri_message_human.HumanMessage import HumanMessage, contentItem
 from swarmauri_schemaconverter_cohere.CohereSchemaConverter import (
     CohereSchemaConverter,
 )
-from swarmauri_standard.toolkits.Toolkit import Toolkit
-from swarmauri_standard.utils.duration_manager import DurationManager
+from swarmauri_toolkit_default.Toolkit import Toolkit
+from swarmauri_base.duration_manager import DurationManager
 from swarmauri_retry_http import retry_on_status_codes
 
 

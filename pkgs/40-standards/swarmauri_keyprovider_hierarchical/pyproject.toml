@@ -40,7 +40,6 @@ aws = ["boto3"]
 pkcs11 = ["pkcs11"]
 
 [tool.uv.sources]
-swarmauri_keyspec_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_keyprovider_local = { workspace = true }
@@ -113,7 +112,6 @@ label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
 dev = [
-    "swarmauri_keyspec_default>=0.1.0,<0.2",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "pytest-xdist>=3.6.1",

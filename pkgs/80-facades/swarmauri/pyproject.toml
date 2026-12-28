@@ -44,20 +44,46 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
-    "swarmauri_experimentrecords_default>=0.1.0,<0.2",
-
-
     "toml>=0.10.2",
     "httpx>=0.27,<0.29",
     "pydantic>=2.9.2",
     "typing_extensions",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_standard>=0.12.0,<0.13",
 ]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.optional-dependencies]
+standard = [
+    "swarmauri_conversation_default>=0.1.0,<0.2",
+    "swarmauri_conversation_maxsize>=0.1.0,<0.2",
+    "swarmauri_conversation_maxsystemcontext>=0.1.0,<0.2",
+    "swarmauri_conversation_sessioncache>=0.1.0,<0.2",
+    "swarmauri_document_default>=0.1.0,<0.2",
+    "swarmauri_factory_agent>=0.1.0,<0.2",
+    "swarmauri_factory_resource>=0.1.0,<0.2",
+    "swarmauri_keyprovider_inmemory>=0.11.0,<0.12",
+    "swarmauri_message_agent>=0.1.0,<0.2",
+    "swarmauri_message_function>=0.1.0,<0.2",
+    "swarmauri_message_human>=0.1.0,<0.2",
+    "swarmauri_message_system>=0.1.0,<0.2",
+    "swarmauri_metric_hamming>=0.12.0,<0.13",
+    "swarmauri_parameter_default>=0.1.0,<0.2",
+    "swarmauri_reflection>=0.1.0,<0.2",
+    "swarmauri_retry_http>=0.1.0,<0.2",
+    "swarmauri_tool_addition>=0.1.0,<0.2",
+    "swarmauri_tool_calculator>=0.1.0,<0.2",
+    "swarmauri_tool_codeextractor>=0.1.0,<0.2",
+    "swarmauri_tool_codeinterpreter>=0.1.0,<0.2",
+    "swarmauri_tool_dynamic>=0.1.0,<0.2",
+    "swarmauri_tool_importmemorymodule>=0.1.0,<0.2",
+    "swarmauri_tool_jsonrequests>=0.1.0,<0.2",
+    "swarmauri_tool_temperatureconverter>=0.1.0,<0.2",
+    "swarmauri_toolexecutor_default>=0.1.0,<0.2",
+    "swarmauri_toolkit_default>=0.1.0,<0.2",
+    "swarmauri_utils_image>=0.1.0,<0.2",
+    "swarmauri_vector_default>=0.1.0,<0.2",
+]
 default = [
     "swarmauri_vectorstore_doc2vec",
     "swarmauri_embedding_doc2vec",
@@ -151,7 +177,33 @@ llms = [
 ]
 
 [tool.uv.sources]
-swarmauri_experimentrecords_default = { workspace = true }
+swarmauri_conversation_default = { workspace = true }
+swarmauri_conversation_maxsize = { workspace = true }
+swarmauri_conversation_maxsystemcontext = { workspace = true }
+swarmauri_conversation_sessioncache = { workspace = true }
+swarmauri_factory_agent = { workspace = true }
+swarmauri_factory_resource = { workspace = true }
+swarmauri_keyprovider_inmemory = { workspace = true }
+swarmauri_message_agent = { workspace = true }
+swarmauri_message_function = { workspace = true }
+swarmauri_message_human = { workspace = true }
+swarmauri_message_system = { workspace = true }
+swarmauri_metric_hamming = { workspace = true }
+swarmauri_parameter_default = { workspace = true }
+swarmauri_reflection = { workspace = true }
+swarmauri_retry_http = { workspace = true }
+swarmauri_tool_addition = { workspace = true }
+swarmauri_tool_calculator = { workspace = true }
+swarmauri_tool_codeextractor = { workspace = true }
+swarmauri_tool_codeinterpreter = { workspace = true }
+swarmauri_tool_dynamic = { workspace = true }
+swarmauri_tool_importmemorymodule = { workspace = true }
+swarmauri_tool_jsonrequests = { workspace = true }
+swarmauri_tool_temperatureconverter = { workspace = true }
+swarmauri_toolexecutor_default = { workspace = true }
+swarmauri_toolkit_default = { workspace = true }
+swarmauri_utils_image = { workspace = true }
+swarmauri_vector_default = { workspace = true }
 swarmauri_agent_qa = { workspace = true }
 swarmauri_agent_rag = { workspace = true }
 swarmauri_agent_simpleconversation = { workspace = true }
@@ -195,7 +247,6 @@ swarmauri_tts_deepinfra = { workspace = true }
 swarmauri_tts_together = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 swarmauri_llm_ai21 = { workspace = true }
 swarmauri_llm_anthropic = { workspace = true }
 swarmauri_llm_azureopenai = { workspace = true }

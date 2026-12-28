@@ -2,11 +2,11 @@
 
 import json
 
-from swarmauri_invocationrecords_default import (
+from swarmauri_base.invocations import (
     InvocationRequest,
     InvocationResult,
 )
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 
 
 def encode_request(request):

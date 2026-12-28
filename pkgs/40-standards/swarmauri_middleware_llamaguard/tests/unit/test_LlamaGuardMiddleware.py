@@ -6,7 +6,7 @@ from swarmauri_middleware_llamaguard.LlamaGuardMiddleware import (
     LlamaGuardMiddleware,
 )
 
-from swarmauri_standard.messages.AgentMessage import AgentMessage
+from swarmauri_message_agent.AgentMessage import AgentMessage
 
 logger = logging.getLogger(__name__)
 

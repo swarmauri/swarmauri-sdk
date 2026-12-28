@@ -5,7 +5,7 @@ from typing import Literal
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.intents import IntentResolverBase
-from swarmauri_intent_default import Intent
+from swarmauri_base.intents import Intent
 
 
 @ComponentBase.register_type(IntentResolverBase, "RuleIntentResolver")

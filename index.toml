@@ -13,14 +13,14 @@ description = "interface and protocol contracts"
 path = "pkgs/10-interfaces"
 
 [[layers]]
+id = "15-values"
+description = "portable validated domain values without component registration"
+path = "pkgs/15-values"
+
+[[layers]]
 id = "20-bases"
 description = "reusable base classes, mixins, and component models"
 path = "pkgs/20-bases"
-
-[[layers]]
-id = "30-standard-kernel"
-description = "bundled first-party standard component kernel"
-path = "pkgs/30-standard-kernel"
 
 [[layers]]
 id = "40-standards"
@@ -99,6 +99,19 @@ maturity = "foundation"
 workspace = true
 
 [[packages]]
+id = "swarmauri-values"
+path = "pkgs/15-values/swarmauri_values"
+layer = "15-values"
+order_reason = "foundation layers are atomic by policy"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "values"
+role = "atomic-foundation"
+maturity = "foundation"
+workspace = true
+
+[[packages]]
 id = "swarmauri-base"
 path = "pkgs/20-bases/swarmauri_base"
 layer = "20-bases"
@@ -112,11 +125,89 @@ maturity = "foundation"
 workspace = true
 
 [[packages]]
-id = "swarmauri-utils-image"
-path = "pkgs/30-standard-kernel/swarmauri_utils_image"
-layer = "30-standard-kernel"
+id = "swarmauri-message-agent"
+path = "pkgs/40-standards/swarmauri_message_agent"
+layer = "40-standards"
+order_reason = "single-capability package by default"
 order = 0
-order_reason = "shared dependency of swarmauri-standard"
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "message"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-message-answer"
+path = "pkgs/40-standards/swarmauri_message_answer"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "message"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-message-question"
+path = "pkgs/40-standards/swarmauri_message_question"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "message"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-parameter-default"
+path = "pkgs/40-standards/swarmauri_parameter_default"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "parameter"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-dynamic"
+path = "pkgs/40-standards/swarmauri_tool_dynamic"
+layer = "40-standards"
+order_reason = "build after the parameter implementation"
+order = 1
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-toolexecutor-default"
+path = "pkgs/40-standards/swarmauri_toolexecutor_default"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "toolexecutor"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-utils-image"
+path = "pkgs/40-standards/swarmauri_utils_image"
+layer = "40-standards"
+order = 0
+order_reason = "independent shared implementation"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "utils"
@@ -126,10 +217,10 @@ workspace = true
 
 [[packages]]
 id = "swarmauri-metric-hamming"
-path = "pkgs/30-standard-kernel/swarmauri_metric_hamming"
-layer = "30-standard-kernel"
+path = "pkgs/40-standards/swarmauri_metric_hamming"
+layer = "40-standards"
 order = 0
-order_reason = "shared dependency of swarmauri-standard"
+order_reason = "independent shared implementation"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "metric"
@@ -138,464 +229,22 @@ maturity = "standard-kernel"
 workspace = true
 
 [[packages]]
-id = "swarmauri-evaluationrecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_evaluationrecords_default"
+id = "swarmauri-guardrail-default"
+path = "pkgs/40-standards/swarmauri_guardrail_default"
 ecosystem = "pypi"
-layer = "30-standard-kernel"
+layer = "40-standards"
 order = 0
 order_reason = "single-capability package by default"
 [packages.metadata.swarmauri]
-family = "evaluationrecords"
+family = "guardrail"
 role = "atomic-concrete"
 maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-decisionrecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_decisionrecords_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "decisionrecords"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-executionrecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_executionrecords_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "executionrecords"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-intent-default"
-path = "pkgs/30-standard-kernel/swarmauri_intent_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "intent"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-invocationrecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_invocationrecords_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 1
-order_reason = "build after same-layer component dependencies"
-[packages.metadata.swarmauri]
-family = "invocationrecords"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-runcheckpoint-default"
-path = "pkgs/30-standard-kernel/swarmauri_runcheckpoint_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "runcheckpoint"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-workflowrecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_workflowrecords_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "workflowrecords"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-guardrailrecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_guardrailrecords_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "guardrailrecords"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-compactionplan-default"
-path = "pkgs/30-standard-kernel/swarmauri_compactionplan_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "compactionplan"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-liveconfig-default"
-path = "pkgs/30-standard-kernel/swarmauri_liveconfig_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "liveconfig"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-livecapabilities-default"
-path = "pkgs/30-standard-kernel/swarmauri_livecapabilities_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "livecapabilities"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-modelcapabilities-default"
-path = "pkgs/30-standard-kernel/swarmauri_modelcapabilities_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "modelcapabilities"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-georecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_georecords_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "georecords"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-imageartifact-default"
-path = "pkgs/30-standard-kernel/swarmauri_imageartifact_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "imageartifact"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-storedimage-default"
-path = "pkgs/30-standard-kernel/swarmauri_storedimage_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "storedimage"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-processrecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_processrecords_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "processrecords"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-toolstep-default"
-path = "pkgs/30-standard-kernel/swarmauri_toolstep_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "toolstep"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-tooldefinition-default"
-path = "pkgs/30-standard-kernel/swarmauri_tooldefinition_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "tooldefinition"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-mrerecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_mrerecords_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "mrerecords"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-poprecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_poprecords_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "poprecords"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-cryptorecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_cryptorecords_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "cryptorecords"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-keyspec-default"
-path = "pkgs/30-standard-kernel/swarmauri_keyspec_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "keyspec"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-signingrecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_signingrecords_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "signingrecords"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-transportcapabilities-default"
-path = "pkgs/30-standard-kernel/swarmauri_transportcapabilities_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "transportcapabilities"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-billingrecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_billingrecords_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "billingrecords"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-permission-default"
-path = "pkgs/30-standard-kernel/swarmauri_permission_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-[packages.metadata.swarmauri]
-family = "permission"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-delegationrecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_delegationrecords_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 1
-order_reason = "build after same-layer component dependencies"
-[packages.metadata.swarmauri]
-family = "delegationrecords"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-taskrecord-default"
-path = "pkgs/30-standard-kernel/swarmauri_taskrecord_default"
-ecosystem = "pypi"
-layer = "30-standard-kernel"
-order = 1
-order_reason = "build after same-layer component dependencies"
-[packages.metadata.swarmauri]
-family = "taskrecord"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-credentialrecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_credentialrecords_default"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "credentialrecords"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-benchmarkrecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_benchmarkrecords_default"
-layer = "30-standard-kernel"
-order = 1
-order_reason = "build after experiment records"
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "benchmarkrecords"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-experimentrecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_experimentrecords_default"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "experimentrecords"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-measurementrecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_measurementrecords_default"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "measurementrecords"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-modelrecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_modelrecords_default"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "modelrecords"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-provenancerecords-default"
-path = "pkgs/30-standard-kernel/swarmauri_provenancerecords_default"
-layer = "30-standard-kernel"
-order = 0
-order_reason = "single-capability package by default"
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "provenancerecords"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-standard"
-path = "pkgs/30-standard-kernel/swarmauri_standard"
-layer = "30-standard-kernel"
-order = 1
-order_reason = "build after same-layer component dependencies"
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "standard-kernel"
-role = "standard-kernel"
-maturity = "standard-kernel"
 workspace = true
 
 [[packages]]
 id = "swarmauri-document-default"
-path = "pkgs/30-standard-kernel/swarmauri_document_default"
-layer = "30-standard-kernel"
+path = "pkgs/40-standards/swarmauri_document_default"
+layer = "40-standards"
 order_reason = "single-capability package by default"
 order = 0
 ecosystem = "pypi"
@@ -607,8 +256,8 @@ workspace = true
 
 [[packages]]
 id = "swarmauri-retry-http"
-path = "pkgs/30-standard-kernel/swarmauri_retry_http"
-layer = "30-standard-kernel"
+path = "pkgs/40-standards/swarmauri_retry_http"
+layer = "40-standards"
 order_reason = "single-capability package by default"
 order = 0
 ecosystem = "pypi"
@@ -620,8 +269,8 @@ workspace = true
 
 [[packages]]
 id = "swarmauri-vector-default"
-path = "pkgs/30-standard-kernel/swarmauri_vector_default"
-layer = "30-standard-kernel"
+path = "pkgs/40-standards/swarmauri_vector_default"
+layer = "40-standards"
 order_reason = "single-capability package by default"
 order = 0
 ecosystem = "pypi"
@@ -635,8 +284,8 @@ workspace = true
 id = "swarmauri-tts-playht-retired"
 path = "pkgs/40-standards/swarmauri_tts_playht_retired"
 layer = "40-standards"
-order = 0
-order_reason = "standalone component"
+order = 1
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tts"
@@ -687,8 +336,8 @@ workspace = true
 id = "swarmauri-toolkit-accessibility"
 path = "pkgs/40-standards/swarmauri_toolkit_accessibility"
 layer = "40-standards"
-order = 1
-order_reason = "standalone component, after component dependencies"
+order = 2
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "toolkit"
@@ -700,8 +349,8 @@ workspace = true
 id = "swarmauri-tool-gunningfog"
 path = "pkgs/40-standards/swarmauri_tool_gunningfog"
 layer = "40-standards"
-order = 0
-order_reason = "standalone component"
+order = 1
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -713,8 +362,8 @@ workspace = true
 id = "swarmauri-tool-fleschreadingease"
 path = "pkgs/40-standards/swarmauri_tool_fleschreadingease"
 layer = "40-standards"
-order = 0
-order_reason = "standalone component"
+order = 1
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -726,8 +375,8 @@ workspace = true
 id = "swarmauri-tool-fleschkincaid"
 path = "pkgs/40-standards/swarmauri_tool_fleschkincaid"
 layer = "40-standards"
-order = 0
-order_reason = "standalone component"
+order = 1
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -739,8 +388,8 @@ workspace = true
 id = "swarmauri-tool-colemanliauindex"
 path = "pkgs/40-standards/swarmauri_tool_colemanliauindex"
 layer = "40-standards"
-order = 0
-order_reason = "standalone component"
+order = 1
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -752,8 +401,8 @@ workspace = true
 id = "swarmauri-tool-automatedreadabilityindex"
 path = "pkgs/40-standards/swarmauri_tool_automatedreadabilityindex"
 layer = "40-standards"
-order = 0
-order_reason = "standalone component"
+order = 1
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -765,8 +414,8 @@ workspace = true
 id = "swarmauri-stt-whisperlarge"
 path = "pkgs/40-standards/swarmauri_stt_whisperlarge"
 layer = "40-standards"
-order = 0
-order_reason = "standalone component"
+order = 1
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "stt"
@@ -778,8 +427,8 @@ workspace = true
 id = "swarmauri-stt-openai"
 path = "pkgs/40-standards/swarmauri_stt_openai"
 layer = "40-standards"
-order = 0
-order_reason = "standalone component"
+order = 1
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "stt"
@@ -791,8 +440,8 @@ workspace = true
 id = "swarmauri-stt-groq"
 path = "pkgs/40-standards/swarmauri_stt_groq"
 layer = "40-standards"
-order = 0
-order_reason = "standalone component"
+order = 1
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "stt"
@@ -895,8 +544,8 @@ workspace = true
 id = "swarmauri-llm-default"
 path = "pkgs/40-standards/swarmauri_llm_default"
 layer = "40-standards"
-order = 0
-order_reason = "standalone component"
+order = 1
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "llm"
@@ -908,8 +557,8 @@ workspace = true
 id = "swarmauri-agent-tool"
 path = "pkgs/40-standards/swarmauri_agent_tool"
 layer = "40-standards"
-order = 0
-order_reason = "standalone component"
+order = 1
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "agent"
@@ -921,8 +570,8 @@ workspace = true
 id = "swarmauri-agent-simpleconversation"
 path = "pkgs/40-standards/swarmauri_agent_simpleconversation"
 layer = "40-standards"
-order = 0
-order_reason = "standalone component"
+order = 1
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "agent"
@@ -934,8 +583,8 @@ workspace = true
 id = "swarmauri-agent-rag"
 path = "pkgs/40-standards/swarmauri_agent_rag"
 layer = "40-standards"
-order = 0
-order_reason = "standalone component"
+order = 2
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "agent"
@@ -947,8 +596,8 @@ workspace = true
 id = "swarmauri-agent-qa"
 path = "pkgs/40-standards/swarmauri_agent_qa"
 layer = "40-standards"
-order = 0
-order_reason = "standalone component"
+order = 2
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "agent"
@@ -960,8 +609,8 @@ workspace = true
 id = "swarmauri-agent-compacting"
 path = "pkgs/40-standards/swarmauri_agent_compacting"
 layer = "40-standards"
-order = 1
-order_reason = "Follows swarmauri-conversation-compacting within the layer."
+order = 2
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "agent"
@@ -973,8 +622,8 @@ workspace = true
 id = "swarmauri-agent-package-maintenance"
 path = "pkgs/40-standards/swarmauri_agent_package_maintenance"
 layer = "40-standards"
-order = 3
-order_reason = "Follows swarmauri-toolkit-containertoolkit, swarmauri-toolkit-runtime, swarmauri-toolkit-skillset within the layer."
+order = 4
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "agent"
@@ -986,8 +635,8 @@ workspace = true
 id = "swarmauri-agent-realtime"
 path = "pkgs/40-standards/swarmauri_agent_realtime"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "agent"
@@ -1194,8 +843,8 @@ workspace = true
 id = "swarmauri-agent-runner"
 path = "pkgs/40-standards/swarmauri_agent_runner"
 layer = "40-standards"
-order = 1
-order_reason = "Follows swarmauri-tool-askuser within the layer."
+order = 2
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "agent"
@@ -1207,8 +856,8 @@ workspace = true
 id = "swarmauri-agent-skill"
 path = "pkgs/40-standards/swarmauri_agent_skill"
 layer = "40-standards"
-order = 1
-order_reason = "Follows swarmauri-tool-skill-execution within the layer."
+order = 2
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "agent"
@@ -1246,8 +895,8 @@ workspace = true
 id = "swarmauri-auth-idp-apple"
 path = "pkgs/40-standards/swarmauri_auth_idp_apple"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "auth_idp"
@@ -1259,8 +908,8 @@ workspace = true
 id = "swarmauri-auth-idp-aws"
 path = "pkgs/40-standards/swarmauri_auth_idp_aws"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "auth_idp"
@@ -1272,8 +921,8 @@ workspace = true
 id = "swarmauri-auth-idp-azure"
 path = "pkgs/40-standards/swarmauri_auth_idp_azure"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "auth_idp"
@@ -1285,8 +934,8 @@ workspace = true
 id = "swarmauri-auth-idp-cognito"
 path = "pkgs/40-standards/swarmauri_auth_idp_cognito"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "auth_idp"
@@ -1298,8 +947,8 @@ workspace = true
 id = "swarmauri-auth-idp-facebook"
 path = "pkgs/40-standards/swarmauri_auth_idp_facebook"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "auth_idp"
@@ -1311,8 +960,8 @@ workspace = true
 id = "swarmauri-auth-idp-gitea"
 path = "pkgs/40-standards/swarmauri_auth_idp_gitea"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "auth_idp"
@@ -1324,8 +973,8 @@ workspace = true
 id = "swarmauri-auth-idp-github"
 path = "pkgs/40-standards/swarmauri_auth_idp_github"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "auth_idp"
@@ -1337,8 +986,8 @@ workspace = true
 id = "swarmauri-auth-idp-gitlab"
 path = "pkgs/40-standards/swarmauri_auth_idp_gitlab"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "auth_idp"
@@ -1350,8 +999,8 @@ workspace = true
 id = "swarmauri-auth-idp-google"
 path = "pkgs/40-standards/swarmauri_auth_idp_google"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "auth_idp"
@@ -1363,8 +1012,8 @@ workspace = true
 id = "swarmauri-auth-idp-keycloak"
 path = "pkgs/40-standards/swarmauri_auth_idp_keycloak"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "auth_idp"
@@ -1376,8 +1025,8 @@ workspace = true
 id = "swarmauri-auth-idp-okta"
 path = "pkgs/40-standards/swarmauri_auth_idp_okta"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "auth_idp"
@@ -1389,8 +1038,8 @@ workspace = true
 id = "swarmauri-auth-idp-salesforce"
 path = "pkgs/40-standards/swarmauri_auth_idp_salesforce"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "auth_idp"
@@ -1714,8 +1363,8 @@ workspace = true
 id = "swarmauri-conversation-compacting"
 path = "pkgs/40-standards/swarmauri_conversation_compacting"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "conversation"
@@ -2039,8 +1688,8 @@ workspace = true
 id = "swarmauri-dataconnector-googledrive"
 path = "pkgs/40-standards/swarmauri_dataconnector_googledrive"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "dataconnector"
@@ -2052,8 +1701,8 @@ workspace = true
 id = "swarmauri-embedding-cohere"
 path = "pkgs/40-standards/swarmauri_embedding_cohere"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "embedding"
@@ -2065,8 +1714,8 @@ workspace = true
 id = "swarmauri-embedding-gemini"
 path = "pkgs/40-standards/swarmauri_embedding_gemini"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "embedding"
@@ -2078,8 +1727,8 @@ workspace = true
 id = "swarmauri-embedding-local-tfidf"
 path = "pkgs/40-standards/swarmauri_embedding_local_tfidf"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "embedding"
@@ -2091,8 +1740,8 @@ workspace = true
 id = "swarmauri-embedding-mistral"
 path = "pkgs/40-standards/swarmauri_embedding_mistral"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "embedding"
@@ -2104,8 +1753,8 @@ workspace = true
 id = "swarmauri-embedding-openai"
 path = "pkgs/40-standards/swarmauri_embedding_openai"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "embedding"
@@ -2117,8 +1766,8 @@ workspace = true
 id = "swarmauri-embedding-voyage"
 path = "pkgs/40-standards/swarmauri_embedding_voyage"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "embedding"
@@ -2156,8 +1805,8 @@ workspace = true
 id = "swarmauri-imagegen-blackforest"
 path = "pkgs/40-standards/swarmauri_imagegen_blackforest"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "imagegen"
@@ -2169,8 +1818,8 @@ workspace = true
 id = "swarmauri-imagegen-deepinfra"
 path = "pkgs/40-standards/swarmauri_imagegen_deepinfra"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "imagegen"
@@ -2182,8 +1831,8 @@ workspace = true
 id = "swarmauri-imagegen-falai"
 path = "pkgs/40-standards/swarmauri_imagegen_falai"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "imagegen"
@@ -2195,8 +1844,8 @@ workspace = true
 id = "swarmauri-imagegen-hyperbolic"
 path = "pkgs/40-standards/swarmauri_imagegen_hyperbolic"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "imagegen"
@@ -2208,8 +1857,8 @@ workspace = true
 id = "swarmauri-imagegen-openai"
 path = "pkgs/40-standards/swarmauri_imagegen_openai"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "imagegen"
@@ -2286,8 +1935,8 @@ workspace = true
 id = "swarmauri-innerproduct-sobolevh1"
 path = "pkgs/40-standards/swarmauri_innerproduct_sobolevh1"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "innerproduct"
@@ -2299,8 +1948,8 @@ workspace = true
 id = "swarmauri-innerproduct-traceformweighted"
 path = "pkgs/40-standards/swarmauri_innerproduct_traceformweighted"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "innerproduct"
@@ -4367,8 +4016,8 @@ workspace = true
 id = "swarmauri-parser-csv"
 path = "pkgs/40-standards/swarmauri_parser_csv"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "parser"
@@ -4380,8 +4029,8 @@ workspace = true
 id = "swarmauri-parser-htmltagstrip"
 path = "pkgs/40-standards/swarmauri_parser_htmltagstrip"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "parser"
@@ -4393,8 +4042,8 @@ workspace = true
 id = "swarmauri-parser-md2html"
 path = "pkgs/40-standards/swarmauri_parser_md2html"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "parser"
@@ -4406,8 +4055,8 @@ workspace = true
 id = "swarmauri-parser-openapispec"
 path = "pkgs/40-standards/swarmauri_parser_openapispec"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "parser"
@@ -4419,8 +4068,8 @@ workspace = true
 id = "swarmauri-parser-phonenumberextractor"
 path = "pkgs/40-standards/swarmauri_parser_phonenumberextractor"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "parser"
@@ -4432,8 +4081,8 @@ workspace = true
 id = "swarmauri-parser-python"
 path = "pkgs/40-standards/swarmauri_parser_python"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "parser"
@@ -4445,8 +4094,8 @@ workspace = true
 id = "swarmauri-parser-regex"
 path = "pkgs/40-standards/swarmauri_parser_regex"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "parser"
@@ -4458,8 +4107,8 @@ workspace = true
 id = "swarmauri-parser-urlextractor"
 path = "pkgs/40-standards/swarmauri_parser_urlextractor"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "parser"
@@ -4471,8 +4120,8 @@ workspace = true
 id = "swarmauri-parser-xml"
 path = "pkgs/40-standards/swarmauri_parser_xml"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "parser"
@@ -5053,19 +4702,6 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
-id = "swarmauri-guardrail-default"
-path = "pkgs/40-standards/swarmauri_guardrail_default"
-layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "guardrail"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
 id = "swarmauri-promptsampler-default"
 path = "pkgs/40-standards/swarmauri_promptsampler_default"
 layer = "40-standards"
@@ -5472,8 +5108,8 @@ workspace = true
 id = "swarmauri-vectorstore-local-tfidf"
 path = "pkgs/40-standards/swarmauri_vectorstore_local_tfidf"
 layer = "40-standards"
-order = 1
-order_reason = "build after same-layer component dependencies"
+order = 2
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "vectorstore"
@@ -5643,8 +5279,8 @@ workspace = false
 id = "swarmauri-embedding-doc2vec"
 path = "pkgs/40-standards/swarmauri_embedding_doc2vec"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "embedding"
@@ -5656,8 +5292,8 @@ workspace = true
 id = "swarmauri-embedding-nmf"
 path = "pkgs/40-standards/swarmauri_embedding_nmf"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "embedding"
@@ -5890,8 +5526,8 @@ workspace = true
 id = "swarmauri-invoker-tool"
 path = "pkgs/40-standards/swarmauri_invoker_tool"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "invoker"
@@ -6124,8 +5760,8 @@ workspace = true
 id = "swarmauri-middleware-llamaguard"
 path = "pkgs/40-standards/swarmauri_middleware_llamaguard"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "middleware"
@@ -6280,8 +5916,8 @@ workspace = true
 id = "swarmauri-parser-beautifulsoupelement"
 path = "pkgs/40-standards/swarmauri_parser_beautifulsoupelement"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "parser"
@@ -6293,8 +5929,8 @@ workspace = true
 id = "swarmauri-parser-keywordextractor"
 path = "pkgs/40-standards/swarmauri_parser_keywordextractor"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "parser"
@@ -7090,8 +6726,8 @@ workspace = true
 id = "swarmauri-tool-activateskill"
 path = "pkgs/40-standards/swarmauri_tool_activateskill"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -7103,8 +6739,8 @@ workspace = true
 id = "swarmauri-tool-askuser"
 path = "pkgs/40-standards/swarmauri_tool_askuser"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -7116,8 +6752,8 @@ workspace = true
 id = "swarmauri-tool-cancelprocess"
 path = "pkgs/40-standards/swarmauri_tool_cancelprocess"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -7129,8 +6765,8 @@ workspace = true
 id = "swarmauri-tool-containerfeedchars"
 path = "pkgs/40-standards/swarmauri_tool_containerfeedchars"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -7142,8 +6778,8 @@ workspace = true
 id = "swarmauri-tool-containermakepr"
 path = "pkgs/40-standards/swarmauri_tool_containermakepr"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -7155,8 +6791,8 @@ workspace = true
 id = "swarmauri-tool-containernewsession"
 path = "pkgs/40-standards/swarmauri_tool_containernewsession"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -7195,8 +6831,8 @@ workspace = true
 id = "swarmauri-tool-githubloader"
 path = "pkgs/40-standards/swarmauri_tool_githubloader"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -7208,8 +6844,8 @@ workspace = true
 id = "swarmauri-tool-httploaded"
 path = "pkgs/40-standards/swarmauri_tool_httploaded"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -7221,8 +6857,8 @@ workspace = true
 id = "swarmauri-tool-inspectruntimetool"
 path = "pkgs/40-standards/swarmauri_tool_inspectruntimetool"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -7234,8 +6870,8 @@ workspace = true
 id = "swarmauri-tool-inspectskill"
 path = "pkgs/40-standards/swarmauri_tool_inspectskill"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -7286,8 +6922,8 @@ workspace = true
 id = "swarmauri-tool-readprocessoutput"
 path = "pkgs/40-standards/swarmauri_tool_readprocessoutput"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -7299,8 +6935,8 @@ workspace = true
 id = "swarmauri-tool-readskillresource"
 path = "pkgs/40-standards/swarmauri_tool_readskillresource"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -7312,8 +6948,8 @@ workspace = true
 id = "swarmauri-tool-registerruntimetool"
 path = "pkgs/40-standards/swarmauri_tool_registerruntimetool"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 2
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -7325,8 +6961,8 @@ workspace = true
 id = "swarmauri-tool-replaceruntimetool"
 path = "pkgs/40-standards/swarmauri_tool_replaceruntimetool"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 2
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -7338,8 +6974,8 @@ workspace = true
 id = "swarmauri-tool-runbashscript"
 path = "pkgs/40-standards/swarmauri_tool_runbashscript"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -7351,8 +6987,8 @@ workspace = true
 id = "swarmauri-tool-runcommand"
 path = "pkgs/40-standards/swarmauri_tool_runcommand"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -7364,8 +7000,8 @@ workspace = true
 id = "swarmauri-tool-runpackagechecks"
 path = "pkgs/40-standards/swarmauri_tool_runpackagechecks"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -7377,8 +7013,8 @@ workspace = true
 id = "swarmauri-tool-skill-execution"
 path = "pkgs/40-standards/swarmauri_tool_skill_execution"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -7403,8 +7039,8 @@ workspace = true
 id = "swarmauri-tool-unregisterruntimetool"
 path = "pkgs/40-standards/swarmauri_tool_unregisterruntimetool"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -7416,8 +7052,8 @@ workspace = true
 id = "swarmauri-tool-writestdin"
 path = "pkgs/40-standards/swarmauri_tool_writestdin"
 layer = "40-standards"
-order_reason = "single-capability package by default"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
@@ -8087,8 +7723,8 @@ composes = ["swarmauri_transport_h2mux"]
 id = "swarmauri-vectorstore-doc2vec"
 path = "pkgs/40-standards/swarmauri_vectorstore_doc2vec"
 layer = "40-standards"
-order = 1
-order_reason = "build after same-layer component dependencies"
+order = 2
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "vectorstore"
@@ -8142,8 +7778,8 @@ workspace = true
 id = "swarmauri-toolkit-runtime"
 path = "pkgs/40-standards/swarmauri_toolkit_runtime"
 layer = "40-standards"
-order = 2
-order_reason = "orchestrator signal from metadata for swarmauri_toolkit_runtime"
+order = 3
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "toolkit"
@@ -11017,8 +10653,8 @@ workspace = true
 id = "swarmauri-metric-angular"
 path = "pkgs/40-standards/swarmauri_metric_angular"
 layer = "40-standards"
-order_reason = "single-capability package"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "metric"
@@ -11082,8 +10718,8 @@ workspace = true
 id = "swarmauri-embedding-workspace"
 path = "pkgs/40-standards/swarmauri_embedding_workspace"
 layer = "40-standards"
-order_reason = "single-capability package"
-order = 0
+order_reason = "build after same-layer dependencies"
+order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "embedding"
@@ -11095,8 +10731,8 @@ workspace = true
 id = "swarmauri-vectorstore-workspace"
 path = "pkgs/40-standards/swarmauri_vectorstore_workspace"
 layer = "40-standards"
-order = 1
-order_reason = "follows its same-layer dependencies"
+order = 2
+order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "vectorstore"
@@ -11952,3 +11588,262 @@ family = "agent"
 role = "demo"
 maturity = "demo"
 workspace = false
+[[packages]]
+id = "swarmauri-conversation-default"
+path = "pkgs/40-standards/swarmauri_conversation_default"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "conversation"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-conversation-maxsize"
+path = "pkgs/40-standards/swarmauri_conversation_maxsize"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "conversation"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-conversation-maxsystemcontext"
+path = "pkgs/40-standards/swarmauri_conversation_maxsystemcontext"
+layer = "40-standards"
+order_reason = "build after same-layer dependencies"
+order = 1
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "conversation"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-conversation-sessioncache"
+path = "pkgs/40-standards/swarmauri_conversation_sessioncache"
+layer = "40-standards"
+order_reason = "build after same-layer dependencies"
+order = 1
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "conversation"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-message-human"
+path = "pkgs/40-standards/swarmauri_message_human"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "message"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-message-function"
+path = "pkgs/40-standards/swarmauri_message_function"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "message"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-message-system"
+path = "pkgs/40-standards/swarmauri_message_system"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "message"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-factory-resource"
+path = "pkgs/40-standards/swarmauri_factory_resource"
+layer = "40-standards"
+order_reason = "build after same-layer dependencies"
+order = 2
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "factory"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-factory-agent"
+path = "pkgs/40-standards/swarmauri_factory_agent"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "factory"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-toolkit-default"
+path = "pkgs/40-standards/swarmauri_toolkit_default"
+layer = "40-standards"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "toolkit"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-addition"
+path = "pkgs/40-standards/swarmauri_tool_addition"
+layer = "40-standards"
+order_reason = "build after same-layer dependencies"
+order = 1
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-calculator"
+path = "pkgs/40-standards/swarmauri_tool_calculator"
+layer = "40-standards"
+order_reason = "build after same-layer dependencies"
+order = 1
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-codeextractor"
+path = "pkgs/40-standards/swarmauri_tool_codeextractor"
+layer = "40-standards"
+order_reason = "build after same-layer dependencies"
+order = 1
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-codeinterpreter"
+path = "pkgs/50-community/swarmauri_tool_codeinterpreter"
+layer = "50-community"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-importmemorymodule"
+path = "pkgs/50-community/swarmauri_tool_importmemorymodule"
+layer = "50-community"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-jsonrequests"
+path = "pkgs/50-community/swarmauri_tool_jsonrequests"
+layer = "50-community"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
+id = "swarmauri-tool-temperatureconverter"
+path = "pkgs/40-standards/swarmauri_tool_temperatureconverter"
+layer = "40-standards"
+order_reason = "build after same-layer dependencies"
+order = 1
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "tool"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-chat-support"
+path = "pkgs/40-standards/swarmauri_chat_support"
+layer = "40-standards"
+order_reason = "build after same-layer dependencies"
+order = 1
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "chat"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true
+
+[[packages]]
+id = "swarmauri-test-support"
+path = "pkgs/60-plugins/swarmauri_test_support"
+layer = "60-plugins"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "test"
+role = "atomic-concrete"
+maturity = "plugin"
+workspace = true
+
+[[packages]]
+id = "swarmauri-reflection"
+path = "pkgs/40-standards/swarmauri_reflection"
+layer = "40-standards"
+order_reason = "build after same-layer dependencies"
+order = 1
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "reflection"
+role = "atomic-concrete"
+maturity = "standard"
+workspace = true

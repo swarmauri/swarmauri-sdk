@@ -1,6 +1,6 @@
 """Use Azure's public regional Speech REST API with safely generated SSML."""
 
-from swarmauri_modelcapabilities_default import ModelCapabilities
+from swarmauri_base.models import ModelCapabilities
 import re
 from typing import Any, Literal
 from xml.etree.ElementTree import Element, SubElement, tostring

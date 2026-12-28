@@ -1,6 +1,6 @@
 """Sign Amazon Polly REST requests without credential-discovery network I/O."""
 
-from swarmauri_modelcapabilities_default import ModelCapabilities
+from swarmauri_base.models import ModelCapabilities
 import json
 from typing import Any, Literal
 

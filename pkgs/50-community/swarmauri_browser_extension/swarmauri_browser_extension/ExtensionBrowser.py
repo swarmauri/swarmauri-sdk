@@ -2,20 +2,23 @@
 
 from typing import Literal, Any
 from uuid import uuid4
-from pydantic import PrivateAttr
+from pydantic import PrivateAttr, Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.browsers import BrowserBase
 from swarmauri_base.browsers.BrowserPageBase import BrowserPageBase
-from swarmauri_core.browsers import IBrowserContext
+from swarmauri_base.browsers import BrowserContextBase
 
 
+@ComponentBase.register_type(BrowserPageBase, "ExtensionPage")
 class ExtensionPage(BrowserPageBase):
+    type: Literal["ExtensionPage"] = "ExtensionPage"
+    context: Any = Field(exclude=True, repr=False)
     actions = frozenset(
         {"navigate", "get_title", "get_text", "click", "fill", "snapshot"}
     )
 
     def __init__(self, context):
-        self.context = context
+        super().__init__(context=context)
 
     async def navigate(self, url):
         await self.perform("navigate", url=url)
@@ -41,11 +44,15 @@ class ExtensionPage(BrowserPageBase):
         return response["result"]
 
 
-class ExtensionContext(IBrowserContext):
+@ComponentBase.register_type(BrowserContextBase, "ExtensionContext")
+class ExtensionContext(BrowserContextBase):
+    type: Literal["ExtensionContext"] = "ExtensionContext"
+    request: Any = Field(exclude=True, repr=False)
+    tab_id: Any = Field(exclude=True, repr=False)
+    closed: Any = Field(exclude=True, repr=False)
+
     def __init__(self, request, tab_id):
-        self.request = request
-        self.tab_id = tab_id
-        self.closed = False
+        super().__init__(request=request, tab_id=tab_id, closed=False)
 
     async def new_page(self):
         if self.closed:

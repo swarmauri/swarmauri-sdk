@@ -3,18 +3,21 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass
 from datetime import datetime, timezone
 from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, PrivateAttr
 from swarmauri_core.pop import IPoPSigner as IPopSigning
 from swarmauri_base.pop.enums import PoPKind
-from swarmauri_core.pop import IPoPVerifyPolicy
 
 from swarmauri_base import register_model
 
 from .util import canon_htm_htu, sha256_b64u
+
+
+from swarmauri_values.pop.RequestContext import (
+    RequestContext as RequestContext,
+)
 
 
 @register_model()
@@ -91,10 +94,3 @@ class PopSignerMixin(IPopSigning, BaseModel):
         else:
             token_bytes = token
         return sha256_b64u(token_bytes)
-
-
-@dataclass(frozen=True)
-class RequestContext:
-    method: str
-    htu: str
-    policy: IPoPVerifyPolicy

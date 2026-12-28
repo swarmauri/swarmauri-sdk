@@ -3,6 +3,7 @@
 from abc import abstractmethod
 from collections.abc import Iterator
 
+from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_core.transports.i_http_stream_response import (
     IHttpStreamResponse,
 )
@@ -10,7 +11,8 @@ from swarmauri_core.transports.i_http_stream_response import (
 from .HttpResponseBase import HttpResponseBase
 
 
-class HttpStreamResponseBase(HttpResponseBase, IHttpStreamResponse):
+@ComponentBase.register_model()
+class HttpStreamResponseBase(IHttpStreamResponse, HttpResponseBase):
     @abstractmethod
     def iter_bytes(self) -> Iterator[bytes]: ...
 

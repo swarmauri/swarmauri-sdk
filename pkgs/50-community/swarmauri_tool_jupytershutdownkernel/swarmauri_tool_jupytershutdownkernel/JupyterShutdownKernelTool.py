@@ -15,7 +15,7 @@ from pydantic import Field
 from jupyter_client import KernelManager
 from jupyter_client.kernelspec import NoSuchKernel
 
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_parameter_default.Parameter import Parameter
 from swarmauri_base.tools.ToolBase import ToolBase
 from swarmauri_base.ComponentBase import ComponentBase
 

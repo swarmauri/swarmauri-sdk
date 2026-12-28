@@ -13,11 +13,11 @@ from swarmauri_base.llms.LLMBase import LLMBase
 from swarmauri_base.skills.FileSystemSkillMixin import FileSystemSkillMixin
 from swarmauri_base.skills.SkillBase import SkillBase
 from swarmauri_base.skills.SkillMetadata import SkillMetadata
-from swarmauri_standard.conversations.MaxSystemContextConversation import (
+from swarmauri_conversation_maxsystemcontext import (
     MaxSystemContextConversation,
 )
-from swarmauri_standard.messages.AgentMessage import AgentMessage
-from swarmauri_standard.messages.SystemMessage import SystemMessage
+from swarmauri_message_agent.AgentMessage import AgentMessage
+from swarmauri_message_system.SystemMessage import SystemMessage
 
 
 @ComponentBase.register_type(LLMBase, "EchoSkillLLM")

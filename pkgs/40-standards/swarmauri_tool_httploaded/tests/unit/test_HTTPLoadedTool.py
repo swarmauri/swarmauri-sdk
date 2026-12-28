@@ -1,3 +1,4 @@
+from swarmauri_tool_calculator import CalculatorTool
 from unittest.mock import patch, MagicMock
 import pytest
 
@@ -70,5 +71,6 @@ def test_call():
         tool = Tool(url="http://example.com")
         result = tool()
         assert len(result) == 1
+        assert isinstance(result[0], CalculatorTool)
         assert result[0].type == "CalculatorTool"
         mock_get.assert_called_with("http://example.com", headers=None)

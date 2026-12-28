@@ -26,21 +26,21 @@ from swarmauri_schemaconverter_chatcompletions import (
 )
 from swarmauri_certs_x509 import X509CertService
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
-from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto import CryptoKeyRef
 
 
-from swarmauri_standard.toolkits.Toolkit import Toolkit
+from swarmauri_toolkit_default.Toolkit import Toolkit
 from swarmauri_agent_tool.ToolAgent import ToolAgent
-from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_invocationrecords_default import (
+from swarmauri_conversation_default.Conversation import Conversation
+from swarmauri_base.invocations import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_workflow_documentassistant.composition import create_runtime
 from swarmauri_keyprovider_local import LocalKeyProvider
-from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers import KeySpec
 from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
 from swarmauri_tokens_jwt import JWTTokenService
 from swarmauri_workflow_documentassistant.tools import AuthorizedDocumentTool
@@ -496,7 +496,8 @@ async def supervisor(folder, stack):
         "swarmauri_authoritystrategy_broker",
         "swarmauri_invocationendpoint_default",
         "swarmauri_inference_chatcompletions",
-        "swarmauri_standard",
+        "swarmauri_conversation_default",
+        "swarmauri_toolkit_default",
         "swarmauri_schemaconverter_tool",
         "swarmauri_schemaconverter_chatcompletions",
         "swarmauri_llm_llamacpp",

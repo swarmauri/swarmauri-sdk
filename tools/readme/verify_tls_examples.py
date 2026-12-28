@@ -12,9 +12,9 @@ def main():
     sys.path[:0] = [
         str(root / path)
         for path in (
-            "pkgs/30-standard-kernel/swarmauri_transportcapabilities_default",
             "pkgs/20-bases/swarmauri_base",
             "pkgs/10-interfaces/swarmauri_core",
+            "pkgs/15-values/swarmauri_values",
             "pkgs/00-typing/swarmauri_typing",
             "pkgs/40-standards/swarmauri_transport_tls_unicast",
         )

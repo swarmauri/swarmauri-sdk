@@ -4,7 +4,7 @@ import swarmauri_toolkit_client as package
 import asyncio
 from unittest.mock import AsyncMock
 from jsonschema import ValidationError
-from swarmauri_tooldefinition_default import ToolDefinition
+from swarmauri_base.tools import ToolDefinition
 
 
 @pytest.mark.unit

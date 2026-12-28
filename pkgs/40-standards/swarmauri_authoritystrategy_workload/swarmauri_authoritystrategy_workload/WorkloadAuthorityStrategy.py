@@ -6,7 +6,7 @@ from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.invocations import AuthorityStrategyBase
 from swarmauri_core.permissions import IPermissionPolicy
-from swarmauri_permission_default import Permission
+from swarmauri_base.permissions import Permission
 from swarmauri_core.tokens import ITokenService
 
 
