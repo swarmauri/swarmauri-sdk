@@ -40,3 +40,12 @@ registers under `swarmauri.parsers`. Pass a local PDF path or PDF bytes to
 one table and its zero-based `table_number`.
 
 Capability tags include `pdf`, `tables` and `camelot`.
+
+## PDF page text
+
+[PDFPlumberParser](../pkgs/50-community/swarmauri_parser_pdfplumber/README.md)
+registers under `swarmauri.parsers`. Pass a local PDF path or PDF bytes to
+`parse()` to extract the text of each page. Each document contains one page
+and its one-based `page_number`.
+
+Capability tags include `pdf`, `text-extraction` and `pdfplumber`.

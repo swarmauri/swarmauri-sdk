@@ -401,6 +401,7 @@ members = [
     "50-community/swarmauri_parser_camelot",
     "50-community/swarmauri_parser_entityrecognition",
     "50-community/swarmauri_parser_fitzpdf",
+    "50-community/swarmauri_parser_pdfplumber",
     "50-community/swarmauri_parser_pypdf2",
     "50-community/swarmauri_parser_pypdftk",
     "50-community/swarmauri_parser_slate",
@@ -1597,6 +1598,7 @@ swarmauri_parser_camelot = { workspace = true }
 swarmauri_parser_entityrecognition = { workspace = true }
 swarmauri_parser_fitzpdf = { workspace = true }
 swarmauri_parser_keywordextractor = { workspace = true }
+swarmauri_parser_pdfplumber = { workspace = true }
 swarmauri_parser_pypdf2 = { workspace = true }
 swarmauri_parser_pypdftk = { workspace = true }
 swarmauri_parser_slate = { workspace = true }
