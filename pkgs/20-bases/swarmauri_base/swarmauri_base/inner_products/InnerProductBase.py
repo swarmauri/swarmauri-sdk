@@ -1,3 +1,4 @@
+from abc import abstractmethod
 import logging
 from collections.abc import Callable
 from typing import Literal, TypeVar, Union
@@ -37,6 +38,7 @@ class InnerProductBase(IInnerProduct, ComponentBase):
     resource: str = ResourceTypes.INNER_PRODUCT.value
     type: Literal["InnerProductBase"] = "InnerProductBase"
 
+    @abstractmethod
     def compute(
         self,
         a: Union[Vector, Matrix, Callable],
@@ -70,6 +72,7 @@ class InnerProductBase(IInnerProduct, ComponentBase):
             "Method 'compute' must be implemented by subclasses"
         )
 
+    @abstractmethod
     def check_conjugate_symmetry(
         self,
         a: Union[Vector, Matrix, Callable],
@@ -105,6 +108,7 @@ class InnerProductBase(IInnerProduct, ComponentBase):
             "subclasses"
         )
 
+    @abstractmethod
     def check_linearity_first_argument(
         self,
         a1: Union[Vector, Matrix, Callable],
@@ -149,6 +153,7 @@ class InnerProductBase(IInnerProduct, ComponentBase):
             "by subclasses"
         )
 
+    @abstractmethod
     def check_positivity(self, a: Union[Vector, Matrix, Callable]) -> bool:
         """
         Check if the inner product satisfies the positivity property:

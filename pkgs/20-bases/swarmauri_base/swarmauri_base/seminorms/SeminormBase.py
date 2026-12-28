@@ -1,3 +1,4 @@
+from abc import abstractmethod
 import logging
 
 from pydantic import Field
@@ -28,6 +29,7 @@ class SeminormBase(ISeminorm, ComponentBase):
 
     resource: str | None = Field(default=ResourceTypes.SEMINORM.value)
 
+    @abstractmethod
     def compute(self, x: InputType) -> float:
         """
         Compute the seminorm of the input.
@@ -57,6 +59,7 @@ class SeminormBase(ISeminorm, ComponentBase):
             "compute method must be implemented by subclasses"
         )
 
+    @abstractmethod
     def check_triangle_inequality(self, x: InputType, y: InputType) -> bool:
         """
         Check if the triangle inequality property holds for the given inputs.
@@ -94,6 +97,7 @@ class SeminormBase(ISeminorm, ComponentBase):
             "subclasses"
         )
 
+    @abstractmethod
     def check_scalar_homogeneity(self, x: InputType, alpha: T) -> bool:
         """
         Check if the scalar homogeneity property holds for the given input and

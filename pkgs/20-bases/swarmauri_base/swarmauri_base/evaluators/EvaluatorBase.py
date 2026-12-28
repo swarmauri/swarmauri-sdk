@@ -1,3 +1,4 @@
+from abc import abstractmethod
 from swarmauri_base.evaluators.StructuredEvaluatorBase import (
     _EvaluatorComponent,
 )
@@ -13,6 +14,7 @@ from swarmauri_core.programs.IProgram import IProgram as Program
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 logger = logging.getLogger(__name__)
+_UNSET = object()
 
 
 @ComponentBase.register_model()
@@ -32,7 +34,7 @@ class EvaluatorBase(IEvaluate, _EvaluatorComponent):
     type: Literal["EvaluatorBase"] = "EvaluatorBase"
 
     def evaluate(
-        self, program: Program, **kwargs
+        self, subject: Program = _UNSET, **kwargs
     ) -> tuple[float, dict[str, Any]]:
         """
         Evaluate a program and return a fitness score with metadata.
@@ -41,7 +43,7 @@ class EvaluatorBase(IEvaluate, _EvaluatorComponent):
         execution time and handling exceptions.
 
         Args:
-            program: The program to evaluate
+            subject: The program to evaluate (legacy keyword program).
             **kwargs: Additional parameters for the evaluation process
 
         Returns:
@@ -54,6 +56,9 @@ class EvaluatorBase(IEvaluate, _EvaluatorComponent):
             EvaluationError: If the evaluation process fails
             TypeError: If the program is not of the expected type
         """
+        if subject is not _UNSET and "program" in kwargs:
+            raise TypeError("Supply either subject or program")
+        program = kwargs.pop("program", subject)
         if not isinstance(program, Program):
             raise TypeError(f"Expected Program type, got {type(program)}")
 
@@ -80,6 +85,7 @@ class EvaluatorBase(IEvaluate, _EvaluatorComponent):
             )
             raise EvaluationError(f"Evaluation failed: {e!s}") from e
 
+    @abstractmethod
     def _compute_score(
         self, program: Program, **kwargs
     ) -> tuple[float, dict[str, Any]]:
