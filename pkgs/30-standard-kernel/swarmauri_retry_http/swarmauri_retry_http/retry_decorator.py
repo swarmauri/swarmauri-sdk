@@ -3,6 +3,7 @@ import inspect
 import logging
 import time
 from collections.abc import Collection
+from contextlib import aclosing, closing
 from functools import wraps
 from typing import Any, Callable, Optional, Union
 
@@ -32,13 +33,15 @@ def retry_on_status_codes(
     max_retries: Optional[RetryValue] = None,
     retry_delay: Optional[RetryValue] = None,
 ):
-    """
-    A decorator to retry both sync and async functions when specific status
-    codes are encountered,
-    with exponential backoff.
+    """Retry sync and async HTTP calls with exponential backoff.
+
+    Streams retry only until the first item is yielded. Once the caller has
+    received output, propagate errors instead of replaying that output.
     """
 
-    def decorator(func: Callable[..., Any]) -> Callable[..., Any]:
+    def retry_call(
+        func: Callable[..., Any], *, preserve_status: bool = False
+    ) -> Callable[..., Any]:
         @wraps(func)
         async def async_wrapper(*args: Any, **kwargs: Any) -> Any:
             instance = args[0] if args else None
@@ -76,6 +79,8 @@ def retry_on_status_codes(
                         attempt += 1
                         last_exception = e
                         if attempt == resolved_retries:
+                            if preserve_status:
+                                raise
                             break
                         backoff_time = resolved_delay * (2 ** (attempt - 1))
                         logging.warning(
@@ -139,6 +144,8 @@ def retry_on_status_codes(
                         attempt += 1
                         last_exception = e
                         if attempt == resolved_retries:
+                            if preserve_status:
+                                raise
                             break
                         backoff_time = resolved_delay * (2 ** (attempt - 1))
                         logging.warning(
@@ -171,5 +178,50 @@ def retry_on_status_codes(
             if inspect.iscoroutinefunction(func)
             else sync_wrapper
         )
+
+    def decorator(func: Callable[..., Any]) -> Callable[..., Any]:
+        # Creating a generator does not start the request. Retry the first
+        # iteration, then consume the rest outside the retry loop.
+        end = object()
+        if inspect.isgeneratorfunction(func):
+
+            @wraps(func)
+            def start(*args: Any, **kwargs: Any) -> tuple[Any, Any]:
+                stream = func(*args, **kwargs)
+                return stream, next(stream, end)
+
+            retry_start = retry_call(start, preserve_status=True)
+
+            @wraps(func)
+            def stream_wrapper(*args: Any, **kwargs: Any) -> Any:
+                stream, first = retry_start(*args, **kwargs)
+                with closing(stream):
+                    if first is not end:
+                        yield first
+                        yield from stream
+
+            return stream_wrapper
+
+        if inspect.isasyncgenfunction(func):
+
+            @wraps(func)
+            async def astart(*args: Any, **kwargs: Any) -> tuple[Any, Any]:
+                stream = func(*args, **kwargs)
+                return stream, await anext(stream, end)
+
+            retry_astart = retry_call(astart, preserve_status=True)
+
+            @wraps(func)
+            async def astream_wrapper(*args: Any, **kwargs: Any) -> Any:
+                stream, first = await retry_astart(*args, **kwargs)
+                async with aclosing(stream):
+                    if first is not end:
+                        yield first
+                        async for item in stream:
+                            yield item
+
+            return astream_wrapper
+
+        return retry_call(func)
 
     return decorator

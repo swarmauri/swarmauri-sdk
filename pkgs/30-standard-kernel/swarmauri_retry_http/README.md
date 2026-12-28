@@ -143,7 +143,9 @@ Configure the component at construction. See [the source](https://github.com/swa
 
 ### Error Handling
 
-Invalid inputs raise an exception before a result is returned. See the API and package regression tests for concrete cases.
+For sync and async generators, a retryable HTTP error can restart the request
+before the first item arrives. After the first item, errors propagate to the
+caller so the stream never replays output.
 
 ### Best Practices
 
