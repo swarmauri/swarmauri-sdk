@@ -14,7 +14,7 @@ from swarmauri_core.certs.ICertService import (
     CertBytes,
     CsrBytes,
 )
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_core.crypto import ICryptoKeyRef
 
 
 @ComponentBase.register_type(CertServiceBase, "ScepCertService")
@@ -63,7 +63,7 @@ class ScepCertService(CertServiceBase):
 
     async def create_csr(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         subject: SubjectSpec,
         *,
         san: Optional[AltNameSpec] = None,
@@ -75,7 +75,7 @@ class ScepCertService(CertServiceBase):
     ) -> CsrBytes:
         """Build a PKCS#10 certificate signing request.
 
-        key (KeyRef): Private key used to sign the CSR.
+        key (CryptoKeyRef): Private key used to sign the CSR.
         subject (SubjectSpec): Distinguished name of the subject.
         san (AltNameSpec / None): Subject alternative names to include.
         extensions (CertExtensionSpec / None): Additional X.509 extensions.
@@ -127,7 +127,7 @@ class ScepCertService(CertServiceBase):
     async def sign_cert(
         self,
         csr: CsrBytes,
-        ca_key: KeyRef,
+        ca_key: ICryptoKeyRef,
         *,
         issuer: Optional[SubjectSpec] = None,
         ca_cert: Optional[CertBytes] = None,
@@ -142,7 +142,7 @@ class ScepCertService(CertServiceBase):
         """Submit the CSR to the SCEP server and return the issued certificate.
 
         csr (CsrBytes): Certificate signing request to submit.
-        ca_key (KeyRef): Unused but required by the interface.
+        ca_key (CryptoKeyRef): Unused but required by the interface.
         issuer (SubjectSpec / None): Ignored for SCEP.
         ca_cert (CertBytes / None): Optional CA certificate.
         serial (int / None): Preferred serial number for the certificate.

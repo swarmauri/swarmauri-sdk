@@ -1,16 +1,14 @@
+from swarmauri_standard.tools.Parameter import Parameter
 from collections.abc import Callable
 from pathlib import PurePosixPath
 from typing import Literal
 
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.tools.ParameterBase import ParameterBase
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_core.processes import (
-    IProcessBackend,
-    ProcessEvent,
-    ProcessRequest,
-)
+from swarmauri_core.processes import IProcessBackend
+from swarmauri_core.processes import IProcessEvent
+from swarmauri_processrecords_default import ProcessRequest
 
 
 @ComponentBase.register_type(ToolBase, "RunPackageChecks")
@@ -25,18 +23,18 @@ class RunPackageChecks(ToolBase):
     cwd: str | None = None
     members: dict[str, str]
     timeout: float = Field(default=300, gt=0)
-    on_output: Callable[[ProcessEvent], None] | None = Field(
+    on_output: Callable[[IProcessEvent], None] | None = Field(
         default=None, exclude=True
     )
-    parameters: list[ParameterBase] = Field(
+    parameters: list[Parameter] = Field(
         default_factory=lambda: [
-            ParameterBase(
+            Parameter(
                 name="package",
                 input_type="string",
                 description="Allowed package name",
                 required=True,
             ),
-            ParameterBase(
+            Parameter(
                 name="fix",
                 input_type="boolean",
                 description="Apply Ruff fixes and formatting",

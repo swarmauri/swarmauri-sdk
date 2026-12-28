@@ -19,7 +19,10 @@ from .mixins import (
 from .runnable_mixin import RunnableMixin
 from .TransportBase import CapabilityError, TransportBase, _require_caps
 
+from .TransportCapabilitiesBase import TransportCapabilitiesBase
+
 __all__ = [
+    "TransportCapabilitiesBase",
     "AnycastTransportMixin",
     "AppServerMixin",
     "BroadcastTransportMixin",

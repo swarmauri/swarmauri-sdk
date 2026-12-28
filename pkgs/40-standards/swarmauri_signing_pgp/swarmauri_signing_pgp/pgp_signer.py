@@ -35,13 +35,15 @@ except Exception:  # pragma: no cover
 
 
 if TYPE_CHECKING:  # pragma: no cover
-    from swarmauri_core.signing.ISigning import Signature, Envelope, Canon
-    from swarmauri_core.crypto.types import KeyRef, Alg
+    from swarmauri_core.signing import ISignature
+    from swarmauri_core.signing.ISigning import Envelope, Canon
+    from swarmauri_core.crypto import ICryptoKeyRef
+    from swarmauri_core.crypto.types import Alg
 else:  # pragma: no cover
     Signature = Dict[str, Any]
     Envelope = Mapping[str, Any]
     Canon = str
-    KeyRef = Mapping[str, Any]
+    CryptoKeyRef = Mapping[str, Any]
     Alg = str
 
 try:
@@ -160,16 +162,16 @@ class PgpEnvelopeSigner(SigningBase):
     # ---------- bytes ----------
     async def sign_bytes(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         """Create a detached OpenPGP signature for raw bytes.
 
         Args:
-            key (KeyRef): Reference to the private key used for signing.
+            key (CryptoKeyRef): Reference to the private key used for signing.
             payload (bytes): Data to sign.
             alg (Optional[Alg]): Requested algorithm, defaults to
             ``"OpenPGP"``.
@@ -217,7 +219,7 @@ class PgpEnvelopeSigner(SigningBase):
     async def verify_bytes(
         self,
         payload: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -283,18 +285,18 @@ class PgpEnvelopeSigner(SigningBase):
 
     async def sign_digest(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         digest: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         return await self.sign_bytes(key, digest, alg=alg, opts=opts)
 
     async def verify_digest(
         self,
         digest: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -337,17 +339,17 @@ class PgpEnvelopeSigner(SigningBase):
     # ---------- envelope ----------
     async def sign_envelope(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         env: Envelope,
         *,
         alg: Optional[Alg] = None,
         canon: Optional[Canon] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         """Sign a structured envelope after canonicalization.
 
         Args:
-            key (KeyRef): Private key reference.
+            key (CryptoKeyRef): Private key reference.
             env (Envelope): Envelope to sign.
             alg (Optional[Alg]): Requested algorithm, defaults to
             ``"OpenPGP"``.
@@ -365,7 +367,7 @@ class PgpEnvelopeSigner(SigningBase):
     async def verify_envelope(
         self,
         env: Envelope,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         canon: Optional[Canon] = None,
         require: Optional[Mapping[str, object]] = None,
@@ -392,12 +394,12 @@ class PgpEnvelopeSigner(SigningBase):
 
     # ---------- internal ----------
     def _load_private_key(
-        self, key: KeyRef, opts: Optional[Mapping[str, object]]
+        self, key: ICryptoKeyRef, opts: Optional[Mapping[str, object]]
     ) -> pgpy.PGPKey:
         """Load a PGP private key from a key reference.
 
         Args:
-            key (KeyRef): Key reference containing private key data.
+            key (CryptoKeyRef): Key reference containing private key data.
             opts (Optional[Mapping[str, object]]): Additional options (unused).
 
         Returns:

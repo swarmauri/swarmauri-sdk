@@ -19,7 +19,9 @@ classifiers = [
     "Topic :: Multimedia :: Sound/Audio :: Speech",
 ]
 keywords = ["swarmauri", "aws", "polly", "sigv4", "tts", "text-to-speech", "speech-synthesis", "audio-streaming", "async-audio", "alpha-provider"]
-dependencies = ["swarmauri_base>=0.11.0.dev12,<0.12", "httpx>=0.27,<0.29", "botocore>=1.35,<2", "pydantic>=2.0"]
+dependencies = [
+    "swarmauri_modelcapabilities_default",
+"swarmauri_base>=0.11.0.dev12,<0.12", "httpx>=0.27,<0.29", "botocore>=1.35,<2", "pydantic>=2.0"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
@@ -30,6 +32,7 @@ Issues = "https://github.com/swarmauri/swarmauri-sdk/issues"
 PollyTTS = "swarmauri_tts_polly:PollyTTS"
 
 [tool.uv.sources]
+swarmauri_modelcapabilities_default = { workspace = true }
 swarmauri_base = { workspace = true }
 
 [tool.pytest.ini_options]

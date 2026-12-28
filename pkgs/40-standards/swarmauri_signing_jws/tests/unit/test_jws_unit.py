@@ -1,7 +1,7 @@
 import asyncio
 
 from swarmauri_signing_jws import JwsSignerVerifier
-from swarmauri_core.crypto.types import JWAAlg
+from swarmauri_base.crypto.enums import JWAAlg
 
 
 async def _sign_and_verify() -> bool:

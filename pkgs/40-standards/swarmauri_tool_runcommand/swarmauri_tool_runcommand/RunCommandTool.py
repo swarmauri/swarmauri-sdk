@@ -1,10 +1,11 @@
+from swarmauri_standard.tools.Parameter import Parameter
 from typing import Literal
 
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.tools.ParameterBase import ParameterBase
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_core.processes import IProcessBackend, ProcessRequest
+from swarmauri_core.processes import IProcessBackend
+from swarmauri_processrecords_default import ProcessRequest
 
 
 @ComponentBase.register_type(ToolBase, "RunCommandTool")
@@ -16,22 +17,22 @@ class RunCommandTool(ToolBase):
     type: Literal["RunCommandTool"] = "RunCommandTool"
     backend: IProcessBackend = Field(exclude=True)
     workspace: str | None = None
-    parameters: list[ParameterBase] = Field(
+    parameters: list[Parameter] = Field(
         default_factory=lambda: [
-            ParameterBase(
+            Parameter(
                 name="argv",
                 input_type="array",
                 items={"type": "string"},
                 description="Program and arguments",
                 required=True,
             ),
-            ParameterBase(
+            Parameter(
                 name="cwd",
                 input_type="string",
                 description="Working directory",
                 required=False,
             ),
-            ParameterBase(
+            Parameter(
                 name="timeout",
                 input_type="number",
                 description="Timeout in seconds",

@@ -1,23 +1,35 @@
 """Common verification policy for detached, externally keyed evidence."""
 
+from swarmauri_base._record_factory import record_factory
+from swarmauri_base.provenance.ProvenanceManifestBase import (
+    ProvenanceManifestBase,
+)
+from swarmauri_base.provenance.VerificationResultBase import (
+    VerificationResultBase,
+)
+from swarmauri_base.provenance.VerificationPolicyBase import (
+    VerificationPolicyBase,
+)
+from swarmauri_base.ComponentBase import ComponentBase
 from abc import abstractmethod
 from swarmauri_core.provenance import (
-    Artifact,
-    ProvenanceManifest,
-    VerificationResult,
-    VerificationPolicy,
-    Status,
+    IArtifact,
+    IProvenanceManifest,
+    IVerificationResult,
+    IVerificationPolicy,
 )
+from swarmauri_base.provenance.enums import Status
 from .ProvenanceBase import ProvenanceBase
 
 
+@ComponentBase.register_model()
 class DetachedProvenanceBase(ProvenanceBase):
     @abstractmethod
     def unpack(self, evidence: bytes) -> tuple[dict, bytes]:
         pass
 
     @abstractmethod
-    def matches(self, artifact: Artifact, data: dict) -> bool:
+    def matches(self, artifact: IArtifact, data: dict) -> bool:
         pass
 
     @abstractmethod
@@ -27,43 +39,55 @@ class DetachedProvenanceBase(ProvenanceBase):
         pass
 
     async def inspect(
-        self, artifact: Artifact, *, evidence: bytes | None = None
-    ) -> ProvenanceManifest:
+        self, artifact: IArtifact, *, evidence: bytes | None = None
+    ) -> IProvenanceManifest:
         if evidence is None:
             raise ValueError("Detached evidence required")
-        return ProvenanceManifest(
-            self.supports().format, self.unpack(evidence)[0]
-        )
+        return record_factory(
+            ProvenanceManifestBase, "swarmauri.provenance_manifests"
+        )(self.supports().format, self.unpack(evidence)[0])
 
     async def verify(
         self,
-        artifact: Artifact,
+        artifact: IArtifact,
         *,
         evidence: bytes | None = None,
-        policy: VerificationPolicy | None = None,
-    ) -> VerificationResult:
+        policy: IVerificationPolicy | None = None,
+    ) -> IVerificationResult:
         if evidence is None:
-            return VerificationResult(Status.ABSENT)
-        policy = policy or VerificationPolicy()
+            return record_factory(
+                VerificationResultBase, "swarmauri.verification_results"
+            )(Status.ABSENT)
+        policy = (
+            policy
+            or record_factory(
+                VerificationPolicyBase, "swarmauri.verification_policies"
+            )()
+        )
         try:
             data, proof = self.unpack(evidence)
             if not self.matches(artifact, data):
-                return VerificationResult(
-                    Status.INVALID, ("subject mismatch",)
-                )
+                return record_factory(
+                    VerificationResultBase, "swarmauri.verification_results"
+                )(Status.INVALID, ("subject mismatch",))
             keys = policy.trusted_keys + policy.candidate_keys
             if not keys:
-                return VerificationResult(
-                    Status.INDETERMINATE, ("no verification key",)
-                )
+                return record_factory(
+                    VerificationResultBase, "swarmauri.verification_results"
+                )(Status.INDETERMINATE, ("no verification key",))
             for key in keys:
                 if await self.authenticate(data, proof, key):
-                    return VerificationResult(
+                    return record_factory(
+                        VerificationResultBase,
+                        "swarmauri.verification_results",
+                    )(
                         Status.TRUSTED
                         if key in policy.trusted_keys
                         else Status.VALID_UNTRUSTED
                     )
-            return VerificationResult(Status.INVALID, ("signature mismatch",))
+            return record_factory(
+                VerificationResultBase, "swarmauri.verification_results"
+            )(Status.INVALID, ("signature mismatch",))
         except (
             ValueError,
             TypeError,
@@ -72,4 +96,6 @@ class DetachedProvenanceBase(ProvenanceBase):
             RecursionError,
             AttributeError,
         ):
-            return VerificationResult(Status.INVALID, ("malformed evidence",))
+            return record_factory(
+                VerificationResultBase, "swarmauri.verification_results"
+            )(Status.INVALID, ("malformed evidence",))

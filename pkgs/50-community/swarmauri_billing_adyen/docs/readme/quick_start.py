@@ -1,5 +1,9 @@
 from swarmauri_billing_adyen import AdyenBillingProvider
-from swarmauri_base.billing import CheckoutRequest, PriceSpec, ProductSpec
+from swarmauri_billingrecords_default import (
+    CheckoutRequest,
+    PriceSpec,
+    ProductSpec,
+)
 
 provider = AdyenBillingProvider(
     api_key="adyen-test-key",

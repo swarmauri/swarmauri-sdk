@@ -1,9 +1,9 @@
+from swarmauri_standard.tools.Parameter import Parameter
 from typing import Literal
 
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.skills.SkillCatalog import SkillCatalog
-from swarmauri_base.tools.ParameterBase import ParameterBase
 from swarmauri_base.tools.ToolBase import ToolBase
 
 
@@ -15,15 +15,15 @@ class ReadSkillResource(ToolBase):
     description: str = "Read a declared skill resource."
     type: Literal["ReadSkillResource"] = "ReadSkillResource"
     catalog: SkillCatalog = Field(exclude=True)
-    parameters: list[ParameterBase] = Field(
+    parameters: list[Parameter] = Field(
         default_factory=lambda: [
-            ParameterBase(
+            Parameter(
                 name="name",
                 input_type="string",
                 description="Skill name",
                 required=True,
             ),
-            ParameterBase(
+            Parameter(
                 name="path",
                 input_type="string",
                 description="Relative resource path",

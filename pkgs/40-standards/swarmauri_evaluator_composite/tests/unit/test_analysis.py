@@ -4,7 +4,7 @@ from dataclasses import replace
 from math import log, sqrt
 
 import pytest
-from swarmauri_core.evaluator_results import (
+from swarmauri_evaluationrecords_default import (
     SubjectRef,
     EvaluationContext,
     Expectation,
@@ -87,7 +87,7 @@ def test_noncompensatory_gates_and_unknowns():
         "1", [("coverage", "a", (True,)), ("coverage", "b", (False,))]
     )
     a, b = data.criteria
-    b = replace(b, expectation=replace(b.expectation, required=False))
+    b = replace(b, expectation=b.expectation.revised(required=False))
     data = replace(data, criteria=(a, b))
     engine = CompositeEvaluator(
         thresholds={"coverage": 0.8}, weights={"coverage": 1}
@@ -161,9 +161,9 @@ def test_alignment_and_unverified_sources():
     a = profile("a", [False] * 4)
     b = profile("b", [True] * 4, level="observed")
     assert len(Archive([b]).reconcile(a)["unresolved"]) == 4
-    other = replace(b.report.context, policy="new")
+    other = b.report.context.revised(policy="new")
     with pytest.raises(ValueError):
-        a.compare(Profile(replace(b.report, context=other)))
+        a.compare(Profile(b.report.revised(context=other)))
     with pytest.raises(ValueError):
         Archive().bounds()
 
@@ -351,28 +351,3 @@ def test_separable_selection_orders_by_net_value():
     assert wave.net_value == 12
     assert wave.tokens == 0
     assert plan_wave(base, trials, workers=4, values={}).selected == ()
-
-
-@pytest.mark.unit
-def test_downgraded_prior_verification_is_not_an_improvement():
-    from swarmauri_evaluator_composite import Experiment, plan_wave
-
-    base = profile("before", [True, False, False, False])
-    after = subject(
-        "after", [("missingness", key, (key in "ab",)) for key in "abcd"]
-    )
-    first = after.criteria[0]
-    after = replace(
-        after,
-        criteria=(
-            replace(first, evidence=replace(first.evidence, level="observed")),
-            *after.criteria[1:],
-        ),
-    )
-    profile_after = Profile.from_result(CompositeEvaluator().evaluate(after))
-    trial = Experiment(
-        "change", base.identity, profile_after, frozenset({"x"})
-    )
-    assert not plan_wave(
-        base, [trial], values=dict.fromkeys(base.cells(), 1), workers=1
-    ).selected

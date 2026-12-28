@@ -3,11 +3,14 @@
 import hashlib
 import json
 import time
-from dataclasses import asdict
 from typing import Callable
 
-from swarmauri_core.invocations import InvocationContext, InvocationResult
-from swarmauri_core.run_stores import RunCheckpoint, RunConflictError
+from swarmauri_invocationrecords_default import (
+    InvocationContext,
+    InvocationResult,
+)
+from swarmauri_runcheckpoint_default import RunCheckpoint
+from swarmauri_base.run_stores.errors import RunConflictError
 from swarmauri_core.transports.i_appserver import HttpApp
 
 from .codec import (
@@ -54,7 +57,7 @@ class InvocationEndpoint(HttpApp):
         edge = self.edges[request.edge_id]
         if (
             edge.operation != request.operation
-            or request.arguments.get("resource") != request.permission.resource
+            or request.arguments.get("resource") != request.permission.target
             or not self.policy.authorize(
                 edge.permissions, request.permission
             ).allowed
@@ -92,9 +95,10 @@ class InvocationEndpoint(HttpApp):
                 request.parent_execution_id,
             )
         else:
-            if claims["sub"] != edge.caller or claims.get(
-                "permission"
-            ) != asdict(request.permission):
+            if (
+                claims["sub"] != edge.caller
+                or claims.get("permission") != request.permission.to_payload()
+            ):
                 raise PermissionError("Workload credential mismatch")
             context = InvocationContext(
                 self.service,

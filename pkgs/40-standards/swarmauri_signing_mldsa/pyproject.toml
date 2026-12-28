@@ -21,6 +21,9 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
+    "swarmauri_cryptorecords_default",
+    "swarmauri_signingrecords_default",
+
     "cryptography>=49",
     "swarmauri_core",
     "swarmauri_base>=0.11.8,<0.12",
@@ -42,6 +45,8 @@ license-files = ["LICENSE", "NOTICE"]
 MlDsaSigner = "swarmauri_signing_mldsa:MlDsaSigner"
 
 [tool.uv.sources]
+swarmauri_cryptorecords_default = { workspace = true }
+swarmauri_signingrecords_default = { workspace = true }
 swarmauri_crypto_openssl = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }

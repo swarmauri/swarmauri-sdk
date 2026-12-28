@@ -2,17 +2,14 @@ import ctypes
 
 import pytest
 
-from swarmauri_core.crypto.types import (
+from swarmauri_cryptorecords_default import (
     AEADCiphertext,
-    ExportPolicy,
-    IntegrityError,
-    KeyRef,
-    KeyType,
-    KeyUse,
-    MultiRecipientEnvelope,
-    UnsupportedAlgorithm,
+    CryptoKeyRef,
     WrappedKey,
 )
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_base.crypto.errors import IntegrityError, UnsupportedAlgorithm
+from swarmauri_mrerecords_default import MultiRecipientEnvelope
 
 from swarmauri_crypto_sodium import SodiumCrypto
 from swarmauri_crypto_sodium.SodiumCrypto import (
@@ -38,10 +35,10 @@ def x25519_keys():
 
 @pytest.fixture
 def symmetric_key():
-    return KeyRef(
+    return CryptoKeyRef(
         kid="sym-fixture",
         version=1,
-        type=KeyType.SYMMETRIC,
+        key_type=KeyType.SYMMETRIC,
         uses=(KeyUse.ENCRYPT, KeyUse.DECRYPT),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=b"\x22" * 32,
@@ -80,10 +77,10 @@ def test_serialization(sodium_crypto):
 
 @pytest.mark.asyncio
 async def test_aead_encrypt_decrypt_roundtrip(sodium_crypto):
-    sym = KeyRef(
+    sym = CryptoKeyRef(
         kid="sym1",
         version=1,
-        type=KeyType.SYMMETRIC,
+        key_type=KeyType.SYMMETRIC,
         uses=(KeyUse.ENCRYPT, KeyUse.DECRYPT),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=b"\x11" * 32,
@@ -115,10 +112,10 @@ async def test_encrypt_rejects_incorrect_nonce_length(
 @pytest.mark.asyncio
 async def test_wrap_unwrap(sodium_crypto, x25519_keys):
     pk, sk = x25519_keys
-    kek = KeyRef(
+    kek = CryptoKeyRef(
         kid="x1",
         version=1,
-        type=KeyType.X25519,
+        key_type=KeyType.X25519,
         uses=(KeyUse.WRAP, KeyUse.UNWRAP),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         public=pk,
@@ -133,10 +130,10 @@ async def test_wrap_unwrap(sodium_crypto, x25519_keys):
 @pytest.mark.asyncio
 async def test_wrap_rejects_unknown_algorithm(sodium_crypto, x25519_keys):
     pk, _ = x25519_keys
-    kek = KeyRef(
+    kek = CryptoKeyRef(
         kid="x2",
         version=1,
-        type=KeyType.X25519,
+        key_type=KeyType.X25519,
         uses=(KeyUse.WRAP,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         public=pk,
@@ -147,10 +144,10 @@ async def test_wrap_rejects_unknown_algorithm(sodium_crypto, x25519_keys):
 
 @pytest.mark.asyncio
 async def test_wrap_requires_public_key_material(sodium_crypto):
-    kek = KeyRef(
+    kek = CryptoKeyRef(
         kid="x3",
         version=1,
-        type=KeyType.X25519,
+        key_type=KeyType.X25519,
         uses=(KeyUse.WRAP,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
     )
@@ -161,18 +158,18 @@ async def test_wrap_requires_public_key_material(sodium_crypto):
 @pytest.mark.asyncio
 async def test_seal_unseal(sodium_crypto, x25519_keys):
     pk, sk = x25519_keys
-    recipient_pub = KeyRef(
+    recipient_pub = CryptoKeyRef(
         kid="r1",
         version=1,
-        type=KeyType.X25519,
+        key_type=KeyType.X25519,
         uses=(KeyUse.WRAP,),
         export_policy=ExportPolicy.PUBLIC_ONLY,
         public=pk,
     )
-    recipient_priv = KeyRef(
+    recipient_priv = CryptoKeyRef(
         kid="r1",
         version=1,
-        type=KeyType.X25519,
+        key_type=KeyType.X25519,
         uses=(KeyUse.UNWRAP,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         public=pk,
@@ -186,10 +183,10 @@ async def test_seal_unseal(sodium_crypto, x25519_keys):
 @pytest.mark.asyncio
 async def test_seal_rejects_unknown_algorithm(sodium_crypto, x25519_keys):
     pk, _ = x25519_keys
-    recipient = KeyRef(
+    recipient = CryptoKeyRef(
         kid="r2",
         version=1,
-        type=KeyType.X25519,
+        key_type=KeyType.X25519,
         uses=(KeyUse.WRAP,),
         export_policy=ExportPolicy.PUBLIC_ONLY,
         public=pk,
@@ -201,20 +198,20 @@ async def test_seal_rejects_unknown_algorithm(sodium_crypto, x25519_keys):
 @pytest.mark.asyncio
 async def test_unseal_rejects_unknown_algorithm(sodium_crypto, x25519_keys):
     pk, sk = x25519_keys
-    recipient = KeyRef(
+    recipient = CryptoKeyRef(
         kid="r3",
         version=1,
-        type=KeyType.X25519,
+        key_type=KeyType.X25519,
         uses=(KeyUse.UNWRAP,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         public=pk,
         material=sk,
     )
     sealed = await sodium_crypto.seal(
-        KeyRef(
+        CryptoKeyRef(
             kid="r3",
             version=1,
-            type=KeyType.X25519,
+            key_type=KeyType.X25519,
             uses=(KeyUse.WRAP,),
             export_policy=ExportPolicy.PUBLIC_ONLY,
             public=pk,
@@ -228,10 +225,10 @@ async def test_unseal_rejects_unknown_algorithm(sodium_crypto, x25519_keys):
 @pytest.mark.asyncio
 async def test_encrypt_for_many_kem_aead(sodium_crypto, x25519_keys):
     pk, sk = x25519_keys
-    recipient = KeyRef(
+    recipient = CryptoKeyRef(
         kid="r1",
         version=1,
-        type=KeyType.X25519,
+        key_type=KeyType.X25519,
         uses=(KeyUse.WRAP, KeyUse.UNWRAP),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         public=pk,
@@ -251,10 +248,10 @@ async def test_encrypt_for_many_kem_aead(sodium_crypto, x25519_keys):
             nonce=env.recipients[0].nonce,
         ),
     )
-    sym = KeyRef(
+    sym = CryptoKeyRef(
         kid="cek",
         version=1,
-        type=KeyType.SYMMETRIC,
+        key_type=KeyType.SYMMETRIC,
         uses=(KeyUse.DECRYPT,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=cek,
@@ -278,18 +275,18 @@ async def test_encrypt_for_many_kem_aead(sodium_crypto, x25519_keys):
 async def test_encrypt_for_many_sealed_variant(sodium_crypto, x25519_keys):
     pk, _ = x25519_keys
     recipients = [
-        KeyRef(
+        CryptoKeyRef(
             kid="r4",
             version=1,
-            type=KeyType.X25519,
+            key_type=KeyType.X25519,
             uses=(KeyUse.WRAP,),
             export_policy=ExportPolicy.PUBLIC_ONLY,
             public=pk,
         ),
-        KeyRef(
+        CryptoKeyRef(
             kid="r5",
             version=1,
-            type=KeyType.X25519,
+            key_type=KeyType.X25519,
             uses=(KeyUse.WRAP,),
             export_policy=ExportPolicy.PUBLIC_ONLY,
             public=pk,
@@ -311,10 +308,10 @@ async def test_encrypt_for_many_rejects_unknown_enc_alg(
     sodium_crypto, x25519_keys
 ):
     pk, sk = x25519_keys
-    recipient = KeyRef(
+    recipient = CryptoKeyRef(
         kid="r6",
         version=1,
-        type=KeyType.X25519,
+        key_type=KeyType.X25519,
         uses=(KeyUse.WRAP, KeyUse.UNWRAP),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         public=pk,
@@ -331,10 +328,10 @@ async def test_encrypt_for_many_rejects_unknown_wrap_alg(
     sodium_crypto, x25519_keys
 ):
     pk, sk = x25519_keys
-    recipient = KeyRef(
+    recipient = CryptoKeyRef(
         kid="r7",
         version=1,
-        type=KeyType.X25519,
+        key_type=KeyType.X25519,
         uses=(KeyUse.WRAP, KeyUse.UNWRAP),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         public=pk,
@@ -402,20 +399,20 @@ async def test_decrypt_raises_on_integrity_failure(
 @pytest.mark.asyncio
 async def test_unwrap_rejects_unknown_algorithm(sodium_crypto, x25519_keys):
     pk, sk = x25519_keys
-    kek = KeyRef(
+    kek = CryptoKeyRef(
         kid="x4",
         version=1,
-        type=KeyType.X25519,
+        key_type=KeyType.X25519,
         uses=(KeyUse.UNWRAP,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         public=pk,
         material=sk,
     )
     wrapped = await sodium_crypto.wrap(
-        KeyRef(
+        CryptoKeyRef(
             kid="x4",
             version=1,
-            type=KeyType.X25519,
+            key_type=KeyType.X25519,
             uses=(KeyUse.WRAP,),
             export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
             public=pk,
@@ -435,10 +432,10 @@ async def test_unwrap_rejects_unknown_algorithm(sodium_crypto, x25519_keys):
 @pytest.mark.asyncio
 async def test_unwrap_requires_secret_key_material(sodium_crypto, x25519_keys):
     pk, _ = x25519_keys
-    wrapping_kek = KeyRef(
+    wrapping_kek = CryptoKeyRef(
         kid="x5",
         version=1,
-        type=KeyType.X25519,
+        key_type=KeyType.X25519,
         uses=(KeyUse.WRAP,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         public=pk,
@@ -451,19 +448,19 @@ async def test_unwrap_requires_secret_key_material(sodium_crypto, x25519_keys):
 @pytest.mark.asyncio
 async def test_unseal_requires_secret_key_material(sodium_crypto, x25519_keys):
     pk, sk = x25519_keys
-    recipient_pub = KeyRef(
+    recipient_pub = CryptoKeyRef(
         kid="r8",
         version=1,
-        type=KeyType.X25519,
+        key_type=KeyType.X25519,
         uses=(KeyUse.WRAP,),
         export_policy=ExportPolicy.PUBLIC_ONLY,
         public=pk,
     )
     sealed = await sodium_crypto.seal(recipient_pub, b"needs-secret")
-    recipient_priv_missing = KeyRef(
+    recipient_priv_missing = CryptoKeyRef(
         kid="r8",
         version=1,
-        type=KeyType.X25519,
+        key_type=KeyType.X25519,
         uses=(KeyUse.UNWRAP,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         public=pk,
@@ -481,19 +478,19 @@ async def test_unseal_requires_matching_secret_key(sodium_crypto, x25519_keys):
     assert rc == 0
     other_pk = bytes(other_pk_buf)
     other_sk = bytes(other_sk_buf)
-    recipient_pub = KeyRef(
+    recipient_pub = CryptoKeyRef(
         kid="r9",
         version=1,
-        type=KeyType.X25519,
+        key_type=KeyType.X25519,
         uses=(KeyUse.WRAP,),
         export_policy=ExportPolicy.PUBLIC_ONLY,
         public=pk,
     )
     sealed = await sodium_crypto.seal(recipient_pub, b"mismatch")
-    wrong_recipient = KeyRef(
+    wrong_recipient = CryptoKeyRef(
         kid="r9",
         version=1,
-        type=KeyType.X25519,
+        key_type=KeyType.X25519,
         uses=(KeyUse.UNWRAP,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         public=other_pk,
@@ -508,10 +505,10 @@ async def test_encrypt_for_many_requires_wrap_key_material(
     sodium_crypto, x25519_keys
 ):
     pk, _ = x25519_keys
-    recipient = KeyRef(
+    recipient = CryptoKeyRef(
         kid="r10",
         version=1,
-        type=KeyType.X25519,
+        key_type=KeyType.X25519,
         uses=(KeyUse.WRAP,),
         export_policy=ExportPolicy.PUBLIC_ONLY,
         public=pk,
@@ -527,10 +524,10 @@ async def test_encrypt_for_many_requires_valid_wrap_key(
     sodium_crypto, x25519_keys
 ):
     pk, sk = x25519_keys
-    recipient = KeyRef(
+    recipient = CryptoKeyRef(
         kid="r11",
         version=1,
-        type=KeyType.X25519,
+        key_type=KeyType.X25519,
         uses=(KeyUse.WRAP, KeyUse.UNWRAP),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         public=pk,

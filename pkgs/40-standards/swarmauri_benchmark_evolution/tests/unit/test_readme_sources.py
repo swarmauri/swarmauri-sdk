@@ -29,13 +29,13 @@ def test_examples(script, expected, capsys):
 
 @pytest.mark.unit
 def test_contract():
-    from swarmauri_core.experiments.types import ExperimentPlan
+    from swarmauri_experimentrecords_default import ExperimentPlan
 
     plan = ExperimentPlan(
         ("A", "B"), lambda c: {"api": True, "test": c == "B"}, lambda rows: "C"
     )
     from swarmauri_experiment_paired import PairedExperiment
-    from swarmauri_core.benchmarks.types import BenchmarkPlan
+    from swarmauri_benchmarkrecords_default import BenchmarkPlan
 
     report = EvolutionBenchmark().run(
         BenchmarkPlan(PairedExperiment(), (plan,))

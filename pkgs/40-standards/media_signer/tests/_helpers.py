@@ -8,8 +8,10 @@ from datetime import datetime, timedelta, timezone
 from typing import AsyncIterator, Callable
 
 from MediaSigner import MediaSigner
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyUse
-from swarmauri_core.key_providers.types import KeyAlg, KeyClass, KeySpec
+from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_keyspec_default import KeySpec
 from swarmauri_keyprovider_inmemory import InMemoryKeyProvider
 
 CMS_FORMAT = "CMSSigner"

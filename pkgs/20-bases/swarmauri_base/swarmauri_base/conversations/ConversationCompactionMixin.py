@@ -1,10 +1,11 @@
 from abc import abstractmethod
 from collections.abc import Mapping, Sequence
 from copy import deepcopy
+from typing import ClassVar
 
 from pydantic import Field
 from swarmauri_core.conversations.ICompactingConversation import (
-    CompactionPlan,
+    ICompactionPlan,
     ICompactingConversation,
 )
 from swarmauri_core.messages.IMessage import IMessage
@@ -16,6 +17,7 @@ from swarmauri_base.messages.MessageBase import MessageBase
 class ConversationCompactionMixin(ICompactingConversation, ConversationBase):
     """Plan and apply compaction independently of any model."""
 
+    plan_factory: ClassVar[type[ICompactionPlan]]
     summary: str | None = None
     trigger_tokens: int | None = Field(default=None, gt=0)
     keep_recent_turns: int = Field(default=4, ge=1)
@@ -76,7 +78,7 @@ class ConversationCompactionMixin(ICompactingConversation, ConversationBase):
                 return False
         return answered and not pending
 
-    def plan_compaction(self) -> CompactionPlan | None:
+    def plan_compaction(self) -> ICompactionPlan | None:
         start = self._instruction_end(self.messages)
         turns = [
             index
@@ -94,7 +96,7 @@ class ConversationCompactionMixin(ICompactingConversation, ConversationBase):
         if stop == start:
             return None
 
-        return CompactionPlan(
+        return self.plan_factory(
             messages=tuple(deepcopy(self.messages)),
             previous_summary=self.summary,
             start=start,
@@ -102,7 +104,7 @@ class ConversationCompactionMixin(ICompactingConversation, ConversationBase):
         )
 
     def preview_compaction(
-        self, plan: CompactionPlan, summary: str
+        self, plan: ICompactionPlan, summary: str
     ) -> list[IMessage]:
         return [
             *plan.messages[: plan.start],
@@ -110,7 +112,7 @@ class ConversationCompactionMixin(ICompactingConversation, ConversationBase):
             *plan.messages[plan.stop :],
         ]
 
-    def apply_compaction(self, plan: CompactionPlan, summary: str) -> bool:
+    def apply_compaction(self, plan: ICompactionPlan, summary: str) -> bool:
         summary = summary.strip()
         if not summary or self.plan_compaction() != plan:
             return False

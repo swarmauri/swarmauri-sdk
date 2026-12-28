@@ -1,3 +1,5 @@
+from pydantic import Field
+from swarmauri_modelcapabilities_default import ModelCapabilities
 from typing import List, Literal
 
 from pydantic import SecretStr
@@ -13,6 +15,8 @@ class AnthropicVLM(VLMBase):
     AnthropicVLM is a compatibility VLM facade over ``AnthropicModel`` for
     multimodal workflows.
     """
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     api_key: SecretStr
     allowed_models: List[str] = [

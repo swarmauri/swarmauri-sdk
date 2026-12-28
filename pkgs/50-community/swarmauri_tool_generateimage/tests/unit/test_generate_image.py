@@ -5,7 +5,7 @@ import httpx
 import pytest
 from PIL import Image
 from swarmauri_core.image_gens.IGenImage import IGenImage
-from swarmauri_core.image_gens.types import image_artifact_key
+from swarmauri_base.image_gens.keys import image_artifact_key
 from swarmauri_storage_memory import MemoryStorageAdapter
 from swarmauri_tool_generateimage import GenerateImageTool
 

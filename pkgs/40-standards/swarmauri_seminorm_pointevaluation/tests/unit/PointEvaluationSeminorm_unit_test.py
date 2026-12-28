@@ -85,6 +85,9 @@ class MockVector(IVector):
     def __mul__(self, scalar):
         return MockVector([item * scalar for item in self.data])
 
+    def __len__(self) -> int:
+        return len(self.data)
+
 
 @pytest.fixture
 def mock_vector():

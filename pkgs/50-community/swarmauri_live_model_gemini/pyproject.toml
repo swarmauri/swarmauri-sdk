@@ -6,7 +6,9 @@ readme = "README.md"
 requires-python = ">=3.11,<3.16"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 license = "Apache-2.0"
-dependencies = ["swarmauri_core<0.12,>=0.11.0", "swarmauri_base<0.12,>=0.11.0", "swarmauri_provider_gemini>=0.1.0", "swarmauri_transport_websocket>=0.1.0"]
+dependencies = [
+    "swarmauri_livecapabilities_default",
+"swarmauri_core<0.12,>=0.11.0", "swarmauri_base<0.12,>=0.11.0", "swarmauri_provider_gemini>=0.1.0", "swarmauri_transport_websocket>=0.1.0"]
 classifiers = [
     "Development Status :: 1 - Planning",
     "Programming Language :: Python :: 3.11",
@@ -18,6 +20,7 @@ classifiers = [
 keywords = ["swarmauri", "gemini live", "realtime", "audio", "multimodal", "tools"]
 license-files = ["LICENSE", "NOTICE"]
 [tool.uv.sources]
+swarmauri_livecapabilities_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_provider_gemini = { workspace = true }

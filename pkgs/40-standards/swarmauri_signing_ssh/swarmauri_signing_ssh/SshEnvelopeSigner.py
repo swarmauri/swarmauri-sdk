@@ -18,8 +18,10 @@ from dataclasses import dataclass
 from typing import Any, Iterable, Mapping, Optional, Sequence, Tuple
 
 from swarmauri_base.signing.SigningBase import SigningBase
-from swarmauri_core.signing.ISigning import Signature, Envelope, Canon
-from swarmauri_core.crypto.types import KeyRef, Alg
+from swarmauri_core.signing import ISignature
+from swarmauri_core.signing.ISigning import Envelope, Canon
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_core.crypto.types import Alg
 
 try:  # pragma: no cover - optional canonicalization
     import cbor2
@@ -136,10 +138,10 @@ def _allowed_signers_content(identity: str, pub_line: str) -> bytes:
     return f"{identity} {pub_line}\n".encode("utf-8")
 
 
-# ───────────────────────────── KeyRef handling ─────────────────────────────
+# ───────────────────────────── key handling ─────────────────────────────
 
 
-def _resolve_privkey_to_path(key: KeyRef) -> Tuple[str, str, str]:
+def _resolve_privkey_to_path(key: ICryptoKeyRef) -> Tuple[str, str, str]:
     if not isinstance(key, dict):
         raise TypeError("SSH KeyRef must be a dict.")
     kind = key.get("kind")
@@ -155,7 +157,7 @@ def _resolve_privkey_to_path(key: KeyRef) -> Tuple[str, str, str]:
         tmp = _write_temp("ssh_priv_", data, mode=0o600)
         pub_line = _pub_from_priv_path(tmp)
         return tmp, str(identity), _keytype_from_publine(pub_line)
-    raise TypeError(f"Unsupported KeyRef kind for SSH signing: {kind}")
+    raise TypeError(f"Unsupported CryptoKeyRef kind for SSH signing: {kind}")
 
 
 def _extract_pub_from_priv(priv_path: str) -> str:
@@ -221,17 +223,17 @@ class SshEnvelopeSigner(SigningBase):
 
     async def sign_bytes(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         """
         Sign a payload and return detached SSH signatures.
 
         Args:
-            key (KeyRef): Reference to the private key used for signing.
+            key (CryptoKeyRef): Reference to the private key used for signing.
             payload (bytes): Raw data to sign.
             alg (Optional[Alg]): Algorithm override. Defaults to ``None``.
             opts (Optional[Mapping[str, object]]): Extra options such as
@@ -291,7 +293,7 @@ class SshEnvelopeSigner(SigningBase):
     async def verify_bytes(
         self,
         payload: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -399,18 +401,18 @@ class SshEnvelopeSigner(SigningBase):
 
     async def sign_digest(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         digest: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         return await self.sign_bytes(key, digest, alg=alg, opts=opts)
 
     async def verify_digest(
         self,
         digest: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -452,18 +454,18 @@ class SshEnvelopeSigner(SigningBase):
 
     async def sign_envelope(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         env: Envelope,
         *,
         alg: Optional[Alg] = None,
         canon: Optional[Canon] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         """
         Sign a structured envelope.
 
         Args:
-            key (KeyRef): Reference to the private key used for signing.
+            key (CryptoKeyRef): Reference to the private key used for signing.
             env (Envelope): Envelope to sign.
             alg (Optional[Alg]): Algorithm override. Defaults to ``None``.
             canon (Optional[Canon]): Canonicalization format. Defaults to
@@ -481,7 +483,7 @@ class SshEnvelopeSigner(SigningBase):
     async def verify_envelope(
         self,
         env: Envelope,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         canon: Optional[Canon] = None,
         require: Optional[Mapping[str, object]] = None,

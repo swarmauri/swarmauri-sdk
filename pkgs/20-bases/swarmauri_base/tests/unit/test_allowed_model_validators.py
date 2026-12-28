@@ -1,3 +1,5 @@
+from pydantic import Field
+from swarmauri_modelcapabilities_default import ModelCapabilities
 import subprocess
 import sys
 
@@ -11,6 +13,7 @@ pytestmark = pytest.mark.unit
 
 
 class LocalImageGen(ImageGenBase):
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
     allowed_models: list[str] = ["img-small", "img-large/*"]
 
     def generate_image(self, *args, **kwargs):
@@ -27,6 +30,7 @@ class LocalImageGen(ImageGenBase):
 
 
 class LocalSTT(STTBase):
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
     allowed_models: list[str] = ["stt-small", "stt-large/*"]
 
     def predict(self, *args, **kwargs):

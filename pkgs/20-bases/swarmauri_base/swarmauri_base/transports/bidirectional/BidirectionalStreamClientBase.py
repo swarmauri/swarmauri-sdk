@@ -8,6 +8,7 @@ from swarmauri_core.transports.i_bidirectional_stream import (
 from swarmauri_base.ComponentBase import ComponentBase
 
 
+@ComponentBase.register_model()
 class BidirectionalStreamClientBase(
     IBidirectionalStreamClient, ComponentBase, ABC
 ):

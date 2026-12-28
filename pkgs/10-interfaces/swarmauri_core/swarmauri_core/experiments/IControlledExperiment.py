@@ -1,9 +1,9 @@
 from abc import abstractmethod
 from .IExperiment import IExperiment
-from .types import ExperimentPlan, ExperimentResult
+from .types import IExperimentPlan, IExperimentResult
 
 
 class IControlledExperiment(IExperiment):
     @abstractmethod
-    def run(self, plan: ExperimentPlan) -> ExperimentResult:
+    def run(self, plan: IExperimentPlan) -> IExperimentResult:
         """Reject differing or changing experimental conditions."""

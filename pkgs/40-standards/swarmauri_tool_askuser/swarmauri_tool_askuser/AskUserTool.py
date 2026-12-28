@@ -1,10 +1,10 @@
+from swarmauri_standard.tools.Parameter import Parameter
 from collections.abc import Callable
 from typing import Any, Literal
 
 from jsonschema import Draft202012Validator
 from pydantic import Field, JsonValue
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.tools.ParameterBase import ParameterBase
 from swarmauri_base.tools.ToolBase import ToolBase
 from swarmauri_standard.messages.AnswerMessage import AnswerMessage
 from swarmauri_standard.messages.QuestionMessage import QuestionMessage
@@ -29,22 +29,22 @@ class AskUserTool(ToolBase):
     input_handler: Callable[[QuestionMessage], JsonValue | QuestionMessage] = (
         Field(exclude=True)
     )
-    parameters: list[ParameterBase] = Field(
+    parameters: list[Parameter] = Field(
         default_factory=lambda: [
-            ParameterBase(
+            Parameter(
                 name="prompt",
                 input_type="string",
                 description="Question to ask",
                 required=True,
             ),
-            ParameterBase(
+            Parameter(
                 name="choices",
                 input_type="array",
                 items={"type": "string"},
                 description="Permitted string answers",
                 required=False,
             ),
-            ParameterBase(
+            Parameter(
                 name="answer_schema",
                 input_type="object",
                 description="JSON Schema for the answer",

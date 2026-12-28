@@ -10,15 +10,14 @@ from cryptography.hazmat.primitives.hashes import SHA256
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.crypto.CryptoBase import CryptoBase
-from swarmauri_core.crypto.types import (
+from swarmauri_base.crypto.errors import (
     IntegrityError,
-    KeyRef,
-    KeyType,
-    KeyUse,
     PermissionDenied,
     UnsupportedAlgorithm,
-    WrappedKey,
 )
+from swarmauri_base.crypto.enums import KeyType, KeyUse
+from swarmauri_core.crypto import ICryptoKeyRef, IWrappedKey
+from swarmauri_cryptorecords_default import WrappedKey
 
 _SUFFIX = "+HKDF-SHA256+A256GCM"
 
@@ -40,10 +39,12 @@ def _select(key, alg, envelope=False):
     return name
 
 
-def _check(key: KeyRef, use: KeyUse, alg: str | None, expected: str) -> bytes:
+def _check(
+    key: ICryptoKeyRef, use: KeyUse, alg: str | None, expected: str
+) -> bytes:
     if alg is not None and alg != expected:
         raise UnsupportedAlgorithm(alg)
-    if key.type != KeyType.MLKEM:
+    if key.key_type != KeyType.MLKEM:
         raise ValueError("Expected an ML-KEM key")
     if use not in key.uses:
         raise PermissionDenied(use.value)
@@ -95,20 +96,26 @@ class MlKemCrypto(CryptoBase):
         }
 
     async def encaps(
-        self, recipient: KeyRef, *, alg=None
+        self, recipient: ICryptoKeyRef, *, alg=None
     ) -> tuple[bytes, bytes]:
         name = _select(recipient, alg)
         raw = _check(recipient, KeyUse.ENCAPS, alg, name)
         return encapsulate(name, raw)
 
     async def decaps(
-        self, recipient_priv: KeyRef, encapsulated_key: bytes, *, alg=None
+        self,
+        recipient_priv: ICryptoKeyRef,
+        encapsulated_key: bytes,
+        *,
+        alg=None,
     ) -> bytes:
         name = _select(recipient_priv, alg)
         raw = _check(recipient_priv, KeyUse.DECAPS, alg, name)
         return decapsulate(name, raw, encapsulated_key)
 
-    async def seal(self, recipient: KeyRef, pt: bytes, *, alg=None) -> bytes:
+    async def seal(
+        self, recipient: ICryptoKeyRef, pt: bytes, *, alg=None
+    ) -> bytes:
         name = _select(recipient, alg, True)
         return _seal(
             name,
@@ -118,7 +125,7 @@ class MlKemCrypto(CryptoBase):
         )
 
     async def unseal(
-        self, recipient_priv: KeyRef, sealed: bytes, *, alg=None
+        self, recipient_priv: ICryptoKeyRef, sealed: bytes, *, alg=None
     ) -> bytes:
         name = _select(recipient_priv, alg, True)
         return _open(
@@ -129,8 +136,8 @@ class MlKemCrypto(CryptoBase):
         )
 
     async def wrap(
-        self, kek: KeyRef, *, dek=None, wrap_alg=None, nonce=None
-    ) -> WrappedKey:
+        self, kek: ICryptoKeyRef, *, dek=None, wrap_alg=None, nonce=None
+    ) -> IWrappedKey:
         name = _select(kek, wrap_alg, True)
         raw = _check(kek, KeyUse.WRAP, wrap_alg, name + _SUFFIX)
         if not dek or nonce is not None:
@@ -142,7 +149,7 @@ class MlKemCrypto(CryptoBase):
             _seal(name, raw, dek, b"wrap"),
         )
 
-    async def unwrap(self, kek: KeyRef, wrapped: WrappedKey) -> bytes:
+    async def unwrap(self, kek: ICryptoKeyRef, wrapped: IWrappedKey) -> bytes:
         name = _select(kek, wrapped.wrap_alg, True)
         raw = _check(kek, KeyUse.UNWRAP, wrapped.wrap_alg, name + _SUFFIX)
         if (wrapped.kek_kid, wrapped.kek_version) != (kek.kid, kek.version):

@@ -101,7 +101,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from swarmauri_experiment_parallel import ParallelExperiment
-from swarmauri_core.experiments.types import ExperimentPlan
+from swarmauri_experimentrecords_default import ExperimentPlan
 
 plan = ExperimentPlan(
     ("A", "B"), lambda c: {"api": True, "test": c == "B"}, lambda rows: "C"
@@ -128,7 +128,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from swarmauri_experiment_parallel import ParallelExperiment
-from swarmauri_core.experiments.types import ExperimentPlan
+from swarmauri_experimentrecords_default import ExperimentPlan
 
 plan = ExperimentPlan(
     ("A", "B"), lambda c: {"api": True, "test": c == "B"}, lambda rows: "C"

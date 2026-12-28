@@ -15,10 +15,12 @@ from typing import (
 
 from swarmauri_base import register_type
 from swarmauri_base.signing.SigningBase import SigningBase
-from swarmauri_core.crypto.types import Alg, KeyRef
+from swarmauri_core.crypto.types import Alg
+from swarmauri_core.crypto import ICryptoKeyRef
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
 from swarmauri_core.signing.ISigning import Canon, Envelope, StreamLike
-from swarmauri_core.signing.types import Signature
+from swarmauri_core.signing import ISignature
+from swarmauri_signingrecords_default import Signature
 
 from .JwsSignerVerifier import JwsResult, JwsSignerVerifier
 
@@ -42,9 +44,9 @@ async def _stream_to_bytes(stream: StreamLike) -> bytes:
     raise TypeError("Unsupported stream type for JWSSigner")
 
 
-def _extract_compact(signature: Signature | Mapping[str, Any]) -> str:
+def _extract_compact(signature: ISignature | Mapping[str, Any]) -> str:
     value: Mapping[str, Any]
-    if isinstance(signature, Signature):
+    if isinstance(signature, ISignature):
         value = {key: signature[key] for key in signature}
     else:
         value = signature
@@ -80,9 +82,9 @@ def _min_signers(require: Optional[Mapping[str, object]]) -> int:
 
 
 def _meta_dict(
-    signature: Signature | Mapping[str, Any],
+    signature: ISignature | Mapping[str, Any],
 ) -> MutableMapping[str, Any]:
-    if isinstance(signature, Signature):
+    if isinstance(signature, ISignature):
         meta = signature.meta
     else:
         meta = signature.get("meta")  # type: ignore[attr-defined]
@@ -93,7 +95,7 @@ def _meta_dict(
     return {}
 
 
-def _payload_kind(signature: Signature | Mapping[str, Any]) -> str:
+def _payload_kind(signature: ISignature | Mapping[str, Any]) -> str:
     meta = _meta_dict(signature)
     kind = meta.get("payload_kind")
     if isinstance(kind, str):
@@ -152,12 +154,12 @@ class JWSSigner(SigningBase):
     # ------------------------------------------------------------------
     async def sign_bytes(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         return await self._sign_payload(
             key,
             payload,
@@ -168,12 +170,12 @@ class JWSSigner(SigningBase):
 
     async def sign_digest(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         digest: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         return await self._sign_payload(
             key,
             digest,
@@ -184,12 +186,12 @@ class JWSSigner(SigningBase):
 
     async def sign_stream(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: StreamLike,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         data = await _stream_to_bytes(payload)
         return await self._sign_payload(
             key,
@@ -201,13 +203,13 @@ class JWSSigner(SigningBase):
 
     async def sign_envelope(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         env: Envelope,
         *,
         alg: Optional[Alg] = None,
         canon: Optional[Canon] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         canonical = await self.canonicalize_envelope(
             env, canon=canon, opts=opts
         )
@@ -223,7 +225,7 @@ class JWSSigner(SigningBase):
     async def verify_bytes(
         self,
         payload: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -239,7 +241,7 @@ class JWSSigner(SigningBase):
     async def verify_digest(
         self,
         digest: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -255,7 +257,7 @@ class JWSSigner(SigningBase):
     async def verify_stream(
         self,
         payload: StreamLike,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -272,7 +274,7 @@ class JWSSigner(SigningBase):
     async def verify_envelope(
         self,
         env: Envelope,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         canon: Optional[Canon] = None,
         require: Optional[Mapping[str, object]] = None,
@@ -308,13 +310,13 @@ class JWSSigner(SigningBase):
     # ------------------------------------------------------------------
     async def _sign_payload(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: Optional[Alg],
         opts: Optional[Mapping[str, object]],
         payload_kind: str,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         options = dict(opts or {})
         alg_token = str(alg or options.pop("alg", "HS256"))
         kid = options.pop("kid", None)
@@ -359,7 +361,7 @@ class JWSSigner(SigningBase):
     async def _verify_payload(
         self,
         expected: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]],
         opts: Optional[Mapping[str, object]],

@@ -4,8 +4,9 @@ import secrets
 from functools import cache
 from cryptography.exceptions import UnsupportedAlgorithm as Unavailable
 from cryptography.hazmat.primitives.asymmetric import mlkem
-from swarmauri_core.crypto.types import KeyType, UnsupportedAlgorithm
-from swarmauri_core.key_providers.types import KeyAlg
+from swarmauri_base.crypto.enums import KeyType
+from swarmauri_base.crypto.errors import UnsupportedAlgorithm
+from swarmauri_base.key_providers.enums import KeyAlg
 from .hybrid import generate_hybrid, import_hybrid
 
 SIZES = {"ML-KEM-768": 1088, "ML-KEM-512": 768, "ML-KEM-1024": 1568}

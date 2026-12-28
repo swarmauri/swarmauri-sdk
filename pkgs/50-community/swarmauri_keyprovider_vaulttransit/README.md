@@ -33,7 +33,7 @@
 
 ### Summary
 
-`swarmauri_keyprovider_vaulttransit` provides `VaultTransitKeyProvider`, a Swarmauri key provider for HashiCorp Vault Transit key lifecycle and public-key metadata workflows. It creates and rotates non-exportable Vault Transit keys, returns Swarmauri `KeyRef` objects, exports public JWK and JWKS metadata, uses Vault or local random bytes, and derives key material with HKDF-SHA256.
+`swarmauri_keyprovider_vaulttransit` provides `VaultTransitKeyProvider`, a Swarmauri key provider for HashiCorp Vault Transit key lifecycle and public-key metadata workflows. It creates and rotates non-exportable Vault Transit keys, returns Swarmauri `CryptoKeyRef` objects, exports public JWK and JWKS metadata, uses Vault or local random bytes, and derives key material with HKDF-SHA256.
 
 ### Why This Package
 
@@ -118,7 +118,9 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 import asyncio
 
 from swarmauri_keyprovider_vaulttransit import VaultTransitKeyProvider
-from swarmauri_core.key_providers.types import ExportPolicy, KeyAlg, KeySpec
+from swarmauri_base.crypto.enums import ExportPolicy
+from swarmauri_base.key_providers.enums import KeyAlg
+from swarmauri_keyspec_default import KeySpec
 
 
 async def main() -> None:
@@ -162,7 +164,9 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 import asyncio
 
 from swarmauri_keyprovider_vaulttransit import VaultTransitKeyProvider
-from swarmauri_core.key_providers.types import ExportPolicy, KeyAlg, KeySpec
+from swarmauri_base.crypto.enums import ExportPolicy
+from swarmauri_base.key_providers.enums import KeyAlg
+from swarmauri_keyspec_default import KeySpec
 
 
 async def main() -> None:
@@ -347,7 +351,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 **Q: Does this provider export private key material?**
 
-A: No. Keys created by this provider are marked non-exportable and disallow plaintext backup. `KeyRef.material` remains `None`.
+A: No. Keys created by this provider are marked non-exportable and disallow plaintext backup. `CryptoKeyRef.material` remains `None`.
 
 **Q: Which Vault Transit key types can it create?**
 

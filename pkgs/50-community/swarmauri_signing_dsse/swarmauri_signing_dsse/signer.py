@@ -7,9 +7,10 @@ from typing import Iterable, Mapping, Optional, Sequence
 
 from pydantic import Field
 
-from swarmauri_core.crypto.types import Alg, KeyRef
+from swarmauri_core.crypto.types import Alg
+from swarmauri_core.crypto import ICryptoKeyRef
 from swarmauri_core.signing.ISigning import ByteStream, Canon, Envelope
-from swarmauri_core.signing.types import Signature
+from swarmauri_core.signing import ISignature
 from swarmauri_base.ComponentBase import ResourceTypes, SubclassUnion
 from swarmauri_base.signing.SigningBase import SigningBase
 
@@ -98,24 +99,24 @@ class DSSESigner(SigningBase):
     # ---------------------------
     async def sign_bytes(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         """Delegate raw byte signing to the wrapped signer."""
 
         return await self.inner.sign_bytes(key, payload, alg=alg, opts=opts)
 
     async def sign_digest(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         digest: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         """Delegate digest signing to the wrapped signer."""
 
         return await self.inner.sign_digest(key, digest, alg=alg, opts=opts)
@@ -123,7 +124,7 @@ class DSSESigner(SigningBase):
     async def verify_bytes(
         self,
         payload: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -137,7 +138,7 @@ class DSSESigner(SigningBase):
     async def verify_digest(
         self,
         digest: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -150,12 +151,12 @@ class DSSESigner(SigningBase):
 
     async def sign_stream(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: ByteStream,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         """Delegate stream signing to the wrapped signer."""
 
         return await self.inner.sign_stream(key, payload, alg=alg, opts=opts)
@@ -163,7 +164,7 @@ class DSSESigner(SigningBase):
     async def verify_stream(
         self,
         payload: ByteStream,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -195,13 +196,13 @@ class DSSESigner(SigningBase):
 
     async def sign_envelope(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         env: Envelope,
         *,
         alg: Optional[Alg] = None,
         canon: Optional[Canon] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         """Sign a DSSE envelope by delegating to the wrapped signer over the
         PAE."""
 
@@ -213,7 +214,7 @@ class DSSESigner(SigningBase):
     async def verify_envelope(
         self,
         env: Envelope,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         canon: Optional[Canon] = None,
         require: Optional[Mapping[str, object]] = None,

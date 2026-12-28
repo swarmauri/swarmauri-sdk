@@ -1,13 +1,15 @@
 import asyncio
 import time
-from dataclasses import replace
 from typing import Any, Literal
 import pytest
 from pydantic import Field
 from swarmauri_base.executions import ExecutionDriverBase
-from swarmauri_core.executions import DriverStep, ExecutionCapabilities
-from swarmauri_core.permissions import Permission
-from swarmauri_core.tasks import TaskRecord
+from swarmauri_executionrecords_default import (
+    DriverStep,
+    ExecutionCapabilities,
+)
+from swarmauri_permission_default import Permission
+from swarmauri_taskrecord_default import TaskRecord
 from swarmauri_taskstore_sqlite import SqliteTaskStore
 from swarmauri_runstore_sqlite import SqliteRunStore
 from swarmauri_execution_default import DefaultExecutionController
@@ -100,7 +102,7 @@ async def test_task_status_blocks_attached_children(tmp_path):
     child = controller.start("task", "counter", parent_id=parent.execution_id)
     task = tasks.load("task")
     assert set(task.execution_ids) == {parent.execution_id, child.execution_id}
-    tasks.save(replace(task, status="stopped"))
+    tasks.save(task.revised(status="stopped"))
     assert (await controller.advance(child.execution_id)).status == "stopped"
 
 

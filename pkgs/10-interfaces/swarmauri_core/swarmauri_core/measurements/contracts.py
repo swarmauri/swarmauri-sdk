@@ -5,7 +5,7 @@ from .types import (
     RealVector,
     ProbabilityVector,
     EvaluationProfile,
-    Observation,
+    IObservation,
 )
 from .arity import IPairwiseMeasurement
 from .IMeasurement import IMeasurement
@@ -13,7 +13,7 @@ from .arity import INullaryMeasurement, IUnaryMeasurement, IBinaryMeasurement
 from abc import abstractmethod
 from collections.abc import Iterable
 from swarmauri_core.measurements.types import (
-    ConfusionMatrix,
+    IConfusionMatrix,
     DataFrame,
     Dataset,
     Distribution,
@@ -40,7 +40,7 @@ class IJointDistributionMeasurement(
 
 
 class ILabelSetMeasurement(
-    IBinaryMeasurement[Labels, Labels, ConfusionMatrix]
+    IBinaryMeasurement[Labels, Labels, IConfusionMatrix]
 ):
     @abstractmethod
     def evaluate(
@@ -48,7 +48,7 @@ class ILabelSetMeasurement(
         predicted: Labels,
         expected: Labels,
         universe: Labels | None = None,
-    ) -> ConfusionMatrix: ...
+    ) -> IConfusionMatrix: ...
 
 
 class ICostMeasurement(IBinaryMeasurement[float, int, float | None]):
@@ -66,10 +66,10 @@ class IIdealMeasurement(
 
 
 class IConfusionMatrixMeasurement(
-    IUnaryMeasurement[ConfusionMatrix, float | None]
+    IUnaryMeasurement[IConfusionMatrix, float | None]
 ):
     @abstractmethod
-    def evaluate(self, matrix: ConfusionMatrix) -> float | None: ...
+    def evaluate(self, matrix: IConfusionMatrix) -> float | None: ...
 
 
 class IValueMeasurement(INullaryMeasurement[object]):
@@ -202,9 +202,9 @@ class IBinaryVectorMeasurement(IUnaryMeasurement[BinaryVector, float]):
     def evaluate(self, value: BinaryVector) -> float: ...
 
 
-class IObservationMeasurement(IUnaryMeasurement[Observation, float | None]):
+class IObservationMeasurement(IUnaryMeasurement[IObservation, float | None]):
     @abstractmethod
-    def evaluate(self, value: Observation) -> float | None: ...
+    def evaluate(self, value: IObservation) -> float | None: ...
 
 
 class IEvaluationProfileMeasurement(

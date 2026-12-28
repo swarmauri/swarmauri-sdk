@@ -1,5 +1,5 @@
 from swarmauri_experiment_replay import ReplayExperiment
-from swarmauri_core.experiments.types import ExperimentPlan
+from swarmauri_experimentrecords_default import ExperimentPlan
 
 plan = ExperimentPlan(
     ("A", "B"), lambda c: {"api": True, "test": c == "B"}, lambda rows: "C"

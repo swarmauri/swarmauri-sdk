@@ -101,7 +101,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from swarmauri_model_replay import ReplayModel
-from swarmauri_core.models.ITextGenerationModel import GenerationRequest
+from swarmauri_modelrecords_default import GenerationRequest
 
 model = ReplayModel(records={"abc": "ok"})
 print(model.generate(GenerationRequest("abc")).text)
@@ -125,7 +125,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from swarmauri_model_replay import ReplayModel
-from swarmauri_core.models.ITextGenerationModel import GenerationRequest
+from swarmauri_modelrecords_default import GenerationRequest
 
 model = ReplayModel(records={"abc": "ok"})
 print(model.generate(GenerationRequest("abc")).input_tokens)

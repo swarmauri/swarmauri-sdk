@@ -7,5 +7,6 @@ class IChainContext(ABC):
     def update(self, **kwargs) -> None:
         pass
 
+    @abstractmethod
     def get_value(self, key: str) -> Any:
         pass

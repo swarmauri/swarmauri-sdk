@@ -1,4 +1,4 @@
-from abc import ABC
+from abc import ABC, abstractmethod
 
 
 class IVector(ABC):
@@ -8,3 +8,8 @@ class IVector(ABC):
     applications,
     such as machine learning, information retrieval, and similarity search.
     """
+
+    @abstractmethod
+    def __len__(self) -> int:
+        """Return the number of coordinates."""
+        pass

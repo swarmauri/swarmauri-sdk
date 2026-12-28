@@ -5,7 +5,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Any, Mapping
 
-from .protos import InvoiceSpecProto
+from .IInvoiceSpec import IInvoiceSpec
 
 
 class IInvoicing(ABC):
@@ -13,7 +13,7 @@ class IInvoicing(ABC):
 
     @abstractmethod
     def create_invoice(
-        self, spec: InvoiceSpecProto, *, idempotency_key: str
+        self, spec: IInvoiceSpec, *, idempotency_key: str
     ) -> Mapping[str, Any]:
         """Create an invoice."""
 

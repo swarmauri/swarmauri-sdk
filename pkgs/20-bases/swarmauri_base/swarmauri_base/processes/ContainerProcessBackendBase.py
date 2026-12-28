@@ -1,12 +1,12 @@
 import subprocess
-from dataclasses import replace
+from collections.abc import Callable
 from threading import Lock, Timer
 from uuid import uuid4
 
 from swarmauri_core.processes import (
     IProcessBackend,
-    ProcessHandle,
-    ProcessRequest,
+    IProcessHandle,
+    IProcessRequest,
 )
 
 # Coordinate launch and cancellation inside the target Linux environment.
@@ -60,7 +60,13 @@ if root.exists():
 class ContainerProcessBackendBase(IProcessBackend):
     """Share process control across container command transports."""
 
-    def __init__(self, transport: IProcessBackend):
+    def __init__(
+        self,
+        transport: IProcessBackend,
+        *,
+        request_factory: Callable[..., IProcessRequest],
+    ):
+        self._request_factory = request_factory
         self.transport = transport
         self._runs = {}
         self._lock = Lock()
@@ -78,7 +84,7 @@ class ContainerProcessBackendBase(IProcessBackend):
             timeout=30,
         ).stdout
 
-    def start(self, request: ProcessRequest) -> ProcessHandle:
+    def start(self, request: IProcessRequest) -> IProcessHandle:
         if not request.workspace:
             raise ValueError("A container workspace is required")
         token = uuid4().hex
@@ -97,7 +103,7 @@ class ContainerProcessBackendBase(IProcessBackend):
             *request.argv,
         )
         handle = self.transport.start(
-            ProcessRequest(
+            self._request_factory(
                 self._exec(request.workspace, argv, interactive=True),
             )
         )
@@ -121,8 +127,8 @@ class ContainerProcessBackendBase(IProcessBackend):
                 if timer is not None:
                     timer.cancel()
             if outcome is not None:
-                event = replace(page.events[-1], outcome=outcome)
-                return replace(page, events=(*page.events[:-1], event))
+                event = page.events[-1].revised(outcome=outcome)
+                return page.revised(events=(*page.events[:-1], event))
         return page
 
     def write_stdin(self, handle, data, *, close=False):

@@ -10,12 +10,12 @@ from swarmauri_base.processes._subprocess import (
     _windows_executable,
     run_subprocess,
 )
-from swarmauri_core.processes import (
-    IProcessBackend,
+from swarmauri_core.processes import IProcessBackend
+from swarmauri_core.processes import IProcessRequest
+from swarmauri_processrecords_default import (
     ProcessEvent,
     ProcessHandle,
     ProcessOutput,
-    ProcessRequest,
 )
 
 
@@ -55,7 +55,7 @@ class SubprocessBackend(IProcessBackend):
         self._sessions: dict[str, _Session] = {}
         self._lock = threading.Lock()
 
-    def start(self, request: ProcessRequest) -> ProcessHandle:
+    def start(self, request: IProcessRequest) -> ProcessHandle:
         if request.workspace is not None:
             raise ValueError("Host processes use cwd to select a workspace")
         job = None

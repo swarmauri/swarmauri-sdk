@@ -5,7 +5,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Any, Mapping
 
-from .protos import PayoutReqProto
+from .IPayoutRequest import IPayoutRequest
 
 
 class IPayouts(ABC):
@@ -13,6 +13,6 @@ class IPayouts(ABC):
 
     @abstractmethod
     def create_payout(
-        self, req: PayoutReqProto, *, idempotency_key: str
+        self, req: IPayoutRequest, *, idempotency_key: str
     ) -> Mapping[str, Any]:
         """Create a payout."""

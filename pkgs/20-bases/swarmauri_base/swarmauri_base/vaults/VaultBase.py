@@ -7,7 +7,7 @@ from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
 @ComponentBase.register_model()
-class VaultBase(ComponentBase, IVault):
+class VaultBase(IVault, ComponentBase):
     model_config = ConfigDict(extra="forbid")
     resource: Literal["Vault"] = ResourceTypes.VAULT.value
     type: Literal["VaultBase"] = "VaultBase"

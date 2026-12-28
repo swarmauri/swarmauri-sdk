@@ -3,7 +3,8 @@
 import pytest
 
 from swarmauri_certs_cfssl import CfsslCertService
-from swarmauri_core.crypto.types import KeyRef, KeyType, KeyUse, ExportPolicy
+from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 
 
 @pytest.mark.i9n
@@ -17,10 +18,10 @@ async def test_sign_cert(monkeypatch, csr_pem: bytes, cert_pem: bytes) -> None:
         return {"result": {"certificate": cert_pem.decode()}}
 
     monkeypatch.setattr(svc, "_post", fake_post)
-    key = KeyRef(
+    key = CryptoKeyRef(
         kid="k1",
         version=1,
-        type=KeyType.RSA,
+        key_type=KeyType.RSA,
         uses=(KeyUse.SIGN,),
         export_policy=ExportPolicy.PUBLIC_ONLY,
     )

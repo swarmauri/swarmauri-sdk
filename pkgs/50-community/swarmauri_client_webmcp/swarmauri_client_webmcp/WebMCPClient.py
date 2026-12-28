@@ -8,7 +8,7 @@ from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_core.tools.IToolDiscovery import IToolDiscovery
 from swarmauri_core.tools.IToolInvocation import IToolInvocation
 from swarmauri_core.tools.IToolChanges import IToolChanges
-from swarmauri_core.tools.discovery import ToolDefinition
+from swarmauri_tooldefinition_default import ToolDefinition
 
 _DISCOVER = """async () => {
  const context = document.modelContext;

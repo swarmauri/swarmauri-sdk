@@ -369,7 +369,8 @@ def test_documented_restore_retains_explicit_policy(
     recipient, monkeypatch, policy_field, expected_wire
 ):
     from swarmauri_core.guards import IGuard
-    from swarmauri_core.guardrails import IGuardrail, GuardrailResult
+    from swarmauri_core.guardrails import IGuardrail
+    from swarmauri_guardrailrecords_default import GuardrailResult
     import swarmauri_tool_contextdevsearch
 
     class DenyGuard(IGuard):
@@ -378,6 +379,12 @@ def test_documented_restore_retains_explicit_policy(
 
         def enforce(self, context):
             raise PermissionError("synthetic policy denial")
+
+        async def aevaluate(self, context):
+            return self.evaluate(context)
+
+        async def aenforce(self, context):
+            self.enforce(context)
 
     class DenyRail(IGuardrail):
         def evaluate(self, context):

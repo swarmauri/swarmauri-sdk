@@ -16,14 +16,10 @@ from typing import (
 
 from swarmauri_base.key_providers.KeyProviderBase import KeyProviderBase
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
-from swarmauri_core.key_providers.types import (
-    KeySpec,
-    KeyAlg,
-    KeyClass,
-    ExportPolicy,
-    KeyUse,
-)
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_core.key_providers import IKeySpec
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
+from swarmauri_core.crypto import ICryptoKeyRef
 
 
 @dataclass(frozen=True)
@@ -46,7 +42,7 @@ def _normalize_iter(x):
     return tuple(x)
 
 
-def _match_create_rule(spec: KeySpec, rule: CreateRule) -> bool:
+def _match_create_rule(spec: IKeySpec, rule: CreateRule) -> bool:
     if rule.klass and spec.klass != rule.klass:
         return False
     if rule.algs and spec.alg not in rule.algs:
@@ -172,7 +168,7 @@ class HierarchicalKeyProvider(KeyProviderBase):
         return self._children.get(name) if name else None
 
     def _pick_by_policy(
-        self, spec: KeySpec, rules: Tuple[CreateRule, ...]
+        self, spec: IKeySpec, rules: Tuple[CreateRule, ...]
     ) -> IKeyProvider:
         # First match wins
         for rule in rules:
@@ -237,7 +233,7 @@ class HierarchicalKeyProvider(KeyProviderBase):
 
     # ───────────────────────── lifecycle ─────────────────────────
 
-    async def create_key(self, spec: KeySpec) -> KeyRef:
+    async def create_key(self, spec: IKeySpec) -> ICryptoKeyRef:
         with self._mutex:
             prov = self._pick_by_policy(spec, self._create_rules)
         ref = await prov.create_key(spec)
@@ -246,8 +242,12 @@ class HierarchicalKeyProvider(KeyProviderBase):
         return ref
 
     async def import_key(
-        self, spec: KeySpec, material: bytes, *, public: Optional[bytes] = None
-    ) -> KeyRef:
+        self,
+        spec: IKeySpec,
+        material: bytes,
+        *,
+        public: Optional[bytes] = None,
+    ) -> ICryptoKeyRef:
         with self._mutex:
             # choose provider using import policy if provided; else reuse
             # create policy
@@ -264,7 +264,7 @@ class HierarchicalKeyProvider(KeyProviderBase):
 
     async def rotate_key(
         self, kid: str, *, spec_overrides: Optional[dict] = None
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         with self._mutex:
             prov = self._owner_unlocked(kid)
         if prov is None:
@@ -306,7 +306,7 @@ class HierarchicalKeyProvider(KeyProviderBase):
         version: Optional[int] = None,
         *,
         include_secret: bool = False,
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         with self._mutex:
             prov = self._owner_unlocked(kid)
         if prov is None:

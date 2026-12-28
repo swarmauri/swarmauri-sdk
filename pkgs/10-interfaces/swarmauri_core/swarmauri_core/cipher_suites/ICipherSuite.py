@@ -50,22 +50,9 @@ class ICipherSuite(ABC):
     def features(self) -> Features:
         """Return descriptive metadata describing the suite capabilities."""
 
+    @abstractmethod
     def lint(self) -> Sequence[str]:
         """
         Return linter warnings about misconfiguration or policy conflicts.
         """
-
-        issues: list[str] = []
-        supported = self.supports()
-        for op, allowed in supported.items():
-            try:
-                default = self.default_alg(op)
-            except Exception as exc:  # pragma: no cover - defensive path
-                issues.append(f"default_alg({op}) raised: {exc!r}")
-                continue
-
-            if default not in set(allowed):
-                issues.append(
-                    f"default_alg({op})={default} not in supports()[{op}]",
-                )
-        return issues
+        pass

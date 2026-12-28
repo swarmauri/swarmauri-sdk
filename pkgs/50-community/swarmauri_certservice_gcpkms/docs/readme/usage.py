@@ -1,9 +1,13 @@
 from swarmauri_certservice_gcpkms import GcpKmsCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 service = GcpKmsCertService()
-key = KeyRef(
-    kid="projects/my-project/locations/us-central1/keyRings/pki/cryptoKeys/root/cryptoKeyVersions/1"
+key = CryptoKeyRef(
+    version=1,
+    key_type="opaque",
+    uses=("sign",),
+    export_policy="none",
+    kid="projects/my-project/locations/us-central1/keyRings/pki/cryptoKeys/root/cryptoKeyVersions/1",
 )
 
 print(service.supports()["features"])

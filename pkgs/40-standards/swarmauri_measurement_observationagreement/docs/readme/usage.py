@@ -1,6 +1,6 @@
 from swarmauri_measurement_observationagreement import (
     ObservationAgreementMeasurement,
 )
-from swarmauri_core.measurements.types import Observation
+from swarmauri_measurementrecords_default import Observation
 
 print(ObservationAgreementMeasurement().evaluate(Observation(True, False)))

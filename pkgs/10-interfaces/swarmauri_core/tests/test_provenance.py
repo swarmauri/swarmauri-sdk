@@ -1,5 +1,7 @@
 import pytest
-from swarmauri_core.provenance import IProvenance, VerificationResult, Status
+from swarmauri_core.provenance import IProvenance
+from swarmauri_provenancerecords_default import VerificationResult
+from swarmauri_base.provenance.enums import Status
 
 
 @pytest.mark.unit

@@ -120,6 +120,18 @@ This quick start is explicitly an import smoke check for `swarmauri_delegation_a
 
 ### Common Workflows
 
+Run the [local delegation demo](examples/delegation_demo.py) from the SDK
+repository root with the package development dependencies.
+
+```bash
+uv run --package swarmauri_delegation_attenuating --directory pkgs/40-standards/swarmauri_delegation_attenuating python examples/delegation_demo.py
+```
+
+The editor delegates read access for one document. The demo checks two
+allowed operations and five denials, including reuse of the same signed
+credential after revoking the parent grant. Temporary SQLite stores and
+ephemeral signing keys keep the run local.
+
 <!-- readme-standards:begin example.usage -->
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_delegation_attenuating/docs/readme/usage.py).
 

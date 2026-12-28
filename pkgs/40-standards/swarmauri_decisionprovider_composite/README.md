@@ -103,13 +103,13 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 ```python
 import asyncio
 
-from swarmauri_core.decisions import Decision, Observation
+from swarmauri_decisionrecords_default import Decision, DecisionObservation
 from swarmauri_decisionprovider_composite import CompositeDecisionProvider
 from swarmauri_decisionprovider_rule import RuleDecisionProvider
 
 
 async def main():
-    view = Observation(
+    view = DecisionObservation(
         "review",
         "Prepare a brief",
         (("draft", "new"),),
@@ -145,13 +145,13 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 ```python
 import asyncio
 
-from swarmauri_core.decisions import Decision, Observation
+from swarmauri_decisionrecords_default import Decision, DecisionObservation
 from swarmauri_decisionprovider_composite import CompositeDecisionProvider
 from swarmauri_decisionprovider_rule import RuleDecisionProvider
 
 
 async def main():
-    view = Observation(
+    view = DecisionObservation(
         "review",
         "Prepare a brief",
         (("draft", "new"),),

@@ -1,7 +1,7 @@
-"""Shared tasks contracts and immutable records."""
+"""Shared tasks contracts."""
 
-from .models import TaskRecord, TaskConflictError
+from .ITaskRecord import ITaskRecord
 from .ITaskStore import ITaskStore
 from .ITaskManager import ITaskManager
 
-__all__ = ["ITaskStore", "ITaskManager", "TaskRecord", "TaskConflictError"]
+__all__ = ["ITaskStore", "ITaskManager", "ITaskRecord"]

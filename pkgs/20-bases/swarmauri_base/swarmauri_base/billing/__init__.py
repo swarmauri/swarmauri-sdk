@@ -1,6 +1,14 @@
 """Base utilities for building billing providers."""
 
+from .BalanceRefBase import BalanceRefBase
 from .BillingProviderBase import BillingProviderBase
+from .CheckoutIntentRefBase import CheckoutIntentRefBase
+from .CheckoutRequestBase import CheckoutRequestBase
+from .CouponSpecBase import CouponSpecBase
+from .CustomerRefBase import CustomerRefBase
+from .CustomerSpecBase import CustomerSpecBase
+from .InvoiceLineItemSpecBase import InvoiceLineItemSpecBase
+from .InvoiceSpecBase import InvoiceSpecBase
 from .mixins import (
     BalanceTransfersMixin,
     CustomersMixin,
@@ -18,80 +26,66 @@ from .mixins import (
     SubscriptionsMixin,
     WebhooksMixin,
 )
-from .refs import (
-    BalanceRef,
-    CheckoutIntentRef,
-    CustomerRef,
-    PaymentMethodRef,
-    PaymentRef,
-    PriceRef,
-    ProductRef,
-    WebhookEventRef,
-)
-from .specs import (
-    BillingSpec,
-    CheckoutRequest,
-    CouponSpec,
-    CustomerSpec,
-    InvoiceLineItemSpec,
-    InvoiceSpec,
-    PaymentIntentRequest,
-    PaymentMethodSpec,
-    PayoutRequest,
-    PriceSpec,
-    ProductSpec,
-    PromotionSpec,
-    RefundRequest,
-    ReportRequest,
-    SplitEntrySpec,
-    SplitSpec,
-    SubscriptionItemSpec,
-    SubscriptionSpec,
-    TransferRequest,
-)
+from .PaymentIntentRequestBase import PaymentIntentRequestBase
+from .PaymentMethodRefBase import PaymentMethodRefBase
+from .PaymentMethodSpecBase import PaymentMethodSpecBase
+from .PaymentRefBase import PaymentRefBase
+from .PayoutRequestBase import PayoutRequestBase
+from .PriceRefBase import PriceRefBase
+from .PriceSpecBase import PriceSpecBase
+from .ProductRefBase import ProductRefBase
+from .ProductSpecBase import ProductSpecBase
+from .PromotionSpecBase import PromotionSpecBase
+from .RefundRequestBase import RefundRequestBase
+from .ReportRequestBase import ReportRequestBase
+from .SplitEntrySpecBase import SplitEntrySpecBase
+from .SplitSpecBase import SplitSpecBase
+from .SubscriptionItemSpecBase import SubscriptionItemSpecBase
+from .SubscriptionSpecBase import SubscriptionSpecBase
+from .TransferRequestBase import TransferRequestBase
+from .WebhookEventRefBase import WebhookEventRefBase
 
 __all__ = [
-    "BalanceRef",
+    "BalanceRefBase",
     "BalanceTransfersMixin",
     "BillingProviderBase",
-    "BillingSpec",
-    "CheckoutIntentRef",
-    "CheckoutRequest",
-    "CouponSpec",
-    "CustomerRef",
-    "CustomerSpec",
+    "CheckoutIntentRefBase",
+    "CheckoutRequestBase",
+    "CouponSpecBase",
+    "CustomerRefBase",
+    "CustomerSpecBase",
     "CustomersMixin",
     "HostedCheckoutMixin",
-    "InvoiceLineItemSpec",
-    "InvoiceSpec",
+    "InvoiceLineItemSpecBase",
+    "InvoiceSpecBase",
     "InvoicingMixin",
     "MarketplaceMixin",
     "OnlinePaymentsMixin",
-    "PaymentIntentRequest",
-    "PaymentMethodRef",
-    "PaymentMethodSpec",
+    "PaymentIntentRequestBase",
+    "PaymentMethodRefBase",
+    "PaymentMethodSpecBase",
     "PaymentMethodsMixin",
-    "PaymentRef",
-    "PayoutRequest",
+    "PaymentRefBase",
+    "PayoutRequestBase",
     "PayoutsMixin",
-    "PriceRef",
-    "PriceSpec",
-    "ProductRef",
-    "ProductSpec",
+    "PriceRefBase",
+    "PriceSpecBase",
+    "ProductRefBase",
+    "ProductSpecBase",
     "ProductsPricesMixin",
-    "PromotionSpec",
+    "PromotionSpecBase",
     "PromotionsMixin",
-    "RefundRequest",
+    "RefundRequestBase",
     "RefundsMixin",
-    "ReportRequest",
+    "ReportRequestBase",
     "ReportsMixin",
     "RiskMixin",
-    "SplitEntrySpec",
-    "SplitSpec",
-    "SubscriptionItemSpec",
-    "SubscriptionSpec",
+    "SplitEntrySpecBase",
+    "SplitSpecBase",
+    "SubscriptionItemSpecBase",
+    "SubscriptionSpecBase",
     "SubscriptionsMixin",
-    "TransferRequest",
-    "WebhookEventRef",
+    "TransferRequestBase",
+    "WebhookEventRefBase",
     "WebhooksMixin",
 ]

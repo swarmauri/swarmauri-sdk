@@ -2,7 +2,7 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certservice_ms_adcs import MsAdcsCertService, _AuthCfg
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
@@ -11,7 +11,14 @@ async def main() -> None:
         default_template="WebServer",
         auth=_AuthCfg(mode="none"),
     )
-    key_ref = KeyRef(material=Path("webserver.key.pem").read_bytes())
+    key_ref = CryptoKeyRef(
+        kid="example",
+        version=1,
+        key_type="opaque",
+        uses=("sign",),
+        export_policy="public_only",
+        material=Path("webserver.key.pem").read_bytes(),
+    )
 
     csr = await service.create_csr(
         key=key_ref,

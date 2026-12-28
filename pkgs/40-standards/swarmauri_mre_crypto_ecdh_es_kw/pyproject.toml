@@ -21,6 +21,7 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
+    "swarmauri_mrerecords_default>=0.1.0,<0.2",
     "swarmauri_core",
     "swarmauri_base",
     "cryptography>=41",
@@ -42,6 +43,7 @@ license-files = ["LICENSE", "NOTICE"]
 cbor = ["cbor2"]
 
 [tool.uv.sources]
+swarmauri_mrerecords_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 

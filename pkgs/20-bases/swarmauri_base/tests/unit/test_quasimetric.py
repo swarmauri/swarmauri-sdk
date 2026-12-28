@@ -3,7 +3,8 @@ import pytest
 from swarmauri_core.quasimetrics import IQuasimetric
 from swarmauri_core.metrics.IMetric import IMetric
 from swarmauri_core.pseudometrics.IPseudometric import IPseudometric
-from swarmauri_core.axioms import Property, CONTRACTS
+from swarmauri_base.axioms.enums import Property
+from swarmauri_core.axioms import CONTRACTS
 from swarmauri_base.quasimetrics import QuasimetricBase
 
 

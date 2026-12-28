@@ -13,7 +13,7 @@ from cryptography.x509.oid import NameOID
 
 from swarmauri_base.certs.CertServiceBase import CertServiceBase
 from swarmauri_core.certs.ICertService import AltNameSpec, SubjectSpec
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_core.crypto import ICryptoKeyRef
 
 
 # ---------------------------------------------------------------------------
@@ -77,7 +77,7 @@ class AzureKeyVaultCertService(CertServiceBase):
 
     async def create_csr(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         subject: SubjectSpec,
         *,
         san: Optional[AltNameSpec] = None,

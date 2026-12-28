@@ -104,14 +104,13 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 """Run the workflow invocation example locally."""
 
 import asyncio
-from dataclasses import replace
 
-from swarmauri_core.invocations import (
+from swarmauri_invocationrecords_default import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 from swarmauri_invoker_direct import DirectInvoker
 from swarmauri_invoker_workflow import WorkflowInvoker, WorkflowStep
 
@@ -148,8 +147,8 @@ async def main():
             WorkflowStep(read, lambda req, prev: req),
             WorkflowStep(
                 format_title,
-                lambda req, prev: replace(
-                    req, arguments={**req.arguments, "title": prev}
+                lambda req, prev: req.revised(
+                    arguments={**req.arguments, "title": prev}
                 ),
             ),
         ),
@@ -182,14 +181,13 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 """Run the workflow invocation example locally."""
 
 import asyncio
-from dataclasses import replace
 
-from swarmauri_core.invocations import (
+from swarmauri_invocationrecords_default import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 from swarmauri_invoker_direct import DirectInvoker
 from swarmauri_invoker_workflow import WorkflowInvoker, WorkflowStep
 
@@ -226,8 +224,8 @@ async def main():
             WorkflowStep(read, lambda req, prev: req),
             WorkflowStep(
                 format_title,
-                lambda req, prev: replace(
-                    req, arguments={**req.arguments, "title": prev}
+                lambda req, prev: req.revised(
+                    arguments={**req.arguments, "title": prev}
                 ),
             ),
         ),
@@ -236,7 +234,7 @@ async def main():
     print(result.value)
 
     next_result = await invoker.invoke(
-        replace(request, invocation_id="call-2"), context
+        request.revised(invocation_id="call-2"), context
     )
     print(next_result.invocation_id)
 
@@ -350,7 +348,7 @@ Read the [implementation](swarmauri_invoker_workflow/WorkflowInvoker.py) for dis
 
 ### Related Packages
 
-See `swarmauri_core.invocations` for envelopes and `swarmauri_base.invocations` for component bases.
+See `swarmauri_invocationrecords_default` for envelopes and `swarmauri_base.invocations` for component bases.
 
 ### Project Links
 

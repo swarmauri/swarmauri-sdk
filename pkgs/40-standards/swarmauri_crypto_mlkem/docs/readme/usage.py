@@ -1,13 +1,14 @@
 import asyncio
 
 from cryptography.hazmat.primitives.asymmetric.mlkem import MLKEM768PrivateKey
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef
 from swarmauri_crypto_mlkem import MlKemCrypto
 
 
 async def main():
     kem = MLKEM768PrivateKey.generate()
-    public = KeyRef(
+    public = CryptoKeyRef(
         "demo",
         1,
         KeyType.MLKEM,
@@ -15,7 +16,7 @@ async def main():
         ExportPolicy.PUBLIC_ONLY,
         public=kem.public_key().public_bytes_raw(),
     )
-    private = KeyRef(
+    private = CryptoKeyRef(
         "demo",
         1,
         KeyType.MLKEM,

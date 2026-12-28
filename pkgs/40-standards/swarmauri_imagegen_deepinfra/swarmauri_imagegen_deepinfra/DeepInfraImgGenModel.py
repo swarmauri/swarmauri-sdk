@@ -1,3 +1,5 @@
+from pydantic import Field
+from swarmauri_modelcapabilities_default import ModelCapabilities
 import asyncio
 import contextlib
 from typing import Any, Dict, List, Literal
@@ -29,6 +31,8 @@ class DeepInfraImgGenModel(ImageGenBase):
     Link to Allowed Models: https://deepinfra.com/models/text-to-image/
     Link to API KEY: https://deepinfra.com/dash/api_keys
     """
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     _BASE_URL: str = PrivateAttr("https://api.deepinfra.com/v1/inference")
     _client: httpx.Client = PrivateAttr()

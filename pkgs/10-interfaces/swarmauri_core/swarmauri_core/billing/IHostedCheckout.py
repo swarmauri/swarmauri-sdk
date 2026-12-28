@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 
-from .protos import CheckoutIntentProto, CheckoutReqProto, PriceRefProto
+from .ICheckoutIntentRef import ICheckoutIntentRef
+from .ICheckoutRequest import ICheckoutRequest
+from .IPriceRef import IPriceRef
 
 
 class IHostedCheckout(ABC):
@@ -12,6 +14,6 @@ class IHostedCheckout(ABC):
 
     @abstractmethod
     def create_checkout(
-        self, price: PriceRefProto, request: CheckoutReqProto
-    ) -> CheckoutIntentProto:
+        self, price: IPriceRef, request: ICheckoutRequest
+    ) -> ICheckoutIntentRef:
         """Create a hosted checkout intent for the supplied price."""

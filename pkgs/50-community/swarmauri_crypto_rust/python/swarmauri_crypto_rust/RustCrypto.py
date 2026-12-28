@@ -15,17 +15,16 @@ import secrets
 import warnings
 from typing import Dict, Iterable, Literal, Optional
 
-from swarmauri_core.crypto.types import (
-    AEADCiphertext as CoreAEADCiphertext,
-    Alg,
-    IntegrityError,
-    KeyRef,
-    MultiRecipientEnvelope,
-    RecipientInfo,
-    UnsupportedAlgorithm,
-    WrappedKey as CoreWrappedKey,
+from swarmauri_core.crypto import IAEADCiphertext, ICryptoKeyRef, IWrappedKey
+from swarmauri_cryptorecords_default import (
+    AEADCiphertext,
+    CryptoKeyRef,
+    WrappedKey,
 )
-from swarmauri_core.crypto.types import (
+from swarmauri_core.crypto.types import Alg
+from swarmauri_base.crypto.errors import IntegrityError, UnsupportedAlgorithm
+from swarmauri_mrerecords_default import MultiRecipientEnvelope, RecipientInfo
+from swarmauri_base.crypto.enums import (
     KeyType,
     KeyUse,
     ExportPolicy,
@@ -63,12 +62,16 @@ _WRAP_ALG = "ECDH-ES+A256KW"
 _SEAL_ALG = "X25519-SEAL"
 
 
-def _convert_key_to_rust(key: KeyRef) -> "_RustKeyRef":
-    """Convert swarmauri KeyRef to Rust KeyRef"""
+def _convert_key_to_rust(key: ICryptoKeyRef) -> "_RustKeyRef":
+    """Convert swarmauri CryptoKeyRef to Rust CryptoKeyRef"""
     uses = [
         use.value if hasattr(use, "value") else str(use) for use in key.uses
     ]
-    key_type = key.type.value if hasattr(key.type, "value") else str(key.type)
+    key_type = (
+        key.key_type.value
+        if hasattr(key.key_type, "value")
+        else str(key.key_type)
+    )
 
     return _RustKeyRef(
         kid=key.kid,
@@ -82,9 +85,9 @@ def _convert_key_to_rust(key: KeyRef) -> "_RustKeyRef":
 
 def _convert_rust_to_core_ciphertext(
     rust_ct: "_RustAEADCiphertext",
-) -> CoreAEADCiphertext:
+) -> IAEADCiphertext:
     """Convert Rust AEADCiphertext to core AEADCiphertext"""
-    return CoreAEADCiphertext(
+    return AEADCiphertext(
         kid=rust_ct.kid,
         version=rust_ct.version,
         alg=rust_ct.alg,
@@ -96,7 +99,7 @@ def _convert_rust_to_core_ciphertext(
 
 
 def _convert_core_to_rust_ciphertext(
-    core_ct: CoreAEADCiphertext,
+    core_ct: IAEADCiphertext,
 ) -> "_RustAEADCiphertext":
     """Convert core AEADCiphertext to Rust AEADCiphertext"""
     return _RustAEADCiphertext(
@@ -135,13 +138,13 @@ class RustCrypto(CryptoBase):
     # ---------------- AEAD: ChaCha20-Poly1305 ----------------
     async def encrypt(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         pt: bytes,
         *,
         alg: Optional[Alg] = None,
         aad: Optional[bytes] = None,
         nonce: Optional[bytes] = None,
-    ) -> CoreAEADCiphertext:
+    ) -> IAEADCiphertext:
         alg = alg or _AEAD_DEFAULT
         if alg != _AEAD_DEFAULT:
             raise UnsupportedAlgorithm(f"Unsupported AEAD algorithm: {alg}")
@@ -158,8 +161,8 @@ class RustCrypto(CryptoBase):
 
     async def decrypt(
         self,
-        key: KeyRef,
-        ct: CoreAEADCiphertext,
+        key: ICryptoKeyRef,
+        ct: IAEADCiphertext,
         *,
         aad: Optional[bytes] = None,
     ) -> bytes:
@@ -179,12 +182,12 @@ class RustCrypto(CryptoBase):
     # ---------------- wrap / unwrap using simplified ECDH ----------------
     async def wrap(
         self,
-        kek: KeyRef,
+        kek: ICryptoKeyRef,
         *,
         dek: Optional[bytes] = None,
         wrap_alg: Optional[Alg] = None,
         nonce: Optional[bytes] = None,
-    ) -> CoreWrappedKey:
+    ) -> IWrappedKey:
         wrap_alg = wrap_alg or _WRAP_ALG
         if wrap_alg != _WRAP_ALG:
             raise UnsupportedAlgorithm(f"Unsupported wrap_alg: {wrap_alg}")
@@ -196,7 +199,7 @@ class RustCrypto(CryptoBase):
         try:
             rust_kek = _convert_key_to_rust(kek)
             rust_wrapped = self._rust_crypto.wrap(rust_kek, dek)
-            return CoreWrappedKey(
+            return WrappedKey(
                 kek_kid=kek.kid,
                 kek_version=kek.version,
                 wrap_alg=_WRAP_ALG,
@@ -205,7 +208,7 @@ class RustCrypto(CryptoBase):
         except Exception as e:
             raise IntegrityError(f"Key wrapping failed: {e}")
 
-    async def unwrap(self, kek: KeyRef, wrapped: CoreWrappedKey) -> bytes:
+    async def unwrap(self, kek: ICryptoKeyRef, wrapped: IWrappedKey) -> bytes:
         if wrapped.wrap_alg != _WRAP_ALG:
             raise UnsupportedAlgorithm(
                 f"Unsupported wrap_alg: {wrapped.wrap_alg}"
@@ -226,7 +229,7 @@ class RustCrypto(CryptoBase):
     # ---------------- seal / unseal (placeholder) ----------------
     async def seal(
         self,
-        recipient: KeyRef,
+        recipient: ICryptoKeyRef,
         pt: bytes,
         *,
         alg: Optional[Alg] = _SEAL_ALG,
@@ -254,7 +257,7 @@ class RustCrypto(CryptoBase):
 
     async def unseal(
         self,
-        recipient_priv: KeyRef,
+        recipient_priv: ICryptoKeyRef,
         sealed: bytes,
         *,
         alg: Optional[Alg] = _SEAL_ALG,
@@ -268,7 +271,7 @@ class RustCrypto(CryptoBase):
 
             sealed_data = json.loads(sealed.decode())
 
-            ct = CoreAEADCiphertext(
+            ct = AEADCiphertext(
                 kid=recipient_priv.kid,
                 version=recipient_priv.version,
                 alg=_AEAD_DEFAULT,
@@ -284,7 +287,7 @@ class RustCrypto(CryptoBase):
     # ---------------- hybrid encrypt-for-many (simplified) ----------------
     async def encrypt_for_many(
         self,
-        recipients: Iterable[KeyRef],
+        recipients: Iterable[ICryptoKeyRef],
         pt: bytes,
         *,
         enc_alg: Optional[Alg] = None,
@@ -324,10 +327,10 @@ class RustCrypto(CryptoBase):
 
         # Generate content encryption key
         cek_material = secrets.token_bytes(32)
-        cek = KeyRef(
+        cek = CryptoKeyRef(
             kid="cek",
             version=1,
-            type=KeyType.SYMMETRIC,
+            key_type=KeyType.SYMMETRIC,
             uses=(KeyUse.ENCRYPT, KeyUse.DECRYPT),
             export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
             material=cek_material,

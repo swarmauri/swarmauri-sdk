@@ -1,5 +1,6 @@
 """Provide the DeepInfra Audio Speech API, excluding native model APIs."""
 
+from swarmauri_modelcapabilities_default import ModelCapabilities
 from typing import Any, ClassVar, Literal
 
 from pydantic import Field, SecretStr
@@ -15,6 +16,8 @@ class DeepInfraTTS(HttpTTSMixin, TTSBase):
     Model availability and voices require live verification. Native inference,
     cloning and voice-design operations are outside this component's scope.
     """
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     _speech_url: ClassVar[str] = (
         "https://api.deepinfra.com/v1/openai/audio/speech"

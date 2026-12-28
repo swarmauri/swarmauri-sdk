@@ -9,7 +9,7 @@ from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
 @ComponentBase.register_model()
-class CredentialProviderBase(ComponentBase, ICredentialProvider):
+class CredentialProviderBase(ICredentialProvider, ComponentBase):
     model_config = ConfigDict(extra="forbid")
     resource: Literal["CredentialProvider"] = (
         ResourceTypes.CREDENTIAL_PROVIDER.value

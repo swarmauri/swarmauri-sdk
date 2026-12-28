@@ -1,5 +1,10 @@
-from abc import ABC
+from abc import ABC, abstractmethod
 
 
 class IDocument(ABC):
-    pass
+    content: str
+    metadata: dict
+
+    @abstractmethod
+    def get_content(self) -> str:
+        pass

@@ -3,10 +3,8 @@ from typing import Literal
 from pydantic import Field, StrictStr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails import GuardrailBase
-from swarmauri_core.guardrails import (
-    GuardrailContext,
-    GuardrailResult,
-)
+from swarmauri_core.guardrails import IGuardrailContext, IGuardrailResult
+from swarmauri_guardrailrecords_default import GuardrailResult
 
 
 @ComponentBase.register_type(GuardrailBase, "ToolSequenceGuardrail")
@@ -17,7 +15,7 @@ class ToolSequenceGuardrail(GuardrailBase):
 
     sequence: tuple[StrictStr, ...] = Field(min_length=1)
 
-    def evaluate(self, context: GuardrailContext) -> GuardrailResult:
+    def evaluate(self, context: IGuardrailContext) -> IGuardrailResult:
         history = context.metadata.get("completed_tools")
         name = context.metadata.get("tool_name")
         if (

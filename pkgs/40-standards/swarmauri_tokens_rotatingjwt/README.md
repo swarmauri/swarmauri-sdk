@@ -139,7 +139,7 @@ assert package.__name__ == "swarmauri_tokens_rotatingjwt"
 ```python
 from swarmauri_tokens_rotatingjwt import RotatingJWTTokenService
 from swarmauri_keyprovider_inmemory import InMemoryKeyProvider
-from swarmauri_core.crypto.types import JWAAlg
+from swarmauri_base.crypto.enums import JWAAlg
 
 kp = InMemoryKeyProvider()
 service = RotatingJWTTokenService(kp, alg=JWAAlg.RS256)

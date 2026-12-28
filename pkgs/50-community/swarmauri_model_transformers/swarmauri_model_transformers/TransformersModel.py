@@ -1,3 +1,5 @@
+from swarmauri_modelcapabilities_default import ModelCapabilities
+from pydantic import Field
 from typing import Literal
 from swarmauri_base.models.TextGenerationModelBase import (
     TextGenerationModelBase,
@@ -10,6 +12,8 @@ from swarmauri_base.models.ModelBase import ModelBase
 class TransformersModel(TextGenerationModelBase):
     """Generate text using an injected local Transformers engine
     without retries."""
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     type: Literal["TransformersModel"] = "TransformersModel"
     engine: object

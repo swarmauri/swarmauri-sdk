@@ -1,8 +1,6 @@
 import pytest
-from swarmauri_core.measurements.types import ConfusionMatrix
-from swarmauri_base.measurements.classification import (
-    ConfusionMatrix as Legacy,
-)
+from swarmauri_measurementrecords_default import ConfusionMatrix
+from swarmauri_measurementrecords_default import ConfusionMatrix as Legacy
 from swarmauri_base.measurements.contracts import (
     ConfusionMatrixMeasurementBase,
 )

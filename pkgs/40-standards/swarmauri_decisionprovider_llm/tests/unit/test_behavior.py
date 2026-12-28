@@ -1,5 +1,5 @@
 import pytest
-from swarmauri_core.decisions import Decision, Observation
+from swarmauri_decisionrecords_default import Decision, DecisionObservation
 from swarmauri_decisionprovider_llm import LLMDecisionProvider
 
 
@@ -20,5 +20,5 @@ async def test_reject_unavailable_transitions(raw):
 
     with pytest.raises((ValueError, PermissionError)):
         await LLMDecisionProvider(complete=complete).decide(
-            Observation("t", "brief", (), (Decision("wait"),))
+            DecisionObservation("t", "brief", (), (Decision("wait"),))
         )

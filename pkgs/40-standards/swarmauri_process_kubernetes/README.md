@@ -94,7 +94,7 @@ poetry add swarmauri_process_kubernetes
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_process_kubernetes/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_core.processes import ProcessRequest
+from swarmauri_processrecords_default import ProcessRequest
 from swarmauri_process_kubernetes import KubernetesProcessBackend
 
 backend = KubernetesProcessBackend()
@@ -120,7 +120,7 @@ The example demonstrates the documented `swarmauri_process_kubernetes` source bo
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_process_kubernetes/docs/readme/usage.py).
 
 ```python
-from swarmauri_core.processes import ProcessRequest
+from swarmauri_processrecords_default import ProcessRequest
 from swarmauri_process_kubernetes import KubernetesProcessBackend
 
 backend = KubernetesProcessBackend()

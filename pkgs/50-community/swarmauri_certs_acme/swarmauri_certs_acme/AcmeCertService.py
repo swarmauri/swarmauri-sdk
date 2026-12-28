@@ -16,7 +16,7 @@ from swarmauri_core.certs.ICertService import (
     CsrBytes,
     SubjectSpec,
 )
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_core.crypto import ICryptoKeyRef
 
 ACME_DIRECTORY_URL = "https://acme-v02.api.letsencrypt.org/directory"
 
@@ -32,7 +32,7 @@ class AcmeCertService(CertServiceBase):
 
     def __init__(
         self,
-        account_key: KeyRef,
+        account_key: ICryptoKeyRef,
         *,
         directory_url: str = ACME_DIRECTORY_URL,
         contact_emails: Optional[Sequence[str]] = None,
@@ -68,7 +68,7 @@ class AcmeCertService(CertServiceBase):
 
     async def create_csr(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         subject: SubjectSpec,
         *,
         san: Optional[AltNameSpec] = None,
@@ -114,7 +114,7 @@ class AcmeCertService(CertServiceBase):
     async def sign_cert(
         self,
         csr: CsrBytes,
-        ca_key: KeyRef,
+        ca_key: ICryptoKeyRef,
         *,
         issuer: Optional[SubjectSpec] = None,
         ca_cert: Optional[CertBytes] = None,

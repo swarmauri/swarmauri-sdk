@@ -5,7 +5,8 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Any, Mapping
 
-from .protos import PaymentRefProto, RefundReqProto
+from .IPaymentRef import IPaymentRef
+from .IRefundRequest import IRefundRequest
 
 
 class IRefunds(ABC):
@@ -14,8 +15,8 @@ class IRefunds(ABC):
     @abstractmethod
     def create_refund(
         self,
-        payment: PaymentRefProto,
-        req: RefundReqProto,
+        payment: IPaymentRef,
+        req: IRefundRequest,
         *,
         idempotency_key: str,
     ) -> Mapping[str, Any]:

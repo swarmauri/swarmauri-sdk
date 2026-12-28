@@ -8,8 +8,11 @@ from dataclasses import dataclass
 from typing import Any, Iterable, Mapping, Optional, Sequence
 
 from swarmauri_base.signing.SigningBase import SigningBase
-from swarmauri_core.signing.ISigning import Signature, Envelope, Canon
-from swarmauri_core.crypto.types import Alg, JWAAlg, KeyRef
+from swarmauri_core.signing import ISignature
+from swarmauri_core.signing.ISigning import Envelope, Canon
+from swarmauri_core.crypto.types import Alg
+from swarmauri_base.crypto.enums import JWAAlg
+from swarmauri_core.crypto import ICryptoKeyRef
 
 try:  # pragma: no cover - optional canonicalization
     import cbor2
@@ -78,7 +81,7 @@ def _fingerprint_key(secret: bytes, hash_ctor) -> str:
     return hash_ctor(secret).hexdigest()
 
 
-def _resolve_secret(key: KeyRef, *, hash_ctor) -> tuple[bytes, str]:
+def _resolve_secret(key: ICryptoKeyRef, *, hash_ctor) -> tuple[bytes, str]:
     if not isinstance(key, dict):
         raise TypeError("HMAC KeyRef must be a dict")
 
@@ -108,7 +111,7 @@ def _resolve_secret(key: KeyRef, *, hash_ctor) -> tuple[bytes, str]:
         )
         secret = _hkdf(ikm, salt=salt_b, info=info_b, hash_ctor=hash_ctor)
     else:
-        raise TypeError(f"Unsupported HMAC KeyRef kind '{kind}'")
+        raise TypeError(f"Unsupported HMAC CryptoKeyRef kind '{kind}'")
 
     if len(secret) < 32:
         raise ValueError("HMAC secret must be at least 256 bits (32 bytes)")
@@ -155,12 +158,12 @@ class HmacEnvelopeSigner(SigningBase):
 
     async def sign_bytes(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: Optional[JWAAlg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         alg_token = alg or JWAAlg.HS256
         hash_ctor = _alg_to_hash(alg_token)
         secret, kid = _resolve_secret(key, hash_ctor=hash_ctor)
@@ -183,7 +186,7 @@ class HmacEnvelopeSigner(SigningBase):
     async def verify_bytes(
         self,
         payload: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -267,18 +270,18 @@ class HmacEnvelopeSigner(SigningBase):
 
     async def sign_digest(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         digest: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         return await self.sign_bytes(key, digest, alg=alg, opts=opts)
 
     async def verify_digest(
         self,
         digest: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -302,20 +305,20 @@ class HmacEnvelopeSigner(SigningBase):
 
     async def sign_envelope(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         env: Envelope,
         *,
         alg: Optional[JWAAlg] = None,
         canon: Optional[Canon] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         payload = await self.canonicalize_envelope(env, canon=canon, opts=opts)
         return await self.sign_bytes(key, payload, alg=alg, opts=opts)
 
     async def verify_envelope(
         self,
         env: Envelope,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         canon: Optional[Canon] = None,
         require: Optional[Mapping[str, object]] = None,

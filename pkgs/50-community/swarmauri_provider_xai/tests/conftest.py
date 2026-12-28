@@ -117,7 +117,7 @@ def pytest_swarmauri_component_specs():
         ComponentSpec(
             XAIErrorMapper,
             {},
-            "ComponentBase",
+            "ProviderErrorMapper",
             None,
             ProviderErrorMapperBase,
             method_specs=(MethodSpec("map_error", _map_error),),
@@ -125,7 +125,7 @@ def pytest_swarmauri_component_specs():
         ComponentSpec(
             XAIModelCatalog,
             {},
-            "ComponentBase",
+            "ModelCatalog",
             None,
             ModelCatalogBase,
             method_specs=model_catalog_method_specs(),

@@ -131,6 +131,7 @@ full = [
 ]
 
 [tool.uv.sources]
+swarmauri_signingrecords_default = { workspace = true }
 embedxmp = { workspace = true }
 mediasigner = { workspace = true }
 swarmauri_core = { workspace = true }
@@ -207,6 +208,7 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "swarmauri_signingrecords_default>=0.1.0,<0.2",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "swarmauri_tests_griffe",

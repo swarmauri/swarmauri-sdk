@@ -15,7 +15,7 @@ from swarmauri_benchmark_pythonbindings import PythonBindingsBenchmark
 from swarmauri_toolkit_review.contracts import bound_names
 from swarmauri_plugin_repo_review import RepoReviewPlugin
 from swarmauri_plugin_review_bench import ReviewBenchPlugin
-from swarmauri_core.models.ITextGenerationModel import GenerationRequest
+from swarmauri_modelrecords_default import GenerationRequest
 from swarmauri_model_simulated import SimulatedModel
 from swarmauri_model_replay import ReplayModel
 

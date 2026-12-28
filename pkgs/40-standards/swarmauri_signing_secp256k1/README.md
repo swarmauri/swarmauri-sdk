@@ -54,7 +54,7 @@ Choose `swarmauri_signing_secp256k1` when your integration needs secp256k1-based
   available, while CBOR canonicalization can be enabled with the optional
   `cbor2` dependency.
 - **Flexible key loading** ? accepts PEM strings/paths, JWK dictionaries, or
-  native `cryptography` key objects via the `KeyRef` protocol.
+  native `cryptography` key objects via the `CryptoKeyRef` protocol.
 - **Deterministic verification requirements** ? verification expects one or
   more secp256k1 public keys provided through `opts["pubkeys"]`.
 - **Signature format control** ? DER encoding is returned by default; supply

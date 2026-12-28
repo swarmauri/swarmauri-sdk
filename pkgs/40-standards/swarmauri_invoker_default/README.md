@@ -37,7 +37,7 @@ Interchangeable invocations component for the composable execution framework.
 
 ### Why This Package
 
-`swarmauri_invoker_default` isolates this responsibility: Invoke services over existing Swarmauri transports. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_invoker_default/swarmauri_invoker_default/__init__.py) exposes `DefaultInvoker`, `DelegatedAuthorityStrategy`, `InvocationEndpoint`, `WorkloadAuthorityStrategy`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
+The dispatcher checks route and authority compatibility before credential acquisition. It accepts independent implementations of IAuthorityStrategy.
 
 ### When to Use
 
@@ -166,11 +166,11 @@ Use the explicit `swarmauri_invoker_default` imports documented below and keep c
 
 ### What It Owns
 
-`swarmauri_invoker_default` is located in `standards` and owns invoke services over existing Swarmauri transports. Source-declared APIs include `DefaultInvoker`, `DelegatedAuthorityStrategy`, `InvocationEndpoint`, `WorkloadAuthorityStrategy`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_invoker_default/pyproject.toml) records its direct dependency boundary.
+DefaultInvoker owns route checks, service lookup and dispatch. It rejects missing or mismatched authority modes before invoking any credential provider.
 
 ### Public API and Import Surfaces
 
-Import namespace: `swarmauri_invoker_default`.
+Import DefaultInvoker from swarmauri_invoker_default. The old strategy and endpoint imports remain available for compatibility. New code should use swarmauri_authoritystrategy_delegated, swarmauri_authoritystrategy_workload and swarmauri_invocationendpoint_default directly.
 
 Source-declared exports or types: `DefaultInvoker`, `DelegatedAuthorityStrategy`, `InvocationEndpoint`, `WorkloadAuthorityStrategy`.
 

@@ -12,12 +12,10 @@ from cryptography.hazmat.primitives import serialization, hashes
 from cryptography.hazmat.primitives.kdf.concatkdf import ConcatKDFHash
 from cryptography.hazmat.primitives.keywrap import aes_key_wrap, aes_key_unwrap
 
-from swarmauri_core.crypto.types import (
-    Alg,
-    KeyRef,
-    WrappedKey,
-    UnsupportedAlgorithm,
-)
+from swarmauri_core.crypto.types import Alg
+from swarmauri_base.crypto.errors import UnsupportedAlgorithm
+from swarmauri_core.crypto import ICryptoKeyRef, IWrappedKey
+from swarmauri_cryptorecords_default import WrappedKey
 from swarmauri_base.crypto.CryptoBase import CryptoBase
 
 
@@ -59,12 +57,12 @@ class ECDHESA128KWCrypto(CryptoBase):
 
     async def wrap(
         self,
-        kek: KeyRef,
+        kek: ICryptoKeyRef,
         *,
         dek: Optional[bytes] = None,
         wrap_alg: Optional[Alg] = None,
         nonce: Optional[bytes] = None,
-    ) -> WrappedKey:
+    ) -> IWrappedKey:
         wrap_alg = (wrap_alg or _WRAP_ALG).upper()
         if wrap_alg != _WRAP_ALG:
             raise UnsupportedAlgorithm(f"Unsupported wrap_alg: {wrap_alg}")
@@ -97,7 +95,7 @@ class ECDHESA128KWCrypto(CryptoBase):
             nonce=None,
         )
 
-    async def unwrap(self, kek: KeyRef, wrapped: WrappedKey) -> bytes:
+    async def unwrap(self, kek: ICryptoKeyRef, wrapped: IWrappedKey) -> bytes:
         if wrapped.wrap_alg != _WRAP_ALG:
             raise UnsupportedAlgorithm(
                 f"Unsupported wrap_alg: {wrapped.wrap_alg}"

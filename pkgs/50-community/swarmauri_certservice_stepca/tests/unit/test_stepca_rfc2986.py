@@ -6,22 +6,24 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.x509.oid import NameOID
 
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 from swarmauri_certservice_stepca import StepCaCertService
 
 
 @pytest.fixture
-def rsa_keyref() -> KeyRef:
+def rsa_keyref() -> ICryptoKeyRef:
     key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     pem = key.private_bytes(
         serialization.Encoding.PEM,
         serialization.PrivateFormat.PKCS8,
         serialization.NoEncryption(),
     )
-    return KeyRef(
+    return CryptoKeyRef(
         kid="test",
         version=1,
-        type=KeyType.RSA,
+        key_type=KeyType.RSA,
         uses=(KeyUse.SIGN,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=pem,
@@ -34,7 +36,7 @@ def test_docstring_mentions_rfc2986() -> None:
 
 
 @pytest.mark.unit
-def test_create_csr_rfc2986(rsa_keyref: KeyRef) -> None:
+def test_create_csr_rfc2986(rsa_keyref: ICryptoKeyRef) -> None:
     service = StepCaCertService("https://ca.example")
     csr_bytes = asyncio.run(service.create_csr(rsa_keyref, {"CN": "example"}))
     csr = x509.load_pem_x509_csr(csr_bytes)

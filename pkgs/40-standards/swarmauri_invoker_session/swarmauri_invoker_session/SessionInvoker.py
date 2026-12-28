@@ -4,6 +4,10 @@ import asyncio
 from typing import Any, Literal, Protocol, runtime_checkable
 
 from pydantic import Field, PrivateAttr
+from swarmauri_invocationrecords_default import (
+    InvocationResult,
+    EdgeAuthorizationBinding,
+)
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.invocations import BoundInvokerBase, InvokerBase
 
@@ -20,6 +24,8 @@ class TurnSession(Protocol):
 class SessionInvoker(BoundInvokerBase):
     """Preserve conversation state and prevent interleaved turns."""
 
+    result_type = InvocationResult
+    edge: EdgeAuthorizationBinding = Field(frozen=True)
     type: Literal["SessionInvoker"] = "SessionInvoker"
     session: TurnSession = Field(exclude=True, repr=False)
     task_id: str = Field(min_length=1, frozen=True)

@@ -8,6 +8,7 @@ from swarmauri_core.certs.ICertService import ICertService
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
+@ComponentBase.register_model()
 class CertServiceBase(ICertService, ComponentBase):
     """Abstract base class for certificate services compliant with RFC 5280 and
     RFC 2986."""

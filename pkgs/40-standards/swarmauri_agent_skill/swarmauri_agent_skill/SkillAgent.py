@@ -41,6 +41,7 @@ from swarmauri_tool_skill_execution import SkillExecutionTool
 
 @ComponentBase.register_type(AgentBase, "SkillAgent")
 class SkillAgent(AgentSystemContextMixin, AgentConversationMixin, AgentBase):
+    message_factory = SystemMessage
     llm: SubclassUnion[LLMBase]
     conversation: SubclassUnion[ConversationBase] = Field(
         default_factory=lambda: MaxSystemContextConversation(

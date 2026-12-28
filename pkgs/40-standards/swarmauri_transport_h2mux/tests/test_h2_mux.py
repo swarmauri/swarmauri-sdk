@@ -1,4 +1,4 @@
-from swarmauri_core.transports.enums import Feature, Protocol
+from swarmauri_base.transports.enums import Feature, Protocol
 from swarmauri_transport_h2mux import H2MuxTransport
 
 

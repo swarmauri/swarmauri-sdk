@@ -6,7 +6,8 @@ from typing import Literal
 
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.geo_stores import GeoStoreBase
-from swarmauri_core.geo_stores import GeoBounds, GeoHit, GeoPoint, GeoRecord
+from swarmauri_core.geo_stores import IGeoBounds
+from swarmauri_georecords_default import GeoHit, GeoPoint, GeoRecord
 from swarmauri_metric_wgs84 import WGS84GeodesicMetric
 
 
@@ -106,7 +107,7 @@ class SqliteGeoStore(GeoStoreBase):
             if hit.distance_m <= radius_m
         ]
 
-    def within_bbox(self, bounds: GeoBounds) -> list[GeoRecord]:
+    def within_bbox(self, bounds: IGeoBounds) -> list[GeoRecord]:
         records = self._records(
             "SELECT * FROM geo_points WHERE latitude BETWEEN ? AND ? "
             "ORDER BY id",

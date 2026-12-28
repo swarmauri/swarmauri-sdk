@@ -1,11 +1,13 @@
 """Fraction of events in a nonempty population of typed observations."""
 
+from swarmauri_base.ComponentBase import ComponentBase
 from abc import abstractmethod
 from typing import ClassVar
 from .MeasurementBase import MeasurementBase
 from .MeasurementCalculateMixin import MeasurementCalculateMixin
 
 
+@ComponentBase.register_model()
 class FractionMeasurementBase(MeasurementCalculateMixin, MeasurementBase):
     """One tuple per observation. Declare whether events are defects."""
 

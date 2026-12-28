@@ -1,3 +1,5 @@
 from .ImageStoreBase import ImageStoreBase
 
-__all__ = ["ImageStoreBase"]
+from .StoredImageBase import StoredImageBase
+
+__all__ = ["StoredImageBase", "ImageStoreBase"]

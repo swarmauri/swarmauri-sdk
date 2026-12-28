@@ -33,7 +33,7 @@
 
 ### Summary
 
-`swarmauri_certs_csronly` provides `CsrOnlyService`, a focused Swarmauri certificate service for creating PKCS#10 certificate signing requests. It builds CSRs from PEM private key material in `KeyRef`, applies X.509 subject fields, optional subject alternative names, optional challenge passwords, and basic constraints, then returns PEM or DER CSR bytes.
+`swarmauri_certs_csronly` provides `CsrOnlyService`, a focused Swarmauri certificate service for creating PKCS#10 certificate signing requests. It builds CSRs from PEM private key material in `CryptoKeyRef`, applies X.509 subject fields, optional subject alternative names, optional challenge passwords, and basic constraints, then returns PEM or DER CSR bytes.
 
 ### Why This Package
 
@@ -46,7 +46,7 @@ Choose `swarmauri_certs_csronly` when your integration needs cSR-only Swarmauri 
 ### Features
 
 - `CsrOnlyService` class registered under the `swarmauri.certs` entry point.
-- PKCS#10 CSR creation from PEM private keys stored in `KeyRef.material`.
+- PKCS#10 CSR creation from PEM private keys stored in `CryptoKeyRef.material`.
 - Subject support for CN, C, ST, L, O, OU, and emailAddress.
 - Subject alternative name support for DNS names, IP addresses, URIs, and email addresses.
 - Optional challenge password attribute support.
@@ -64,7 +64,7 @@ Choose `swarmauri_certs_csronly` when your integration needs cSR-only Swarmauri 
 
 ### Prerequisites
 
-- PEM-encoded private key material available locally or through a `KeyRef` provider.
+- PEM-encoded private key material available locally or through a `CryptoKeyRef` provider.
 - Subject metadata for the certificate request.
 - Optional SAN entries, basic constraints, and challenge passwords when required by the target CA.
 
@@ -106,12 +106,19 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certs_csronly import CsrOnlyService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
     service = CsrOnlyService()
-    key_ref = KeyRef(material=Path("example-key.pem").read_bytes())
+    key_ref = CryptoKeyRef(
+        kid="example",
+        version=1,
+        key_type="opaque",
+        uses=("sign",),
+        export_policy="public_only",
+        material=Path("example-key.pem").read_bytes(),
+    )
 
     csr = await service.create_csr(
         key=key_ref,
@@ -143,12 +150,19 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certs_csronly import CsrOnlyService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
     service = CsrOnlyService()
-    key_ref = KeyRef(material=Path("example-key.pem").read_bytes())
+    key_ref = CryptoKeyRef(
+        kid="example",
+        version=1,
+        key_type="opaque",
+        uses=("sign",),
+        export_policy="public_only",
+        material=Path("example-key.pem").read_bytes(),
+    )
 
     csr = await service.create_csr(
         key=key_ref,
@@ -172,12 +186,12 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certs_csronly import CsrOnlyService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
     service = CsrOnlyService()
-    key_ref = KeyRef(material=Path("root-ca-key.pem").read_bytes())
+    key_ref = CryptoKeyRef(kid="example", version=1, key_type="opaque", uses=("sign",), export_policy="public_only", material=Path("root-ca-key.pem").read_bytes())
 
     csr = await service.create_csr(
         key=key_ref,
@@ -203,7 +217,7 @@ The inspected `swarmauri_certs_csronly` source raises `NotImplementedError`, `Va
 ### Best Practices
 
 - Generate new key pairs and CSRs ahead of certificate expiry to allow review and approval time.
-- Store private keys securely; `KeyRef` can reference hardware or cloud KMS backed material rather than local files.
+- Store private keys securely; `CryptoKeyRef` can reference hardware or cloud KMS backed material rather than local files.
 - Keep SAN lists minimal and auditable to avoid overly broad certificate requests.
 - Pair this service with a signing backend such as CFSSL, ACME, Azure, or a local CA package to form a complete issuance pipeline.
 
@@ -335,7 +349,7 @@ Certificate service packages:
 
 Foundational packages:
 
-- [swarmauri_core](https://pypi.org/project/swarmauri_core/) defines certificate interfaces and `KeyRef`.
+- [swarmauri_core](https://pypi.org/project/swarmauri_core/) defines certificate interfaces and `ICryptoKeyRef`.
 - [swarmauri_base](https://pypi.org/project/swarmauri_base/) provides `CertServiceBase`.
 - [swarmauri](https://pypi.org/project/swarmauri/) provides namespace imports and plugin discovery.
 

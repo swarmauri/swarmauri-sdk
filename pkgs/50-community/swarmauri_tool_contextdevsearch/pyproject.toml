@@ -27,6 +27,8 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
+    "swarmauri_guardrailrecords_default",
+
     "httpx>=0.27,<0.29",
     "swarmauri_core",
     "swarmauri_base",
@@ -37,6 +39,7 @@ keywords = ["swarmauri", "tool", "context.dev", "web-search", "retrieval", "high
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_guardrailrecords_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_standard = { workspace = true }

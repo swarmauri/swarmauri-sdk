@@ -1,5 +1,9 @@
 from swarmauri_billing_square import SquareBillingProvider
-from swarmauri_base.billing import CheckoutRequest, PriceSpec, ProductSpec
+from swarmauri_billingrecords_default import (
+    CheckoutRequest,
+    PriceSpec,
+    ProductSpec,
+)
 
 provider = SquareBillingProvider(
     api_key="square",

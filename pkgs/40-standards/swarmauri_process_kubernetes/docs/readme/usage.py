@@ -1,4 +1,4 @@
-from swarmauri_core.processes import ProcessRequest
+from swarmauri_processrecords_default import ProcessRequest
 from swarmauri_process_kubernetes import KubernetesProcessBackend
 
 backend = KubernetesProcessBackend()

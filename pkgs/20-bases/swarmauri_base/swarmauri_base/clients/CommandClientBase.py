@@ -1,5 +1,6 @@
 """Multiplex browser protocol commands on a single asynchronous socket."""
 
+from swarmauri_base.ComponentBase import ComponentBase
 import asyncio
 import json
 from typing import Any
@@ -8,6 +9,7 @@ from swarmauri_core.clients import IClientEvents
 from .ManagedClientBase import ManagedClientBase
 
 
+@ComponentBase.register_model()
 class CommandClientBase(ManagedClientBase, IClientEvents):
     timeout: float = Field(default=30, gt=0)
     _socket: Any = PrivateAttr(None)

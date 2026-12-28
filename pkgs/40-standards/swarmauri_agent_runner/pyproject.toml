@@ -15,7 +15,12 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["swarmauri_core>=0.11.4,<0.12","swarmauri_base>=0.11.5,<0.12","swarmauri_standard>=0.11.0.dev13,<0.12","swarmauri_tool_askuser>=0.1.0,<0.2"]
+dependencies = [
+    "swarmauri_toolstep_default>=0.1.0,<0.2",
+    "swarmauri_guardrailrecords_default>=0.1.0,<0.2",
+    "swarmauri_runcheckpoint_default>=0.1.0,<0.2",
+    "swarmauri_executionrecords_default>=0.1.0,<0.2",
+"swarmauri_core>=0.11.4,<0.12","swarmauri_base>=0.11.5,<0.12","swarmauri_standard>=0.11.0.dev13,<0.12","swarmauri_tool_askuser>=0.1.0,<0.2"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.optional-dependencies]
@@ -28,6 +33,10 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 AgentRunnerExecutionDriver = "swarmauri_agent_runner:AgentRunnerExecutionDriver"
 
 [tool.uv.sources]
+swarmauri_executionrecords_default = { workspace = true }
+swarmauri_guardrailrecords_default = { workspace = true }
+swarmauri_runcheckpoint_default = { workspace = true }
+swarmauri_toolstep_default = { workspace = true }
 swarmauri_llm_gemini = { workspace = true }
 swarmauri_llm_openai = { workspace = true }
 swarmauri_runstore_sqlite = { workspace = true }

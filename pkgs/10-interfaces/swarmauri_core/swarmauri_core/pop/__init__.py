@@ -1,31 +1,16 @@
 """Proof-of-possession core interfaces."""
 
-from .ipop import (
-    IPoPVerifier,
-    KeyResolver,
-    PoPBindingError,
-    PoPError,
-    PoPParseError,
-    PoPVerificationError,
-    ReplayHooks,
-    VerifyPolicy,
-)
+from .ipop import IPoPVerifier, KeyResolver, ReplayHooks, IPoPVerifyPolicy
 from .isigner import IPoPSigner
-from .types import BindType, CnfBinding, Feature, HttpParts, PoPKind
+from .types import IHttpParts
+from .ICnfBinding import ICnfBinding
 
 __all__ = [
-    "BindType",
-    "CnfBinding",
-    "Feature",
-    "HttpParts",
+    "ICnfBinding",
+    "IHttpParts",
     "IPoPSigner",
     "IPoPVerifier",
     "KeyResolver",
-    "PoPBindingError",
-    "PoPError",
-    "PoPKind",
-    "PoPParseError",
-    "PoPVerificationError",
     "ReplayHooks",
-    "VerifyPolicy",
+    "IPoPVerifyPolicy",
 ]

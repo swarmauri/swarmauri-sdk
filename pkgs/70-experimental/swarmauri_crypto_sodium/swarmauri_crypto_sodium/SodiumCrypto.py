@@ -29,17 +29,16 @@ from ctypes import (
 from functools import lru_cache
 from typing import Any, Dict, Iterable, Literal, Optional
 
-from swarmauri_core.crypto.types import (
+from swarmauri_core.crypto import IAEADCiphertext, ICryptoKeyRef, IWrappedKey
+from swarmauri_cryptorecords_default import (
     AEADCiphertext,
-    Alg,
-    IntegrityError,
-    KeyRef,
-    MultiRecipientEnvelope,
-    RecipientInfo,
-    UnsupportedAlgorithm,
+    CryptoKeyRef,
     WrappedKey,
 )
-from swarmauri_core.crypto.types import (
+from swarmauri_core.crypto.types import Alg
+from swarmauri_base.crypto.errors import IntegrityError, UnsupportedAlgorithm
+from swarmauri_mrerecords_default import MultiRecipientEnvelope, RecipientInfo
+from swarmauri_base.crypto.enums import (
     KeyType,
     KeyUse,
     ExportPolicy,
@@ -233,13 +232,13 @@ class SodiumCrypto(CryptoBase):
     # ---------------- AEAD: XChaCha20-Poly1305 ----------------
     async def encrypt(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         pt: bytes,
         *,
         alg: Optional[Alg] = None,
         aad: Optional[bytes] = None,
         nonce: Optional[bytes] = None,
-    ) -> AEADCiphertext:
+    ) -> IAEADCiphertext:
         alg = _normalize_aead_alg(alg)
         if alg != _AEAD_DEFAULT:
             raise UnsupportedAlgorithm(f"Unsupported AEAD algorithm: {alg}")
@@ -285,8 +284,8 @@ class SodiumCrypto(CryptoBase):
 
     async def decrypt(
         self,
-        key: KeyRef,
-        ct: AEADCiphertext,
+        key: ICryptoKeyRef,
+        ct: IAEADCiphertext,
         *,
         aad: Optional[bytes] = None,
     ) -> bytes:
@@ -322,12 +321,12 @@ class SodiumCrypto(CryptoBase):
     # ---------------- wrap / unwrap using sealed box ----------------
     async def wrap(
         self,
-        kek: KeyRef,
+        kek: ICryptoKeyRef,
         *,
         dek: Optional[bytes] = None,
         wrap_alg: Optional[Alg] = None,
         nonce: Optional[bytes] = None,
-    ) -> WrappedKey:
+    ) -> IWrappedKey:
         wrap_alg = (wrap_alg or _WRAP_ALG).upper()
         if wrap_alg != _WRAP_ALG:
             raise UnsupportedAlgorithm(f"Unsupported wrap_alg: {wrap_alg}")
@@ -354,7 +353,7 @@ class SodiumCrypto(CryptoBase):
             nonce=None,  # X25519 sealed boxes don't use explicit nonces
         )
 
-    async def unwrap(self, kek: KeyRef, wrapped: WrappedKey) -> bytes:
+    async def unwrap(self, kek: ICryptoKeyRef, wrapped: IWrappedKey) -> bytes:
         if wrapped.wrap_alg != _WRAP_ALG:
             raise UnsupportedAlgorithm(
                 f"Unsupported wrap_alg: {wrapped.wrap_alg}"
@@ -385,7 +384,7 @@ class SodiumCrypto(CryptoBase):
     # ---------------- seal / unseal data using sealed boxes ----------------
     async def seal(
         self,
-        recipient: KeyRef,
+        recipient: ICryptoKeyRef,
         pt: bytes,
         *,
         alg: Optional[Alg] = _SEAL_ALG,
@@ -410,7 +409,7 @@ class SodiumCrypto(CryptoBase):
 
     async def unseal(
         self,
-        recipient_priv: KeyRef,
+        recipient_priv: ICryptoKeyRef,
         sealed: bytes,
         *,
         alg: Optional[Alg] = _SEAL_ALG,
@@ -443,7 +442,7 @@ class SodiumCrypto(CryptoBase):
     # ---------------- hybrid encrypt-for-many ----------------
     async def encrypt_for_many(
         self,
-        recipients: Iterable[KeyRef],
+        recipients: Iterable[ICryptoKeyRef],
         pt: bytes,
         *,
         enc_alg: Optional[Alg] = None,
@@ -485,10 +484,10 @@ class SodiumCrypto(CryptoBase):
         k = secrets.token_bytes(_XCHACHA_KEYBYTES)
         npub = nonce or secrets.token_bytes(_XCHACHA_NPUBBYTES)
         aead_ct = await self.encrypt(
-            KeyRef(
+            CryptoKeyRef(
                 kid="cek",
                 version=1,
-                type=KeyType.SYMMETRIC,
+                key_type=KeyType.SYMMETRIC,
                 uses=(KeyUse.ENCRYPT, KeyUse.DECRYPT),
                 export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
                 material=k,
@@ -524,7 +523,7 @@ class SodiumCrypto(CryptoBase):
     # Signing / verification are not implemented yet.
     async def sign(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         message: bytes,
         *,
         alg: Optional[Alg] = None,
@@ -536,7 +535,7 @@ class SodiumCrypto(CryptoBase):
 
     async def verify(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         message: bytes,
         signature: bytes,
         *,

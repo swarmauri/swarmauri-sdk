@@ -3,10 +3,11 @@ from typing import Literal
 from pydantic import Field, StrictStr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guards import GuardBase
+from swarmauri_guardrailrecords_default import GuardrailResult
 from swarmauri_core.guardrails import (
-    GuardrailContext,
     IGuardrail,
-    WorkflowGuardrailContext,
+    IGuardrailContext,
+    IWorkflowGuardrailContext,
 )
 
 
@@ -14,6 +15,7 @@ from swarmauri_core.guardrails import (
 class WorkflowGuard(GuardBase):
     """Apply workflow policies to matching contexts."""
 
+    result_factory = GuardrailResult
     type: Literal["WorkflowGuard"] = "WorkflowGuard"
 
     guardrails: tuple[IGuardrail, ...] = Field(
@@ -24,9 +26,9 @@ class WorkflowGuard(GuardBase):
     )
 
     def policies_for(
-        self, context: GuardrailContext
+        self, context: IGuardrailContext
     ) -> tuple[IGuardrail, ...]:
-        if not isinstance(context, WorkflowGuardrailContext):
+        if not isinstance(context, IWorkflowGuardrailContext):
             return ()
         if self.drivers is not None and context.driver not in self.drivers:
             return ()

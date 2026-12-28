@@ -8,8 +8,9 @@ from swarmauri_base.transports.peer_mixin import PeerTransportMixin
 from swarmauri_base.transports.runnable_mixin import RunnableMixin
 from swarmauri_base.transports.TransportBase import TransportBase
 from swarmauri_base.transports.unicast_mixin import UnicastTransportMixin
-from swarmauri_core.transports.capabilities import TransportCapabilities
-from swarmauri_core.transports.enums import (
+from swarmauri_core.transports import ITransportCapabilities
+from swarmauri_transportcapabilities_default import TransportCapabilities
+from swarmauri_base.transports.enums import (
     AddressScheme,
     Cast,
     Feature,
@@ -29,7 +30,7 @@ class StdioTransport(
         self._argv = list(argv)
         self._process: asyncio.Process | None = None
 
-    def supports(self) -> TransportCapabilities:
+    def supports(self) -> ITransportCapabilities:
         return TransportCapabilities(
             protocols=frozenset({Protocol.STDIO}),
             io=IOModel.STREAM,

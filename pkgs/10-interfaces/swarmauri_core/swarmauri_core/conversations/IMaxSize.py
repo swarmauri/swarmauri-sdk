@@ -1,5 +1,9 @@
-from abc import ABC
+from abc import ABC, abstractmethod
 
 
 class IMaxSize(ABC):
-    pass
+    max_size: int
+
+    @abstractmethod
+    def get_max_size(self) -> int:
+        pass

@@ -1,9 +1,9 @@
 import asyncio
-from dataclasses import replace
+
 from types import SimpleNamespace
 
 import pytest
-from swarmauri_core.credential_use import (
+from swarmauri_credentialrecords_default import (
     CredentialRef,
     CredentialRequest,
     CredentialTarget,
@@ -26,6 +26,6 @@ def test_selection():
         client=SimpleNamespace(candidates=lambda *args: [item, item])
     )
     with pytest.raises(LookupError):
-        asyncio.run(x.resolve(replace(q, reference=None)))
+        asyncio.run(x.resolve(q.revised(reference=None)))
     with pytest.raises(PermissionError):
-        asyncio.run(x.resolve(replace(q, reference=CredentialRef("id", 2))))
+        asyncio.run(x.resolve(q.revised(reference=CredentialRef("id", 2))))

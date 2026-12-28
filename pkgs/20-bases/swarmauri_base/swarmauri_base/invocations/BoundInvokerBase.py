@@ -1,20 +1,22 @@
 """Shared dispatch boundary for local invocation adapters."""
 
+from swarmauri_base.ComponentBase import ComponentBase
+import builtins
 from abc import abstractmethod
-from dataclasses import replace
-from typing import Any, Literal
+from typing import Any, Literal, ClassVar
 
 from pydantic import Field
 from swarmauri_core.invocations import (
-    EdgeAuthorizationBinding,
-    InvocationContext,
-    InvocationRequest,
-    InvocationResult,
+    IEdgeAuthorizationBinding,
+    IInvocationContext,
+    IInvocationRequest,
+    IInvocationResult,
 )
 
 from .InvokerBase import InvokerBase
 
 
+@ComponentBase.register_model()
 class BoundInvokerBase(InvokerBase):
     """Bind one local operation to an exact host-configured permission ceiling.
 
@@ -23,11 +25,12 @@ class BoundInvokerBase(InvokerBase):
     """
 
     type: Literal["BoundInvokerBase"] = "BoundInvokerBase"
-    edge: EdgeAuthorizationBinding = Field(frozen=True)
+    result_type: ClassVar[builtins.type[IInvocationResult]]
+    edge: IEdgeAuthorizationBinding = Field(frozen=True)
 
     async def invoke(
-        self, request: InvocationRequest, context: InvocationContext
-    ) -> InvocationResult:
+        self, request: IInvocationRequest, context: IInvocationContext
+    ) -> IInvocationResult:
         """Validate routing and resource scope before calling the adapter."""
         edge = self.edge
         if (
@@ -45,20 +48,19 @@ class BoundInvokerBase(InvokerBase):
             or context.task_id != request.task_id
             or request.operation != edge.operation
             or request.permission not in edge.permissions
-            or request.arguments.get("resource") != request.permission.resource
+            or request.arguments.get("resource") != request.permission.target
         ):
             raise PermissionError("Invocation is outside the local binding")
-        bound = replace(
-            request,
+        bound = request.revised(
             arguments=dict(request.arguments),
             parent_execution_id=context.execution_id,
         )
-        return InvocationResult(
+        return self.result_type(
             request.invocation_id, await self._dispatch(bound, context)
         )
 
     @abstractmethod
     async def _dispatch(
-        self, request: InvocationRequest, context: InvocationContext
+        self, request: IInvocationRequest, context: IInvocationContext
     ) -> Any:
         """Return the operation value after host binding checks."""
