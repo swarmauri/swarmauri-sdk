@@ -60,13 +60,16 @@ def test_result_formatting_failure_does_not_replay_agent() -> None:
         def __str__(self) -> str:
             raise failure
 
+        def __repr__(self) -> str:
+            raise failure
+
+    receipt = Receipt()
     agent = Mock(spec=["exec"])
-    agent.exec.side_effect = [Receipt(), "duplicate"]
+    agent.exec.side_effect = [receipt, "duplicate"]
 
-    with pytest.raises(RuntimeError) as raised:
-        Node("submit", agent=agent).execute({"amount": 12})
+    actual = Node("submit", agent=agent).execute({"amount": 12})
 
-    assert raised.value is failure
+    assert actual is receipt
     agent.exec.assert_called_once_with('{"amount": 12}')
 
 
