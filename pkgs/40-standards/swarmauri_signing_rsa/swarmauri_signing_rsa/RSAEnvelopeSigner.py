@@ -7,8 +7,9 @@ from typing import Any, Dict, Iterable, Mapping, Optional, Sequence, Union
 
 from swarmauri_base.signing.SigningBase import SigningBase
 from swarmauri_core.signing.ISigning import Canon, Envelope
-from swarmauri_core.signing.types import Signature
-from swarmauri_core.crypto.types import KeyRef, Alg
+from swarmauri_core.signing import ISignature
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_core.crypto.types import Alg
 
 try:  # pragma: no cover - optional dependency
     from cryptography.hazmat.primitives.asymmetric import rsa, padding
@@ -161,7 +162,7 @@ def _public_from_jwk(jwk: Mapping[str, Any]) -> rsa.RSAPublicKey:
 
 
 def _keyref_to_private(
-    key: KeyRef, passphrase: Optional[Union[str, bytes]]
+    key: ICryptoKeyRef, passphrase: Optional[Union[str, bytes]]
 ) -> rsa.RSAPrivateKey:
     _ensure_crypto()
     if isinstance(key, dict):
@@ -280,12 +281,12 @@ class RSAEnvelopeSigner(SigningBase):
 
     async def sign_bytes(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         _ensure_crypto()
         alg = alg or "RSA-PSS-SHA256"
         sk = _keyref_to_private(key, passphrase=(opts or {}).get("passphrase"))
@@ -322,7 +323,7 @@ class RSAEnvelopeSigner(SigningBase):
     async def verify_bytes(
         self,
         payload: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -388,18 +389,18 @@ class RSAEnvelopeSigner(SigningBase):
 
     async def sign_digest(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         digest: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         return await self.sign_bytes(key, digest, alg=alg, opts=opts)
 
     async def verify_digest(
         self,
         digest: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -423,13 +424,13 @@ class RSAEnvelopeSigner(SigningBase):
 
     async def sign_envelope(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         env: Envelope,
         *,
         alg: Optional[Alg] = None,
         canon: Optional[Canon] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         payload = await self.canonicalize_envelope(env, canon=canon, opts=opts)
         return await self.sign_bytes(
             key, payload, alg=alg or "RSA-PSS-SHA256", opts=opts
@@ -438,7 +439,7 @@ class RSAEnvelopeSigner(SigningBase):
     async def verify_envelope(
         self,
         env: Envelope,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         canon: Optional[Canon] = None,
         require: Optional[Mapping[str, object]] = None,

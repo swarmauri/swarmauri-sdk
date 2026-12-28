@@ -6,7 +6,9 @@ readme = "README.md"
 requires-python = ">=3.11,<3.16"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 license = "Apache-2.0"
-dependencies = ["swarmauri_base>=0.11.0", "swarmauri_standard"]
+dependencies = [
+    "swarmauri_compactionplan_default>=0.1.0,<0.2",
+"swarmauri_base>=0.11.0", "swarmauri_standard"]
 classifiers = [
     "Development Status :: 1 - Planning",
     "Programming Language :: Python :: 3.11",
@@ -25,6 +27,7 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 CompactingConversation = "swarmauri_conversation_compacting:CompactingConversation"
 
 [tool.uv.sources]
+swarmauri_compactionplan_default = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_standard = { workspace = true }
 

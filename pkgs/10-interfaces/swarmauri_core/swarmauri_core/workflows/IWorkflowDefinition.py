@@ -2,11 +2,11 @@
 
 from abc import ABC, abstractmethod
 
-from .models import GraphDefinition
+from .IGraphDefinition import IGraphDefinition
 
 
 class IWorkflowDefinition(ABC):
     """Define the interchangeable WorkflowDefinition contract."""
 
     @abstractmethod
-    def definition(self) -> GraphDefinition: ...
+    def definition(self) -> IGraphDefinition: ...

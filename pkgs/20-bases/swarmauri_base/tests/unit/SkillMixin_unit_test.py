@@ -47,6 +47,8 @@ def test_filesystem_skill_mixin_loads_skill_package(tmp_path):
     assert skill.name == "demo"
     assert skill.root_path == str(skill_dir.resolve())
     assert skill.references == ["references/guide.md"]
+    assert MixinSkill.activate(skill_dir, skill_name="demo").name == "demo"
+    assert skill.activate(skill_dir).instructions == skill.instructions
 
 
 def test_local_skill_mixin_resolves_named_skill(tmp_path):

@@ -1,3 +1,7 @@
+from swarmauri_base._record_factory import record_factory
+from swarmauri_base.experiments.ExperimentResultBase import (
+    ExperimentResultBase,
+)
 from typing import Literal
 from pydantic import Field
 from swarmauri_core.experiments import IExperiment
@@ -12,14 +16,15 @@ class ExperimentBase(IExperiment, ComponentBase):
     @staticmethod
     def select(rows):
         """Keep the incumbent unless a verified strict superset exists."""
-        from swarmauri_core.experiments.types import ExperimentResult
 
-        result = ExperimentResult(rows, next(iter(rows)))
+        result = record_factory(
+            ExperimentResultBase, "swarmauri.experiment_results"
+        )(rows, next(iter(rows)))
         incumbent = result.selected
         required = {k for k, v in rows[incumbent].items() if v}
         eligible = [
             key for key, row in rows.items() if all(row[k] for k in required)
         ]
-        return ExperimentResult(
-            rows, max(eligible, key=lambda key: sum(rows[key].values()))
-        )
+        return record_factory(
+            ExperimentResultBase, "swarmauri.experiment_results"
+        )(rows, max(eligible, key=lambda key: sum(rows[key].values())))

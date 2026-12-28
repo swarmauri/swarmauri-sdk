@@ -5,14 +5,12 @@ import secrets
 from typing import ClassVar, Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.crypto.CryptoBase import CryptoBase
-from swarmauri_core.crypto.types import (
-    AEADCiphertext,
-    KeyType,
-    KeyUse,
+from swarmauri_cryptorecords_default import AEADCiphertext, WrappedKey
+from swarmauri_base.crypto.enums import KeyType, KeyUse
+from swarmauri_base.crypto.errors import (
     PermissionDenied,
     UnsupportedAlgorithm,
     IntegrityError,
-    WrappedKey,
 )
 from .native import aead, available_kems, kem, kem_der
 
@@ -44,7 +42,7 @@ class OpenSslCrypto(CryptoBase):
         chosen = alg or tagged or "ML-KEM-768"
         if chosen not in available_kems() or tagged and tagged != chosen:
             raise UnsupportedAlgorithm(chosen)
-        if key.type != KeyType.MLKEM or use not in key.uses:
+        if key.key_type != KeyType.MLKEM or use not in key.uses:
             raise PermissionDenied(use.value)
         return chosen
 
@@ -57,7 +55,7 @@ class OpenSslCrypto(CryptoBase):
     def _check(self, key, usage, alg):
         if alg not in self.algorithms:
             raise UnsupportedAlgorithm(str(alg))
-        if usage not in key.uses or key.type != KeyType.SYMMETRIC:
+        if usage not in key.uses or key.key_type != KeyType.SYMMETRIC:
             raise PermissionDenied(usage.value)
         if not isinstance(key.material, bytes) or len(key.material) != 32:
             raise ValueError("Expected 256-bit key")

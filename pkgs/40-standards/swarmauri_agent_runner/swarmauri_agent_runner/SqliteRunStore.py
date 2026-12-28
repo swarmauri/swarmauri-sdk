@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from swarmauri_core.run_stores import RunConflictError
+from swarmauri_base.run_stores.errors import RunConflictError
 
 from ._checkpoint_codec import encode_checkpoint
 from .RunState import RunState

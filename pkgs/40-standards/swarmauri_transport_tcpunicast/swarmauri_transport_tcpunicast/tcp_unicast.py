@@ -10,8 +10,9 @@ from swarmauri_base.transports.mixins import (
 )
 from swarmauri_base.transports.runnable_mixin import RunnableMixin
 from swarmauri_base.transports.TransportBase import TransportBase
-from swarmauri_core.transports.capabilities import TransportCapabilities
-from swarmauri_core.transports.enums import (
+from swarmauri_core.transports import ITransportCapabilities
+from swarmauri_transportcapabilities_default import TransportCapabilities
+from swarmauri_base.transports.enums import (
     AddressScheme,
     Cast,
     Feature,
@@ -35,7 +36,7 @@ class TCPUnicast(
             tuple[asyncio.StreamReader, asyncio.StreamWriter] | None
         ] = asyncio.Queue()
 
-    def supports(self) -> TransportCapabilities:
+    def supports(self) -> ITransportCapabilities:
         return TransportCapabilities(
             protocols=frozenset({Protocol.TCP}),
             io=IOModel.STREAM,

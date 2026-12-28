@@ -4,12 +4,10 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 
-from .protos import (
-    PriceRefProto,
-    PriceSpecProto,
-    ProductRefProto,
-    ProductSpecProto,
-)
+from .IPriceRef import IPriceRef
+from .IPriceSpec import IPriceSpec
+from .IProductRef import IProductRef
+from .IProductSpec import IProductSpec
 
 
 class IProductsPrices(ABC):
@@ -17,16 +15,16 @@ class IProductsPrices(ABC):
 
     @abstractmethod
     def create_product(
-        self, product_spec: ProductSpecProto, *, idempotency_key: str
-    ) -> ProductRefProto:
+        self, product_spec: IProductSpec, *, idempotency_key: str
+    ) -> IProductRef:
         """Create a product on the provider."""
 
     @abstractmethod
     def create_price(
         self,
-        product: ProductRefProto,
-        price_spec: PriceSpecProto,
+        product: IProductRef,
+        price_spec: IPriceSpec,
         *,
         idempotency_key: str,
-    ) -> PriceRefProto:
+    ) -> IPriceRef:
         """Create a price for the given product."""

@@ -1,19 +1,10 @@
 import pytest
-from swarmauri_core.guardrails import (
-    GuardrailContext,
-    GuardrailResult,
-    IGuardrail,
-)
-
-pytestmark = pytest.mark.unit
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_core.guards import IGuard
 
 
-def test_decisions():
-    assert GuardrailResult(True)
-    assert not GuardrailResult(False, "denied")
+@pytest.mark.unit
+@pytest.mark.parametrize("contract", [IGuardrail, IGuard])
+def test_guard_contracts_are_abstract(contract):
     with pytest.raises(TypeError):
-        GuardrailResult("false")
-    with pytest.raises(ValueError):
-        GuardrailContext(" ")
-    with pytest.raises(TypeError):
-        IGuardrail()
+        contract()

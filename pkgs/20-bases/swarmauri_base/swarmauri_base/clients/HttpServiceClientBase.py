@@ -1,10 +1,12 @@
 """HTTP clients can borrow an application session or own one."""
 
+from swarmauri_base.ComponentBase import ComponentBase
 from typing import Any
 from pydantic import PrivateAttr
 from .ManagedClientBase import ManagedClientBase
 
 
+@ComponentBase.register_model()
 class HttpServiceClientBase(ManagedClientBase):
     _http: Any = PrivateAttr()
     _owns: bool = PrivateAttr(False)

@@ -27,7 +27,7 @@ from swarmauri_core.certs.ICertService import (
     SubjectSpec,
     CertExtensionSpec,
 )
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_core.crypto import ICryptoKeyRef
 
 try:
     import boto3
@@ -377,7 +377,7 @@ def _kms_sign(kms, key_id: str, alg: _SigAlg, tbs_der: bytes) -> bytes:
     return resp["Signature"]
 
 
-def _extract_kms_key_id_from_keyref(ca_key: KeyRef) -> str:
+def _extract_kms_key_id_from_keyref(ca_key: ICryptoKeyRef) -> str:
     if ca_key.tags and "aws_kms_key_id" in ca_key.tags:
         return str(ca_key.tags["aws_kms_key_id"])
     if ca_key.tags and "kms_key_id" in ca_key.tags:
@@ -447,7 +447,7 @@ class AwsKmsCertService(CertServiceBase):
 
     async def create_csr(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         subject: SubjectSpec,
         *,
         san: Optional[AltNameSpec] = None,
@@ -498,7 +498,7 @@ class AwsKmsCertService(CertServiceBase):
 
     async def create_self_signed(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         subject: SubjectSpec,
         *,
         serial: Optional[int] = None,
@@ -566,7 +566,7 @@ class AwsKmsCertService(CertServiceBase):
     async def sign_cert(
         self,
         csr: CsrBytes,
-        ca_key: KeyRef,
+        ca_key: ICryptoKeyRef,
         *,
         issuer: Optional[SubjectSpec] = None,
         ca_cert: Optional[CertBytes] = None,

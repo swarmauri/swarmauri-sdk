@@ -103,7 +103,7 @@ poetry add swarmauri_permission_explicit
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_permission_explicit/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 from swarmauri_permission_explicit import ExplicitPermissionPolicy
 
 policy = ExplicitPermissionPolicy()
@@ -128,7 +128,7 @@ The example demonstrates the documented `swarmauri_permission_explicit` source b
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_permission_explicit/docs/readme/usage.py).
 
 ```python
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 from swarmauri_permission_explicit import ExplicitPermissionPolicy
 
 policy = ExplicitPermissionPolicy()
@@ -180,7 +180,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_permission_explicit` are `swarmauri-core`, `swarmauri-base`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_permission_explicit/swarmauri_permission_explicit/__init__.py).
+The direct installation dependencies of `swarmauri_permission_explicit` are `swarmauri-core`, `swarmauri-base` and `swarmauri-permission-default`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_permission_explicit/swarmauri_permission_explicit/__init__.py).
 
 ### Protocol Consumers
 

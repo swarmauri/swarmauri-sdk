@@ -5,10 +5,8 @@ from pydantic import Field, PrivateAttr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails import GuardrailBase, GuardrailDenied
 from swarmauri_base.guardrails.enforcement import tool_cleanup
-from swarmauri_core.guardrails import (
-    GuardrailContext,
-    GuardrailResult,
-)
+from swarmauri_core.guardrails import IGuardrailContext, IGuardrailResult
+from swarmauri_guardrailrecords_default import GuardrailResult
 
 
 @ComponentBase.register_type(GuardrailBase, "ToolConcurrencyGuardrail")
@@ -21,7 +19,7 @@ class ToolConcurrencyGuardrail(GuardrailBase):
     _lock: Lock = PrivateAttr(default_factory=Lock)
     _active: int = PrivateAttr(default=0)
 
-    def evaluate(self, context: GuardrailContext) -> GuardrailResult:
+    def evaluate(self, context: IGuardrailContext) -> IGuardrailResult:
         with self._lock:
             if (
                 context.operation == "tool.execute"
@@ -34,7 +32,7 @@ class ToolConcurrencyGuardrail(GuardrailBase):
         with self._lock:
             self._active -= 1
 
-    def claim(self, context: GuardrailContext) -> None:
+    def claim(self, context: IGuardrailContext) -> None:
         cleanup = tool_cleanup()
         with self._lock:
             if cleanup is None or self._active >= self.max_concurrent:

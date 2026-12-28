@@ -22,10 +22,10 @@ from .RealtimeOutputAdapterBase import RealtimeOutputAdapterBase
 @ComponentBase.register_model()
 class RealtimeAgentBase(IRealtimeAgent, ComponentBase):
     live_model: LiveModelBase
-    config: LiveConfigBase = Field(default_factory=LiveConfigBase)
+    config: LiveConfigBase
     conversation: ConversationBase | None = None
     toolkit: ToolkitBase | None = None
-    tool_executor: ToolExecutorBase = Field(default_factory=ToolExecutorBase)
+    tool_executor: ToolExecutorBase
     input_adapter: RealtimeInputAdapterBase | None = None
     output_adapter: RealtimeOutputAdapterBase | None = None
     resource: str = Field(default=ResourceTypes.AGENT.value, frozen=True)

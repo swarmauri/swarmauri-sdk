@@ -1,5 +1,4 @@
-from .errors import RunConflictError
 from .IRunStore import IRunStore
-from .RunCheckpoint import RunCheckpoint
+from .IRunCheckpoint import IRunCheckpoint
 
-__all__ = ["IRunStore", "RunCheckpoint", "RunConflictError"]
+__all__ = ["IRunStore", "IRunCheckpoint"]

@@ -21,6 +21,8 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
+    "swarmauri_poprecords_default",
+
     "pydantic>=2",
     "swarmauri_core",
     "swarmauri_base",
@@ -45,6 +47,7 @@ WimseVerifier = "swarmauri_pop_wimse:WimseVerifier"
 WimseSigner = "swarmauri_pop_wimse:WimseSigner"
 
 [tool.uv.sources]
+swarmauri_poprecords_default = { workspace = true }
 swarmauri_crypto_openssl = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }

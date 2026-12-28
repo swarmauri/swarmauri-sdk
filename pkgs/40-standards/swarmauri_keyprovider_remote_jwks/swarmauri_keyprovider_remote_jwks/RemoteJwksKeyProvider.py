@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import time
 import threading
-from dataclasses import dataclass
+from swarmauri_cryptorecords_default import CryptoKeyRef
 from typing import Iterable, Mapping, Optional, Tuple, Dict, Any, Literal
 from urllib.parse import urljoin
 from urllib.request import Request, urlopen
@@ -16,26 +16,16 @@ import secrets
 from pydantic import PrivateAttr
 
 from swarmauri_base.key_providers.KeyProviderBase import KeyProviderBase
-from swarmauri_core.key_providers.types import KeySpec, ExportPolicy, KeyUse
-from swarmauri_core.crypto.types import (
-    KeyRef,
-)  # canonical KeyRef from your core types
+from swarmauri_core.key_providers import IKeySpec
+from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
+from swarmauri_core.crypto import (
+    ICryptoKeyRef,
+)  # canonical key from your core types
 from swarmauri_keyprovider_local import LocalKeyProvider
 
 
 def _now() -> float:
     return time.time()
-
-
-@dataclass(frozen=True)
-class _RemoteKeyRef(KeyRef):
-    """
-    Read-only KeyRef representing a remote (verification-only) public key
-    discovered
-    via JWKS. Secrets are never present (material=None).
-    """
-
-    pass
 
 
 class RemoteJwksKeyProvider(KeyProviderBase):
@@ -140,17 +130,21 @@ class RemoteJwksKeyProvider(KeyProviderBase):
 
     # ───────────────────────── read/write lifecycle ─────────────────────────
 
-    async def create_key(self, spec: KeySpec) -> KeyRef:
+    async def create_key(self, spec: IKeySpec) -> ICryptoKeyRef:
         return await self._local.create_key(spec)
 
     async def import_key(
-        self, spec: KeySpec, material: bytes, *, public: Optional[bytes] = None
-    ) -> KeyRef:
+        self,
+        spec: IKeySpec,
+        material: bytes,
+        *,
+        public: Optional[bytes] = None,
+    ) -> ICryptoKeyRef:
         return await self._local.import_key(spec, material, public=public)
 
     async def rotate_key(
         self, kid: str, *, spec_overrides: Optional[dict] = None
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         return await self._local.rotate_key(kid, spec_overrides=spec_overrides)
 
     async def destroy_key(
@@ -166,9 +160,9 @@ class RemoteJwksKeyProvider(KeyProviderBase):
         version: Optional[int] = None,
         *,
         include_secret: bool = False,
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         """
-        Return a KeyRef for the given kid(.version) if present in JWKS.
+        Return a CryptoKeyRef for the given kid(.version) if present in JWKS.
         Secrets are never exported; material=None.
         """
         try:
@@ -181,7 +175,7 @@ class RemoteJwksKeyProvider(KeyProviderBase):
         if jwk is None:
             raise KeyError(f"Unknown key id: {kid!r} (version={version!r})")
 
-        # For compatibility with your KeyRef, we put the public JWK bytes into
+        # For compatibility with your key, we put the public JWK bytes into
         # 'public'
         # (wire consumers typically use jwks() directly; this is mainly for
         # parity).
@@ -190,10 +184,10 @@ class RemoteJwksKeyProvider(KeyProviderBase):
         ).encode("utf-8")
         parsed_kid, parsed_ver = self._split_kid_version(jwk.get("kid", ""))
 
-        return _RemoteKeyRef(
+        return CryptoKeyRef(
             kid=parsed_kid or kid,
             version=parsed_ver or (version if version is not None else 1),
-            type="OPAQUE",
+            key_type="opaque",
             uses=(KeyUse.VERIFY,),  # verification only
             export_policy=ExportPolicy.PUBLIC_ONLY,
             public=public_bytes,

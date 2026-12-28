@@ -104,7 +104,8 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 ```python
 import asyncio
 import ssl
-from swarmauri_core.pop import CnfBinding, HttpParts, VerifyPolicy, BindType
+from swarmauri_poprecords_default import CnfBinding, HttpParts, PoPVerifyPolicy
+from swarmauri_base.pop.enums import BindType
 from swarmauri_pop_x509 import X509PoPVerifier
 
 
@@ -122,7 +123,7 @@ async def main() -> None:
     await verifier.verify_http(
         request,
         cnf,
-        policy=VerifyPolicy(),
+        policy=PoPVerifyPolicy(),
         extras={"peer_cert_der": peer_cert_der},
     )
 
@@ -147,7 +148,8 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 ```python
 import asyncio
 import ssl
-from swarmauri_core.pop import CnfBinding, HttpParts, VerifyPolicy, BindType
+from swarmauri_poprecords_default import CnfBinding, HttpParts, PoPVerifyPolicy
+from swarmauri_base.pop.enums import BindType
 from swarmauri_pop_x509 import X509PoPVerifier
 
 
@@ -165,7 +167,7 @@ async def main() -> None:
     await verifier.verify_http(
         request,
         cnf,
-        policy=VerifyPolicy(),
+        policy=PoPVerifyPolicy(),
         extras={"peer_cert_der": peer_cert_der},
     )
 

@@ -5,8 +5,9 @@ from typing import Any, Literal
 from pydantic import Field, InstanceOf
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_core.provenance import Artifact, IProvenance
-from swarmauri_core.provenance import VerificationPolicy
+from swarmauri_provenancerecords_default import Artifact
+from swarmauri_core.provenance import IProvenance
+from swarmauri_provenancerecords_default import VerificationPolicy
 
 
 @ComponentBase.register_type(ToolBase, "VerifyContentTool")

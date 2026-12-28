@@ -1,4 +1,4 @@
-from swarmauri_base.vectors.VectorBase import VectorBase
+from swarmauri_vector_default import Vector
 from swarmauri_embedding_workspace.WorkspaceEmbedding import (
     WorkspaceChunk,
     WorkspaceEmbedding,
@@ -6,7 +6,7 @@ from swarmauri_embedding_workspace.WorkspaceEmbedding import (
 
 
 def encode(text):
-    return VectorBase(value=[float(len(text)), 1.0])
+    return Vector(value=[float(len(text)), 1.0])
 
 
 embedding = WorkspaceEmbedding(

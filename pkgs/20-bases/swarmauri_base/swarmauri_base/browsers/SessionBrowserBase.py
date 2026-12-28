@@ -1,5 +1,6 @@
 """Keep protocol clients borrowed and release only contexts created here."""
 
+from swarmauri_base.ComponentBase import ComponentBase
 from typing import Any
 from pydantic import PrivateAttr
 from swarmauri_core.browsers import IBrowserContext
@@ -18,6 +19,7 @@ class BrowserContextBase(IBrowserContext):
             self.closed = True
 
 
+@ComponentBase.register_model()
 class SessionBrowserBase(BrowserBase):
     _client: Any = PrivateAttr()
     _contexts: list = PrivateAttr(default_factory=list)

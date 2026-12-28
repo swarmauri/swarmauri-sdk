@@ -15,12 +15,11 @@ from typing import (
     Literal,
 )
 
-from swarmauri_core.mre_crypto.types import (
-    MultiRecipientEnvelope,
-    RecipientId,
-    MreMode,
-)
-from swarmauri_core.crypto.types import Alg, KeyRef
+from swarmauri_core.mre_crypto import IMultiRecipientEnvelope
+from swarmauri_core.mre_crypto.types import RecipientId
+from swarmauri_base.mre_crypto.enums import MreMode
+from swarmauri_core.crypto.types import Alg
+from swarmauri_core.crypto import ICryptoKeyRef
 from swarmauri_base.mre_crypto import MreCryptoBase
 
 try:  # pragma: no cover - handled in runtime
@@ -152,7 +151,7 @@ class KeyringMreCrypto(MreCryptoBase):
 
     async def encrypt_for_many(
         self,
-        recipients: Sequence[KeyRef],
+        recipients: Sequence[ICryptoKeyRef],
         pt: bytes,
         *,
         payload_alg: Optional[Alg] = None,
@@ -161,7 +160,7 @@ class KeyringMreCrypto(MreCryptoBase):
         aad: Optional[bytes] = None,
         shared: Optional[Mapping[str, bytes]] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> MultiRecipientEnvelope:
+    ) -> IMultiRecipientEnvelope:
         if not recipients:
             raise ValueError(
                 "encrypt_for_many: 'recipients' must be non-empty."
@@ -221,8 +220,8 @@ class KeyringMreCrypto(MreCryptoBase):
 
     async def open_for_many(
         self,
-        my_identities: Sequence[KeyRef],
-        env: MultiRecipientEnvelope,
+        my_identities: Sequence[ICryptoKeyRef],
+        env: IMultiRecipientEnvelope,
         *,
         aad: Optional[bytes] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -287,8 +286,8 @@ class KeyringMreCrypto(MreCryptoBase):
 
     async def open_for(
         self,
-        my_identity: KeyRef,
-        env: MultiRecipientEnvelope,
+        my_identity: ICryptoKeyRef,
+        env: IMultiRecipientEnvelope,
         *,
         aad: Optional[bytes] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -297,13 +296,13 @@ class KeyringMreCrypto(MreCryptoBase):
 
     async def rewrap(
         self,
-        env: MultiRecipientEnvelope,
+        env: IMultiRecipientEnvelope,
         *,
-        add: Optional[Sequence[KeyRef]] = None,
+        add: Optional[Sequence[ICryptoKeyRef]] = None,
         remove: Optional[Sequence[RecipientId]] = None,
         recipient_alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> MultiRecipientEnvelope:
+    ) -> IMultiRecipientEnvelope:
         self._assert_env_shape(env)
         if recipient_alg not in (None, "KEYRING"):
             raise ValueError(
@@ -371,7 +370,7 @@ class KeyringMreCrypto(MreCryptoBase):
 
     async def _recover_cek_if_present(
         self,
-        env: MultiRecipientEnvelope,
+        env: IMultiRecipientEnvelope,
         shared: Mapping[str, bytes],
         opts: Optional[Mapping[str, object]],
     ) -> bytes:
@@ -384,8 +383,8 @@ class KeyringMreCrypto(MreCryptoBase):
 
     async def _recover_cek_for_env(
         self,
-        env: MultiRecipientEnvelope,
-        identities: Sequence[KeyRef],
+        env: IMultiRecipientEnvelope,
+        identities: Sequence[ICryptoKeyRef],
         shared: Mapping[str, bytes],
     ) -> bytes:
         meta = env.get("meta", {}) or {}
@@ -438,7 +437,7 @@ class KeyringMreCrypto(MreCryptoBase):
             raise ValueError("Envelope missing 'recipients' list.")
 
     def _extract_keyring_client(
-        self, keyref: KeyRef
+        self, keyref: ICryptoKeyRef
     ) -> Tuple[KeyringClient, Dict[str, bytes]]:
         if isinstance(keyref, dict) and keyref.get("kind") == "keyring_client":
             client = keyref.get("client")

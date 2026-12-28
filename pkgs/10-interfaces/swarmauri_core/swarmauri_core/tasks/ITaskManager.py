@@ -2,8 +2,8 @@
 
 from abc import ABC, abstractmethod
 
-from .models import TaskRecord
-from swarmauri_core.permissions import Permission
+from .ITaskRecord import ITaskRecord
+from swarmauri_core.permissions import IPermission
 
 
 class ITaskManager(ABC):
@@ -14,15 +14,15 @@ class ITaskManager(ABC):
         self,
         subject: str,
         tenant: str,
-        permissions: tuple[Permission, ...],
+        permissions: tuple[IPermission, ...],
         expires_at: int,
-    ) -> TaskRecord: ...
+    ) -> ITaskRecord: ...
 
     @abstractmethod
-    def pause(self, task_id: str) -> TaskRecord: ...
+    def pause(self, task_id: str) -> ITaskRecord: ...
 
     @abstractmethod
-    def resume(self, task_id: str) -> TaskRecord: ...
+    def resume(self, task_id: str) -> ITaskRecord: ...
 
     @abstractmethod
-    def stop(self, task_id: str) -> TaskRecord: ...
+    def stop(self, task_id: str) -> ITaskRecord: ...

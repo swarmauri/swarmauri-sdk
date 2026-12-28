@@ -5,7 +5,7 @@ from measurement_contracts import check
 from swarmauri_measurement_precision import PrecisionMeasurement
 from swarmauri_measurement_recall import RecallMeasurement
 from swarmauri_measurement_f1 import F1Measurement
-from swarmauri_core.measurements.types import ConfusionMatrix
+from swarmauri_measurementrecords_default import ConfusionMatrix
 
 
 @pytest.mark.unit

@@ -1,20 +1,20 @@
 import pytest
-
-from swarmauri_core.guardrails import (
-    AgentGuardrailContext,
-    GuardrailContext,
-    ToolGuardrailContext,
-)
+from swarmauri_core import guardrails
 
 
 @pytest.mark.unit
-def test_authoritative_context_fields():
-    ctx = ToolGuardrailContext(
-        "tool.execute", tool_name="actual", metadata={"tool_name": "other"}
-    )
-    assert isinstance(ctx, GuardrailContext)
-    assert ctx.metadata["tool_name"] == "actual"
-    step = AgentGuardrailContext(
-        "agent.step", iteration=2, metadata={"iteration": 1}
-    )
-    assert step.metadata["iteration"] == 2
+@pytest.mark.parametrize(
+    "name",
+    [
+        "AgentGuardrailContext",
+        "ToolGuardrailContext",
+        "ModelGuardrailContext",
+        "ModelProviderGuardrailContext",
+        "PipelineGuardrailContext",
+        "WorkflowGuardrailContext",
+    ],
+)
+def test_specialized_context_extends_common_contract(name):
+    interface = getattr(guardrails, "I" + name)
+    assert interface.__bases__ == (guardrails.IGuardrailContext,)
+    assert interface.__abstractmethods__ == {"to_payload", "revised"}

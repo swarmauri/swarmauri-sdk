@@ -103,7 +103,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 from swarmauri_measurement_observationagreement import (
     ObservationAgreementMeasurement,
 )
-from swarmauri_core.measurements.types import Observation
+from swarmauri_measurementrecords_default import Observation
 
 print(ObservationAgreementMeasurement().evaluate(Observation(True, None)))
 ```
@@ -128,7 +128,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 from swarmauri_measurement_observationagreement import (
     ObservationAgreementMeasurement,
 )
-from swarmauri_core.measurements.types import Observation
+from swarmauri_measurementrecords_default import Observation
 
 print(ObservationAgreementMeasurement().evaluate(Observation(True, False)))
 ```

@@ -8,6 +8,7 @@ from swarmauri_core.auth_idp.IOAuth21AppClient import IOAuth21AppClient
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
+@ComponentBase.register_model()
 class OAuth21AppClientBase(IOAuth21AppClient, ComponentBase):
     """Base class for OAuth 2.1 machine-to-machine token clients."""
 

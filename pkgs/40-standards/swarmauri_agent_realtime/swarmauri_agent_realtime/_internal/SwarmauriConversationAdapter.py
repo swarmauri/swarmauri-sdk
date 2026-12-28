@@ -1,5 +1,5 @@
+from swarmauri_standard.messages.AgentMessage import AgentMessage
 from swarmauri_base.conversations.ConversationBase import ConversationBase
-from swarmauri_base.messages.MessageBase import MessageBase
 
 from .RealtimeTurn import RealtimeTurn
 
@@ -15,5 +15,5 @@ class SwarmauriConversationAdapter:
         content = turn.output_text or turn.output_transcript
         if content:
             conversation.add_message(
-                MessageBase(content=content, role="assistant")
+                AgentMessage(content=content, role="assistant")
             )

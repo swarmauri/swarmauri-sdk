@@ -3,32 +3,40 @@
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from typing import Any, cast
+from typing import Any, ClassVar, Type, cast
 
 from pydantic import Field, PrivateAttr, SecretStr
 from swarmauri_base.billing import (
     BillingProviderBase,
-    BillingSpec,
-    CheckoutIntentRef,
-    CheckoutRequest,
     HostedCheckoutMixin,
-    InvoiceSpec,
     InvoicingMixin,
     MarketplaceMixin,
     OnlinePaymentsMixin,
-    PaymentIntentRequest,
-    PaymentRef,
-    PriceRef,
-    PriceSpec,
-    ProductRef,
-    ProductSpec,
     ProductsPricesMixin,
-    RefundRequest,
     RefundsMixin,
     RiskMixin,
-    SplitSpec,
     SubscriptionsMixin,
-    SubscriptionSpec,
+)
+from swarmauri_billingrecords_default import (
+    CheckoutIntentRef,
+    PaymentRef,
+    PriceRef,
+    ProductRef,
+)
+from swarmauri_core.billing import (
+    IBillingSpec,
+    ICheckoutIntentRef,
+    ICheckoutRequest,
+    IInvoiceSpec,
+    IPaymentIntentRequest,
+    IPaymentRef,
+    IPriceRef,
+    IPriceSpec,
+    IProductRef,
+    IProductSpec,
+    IRefundRequest,
+    ISplitSpec,
+    ISubscriptionSpec,
 )
 
 
@@ -44,6 +52,13 @@ class SquareBillingProvider(
     BillingProviderBase,
 ):
     """Concrete billing provider backed by the Square Python SDK."""
+
+    checkout_intent_ref_factory: ClassVar[Type[ICheckoutIntentRef]] = (
+        CheckoutIntentRef
+    )
+    payment_ref_factory: ClassVar[Type[IPaymentRef]] = PaymentRef
+    price_ref_factory: ClassVar[Type[IPriceRef]] = PriceRef
+    product_ref_factory: ClassVar[Type[IProductRef]] = ProductRef
 
     component_name: str = "square"
     access_token: SecretStr = Field(repr=False)
@@ -90,7 +105,7 @@ class SquareBillingProvider(
             raise RuntimeError(str(body["errors"]))
 
     @staticmethod
-    def _require(spec: BillingSpec | Any, field: str) -> Any:
+    def _require(spec: IBillingSpec | Any, field: str) -> Any:
         value = getattr(
             spec,
             "resolve",
@@ -105,8 +120,8 @@ class SquareBillingProvider(
     # ---------------------------------------------------------------- Products
     # & Prices
     def _create_product(
-        self, product_spec: ProductSpec, *, idempotency_key: str
-    ) -> ProductRef:
+        self, product_spec: IProductSpec, *, idempotency_key: str
+    ) -> IProductRef:
         sq = self._sq()
         name = self._require(product_spec, "name")
         description = product_spec.resolve("description") or ""
@@ -143,11 +158,11 @@ class SquareBillingProvider(
 
     def _create_price(
         self,
-        product: ProductRef,
-        price_spec: PriceSpec,
+        product: IProductRef,
+        price_spec: IPriceSpec,
         *,
         idempotency_key: str,
-    ) -> PriceRef:
+    ) -> IPriceRef:
         sq = self._sq()
         amount = int(self._require(price_spec, "unit_amount_minor"))
         currency = str(self._require(price_spec, "currency")).upper()
@@ -204,8 +219,8 @@ class SquareBillingProvider(
     # ---------------------------------------------------------------- Hosted
     # Checkout
     def _create_checkout(
-        self, price: PriceRef, request: CheckoutRequest
-    ) -> CheckoutIntentRef:
+        self, price: IPriceRef, request: ICheckoutRequest
+    ) -> ICheckoutIntentRef:
         sq = self._sq()
         response = sq.checkout.payment_links.create(
             idempotency_key=request.resolve("idempotency_key")
@@ -241,7 +256,9 @@ class SquareBillingProvider(
 
     # ---------------------------------------------------------------- Online
     # Payments
-    def _create_payment_intent(self, req: PaymentIntentRequest) -> PaymentRef:
+    def _create_payment_intent(
+        self, req: IPaymentIntentRequest
+    ) -> IPaymentRef:
         sq = self._sq()
         amount = int(self._require(req, "amount_minor"))
         currency = str(self._require(req, "currency")).upper()
@@ -267,7 +284,7 @@ class SquareBillingProvider(
 
     def _capture_payment(
         self, payment_id: str, *, idempotency_key: str | None = None
-    ) -> PaymentRef:
+    ) -> IPaymentRef:
         sq = self._sq()
         response = sq.payments.complete(payment_id)
         self._raise_if_error(response)
@@ -289,7 +306,7 @@ class SquareBillingProvider(
         *,
         reason: str | None = None,
         idempotency_key: str | None = None,
-    ) -> PaymentRef:
+    ) -> IPaymentRef:
         sq = self._sq()
         response = sq.payments.cancel(payment_id)
         self._raise_if_error(response)
@@ -308,7 +325,7 @@ class SquareBillingProvider(
     # ----------------------------------------------------------------
     # Subscriptions
     def _create_subscription(
-        self, spec: SubscriptionSpec, *, idempotency_key: str
+        self, spec: ISubscriptionSpec, *, idempotency_key: str
     ) -> Mapping[str, Any]:
         sq = self._sq()
         plan_id = spec.items[0].price_id
@@ -351,7 +368,7 @@ class SquareBillingProvider(
     # ----------------------------------------------------------------
     # Invoicing
     def _create_invoice(
-        self, spec: InvoiceSpec, *, idempotency_key: str
+        self, spec: IInvoiceSpec, *, idempotency_key: str
     ) -> Mapping[str, Any]:
         sq = self._sq()
         response = sq.invoices.create(
@@ -439,10 +456,10 @@ class SquareBillingProvider(
     # ----------------------------------------------------------------
     # Marketplace
     def _create_split(
-        self, spec: SplitSpec, *, idempotency_key: str
+        self, spec: ISplitSpec, *, idempotency_key: str
     ) -> Mapping[str, Any]:
         result = {
-            "split": spec.model_dump(mode="json"),
+            "split": spec.to_payload(),
             "provider": self.component_name,
         }
         return result
@@ -483,7 +500,11 @@ class SquareBillingProvider(
 
     # ---------------------------------------------------------------- Refunds
     def _create_refund(
-        self, payment: PaymentRef, req: RefundRequest, *, idempotency_key: str
+        self,
+        payment: IPaymentRef,
+        req: IRefundRequest,
+        *,
+        idempotency_key: str,
     ) -> Mapping[str, Any]:
         sq = self._sq()
         amount = req.amount_minor or payment.amount_minor

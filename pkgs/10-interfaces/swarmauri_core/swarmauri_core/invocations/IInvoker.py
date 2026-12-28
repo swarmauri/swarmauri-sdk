@@ -2,7 +2,9 @@
 
 from abc import ABC, abstractmethod
 
-from .models import InvocationRequest, InvocationContext, InvocationResult
+from .IInvocationRequest import IInvocationRequest
+from .IInvocationContext import IInvocationContext
+from .IInvocationResult import IInvocationResult
 
 
 class IInvoker(ABC):
@@ -10,5 +12,5 @@ class IInvoker(ABC):
 
     @abstractmethod
     async def invoke(
-        self, request: InvocationRequest, context: InvocationContext
-    ) -> InvocationResult: ...
+        self, request: IInvocationRequest, context: IInvocationContext
+    ) -> IInvocationResult: ...

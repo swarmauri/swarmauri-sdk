@@ -17,3 +17,6 @@ class DocumentBase(IDocument, ComponentBase):
         default=ResourceTypes.DOCUMENT.value, frozen=True
     )
     type: Literal["DocumentBase"] = "DocumentBase"
+
+    def get_content(self) -> str:
+        return self.content

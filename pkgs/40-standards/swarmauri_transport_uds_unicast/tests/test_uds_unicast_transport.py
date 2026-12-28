@@ -2,12 +2,7 @@ import asyncio
 from types import SimpleNamespace
 
 import pytest
-from swarmauri_core import transports
-
-transports.UnicastTransportMixin = type("UnicastTransportMixin", (), {})
-transports.PeerTransportMixin = type("PeerTransportMixin", (), {})
-
-from swarmauri_transport_uds_unicast import UdsUnicastTransport  # noqa: E402
+from swarmauri_transport_uds_unicast import UdsUnicastTransport
 
 
 def test_supports_declares_expected_capabilities() -> None:
@@ -168,3 +163,26 @@ async def test_stop_server_without_socket_path(tmp_path) -> None:
     await transport._stop_server()
 
     assert not path.exists()
+
+
+def test_clean_transport_import():
+    import subprocess
+    import sys
+
+    subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            "-c",
+            """
+from swarmauri_transport_uds_unicast import UdsUnicastTransport
+from swarmauri_base.transports.mixins import (
+    PeerTransportMixin, UnicastTransportMixin,
+)
+transport = UdsUnicastTransport("test.sock")
+assert isinstance(transport, PeerTransportMixin)
+assert isinstance(transport, UnicastTransportMixin)
+""",
+        ],
+        check=True,
+    )

@@ -36,7 +36,7 @@ Notes
 -----
 - AEAD nonces must obey each algorithm's requirements (e.g., 12 bytes for
   AES-GCM).
-- Providers MAY enforce ExportPolicy/KeyUse constraints carried in KeyRef.
+- Providers may enforce the export and usage policies on a key.
 """
 
 from __future__ import annotations
@@ -44,12 +44,10 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Iterable
 
-from .types import (
-    AEADCiphertext,
-    Alg,
-    KeyRef,
-    WrappedKey,
-)
+from .IAEADCiphertext import IAEADCiphertext
+from .ICryptoKeyRef import ICryptoKeyRef
+from .IWrappedKey import IWrappedKey
+from .types import Alg
 
 
 class ICrypto(ABC):
@@ -84,18 +82,18 @@ class ICrypto(ABC):
     @abstractmethod
     async def encrypt(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         pt: bytes,
         *,
         alg: Alg | None = None,
         aad: bytes | None = None,
         nonce: bytes | None = None,
-    ) -> AEADCiphertext:
+    ) -> IAEADCiphertext:
         """
         AEAD-encrypt 'pt' with the provided DEK 'key'.
 
         Parameters:
-          key   : KeyRef for a data-encryption key (DEK) usable with 'alg'.
+          key   : DEK reference for 'alg'.
           pt    : plaintext bytes.
           alg   : AEAD algorithm identifier; if None, provider chooses a
           default.
@@ -104,15 +102,15 @@ class ICrypto(ABC):
           nonce : algorithm-specific nonce/IV; provider MAY generate if None.
 
         Returns:
-          AEADCiphertext: (kid, version, alg, nonce, ct, tag[, aad])
+          IAEADCiphertext: (kid, version, alg, nonce, ct, tag[, aad])
         """
         ...
 
     @abstractmethod
     async def decrypt(
         self,
-        key: KeyRef,
-        ct: AEADCiphertext,
+        key: ICryptoKeyRef,
+        ct: IAEADCiphertext,
         *,
         aad: bytes | None = None,
     ) -> bytes:
@@ -129,18 +127,18 @@ class ICrypto(ABC):
     @abstractmethod
     async def wrap(
         self,
-        kek: KeyRef,
+        kek: ICryptoKeyRef,
         *,
         dek: bytes | None = None,
         wrap_alg: Alg | None = None,
         nonce: bytes | None = None,
         aad: bytes | None = None,
-    ) -> WrappedKey:
+    ) -> IWrappedKey:
         """
         Protect a DEK under a KEK.
 
         Parameters:
-          kek      : KeyRef for the key-encryption key (KEK).
+          kek      : ICryptoKeyRef for the key-encryption key (KEK).
           dek      : raw DEK bytes to wrap. If None, provider MAY generate a
           new DEK.
           wrap_alg : wrapping algorithm identifier; provider MAY default if
@@ -149,7 +147,7 @@ class ICrypto(ABC):
           aad      : optional additional authenticated data bound to the wrap.
 
         Returns:
-          WrappedKey: opaque blob + metadata to later recover the DEK.
+          IWrappedKey: opaque blob + metadata to later recover the DEK.
 
         Notes:
           - Providers SHOULD honor ExportPolicy/KeyUse from both KEK and DEK
@@ -162,8 +160,8 @@ class ICrypto(ABC):
     @abstractmethod
     async def unwrap(
         self,
-        kek: KeyRef,
-        wrapped: WrappedKey,
+        kek: ICryptoKeyRef,
+        wrapped: IWrappedKey,
         *,
         aad: bytes | None = None,
     ) -> bytes:
@@ -188,7 +186,7 @@ class ICrypto(ABC):
     @abstractmethod
     async def seal(
         self,
-        recipient: KeyRef,
+        recipient: ICryptoKeyRef,
         pt: bytes,
         *,
         alg: Alg | None = None,
@@ -212,7 +210,7 @@ class ICrypto(ABC):
     @abstractmethod
     async def unseal(
         self,
-        recipient_priv: KeyRef,
+        recipient_priv: ICryptoKeyRef,
         sealed: bytes,
         *,
         alg: Alg | None = None,
@@ -232,7 +230,7 @@ class ICrypto(ABC):
     @abstractmethod
     async def encaps(
         self,
-        recipient: KeyRef,
+        recipient: ICryptoKeyRef,
         *,
         alg: Alg | None = None,
     ) -> tuple[bytes, bytes]:
@@ -251,7 +249,7 @@ class ICrypto(ABC):
     @abstractmethod
     async def decaps(
         self,
-        recipient_priv: KeyRef,
+        recipient_priv: ICryptoKeyRef,
         encapsulated_key: bytes,
         *,
         alg: Alg | None = None,

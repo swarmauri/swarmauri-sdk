@@ -10,14 +10,14 @@ from pydantic import Field, PrivateAttr
 from swarmauri_base.agents.AgentBase import AgentBase
 from swarmauri_base.agents.ExecutionAgentBase import ExecutionAgentBase
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_core.decisions import (
+from swarmauri_decisionrecords_default import (
     Decision,
-    IDecisionProvider,
-    Observation,
+    DecisionObservation,
     PendingInteraction,
 )
+from swarmauri_core.decisions import IDecisionProvider
 from swarmauri_core.executions import IExecutionController
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 from swarmauri_core.skills.ISkill import ISkill
 from swarmauri_core.tasks import ITaskManager, ITaskStore
 
@@ -280,7 +280,7 @@ class ExecutionAgent(ExecutionAgentBase):
         run.busy = True
         try:
             choices = self._choices(progress)
-            observation = Observation(
+            observation = DecisionObservation(
                 task_id,
                 run.objective,
                 tuple(progress.states.items()),
@@ -344,7 +344,7 @@ class ExecutionAgent(ExecutionAgentBase):
                         "approve",
                         target,
                         f"Allow {snap.driver} to advance {target} "
-                        f"for {binding.permission.resource} "
+                        f"for {binding.permission.target} "
                         f"at revision {snap.revision}?",
                     )
                     run.history.append(request)

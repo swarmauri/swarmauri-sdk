@@ -3,31 +3,39 @@
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from typing import Any
+from typing import Any, ClassVar, Type
 
 from pydantic import Field, PrivateAttr, SecretStr
 from swarmauri_base.billing import (
     BillingProviderBase,
-    CheckoutIntentRef,
-    CheckoutRequest,
     HostedCheckoutMixin,
-    InvoiceSpec,
     InvoicingMixin,
     MarketplaceMixin,
     OnlinePaymentsMixin,
-    PaymentIntentRequest,
-    PaymentRef,
-    PriceRef,
-    PriceSpec,
-    ProductRef,
-    ProductSpec,
     ProductsPricesMixin,
-    RefundRequest,
     RefundsMixin,
     RiskMixin,
-    SplitSpec,
     SubscriptionsMixin,
-    SubscriptionSpec,
+)
+from swarmauri_billingrecords_default import (
+    CheckoutIntentRef,
+    PaymentRef,
+    PriceRef,
+    ProductRef,
+)
+from swarmauri_core.billing import (
+    ICheckoutIntentRef,
+    ICheckoutRequest,
+    IInvoiceSpec,
+    IPaymentIntentRequest,
+    IPaymentRef,
+    IPriceRef,
+    IPriceSpec,
+    IProductRef,
+    IProductSpec,
+    IRefundRequest,
+    ISplitSpec,
+    ISubscriptionSpec,
 )
 
 
@@ -43,6 +51,13 @@ class PaystackBillingProvider(
     BillingProviderBase,
 ):
     """Billing provider backed by the Paystack Python SDK."""
+
+    checkout_intent_ref_factory: ClassVar[Type[ICheckoutIntentRef]] = (
+        CheckoutIntentRef
+    )
+    payment_ref_factory: ClassVar[Type[IPaymentRef]] = PaymentRef
+    price_ref_factory: ClassVar[Type[IPriceRef]] = PriceRef
+    product_ref_factory: ClassVar[Type[IProductRef]] = ProductRef
 
     component_name: str = "paystack"
     secret_key: SecretStr = Field(repr=False)
@@ -83,8 +98,8 @@ class PaystackBillingProvider(
     # ---------------------------------------------------------------- Products
     # & Prices
     def _create_product(
-        self, product_spec: ProductSpec, *, idempotency_key: str
-    ) -> ProductRef:
+        self, product_spec: IProductSpec, *, idempotency_key: str
+    ) -> IProductRef:
         self._ensure()
         payload = (
             product_spec.payload
@@ -112,11 +127,11 @@ class PaystackBillingProvider(
 
     def _create_price(
         self,
-        product: ProductRef,
-        price_spec: PriceSpec,
+        product: IProductRef,
+        price_spec: IPriceSpec,
         *,
         idempotency_key: str,
-    ) -> PriceRef:
+    ) -> IPriceRef:
         self._ensure()
         resp = self._product.create(
             name=f"{product.id}-sku",
@@ -141,8 +156,8 @@ class PaystackBillingProvider(
     # ---------------------------------------------------------------- Hosted
     # Checkout
     def _create_checkout(
-        self, price: PriceRef, request: CheckoutRequest
-    ) -> CheckoutIntentRef:
+        self, price: IPriceRef, request: ICheckoutRequest
+    ) -> ICheckoutIntentRef:
         self._ensure()
         init = self._tx.initialize(
             reference=request.idempotency_key or f"chk-{price.id}",
@@ -168,7 +183,9 @@ class PaystackBillingProvider(
 
     # ---------------------------------------------------------------- Online
     # Payments
-    def _create_payment_intent(self, req: PaymentIntentRequest) -> PaymentRef:
+    def _create_payment_intent(
+        self, req: IPaymentIntentRequest
+    ) -> IPaymentRef:
         self._ensure()
         metadata = dict(req.metadata or {})
         init = self._tx.initialize(
@@ -190,7 +207,7 @@ class PaystackBillingProvider(
 
     def _capture_payment(
         self, payment_id: str, *, idempotency_key: str | None = None
-    ) -> PaymentRef:
+    ) -> IPaymentRef:
         ref = PaymentRef(
             id=payment_id,
             status="not_applicable",
@@ -205,7 +222,7 @@ class PaystackBillingProvider(
         *,
         reason: str | None = None,
         idempotency_key: str | None = None,
-    ) -> PaymentRef:
+    ) -> IPaymentRef:
         ref = PaymentRef(
             id=payment_id,
             status="canceled_requested",
@@ -217,7 +234,7 @@ class PaystackBillingProvider(
     # ----------------------------------------------------------------
     # Subscriptions
     def _create_subscription(
-        self, spec: SubscriptionSpec, *, idempotency_key: str
+        self, spec: ISubscriptionSpec, *, idempotency_key: str
     ) -> Mapping[str, Any]:
         self._ensure()
         if not spec.items:
@@ -262,7 +279,7 @@ class PaystackBillingProvider(
     # ----------------------------------------------------------------
     # Invoicing
     def _create_invoice(
-        self, spec: InvoiceSpec, *, idempotency_key: str
+        self, spec: IInvoiceSpec, *, idempotency_key: str
     ) -> Mapping[str, Any]:
         self._ensure()
         amount = sum((line.amount_minor or 0) for line in spec.line_items)
@@ -331,7 +348,7 @@ class PaystackBillingProvider(
     # ----------------------------------------------------------------
     # Marketplace
     def _create_split(
-        self, spec: SplitSpec, *, idempotency_key: str
+        self, spec: ISplitSpec, *, idempotency_key: str
     ) -> Mapping[str, Any]:
         self._ensure()
         entries = [
@@ -343,7 +360,7 @@ class PaystackBillingProvider(
             )
         sp = self._split.create(
             name=spec.name,
-            type=spec.type or "percentage",
+            type=spec.billing_type or "percentage",
             currency=spec.currency.upper(),
             subaccounts=entries,
             bearer_type="account",
@@ -386,7 +403,11 @@ class PaystackBillingProvider(
 
     # ---------------------------------------------------------------- Refunds
     def _create_refund(
-        self, payment: PaymentRef, req: RefundRequest, *, idempotency_key: str
+        self,
+        payment: IPaymentRef,
+        req: IRefundRequest,
+        *,
+        idempotency_key: str,
     ) -> Mapping[str, Any]:
         self._ensure()
         metadata = dict(req.metadata or {})

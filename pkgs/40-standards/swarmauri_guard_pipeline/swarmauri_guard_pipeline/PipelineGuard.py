@@ -3,10 +3,11 @@ from typing import Literal
 from pydantic import Field, StrictStr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guards import GuardBase
+from swarmauri_guardrailrecords_default import GuardrailResult
 from swarmauri_core.guardrails import (
-    GuardrailContext,
     IGuardrail,
-    PipelineGuardrailContext,
+    IGuardrailContext,
+    IPipelineGuardrailContext,
 )
 
 
@@ -14,6 +15,7 @@ from swarmauri_core.guardrails import (
 class PipelineGuard(GuardBase):
     """Apply pipeline policies to matching contexts."""
 
+    result_factory = GuardrailResult
     type: Literal["PipelineGuard"] = "PipelineGuard"
 
     guardrails: tuple[IGuardrail, ...] = Field(
@@ -24,9 +26,9 @@ class PipelineGuard(GuardBase):
     )
 
     def policies_for(
-        self, context: GuardrailContext
+        self, context: IGuardrailContext
     ) -> tuple[IGuardrail, ...]:
-        if not isinstance(context, PipelineGuardrailContext):
+        if not isinstance(context, IPipelineGuardrailContext):
             return ()
         if (
             self.pipeline_ids is not None

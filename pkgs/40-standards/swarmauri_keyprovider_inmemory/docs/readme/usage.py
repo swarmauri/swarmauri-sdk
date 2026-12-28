@@ -1,12 +1,8 @@
 import asyncio
 
-from swarmauri_core.key_providers.types import (
-    ExportPolicy,
-    KeyAlg,  # optional, not enforced by the provider
-    KeyClass,
-    KeySpec,
-    KeyUse,
-)
+from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_keyspec_default import KeySpec
 from swarmauri_keyprovider_inmemory import InMemoryKeyProvider
 
 

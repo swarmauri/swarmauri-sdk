@@ -26,6 +26,10 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
+    "swarmauri_cryptorecords_default",
+    "swarmauri_keyspec_default",
+    "swarmauri_signingrecords_default",
+
     "swarmauri_core",
     "swarmauri_base",
     "swarmauri_keyprovider_inmemory",
@@ -85,6 +89,9 @@ plugins = [
 packages = [{ include = "MediaSigner" }]
 
 [tool.uv.sources]
+swarmauri_cryptorecords_default = { workspace = true }
+swarmauri_keyspec_default = { workspace = true }
+swarmauri_signingrecords_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_keyprovider_inmemory = { workspace = true }

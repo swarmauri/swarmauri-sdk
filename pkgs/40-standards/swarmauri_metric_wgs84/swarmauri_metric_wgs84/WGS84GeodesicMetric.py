@@ -4,7 +4,7 @@ from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.metrics.MetricBase import MetricBase
 from swarmauri_base.metrics.MetricChecksMixin import MetricChecksMixin
-from swarmauri_core.geo_stores import GeoPoint
+from swarmauri_core.geo_stores import IGeoPoint
 
 # WGS84 ellipsoid constants.
 _A = 6_378_137.0
@@ -86,7 +86,7 @@ class WGS84GeodesicMetric(MetricChecksMixin, MetricBase):
 
     type: Literal["WGS84GeodesicMetric"] = "WGS84GeodesicMetric"
 
-    def distance(self, x: GeoPoint, y: GeoPoint) -> float:
+    def distance(self, x: IGeoPoint, y: IGeoPoint) -> float:
         if x == y:
             return 0.0
         # Stable ordering fixes the symmetry of floating-point evaluation.

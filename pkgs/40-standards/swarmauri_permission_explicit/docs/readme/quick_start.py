@@ -1,4 +1,4 @@
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 from swarmauri_permission_explicit import ExplicitPermissionPolicy
 
 policy = ExplicitPermissionPolicy()

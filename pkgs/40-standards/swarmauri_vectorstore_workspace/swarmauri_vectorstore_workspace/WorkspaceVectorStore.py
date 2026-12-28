@@ -1,3 +1,5 @@
+from swarmauri_vector_default import Vector
+from swarmauri_document_default import Document
 from hashlib import sha256
 import json
 from threading import RLock
@@ -5,12 +7,10 @@ from typing import Literal, Sequence
 
 from pydantic import ConfigDict, Field, PrivateAttr
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.documents.DocumentBase import DocumentBase
 from swarmauri_base.vector_stores import (
     VectorStoreBase,
     VectorStoreRetrieveMixin,
 )
-from swarmauri_base.vectors.VectorBase import VectorBase
 from swarmauri_core.documents.IDocument import IDocument
 from swarmauri_core.vector_stores.IVectorStore import IVectorStore
 from swarmauri_embedding_workspace.WorkspaceEmbedding import (
@@ -68,11 +68,11 @@ class WorkspaceVectorStore(VectorStoreBase):
     def _commit(
         self, previous: IDocument | None, files: dict[str, list[str]]
     ) -> None:
-        marker = DocumentBase(
+        marker = Document(
             id=self._manifest_id,
             content="Workspace index manifest",
             metadata={"schema": self._schema, "files": files},
-            embedding=VectorBase(
+            embedding=Vector(
                 value=[1.0] + [0.0] * (self.embedding.dimensions - 1)
             ),
         )
@@ -124,7 +124,7 @@ class WorkspaceVectorStore(VectorStoreBase):
                     json.dumps([metadata, chunk.content], sort_keys=True)
                 )
                 documents.append(
-                    DocumentBase(
+                    Document(
                         id=identity,
                         content=chunk.content,
                         metadata=metadata,

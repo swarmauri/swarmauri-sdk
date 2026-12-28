@@ -3,12 +3,8 @@ from typing import Literal
 from pydantic import ConfigDict, PrivateAttr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.key_providers.KeyProviderBase import KeyProviderBase
-from swarmauri_core.crypto.types import (
-    ExportPolicy,
-    KeyRef,
-    KeyType,
-    KeyUse,
-)
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
 
 
 @ComponentBase.register_model()

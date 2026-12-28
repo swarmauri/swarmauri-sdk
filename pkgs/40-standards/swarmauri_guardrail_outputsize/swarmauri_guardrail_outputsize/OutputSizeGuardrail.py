@@ -4,10 +4,8 @@ from typing import Literal
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails import GuardrailBase
-from swarmauri_core.guardrails import (
-    GuardrailContext,
-    GuardrailResult,
-)
+from swarmauri_core.guardrails import IGuardrailContext, IGuardrailResult
+from swarmauri_guardrailrecords_default import GuardrailResult
 
 
 @ComponentBase.register_type(GuardrailBase, "OutputSizeGuardrail")
@@ -18,7 +16,7 @@ class OutputSizeGuardrail(GuardrailBase):
 
     max_bytes: int = Field(ge=0, strict=True)
 
-    def evaluate(self, context: GuardrailContext) -> GuardrailResult:
+    def evaluate(self, context: IGuardrailContext) -> IGuardrailResult:
         value = context.output
         if value is None:
             return GuardrailResult(False, "Missing output")

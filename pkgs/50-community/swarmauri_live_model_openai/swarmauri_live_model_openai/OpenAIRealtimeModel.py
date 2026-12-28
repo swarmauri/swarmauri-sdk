@@ -1,9 +1,7 @@
+from swarmauri_livecapabilities_default import LiveCapabilities
 from typing import Any, Literal
 from pydantic import ConfigDict, Field
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.live_models.LiveCapabilitiesBase import (
-    LiveCapabilitiesBase,
-)
 from swarmauri_base.live_models.LiveConfigBase import LiveConfigBase
 from swarmauri_base.live_models.LiveModelBase import LiveModelBase
 from swarmauri_provider_openai import OpenAIProvider
@@ -18,8 +16,8 @@ class OpenAIRealtimeModel(LiveModelBase):
     name: str = "gpt-realtime"
     provider: OpenAIProvider = Field(default_factory=OpenAIProvider)
     transport: Any = Field(default_factory=WebSocketClient, exclude=True)
-    capabilities: LiveCapabilitiesBase = Field(
-        default_factory=lambda: LiveCapabilitiesBase(
+    capabilities: LiveCapabilities = Field(
+        default_factory=lambda: LiveCapabilities(
             input_modalities=frozenset({"text", "audio", "image"}),
             output_modalities=frozenset({"text", "audio"}),
             features=frozenset({"tools", "transcription"}),

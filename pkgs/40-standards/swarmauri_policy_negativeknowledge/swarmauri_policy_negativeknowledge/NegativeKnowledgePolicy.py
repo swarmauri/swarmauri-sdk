@@ -1,7 +1,11 @@
+from swarmauri_core.guardrails.IGuardrailContext import IGuardrailContext
+from swarmauri_core.guardrails.IGuardrailResult import IGuardrailResult
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails.GuardrailBase import GuardrailBase
-from swarmauri_core.guardrails import GuardrailContext, GuardrailResult
+from swarmauri_guardrailrecords_default import (
+    GuardrailResult,
+)
 from pydantic import Field, model_validator
 
 
@@ -22,7 +26,7 @@ class NegativeKnowledgePolicy(GuardrailBase):
             raise ValueError("Empty identity or scope")
         return self
 
-    def evaluate(self, context: GuardrailContext) -> GuardrailResult:
+    def evaluate(self, context: IGuardrailContext) -> IGuardrailResult:
         key = context.input
         scope = context.metadata.get("scope")
         if context.operation != "propose" or not all(

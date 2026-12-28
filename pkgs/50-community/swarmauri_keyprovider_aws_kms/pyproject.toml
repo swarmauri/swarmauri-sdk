@@ -27,6 +27,8 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
+    "swarmauri_keyspec_default>=0.1.0,<0.2",
+    "swarmauri_cryptorecords_default>=0.1.0,<0.2",
     "boto3>=1.28.0",
     "swarmauri_core",
     "swarmauri_base",
@@ -57,6 +59,8 @@ license-files = ["LICENSE", "NOTICE"]
 perf = ["pytest-benchmark>=4.0.0"]
 
 [tool.uv.sources]
+swarmauri_cryptorecords_default = { workspace = true }
+swarmauri_keyspec_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_standard = { workspace = true }

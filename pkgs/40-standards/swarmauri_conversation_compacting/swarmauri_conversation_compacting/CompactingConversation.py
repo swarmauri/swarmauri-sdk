@@ -5,6 +5,7 @@ from swarmauri_base.conversations.ConversationBase import ConversationBase
 from swarmauri_base.conversations.ConversationCompactionMixin import (
     ConversationCompactionMixin,
 )
+from swarmauri_compactionplan_default import CompactionPlan
 from swarmauri_standard.messages.AgentMessage import AgentMessage
 
 
@@ -12,6 +13,7 @@ from swarmauri_standard.messages.AgentMessage import AgentMessage
 class CompactingConversation(ConversationCompactionMixin):
     """Expose a rolling summary and the retained conversation messages."""
 
+    plan_factory = CompactionPlan
     type: Literal["CompactingConversation"] = "CompactingConversation"
 
     def _summary_message(self, summary: str) -> AgentMessage:

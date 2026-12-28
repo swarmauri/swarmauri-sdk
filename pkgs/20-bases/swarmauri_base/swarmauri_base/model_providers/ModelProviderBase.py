@@ -24,16 +24,10 @@ class ModelProviderBase(GuardrailMixin, IModelProvider, ComponentBase):
     project: str | None = None
     region: str | None = None
     default_headers: dict[str, str] = Field(default_factory=dict)
-    endpoints: ProviderEndpointBase = Field(
-        default_factory=ProviderEndpointBase
-    )
-    auth: ProviderAuthBase = Field(
-        default_factory=ProviderAuthBase, exclude=True
-    )
-    catalog: ModelCatalogBase = Field(default_factory=ModelCatalogBase)
-    error_mapper: ProviderErrorMapperBase = Field(
-        default_factory=ProviderErrorMapperBase
-    )
+    endpoints: ProviderEndpointBase
+    auth: ProviderAuthBase = Field(exclude=True)
+    catalog: ModelCatalogBase
+    error_mapper: ProviderErrorMapperBase
     timeout: float = Field(default=600.0, gt=0)
     max_retries: int = Field(default=3, ge=0)
     options: dict[str, Any] = Field(default_factory=dict)

@@ -7,13 +7,9 @@ from swarmauri_keyprovider_hierarchical import (
     CreateRule,
 )
 from swarmauri_keyprovider_local import LocalKeyProvider
-from swarmauri_core.key_providers.types import (
-    ExportPolicy,
-    KeyAlg,
-    KeyClass,
-    KeySpec,
-    KeyUse,
-)
+from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_keyspec_default import KeySpec
 
 
 async def main() -> None:

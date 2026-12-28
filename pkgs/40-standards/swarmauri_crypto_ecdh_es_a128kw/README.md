@@ -46,7 +46,7 @@ Choose `swarmauri_crypto_ecdh_es_a128kw` when your integration needs eCDH-ES+A12
 ### Features
 
 - Implements the JSON Web Encryption ECDH-ES key agreement combined with AES Key Wrap using a 128-bit KEK (`ECDH-ES+A128KW`).
-- Accepts `KeyRef` objects whose `public` attribute carries an EC public key in PEM format for wrapping and whose `material` attribute provides the corresponding private key for unwrapping.
+- Accepts `CryptoKeyRef` objects whose `public` attribute carries an EC public key in PEM format for wrapping and whose `material` attribute provides the corresponding private key for unwrapping.
 - Derives a one-time key-encryption key via Concat KDF with SHA-256 and serializes results as JSON containing the ephemeral public key (`epk`) and wrapped DEK (`kw`), both Base64URL encoded.
 - Generates a fresh 16-byte DEK when one is not provided so you can delegate symmetric key generation to the provider.
 
@@ -97,7 +97,7 @@ The example below creates a recipient EC key pair, wraps a deterministic 128-bit
 
 - `wrap` derives an ephemeral ECDH shared secret with the recipient public key, hashes it with Concat KDF (SHA-256) to produce a 128-bit KEK, and AES-KW wraps the provided DEK.
 - The returned `WrappedKey` stores a JSON document containing the ephemeral public key (`epk`) and the wrapped DEK (`kw`), both Base64URL encoded.
-- `unwrap` repeats the derivation using the recipient private key (`KeyRef.material`) and returns the original DEK bytes.
+- `unwrap` repeats the derivation using the recipient private key (`CryptoKeyRef.material`) and returns the original DEK bytes.
 
 #### Example
 
@@ -109,18 +109,20 @@ import asyncio
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 from swarmauri_crypto_ecdh_es_a128kw import ECDHESA128KWCrypto
 
 
-def make_recipient_key() -> KeyRef:
+def make_recipient_key() -> ICryptoKeyRef:
     private_key = ec.generate_private_key(ec.SECP256R1())
     public_key = private_key.public_key()
 
-    return KeyRef(
+    return CryptoKeyRef(
         kid="recipient-key",
         version=1,
-        type=KeyType.EC,
+        key_type=KeyType.EC,
         uses=(KeyUse.WRAP, KeyUse.UNWRAP),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=private_key.private_bytes(
@@ -170,18 +172,20 @@ import asyncio
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 from swarmauri_crypto_ecdh_es_a128kw import ECDHESA128KWCrypto
 
 
-def make_recipient_key() -> KeyRef:
+def make_recipient_key() -> ICryptoKeyRef:
     private_key = ec.generate_private_key(ec.SECP256R1())
     public_key = private_key.public_key()
 
-    return KeyRef(
+    return CryptoKeyRef(
         kid="recipient-key",
         version=1,
-        type=KeyType.EC,
+        key_type=KeyType.EC,
         uses=(KeyUse.WRAP, KeyUse.UNWRAP),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=private_key.private_bytes(

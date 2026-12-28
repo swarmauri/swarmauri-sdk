@@ -7,26 +7,26 @@ describes the work. Package moves and runtime changes land separately.
 ## Current inventory
 
 The [per-package inventory](base-and-standards-runtime-dependencies.csv)
-covers the 606 active workspace members in layers 20, 30 and 40 at
-[6afeb2a753](https://github.com/swarmauri/swarmauri-sdk/commit/6afeb2a753a6edf5979693a04397ece1d1119364),
-including the storage changes in #6539. The previous development checkout
+covers the 640 active workspace members in layers 20, 30 and 40 at
+[9431695441](https://github.com/swarmauri/swarmauri-sdk/commit/943169544144fb24d84eef400481ad5240a6fa19),
+including the concrete records in #6537. The previous development checkout
 covered 217 packages. The different scopes preclude a direct growth comparison.
 
 | Layer | Members | Direct external | Direct or optional external | Reachable external | Beyond core/base |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 20 base | 1 | 1 | 1 | 1 | 0 |
-| 30 kernel | 6 | 4 | 4 | 6 | 2 |
-| 40 standards | 599 | 256 | 266 | 596 | 150 |
-| Total | 606 | 261 | 271 | 603 | 152 |
+| 30 kernel | 40 | 5 | 5 | 40 | 2 |
+| 40 standards | 599 | 377 | 267 | 597 | 164 |
+| Total | 640 | 263 | 273 | 638 | 166 |
 
-Each count refers to packages. The direct requirements span 51 distinct
+Each count refers to packages. The direct requirements span 52 distinct
 external distributions. Counts include approved dependencies so that policy
 changes do not change the measured baseline.
 
 ### How to refresh
 
 1. Read the members listed in `pkgs/pyproject.toml` and normalize project
-   names across all 817 workspace distributions at the pinned commit.
+   names across all 851 workspace distributions at the pinned commit.
 2. Evaluate runtime requirement markers for CPython 3.12 on Linux x86-64.
    Record external requirements in published extras separately. Exclude
    build and development groups.
@@ -47,7 +47,7 @@ A required third-party implementation outside the baseline and this exception
 places tools, agents and toolkits in community. Caller-supplied providers and
 unrequested optional extras do not count.
 
-Of 31 layer-40 tools, agents and toolkits beyond the baseline, 25 reach
+Of 43 layer-40 tools, agents and toolkits beyond the baseline, 37 reach
 additional dependencies only via the standard kernel. Reassess these after
 the kernel cleanup. The six remaining cases have independent paths.
 
@@ -62,13 +62,13 @@ the kernel cleanup. The six remaining cases have independent paths.
 
 ## Phased implementation
 
-1. **Move the three confirmed integrations.** Update the workspace, catalog,
+1. **Move the three confirmed integrations (#6541).** Update the workspace, catalog,
    facade registration and extras, examples and README metadata together.
    Test both WIMSE exports and both plotting tools. Verify installed entry
    points and ensure the default facade does not pull in Matplotlib.
 2. **Reduce the standard kernel.** Trace consumers of HTTP, file, image and
    numeric helpers. Remove duplicate requirements after checking effective
-   constraints, including h11 and pycparser. Measure the 25 kernel-only
+   constraints, including h11 and pycparser. Measure the 37 kernel-only
    cases again and document any remaining independent dependencies.
 3. **Isolate framework and provider integrations.** Check Starlette and
    FastAPI middleware against SDK dispatch protocols, including incremental

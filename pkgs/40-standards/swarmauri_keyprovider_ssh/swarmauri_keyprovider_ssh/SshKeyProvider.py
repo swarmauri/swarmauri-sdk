@@ -23,13 +23,12 @@ from cryptography.hazmat.primitives.serialization import (
 )
 
 from swarmauri_base.key_providers.KeyProviderBase import KeyProviderBase
-from swarmauri_core.key_providers.types import (
-    KeySpec,
-    KeyAlg,
-    KeyClass,
-    ExportPolicy,
-)
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_core.key_providers import IKeySpec
+from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_base.crypto.enums import ExportPolicy
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 def _b64u(b: bytes) -> str:
@@ -83,11 +82,11 @@ def _fingerprint(ssh_pub: bytes) -> str:
 class SshKeyProvider(KeyProviderBase):
     """Manage SSH keys and expose them as JWK or JWKS documents.
 
-    create_key(spec) -> KeyRef:
+    create_key(spec) -> CryptoKeyRef:
         Generate a new key pair according to ``spec``.
-    import_key(spec, material, public=None) -> KeyRef:
+    import_key(spec, material, public=None) -> CryptoKeyRef:
         Register an existing key from PEM or OpenSSH data.
-    rotate_key(kid, spec_overrides=None) -> KeyRef:
+    rotate_key(kid, spec_overrides=None) -> CryptoKeyRef:
         Create a new version for the given ``kid``.
     jwks(prefix_kids=None) -> dict:
         Return all managed keys as a JWKS structure.
@@ -97,7 +96,7 @@ class SshKeyProvider(KeyProviderBase):
 
     def __init__(self) -> None:
         super().__init__()
-        self._store: Dict[str, Dict[int, KeyRef]] = {}
+        self._store: Dict[str, Dict[int, ICryptoKeyRef]] = {}
 
     def supports(self) -> Mapping[str, Iterable[str]]:
         return {
@@ -117,7 +116,7 @@ class SshKeyProvider(KeyProviderBase):
             ),
         }
 
-    async def create_key(self, spec: KeySpec) -> KeyRef:
+    async def create_key(self, spec: IKeySpec) -> ICryptoKeyRef:
         if spec.klass != KeyClass.asymmetric:
             raise ValueError("SshKeyProvider only creates asymmetric keys")
         kid = hashlib.sha256(os.urandom(16)).hexdigest()[:16]
@@ -136,10 +135,10 @@ class SshKeyProvider(KeyProviderBase):
         pem = _pem_priv(sk)
         ssh_pub = _ssh_pub_bytes(sk.public_key())
 
-        ref = KeyRef(
+        ref = CryptoKeyRef(
             kid=kid,
             version=version,
-            type="OPAQUE",
+            key_type="opaque",
             uses=spec.uses,
             export_policy=spec.export_policy,
             public=ssh_pub,
@@ -157,8 +156,12 @@ class SshKeyProvider(KeyProviderBase):
         return ref
 
     async def import_key(
-        self, spec: KeySpec, material: bytes, *, public: Optional[bytes] = None
-    ) -> KeyRef:
+        self,
+        spec: IKeySpec,
+        material: bytes,
+        *,
+        public: Optional[bytes] = None,
+    ) -> ICryptoKeyRef:
         kid = hashlib.sha256(
             material if material else (public or b"")
         ).hexdigest()[:16]
@@ -175,10 +178,10 @@ class SshKeyProvider(KeyProviderBase):
                 )
             )
 
-        ref = KeyRef(
+        ref = CryptoKeyRef(
             kid=kid,
             version=1,
-            type="OPAQUE",
+            key_type="opaque",
             uses=spec.uses,
             export_policy=spec.export_policy,
             public=ssh_pub,
@@ -198,7 +201,7 @@ class SshKeyProvider(KeyProviderBase):
 
     async def rotate_key(
         self, kid: str, *, spec_overrides: Optional[dict] = None
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         if kid not in self._store:
             raise KeyError("unknown kid")
         latest = max(self._store[kid])
@@ -214,9 +217,7 @@ class SshKeyProvider(KeyProviderBase):
             tags=base.tags,
         )
         new = await self.create_key(spec)
-        new = new.__class__(
-            **{**new.__dict__, "kid": kid, "version": latest + 1}
-        )
+        new = new.revised(kid=kid, version=latest + 1)
         self._store[kid][latest + 1] = new
         return new
 
@@ -239,7 +240,7 @@ class SshKeyProvider(KeyProviderBase):
         version: Optional[int] = None,
         *,
         include_secret: bool = False,
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         bucket = self._store[kid]
         v = version or max(bucket)
         return bucket[v]

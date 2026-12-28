@@ -5,7 +5,8 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Any, Mapping
 
-from .protos import CouponSpecProto, PromotionSpecProto
+from .ICouponSpec import ICouponSpec
+from .IPromotionSpec import IPromotionSpec
 
 
 class IPromotions(ABC):
@@ -13,12 +14,12 @@ class IPromotions(ABC):
 
     @abstractmethod
     def create_coupon(
-        self, spec: CouponSpecProto, *, idempotency_key: str
+        self, spec: ICouponSpec, *, idempotency_key: str
     ) -> Mapping[str, Any]:
         """Create a coupon."""
 
     @abstractmethod
     def create_promotion(
-        self, spec: PromotionSpecProto, *, idempotency_key: str
+        self, spec: IPromotionSpec, *, idempotency_key: str
     ) -> Mapping[str, Any]:
         """Create a promotion."""

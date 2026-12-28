@@ -1,15 +1,13 @@
 """Exercise direct dispatch through the public invocation contract."""
 
-from dataclasses import replace
-
 import pytest
-from swarmauri_core.invocations import (
+from swarmauri_invocationrecords_default import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
     InvocationResult,
 )
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 from swarmauri_invoker_direct import DirectInvoker
 
 permission = Permission("read", "brief", "studio")
@@ -38,7 +36,7 @@ async def test_binding_rejects_before_dispatch(change):
         edge=edge, handler=lambda **kw: pytest.fail("unexpected dispatch")
     )
     with pytest.raises(PermissionError):
-        await invoker.invoke(replace(request, **change), context)
+        await invoker.invoke(request.revised(**change), context)
 
 
 @pytest.mark.unit
@@ -48,15 +46,15 @@ async def test_sync_value_and_exceptions():
     )
     assert await invoker.invoke(request, context) == InvocationResult("id", 0)
     with pytest.raises(PermissionError):
-        await invoker.invoke(request, replace(context, actor="guest"))
+        await invoker.invoke(request, context.revised(actor="guest"))
     with pytest.raises(PermissionError):
         await DirectInvoker(
-            edge=replace(edge, delegated=True), handler=str
+            edge=edge.revised(delegated=True), handler=str
         ).invoke(request, context)
     with pytest.raises(TypeError):
         await invoker.invoke(
-            replace(
-                request, arguments={"resource": "brief", "unexpected": True}
+            request.revised(
+                arguments={"resource": "brief", "unexpected": True}
             ),
             context,
         )

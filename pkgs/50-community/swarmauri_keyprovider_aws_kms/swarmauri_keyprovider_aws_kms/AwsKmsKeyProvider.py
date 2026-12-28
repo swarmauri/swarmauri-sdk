@@ -18,14 +18,12 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa, ec
 
 from swarmauri_base.key_providers.KeyProviderBase import KeyProviderBase
-from swarmauri_core.key_providers.types import (
-    KeySpec,
-    KeyAlg,
-    KeyClass,
-    ExportPolicy,
-    KeyUse,
-)
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_core.key_providers import IKeySpec
+from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 def _b64u(b: bytes) -> str:
@@ -123,7 +121,7 @@ class AwsKmsKeyProvider(KeyProviderBase):
             else:
                 raise
 
-    def _kms_spec_for_alg(self, spec: KeySpec) -> _KmsSpec:
+    def _kms_spec_for_alg(self, spec: IKeySpec) -> _KmsSpec:
         if spec.klass == KeyClass.symmetric:
             if spec.alg != KeyAlg.AES256_GCM:
                 raise ValueError(
@@ -191,7 +189,7 @@ class AwsKmsKeyProvider(KeyProviderBase):
         key_id: str,
         *,
         tags: Optional[Dict[str, str]] = None,
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         public: Optional[bytes] = None
         try:
             resp = self._kms.get_public_key(KeyId=key_id)
@@ -222,10 +220,10 @@ class AwsKmsKeyProvider(KeyProviderBase):
             pass
 
         tag_map = dict(tags or {})
-        return KeyRef(
+        return CryptoKeyRef(
             kid=kid,
             version=version,
-            type="OPAQUE",
+            key_type="opaque",
             uses=uses,
             export_policy=ExportPolicy.never_export_secret,
             public=public,
@@ -239,7 +237,7 @@ class AwsKmsKeyProvider(KeyProviderBase):
             fingerprint=self._fingerprint(public=public, kid=kid),
         )
 
-    async def create_key(self, spec: KeySpec) -> KeyRef:
+    async def create_key(self, spec: IKeySpec) -> ICryptoKeyRef:
         kid = self._gen_kid()
         version = 1
         kms_spec = self._kms_spec_for_alg(spec)
@@ -270,8 +268,12 @@ class AwsKmsKeyProvider(KeyProviderBase):
         return self._keyref_from_key_id(kid, version, key_id, tags=tags)
 
     async def import_key(
-        self, spec: KeySpec, material: bytes, *, public: Optional[bytes] = None
-    ) -> KeyRef:
+        self,
+        spec: IKeySpec,
+        material: bytes,
+        *,
+        public: Optional[bytes] = None,
+    ) -> ICryptoKeyRef:
         raise NotImplementedError(
             (
                 "AWS KMS does not support importing private keys via this "
@@ -281,7 +283,7 @@ class AwsKmsKeyProvider(KeyProviderBase):
 
     async def rotate_key(
         self, kid: str, *, spec_overrides: Optional[dict] = None
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         latest_alias = self._alias_latest(kid)
         try:
             alias_desc = self._find_alias(latest_alias)
@@ -379,7 +381,7 @@ class AwsKmsKeyProvider(KeyProviderBase):
         version: Optional[int] = None,
         *,
         include_secret: bool = False,
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         alias_name = (
             self._alias_version(kid, version)
             if version

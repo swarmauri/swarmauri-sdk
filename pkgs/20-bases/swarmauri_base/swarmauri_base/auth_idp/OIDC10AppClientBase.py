@@ -8,6 +8,7 @@ from swarmauri_core.auth_idp.IOIDC10AppClient import IOIDC10AppClient
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
+@ComponentBase.register_model()
 class OIDC10AppClientBase(IOIDC10AppClient, ComponentBase):
     """Base class for OpenID Connect 1.0 machine-to-machine token clients."""
 

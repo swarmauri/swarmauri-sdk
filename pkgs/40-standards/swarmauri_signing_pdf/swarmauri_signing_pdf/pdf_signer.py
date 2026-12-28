@@ -7,10 +7,12 @@ from collections.abc import Iterable, Mapping, Sequence
 
 from swarmauri_base import register_type
 from swarmauri_base.signing.SigningBase import SigningBase
-from swarmauri_core.crypto.types import Alg, KeyRef
+from swarmauri_core.crypto.types import Alg
+from swarmauri_core.crypto import ICryptoKeyRef
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
 from swarmauri_core.signing.ISigning import Canon, Envelope, StreamLike
-from swarmauri_core.signing.types import Signature
+from swarmauri_core.signing import ISignature
+from swarmauri_signingrecords_default import Signature
 from swarmauri_signing_cms import CMSSigner
 
 
@@ -21,8 +23,8 @@ def _canon_json(obj: Mapping[str, object]) -> bytes:
 
 
 def _adapt_signature(
-    sig: Signature, *, payload_kind: str, pdf_meta: Mapping[str, object]
-) -> Signature:
+    sig: ISignature, *, payload_kind: str, pdf_meta: Mapping[str, object]
+) -> ISignature:
     meta = {}
     if sig.meta:
         meta.update(dict(sig.meta))
@@ -97,12 +99,12 @@ class PDFSigner(SigningBase):
     # ------------------------------------------------------------------
     async def sign_bytes(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: Alg | None = None,
         opts: Mapping[str, object] | None = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         pdf_opts = dict(opts or {})
         pdf_opts.setdefault("attached", True)
         cms_sigs = await self._cms.sign_bytes(
@@ -116,12 +118,12 @@ class PDFSigner(SigningBase):
 
     async def sign_digest(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         digest: bytes,
         *,
         alg: Alg | None = None,
         opts: Mapping[str, object] | None = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         pdf_opts = dict(opts or {})
         pdf_opts.setdefault("attached", True)
         cms_sigs = await self._cms.sign_digest(
@@ -135,12 +137,12 @@ class PDFSigner(SigningBase):
 
     async def sign_stream(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: StreamLike,
         *,
         alg: Alg | None = None,
         opts: Mapping[str, object] | None = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         pdf_opts = dict(opts or {})
         pdf_opts.setdefault("attached", True)
         cms_sigs = await self._cms.sign_stream(
@@ -154,13 +156,13 @@ class PDFSigner(SigningBase):
 
     async def sign_envelope(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         env: Envelope,
         *,
         alg: Alg | None = None,
         canon: Canon | None = None,
         opts: Mapping[str, object] | None = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         canonical = await self.canonicalize_envelope(
             env, canon=canon, opts=opts
         )
@@ -179,7 +181,7 @@ class PDFSigner(SigningBase):
     async def verify_bytes(
         self,
         payload: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Mapping[str, object] | None = None,
         opts: Mapping[str, object] | None = None,
@@ -191,7 +193,7 @@ class PDFSigner(SigningBase):
     async def verify_digest(
         self,
         digest: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Mapping[str, object] | None = None,
         opts: Mapping[str, object] | None = None,
@@ -203,7 +205,7 @@ class PDFSigner(SigningBase):
     async def verify_stream(
         self,
         payload: StreamLike,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Mapping[str, object] | None = None,
         opts: Mapping[str, object] | None = None,
@@ -215,7 +217,7 @@ class PDFSigner(SigningBase):
     async def verify_envelope(
         self,
         env: Envelope,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         canon: Canon | None = None,
         require: Mapping[str, object] | None = None,

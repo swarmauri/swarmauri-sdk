@@ -1,3 +1,4 @@
+from swarmauri_vector_default import Vector
 from dataclasses import dataclass
 from hashlib import blake2b
 from math import exp, hypot, isfinite, sqrt
@@ -7,7 +8,6 @@ from typing import Callable, Literal, Sequence
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.embeddings.EmbeddingBase import EmbeddingBase
-from swarmauri_base.vectors.VectorBase import VectorBase
 from swarmauri_core.vectors.IVector import IVector
 
 
@@ -151,7 +151,7 @@ class WorkspaceEmbedding(EmbeddingBase):
             (ordinal_block, self.ordinal_weight / 2),
             (self._content(data.content), self.content_weight),
         )
-        return VectorBase(
+        return Vector(
             value=[
                 value * sqrt(weight)
                 for block, weight in blocks

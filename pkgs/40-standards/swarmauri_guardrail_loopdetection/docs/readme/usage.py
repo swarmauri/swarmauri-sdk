@@ -1,4 +1,4 @@
-from swarmauri_core.guardrails import GuardrailContext
+from swarmauri_guardrailrecords_default import GuardrailContext
 from swarmauri_guardrail_loopdetection import LoopDetectionGuardrail
 
 policy = LoopDetectionGuardrail(max_repetitions=2)

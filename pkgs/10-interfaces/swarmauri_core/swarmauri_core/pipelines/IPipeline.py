@@ -1,18 +1,6 @@
+from swarmauri_core.pipelines.vocabulary import IPipelineStatusValue
 from abc import ABC, abstractmethod
-from enum import Enum
 from typing import Any, Callable
-
-
-class PipelineStatus(Enum):
-    """
-    Enum representing the status of a pipeline execution.
-    """
-
-    PENDING = "pending"
-    RUNNING = "running"
-    COMPLETED = "completed"
-    FAILED = "failed"
-    STOPPED = "stopped"
 
 
 class IPipeline(ABC):
@@ -39,7 +27,7 @@ class IPipeline(ABC):
         """
 
     @abstractmethod
-    def get_status(self) -> PipelineStatus:
+    def get_status(self) -> IPipelineStatusValue:
         """
         Get the current status of the pipeline.
 

@@ -9,8 +9,9 @@ import base64
 
 from swarmauri_base.signing.SigningBase import SigningBase
 from swarmauri_core.signing.ISigning import Canon, Envelope
-from swarmauri_core.signing.types import Signature
-from swarmauri_core.crypto.types import KeyRef, Alg
+from swarmauri_core.signing import ISignature
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_core.crypto.types import Alg
 
 try:  # pragma: no cover - optional dependency
     from cryptography.hazmat.primitives import hashes, serialization
@@ -79,7 +80,7 @@ def _select_ec_alg(alg: Optional[str]) -> tuple[str, ec.EllipticCurve, Any]:
     )
 
 
-def _keyref_to_ec_private(key: KeyRef) -> ec.EllipticCurvePrivateKey:
+def _keyref_to_ec_private(key: ICryptoKeyRef) -> ec.EllipticCurvePrivateKey:
     _require_crypto()
     if isinstance(key, dict):
         kind = key.get("kind")
@@ -212,12 +213,12 @@ class EcdsaEnvelopeSigner(SigningBase):
 
     async def sign_bytes(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         _require_crypto()
         token, curve, h = _select_ec_alg(alg)
         sk = _keyref_to_ec_private(key)
@@ -234,7 +235,7 @@ class EcdsaEnvelopeSigner(SigningBase):
     async def verify_bytes(
         self,
         payload: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -285,18 +286,18 @@ class EcdsaEnvelopeSigner(SigningBase):
 
     async def sign_digest(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         digest: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         return await self.sign_bytes(key, digest, alg=alg, opts=opts)
 
     async def verify_digest(
         self,
         digest: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -320,20 +321,20 @@ class EcdsaEnvelopeSigner(SigningBase):
 
     async def sign_envelope(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         env: Envelope,
         *,
         alg: Optional[Alg] = None,
         canon: Optional[Canon] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         payload = await self.canonicalize_envelope(env, canon=canon, opts=opts)
         return await self.sign_bytes(key, payload, alg=alg, opts=opts)
 
     async def verify_envelope(
         self,
         env: Envelope,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         canon: Optional[Canon] = None,
         require: Optional[Mapping[str, object]] = None,

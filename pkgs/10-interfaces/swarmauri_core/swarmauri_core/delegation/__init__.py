@@ -1,13 +1,13 @@
-"""Shared delegation contracts and immutable records."""
+"""Shared delegation contracts."""
 
-from .models import Grant, DelegatedCredential, GrantConflictError
+from .IGrant import IGrant
+from .IDelegatedCredential import IDelegatedCredential
 from .IGrantStore import IGrantStore
 from .IDelegationService import IDelegationService
 
 __all__ = [
     "IGrantStore",
     "IDelegationService",
-    "Grant",
-    "DelegatedCredential",
-    "GrantConflictError",
+    "IGrant",
+    "IDelegatedCredential",
 ]

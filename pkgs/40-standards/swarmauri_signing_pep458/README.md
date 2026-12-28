@@ -318,7 +318,7 @@ Follow the [contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/
   lists, and algorithm restrictions during verification to help model offline
   threshold signing policies.
 - **Flexible key inputs** ? Accepts cryptography key objects, PEM encoded key
-  material, or Swarmauri `KeyRef` dictionaries for both signing and verification.
+  material, or Swarmauri `CryptoKeyRef` dictionaries for both signing and verification.
 
 **Signature Format**
 

@@ -4,38 +4,40 @@ from __future__ import annotations
 
 from abc import abstractmethod
 from collections.abc import Mapping
-from typing import Any, cast
+from typing import Any, ClassVar, Type, cast
 
 from pydantic import BaseModel, ConfigDict
-from swarmauri_core.billing import IProductsPrices
-from swarmauri_core.billing.protos import (
-    PriceRefProto,
-    PriceSpecProto,
-    ProductRefProto,
-    ProductSpecProto,
+from swarmauri_core.billing import (
+    IPriceRef,
+    IPriceSpec,
+    IProductRef,
+    IProductSpec,
+    IProductsPrices,
 )
 
-from .refs import PriceRef, ProductRef
 from .utils import extract_raw_payload, require_idempotency
 
 
 class ProductsPricesMixin(IProductsPrices, BaseModel):
     """Common helpers for product and price lifecycle operations."""
 
+    price_ref_factory: ClassVar[Type[IPriceRef]]
+    product_ref_factory: ClassVar[Type[IProductRef]]
+
     model_config = ConfigDict(arbitrary_types_allowed=True, extra="allow")
 
     def create_product(
-        self, product_spec: ProductSpecProto, *, idempotency_key: str
-    ) -> ProductRefProto:
+        self, product_spec: IProductSpec, *, idempotency_key: str
+    ) -> IProductRef:
         require_idempotency(idempotency_key)
         result = self._create_product(
             product_spec, idempotency_key=idempotency_key
         )
-        if isinstance(result, ProductRefProto):
+        if isinstance(result, IProductRef):
             return result
         raw = cast(Mapping[str, Any], result)
         payload = extract_raw_payload(raw)
-        return ProductRef(
+        return self.product_ref_factory(
             id=str(raw.get("id", "")),
             provider=str(raw.get("provider", "")),
             raw=payload,
@@ -43,20 +45,20 @@ class ProductsPricesMixin(IProductsPrices, BaseModel):
 
     def create_price(
         self,
-        product: ProductRefProto,
-        price_spec: PriceSpecProto,
+        product: IProductRef,
+        price_spec: IPriceSpec,
         *,
         idempotency_key: str,
-    ) -> PriceRefProto:
+    ) -> IPriceRef:
         require_idempotency(idempotency_key)
         result = self._create_price(
             product, price_spec, idempotency_key=idempotency_key
         )
-        if isinstance(result, PriceRefProto):
+        if isinstance(result, IPriceRef):
             return result
         raw = cast(Mapping[str, Any], result)
         payload = extract_raw_payload(raw)
-        return PriceRef(
+        return self.price_ref_factory(
             id=str(raw.get("id", "")),
             product_id=str(raw.get("product_id", getattr(product, "id", ""))),
             provider=str(raw.get("provider", "")),
@@ -65,8 +67,8 @@ class ProductsPricesMixin(IProductsPrices, BaseModel):
 
     @abstractmethod
     def _create_product(
-        self, product_spec: ProductSpecProto, *, idempotency_key: str
-    ) -> ProductRefProto | Mapping[str, Any]:
+        self, product_spec: IProductSpec, *, idempotency_key: str
+    ) -> IProductRef | Mapping[str, Any]:
         """
         Return a provider-specific representation for the created product.
         """
@@ -74,11 +76,11 @@ class ProductsPricesMixin(IProductsPrices, BaseModel):
     @abstractmethod
     def _create_price(
         self,
-        product: ProductRefProto,
-        price_spec: PriceSpecProto,
+        product: IProductRef,
+        price_spec: IPriceSpec,
         *,
         idempotency_key: str,
-    ) -> PriceRefProto | Mapping[str, Any]:
+    ) -> IPriceRef | Mapping[str, Any]:
         """Return a provider-specific representation for the created price."""
 
 

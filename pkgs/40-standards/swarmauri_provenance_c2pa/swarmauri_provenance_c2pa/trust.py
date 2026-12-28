@@ -10,7 +10,7 @@ from tempfile import NamedTemporaryFile
 
 from cryptography import x509
 from cryptography.hazmat.primitives.serialization import Encoding
-from swarmauri_core.provenance import VerificationPolicy
+from swarmauri_provenancerecords_default import VerificationPolicy
 from swarmauri_core.transports import IHttpClient
 
 _BASE = "https://raw.githubusercontent.com/c2pa-org/conformance-public/main/trust-list/"
@@ -41,14 +41,21 @@ OFFICIAL_PINS = C2paTrustPins(
 )
 
 
-@dataclass(frozen=True, kw_only=True)
 class C2paVerificationPolicy(VerificationPolicy):
     """Keep timestamp authorities out of the manifest trust set."""
 
     tsa_anchors: str
     expires: datetime
 
-    def __post_init__(self):
+    def to_payload(self):
+        return {
+            **super().to_payload(),
+            "tsa_anchors": self.tsa_anchors,
+            "expires": self.expires,
+        }
+
+    def model_post_init(self, context):
+        super().model_post_init(context)
         if not self.trust_anchors.strip() or not self.tsa_anchors.strip():
             raise ValueError("Both anchor sets are required")
         if self.expires.utcoffset() is None:

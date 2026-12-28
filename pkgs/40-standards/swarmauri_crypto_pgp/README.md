@@ -88,7 +88,7 @@ poetry add swarmauri_crypto_pgp
 ### Quick Start
 
 The snippet below mirrors the asynchronous usage exercised in the tests. It
-creates a symmetric `KeyRef`, encrypts plaintext, and decrypts the resulting
+creates a symmetric `CryptoKeyRef`, encrypts plaintext, and decrypts the resulting
 `AEADCiphertext` back to bytes.
 
 
@@ -109,17 +109,18 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 import asyncio
 
 from swarmauri_crypto_pgp import PGPCrypto
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
     crypto = PGPCrypto()
 
     # Symmetric key for AES-256-GCM
-    sym = KeyRef(
+    sym = CryptoKeyRef(
         kid="sym1",
         version=1,
-        type=KeyType.SYMMETRIC,
+        key_type=KeyType.SYMMETRIC,
         uses=(KeyUse.ENCRYPT, KeyUse.DECRYPT),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=b"\x00" * 32,
@@ -153,17 +154,18 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 import asyncio
 
 from swarmauri_crypto_pgp import PGPCrypto
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
     crypto = PGPCrypto()
 
     # Symmetric key for AES-256-GCM
-    sym = KeyRef(
+    sym = CryptoKeyRef(
         kid="sym1",
         version=1,
-        type=KeyType.SYMMETRIC,
+        key_type=KeyType.SYMMETRIC,
         uses=(KeyUse.ENCRYPT, KeyUse.DECRYPT),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=b"\x00" * 32,
@@ -348,11 +350,11 @@ symmetrical encryption, public-key key wrapping, and hybrid envelopes.
 
 **Key material expectations**
 
-- `encrypt` / `decrypt`: `KeyRef.material` must be 16/24/32 bytes for AES-GCM.
-- `wrap` / `encrypt_for_many`: `KeyRef.public` must be ASCII-armored OpenPGP
+- `encrypt` / `decrypt`: `CryptoKeyRef.material` must be 16/24/32 bytes for AES-GCM.
+- `wrap` / `encrypt_for_many`: `CryptoKeyRef.public` must be ASCII-armored OpenPGP
   public key bytes.
-- `unwrap` / `unseal`: `KeyRef.material` must be ASCII-armored OpenPGP private
-  key bytes. Supply a passphrase via `KeyRef.tags["passphrase"]` when needed.
+- `unwrap` / `unseal`: `CryptoKeyRef.material` must be ASCII-armored OpenPGP private
+  key bytes. Supply a passphrase via `CryptoKeyRef.tags["passphrase"]` when needed.
 
 ---
 

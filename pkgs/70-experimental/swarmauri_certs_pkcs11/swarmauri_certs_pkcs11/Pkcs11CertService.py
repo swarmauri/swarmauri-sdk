@@ -56,8 +56,8 @@ from swarmauri_core.certs.ICertService import (
     CertExtensionSpec,
     SubjectSpec,
 )
-from swarmauri_core.crypto.types import (
-    KeyRef,
+from swarmauri_core.crypto import (
+    ICryptoKeyRef,
 )  # kid, version, material/public, tags, export_policy
 
 
@@ -458,7 +458,7 @@ def _sig_alg_identifier(alg: str) -> asn1_algos.SignedDigestAlgorithm:
 
 
 def _parse_keyref_pkcs11_attrs(
-    ref: KeyRef,
+    ref: ICryptoKeyRef,
 ) -> Tuple[Optional[str], Optional[str], Optional[bytes]]:
     tags = ref.tags or {}
     uri = tags.get("pkcs11_uri")
@@ -527,7 +527,7 @@ class Pkcs11CertService(CertServiceBase):
 
     async def create_csr(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         subject: SubjectSpec,
         *,
         san: Optional[AltNameSpec] = None,
@@ -605,7 +605,7 @@ class Pkcs11CertService(CertServiceBase):
 
     async def create_self_signed(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         subject: SubjectSpec,
         *,
         serial: Optional[int] = None,
@@ -679,7 +679,7 @@ class Pkcs11CertService(CertServiceBase):
     async def sign_cert(
         self,
         csr: bytes,
-        ca_key: KeyRef,
+        ca_key: ICryptoKeyRef,
         *,
         issuer: Optional[SubjectSpec] = None,
         ca_cert: Optional[bytes] = None,

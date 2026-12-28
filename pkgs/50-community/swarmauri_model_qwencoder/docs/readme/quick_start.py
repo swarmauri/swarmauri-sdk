@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 from swarmauri_model_qwencoder import QwenCoderModel
-from swarmauri_core.models.ITextGenerationModel import GenerationRequest
+from swarmauri_modelrecords_default import GenerationRequest
 
 request = GenerationRequest("Write a Python identity function.", max_tokens=64)
 if len(sys.argv) == 2:

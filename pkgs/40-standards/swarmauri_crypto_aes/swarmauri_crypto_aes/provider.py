@@ -1,6 +1,6 @@
 from typing import ClassVar, Literal
 from swarmauri_crypto_openssl import OpenSslCrypto
-from swarmauri_core.crypto.types import UnsupportedAlgorithm
+from swarmauri_base.crypto.errors import UnsupportedAlgorithm
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.crypto.CryptoBase import CryptoBase
 

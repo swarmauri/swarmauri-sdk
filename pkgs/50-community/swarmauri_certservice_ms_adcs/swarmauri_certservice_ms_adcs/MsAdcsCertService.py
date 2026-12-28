@@ -18,7 +18,7 @@ from swarmauri_core.certs.ICertService import (
     AltNameSpec,
     CertExtensionSpec,
 )
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_core.crypto import ICryptoKeyRef
 
 
 _DEF_USER_AGENT = "swarmauri.ms-adcs/1.0"
@@ -152,7 +152,7 @@ class MsAdcsCertService(CertServiceBase):
     # API
     async def create_csr(  # type: ignore[override]
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         subject: SubjectSpec,
         *,
         san: Optional[AltNameSpec] = None,
@@ -163,7 +163,7 @@ class MsAdcsCertService(CertServiceBase):
         opts: Optional[Dict[str, Any]] = None,
     ) -> bytes:
         """Build a PKCS#10 CSR using the private key contained in
-        KeyRef.material."""
+        CryptoKeyRef.material."""
         if not key.material:
             raise ValueError(
                 "create_csr: KeyRef.material must contain a PEM private key"
@@ -252,7 +252,7 @@ class MsAdcsCertService(CertServiceBase):
     # Self-signed
     async def create_self_signed(  # type: ignore[override]
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         subject: SubjectSpec,
         *,
         serial: Optional[int] = None,
@@ -314,7 +314,7 @@ class MsAdcsCertService(CertServiceBase):
     async def sign_cert(  # type: ignore[override]
         self,
         csr: bytes,
-        ca_key: KeyRef,
+        ca_key: ICryptoKeyRef,
         *,
         issuer: Optional[SubjectSpec] = None,
         ca_cert: Optional[bytes] = None,

@@ -6,13 +6,11 @@ from typing import Dict, Iterable, Literal, Mapping, Optional, Tuple
 
 from swarmauri_base.key_providers.KeyProviderBase import KeyProviderBase
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
-from swarmauri_core.key_providers.types import (
-    ExportPolicy,
-    KeyAlg,
-    KeyClass,
-    KeySpec,
-)
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_base.crypto.enums import ExportPolicy
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_core.key_providers import IKeySpec
+from swarmauri_keyspec_default import KeySpec
+from swarmauri_core.crypto import ICryptoKeyRef
 
 log = logging.getLogger(__name__)
 
@@ -100,7 +98,7 @@ class MirroredKeyProvider(KeyProviderBase):
             "features": tuple(dict.fromkeys(feats)),
         }
 
-    def _set_shadow(self, kid: str, version: int, sec: KeyRef) -> None:
+    def _set_shadow(self, kid: str, version: int, sec: ICryptoKeyRef) -> None:
         self._shadow.setdefault(kid, {})[version] = _ShadowRef(
             sec_kid=sec.kid, sec_version=sec.version
         )
@@ -110,11 +108,11 @@ class MirroredKeyProvider(KeyProviderBase):
 
     async def _mirror_created(
         self,
-        spec: KeySpec,
-        primary_ref: KeyRef,
+        spec: IKeySpec,
+        primary_ref: ICryptoKeyRef,
         *,
         imported_material: Optional[bytes],
-    ) -> Optional[KeyRef]:
+    ) -> Optional[ICryptoKeyRef]:
         """Mirror a freshly created or imported key."""
         if self._mode == "none":
             return None
@@ -193,7 +191,7 @@ class MirroredKeyProvider(KeyProviderBase):
             )
             return None
 
-    async def create_key(self, spec: KeySpec) -> KeyRef:
+    async def create_key(self, spec: IKeySpec) -> ICryptoKeyRef:
         pref = await self._p.create_key(spec)
         material: Optional[bytes] = None
         try:
@@ -208,15 +206,19 @@ class MirroredKeyProvider(KeyProviderBase):
         return pref
 
     async def import_key(
-        self, spec: KeySpec, material: bytes, *, public: Optional[bytes] = None
-    ) -> KeyRef:
+        self,
+        spec: IKeySpec,
+        material: bytes,
+        *,
+        public: Optional[bytes] = None,
+    ) -> ICryptoKeyRef:
         pref = await self._p.import_key(spec, material, public=public)
         await self._mirror_created(spec, pref, imported_material=material)
         return pref
 
     async def rotate_key(
         self, kid: str, *, spec_overrides: Optional[dict] = None
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         pref = await self._p.rotate_key(kid, spec_overrides=spec_overrides)
         material: Optional[bytes] = None
         try:
@@ -276,7 +278,7 @@ class MirroredKeyProvider(KeyProviderBase):
         version: Optional[int] = None,
         *,
         include_secret: bool = False,
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         try:
             return await self._p.get_key(
                 kid, version, include_secret=include_secret

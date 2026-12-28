@@ -36,6 +36,7 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
+    "swarmauri_signingrecords_default>=0.1.0,<0.2",
     "swarmauri_base",
     "swarmauri_core",
     "pgpy>=0.6.0",
@@ -49,6 +50,7 @@ Source = "https://github.com/swarmauri/swarmauri-sdk/tree/main/pkgs/40-standards
 Documentation = "https://github.com/swarmauri/swarmauri-sdk/tree/main/pkgs/40-standards/swarmauri_signing_openpgp#readme"
 
 [tool.uv.sources]
+swarmauri_signingrecords_default = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_core = { workspace = true }
 

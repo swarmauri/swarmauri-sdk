@@ -1,7 +1,7 @@
 import asyncio
 
 import pytest
-from swarmauri_core.crypto.types import ExportPolicy, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
 from swarmauri_keyprovider_cryptwalk import CryptwalkKeyProvider
 
 
@@ -10,7 +10,8 @@ def test_injected_client():
     from types import SimpleNamespace
     from unittest.mock import Mock
 
-    from swarmauri_core.key_providers.types import KeyAlg, KeyClass, KeySpec
+    from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+    from swarmauri_keyspec_default import KeySpec
 
     client = Mock()
     client.create.return_value = SimpleNamespace(
@@ -50,11 +51,8 @@ def test_local_inventory():
     assert "LocalInventory" not in x.model_dump_json()
 
     async def check():
-        from swarmauri_core.key_providers.types import (
-            KeyAlg,
-            KeyClass,
-            KeySpec,
-        )
+        from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+        from swarmauri_keyspec_default import KeySpec
 
         spec = KeySpec(
             KeyClass.asymmetric,

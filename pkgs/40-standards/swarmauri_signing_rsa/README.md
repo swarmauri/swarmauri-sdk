@@ -363,7 +363,7 @@ Work from the `pkgs/40-standards/swarmauri_signing_rsa` checkout. Synchronize it
 - Verification requires the expected RSA public keys to be provided through
   `opts["pubkeys"]`, enabling multi-signer verification scenarios
 - Private and public keys can be supplied as PEM strings, filesystem paths,
-  RFC 7517 JWKs, or raw `cryptography` key objects via Swarmauri `KeyRef`
+  RFC 7517 JWKs, or raw `cryptography` key objects via Swarmauri `CryptoKeyRef`
   dictionaries
 
 ---

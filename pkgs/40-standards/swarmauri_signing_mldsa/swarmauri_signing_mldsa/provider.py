@@ -4,15 +4,10 @@ from typing import Literal
 from . import composite
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.signing.SigningBase import SigningBase
-from swarmauri_core.signing.types import Signature
-from swarmauri_core.crypto.types import (
-    KeyUse,
-    KeyRef,
-    KeyType,
-    ExportPolicy,
-    PermissionDenied,
-    UnsupportedAlgorithm,
-)
+from swarmauri_signingrecords_default import Signature
+from swarmauri_base.crypto.enums import KeyUse, KeyType, ExportPolicy
+from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_base.crypto.errors import PermissionDenied, UnsupportedAlgorithm
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import mldsa

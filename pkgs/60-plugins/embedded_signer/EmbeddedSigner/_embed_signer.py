@@ -12,9 +12,9 @@ from urllib.parse import parse_qs, urlparse
 
 from EmbedXMP import EmbedXMP
 from MediaSigner import MediaSigner
-from swarmauri_core.crypto.types import KeyRef
-from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
-from swarmauri_core.signing.types import Signature
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_core.key_providers import IKeyProvider, IKeyReferenceResolver
+from swarmauri_core.signing import ISignature
 
 
 @dataclass(frozen=True)
@@ -158,25 +158,23 @@ class EmbedSigner:
         )
 
     async def _resolve_key(
-        self, key: KeyRef | Mapping[str, Any] | str
-    ) -> KeyRef | Mapping[str, Any]:
+        self, key: ICryptoKeyRef | Mapping[str, Any] | str
+    ) -> ICryptoKeyRef | Mapping[str, Any]:
         if isinstance(key, Mapping):
             return key
-        if isinstance(key, KeyRef):
+        if isinstance(key, ICryptoKeyRef):
             return key
         if isinstance(key, str):
             ref = self._parse_key_reference(key)
             provider = self._get_provider(ref.provider)
-            try:
-                resolved = await provider.get_key_by_ref(
-                    ref.kid, include_secret=True
-                )
-            except NotImplementedError:
-                resolved = None
-            except (
-                AttributeError
-            ):  # pragma: no cover - provider without method
-                resolved = None
+            resolved = None
+            if isinstance(provider, IKeyReferenceResolver):
+                try:
+                    resolved = await provider.get_key_by_ref(
+                        ref.kid, include_secret=True
+                    )
+                except NotImplementedError:
+                    pass
             if resolved is None:
                 resolved = await provider.get_key(
                     ref.kid, version=ref.version, include_secret=True
@@ -261,13 +259,13 @@ class EmbedSigner:
     async def sign_bytes(
         self,
         fmt: str,
-        key: KeyRef | Mapping[str, Any] | str,
+        key: ICryptoKeyRef | Mapping[str, Any] | str,
         payload: bytes,
         *,
         attached: bool = True,
         alg: Optional[str] = None,
         signer_opts: Optional[Mapping[str, Any]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         """
         Produce signatures for *payload* using the requested signer format.
         """
@@ -285,12 +283,12 @@ class EmbedSigner:
         *,
         fmt: str,
         xmp_xml: str,
-        key: KeyRef | Mapping[str, Any] | str,
+        key: ICryptoKeyRef | Mapping[str, Any] | str,
         path: str | Path | None = None,
         attached: bool = True,
         alg: Optional[str] = None,
         signer_opts: Optional[Mapping[str, Any]] = None,
-    ) -> tuple[bytes, Sequence[Signature]]:
+    ) -> tuple[bytes, Sequence[ISignature]]:
         """Embed metadata into *data* and sign the updated payload."""
 
         embedded = self.embed_bytes(data, xmp_xml, path=path)
@@ -310,12 +308,12 @@ class EmbedSigner:
         *,
         fmt: str,
         xmp_xml: str,
-        key: KeyRef | Mapping[str, Any] | str,
+        key: ICryptoKeyRef | Mapping[str, Any] | str,
         attached: bool = True,
         alg: Optional[str] = None,
         signer_opts: Optional[Mapping[str, Any]] = None,
         write_back: bool = False,
-    ) -> tuple[bytes, Sequence[Signature]]:
+    ) -> tuple[bytes, Sequence[ISignature]]:
         """
         Embed metadata into *path* and optionally persist the signed bytes.
         """
@@ -340,11 +338,11 @@ class EmbedSigner:
         path: str | Path,
         *,
         fmt: str,
-        key: KeyRef | Mapping[str, Any] | str,
+        key: ICryptoKeyRef | Mapping[str, Any] | str,
         attached: bool = True,
         alg: Optional[str] = None,
         signer_opts: Optional[Mapping[str, Any]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         """Sign the contents of *path* and return the generated signatures."""
 
         file_path = Path(path)

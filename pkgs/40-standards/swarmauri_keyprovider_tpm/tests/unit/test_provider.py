@@ -8,7 +8,7 @@ async def test_provider():
     configured = TpmKeyProvider(keys={"app": {1: "existing-windows-key"}})
     assert await configured.list_versions("app") == (1,)
     # With Windows TPM use await configured.sign_bytes("app", b"example").
-    from swarmauri_core.crypto.types import PermissionDenied
+    from swarmauri_base.crypto.errors import PermissionDenied
     from unittest.mock import patch
 
     with pytest.raises(PermissionDenied):

@@ -15,6 +15,7 @@ warnings.warn(
 )
 
 
+@ComponentBase.register_model()
 class VisionDistanceBase(ComponentBase):
     """Deprecated compatibility base for vision distance components."""
 

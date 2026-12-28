@@ -7,8 +7,9 @@ import socket
 from collections.abc import Sequence
 
 from swarmauri_base.transports import TransportBase
-from swarmauri_core.transports.capabilities import TransportCapabilities
-from swarmauri_core.transports.enums import (
+from swarmauri_core.transports import ITransportCapabilities
+from swarmauri_transportcapabilities_default import TransportCapabilities
+from swarmauri_base.transports.enums import (
     AddressScheme,
     Cast,
     IOModel,
@@ -31,7 +32,7 @@ class UdpTransport(
         self._sock: socket.socket | None = None
         self._loop = asyncio.get_event_loop()
 
-    def supports(self) -> TransportCapabilities:
+    def supports(self) -> ITransportCapabilities:
         return TransportCapabilities(
             protocols=frozenset({Protocol.UDP}),
             io=IOModel.DATAGRAM,

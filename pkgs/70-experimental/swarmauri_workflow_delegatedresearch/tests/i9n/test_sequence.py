@@ -1,6 +1,6 @@
 import pytest
 
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 from swarmauri_workflow_documentassistant.demo import (
     ScriptedDocumentModel,
     demo_tokens,

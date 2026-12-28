@@ -1,6 +1,6 @@
 import pytest
 
-from swarmauri_core.credential_use import CredentialRef, CredentialTarget
+from swarmauri_credentialrecords_default import CredentialRef, CredentialTarget
 
 
 @pytest.mark.unit

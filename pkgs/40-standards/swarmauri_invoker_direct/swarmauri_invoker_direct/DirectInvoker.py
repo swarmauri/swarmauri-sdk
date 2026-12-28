@@ -5,6 +5,10 @@ from inspect import isawaitable
 from typing import Any, Literal
 
 from pydantic import Field
+from swarmauri_invocationrecords_default import (
+    InvocationResult,
+    EdgeAuthorizationBinding,
+)
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.invocations import BoundInvokerBase, InvokerBase
 
@@ -13,6 +17,8 @@ from swarmauri_base.invocations import BoundInvokerBase, InvokerBase
 class DirectInvoker(BoundInvokerBase):
     """Return the value from a local document operation without a tool loop."""
 
+    result_type = InvocationResult
+    edge: EdgeAuthorizationBinding = Field(frozen=True)
     type: Literal["DirectInvoker"] = "DirectInvoker"
     handler: Callable[..., Any] = Field(exclude=True, repr=False)
 

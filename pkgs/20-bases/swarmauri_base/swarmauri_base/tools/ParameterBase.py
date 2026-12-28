@@ -24,3 +24,6 @@ class ParameterBase(IParameter, ComponentBase):
         self_dict.pop("id", None)
         other_dict.pop("id", None)
         return self_dict == other_dict
+
+    def get_name(self) -> str:
+        return self.name

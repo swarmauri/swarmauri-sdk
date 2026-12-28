@@ -1,5 +1,9 @@
 from swarmauri_billing_paystack import PaystackBillingProvider
-from swarmauri_base.billing import CheckoutRequest, PriceSpec, ProductSpec
+from swarmauri_billingrecords_default import (
+    CheckoutRequest,
+    PriceSpec,
+    ProductSpec,
+)
 
 provider = PaystackBillingProvider(
     api_key="paystack",

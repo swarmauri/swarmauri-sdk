@@ -6,17 +6,20 @@ import asyncio
 import os
 
 from swarmauri_base.transports.TransportBase import TransportBase
-from swarmauri_core.transports import (
+from swarmauri_base.transports.enums import (
     AddressScheme,
     Cast,
     Feature,
     IOModel,
-    PeerTransportMixin,
     Protocol,
     SecurityMode,
-    TransportCapabilities,
+)
+from swarmauri_core.transports import ITransportCapabilities
+from swarmauri_base.transports.mixins import (
+    PeerTransportMixin,
     UnicastTransportMixin,
 )
+from swarmauri_transportcapabilities_default import TransportCapabilities
 
 
 class UdsUnicastTransport(
@@ -31,7 +34,7 @@ class UdsUnicastTransport(
         self._reader: asyncio.StreamReader | None = None
         self._writer: asyncio.StreamWriter | None = None
 
-    def supports(self) -> TransportCapabilities:
+    def supports(self) -> ITransportCapabilities:
         return TransportCapabilities(
             protocols=frozenset({Protocol.UDS}),
             io=IOModel.STREAM,

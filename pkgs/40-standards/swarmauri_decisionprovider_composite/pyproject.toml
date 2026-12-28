@@ -25,6 +25,7 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 CompositeDecisionProvider = "swarmauri_decisionprovider_composite:CompositeDecisionProvider"
 
 [tool.uv.sources]
+swarmauri_decisionrecords_default = { workspace = true }
 swarmauri_decisionprovider_rule = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
@@ -78,7 +79,9 @@ url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLIC
 label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
-dev = ["swarmauri_decisionprovider_rule", "pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= \"3.11\""]
+dev = [
+    "swarmauri_decisionrecords_default>=0.1.0,<0.2",
+"swarmauri_decisionprovider_rule", "pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= \"3.11\""]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

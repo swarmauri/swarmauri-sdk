@@ -1,7 +1,9 @@
+from swarmauri_core.benchmarks.types import IBenchmarkPlan
+from swarmauri_core.benchmarks.types import IBenchmarkReport
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.benchmarks.BenchmarkBase import BenchmarkBase
-from swarmauri_core.benchmarks.types import BenchmarkPlan, BenchmarkReport
+from swarmauri_benchmarkrecords_default import BenchmarkReport
 
 
 @ComponentBase.register_type(BenchmarkBase, "EvolutionBenchmark")
@@ -11,7 +13,7 @@ class EvolutionBenchmark(BenchmarkBase):
 
     type: Literal["EvolutionBenchmark"] = "EvolutionBenchmark"
 
-    def run(self, plan: BenchmarkPlan) -> BenchmarkReport:
+    def run(self, plan: IBenchmarkPlan) -> IBenchmarkReport:
         results = tuple(plan.experiment.run(task) for task in plan.tasks)
         passed = total = 0
         for task, result in zip(plan.tasks, results, strict=True):

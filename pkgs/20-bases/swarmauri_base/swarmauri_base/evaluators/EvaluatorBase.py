@@ -1,9 +1,13 @@
+from swarmauri_base.evaluators.StructuredEvaluatorBase import (
+    _EvaluatorComponent,
+)
 import logging
 import time
 from typing import Any, Literal
 
 from pydantic import Field
-from swarmauri_core.evaluators.IEvaluate import EvaluationError, IEvaluate
+from swarmauri_base.evaluators.errors import EvaluationError
+from swarmauri_core.evaluators.IEvaluate import IEvaluate
 from swarmauri_core.programs.IProgram import IProgram as Program
 
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
@@ -12,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 
 @ComponentBase.register_model()
-class EvaluatorBase(ComponentBase, IEvaluate):
+class EvaluatorBase(IEvaluate, _EvaluatorComponent):
     """
     Abstract base class implementing reusable logic for evaluation functions.
 

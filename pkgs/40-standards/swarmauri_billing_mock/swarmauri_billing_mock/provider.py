@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from typing import Any
+from typing import Any, ClassVar, Type
 from uuid import uuid4
 
 from swarmauri_base.billing import (
@@ -24,7 +24,27 @@ from swarmauri_base.billing import (
     SubscriptionsMixin,
     WebhooksMixin,
 )
-from swarmauri_core.billing import ALL_CAPABILITIES
+from swarmauri_billingrecords_default import (
+    BalanceRef,
+    CheckoutIntentRef,
+    CustomerRef,
+    PaymentMethodRef,
+    PaymentRef,
+    PriceRef,
+    ProductRef,
+    WebhookEventRef,
+)
+from swarmauri_core.billing import (
+    ALL_CAPABILITIES,
+    IBalanceRef,
+    ICheckoutIntentRef,
+    ICustomerRef,
+    IPaymentMethodRef,
+    IPaymentRef,
+    IPriceRef,
+    IProductRef,
+    IWebhookEventRef,
+)
 
 
 class MockBillingProvider(
@@ -46,6 +66,21 @@ class MockBillingProvider(
     BillingProviderBase,
 ):
     """Deterministic mock provider suitable for unit tests."""
+
+    balance_ref_factory: ClassVar[Type[IBalanceRef]] = BalanceRef
+    checkout_intent_ref_factory: ClassVar[Type[ICheckoutIntentRef]] = (
+        CheckoutIntentRef
+    )
+    customer_ref_factory: ClassVar[Type[ICustomerRef]] = CustomerRef
+    payment_method_ref_factory: ClassVar[Type[IPaymentMethodRef]] = (
+        PaymentMethodRef
+    )
+    payment_ref_factory: ClassVar[Type[IPaymentRef]] = PaymentRef
+    price_ref_factory: ClassVar[Type[IPriceRef]] = PriceRef
+    product_ref_factory: ClassVar[Type[IProductRef]] = ProductRef
+    webhook_event_ref_factory: ClassVar[Type[IWebhookEventRef]] = (
+        WebhookEventRef
+    )
 
     CAPABILITIES = ALL_CAPABILITIES
 

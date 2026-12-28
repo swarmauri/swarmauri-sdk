@@ -1,22 +1,10 @@
 from __future__ import annotations
 
 from swarmauri_core import keys
-from swarmauri_core.key_providers import (
-    ExportPolicy,
-    IKeyProvider,
-    KeyAlg,
-    KeyClass,
-    KeyRef,
-    KeySpec,
-    KeyUse,
-)
+from swarmauri_core.key_providers import IKeyProvider, ICryptoKeyRef, IKeySpec
 
 
 def test_keys_module_exports_match_key_providers() -> None:
     assert keys.IKeyProvider is IKeyProvider
-    assert keys.KeyAlg is KeyAlg
-    assert keys.KeyClass is KeyClass
-    assert keys.KeySpec is KeySpec
-    assert keys.ExportPolicy is ExportPolicy
-    assert keys.KeyUse is KeyUse
-    assert keys.KeyRef is KeyRef
+    assert keys.IKeySpec is IKeySpec
+    assert keys.ICryptoKeyRef is ICryptoKeyRef

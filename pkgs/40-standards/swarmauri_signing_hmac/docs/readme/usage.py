@@ -1,6 +1,6 @@
 import asyncio
 from swarmauri_signing_hmac import HmacEnvelopeSigner
-from swarmauri_core.crypto.types import JWAAlg
+from swarmauri_base.crypto.enums import JWAAlg
 
 
 async def main() -> None:

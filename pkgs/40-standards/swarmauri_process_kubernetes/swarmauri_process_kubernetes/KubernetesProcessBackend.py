@@ -1,4 +1,5 @@
 from swarmauri_base.processes import ContainerProcessBackendBase
+from swarmauri_processrecords_default import ProcessRequest
 from swarmauri_process_subprocess import SubprocessBackend
 
 
@@ -7,7 +8,8 @@ class KubernetesProcessBackend(ContainerProcessBackendBase):
 
     def __init__(self, *, namespace: str | None = None, transport=None):
         super().__init__(
-            transport if transport is not None else SubprocessBackend()
+            transport if transport is not None else SubprocessBackend(),
+            request_factory=ProcessRequest,
         )
         self._command = (
             ("kubectl", "-n", namespace) if namespace else ("kubectl",)

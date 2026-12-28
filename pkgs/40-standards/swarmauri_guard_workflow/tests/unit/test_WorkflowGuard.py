@@ -1,8 +1,8 @@
 import pytest
-from swarmauri_core.guardrails import (
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_guardrailrecords_default import (
     GuardrailContext,
     GuardrailResult,
-    IGuardrail,
     WorkflowGuardrailContext,
 )
 from swarmauri_guard_workflow import WorkflowGuard
@@ -55,7 +55,7 @@ async def test_step_checks_the_snapshot():
         ExecutionDriverBase,
     )
     from swarmauri_base.guardrails import GuardrailDenied
-    from swarmauri_core.executions.models import ExecutionSnapshot
+    from swarmauri_executionrecords_default import ExecutionSnapshot
 
     class Driver(ExecutionDriverBase):
         def supports(self):

@@ -101,7 +101,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from swarmauri_model_vocabulary import VocabularyModel
-from swarmauri_core.models.IEmbeddingModel import EmbeddingRequest
+from swarmauri_modelrecords_default import EmbeddingRequest
 
 model = VocabularyModel(vocabulary=("a", "b"))
 print(model.embed(EmbeddingRequest(("a b b",))).vectors)
@@ -125,7 +125,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from swarmauri_model_vocabulary import VocabularyModel
-from swarmauri_core.models.IEmbeddingModel import EmbeddingRequest
+from swarmauri_modelrecords_default import EmbeddingRequest
 
 model = VocabularyModel(vocabulary=("a", "b"))
 print(model.embed(EmbeddingRequest(("c",))).vectors)

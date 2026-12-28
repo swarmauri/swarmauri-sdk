@@ -5,7 +5,7 @@ import hashlib
 from typing import Callable, Dict, Iterable, Mapping, Optional, Literal
 
 from swarmauri_providers.tokens import JWTTokenService
-from swarmauri_core.crypto.types import JWAAlg
+from swarmauri_base.crypto.enums import JWAAlg
 from swarmauri_core.key_providers import IKeyProvider
 
 

@@ -1,3 +1,4 @@
+from swarmauri_document_default import Document
 import base64
 import json
 import logging
@@ -184,7 +185,7 @@ class GoogleDriveDataConnector(DataConnectorBase):
             documents = []
             for file in files:
                 content = self._get_file_content(file["id"])
-                document = DocumentBase(
+                document = Document(
                     content=content,
                     metadata={
                         "id": file["id"],

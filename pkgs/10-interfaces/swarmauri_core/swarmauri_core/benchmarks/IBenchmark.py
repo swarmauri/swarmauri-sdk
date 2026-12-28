@@ -1,8 +1,8 @@
 from abc import ABC, abstractmethod
-from .types import BenchmarkPlan, BenchmarkReport
+from .types import IBenchmarkPlan, IBenchmarkReport
 
 
 class IBenchmark(ABC):
     @abstractmethod
-    def run(self, plan: BenchmarkPlan) -> BenchmarkReport:
+    def run(self, plan: IBenchmarkPlan) -> IBenchmarkReport:
         pass

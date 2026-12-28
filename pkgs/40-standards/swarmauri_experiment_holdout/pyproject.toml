@@ -15,7 +15,11 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["swarmauri_base>=0.11.6,<0.12"]
+dependencies = [
+    "swarmauri_experimentrecords_default",
+
+    "swarmauri_core",
+"swarmauri_base>=0.11.6,<0.12"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
@@ -25,6 +29,8 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 HoldoutExperiment = "swarmauri_experiment_holdout:HoldoutExperiment"
 
 [tool.uv.sources]
+swarmauri_experimentrecords_default = { workspace = true }
+swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 
 [tool.readme_standards]

@@ -110,13 +110,10 @@ import asyncio
 from tempfile import TemporaryDirectory
 
 from swarmauri_keyprovider_file import FileKeyProvider
-from swarmauri_core.key_providers.types import (
-    ExportPolicy,
-    KeyAlg,
-    KeyClass,
-    KeySpec,
-)
-from swarmauri_core.crypto.types import KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.crypto.enums import KeyUse
 
 
 async def run_example() -> str:
@@ -169,13 +166,10 @@ import asyncio
 from tempfile import TemporaryDirectory
 
 from swarmauri_keyprovider_file import FileKeyProvider
-from swarmauri_core.key_providers.types import (
-    ExportPolicy,
-    KeyAlg,
-    KeyClass,
-    KeySpec,
-)
-from swarmauri_core.crypto.types import KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.crypto.enums import KeyUse
 
 
 async def run_example() -> str:
@@ -198,7 +192,7 @@ asyncio.run(run_example())
 <!-- readme-standards:end example.usage -->
 
 `FileKeyProvider` is asynchronous?every lifecycle method returns a
-`KeyRef`. Use `include_secret=True` when retrieving keys that allow private
+`CryptoKeyRef`. Use `include_secret=True` when retrieving keys that allow private
 material export so symmetric key bytes are loaded from disk.
 
 ### Configuration

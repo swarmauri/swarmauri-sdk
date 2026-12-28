@@ -8,10 +8,12 @@ from typing import Any, AsyncIterable, Iterable, Mapping, Optional, Sequence
 
 from swarmauri_base import register_type
 from swarmauri_base.signing.SigningBase import SigningBase
-from swarmauri_core.crypto.types import Alg, KeyRef
+from swarmauri_core.crypto.types import Alg
+from swarmauri_core.crypto import ICryptoKeyRef
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
 from swarmauri_core.signing.ISigning import Canon, Envelope, StreamLike
-from swarmauri_core.signing.types import Signature
+from swarmauri_core.signing import ISignature
+from swarmauri_signingrecords_default import Signature
 
 try:  # pragma: no cover - runtime guards
     from lxml import etree
@@ -146,7 +148,7 @@ def _load_pem(entry: Any) -> bytes:
     raise TypeError("PEM entries must be bytes or filesystem paths")
 
 
-def _load_private_key(key_ref: KeyRef):
+def _load_private_key(key_ref: ICryptoKeyRef):
     _ensure_deps()
     if isinstance(key_ref, Mapping):
         kind = key_ref.get("kind")
@@ -178,7 +180,7 @@ def _load_private_key(key_ref: KeyRef):
     )
 
 
-def _load_certificate(key_ref: KeyRef) -> Optional[x509.Certificate]:
+def _load_certificate(key_ref: ICryptoKeyRef) -> Optional[x509.Certificate]:
     if isinstance(key_ref, Mapping):
         cert_entry = key_ref.get("certificate")
         if cert_entry is None:
@@ -249,7 +251,7 @@ def _serialize_signature(
     alg_name: str,
     canon: str,
     cert: Optional[x509.Certificate],
-) -> Signature:
+) -> ISignature:
     kid = None
     if cert is not None:
         kid = _fingerprint(cert.public_bytes(serialization.Encoding.DER))
@@ -313,12 +315,12 @@ class XMLDSigner(SigningBase):
     # ------------------------------------------------------------------
     async def sign_bytes(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         return await self._sign_payload(
             key,
             payload,
@@ -330,12 +332,12 @@ class XMLDSigner(SigningBase):
 
     async def sign_digest(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         digest: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         return await self._sign_payload(
             key,
             digest,
@@ -347,24 +349,24 @@ class XMLDSigner(SigningBase):
 
     async def sign_stream(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: StreamLike,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         data = await _stream_to_bytes(payload)
         return await self.sign_bytes(key, data, alg=alg, opts=opts)
 
     async def sign_envelope(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         env: Envelope,
         *,
         alg: Optional[Alg] = None,
         canon: Optional[Canon] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         canonical = await self.canonicalize_envelope(
             env, canon=canon, opts=opts
         )
@@ -381,7 +383,7 @@ class XMLDSigner(SigningBase):
     async def verify_bytes(
         self,
         payload: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -398,7 +400,7 @@ class XMLDSigner(SigningBase):
     async def verify_digest(
         self,
         digest: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -415,7 +417,7 @@ class XMLDSigner(SigningBase):
     async def verify_stream(
         self,
         payload: StreamLike,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -428,7 +430,7 @@ class XMLDSigner(SigningBase):
     async def verify_envelope(
         self,
         env: Envelope,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         canon: Optional[Canon] = None,
         require: Optional[Mapping[str, object]] = None,
@@ -466,14 +468,14 @@ class XMLDSigner(SigningBase):
     # ------------------------------------------------------------------
     async def _sign_payload(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: Optional[Alg],
         opts: Optional[Mapping[str, object]],
         payload_kind: str,
         canon: str,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         private_key = _load_private_key(key)
         cert = _load_certificate(key)
         alg_name, mode, hash_alg = _resolve_alg(private_key, alg)
@@ -499,7 +501,7 @@ class XMLDSigner(SigningBase):
     async def _verify_payload(
         self,
         payload: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]],
         opts: Optional[Mapping[str, object]],
@@ -516,7 +518,7 @@ class XMLDSigner(SigningBase):
         min_ok = _min_signers(require)
         accepted = 0
         for sig in signatures:
-            meta = sig.meta if isinstance(sig, Signature) else sig.get("meta")
+            meta = sig.meta if isinstance(sig, ISignature) else sig.get("meta")
             kind = (
                 meta.get("payload_kind") if isinstance(meta, Mapping) else None
             )
@@ -529,7 +531,7 @@ class XMLDSigner(SigningBase):
                 continue
             artifact = (
                 sig.artifact
-                if isinstance(sig, Signature)
+                if isinstance(sig, ISignature)
                 else sig.get("artifact")
             )
             if isinstance(artifact, str):
@@ -539,7 +541,7 @@ class XMLDSigner(SigningBase):
             else:
                 continue
             alg_name = (
-                sig.alg if isinstance(sig, Signature) else sig.get("alg")
+                sig.alg if isinstance(sig, ISignature) else sig.get("alg")
             )
             for key in keys:
                 try:

@@ -100,7 +100,7 @@ poetry add /path/to/swarmauri_geostore_memory
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_geostore_memory/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_core.geo_stores import GeoPoint, GeoRecord
+from swarmauri_georecords_default import GeoPoint, GeoRecord
 from swarmauri_geostore_memory import MemoryGeoStore
 
 store = MemoryGeoStore()
@@ -123,7 +123,7 @@ The example demonstrates the documented `swarmauri_geostore_memory` source bound
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_geostore_memory/docs/readme/usage.py).
 
 ```python
-from swarmauri_core.geo_stores import GeoPoint, GeoRecord
+from swarmauri_georecords_default import GeoPoint, GeoRecord
 from swarmauri_geostore_memory import MemoryGeoStore
 
 store = MemoryGeoStore()

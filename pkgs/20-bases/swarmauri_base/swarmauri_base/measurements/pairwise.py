@@ -5,7 +5,15 @@ from fractions import Fraction
 from math import fsum, isfinite
 from numbers import Integral
 
+from typing import Generic, TypeVar
+from swarmauri_base.ComponentBase import ComponentBase
 from .PairwiseMeasurementBase import PairwiseMeasurementBase
+
+_T = TypeVar("_T")
+
+
+class _MeasurementComponent(ComponentBase, Generic[_T]):
+    """Keep BaseModel ahead of Generic in the measurement MRO."""
 
 
 def _coordinate(value):

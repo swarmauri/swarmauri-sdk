@@ -3,10 +3,11 @@ from typing import Literal
 from pydantic import Field, StrictStr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guards import GuardBase
+from swarmauri_guardrailrecords_default import GuardrailResult
 from swarmauri_core.guardrails import (
-    GuardrailContext,
     IGuardrail,
-    ToolGuardrailContext,
+    IGuardrailContext,
+    IToolGuardrailContext,
 )
 
 
@@ -14,6 +15,7 @@ from swarmauri_core.guardrails import (
 class ToolGuard(GuardBase):
     """Apply tool policies to matching contexts."""
 
+    result_factory = GuardrailResult
     type: Literal["ToolGuard"] = "ToolGuard"
 
     guardrails: tuple[IGuardrail, ...] = Field(
@@ -24,9 +26,9 @@ class ToolGuard(GuardBase):
     )
 
     def policies_for(
-        self, context: GuardrailContext
+        self, context: IGuardrailContext
     ) -> tuple[IGuardrail, ...]:
-        if not isinstance(context, ToolGuardrailContext):
+        if not isinstance(context, IToolGuardrailContext):
             return ()
         if (
             self.tool_names is not None

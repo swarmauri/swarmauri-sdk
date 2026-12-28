@@ -10,13 +10,9 @@ import jwt
 import pytest
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ed25519
-from swarmauri_core.crypto.types import (
-    ExportPolicy,
-    JWAAlg,
-    KeyRef,
-    KeyType,
-    KeyUse,
-)
+from swarmauri_base.crypto.enums import ExportPolicy, JWAAlg, KeyType, KeyUse
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
 
 from swarmauri_tokens_dpopboundjwt import DPoPBoundJWTTokenService
@@ -73,11 +69,11 @@ class StaticKeyProvider(IKeyProvider):
         version: Optional[int] = None,
         *,
         include_secret: bool = False,
-    ) -> KeyRef:
-        return KeyRef(
+    ) -> ICryptoKeyRef:
+        return CryptoKeyRef(
             kid=kid,
             version=1,
-            type=KeyType.SYMMETRIC,
+            key_type=KeyType.SYMMETRIC,
             uses=(KeyUse.SIGN,),
             export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
             material=self._secret,

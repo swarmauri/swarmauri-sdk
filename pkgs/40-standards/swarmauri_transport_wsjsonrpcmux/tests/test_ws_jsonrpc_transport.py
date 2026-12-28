@@ -2,7 +2,7 @@ import asyncio
 import json
 
 import pytest
-from swarmauri_core.transports.enums import Feature
+from swarmauri_base.transports.enums import Feature
 
 from swarmauri_transport_wsjsonrpcmux import (
     WsJsonrpcMuxTransport,

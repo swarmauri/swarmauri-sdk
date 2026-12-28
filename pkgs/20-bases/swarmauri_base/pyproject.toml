@@ -56,6 +56,20 @@ dependencies = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_benchmarkrecords_default = { workspace = true }
+swarmauri_credentialrecords_default = { workspace = true }
+swarmauri_experimentrecords_default = { workspace = true }
+swarmauri_measurementrecords_default = { workspace = true }
+swarmauri_modelrecords_default = { workspace = true }
+swarmauri_provenancerecords_default = { workspace = true }
+swarmauri_compactionplan_default = { workspace = true }
+swarmauri_cryptorecords_default = { workspace = true }
+swarmauri_guardrailrecords_default = { workspace = true }
+swarmauri_livecapabilities_default = { workspace = true }
+swarmauri_liveconfig_default = { workspace = true }
+swarmauri_modelcapabilities_default = { workspace = true }
+swarmauri_poprecords_default = { workspace = true }
+swarmauri_processrecords_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_typing = { workspace = true }
 swarmauri_tests_pylicense = { workspace = true }
@@ -110,6 +124,21 @@ label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
 dev = [
+    "swarmauri_benchmarkrecords_default",
+    "swarmauri_credentialrecords_default",
+    "swarmauri_experimentrecords_default",
+    "swarmauri_measurementrecords_default",
+    "swarmauri_modelrecords_default",
+    "swarmauri_provenancerecords_default",
+
+    "swarmauri_liveconfig_default",
+    "swarmauri_livecapabilities_default",
+    "swarmauri_modelcapabilities_default",
+    "swarmauri_cryptorecords_default>=0.1.0,<0.2",
+    "swarmauri_compactionplan_default>=0.1.0,<0.2",
+    "swarmauri_processrecords_default>=0.1.0,<0.2",
+    "swarmauri_poprecords_default>=0.1.0,<0.2",
+    "swarmauri_guardrailrecords_default>=0.1.0,<0.2",
     "toml>=0.10.2",
     "httpx>=0.27,<0.29",
     "pytest>=8.0.0",
@@ -174,3 +203,6 @@ ignore = [
     "TRY201",
     "UP007",
 ]
+
+[project.optional-dependencies]
+keys = ["cryptography>=43"]

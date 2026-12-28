@@ -1,3 +1,5 @@
+from swarmauri_modelcapabilities_default import ModelCapabilities
+from pydantic import Field
 from pathlib import Path
 from typing import Any, Literal
 
@@ -12,6 +14,8 @@ from swarmauri_base.models.TextGenerationModelBase import (
 @ComponentBase.register_type(ModelBase, "BoundedLlamaModel")
 class BoundedLlamaModel(BoundedGenerationMixin, TextGenerationModelBase):
     """Run bounded local Llama inference."""
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     type: Literal["BoundedLlamaModel"] = "BoundedLlamaModel"
     max_retries: Literal[0] = 0

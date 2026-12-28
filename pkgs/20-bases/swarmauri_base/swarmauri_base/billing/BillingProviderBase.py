@@ -14,6 +14,7 @@ from swarmauri_core.billing import (
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
+@ComponentBase.register_model()
 class BillingProviderBase(IBillingProvider, ComponentBase):
     """
     Base class for billing providers shared across concrete implementations.

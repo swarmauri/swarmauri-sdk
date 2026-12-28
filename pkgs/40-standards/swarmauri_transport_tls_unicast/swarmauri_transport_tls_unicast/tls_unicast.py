@@ -9,15 +9,16 @@ from collections.abc import AsyncIterator
 from swarmauri_base.transports import (
     TransportBase,
 )
-from swarmauri_core.transports import (
+from swarmauri_base.transports.enums import (
     AddressScheme,
     Cast,
     Feature,
     IOModel,
     Protocol,
     SecurityMode,
-    TransportCapabilities,
 )
+from swarmauri_core.transports import ITransportCapabilities
+from swarmauri_transportcapabilities_default import TransportCapabilities
 
 
 class TlsUnicastTransport(TransportBase):
@@ -34,7 +35,7 @@ class TlsUnicastTransport(TransportBase):
             tuple[asyncio.StreamReader, asyncio.StreamWriter]
         ] = asyncio.Queue()
 
-    def supports(self) -> TransportCapabilities:
+    def supports(self) -> ITransportCapabilities:
         security = (
             SecurityMode.MTLS
             if self._ssl_ctx.verify_mode == ssl.CERT_REQUIRED

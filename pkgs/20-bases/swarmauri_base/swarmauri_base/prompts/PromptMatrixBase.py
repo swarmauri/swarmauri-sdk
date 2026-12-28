@@ -6,8 +6,9 @@ from swarmauri_core.prompts.IPromptMatrix import IPromptMatrix
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
+@ComponentBase.register_model()
 class PromptMatrixBase(IPromptMatrix, ComponentBase):
-    matrix: list[list[str]] = []
+    matrix: list[list[str | None]] = Field(default_factory=list)
     resource: str | None = Field(default=ResourceTypes.PROMPT.value)
     type: Literal["PromptMatrixBase"] = "PromptMatrixBase"
 
@@ -36,7 +37,7 @@ class PromptMatrixBase(IPromptMatrix, ComponentBase):
             raise IndexError("Index out of range.")
 
     def get_prompt_sequence(self, index: int) -> list[str | None]:
-        if 0 <= index < len(self._matrix):
+        if 0 <= index < len(self.matrix):
             return self.matrix[index]
         else:
             raise IndexError("Index out of range.")

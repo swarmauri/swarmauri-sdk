@@ -1,3 +1,5 @@
+from pydantic import Field
+from swarmauri_modelcapabilities_default import ModelCapabilities
 import asyncio
 import contextlib
 import time
@@ -18,6 +20,8 @@ class BlackForestImgGenModel(ImageGenBase):
     through the Black Forest API.
     Link to API key: https://api.bfl.ml/auth/profile
     """
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     _BASE_URL: str = PrivateAttr("https://api.bfl.ml")
     _client: httpx.Client = PrivateAttr(default=None)

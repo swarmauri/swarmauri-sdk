@@ -5,7 +5,8 @@ from typing import Any, Callable, Literal
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.geo_stores import GeoStoreBase
-from swarmauri_core.geo_stores import GeoBounds, GeoHit, GeoPoint, GeoRecord
+from swarmauri_core.geo_stores import IGeoBounds
+from swarmauri_georecords_default import GeoHit, GeoPoint, GeoRecord
 
 _RECORD = "id, ST_Y(location::geometry), ST_X(location::geometry)"
 _POINT = "ST_SetSRID(ST_MakePoint(%s, %s), 4326)::geography"
@@ -118,7 +119,7 @@ class PostgisGeoStore(GeoStoreBase):
                 if row[3] <= radius_m
             ]
 
-    def within_bbox(self, bounds: GeoBounds) -> list[GeoRecord]:
+    def within_bbox(self, bounds: IGeoBounds) -> list[GeoRecord]:
         with self._cursor() as cursor:
             cursor.execute(
                 f"SELECT {_RECORD} FROM swarmauri_geo_points "

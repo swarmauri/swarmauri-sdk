@@ -33,6 +33,9 @@ class MockVector(IVector):
     def __mul__(self, scalar):
         return MockVector([c * scalar for c in self.components])
 
+    def __len__(self) -> int:
+        return len(self._components)
+
 
 class MockMatrix(IMatrix):
     def __init__(self, rows):

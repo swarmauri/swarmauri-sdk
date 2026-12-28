@@ -35,13 +35,3 @@ class IPairwiseMeasurement(IBinaryMeasurement[X, X, R], Generic[X, R]):
     ) -> Sequence[Sequence[R]]:
         """Return a Cartesian matrix with rows from xs and columns from ys."""
         ...
-
-    @classmethod
-    def __subclasshook__(cls, candidate):
-        # Preserve structural recognition of legacy pairwise implementations.
-        if cls is IPairwiseMeasurement and all(
-            callable(getattr(candidate, name, None))
-            for name in ("evaluate", "evaluate_many")
-        ):
-            return True
-        return NotImplemented
