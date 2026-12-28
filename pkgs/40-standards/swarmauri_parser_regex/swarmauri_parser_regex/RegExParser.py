@@ -18,31 +18,27 @@ class RegExParser(ParserBase):
 
     def parse(self, data: str | Any) -> List[Document]:
         """
-        Parses the input data using the specified regular expression pattern
-        and
-        returns a list of IDocument instances containing the extracted
-        information.
+        Return one document per match in the input text.
 
-        Parameters:
-        - data (Union[str, Any]): The input data to be parsed. It can be a
-          string or any format
-                                   that the concrete implementation can handle.
-
-        Returns:
-        - List[IDocument]: A list of IDocument instances containing the parsed
-          information.
+        Content is the full match unless the pattern has exactly one capture
+        group, in which case it is the captured text. For multiple groups,
+        metadata["groups"] lists the captures in order, with None for any
+        group that did not participate in the match.
         """
         # Ensure data is a string
         if not isinstance(data, str):
             data = str(data)
 
-        # Use the regular expression pattern to find all matches in the text
-        matches = self.pattern.findall(data)
+        if self.pattern.groups > 1:
+            return [
+                Document(
+                    content=match.group(0),
+                    metadata={"groups": list(match.groups())},
+                )
+                for match in self.pattern.finditer(data)
+            ]
 
-        # Create a Document for each match and collect them into a list
-        documents = [
+        return [
             Document(content=match, metadata={})
-            for i, match in enumerate(matches)
+            for match in self.pattern.findall(data)
         ]
-
-        return documents

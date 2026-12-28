@@ -34,3 +34,29 @@ def test_parse():
     assert documents[0].content == "stuff inside project"
     assert documents[1].resource == "Document"
     assert documents[1].content == "test"
+
+
+@pytest.mark.unit
+def test_repeated_children_keep_document_order() -> None:
+    (document,) = Parser(element_tag="article").parse(
+        "<feed><article><title>SDK</title>"
+        "<tag>python</tag><tag>ml</tag></article></feed>"
+    )
+
+    assert document.metadata == {"title": "SDK", "tag": ["python", "ml"]}
+    assert document.content == "SDKpythonml"
+
+
+@pytest.mark.unit
+def test_empty_and_duplicate_values_are_kept_per_element() -> None:
+    first, second = Parser(element_tag="article").parse(
+        "<feed><other>ignored</other>"
+        "<article><tag/><title>SDK<em>!</em></title>"
+        "<tag>ml</tag><tag>ml</tag></article>"
+        "<article><tag/><title>Second</title></article></feed>"
+    )
+
+    assert first.metadata == {"tag": [None, "ml", "ml"], "title": "SDK"}
+    assert first.content == "SDK!mlml"
+    assert second.metadata == {"tag": None, "title": "Second"}
+    assert second.content == "Second"
