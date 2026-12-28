@@ -216,7 +216,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 ### Entry Points
 
 <!-- readme-standards:begin entry-points -->
-This package declares no command-line, GUI, or plugin entry points in its manifest.
+- `swarmauri.cert_services` → `AzureKeyVaultCertService` → `swarmauri_certs_azure.certs.AzureKeyVaultCertService:AzureKeyVaultCertService`
 <!-- readme-standards:end entry-points -->
 
 ### Injected Dependencies

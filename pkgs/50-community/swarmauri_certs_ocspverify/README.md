@@ -6,7 +6,7 @@
 <p align="center">OCSP-based Swarmauri certificate verification service for RFC 6960 revocation checks, responder lookup, and X.509 metadata parsing.</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_certs_ocspverify/"><img alt="pypi: swarmauri_certs_ocspverify" src="https://img.shields.io/pypi/v/swarmauri_certs_ocspverify?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_certs_ocspverify/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_certs_ocspverify/pyproject.toml"><img alt="Source version: 0.11.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.1&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_certs_ocspverify/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_certs_ocspverify/pyproject.toml"><img alt="Layer: community" src="https://img.shields.io/static/v1?label=Layer&amp;message=community&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_certs_ocspverify/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
@@ -33,7 +33,7 @@
 
 ### Summary
 
-`swarmauri_certs_ocspverify` provides `OcspVerifyService`, a Swarmauri certificate service for Online Certificate Status Protocol checks. It reads OCSP responder URLs from the certificate Authority Information Access extension, builds DER OCSP requests with the issuer certificate, posts them with `httpx`, and reports whether the responder returned a GOOD certificate status.
+`swarmauri_certs_ocspverify` provides `OcspVerifyService`, a Swarmauri certificate service for Online Certificate Status Protocol checks. It reads OCSP responder URLs from the certificate Authority Information Access extension, builds DER OCSP requests with the issuer certificate, and verifies signed status evidence from the caller or a configured responder.
 
 ### Why This Package
 
@@ -66,7 +66,7 @@ Choose `swarmauri_certs_ocspverify` when your integration needs oCSP-based Swarm
 
 - PEM-encoded leaf certificate to inspect and validate.
 - PEM-encoded issuer certificate supplied through `intermediates`.
-- Network access to the OCSP responder URL embedded in the leaf certificate.
+- A signed status.der response or an explicitly approved responder URL.
 - Application-level retry, timeout, and cache policy for production revocation checks.
 
 ### Installation
@@ -115,6 +115,7 @@ async def main() -> None:
         cert=Path("leaf.pem").read_bytes(),
         intermediates=[Path("issuer.pem").read_bytes()],
         check_revocation=True,
+        opts={"response_der": Path("status.der").read_bytes()},
     )
 
     if verification["valid"]:
@@ -154,6 +155,7 @@ async def main() -> None:
         cert=Path("leaf.pem").read_bytes(),
         intermediates=[Path("issuer.pem").read_bytes()],
         check_revocation=True,
+        opts={"response_der": Path("status.der").read_bytes()},
     )
 
     if verification["valid"]:
@@ -192,6 +194,14 @@ asyncio.run(main())
 ```
 
 ### Configuration
+
+Supply a previously validated issuer as the first intermediate. For offline
+checks pass the signed DER response in `opts["response_der"]`. Network access
+requires an explicitly approved `opts["responder_url"]` matching the leaf AIA.
+This status check does not establish trust in the issuer. Require a single
+fresh response with nextUpdate and a maximum age of seven days. Delegated
+responders must include OCSP signing usage and OCSP No Check. Unsupported
+profiles fail closed.
 
 Configure `swarmauri_certs_ocspverify` through the APIs in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_certs_ocspverify/swarmauri_certs_ocspverify/__init__.py); its [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_certs_ocspverify/pyproject.toml) describes installation requirements, not an implicit service configuration. No additional package-global configuration contract is inferred from dependencies.
 

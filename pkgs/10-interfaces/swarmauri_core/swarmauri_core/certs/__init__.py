@@ -2,4 +2,15 @@
 
 from .ICertService import ICertService
 
-__all__ = ["ICertService"]
+from .ICertificateEnrollment import (
+    CertificateOrder,
+    EnrollmentStatus,
+    ICertificateEnrollment,
+)
+
+__all__ = [
+    "ICertService",
+    "CertificateOrder",
+    "EnrollmentStatus",
+    "ICertificateEnrollment",
+]

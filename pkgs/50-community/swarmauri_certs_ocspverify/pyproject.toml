@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_certs_ocspverify"
-version = "0.11.0"
+version = "0.11.1"
 description = "OCSP-based Swarmauri certificate verification service for RFC 6960 revocation checks, responder lookup, and X.509 metadata parsing."
 license = "Apache-2.0"
 readme = "README.md"
@@ -28,11 +28,10 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
-    "cryptography>=41.0.0",
+    "cryptography>=46",
     "httpx>=0.27.0",
     "swarmauri_core",
     "swarmauri_base",
-    "swarmauri_standard",
 ]
 keywords = [
     "swarmauri",
@@ -62,7 +61,6 @@ dev = [
 [tool.uv.sources]
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 
 [tool.pytest.ini_options]
 norecursedirs = ["combined", "scripts"]

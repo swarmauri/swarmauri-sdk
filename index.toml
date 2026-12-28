@@ -7875,6 +7875,19 @@ maturity = "community"
 workspace = true
 
 [[packages]]
+id = "swarmauri-certs-c2pa"
+path = "pkgs/50-community/swarmauri_certs_c2pa"
+layer = "50-community"
+order_reason = "uses swarmauri-certs-ocspverify for signed certificate status"
+order = 1
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "certs"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
 id = "swarmauri-certs-cfssl"
 path = "pkgs/50-community/swarmauri_certs_cfssl"
 layer = "50-community"
@@ -7940,6 +7953,19 @@ maturity = "community"
 workspace = true
 
 [[packages]]
+id = "swarmauri-certservice-est"
+path = "pkgs/50-community/swarmauri_certservice_est"
+layer = "50-community"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "certservice"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
 id = "swarmauri-certservice-gcpkms"
 path = "pkgs/50-community/swarmauri_certservice_gcpkms"
 layer = "50-community"
@@ -7955,6 +7981,19 @@ workspace = true
 [[packages]]
 id = "swarmauri-certservice-ms-adcs"
 path = "pkgs/50-community/swarmauri_certservice_ms_adcs"
+layer = "50-community"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "certservice"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
+id = "swarmauri-certservice-openbao"
+path = "pkgs/50-community/swarmauri_certservice_openbao"
 layer = "50-community"
 order_reason = "single-capability package by default"
 order = 0

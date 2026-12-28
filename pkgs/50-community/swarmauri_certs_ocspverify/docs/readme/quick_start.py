@@ -10,6 +10,7 @@ async def main() -> None:
         cert=Path("leaf.pem").read_bytes(),
         intermediates=[Path("issuer.pem").read_bytes()],
         check_revocation=True,
+        opts={"response_der": Path("status.der").read_bytes()},
     )
 
     if verification["valid"]:
