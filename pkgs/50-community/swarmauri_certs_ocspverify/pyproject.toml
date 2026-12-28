@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_certs_ocspverify"
-version = "0.11.1"
+version = "0.12.0"
 description = "OCSP-based Swarmauri certificate verification service for RFC 6960 revocation checks, responder lookup, and X.509 metadata parsing."
 license = "Apache-2.0"
 readme = "README.md"
@@ -30,8 +30,8 @@ authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
     "cryptography>=46",
     "httpx>=0.27.0",
-    "swarmauri_core",
-    "swarmauri_base",
+    "swarmauri_core>=0.12.0,<0.13",
+    "swarmauri_base>=0.12.0,<0.13",
 ]
 keywords = [
     "swarmauri",

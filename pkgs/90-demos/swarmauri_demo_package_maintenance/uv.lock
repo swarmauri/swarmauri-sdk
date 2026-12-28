@@ -1069,7 +1069,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-base"
-version = "0.11.10"
+version = "0.12.0"
 source = { editable = "../../20-bases/swarmauri_base" }
 dependencies = [
     { name = "httpx" },
@@ -1130,7 +1130,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-core"
-version = "0.11.10"
+version = "0.12.0"
 source = { editable = "../../10-interfaces/swarmauri_core" }
 
 [package.metadata]
@@ -1214,7 +1214,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-document-default"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../30-standard-kernel/swarmauri_document_default" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1332,7 +1332,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-metric-hamming"
-version = "0.11.0"
+version = "0.12.0"
 source = { editable = "../../30-standard-kernel/swarmauri_metric_hamming" }
 dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
@@ -1488,7 +1488,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-retry-http"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../30-standard-kernel/swarmauri_retry_http" }
 dependencies = [
     { name = "httpx" },
@@ -1589,7 +1589,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-standard"
-version = "0.11.2"
+version = "0.12.0"
 source = { editable = "../../30-standard-kernel/swarmauri_standard" }
 dependencies = [
     { name = "aiofiles" },
@@ -2369,7 +2369,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-vector-default"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../30-standard-kernel/swarmauri_vector_default" }
 dependencies = [
     { name = "swarmauri-base" },

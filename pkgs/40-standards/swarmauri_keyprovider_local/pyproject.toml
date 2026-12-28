@@ -24,8 +24,8 @@ dependencies = [
     "swarmauri_keyspec_default>=0.1.0,<0.2",
     "swarmauri_cryptorecords_default>=0.1.0,<0.2",
     "swarmauri_crypto_mlkem",
-    "swarmauri_core",
-    "swarmauri_base",
+    "swarmauri_core>=0.12.0,<0.13",
+    "swarmauri_base>=0.12.0,<0.13",
     "cryptography>=49",
 ]
 keywords = [

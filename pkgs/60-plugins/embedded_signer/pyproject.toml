@@ -27,8 +27,8 @@ authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
     "EmbedXMP",
     "MediaSigner",
-    "swarmauri_core",
-    "swarmauri_base",
+    "swarmauri_core>=0.12.0,<0.13",
+    "swarmauri_base>=0.12.0,<0.13",
 ]
 keywords = [
     "xmp",
@@ -101,13 +101,13 @@ xmp_all = [
     "swarmauri_xmp_webp",
 ]
 signing_cms = ["swarmauri_signing_cms"]
-signing_jws = ["swarmauri_signing_jws"]
+signing_jws = ["swarmauri_signing_jws>=0.12.0,<0.13"]
 signing_openpgp = ["swarmauri_signing_openpgp"]
 signing_pdf = ["swarmauri_signing_pdf"]
 signing_xmld = ["swarmauri_signing_xmld"]
 signing_all = [
     "swarmauri_signing_cms",
-    "swarmauri_signing_jws",
+    "swarmauri_signing_jws>=0.12.0,<0.13",
     "swarmauri_signing_openpgp",
     "swarmauri_signing_pdf",
     "swarmauri_signing_xmld",
@@ -124,7 +124,7 @@ full = [
     "swarmauri_xmp_tiff",
     "swarmauri_xmp_webp",
     "swarmauri_signing_cms",
-    "swarmauri_signing_jws",
+    "swarmauri_signing_jws>=0.12.0,<0.13",
     "swarmauri_signing_openpgp",
     "swarmauri_signing_pdf",
     "swarmauri_signing_xmld",

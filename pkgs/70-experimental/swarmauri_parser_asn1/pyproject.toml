@@ -23,7 +23,7 @@ classifiers = [
 ]
 dependencies = [
     "swarmauri_document_default>=0.1.0,<0.2",
-    "swarmauri_base>=0.11.6,<0.12",
+    "swarmauri_base>=0.12.0,<0.13",
 "lark>=1.1.9"]
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]

@@ -19,10 +19,10 @@ classifiers = [
 dependencies = [
     "swarmauri_imageartifact_default",
     "swarmauri_signingrecords_default",
-    "swarmauri_standard",
+    "swarmauri_standard>=0.12.0,<0.13",
 
-    "swarmauri_base>=0.11.0,<0.12",
-    "swarmauri_core>=0.11.1,<0.12",
+    "swarmauri_base>=0.12.0,<0.13",
+    "swarmauri_core>=0.12.0,<0.13",
     "MediaSigner>=0.11.1,<0.12",
     "cryptography>=42",
     "pydantic>=2.9,<3",

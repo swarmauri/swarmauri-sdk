@@ -26,7 +26,7 @@ classifiers = [
     "Topic :: Software Development :: Libraries :: Application Frameworks",
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
-dependencies = ["swarmauri_core", "swarmauri_base", "cryptography>=41"]
+dependencies = ["swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13", "cryptography>=41"]
 keywords = [
     "swarmauri",
     "swarmauri certs",

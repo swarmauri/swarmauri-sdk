@@ -5,6 +5,7 @@ from unittest.mock import Mock
 import pytest
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_core.signing import ISignature
 from swarmauri_core.transports import IHttpClient
 from swarmauri_signing_openbao import OpenBaoSigner, __version__
 
@@ -46,6 +47,7 @@ def test_sign_and_verify():
     sig = "vault:v1:MAYCAQECAQE="
     request.return_value.json.return_value = {"data": {"signature": sig}}
     signatures = asyncio.run(signer.sign_bytes(KEY, b"raw", alg="ES256"))
+    assert isinstance(signatures[0], ISignature)
     request.assert_awaited_once_with(
         "POST",
         "https://bao.test/v1/transit/sign/publisher/sha2-256",
@@ -103,7 +105,10 @@ def test_malformed(value):
         dict(kid="other"),
         dict(version=2),
         dict(uses=()),
+        dict(material=b"inline"),
         dict(key_type=KeyType.RSA),
+        dict(export_policy=ExportPolicy.SECRET_WHEN_ALLOWED),
+        dict(export_policy=ExportPolicy.PUBLIC_ONLY),
     ],
 )
 def test_key_policy(kwargs):

@@ -18,8 +18,8 @@ classifiers = [
 ]
 dependencies = [
     "swarmauri_agent_image_tool>=0.1,<0.2",
-    "swarmauri_base>=0.11.0,<0.12",
-    "swarmauri_core>=0.11.0,<0.12",
+    "swarmauri_base>=0.12.0,<0.13",
+    "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_skill_image_generation>=0.1,<0.2",
     "swarmauri_skill_image_signing>=0.1,<0.2",
 ]
@@ -56,7 +56,7 @@ dev = [
     "swarmauri_keyspec_default>=0.1.0,<0.2",
     "swarmauri_toolstep_default>=0.1.0,<0.2",
     "swarmauri_llm_openai",
-"pytest>=8", "ruff>=0.9.9", "readme-standards==0.1.6; python_version >= '3.11'", "swarmauri_keyprovider_inmemory", "swarmauri_storage_memory", "swarmauri_storage_file", "swarmauri_standard; python_version >= '3.11'"]
+"pytest>=8", "ruff>=0.9.9", "readme-standards==0.1.6; python_version >= '3.11'", "swarmauri_keyprovider_inmemory", "swarmauri_storage_memory", "swarmauri_storage_file", "swarmauri_standard>=0.12.0,<0.13; python_version >= '3.11'"]
 
 [tool.readme_standards]
 policy = "package-guide-v1"

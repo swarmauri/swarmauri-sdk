@@ -929,7 +929,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-base"
-version = "0.11.10"
+version = "0.12.0"
 source = { editable = "../../20-bases/swarmauri_base" }
 dependencies = [
     { name = "httpx" },
@@ -990,7 +990,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-core"
-version = "0.11.10"
+version = "0.12.0"
 source = { editable = "../../10-interfaces/swarmauri_core" }
 
 [package.metadata]

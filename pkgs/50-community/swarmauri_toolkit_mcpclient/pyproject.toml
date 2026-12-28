@@ -27,7 +27,7 @@ dependencies = [
     "httpx>=0.28.1,<1",
     "mcp>=1.30,<2",
     "pydantic>=2.11,<3",
-    "swarmauri_base >=0.11.0",
+    "swarmauri_base>=0.12.0,<0.13",
 ]
 
 [project.urls]
@@ -58,7 +58,7 @@ dev = [
 
     "pytest>=8.0",
     "ruff>=0.9.9",
-    "swarmauri_standard; python_version >= '3.11'",
+    "swarmauri_standard>=0.12.0,<0.13; python_version >= '3.11'",
     "readme-standards==0.1.6; python_version >= '3.11'",
 ]
 

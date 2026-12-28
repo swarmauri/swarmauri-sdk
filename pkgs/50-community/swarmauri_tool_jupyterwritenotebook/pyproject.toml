@@ -29,9 +29,9 @@ classifiers = [
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
     "nbformat>=5.10.4",
-    "swarmauri_core",
-    "swarmauri_base",
-    "swarmauri_standard",
+    "swarmauri_core>=0.12.0,<0.13",
+    "swarmauri_base>=0.12.0,<0.13",
+    "swarmauri_standard>=0.12.0,<0.13",
 ]
 keywords = [
     "jupyter",

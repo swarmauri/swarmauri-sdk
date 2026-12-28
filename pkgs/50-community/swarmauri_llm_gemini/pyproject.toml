@@ -33,9 +33,9 @@ dependencies = [
     "swarmauri_retry_http",
     "swarmauri_schemaconverter_gemini>=0.1.0,<0.2",
 
-    "swarmauri_core",
-    "swarmauri_base>=0.11.8,<0.12",
-    "swarmauri_standard>=0.11.2,<0.12",
+    "swarmauri_core>=0.12.0,<0.13",
+    "swarmauri_base>=0.12.0,<0.13",
+    "swarmauri_standard>=0.12.0,<0.13",
 ]
 keywords = [
     "swarmauri",

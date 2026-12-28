@@ -17,7 +17,7 @@ classifiers = [
 dependencies = [
     "swarmauri_permission_default==0.1.0",
     "swarmauri_workflow_documentassistant==0.1.2",
-    "swarmauri_base>=0.11.9,<0.12",
+    "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_keyprovider_local==0.11.1",
     "swarmauri_keyspec_default==0.1.0",
     "swarmauri_tokens_jwt==0.11.0",

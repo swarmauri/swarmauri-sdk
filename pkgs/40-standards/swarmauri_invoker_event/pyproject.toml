@@ -17,7 +17,7 @@ classifiers = [
 ]
 dependencies = [
     "swarmauri_invocationrecords_default>=0.1.0,<0.2",
-"swarmauri_core>=0.11.7,<0.12", "swarmauri_base>=0.11.6,<0.12", "pydantic>=2.10,<3"]
+"swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13", "pydantic>=2.10,<3"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]

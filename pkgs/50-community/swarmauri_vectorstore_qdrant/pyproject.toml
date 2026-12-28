@@ -25,8 +25,8 @@ dependencies = [
     "swarmauri_document_default>=0.1.0,<0.2",
 
     "qdrant-client>=1.12.0",
-    "swarmauri_core",
-    "swarmauri_base",
+    "swarmauri_core>=0.12.0,<0.13",
+    "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_embedding_doc2vec",
 ]
 keywords = [

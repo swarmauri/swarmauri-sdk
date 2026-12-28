@@ -9,11 +9,12 @@ from cryptography.hazmat.primitives.asymmetric.utils import (
 )
 from pydantic import Field, HttpUrl, InstanceOf, field_validator
 from swarmauri_base.ComponentBase import ComponentBase
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_base.signing.SigningBase import SigningBase
-from swarmauri_base.crypto.enums import KeyType, KeyUse
-from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
-from swarmauri_signingrecords_default import Signature
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_core.signing import ISignature
 from swarmauri_core.transports import IHttpClient
+from swarmauri_signingrecords_default import Signature
 
 
 @ComponentBase.register_type(SigningBase, "OpenBaoSigner")
@@ -78,18 +79,19 @@ class OpenBaoSigner(SigningBase):
 
     async def sign_bytes(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: str | None = None,
         opts: Mapping[str, object] | None = None,
-    ) -> Sequence[Signature]:
-        """Sign raw bytes without exporting the private key."""
+    ) -> Sequence[ISignature]:
+        """Sign with a pinned EC handle whose export policy is NONE."""
         if (
             key.kid != self.name
             or key.version != self.version_number
             or key.key_type != KeyType.EC
             or KeyUse.SIGN not in key.uses
+            or key.export_policy != ExportPolicy.NONE
             or key.material is not None
             or alg != "ES256"
             or opts
@@ -108,7 +110,7 @@ class OpenBaoSigner(SigningBase):
     async def verify_bytes(
         self,
         payload: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Mapping[str, object] | None = None,
         opts: Mapping[str, object] | None = None,
