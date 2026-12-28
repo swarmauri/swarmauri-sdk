@@ -59,5 +59,5 @@ class VectorBase(IVector, ComponentBase):
             left, right = left.astype(object), right.astype(object)
         return float(np.dot(left, right))
 
-    def __len__(self):
+    def __len__(self) -> int:
         return len(self.value)

@@ -1,4 +1,4 @@
-from swarmauri_core.run_stores import RunConflictError
+from swarmauri_base.run_stores.errors import RunConflictError
 
 from .AgentRunner import AgentRunner
 from .AgentRunnerExecutionDriver import AgentRunnerExecutionDriver

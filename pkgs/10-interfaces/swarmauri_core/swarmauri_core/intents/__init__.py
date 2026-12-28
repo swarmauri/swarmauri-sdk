@@ -1,4 +1,4 @@
 from .IIntentResolver import IIntentResolver
-from .models import Intent
+from .IIntent import IIntent
 
-__all__ = ["IIntentResolver", "Intent"]
+__all__ = ["IIntentResolver", "IIntent"]

@@ -10,13 +10,14 @@ def create_agent(llm: LLMBase, skill: SkillBase) -> SkillAgent:
 
 
 def main() -> None:
+    from swarmauri_skill_local import LocalSkill
     from swarmauri_llm_groq import GroqToolModel
 
     llm = GroqToolModel(
         api_key=os.environ["GROQ_API_KEY"],
         name="openai/gpt-oss-20b",
     )
-    skill = SkillBase(
+    skill = LocalSkill(
         name="release-summary",
         description="Summarize a release in one sentence.",
         instructions="Explain the user-facing change in one sentence.",

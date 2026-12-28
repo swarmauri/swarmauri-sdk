@@ -33,7 +33,7 @@
 
 ### Summary
 
-`swarmauri_certs_azure` provides `AzureKeyVaultCertService`, a Swarmauri certificate-service adapter for Azure-oriented certificate workflows. The current implementation authenticates with Azure credentials, prepares an Azure Key Vault key client, and creates PKCS#10 certificate signing requests from exportable PEM private key material supplied through Swarmauri `KeyRef` objects.
+`swarmauri_certs_azure` provides `AzureKeyVaultCertService`, a Swarmauri certificate-service adapter for Azure-oriented certificate workflows. The current implementation authenticates with Azure credentials, prepares an Azure Key Vault key client, and creates PKCS#10 certificate signing requests from exportable PEM private key material supplied through Swarmauri `CryptoKeyRef` objects.
 
 ### Why This Package
 
@@ -153,7 +153,7 @@ from pathlib import Path
 from azure.identity import DefaultAzureCredential
 
 from swarmauri_certs_azure.certs import AzureKeyVaultCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
@@ -161,7 +161,7 @@ async def main() -> None:
         "https://example-vault.vault.azure.net/",
         credential=DefaultAzureCredential(),
     )
-    key_ref = KeyRef(material=Path("app-private-key.pem").read_bytes())
+    key_ref = CryptoKeyRef(kid="example", version=1, key_type="opaque", uses=("sign",), export_policy="public_only", material=Path("app-private-key.pem").read_bytes())
 
     csr = await service.create_csr(
         key=key_ref,
@@ -293,7 +293,7 @@ A: `AzureKeyVaultCertService` uses a caller-provided Azure credential or falls b
 
 **Q: What key material is required?**
 
-A: The implemented CSR path requires exportable PEM private key material in `KeyRef.material`. Non-exportable Key Vault signing is not implemented by this simplified service.
+A: The implemented CSR path requires exportable PEM private key material in `CryptoKeyRef.material`. Non-exportable Key Vault signing is not implemented by this simplified service.
 
 ### How
 
@@ -324,7 +324,7 @@ Certificate service packages:
 
 Foundational packages:
 
-- [swarmauri_core](https://pypi.org/project/swarmauri_core/) defines certificate interfaces and `KeyRef`.
+- [swarmauri_core](https://pypi.org/project/swarmauri_core/) defines certificate interfaces and `ICryptoKeyRef`.
 - [swarmauri_base](https://pypi.org/project/swarmauri_base/) provides `CertServiceBase`.
 - [swarmauri](https://pypi.org/project/swarmauri/) provides namespace imports and plugin discovery.
 

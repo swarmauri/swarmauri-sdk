@@ -127,9 +127,10 @@ from cryptography.hazmat.primitives.serialization import (
 )
 
 from swarmauri_tokens_paseto_v4 import PasetoV4TokenService
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
-from swarmauri_core.key_providers.types import KeyAlg
+from swarmauri_base.key_providers.enums import KeyAlg
 
 
 class InMemoryKeyProvider(IKeyProvider):
@@ -137,10 +138,10 @@ class InMemoryKeyProvider(IKeyProvider):
         self._sk = Ed25519PrivateKey.generate()
         self._sym = os.urandom(32)
         self._refs = {
-            "ed1": KeyRef(
+            "ed1": CryptoKeyRef(
                 kid="ed1",
                 version=1,
-                type=KeyType.ED25519,
+                key_type=KeyType.ED25519,
                 uses=(KeyUse.SIGN, KeyUse.VERIFY),
                 export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
                 material=self._sk.private_bytes(
@@ -151,10 +152,10 @@ class InMemoryKeyProvider(IKeyProvider):
                 ),
                 tags={"alg": KeyAlg.ED25519.value},
             ),
-            "sym1": KeyRef(
+            "sym1": CryptoKeyRef(
                 kid="sym1",
                 version=1,
-                type=KeyType.SYMMETRIC,
+                key_type=KeyType.SYMMETRIC,
                 uses=(KeyUse.ENCRYPT, KeyUse.DECRYPT),
                 export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
                 material=self._sym,
@@ -284,9 +285,10 @@ from cryptography.hazmat.primitives.serialization import (
 )
 
 from swarmauri_tokens_paseto_v4 import PasetoV4TokenService
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
-from swarmauri_core.key_providers.types import KeyAlg
+from swarmauri_base.key_providers.enums import KeyAlg
 
 
 class InMemoryKeyProvider(IKeyProvider):
@@ -294,10 +296,10 @@ class InMemoryKeyProvider(IKeyProvider):
         self._sk = Ed25519PrivateKey.generate()
         self._sym = os.urandom(32)
         self._refs = {
-            "ed1": KeyRef(
+            "ed1": CryptoKeyRef(
                 kid="ed1",
                 version=1,
-                type=KeyType.ED25519,
+                key_type=KeyType.ED25519,
                 uses=(KeyUse.SIGN, KeyUse.VERIFY),
                 export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
                 material=self._sk.private_bytes(
@@ -308,10 +310,10 @@ class InMemoryKeyProvider(IKeyProvider):
                 ),
                 tags={"alg": KeyAlg.ED25519.value},
             ),
-            "sym1": KeyRef(
+            "sym1": CryptoKeyRef(
                 kid="sym1",
                 version=1,
-                type=KeyType.SYMMETRIC,
+                key_type=KeyType.SYMMETRIC,
                 uses=(KeyUse.ENCRYPT, KeyUse.DECRYPT),
                 export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
                 material=self._sym,
@@ -579,7 +581,7 @@ Work from the `pkgs/40-standards/swarmauri_tokens_paseto_v4` checkout. Synchroni
 - Supply an Ed25519 JWK via `jwks()` so that public tokens can be verified
   without direct access to the signing key material.
 - Optionally provide a default issuer, implicit assertions, and key rotation
-  metadata using the `KeyRef` structure from `swarmauri_core`.
+  metadata using the `CryptoKeyRef` structure from `swarmauri_cryptorecords_default`.
 
 **Claim handling**
 

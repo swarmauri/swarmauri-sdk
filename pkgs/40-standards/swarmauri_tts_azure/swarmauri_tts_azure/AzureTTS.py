@@ -1,5 +1,6 @@
 """Use Azure's public regional Speech REST API with safely generated SSML."""
 
+from swarmauri_modelcapabilities_default import ModelCapabilities
 import re
 from typing import Any, Literal
 from xml.etree.ElementTree import Element, SubElement, tostring
@@ -13,6 +14,8 @@ from swarmauri_base.tts.TTSBase import TTSBase
 @ComponentBase.register_type(TTSBase, "AzureTTS")
 class AzureTTS(HttpTTSMixin, TTSBase):
     """Synthesize plain text with stock voices; no custom voice deployments."""
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     api_key: SecretStr = Field(repr=False, min_length=1)
     region: str = Field(default="eastus", pattern=r"^[a-z][a-z0-9]{0,39}$")

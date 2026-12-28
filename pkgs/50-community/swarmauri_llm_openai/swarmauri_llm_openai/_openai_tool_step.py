@@ -2,7 +2,8 @@ import json
 from typing import ClassVar
 
 import httpx
-from swarmauri_core.tool_llms import IToolStepModel, ProposedToolCall, ToolStep
+from swarmauri_core.tool_llms import IToolStepModel
+from swarmauri_toolstep_default import ProposedToolCall, ToolStep
 
 
 class OpenAIToolStepMixin(IToolStepModel):

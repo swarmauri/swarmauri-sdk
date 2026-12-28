@@ -5,7 +5,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Mapping
 
-from .protos import WebhookEventProto
+from .IWebhookEventRef import IWebhookEventRef
 
 
 class IWebhooks(ABC):
@@ -14,5 +14,5 @@ class IWebhooks(ABC):
     @abstractmethod
     def parse_event(
         self, raw_body: bytes, headers: Mapping[str, str]
-    ) -> WebhookEventProto:
+    ) -> IWebhookEventRef:
         """Parse a webhook event."""

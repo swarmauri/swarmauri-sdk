@@ -13,7 +13,9 @@ from swarmauri_core.certs.ICertService import (
     KeyUsageSpec,
     SubjectSpec,
 )
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 @pytest.fixture
@@ -21,17 +23,17 @@ def self_signed_cert():
     return SelfSignedCertificate()
 
 
-def _rsa_keyref(kid: str = "k1") -> KeyRef:
+def _rsa_keyref(kid: str = "k1") -> ICryptoKeyRef:
     key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     pem = key.private_bytes(
         serialization.Encoding.PEM,
         serialization.PrivateFormat.PKCS8,
         serialization.NoEncryption(),
     )
-    return KeyRef(
+    return CryptoKeyRef(
         kid=kid,
         version=1,
-        type=KeyType.RSA,
+        key_type=KeyType.RSA,
         uses=(KeyUse.SIGN,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=pem,

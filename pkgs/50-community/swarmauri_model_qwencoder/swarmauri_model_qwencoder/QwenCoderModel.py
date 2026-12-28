@@ -1,3 +1,5 @@
+from swarmauri_modelcapabilities_default import ModelCapabilities
+from pydantic import Field
 from pathlib import Path
 from typing import Any, Literal
 import hashlib
@@ -25,6 +27,8 @@ QWEN_FILES = {
 @ComponentBase.register_type(ModelBase, "QwenCoderModel")
 class QwenCoderModel(BoundedGenerationMixin, TextGenerationModelBase):
     """Run bounded local Qwen2.5-Coder inference."""
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     type: Literal["QwenCoderModel"] = "QwenCoderModel"
     max_retries: Literal[0] = 0

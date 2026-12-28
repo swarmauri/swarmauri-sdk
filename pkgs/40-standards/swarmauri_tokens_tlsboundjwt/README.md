@@ -128,7 +128,7 @@ assert package.__name__ == "swarmauri_tokens_tlsboundjwt"
 <!-- readme-standards:end example.usage -->
 
 ```python
-from swarmauri_core.crypto.types import JWAAlg
+from swarmauri_base.crypto.enums import JWAAlg
 from swarmauri_tokens_tlsboundjwt import TlsBoundJWTTokenService
 
 svc = TlsBoundJWTTokenService(key_provider, client_cert_der_getter=my_cert_getter)

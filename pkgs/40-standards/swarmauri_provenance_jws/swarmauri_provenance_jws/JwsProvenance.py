@@ -5,14 +5,15 @@ from swarmauri_base.provenance import ProvenanceBase
 from swarmauri_base.provenance.DetachedProvenanceBase import (
     DetachedProvenanceBase,
 )
-from swarmauri_core.crypto.types import KeyRef, KeyType
-from swarmauri_core.provenance import (
+from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_base.crypto.enums import KeyType
+from swarmauri_provenancerecords_default import (
     Artifact,
     ProvenanceManifest,
     ProvenanceCapabilities,
     SignedArtifact,
 )
-from swarmauri_core.signing.types import Signature
+from swarmauri_signingrecords_default import Signature
 from swarmauri_signing_jws import JWSSigner
 
 
@@ -56,7 +57,7 @@ class JwsProvenance(DetachedProvenanceBase):
         self, artifact: Artifact, manifest: ProvenanceManifest, key: KeyRef
     ) -> SignedArtifact:
         material = self.signing_material(manifest, key)
-        if key.type != KeyType.ED25519 or not self.matches(
+        if key.key_type != KeyType.ED25519 or not self.matches(
             artifact, manifest.data
         ):
             raise ValueError("Expected Ed25519 and a matching artifact")

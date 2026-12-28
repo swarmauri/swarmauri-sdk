@@ -3,22 +3,18 @@ import pytest
 from cryptography.hazmat.primitives import serialization
 
 from swarmauri_crypto_paramiko import ParamikoCrypto
-from swarmauri_core.crypto.types import (
-    ExportPolicy,
-    KeyRef,
-    KeyType,
-    KeyUse,
-)
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 @pytest.mark.asyncio
 @pytest.mark.example
 async def test_readme_symmetric_example():
     crypto = ParamikoCrypto()
-    sym = KeyRef(
+    sym = CryptoKeyRef(
         kid="sym1",
         version=1,
-        type=KeyType.SYMMETRIC,
+        key_type=KeyType.SYMMETRIC,
         uses=(KeyUse.ENCRYPT, KeyUse.DECRYPT),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=b"\x00" * 32,
@@ -41,10 +37,10 @@ async def test_readme_wrap_unwrap_example():
         encryption_algorithm=serialization.NoEncryption(),
     )
 
-    recipient = KeyRef(
+    recipient = CryptoKeyRef(
         kid="rsa1",
         version=1,
-        type=KeyType.RSA,
+        key_type=KeyType.RSA,
         uses=(KeyUse.WRAP, KeyUse.UNWRAP),
         export_policy=ExportPolicy.PUBLIC_ONLY,
         public=pub_line,

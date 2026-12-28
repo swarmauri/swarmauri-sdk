@@ -7,7 +7,8 @@ from pydantic import PrivateAttr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.tasks import TaskStoreBase
 from swarmauri_base._sqlite_records import SqliteRecords
-from swarmauri_core.tasks import TaskRecord, TaskConflictError
+from swarmauri_taskrecord_default import TaskRecord
+from swarmauri_base.tasks.errors import TaskConflictError
 
 
 @ComponentBase.register_type(TaskStoreBase, "SqliteTaskStore")

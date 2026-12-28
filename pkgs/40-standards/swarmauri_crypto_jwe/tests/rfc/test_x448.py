@@ -5,7 +5,7 @@ import pytest
 from cryptography.hazmat.primitives.asymmetric.x448 import X448PrivateKey
 from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-from swarmauri_core.crypto.types import JWAAlg
+from swarmauri_base.crypto.enums import JWAAlg
 from swarmauri_crypto_jwe import JweCrypto
 from swarmauri_crypto_jwe.JweCrypto import _b64u, _concat_kdf
 

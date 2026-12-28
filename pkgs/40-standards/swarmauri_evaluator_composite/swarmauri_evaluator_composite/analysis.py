@@ -3,12 +3,10 @@
 from collections import defaultdict
 from dataclasses import dataclass
 from math import isfinite
-from swarmauri_optimizer_reconciliation import ReconciliationOptimizer
-from swarmauri_optimizer_pareto import ParetoOptimizer
 
 from swarmauri_base.evaluators.CompositeEvaluatorBase import leaves
-from swarmauri_core.evaluator_results import EvaluationResult
-from swarmauri_base.measurements.binary import BinaryComparison
+from swarmauri_evaluationrecords_default import EvaluationResult
+from swarmauri_evaluator_missingness import MissingnessEvaluator, WorkCheck
 from swarmauri_metric_jaccard import JaccardMetric
 
 
@@ -126,12 +124,20 @@ class Profile:
             js_nats=None,
         )
         if known:
-            binary = BinaryComparison(len(known), len(a ^ b))
+            rates = MissingnessEvaluator().evaluate(
+                WorkCheck(
+                    requirements=known,
+                    satisfied=known - b,
+                    baseline={
+                        "requirement:" + k: float(k in a) for k in known
+                    },
+                )
+            )
             result.update(
-                hamming=binary.mismatches,
+                hamming=len(a ^ b),
                 jaccard=JaccardMetric().distance(a, b),
-                euclidean=binary.euclidean,
-                js_nats=binary.js_nats,
+                euclidean=rates.euclidean_distance,
+                js_nats=rates.js_divergence_nats,
             )
         return result
 
@@ -175,11 +181,15 @@ class Archive:
             for p in self._profiles.values()
             if p.cells() and None not in p.cells().values()
         ]
-        vectors = {}
-        for p in complete:
-            row = p.vector() if by_dimension else p.cells()
-            vectors[p.identity] = [row[key] for key in sorted(row)]
-        return [self._profiles[k] for k in ParetoOptimizer().optimize(vectors)]
+        return [
+            p
+            for p in complete
+            if not any(
+                other.dominates(p, by_dimension=by_dimension)
+                for other in complete
+                if other is not p
+            )
+        ]
 
     def rank(self, dimensions):
         """Lexicographic ranking of fully evaluated, ready candidates."""
@@ -225,48 +235,39 @@ class Archive:
         ):
             raise ValueError("Expected positive costs for known revisions")
         cells = target.cells()
-        refs = {
-            k: p for k, p in self._profiles.items() if k != target.identity
-        }
-        plan = (
-            ReconciliationOptimizer().optimize(
-                {
-                    i: {
-                        k: None if v is None else bool(v)
-                        for k, v in p.cells().items()
-                    }
-                    for i, p in refs.items()
-                },
-                target={
-                    k: None if v is None else bool(v) for k, v in cells.items()
-                },
-                verified={
-                    i: {
-                        k
-                        for k, r in p.rows().items()
-                        if r.observation.evidence.level == "verified"
-                    }
-                    for i, p in refs.items()
-                },
-                costs={i: c for i, c in costs.items() if i in refs},
-            )
-            if cells
-            else {"selected": [], "unresolved": set(), "verify": set()}
-        )
+        todo = {k for k, v in cells.items() if v == 0}
+        verify = {k for k, v in cells.items() if v is None}
+        candidates = {}
+        for identity, p in self._profiles.items():
+            if identity == target.identity:
+                continue
+            rows = p.rows()
+            candidates[identity] = {
+                k
+                for k, v in p.cells().items()
+                if k in todo
+                and v == 1
+                and rows[k].observation.evidence.level == "verified"
+            }
         references = []
-        for selected, covered in plan["selected"]:
-            rows = refs[selected].rows()
+        while todo:
+            choices = [i for i, s in candidates.items() if s & todo]
+            if not choices:
+                break
+            selected = min(
+                choices,
+                key=lambda i: (costs.get(i, 1) / len(candidates[i] & todo), i),
+            )
+            covered = candidates[selected] & todo
+            rows = self._profiles[selected].rows()
             references.append(
                 (
                     selected,
                     {k: rows[k].observation.evidence for k in sorted(covered)},
                 )
             )
-        return dict(
-            references=references,
-            unresolved=set(plan["unresolved"]),
-            verify=plan["verify"],
-        )
+            todo -= covered
+        return dict(references=references, unresolved=todo, verify=verify)
 
 
 class Trajectory(Archive):

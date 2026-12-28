@@ -3,8 +3,10 @@ from typing import Iterable, Mapping, Optional, Sequence
 
 import pytest
 
-from swarmauri_core.crypto.types import Alg, KeyRef
-from swarmauri_core.signing.types import Signature
+from swarmauri_core.crypto.types import Alg
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_core.signing import ISignature
+from swarmauri_signingrecords_default import Signature
 from swarmauri_signing_dsse import DSSESigner
 from swarmauri_signing_dsse.types import DSSEEnvelope
 from swarmauri_base.signing.SigningBase import SigningBase, _stream_to_bytes
@@ -27,12 +29,12 @@ class DummySigner(SigningBase):
 
     async def sign_bytes(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         self.calls.append(("sign_bytes", payload))
         return [
             Signature(
@@ -48,7 +50,7 @@ class DummySigner(SigningBase):
     async def verify_bytes(
         self,
         payload: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -58,18 +60,18 @@ class DummySigner(SigningBase):
 
     async def sign_digest(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         digest: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         return await self.sign_bytes(key, digest, alg=alg, opts=opts)
 
     async def verify_digest(
         self,
         digest: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -90,20 +92,20 @@ class DummySigner(SigningBase):
 
     async def sign_envelope(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         env: DSSEEnvelope | Mapping[str, object],
         *,
         alg: Optional[Alg] = None,
         canon: Optional[str] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         pae = await self.canonicalize_envelope(env, canon=canon, opts=opts)
         return await self.sign_bytes(key, pae, alg=alg, opts=opts)
 
     async def verify_envelope(
         self,
         env: DSSEEnvelope | Mapping[str, object],
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         canon: Optional[str] = None,
         require: Optional[Mapping[str, object]] = None,
@@ -116,19 +118,19 @@ class DummySigner(SigningBase):
 
     async def sign_stream(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         data = await _stream_to_bytes(payload)
         return await self.sign_bytes(key, data, alg=alg, opts=opts)
 
     async def verify_stream(
         self,
         payload,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,

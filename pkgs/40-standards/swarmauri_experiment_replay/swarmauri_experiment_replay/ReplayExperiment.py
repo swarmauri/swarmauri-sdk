@@ -1,7 +1,8 @@
+from swarmauri_core.experiments.types import IExperimentPlan
+from swarmauri_core.experiments.types import IExperimentResult
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.experiments.ExperimentBase import ExperimentBase
-from swarmauri_core.experiments.types import ExperimentPlan, ExperimentResult
 from pydantic import StrictBool
 
 
@@ -12,5 +13,5 @@ class ReplayExperiment(ExperimentBase):
     type: Literal["ReplayExperiment"] = "ReplayExperiment"
     records: dict[str, dict[str, StrictBool]]
 
-    def run(self, plan: ExperimentPlan) -> ExperimentResult:
+    def run(self, plan: IExperimentPlan) -> IExperimentResult:
         return self.select({c: dict(self.records[c]) for c in plan.candidates})

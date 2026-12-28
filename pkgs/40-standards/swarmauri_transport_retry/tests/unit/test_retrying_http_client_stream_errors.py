@@ -14,7 +14,7 @@ from contextlib import asynccontextmanager, contextmanager
 
 import pytest
 
-from swarmauri_core.transports.http_errors import HttpRequestError
+from swarmauri_base.transports.http_errors import HttpRequestError
 from swarmauri_transport_retry.ExponentialBackoffRetryPolicy import (
     ExponentialBackoffRetryPolicy,
 )

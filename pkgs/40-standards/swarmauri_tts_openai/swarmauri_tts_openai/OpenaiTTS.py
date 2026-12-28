@@ -1,5 +1,6 @@
 """Provide OpenAI speech synthesis as a standalone alpha component."""
 
+from swarmauri_modelcapabilities_default import ModelCapabilities
 import warnings
 from typing import Any, ClassVar, Literal
 
@@ -12,6 +13,8 @@ from swarmauri_base.tts.TTSBase import TTSBase
 @ComponentBase.register_type(TTSBase, "OpenaiTTS")
 class OpenaiTTS(HttpTTSMixin, TTSBase):
     """Generate files or binary audio streams through OpenAI Audio Speech."""
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     _speech_url: ClassVar[str] = "https://api.openai.com/v1/audio/speech"
     api_key: SecretStr = Field(repr=False)

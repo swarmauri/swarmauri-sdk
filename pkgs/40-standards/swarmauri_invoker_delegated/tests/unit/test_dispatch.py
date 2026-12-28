@@ -1,15 +1,14 @@
 """Exercise delegated dispatch through the public invocation contract."""
 
-from dataclasses import replace
 from unittest.mock import AsyncMock
 
 import pytest
-from swarmauri_core.invocations import (
+from swarmauri_invocationrecords_default import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 from swarmauri_invoker_default import (
     DefaultInvoker,
     DelegatedAuthorityStrategy,
@@ -40,11 +39,11 @@ async def test_no_fallback_to_workload_authority(delegated, grant, strategy):
     authority = AsyncMock()
     authority.authority_kind = strategy.authority_kind
     backend = DefaultInvoker.model_construct(
-        edges={"edge": replace(edge, delegated=delegated)},
+        edges={"edge": edge.revised(delegated=delegated)},
         authorities={"edge": authority},
     )
     with pytest.raises(PermissionError):
         await DelegatedInvoker(backend=backend).invoke(
-            request, replace(context, grant_id=grant)
+            request, context.revised(grant_id=grant)
         )
     authority.credential.assert_not_awaited()

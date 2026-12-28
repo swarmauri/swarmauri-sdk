@@ -1,3 +1,5 @@
+from pydantic import Field
+from swarmauri_modelcapabilities_default import ModelCapabilities
 import asyncio
 from typing import Any, Dict, List, Literal, Optional
 
@@ -23,6 +25,8 @@ class OpenAIImgGenModel(ImageGenBase):
 
     Provider Resources: https://platform.openai.com/docs/api-reference/images/generate
     """
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     api_key: SecretStr
     allowed_models: List[str] = ["dall-e-2", "dall-e-3"]

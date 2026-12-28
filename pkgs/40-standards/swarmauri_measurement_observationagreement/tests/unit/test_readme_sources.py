@@ -31,7 +31,7 @@ def test_examples(script, expected, capsys):
 
 @pytest.mark.unit
 def test_contract():
-    from swarmauri_core.measurements.types import Observation
+    from swarmauri_measurementrecords_default import Observation
 
     assert (
         ObservationAgreementMeasurement()

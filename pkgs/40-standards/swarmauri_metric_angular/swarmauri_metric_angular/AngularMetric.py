@@ -1,10 +1,10 @@
+from swarmauri_vector_default import Vector
 from math import atan2, isclose, isfinite, sqrt
 from typing import Literal, Sequence
 
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.metrics.MetricBase import MetricBase
 from swarmauri_base.metrics.MetricChecksMixin import MetricChecksMixin
-from swarmauri_base.vectors.VectorBase import VectorBase
 
 
 @ComponentBase.register_type(MetricBase, "AngularMetric")
@@ -14,7 +14,7 @@ class AngularMetric(MetricChecksMixin, MetricBase):
     type: Literal["AngularMetric"] = "AngularMetric"
 
     def _norm(self, vector: Sequence[float]) -> float:
-        values = VectorBase(value=list(vector))
+        values = Vector(value=list(vector))
         if not all(isfinite(value) for value in values.value):
             raise ValueError("angular distance requires finite vectors")
         return sqrt(values.dot(values))

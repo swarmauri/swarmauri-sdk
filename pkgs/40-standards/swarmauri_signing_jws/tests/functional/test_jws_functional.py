@@ -3,7 +3,7 @@ import base64
 import json
 
 from swarmauri_signing_jws import JwsSignerVerifier
-from swarmauri_core.crypto.types import JWAAlg
+from swarmauri_base.crypto.enums import JWAAlg
 
 
 async def _run() -> bool:

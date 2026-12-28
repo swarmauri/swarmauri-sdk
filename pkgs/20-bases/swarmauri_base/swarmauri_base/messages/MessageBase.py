@@ -15,3 +15,6 @@ class MessageBase(IMessage, ComponentBase):
         default=ResourceTypes.MESSAGE.value, frozen=True
     )
     type: Literal["MessageBase"] = "MessageBase"
+
+    def get_content(self) -> Union[str, list[dict]]:
+        return self.content

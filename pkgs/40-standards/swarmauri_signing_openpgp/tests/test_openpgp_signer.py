@@ -19,7 +19,8 @@ from swarmauri_signing_openpgp.openpgp_signer import (
     _serialize_signature,
     _stream_to_bytes,
 )
-from swarmauri_core.signing.types import Signature
+from swarmauri_core.signing import ISignature
+from swarmauri_signingrecords_default import Signature
 
 
 @pytest.fixture(scope="module")
@@ -426,7 +427,7 @@ async def test_sign_payload_produces_signature(pgp_material):
         opts=None,
         payload_kind="bytes",
     )
-    assert isinstance(signatures[0], Signature)
+    assert isinstance(signatures[0], ISignature)
 
 
 @pytest.mark.asyncio

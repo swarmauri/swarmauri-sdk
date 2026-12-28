@@ -100,10 +100,10 @@ poetry add /path/to/swarmauri_guard_operation
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guard_operation/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_core.guardrails import (
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_guardrailrecords_default import (
     GuardrailContext,
     GuardrailResult,
-    IGuardrail,
 )
 from swarmauri_guard_operation import OperationGuard
 
@@ -134,10 +134,10 @@ Attach the guard to an SDK resource with the guard keyword. Evaluate inspects th
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guard_operation/docs/readme/usage.py).
 
 ```python
-from swarmauri_core.guardrails import (
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_guardrailrecords_default import (
     GuardrailContext,
     GuardrailResult,
-    IGuardrail,
 )
 from swarmauri_guard_operation import OperationGuard
 

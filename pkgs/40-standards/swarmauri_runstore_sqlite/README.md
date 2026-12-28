@@ -95,7 +95,7 @@ poetry add swarmauri_runstore_sqlite
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_runstore_sqlite/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_core.run_stores import RunCheckpoint
+from swarmauri_runcheckpoint_default import RunCheckpoint
 from swarmauri_runstore_sqlite import SqliteRunStore
 
 store = SqliteRunStore(path="runs.db")
@@ -119,7 +119,7 @@ The example demonstrates the documented `swarmauri_runstore_sqlite` source bound
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_runstore_sqlite/docs/readme/usage.py).
 
 ```python
-from swarmauri_core.run_stores import RunCheckpoint
+from swarmauri_runcheckpoint_default import RunCheckpoint
 from swarmauri_runstore_sqlite import SqliteRunStore
 
 store = SqliteRunStore(path="runs.db")

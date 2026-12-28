@@ -1,6 +1,6 @@
 from swarmauri_evaluator_conformance import ConformanceEvaluator
 from swarmauri_base.evaluators.dimensions import Assessment, Criterion
-from swarmauri_core.evaluator_results import (
+from swarmauri_evaluationrecords_default import (
     EvaluationContext,
     SubjectRef,
     Expectation,

@@ -1,13 +1,12 @@
 """Interchangeable standing-workload and delegated authority strategies."""
 
-from dataclasses import asdict
 from typing import ClassVar, Literal
 
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.invocations import AuthorityStrategyBase
 from swarmauri_core.permissions import IPermissionPolicy
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 from swarmauri_core.tokens import ITokenService
 
 
@@ -34,7 +33,7 @@ class WorkloadAuthorityStrategy(AuthorityStrategyBase):
             {
                 "sub": context.actor,
                 "task_id": context.task_id,
-                "permission": asdict(request.permission),
+                "permission": request.permission.to_payload(),
             },
             alg=self.algorithm,
             kid=self.kid,

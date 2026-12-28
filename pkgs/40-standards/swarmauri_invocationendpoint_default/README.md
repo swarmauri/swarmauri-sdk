@@ -130,8 +130,8 @@ from swarmauri_invocationendpoint_default.codec import (
     decode_request,
     encode_request,
 )
-from swarmauri_core.invocations import InvocationRequest
-from swarmauri_core.permissions import Permission
+from swarmauri_invocationrecords_default import InvocationRequest
+from swarmauri_permission_default import Permission
 
 request = InvocationRequest(
     "call-1",
@@ -249,7 +249,7 @@ See the runnable source under `docs/readme`.
 
 ### Related Packages
 
-`swarmauri_base`, `swarmauri_core`.
+`swarmauri_core`, `swarmauri_invocationrecords_default`, `swarmauri_permission_default`, `swarmauri_runcheckpoint_default`.
 
 ### Project Links
 

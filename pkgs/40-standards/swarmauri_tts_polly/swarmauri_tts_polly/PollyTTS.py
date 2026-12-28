@@ -1,5 +1,6 @@
 """Sign Amazon Polly REST requests without credential-discovery network I/O."""
 
+from swarmauri_modelcapabilities_default import ModelCapabilities
 import json
 from typing import Any, Literal
 
@@ -19,6 +20,8 @@ class PollyTTS(HttpTTSMixin, TTSBase):
     Only commercial AWS regions and plain text are supported. Speech marks,
     SSML, voice discovery and S3 synthesis jobs have separate contracts.
     """
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     access_key_id: SecretStr = Field(repr=False, min_length=1)
     secret_access_key: SecretStr = Field(repr=False, min_length=1)

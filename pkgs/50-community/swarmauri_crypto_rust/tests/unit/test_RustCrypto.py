@@ -1,14 +1,13 @@
 import pytest
 import secrets
 from importlib.metadata import distribution
-from swarmauri_core.crypto.types import (
-    ExportPolicy,
-    KeyRef,
-    KeyType,
-    KeyUse,
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_cryptorecords_default import (
+    CryptoKeyRef,
     AEADCiphertext,
     WrappedKey,
 )
+from swarmauri_core.crypto import IAEADCiphertext, IWrappedKey
 
 from swarmauri_crypto_rust import RustCrypto
 
@@ -20,10 +19,10 @@ def rust_crypto():
 
 @pytest.fixture
 def symmetric_key():
-    return KeyRef(
+    return CryptoKeyRef(
         kid="test-sym",
         version=1,
-        type=KeyType.SYMMETRIC,
+        key_type=KeyType.SYMMETRIC,
         uses=(KeyUse.ENCRYPT, KeyUse.DECRYPT),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=secrets.token_bytes(32),
@@ -38,10 +37,10 @@ def x25519_key():
         32
     )  # In real X25519, this would be derived
 
-    return KeyRef(
+    return CryptoKeyRef(
         kid="test-x25519",
         version=1,
-        type=KeyType.X25519,
+        key_type=KeyType.X25519,
         uses=(KeyUse.WRAP, KeyUse.UNWRAP),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=private_key,
@@ -104,7 +103,7 @@ async def test_aead_encrypt_decrypt_roundtrip(rust_crypto, symmetric_key):
     # Test encryption
     ciphertext = await rust_crypto.encrypt(symmetric_key, plaintext)
 
-    assert isinstance(ciphertext, AEADCiphertext)
+    assert isinstance(ciphertext, IAEADCiphertext)
     assert ciphertext.kid == symmetric_key.kid
     assert ciphertext.version == symmetric_key.version
     assert ciphertext.alg == "CHACHA20-POLY1305"
@@ -150,7 +149,7 @@ async def test_wrap_unwrap_roundtrip(rust_crypto, x25519_key):
     # Test wrapping
     wrapped = await rust_crypto.wrap(x25519_key, dek=dek)
 
-    assert isinstance(wrapped, WrappedKey)
+    assert isinstance(wrapped, IWrappedKey)
     assert wrapped.kek_kid == x25519_key.kid
     assert wrapped.kek_version == x25519_key.version
     assert wrapped.wrap_alg == "ECDH-ES+A256KW"
@@ -220,10 +219,10 @@ async def test_encrypt_for_many_kem_aead(rust_crypto, x25519_key):
 
     cek_bytes = await rust_crypto.unwrap(x25519_key, wrapped_key)
 
-    cek = KeyRef(
+    cek = CryptoKeyRef(
         kid="cek",
         version=1,
-        type=KeyType.SYMMETRIC,
+        key_type=KeyType.SYMMETRIC,
         uses=(KeyUse.DECRYPT,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=cek_bytes,
@@ -245,10 +244,10 @@ async def test_encrypt_for_many_kem_aead(rust_crypto, x25519_key):
 
 @pytest.mark.asyncio
 async def test_error_handling_invalid_key_size(rust_crypto):
-    invalid_key = KeyRef(
+    invalid_key = CryptoKeyRef(
         kid="invalid",
         version=1,
-        type=KeyType.SYMMETRIC,
+        key_type=KeyType.SYMMETRIC,
         uses=(KeyUse.ENCRYPT,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=b"too_short",  # Invalid length
@@ -260,10 +259,10 @@ async def test_error_handling_invalid_key_size(rust_crypto):
 
 @pytest.mark.asyncio
 async def test_error_handling_missing_key_material(rust_crypto):
-    key_without_material = KeyRef(
+    key_without_material = CryptoKeyRef(
         kid="no-material",
         version=1,
-        type=KeyType.SYMMETRIC,
+        key_type=KeyType.SYMMETRIC,
         uses=(KeyUse.ENCRYPT,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=None,
@@ -275,7 +274,7 @@ async def test_error_handling_missing_key_material(rust_crypto):
 
 @pytest.mark.asyncio
 async def test_error_handling_wrong_algorithm(rust_crypto, symmetric_key):
-    from swarmauri_core.crypto.types import UnsupportedAlgorithm
+    from swarmauri_base.crypto.errors import UnsupportedAlgorithm
 
     with pytest.raises(UnsupportedAlgorithm):
         await rust_crypto.encrypt(

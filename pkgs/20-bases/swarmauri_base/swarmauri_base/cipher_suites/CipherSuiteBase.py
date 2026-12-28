@@ -72,6 +72,21 @@ class CipherSuiteBase(ICipherSuite, ComponentBase):
         }
 
     def lint(self) -> Sequence[str]:
-        """Delegate to :class:`ICipherSuite` lint implementation."""
+        """
+        Return linter warnings about misconfiguration or policy conflicts.
+        """
 
-        return super().lint()
+        issues: list[str] = []
+        supported = self.supports()
+        for op, allowed in supported.items():
+            try:
+                default = self.default_alg(op)
+            except Exception as exc:  # pragma: no cover - defensive path
+                issues.append(f"default_alg({op}) raised: {exc!r}")
+                continue
+
+            if default not in set(allowed):
+                issues.append(
+                    f"default_alg({op})={default} not in supports()[{op}]",
+                )
+        return issues

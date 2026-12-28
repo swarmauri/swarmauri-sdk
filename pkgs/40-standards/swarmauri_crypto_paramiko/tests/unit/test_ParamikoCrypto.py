@@ -3,7 +3,8 @@ import paramiko
 from cryptography.hazmat.primitives import serialization
 
 from swarmauri_crypto_paramiko import ParamikoCrypto
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef
 from enum import Enum
 
 
@@ -34,10 +35,10 @@ def test_serialization(paramiko_crypto):
 
 @pytest.mark.asyncio
 async def test_aead_encrypt_decrypt_roundtrip(paramiko_crypto):
-    sym = KeyRef(
+    sym = CryptoKeyRef(
         kid="sym1",
         version=1,
-        type=KeyType.SYMMETRIC,
+        key_type=KeyType.SYMMETRIC,
         uses=(KeyUse.ENCRYPT, KeyUse.DECRYPT),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=b"\x11" * 32,
@@ -55,10 +56,10 @@ class DummyAlg(str, Enum):
 
 @pytest.mark.asyncio
 async def test_enum_algorithm_normalized(paramiko_crypto):
-    sym = KeyRef(
+    sym = CryptoKeyRef(
         kid="sym2",
         version=1,
-        type=KeyType.SYMMETRIC,
+        key_type=KeyType.SYMMETRIC,
         uses=(KeyUse.ENCRYPT, KeyUse.DECRYPT),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=b"\x22" * 32,
@@ -81,10 +82,10 @@ async def test_encrypt_for_many_and_unwrap(paramiko_crypto):
         encryption_algorithm=serialization.NoEncryption(),
     )
 
-    recipient = KeyRef(
+    recipient = CryptoKeyRef(
         kid="rsa1",
         version=1,
-        type=KeyType.RSA,
+        key_type=KeyType.RSA,
         uses=(KeyUse.WRAP, KeyUse.UNWRAP),
         export_policy=ExportPolicy.PUBLIC_ONLY,
         public=pub_line,

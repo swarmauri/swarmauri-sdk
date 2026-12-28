@@ -6,6 +6,7 @@ import types
 from pathlib import Path
 
 import pytest
+from swarmauri_poprecords_default import CnfBinding
 
 
 @pytest.fixture(scope="module")
@@ -36,6 +37,7 @@ def cwt_module():
     def loads(data):
         return json.loads(data.decode())
 
+    cbor2_mod.CBORDecodeError = ValueError
     cbor2_mod.dumps = dumps
     cbor2_mod.loads = loads
     stubs["cbor2"] = cbor2_mod
@@ -47,11 +49,11 @@ def cwt_module():
 
     algorithms_mod = types.ModuleType("cose.algorithms")
 
-    class SignatureAlg:
+    class CoseAlgorithm:
         def __init__(self, name):
             self.name = name
 
-    algorithms_mod.SignatureAlg = SignatureAlg
+    algorithms_mod.CoseAlgorithm = CoseAlgorithm
     stubs["cose.algorithms"] = algorithms_mod
 
     exceptions_mod = types.ModuleType("cose.exceptions")
@@ -120,10 +122,6 @@ def cwt_module():
             if isinstance(self._verify_result, Exception):
                 raise self._verify_result
             return self._verify_result
-
-        @classmethod
-        def decode(cls, _data):
-            raise NotImplementedError("tests patch Sign1Message.decode")
 
     messages_mod.Sign1Message = Sign1Message
     stubs["cose.messages"] = messages_mod
@@ -261,10 +259,7 @@ class DummySign1:
 
 
 def set_decode(monkeypatch, cwt, message):
-    def decode(cls, _data):
-        return message
-
-    monkeypatch.setattr(cwt.Sign1Message, "decode", classmethod(decode))
+    monkeypatch.setattr(cwt, "_decode_sign1", lambda data: message)
 
 
 def make_okp_key(cwt):
@@ -321,7 +316,7 @@ def make_payload(cwt, claims):
 def build_message(
     cwt, *, algorithm="ES256", claims=None, verify=True, kid=None
 ):
-    phdr = {cwt.Algorithm: cwt.SignatureAlg(algorithm)}
+    phdr = {cwt.Algorithm: cwt.CoseAlgorithm(algorithm)}
     if kid is not None:
         phdr[cwt.KID] = kid
     payload = make_payload(cwt, claims or build_claims())
@@ -329,7 +324,8 @@ def build_message(
 
 
 def make_cnf(cwt, value="thumb"):
-    return cwt.CnfBinding(cwt.BindType.COSE_THUMB, value)
+
+    return CnfBinding(cwt.BindType.COSE_THUMB, value)
 
 
 def make_public_key(cwt):
@@ -446,7 +442,7 @@ def test_compute_thumbprint_rejects_unknown_type(cwt_module):
 
 
 def test_alg_name_prefers_attribute(cwt_module):
-    alg = cwt_module.SignatureAlg("ES256")
+    alg = cwt_module.CoseAlgorithm("ES256")
     assert cwt_module._alg_name(alg) == "ES256"
 
 
@@ -464,12 +460,10 @@ async def test_verify_rejects_invalid_cwt_payload(monkeypatch, cwt_module):
     context = make_context(cwt_module)
     cnf = make_cnf(cwt_module)
 
-    def bad_decode(cls, _data):
+    def bad_decode(_data):
         raise ValueError("boom")
 
-    monkeypatch.setattr(
-        cwt_module.Sign1Message, "decode", classmethod(bad_decode)
-    )
+    monkeypatch.setattr(cwt_module, "_decode_sign1", bad_decode)
 
     with pytest.raises(cwt_module.PoPParseError):
         await run_verify(verifier, "cHJvb2Y", context, cnf)
@@ -779,7 +773,7 @@ def test_signer_cnf_binding_uses_thumbprint(monkeypatch, cwt_module):
     signer = cwt_module.CwtPoPSigner(
         private_key=private,
         public_key=public,
-        algorithm=cwt_module.SignatureAlg("EdDSA"),
+        algorithm=cwt_module.CoseAlgorithm("EdDSA"),
     )
     binding = signer.cnf_binding()
     assert binding.bind_type == cwt_module.BindType.COSE_THUMB
@@ -799,7 +793,7 @@ def test_sign_request_builds_message(monkeypatch, cwt_module):
     signer = cwt_module.CwtPoPSigner(
         private_key=private,
         public_key=public,
-        algorithm=cwt_module.SignatureAlg("ES256"),
+        algorithm=cwt_module.CoseAlgorithm("ES256"),
     )
 
     created = {}
@@ -848,7 +842,7 @@ def test_sign_request_uses_thumbprint_binding(monkeypatch, cwt_module):
     signer = cwt_module.CwtPoPSigner(
         private_key=private,
         public_key=public,
-        algorithm=cwt_module.SignatureAlg("ES256"),
+        algorithm=cwt_module.CoseAlgorithm("ES256"),
     )
     assert signer._thumbprint == "thumb"
     assert isinstance(signer._private_key, cwt_module.CoseKey)

@@ -6,5 +6,8 @@ from swarmauri_base.conversations.ConversationBase import ConversationBase
 
 
 class AgentConversationMixin(IAgentConversation, BaseModel):
-    conversation: SubclassUnion[ConversationBase]  # 🚧  Placeholder
+    conversation: SubclassUnion[ConversationBase]
     model_config = ConfigDict(extra="forbid", arbitrary_types_allowed=True)
+
+    def get_conversation(self) -> SubclassUnion[ConversationBase]:
+        return self.conversation

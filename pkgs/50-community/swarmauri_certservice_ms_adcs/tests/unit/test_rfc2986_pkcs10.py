@@ -3,7 +3,8 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.primitives import serialization
 
 from swarmauri_certservice_ms_adcs import MsAdcsCertService, _AuthCfg
-from swarmauri_core.crypto.types import KeyRef, KeyType, KeyUse, ExportPolicy
+from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 from swarmauri_core.certs.ICertService import SubjectSpec
 
 
@@ -15,10 +16,10 @@ async def test_create_csr_pem_rfc2986() -> None:
         serialization.PrivateFormat.PKCS8,
         serialization.NoEncryption(),
     )
-    key = KeyRef(
+    key = CryptoKeyRef(
         kid="k1",
         version=1,
-        type=KeyType.RSA,
+        key_type=KeyType.RSA,
         uses=(KeyUse.SIGN,),
         export_policy=ExportPolicy.PUBLIC_ONLY,
         material=pem,

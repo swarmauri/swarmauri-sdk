@@ -1,3 +1,5 @@
+from pydantic import Field
+from swarmauri_modelcapabilities_default import ModelCapabilities
 from importlib.metadata import entry_points, version
 from typing import ClassVar, Literal
 
@@ -14,6 +16,7 @@ pytestmark = pytest.mark.unit
 
 @ComponentBase.register_type(TTSBase, "StubTTS")
 class StubTTS(TTSBase):
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
     allowed_models: list[str] = ["test"]
     name: str = "test"
     calls: ClassVar[list[tuple[str, str]]] = []

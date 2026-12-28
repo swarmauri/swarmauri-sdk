@@ -1,9 +1,11 @@
 from .IDecisionProvider import IDecisionProvider
-from .models import Decision, Observation, PendingInteraction
+from .IDecision import IDecision
+from .IDecisionObservation import IDecisionObservation
+from .IPendingInteraction import IPendingInteraction
 
 __all__ = [
     "IDecisionProvider",
-    "Decision",
-    "Observation",
-    "PendingInteraction",
+    "IDecision",
+    "IDecisionObservation",
+    "IPendingInteraction",
 ]

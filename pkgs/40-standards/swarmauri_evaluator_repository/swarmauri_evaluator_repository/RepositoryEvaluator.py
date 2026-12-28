@@ -1,3 +1,10 @@
+from swarmauri_core.evaluator_results.IEvaluationResult import (
+    IEvaluationResult,
+)
+from swarmauri_core.evaluators.subjects import (
+    RepositorySnapshot as CoreRepositorySnapshot,
+)
+import swarmauri_evaluationrecords_default as default_records
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.evaluators.StructuredEvaluatorBase import (
@@ -7,28 +14,25 @@ from swarmauri_base.evaluators.CompositeEvaluatorBase import (
     CompositeEvaluatorBase,
 )
 from swarmauri_core.evaluators.IRepositoryEvaluator import IRepositoryEvaluator
-from swarmauri_core.evaluators.subjects import (
-    RepositorySnapshot,
-    EvaluationReport,
-)
-from swarmauri_core.evaluator_results import (
+from swarmauri_evaluationrecords_default import (
     CheckResult,
     Expectation,
-    Observation,
+    EvaluationObservation as Observation,
     Evidence,
 )
 
 
 @ComponentBase.register_type(StructuredEvaluatorBase, "RepositoryEvaluator")
-class RepositoryEvaluator(StructuredEvaluatorBase, IRepositoryEvaluator):
+class RepositoryEvaluator(IRepositoryEvaluator, CompositeEvaluatorBase):
     """Check required files in a supplied repository snapshot and
     distinguish partial scans."""
 
+    records = default_records
     type: Literal["RepositoryEvaluator"] = "RepositoryEvaluator"
 
     def evaluate(
-        self, subject: RepositorySnapshot, **kwargs
-    ) -> EvaluationReport:
+        self, subject: CoreRepositorySnapshot, **kwargs
+    ) -> IEvaluationResult:
         rows = []
         for name in sorted(subject.required):
             present = name in subject.files
@@ -48,4 +52,4 @@ class RepositoryEvaluator(StructuredEvaluatorBase, IRepositoryEvaluator):
                     Observation(outcome, evidence),
                 )
             )
-        return CompositeEvaluatorBase.aggregate(subject.context, rows)
+        return self.aggregate(subject.context, rows)

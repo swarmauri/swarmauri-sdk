@@ -8,12 +8,13 @@ from typing import Any, Dict, Iterable, Mapping, Optional, Sequence, Union
 
 from swarmauri_core.signing.ISigning import (
     ISigning,
-    Signature,
     Envelope,
     Canon,
     ByteStream,
 )
-from swarmauri_core.crypto.types import KeyRef, Alg
+from swarmauri_core.signing import ISignature
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_core.crypto.types import Alg
 
 try:
     from cryptography.hazmat.primitives.asymmetric import ec
@@ -153,10 +154,10 @@ def _public_from_jwk(jwk: Mapping[str, Any]) -> ec.EllipticCurvePublicKey:
 
 
 def _keyref_to_private(
-    key: KeyRef, passphrase: Optional[Union[str, bytes]]
+    key: ICryptoKeyRef, passphrase: Optional[Union[str, bytes]]
 ) -> ec.EllipticCurvePrivateKey:
     """
-    Accepted KeyRef forms:
+    Accepted CryptoKeyRef forms:
       - {"kind":"pem_priv", "data": <bytes|str>}
       - {"kind":"pem_priv_path", "path": <str>}
       - {"kind":"jwk_priv", "jwk": {"kty":"EC","crv":"secp256k1","x","y","d"}}
@@ -326,7 +327,7 @@ class Secp256k1EnvelopeSigner(ISigning):
       - ES256K (ECDSA over secp256k1 with SHA-256)
       - 'ECDSA-SHA256' accepted as a synonym
 
-    Private KeyRef accepted:
+    Private CryptoKeyRef accepted:
       - {"kind":"pem_priv","data": <PEM bytes|str>}
       - {"kind":"pem_priv_path","path": <str>}
       - {"kind":"jwk_priv","jwk": {"kty":"EC","crv":"secp256k1","x","y","d"}}
@@ -362,7 +363,7 @@ class Secp256k1EnvelopeSigner(ISigning):
             )
 
     def _load_private_key(
-        self, key: KeyRef, opts: Optional[Mapping[str, object]] | object
+        self, key: ICryptoKeyRef, opts: Optional[Mapping[str, object]] | object
     ) -> ec.EllipticCurvePrivateKey:
         opts_map = self._maybe_mapping(opts)
         sk = _keyref_to_private(key, passphrase=opts_map.get("passphrase"))
@@ -375,7 +376,7 @@ class Secp256k1EnvelopeSigner(ISigning):
         sk: ec.EllipticCurvePrivateKey,
         der_sig: bytes,
         opts: Optional[Mapping[str, object]] | object,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         opts_map = self._maybe_mapping(opts)
         fmt_opt = opts_map.get("format", "DER")
         sig_bytes = der_sig
@@ -424,12 +425,12 @@ class Secp256k1EnvelopeSigner(ISigning):
 
     async def sign_bytes(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         _ensure_crypto()
         self._validate_alg(alg)
         sk = self._load_private_key(key, opts)
@@ -438,12 +439,12 @@ class Secp256k1EnvelopeSigner(ISigning):
 
     async def sign_digest(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         digest: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         _ensure_crypto()
         self._validate_alg(alg)
         self._ensure_digest_length(digest)
@@ -454,7 +455,7 @@ class Secp256k1EnvelopeSigner(ISigning):
     async def verify_bytes(
         self,
         payload: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -470,7 +471,7 @@ class Secp256k1EnvelopeSigner(ISigning):
     async def verify_digest(
         self,
         digest: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -486,19 +487,19 @@ class Secp256k1EnvelopeSigner(ISigning):
 
     async def sign_stream(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: ByteStream,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         data = await _stream_to_bytes(payload)
         return await self.sign_bytes(key, data, alg=alg, opts=opts)
 
     async def verify_stream(
         self,
         payload: ByteStream,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -511,7 +512,7 @@ class Secp256k1EnvelopeSigner(ISigning):
     def _verify_signatures(
         self,
         data: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -617,20 +618,20 @@ class Secp256k1EnvelopeSigner(ISigning):
 
     async def sign_envelope(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         env: Envelope,
         *,
         alg: Optional[Alg] = None,
         canon: Optional[Canon] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         payload = await self.canonicalize_envelope(env, canon=canon, opts=opts)
         return await self.sign_bytes(key, payload, alg="ES256K", opts=opts)
 
     async def verify_envelope(
         self,
         env: Envelope,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         canon: Optional[Canon] = None,
         require: Optional[Mapping[str, object]] = None,

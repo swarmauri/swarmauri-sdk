@@ -1,11 +1,10 @@
-from dataclasses import asdict
 from types import SimpleNamespace as Record
 from unittest.mock import Mock
 import pytest
 from swarmauri_authoritystrategy_workload import WorkloadAuthorityStrategy
 from swarmauri_core.permissions import IPermissionPolicy
 from swarmauri_core.tokens import ITokenService
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 
 
 @pytest.mark.unit
@@ -30,4 +29,4 @@ async def test_only_standing_permissions():
     await strategy.credential(req, ctx, "docs")
     claims = token.mint.await_args.args[0]
     assert claims["sub"] == "app" and "grant_id" not in claims
-    assert claims["permission"] == asdict(p)
+    assert claims["permission"] == p.to_payload()

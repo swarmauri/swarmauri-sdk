@@ -1,11 +1,12 @@
-from abc import ABC
+from abc import ABC, abstractmethod
 
 
 class IMessage(ABC):
-    """
-    An abstract interface representing a general message structure.
+    """A message with a role and textual or structured content."""
 
-    This interface defines the basic attributes that all
-    messages should have, including type, name, and content,
-    and requires subclasses to implement representation and formatting methods.
-    """
+    content: str | list[dict]
+    role: str
+
+    @abstractmethod
+    def get_content(self) -> str | list[dict]:
+        pass

@@ -6,7 +6,7 @@ from pydantic import PrivateAttr
 from swarmauri_base.transports.http.AsyncHttpStreamResponseBase import (
     AsyncHttpStreamResponseBase,
 )
-from swarmauri_core.transports.http_errors import HttpStatusError
+from swarmauri_base.transports.http_errors import HttpStatusError
 
 
 class AsyncHttpxStreamResponse(AsyncHttpStreamResponseBase):

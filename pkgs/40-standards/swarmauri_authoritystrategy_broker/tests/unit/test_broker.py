@@ -1,4 +1,3 @@
-from dataclasses import asdict
 import json
 from unittest.mock import Mock
 from types import SimpleNamespace as Record
@@ -6,12 +5,12 @@ import pytest
 from swarmauri_core.delegation import IDelegationService
 from swarmauri_core.tokens import ITokenService
 from swarmauri_core.transports.i_http_client import IHttpClient
-from swarmauri_core.invocations import (
+from swarmauri_invocationrecords_default import (
     InvocationRequest,
     InvocationContext,
     EdgeAuthorizationBinding,
 )
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 from swarmauri_authoritystrategy_broker import (
     DelegationBroker,
     BrokerAuthorityStrategy,
@@ -45,7 +44,7 @@ def setup():
 async def test_broker_derives_identity_from_transport():
     broker, req = setup()
     body = json.dumps(
-        {"parent": "parent", "request": asdict(req), "peer": "editor"}
+        {"parent": "parent", "request": req.to_payload(), "peer": "editor"}
     )
     assert (await broker.handle("stranger", "/issue", body))[0] == 403
     broker.delegations.delegate.assert_not_called()
@@ -60,7 +59,7 @@ async def test_broker_derives_identity_from_transport():
         holder="other", grant_id="child"
     )
     with pytest.raises(PermissionError):
-        await broker.verify("reader", "signed", asdict(req.permission))
+        await broker.verify("reader", "signed", req.permission.to_payload())
 
 
 @pytest.mark.unit

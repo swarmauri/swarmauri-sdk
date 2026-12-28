@@ -2,9 +2,7 @@ from typing import Literal
 
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.credential_providers import CredentialProviderBase
-from swarmauri_core.credential_use import (
-    CredentialRef,
-)
+from swarmauri_credentialrecords_default import CredentialRef
 
 
 @ComponentBase.register_model()

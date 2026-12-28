@@ -1,5 +1,6 @@
 """Preserve the community LLM import and its serialized component type."""
 
+from swarmauri_modelcapabilities_default import ModelCapabilities
 import warnings
 from typing import Literal
 
@@ -19,6 +20,8 @@ warnings.warn(
 @ComponentBase.register_type(LLMBase, "OpenAIAudioTTS")
 class OpenAIAudioTTS(OpenaiTTS, LLMBase):
     "Keep legacy type/resource serialization while sharing speech behavior."
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     type: Literal["OpenAIAudioTTS"] = "OpenAIAudioTTS"
     resource: str | None = Field(default=ResourceTypes.LLM.value, frozen=True)

@@ -1,14 +1,14 @@
 import asyncio
 
 import pytest
-from swarmauri_core.credential_use import (
+from swarmauri_credentialrecords_default import (
     CredentialRef,
     CredentialRequest,
     CredentialTarget,
     CredentialUseResult,
-    Outcome,
     VaultStatus,
 )
+from swarmauri_base.credential_use.enums import Outcome
 from swarmauri_toolkit_gsvault import GSvaultToolkit
 from swarmauri_toolkit_gsvault.tools import ACTIONS
 

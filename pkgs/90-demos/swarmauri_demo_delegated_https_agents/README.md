@@ -122,7 +122,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 ```python
 from swarmauri_delegated_https_agents_demo.demo import BOTH
 
-print([permission.resource for permission in BOTH])
+print([permission.target for permission in BOTH])
 ```
 <!-- readme-standards:end example.quick-start -->
 

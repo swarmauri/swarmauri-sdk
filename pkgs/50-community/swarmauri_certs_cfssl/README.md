@@ -245,7 +245,7 @@ A: `parse_cert()` returns subject, issuer, serial number, validity timestamps, b
 
 **Q: How are CFSSL profiles and labels selected?**
 
-A: Constructor defaults can set `default_profile` and `default_label`. Per-request `opts` or `KeyRef.tags` can override them when calling `sign_cert()`.
+A: Constructor defaults can set `default_profile` and `default_label`. Per-request `opts` or `CryptoKeyRef.tags` can override them when calling `sign_cert()`.
 
 ### When
 
@@ -272,7 +272,7 @@ Certificate service packages:
 
 Foundational packages:
 
-- [swarmauri_core](https://pypi.org/project/swarmauri_core/) defines the certificate-service interfaces and `KeyRef` types.
+- [swarmauri_core](https://pypi.org/project/swarmauri_core/) defines the certificate-service interfaces and `ICryptoKeyRef` types.
 - [swarmauri_base](https://pypi.org/project/swarmauri_base/) provides `CertServiceBase`, `ComponentBase`, and registration support.
 - [swarmauri_standard](https://pypi.org/project/swarmauri_standard/) provides standard Swarmauri components used alongside certificate workflows.
 - [swarmauri](https://pypi.org/project/swarmauri/) provides namespace imports and plugin discovery.
@@ -307,7 +307,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from swarmauri_certs_cfssl import CfsslCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
@@ -320,8 +320,8 @@ async def main() -> None:
 
     csr_bytes = Path("site.csr").read_bytes()
 
-    # KeyRef tags allow you to override CFSSL profile/label per request
-    ca_key = KeyRef(material=b"", tags={"profile": "www", "label": "primary"})
+    # CryptoKeyRef tags allow you to override CFSSL profile/label per request
+    ca_key = CryptoKeyRef(kid="example", version=1, key_type="opaque", uses=("sign",), export_policy="public_only", material=b"", tags={"profile": "www", "label": "primary"})
 
     certificate_pem = await service.sign_cert(
         csr=csr_bytes,
@@ -378,7 +378,7 @@ if __name__ == "__main__":
 
 - `CfsslCertService` focuses on signing and validation. Generate CSRs with other Swarmauri services (e.g., `swarmauri_certs_acme`, `swarmauri_certs_azure`) or your existing PKI tooling.
 - The client uses `httpx.AsyncClient`; reuse a service instance for multiple operations and call `aclose()` when finished to release connections.
-- Profile and label defaults can be set globally in the constructor or dynamically by attaching tags to the `KeyRef` passed into `sign_cert`.
+- Profile and label defaults can be set globally in the constructor or dynamically by attaching tags to the `CryptoKeyRef` passed into `sign_cert`.
 
 ---
 

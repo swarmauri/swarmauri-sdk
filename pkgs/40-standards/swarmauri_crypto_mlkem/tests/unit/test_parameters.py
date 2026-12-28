@@ -4,14 +4,10 @@ import hashlib
 import pytest
 from swarmauri_crypto_mlkem.parameters import available, key_pair
 from swarmauri_crypto_mlkem import MlKemCrypto
-from swarmauri_core.crypto.types import (
-    KeyRef,
-    KeyType,
-    KeyUse,
-    ExportPolicy,
-    IntegrityError,
-)
-from swarmauri_core.key_providers.types import KeyAlg
+from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
+from swarmauri_base.crypto.errors import IntegrityError
+from swarmauri_base.key_providers.enums import KeyAlg
 
 
 @pytest.mark.unit

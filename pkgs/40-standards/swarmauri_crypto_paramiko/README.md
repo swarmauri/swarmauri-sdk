@@ -51,9 +51,9 @@ Choose `swarmauri_crypto_paramiko` when your integration needs paramiko-backed R
 - RSA-OAEP(SHA-256) sealing for small payloads
 - Multi-recipient hybrid envelopes using OpenSSH public keys
 
-Keys are represented by `KeyRef` objects. Public keys should be provided in
-OpenSSH format via `KeyRef.public`, while private keys are supplied as
-PEM-encoded bytes in `KeyRef.material`. RSA sealing is limited to inputs no
+Keys are represented by `CryptoKeyRef` objects. Public keys should be provided in
+OpenSSH format via `CryptoKeyRef.public`, while private keys are supplied as
+PEM-encoded bytes in `CryptoKeyRef.material`. RSA sealing is limited to inputs no
 larger than the modulus-dependent RSA-OAEP bound (`modulus_bytes - 2 * hash_len
 - 2`). For larger payloads use the hybrid envelope mode instead.
 
@@ -135,11 +135,12 @@ assert package.__name__ == "swarmauri_crypto_paramiko"
 
 ```python
 from swarmauri_crypto_paramiko import ParamikoCrypto
-from swarmauri_core.crypto.types import KeyRef, KeyType, KeyUse, ExportPolicy
+from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 
 crypto = ParamikoCrypto()
 
-sym = KeyRef(
+sym = CryptoKeyRef(
     kid="sym1",
     version=1,
     type=KeyType.SYMMETRIC,
@@ -157,7 +158,8 @@ pt = await crypto.decrypt(sym, ct)
 ```python
 import paramiko
 from cryptography.hazmat.primitives import serialization
-from swarmauri_core.crypto.types import KeyRef, KeyType, KeyUse, ExportPolicy
+from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 
 crypto = ParamikoCrypto()
 
@@ -169,7 +171,7 @@ priv_pem = key.key.private_bytes(
     encryption_algorithm=serialization.NoEncryption(),
 )
 
-recipient = KeyRef(
+recipient = CryptoKeyRef(
     kid="rsa1",
     version=1,
     type=KeyType.RSA,
@@ -184,10 +186,10 @@ unwrapped = await crypto.unwrap(recipient, wrapped)
 ```
 
 To wrap with a symmetric key-encryption key instead, provide the AES key bytes
-in `KeyRef.material` and set `wrap_alg="AES-256-GCM"`:
+in `CryptoKeyRef.material` and set `wrap_alg="AES-256-GCM"`:
 
 ```python
-sym_kek = KeyRef(
+sym_kek = CryptoKeyRef(
     kid="kek1",
     version=1,
     type=KeyType.SYMMETRIC,
@@ -367,7 +369,7 @@ Paramiko-backed crypto provider implementing the `ICrypto` contract via
 `CryptoBase`. Built on top of [`paramiko`](https://www.paramiko.org/) and
 [`cryptography`](https://cryptography.io/), it exposes an asynchronous API for
 several cryptographic primitives using OpenSSH-formatted public keys and
-PEM-encoded private keys supplied through `KeyRef` objects.
+PEM-encoded private keys supplied through `CryptoKeyRef` objects.
 
 ---
 

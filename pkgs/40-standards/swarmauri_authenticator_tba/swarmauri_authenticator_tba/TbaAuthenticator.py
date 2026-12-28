@@ -3,10 +3,8 @@ from typing import Literal
 
 from swarmauri_base.authenticators import AuthenticatorBase
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_core.credential_use import (
-    CredentialUseResult,
-    Outcome,
-)
+from swarmauri_credentialrecords_default import CredentialUseResult
+from swarmauri_base.credential_use.enums import Outcome
 
 
 def outcome(ok):

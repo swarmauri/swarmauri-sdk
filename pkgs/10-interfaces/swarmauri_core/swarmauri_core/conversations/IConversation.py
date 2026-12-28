@@ -11,6 +11,7 @@ class IConversation(ABC):
     """
 
     @property
+    @abstractmethod
     def history(self) -> list[IMessage]:
         """
         Provides read-only access to the conversation history.

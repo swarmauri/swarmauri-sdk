@@ -1,4 +1,4 @@
-from swarmauri_core.geo_stores import GeoBounds, GeoPoint, GeoRecord
+from swarmauri_georecords_default import GeoBounds, GeoPoint, GeoRecord
 from swarmauri_geostore_sqlite import SqliteGeoStore
 from swarmauri_metric_wgs84 import WGS84GeodesicMetric
 

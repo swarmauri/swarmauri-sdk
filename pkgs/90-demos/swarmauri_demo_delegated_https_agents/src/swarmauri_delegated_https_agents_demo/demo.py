@@ -25,19 +25,19 @@ from swarmauri_schemaconverter_chatcompletions import (
     ChatCompletionsSchemaConverter,
 )
 from swarmauri_certs_x509 import X509CertService
-from swarmauri_core.crypto.types import ExportPolicy, KeyType, KeyUse
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 from swarmauri_standard.toolkits.Toolkit import Toolkit
 from swarmauri_agent_tool.ToolAgent import ToolAgent
 from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_core.invocations import (
+from swarmauri_invocationrecords_default import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 from swarmauri_workflow_documentassistant.composition import create_runtime
 from swarmauri_workflow_documentassistant.demo import demo_tokens
 from swarmauri_workflow_documentassistant.tools import AuthorizedDocumentTool
@@ -51,7 +51,7 @@ from swarmauri_authoritystrategy_broker import (
     BrokerVerifier,
 )
 from swarmauri_transport_asgi import ASGITransport
-from swarmauri_core.transports.http_errors import HttpRequestError
+from swarmauri_base.transports.http_errors import HttpRequestError
 from swarmauri_permission_explicit import ExplicitPermissionPolicy
 from swarmauri_serviceregistry_default import ServiceRegistry
 from swarmauri_runstore_sqlite import SqliteRunStore
@@ -88,10 +88,10 @@ async def identities(folder):
         pem = key.private_bytes(
             ser.Encoding.PEM, ser.PrivateFormat.PKCS8, ser.NoEncryption()
         )
-        ref = KeyRef(
+        ref = CryptoKeyRef(
             kid=role,
             version=1,
-            type=KeyType.EC,
+            key_type=KeyType.EC,
             uses=(KeyUse.SIGN,),
             export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
             material=pem,
@@ -414,7 +414,7 @@ async def worker(role, folder, stack):
 
     async def handle(req, ctx):
         if role == "documents":
-            resource = req.permission.resource
+            resource = req.permission.target
             reads.append(resource)
             return (
                 folder
@@ -422,7 +422,7 @@ async def worker(role, folder, stack):
             ).read_text()
         agent = build(ctx)
         actors.append(agent)
-        summary = await agent.aexec(req.permission.resource)
+        summary = await agent.aexec(req.permission.target)
         print("Reviewer answer", summary)
         return summary
 
@@ -526,7 +526,7 @@ async def supervisor(folder, stack):
     chain = [root]
     print(
         "editor scope",
-        [p.resource for p in root.permissions],
+        [p.target for p in root.permissions],
         "depth",
         root.remaining_depth,
     )
@@ -549,12 +549,12 @@ async def supervisor(folder, stack):
                 grant.parent_id == chain[-1].grant_id
                 and grant.holder == data["audience"]
             )
-            assert [p.resource for p in grant.permissions] == ["doc:123"]
+            assert [p.target for p in grant.permissions] == ["doc:123"]
             chain.append(grant)
             print(
                 grant.holder,
                 "scope",
-                [p.resource for p in grant.permissions],
+                [p.target for p in grant.permissions],
                 "depth",
                 grant.remaining_depth,
             )

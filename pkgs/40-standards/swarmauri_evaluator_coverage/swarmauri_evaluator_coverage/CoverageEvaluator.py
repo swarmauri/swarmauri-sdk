@@ -1,3 +1,4 @@
+import swarmauri_evaluationrecords_default as default_records
 from typing import Literal, ClassVar
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.evaluators.StructuredEvaluatorBase import (
@@ -10,6 +11,8 @@ from swarmauri_measurement_coverage import CoverageMeasurement
 @ComponentBase.register_type(StructuredEvaluatorBase, "CoverageEvaluator")
 class CoverageEvaluator(DimensionEvaluatorBase):
     """Compute coverage across supplied observations."""
+
+    records = default_records
 
     type: Literal["CoverageEvaluator"] = "CoverageEvaluator"
     dimension: ClassVar[str] = "coverage"

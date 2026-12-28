@@ -1,15 +1,15 @@
 from .IProcessBackend import (
     IProcessBackend,
-    ProcessEvent,
-    ProcessHandle,
-    ProcessOutput,
-    ProcessRequest,
+    IProcessEvent,
+    IProcessHandle,
+    IProcessOutput,
+    IProcessRequest,
 )
 
 __all__ = [
     "IProcessBackend",
-    "ProcessEvent",
-    "ProcessHandle",
-    "ProcessOutput",
-    "ProcessRequest",
+    "IProcessEvent",
+    "IProcessHandle",
+    "IProcessOutput",
+    "IProcessRequest",
 ]

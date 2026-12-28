@@ -2,25 +2,21 @@ import hashlib
 import json
 import time
 from collections.abc import Callable, Mapping
-from dataclasses import asdict
 from typing import Any
 from uuid import uuid4
 
 from swarmauri_base.guardrails.enforcement import enforce_all
 from swarmauri_base.guardrails.GuardrailMixin import GuardrailMixin
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_core.guardrails import (
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_guardrailrecords_default import (
     AgentGuardrailContext,
-    IGuardrail,
     ModelGuardrailContext,
 )
 from swarmauri_core.guards import IGuard
 from swarmauri_core.run_stores import IRunStore
-from swarmauri_core.tool_llms import (
-    IToolStepModel,
-    ProposedToolCall,
-    ToolStepResult,
-)
+from swarmauri_core.tool_llms import IToolStepModel
+from swarmauri_toolstep_default import ProposedToolCall, ToolStepResult
 from swarmauri_core.tools.IToolExecutor import IToolExecutor
 from swarmauri_standard.messages.AnswerMessage import AnswerMessage
 from swarmauri_standard.messages.QuestionMessage import QuestionMessage
@@ -417,7 +413,7 @@ class AgentRunner(GuardrailMixin):
             )
             state.pending_results.append(
                 {
-                    "call": asdict(result_call),
+                    "call": result_call.to_payload(),
                     "value": json.loads(json.dumps(value, default=str)),
                 }
             )

@@ -1,4 +1,4 @@
-from swarmauri_core.geo_stores import GeoPoint, GeoRecord
+from swarmauri_georecords_default import GeoPoint, GeoRecord
 from swarmauri_geostore_memory import MemoryGeoStore
 
 store = MemoryGeoStore()

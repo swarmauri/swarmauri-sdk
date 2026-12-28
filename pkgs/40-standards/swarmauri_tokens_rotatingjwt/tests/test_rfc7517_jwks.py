@@ -1,5 +1,5 @@
 import pytest
-from swarmauri_core.crypto.types import JWAAlg
+from swarmauri_base.crypto.enums import JWAAlg
 
 
 @pytest.mark.i9n

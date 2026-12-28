@@ -5,8 +5,8 @@ symmetric encryption and RSA-OAEP (SHA-256) for key wrapping and direct
 sealing of small payloads.
 
 Notes:
-    - RSA public keys must be supplied in OpenSSH format via ``KeyRef.public``.
-    - For unwrap and unseal operations, ``KeyRef.material`` must contain a
+    - RSA public keys must be supplied in OpenSSH format via ``key.public``.
+    - For unwrap and unseal operations, ``key.material`` must contain a
       PEM-encoded RSA private key.
     - Sealing is limited to inputs no larger than ``modulus_bytes -
       2*hash_len - 2``. For larger payloads use
@@ -23,16 +23,11 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-from swarmauri_core.crypto.types import (
-    AEADCiphertext,
-    Alg,
-    MultiRecipientEnvelope,
-    RecipientInfo,
-    UnsupportedAlgorithm,
-    WrappedKey,
-    KeyRef,
-    IntegrityError,
-)
+from swarmauri_core.crypto import IAEADCiphertext, IWrappedKey, ICryptoKeyRef
+from swarmauri_cryptorecords_default import AEADCiphertext, WrappedKey
+from swarmauri_core.crypto.types import Alg
+from swarmauri_base.crypto.errors import UnsupportedAlgorithm, IntegrityError
+from swarmauri_mrerecords_default import MultiRecipientEnvelope, RecipientInfo
 
 from swarmauri_base.crypto.CryptoBase import CryptoBase
 from swarmauri_base.ComponentBase import ComponentBase
@@ -106,17 +101,17 @@ class ParamikoCrypto(CryptoBase):
 
     async def encrypt(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         pt: bytes,
         *,
         alg: Optional[Alg] = None,
         aad: Optional[bytes] = None,
         nonce: Optional[bytes] = None,
-    ) -> AEADCiphertext:
+    ) -> IAEADCiphertext:
         """Encrypt plaintext with AES-GCM.
 
         Args:
-            key (KeyRef): Symmetric key reference containing the key bytes.
+            key (key): Symmetric key reference containing the key bytes.
             pt (bytes): Plaintext to encrypt.
             alg (Optional[Alg]): AEAD algorithm to use. Defaults to
                 ``AES-256-GCM`` when not provided.
@@ -160,15 +155,15 @@ class ParamikoCrypto(CryptoBase):
 
     async def decrypt(
         self,
-        key: KeyRef,
-        ct: AEADCiphertext,
+        key: ICryptoKeyRef,
+        ct: IAEADCiphertext,
         *,
         aad: Optional[bytes] = None,
     ) -> bytes:
         """Decrypt ciphertext produced by :meth:`encrypt`.
 
         Args:
-            key (KeyRef): Symmetric key reference containing the key bytes.
+            key (key): Symmetric key reference containing the key bytes.
             ct (AEADCiphertext): Ciphertext container to decrypt.
             aad (Optional[bytes]): Additional authenticated data. Defaults to
                 the value stored in ``ct`` when omitted.
@@ -197,7 +192,7 @@ class ParamikoCrypto(CryptoBase):
 
     async def seal(
         self,
-        recipient: KeyRef,
+        recipient: ICryptoKeyRef,
         pt: bytes,
         *,
         alg: Optional[Alg] = _SEAL_ALG,
@@ -205,8 +200,8 @@ class ParamikoCrypto(CryptoBase):
         """Seal a small plaintext to a recipient's RSA public key.
 
         Args:
-            recipient (KeyRef): Recipient key reference with OpenSSH RSA
-                public key bytes in ``KeyRef.public``.
+            recipient (CryptoKeyRef): Recipient key reference with OpenSSH RSA
+                public key bytes in ``CryptoKeyRef.public``.
             pt (bytes): Plaintext to encrypt.
             alg (Optional[Alg]): Sealing algorithm identifier. Defaults to
                 ``RSA-OAEP-SHA256-SEAL``.
@@ -242,7 +237,7 @@ class ParamikoCrypto(CryptoBase):
 
     async def unseal(
         self,
-        recipient_priv: KeyRef,
+        recipient_priv: ICryptoKeyRef,
         sealed: bytes,
         *,
         alg: Optional[Alg] = _SEAL_ALG,
@@ -250,8 +245,8 @@ class ParamikoCrypto(CryptoBase):
         """Unseal ciphertext using the recipient's RSA private key.
 
         Args:
-            recipient_priv (KeyRef): Recipient key reference containing a
-                PEM-encoded RSA private key in ``KeyRef.material``.
+            recipient_priv (CryptoKeyRef): Recipient key reference containing a
+                PEM-encoded RSA private key in ``CryptoKeyRef.material``.
             sealed (bytes): Ciphertext produced by :meth:`seal`.
             alg (Optional[Alg]): Sealing algorithm identifier. Defaults to
                 ``RSA-OAEP-SHA256-SEAL``.
@@ -289,7 +284,7 @@ class ParamikoCrypto(CryptoBase):
 
     async def encrypt_for_many(
         self,
-        recipients: Iterable[KeyRef],
+        recipients: Iterable[ICryptoKeyRef],
         pt: bytes,
         *,
         enc_alg: Optional[Alg] = None,
@@ -306,7 +301,7 @@ class ParamikoCrypto(CryptoBase):
            session key for each recipient using RSA-OAEP.
 
         Args:
-            recipients (Iterable[KeyRef]): Sequence of recipients.
+            recipients (Iterable[CryptoKeyRef]): Sequence of recipients.
             pt (bytes): Plaintext to encrypt.
             enc_alg (Optional[Alg]): Encryption algorithm for the shared
                 ciphertext. Defaults to ``AES-256-GCM``.
@@ -421,19 +416,19 @@ class ParamikoCrypto(CryptoBase):
 
     async def wrap(
         self,
-        kek: KeyRef,
+        kek: ICryptoKeyRef,
         *,
         dek: Optional[bytes] = None,
         wrap_alg: Optional[Alg] = None,
         nonce: Optional[bytes] = None,
         aad: Optional[bytes] = None,
-    ) -> WrappedKey:
+    ) -> IWrappedKey:
         """Wrap a data-encryption key with the given key-encryption key.
 
         Args:
-            kek (KeyRef): Key-encryption key reference. Provide an OpenSSH
-                RSA public key in ``KeyRef.public`` for RSA-OAEP wrapping or
-                symmetric key bytes in ``KeyRef.material`` for AES-GCM.
+            kek (key): Key-encryption key reference. Provide an OpenSSH
+                RSA public key in ``key.public`` for RSA-OAEP wrapping or
+                symmetric key bytes in ``CryptoKeyRef.material`` for AES-GCM.
             dek (Optional[bytes]): Data-encryption key to wrap. A random key
                 is generated when omitted.
             wrap_alg (Optional[Alg]): Wrapping algorithm to use. Defaults to
@@ -509,15 +504,15 @@ class ParamikoCrypto(CryptoBase):
 
     async def unwrap(
         self,
-        kek: KeyRef,
-        wrapped: WrappedKey,
+        kek: ICryptoKeyRef,
+        wrapped: IWrappedKey,
         *,
         aad: Optional[bytes] = None,
     ) -> bytes:
         """Unwrap a previously wrapped key.
 
         Args:
-            kek (KeyRef): Key-encryption key reference. Must contain the RSA
+            kek (key): Key-encryption key reference. Must contain the RSA
                 private key or symmetric key bytes corresponding to the
                 wrapping algorithm used.
             wrapped (WrappedKey): Wrapped key to unwrap.

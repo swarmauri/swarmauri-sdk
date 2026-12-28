@@ -3,12 +3,16 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from swarmauri_certservice_aws_kms import AwsKmsCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
     service = AwsKmsCertService(region_name="us-east-1")
-    kms_key = KeyRef(
+    kms_key = CryptoKeyRef(
+        version=1,
+        key_type="opaque",
+        uses=("sign",),
+        export_policy="none",
         kid="arn:aws:kms:us-east-1:123456789012:key/abcd-1234",
     )
 

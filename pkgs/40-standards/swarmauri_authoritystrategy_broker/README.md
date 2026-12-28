@@ -244,7 +244,7 @@ See the runnable source under `docs/readme`.
 
 ### Related Packages
 
-`swarmauri_base`, `swarmauri_core`, `swarmauri_invocationendpoint_default`, `swarmauri_authoritystrategy_delegated`, `pydantic`.
+`swarmauri_base`, `swarmauri_core`, `swarmauri_permission_default`, `swarmauri_invocationrecords_default`, `swarmauri_invocationendpoint_default`, `swarmauri_authoritystrategy_delegated`.
 
 ### Project Links
 

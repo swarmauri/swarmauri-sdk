@@ -1,3 +1,4 @@
+from swarmauri_modelcapabilities_default import ModelCapabilities
 import asyncio
 import time
 from typing import Any, Dict, List, Literal
@@ -30,6 +31,8 @@ class FalVLM(VLMBase):
     Link to API KEY: https://fal.ai/dashboard/keys
     Link to Allowed Models: https://fal.ai/models?categories=vision
     """
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     _BASE_URL: str = PrivateAttr("https://queue.fal.run")
     _client: httpx.Client = PrivateAttr()

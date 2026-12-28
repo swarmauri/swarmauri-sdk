@@ -25,7 +25,9 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
-dependencies = ["tiktoken>=0.8.0", "swarmauri_core", "swarmauri_base>=0.11.7,<0.12"]
+dependencies = [
+    "swarmauri_measurementrecords_default",
+"tiktoken>=0.8.0", "swarmauri_core", "swarmauri_base>=0.11.7,<0.12"]
 keywords = [
     "swarmauri",
     "measurement",
@@ -39,6 +41,7 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_measurementrecords_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 

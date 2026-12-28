@@ -1,5 +1,5 @@
 import pytest
-from swarmauri_core.decisions import Observation
+from swarmauri_decisionrecords_default import DecisionObservation
 from swarmauri_decisionprovider_composite import CompositeDecisionProvider
 from swarmauri_decisionprovider_rule import RuleDecisionProvider
 
@@ -16,4 +16,4 @@ async def test_error_does_not_fall_through():
         )
     )
     with pytest.raises(PermissionError, match="blocked"):
-        await provider.decide(Observation("t", "review", (), ()))
+        await provider.decide(DecisionObservation("t", "review", (), ()))

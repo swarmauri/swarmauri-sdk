@@ -16,13 +16,14 @@ from swarmauri_base.evaluators import (
     CompositeEvaluatorBase,
     StructuredEvaluatorBase,
 )
-from swarmauri_core.evaluator_results import (
+import swarmauri_evaluationrecords_default as default_records
+from swarmauri_evaluationrecords_default import (
     CheckResult,
     EvaluationContext,
     Evidence,
     Expectation,
     Finding,
-    Observation,
+    EvaluationObservation,
     SubjectRef,
 )
 
@@ -246,6 +247,7 @@ def registry_entries(text):
     StructuredEvaluatorBase, "PackageReadinessEvaluator"
 )
 class PackageReadinessEvaluator(CompositeEvaluatorBase):
+    records = default_records
     type: Literal["PackageReadinessEvaluator"] = "PackageReadinessEvaluator"
 
     def evaluate(self, subject: PackageReview, **kwargs):
@@ -298,7 +300,7 @@ class PackageReadinessEvaluator(CompositeEvaluatorBase):
                 if path in snap.files
                 else digest,
             )
-            obs = Observation(
+            obs = EvaluationObservation(
                 str(value if value is not None else ok), evidence
             )
             rows.append(

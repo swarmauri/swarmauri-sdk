@@ -1,5 +1,6 @@
 """Run the image toolkit with an SDK tool-step model and executor."""
 
+from swarmauri_standard.tools.ToolExecutor import ToolExecutor
 import asyncio
 import json
 from collections.abc import Iterable, Mapping
@@ -12,11 +13,9 @@ from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.tools.ToolBase import ToolBase
 from swarmauri_base.tools.ToolExecutorBase import ToolExecutorBase
 from swarmauri_core.messages.IMessage import IMessage
-from swarmauri_core.tool_llms import (
-    IToolStepModel,
-    ProposedToolCall,
-    ToolStepResult,
-)
+from swarmauri_core.tool_llms import IToolStepModel
+from swarmauri_core.tool_llms import IProposedToolCall
+from swarmauri_toolstep_default import ToolStepResult
 from swarmauri_toolkit_image import ImageToolkit
 
 
@@ -96,7 +95,7 @@ class ImageToolAgent(AgentBase):
         tools = {
             name: self.toolkit.get_tool_by_name(name) for name in tool_names
         }
-        executor = ToolExecutorBase()
+        executor = ToolExecutor()
         result = ImageAgentResult(
             run_id=uuid4().hex, status="step_limit", message=None
         )
@@ -127,7 +126,7 @@ class ImageToolAgent(AgentBase):
     def _dispatch(
         executor: ToolExecutorBase,
         tools: Mapping[str, ToolBase],
-        call: ProposedToolCall,
+        call: IProposedToolCall,
         run_id: str,
     ) -> dict[str, Any]:
         if call.name not in tools:

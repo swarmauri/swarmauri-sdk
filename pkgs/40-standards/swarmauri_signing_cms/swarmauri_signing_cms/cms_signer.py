@@ -21,10 +21,12 @@ from typing import (
 
 from swarmauri_base import register_type
 from swarmauri_base.signing.SigningBase import SigningBase
-from swarmauri_core.crypto.types import Alg, KeyRef
+from swarmauri_core.crypto.types import Alg
+from swarmauri_core.crypto import ICryptoKeyRef
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
 from swarmauri_core.signing.ISigning import Canon, Envelope, StreamLike
-from swarmauri_core.signing.types import Signature
+from swarmauri_core.signing import ISignature
+from swarmauri_signingrecords_default import Signature
 
 
 class _PKCS7SignedDataShim:
@@ -131,7 +133,7 @@ def _load_pem(path_or_bytes: Any) -> bytes:
 
 
 def _load_signing_material(
-    key_ref: KeyRef,
+    key_ref: ICryptoKeyRef,
 ) -> Tuple[object, x509.Certificate, Sequence[x509.Certificate]]:
     _ensure_crypto()
     if isinstance(key_ref, Mapping):
@@ -187,7 +189,7 @@ def _serialize_signature(
     cert: x509.Certificate,
     extras: Sequence[x509.Certificate],
     hash_alg: hashes.HashAlgorithm,
-) -> Signature:
+) -> ISignature:
     chain = [cert.public_bytes(serialization.Encoding.DER)] + [
         extra.public_bytes(serialization.Encoding.DER) for extra in extras
     ]
@@ -348,12 +350,12 @@ class CMSSigner(SigningBase):
     # ------------------------------------------------------------------
     async def sign_bytes(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         return await type(self)._sign_payload(
             key,
             payload,
@@ -364,12 +366,12 @@ class CMSSigner(SigningBase):
 
     async def sign_digest(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         digest: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         return await type(self)._sign_payload(
             key,
             digest,
@@ -380,12 +382,12 @@ class CMSSigner(SigningBase):
 
     async def sign_stream(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: StreamLike,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         data = await _stream_to_bytes(payload)
         return await type(self)._sign_payload(
             key,
@@ -397,13 +399,13 @@ class CMSSigner(SigningBase):
 
     async def sign_envelope(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         env: Envelope,
         *,
         alg: Optional[Alg] = None,
         canon: Optional[Canon] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         canonical = await type(self).canonicalize_envelope(
             env, canon=canon, opts=opts
         )
@@ -419,7 +421,7 @@ class CMSSigner(SigningBase):
     async def verify_bytes(
         self,
         payload: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -435,7 +437,7 @@ class CMSSigner(SigningBase):
     async def verify_digest(
         self,
         digest: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -451,7 +453,7 @@ class CMSSigner(SigningBase):
     async def verify_stream(
         self,
         payload: StreamLike,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -468,7 +470,7 @@ class CMSSigner(SigningBase):
     async def verify_envelope(
         self,
         env: Envelope,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         canon: Optional[Canon] = None,
         require: Optional[Mapping[str, object]] = None,
@@ -504,13 +506,13 @@ class CMSSigner(SigningBase):
     # ------------------------------------------------------------------
     @staticmethod
     async def _sign_payload(
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: Optional[Alg],
         opts: Optional[Mapping[str, object]],
         payload_kind: str,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         private_key, cert, extras = _load_signing_material(key)
         hash_alg = _hash_from_alg(alg or (opts or {}).get("hash_alg"))
         builder = pkcs7.PKCS7SignatureBuilder().set_data(payload)
@@ -541,7 +543,7 @@ class CMSSigner(SigningBase):
     @staticmethod
     async def _verify_payload(
         payload: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]],
         opts: Optional[Mapping[str, object]],
@@ -553,7 +555,7 @@ class CMSSigner(SigningBase):
         min_ok = _min_signers(require)
         accepted = 0
         for sig in signatures:
-            meta = sig.meta if isinstance(sig, Signature) else sig.get("meta")
+            meta = sig.meta if isinstance(sig, ISignature) else sig.get("meta")
             kind = (
                 meta.get("payload_kind") if isinstance(meta, Mapping) else None
             )
@@ -561,7 +563,7 @@ class CMSSigner(SigningBase):
                 continue
             artifact = (
                 sig.artifact
-                if isinstance(sig, Signature)
+                if isinstance(sig, ISignature)
                 else sig.get("artifact")
             )
             if isinstance(artifact, str):

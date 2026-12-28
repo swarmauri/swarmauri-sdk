@@ -1,6 +1,5 @@
 """Remote issuance and online verification over authenticated HTTP."""
 
-from dataclasses import asdict
 import json
 from dataclasses import dataclass
 from types import SimpleNamespace
@@ -11,8 +10,8 @@ from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.invocations import AuthorityStrategyBase
 from swarmauri_core.transports.i_http_client import IHttpClient
 from swarmauri_invocationendpoint_default.codec import decode_request
-from swarmauri_core.invocations import InvocationContext
-from swarmauri_core.permissions import Permission
+from swarmauri_invocationrecords_default import InvocationContext
+from swarmauri_permission_default import Permission
 from swarmauri_authoritystrategy_delegated import DelegatedAuthorityStrategy
 
 
@@ -40,7 +39,7 @@ class BrokerAuthorityStrategy(AuthorityStrategyBase):
         data = await _post(
             self.client,
             "/issue",
-            {"parent": context.grant_id, "request": asdict(request)},
+            {"parent": context.grant_id, "request": request.to_payload()},
         )
         if data["audience"] != audience:
             raise PermissionError("Broker audience mismatch")
@@ -61,7 +60,7 @@ class BrokerVerifier:
             "/verify",
             {
                 "token": token,
-                "permission": asdict(permission)
+                "permission": permission.to_payload()
                 if permission is not None
                 else None,
             },
@@ -101,7 +100,7 @@ class DelegationBroker:
             or edge.edge_id != request.edge_id
             or peer != edge.caller
             or request.operation != edge.operation
-            or request.arguments.get("resource") != request.permission.resource
+            or request.arguments.get("resource") != request.permission.target
             or request.permission not in edge.permissions
         ):
             raise PermissionError("Wrong caller or request")

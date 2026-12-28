@@ -100,10 +100,10 @@ poetry add /path/to/swarmauri_guard_agent
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guard_agent/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_core.guardrails import (
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_guardrailrecords_default import (
     AgentGuardrailContext,
     GuardrailResult,
-    IGuardrail,
 )
 from swarmauri_guard_agent import AgentGuard
 
@@ -138,10 +138,10 @@ Use agent_ids to restrict the guard by agent_id. Omit the filter to accept every
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guard_agent/docs/readme/usage.py).
 
 ```python
-from swarmauri_core.guardrails import (
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_guardrailrecords_default import (
     AgentGuardrailContext,
     GuardrailResult,
-    IGuardrail,
 )
 from swarmauri_guard_agent import AgentGuard
 

@@ -27,9 +27,10 @@ from cryptography.hazmat.primitives.serialization import (
 )
 
 from swarmauri_base.signing.SigningBase import SigningBase
-from swarmauri_core.crypto.types import Alg, KeyRef
+from swarmauri_core.crypto.types import Alg
+from swarmauri_core.crypto import ICryptoKeyRef
 from swarmauri_core.signing.ISigning import Canon, Envelope
-from swarmauri_core.signing.types import Signature
+from swarmauri_core.signing import ISignature
 
 _TUF_JSON_CANON = ("tuf-json", "json")
 _SUPPORTED_METHODS = ("ed25519", "rsa-pss-sha256")
@@ -122,12 +123,12 @@ class Pep458Signer(SigningBase):
     # ------------------------------------------------------------------
     async def sign_bytes(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         method = self._resolve_method(key, alg)
         private_key = self._load_private_key(key, method)
 
@@ -157,7 +158,7 @@ class Pep458Signer(SigningBase):
     async def verify_bytes(
         self,
         payload: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -246,18 +247,18 @@ class Pep458Signer(SigningBase):
 
     async def sign_digest(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         digest: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         return await self.sign_bytes(key, digest, alg=alg, opts=opts)
 
     async def verify_digest(
         self,
         digest: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -269,13 +270,13 @@ class Pep458Signer(SigningBase):
     # ------------------------------------------------------------------
     async def sign_envelope(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         env: Envelope,
         *,
         alg: Optional[Alg] = None,
         canon: Optional[Canon] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         payload = await self.canonicalize_envelope(env, canon=canon, opts=opts)
         return await self.sign_bytes(key, payload, alg=alg, opts=opts)
 
@@ -283,7 +284,7 @@ class Pep458Signer(SigningBase):
     async def verify_envelope(
         self,
         env: Envelope,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         canon: Optional[Canon] = None,
         require: Optional[Mapping[str, object]] = None,
@@ -295,7 +296,7 @@ class Pep458Signer(SigningBase):
         )
 
     # ------------------------------------------------------------------
-    def _resolve_method(self, key: KeyRef, alg: Optional[Alg]) -> str:
+    def _resolve_method(self, key: ICryptoKeyRef, alg: Optional[Alg]) -> str:
         if alg is not None:
             return _method_from_alg(str(alg))
 
@@ -312,7 +313,7 @@ class Pep458Signer(SigningBase):
         return "ed25519"
 
     # ------------------------------------------------------------------
-    def _load_private_key(self, key: KeyRef, method: str):
+    def _load_private_key(self, key: ICryptoKeyRef, method: str):
         if isinstance(key, Mapping):
             kind = key.get("kind")
             if kind == "cryptography_obj":

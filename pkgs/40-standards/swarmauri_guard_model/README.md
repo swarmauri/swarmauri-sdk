@@ -100,9 +100,9 @@ poetry add /path/to/swarmauri_guard_model
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guard_model/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_core.guardrails import (
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_guardrailrecords_default import (
     GuardrailResult,
-    IGuardrail,
     ModelGuardrailContext,
 )
 from swarmauri_guard_model import ModelGuard
@@ -136,9 +136,9 @@ Use model_names to restrict the guard by model_name. Omit the filter to accept e
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guard_model/docs/readme/usage.py).
 
 ```python
-from swarmauri_core.guardrails import (
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_guardrailrecords_default import (
     GuardrailResult,
-    IGuardrail,
     ModelGuardrailContext,
 )
 from swarmauri_guard_model import ModelGuard

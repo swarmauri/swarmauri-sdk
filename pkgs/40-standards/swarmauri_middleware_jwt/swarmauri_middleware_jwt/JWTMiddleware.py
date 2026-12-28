@@ -15,7 +15,7 @@ from swarmauri_base.middlewares.http import (
     HTTPException,
     RequestProtocol,
 )
-from swarmauri_core.crypto.types import JWAAlg
+from swarmauri_base.crypto.enums import JWAAlg
 from swarmauri_core.middlewares.IMiddleware import ASGIApp
 from swarmauri_signing_jws import JwsSignerVerifier
 from swarmauri_tokens_jwt import JWTClaimsValidator

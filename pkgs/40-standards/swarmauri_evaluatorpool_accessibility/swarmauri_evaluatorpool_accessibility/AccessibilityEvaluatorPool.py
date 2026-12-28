@@ -1,6 +1,7 @@
 # File: swarmauri_standard/evaluator_pools/AccessibilityEvaluatorPool.py
 from __future__ import annotations
 
+from swarmauri_evaluatorresult_evalresult import EvalResult
 from typing import Any, Dict, List, Literal, Sequence
 
 from swarmauri_base.ComponentBase import ComponentBase
@@ -33,6 +34,8 @@ class AccessibilityEvaluatorPool(EvaluatorPoolBase):
     The pool itself follows the contracts defined by `EvaluatorPoolBase`
     (thread-safe registry, concurrent dispatch, aggregation hook, etc.).
     """
+
+    result_factory = EvalResult
 
     type: Literal["AccessibilityEvaluatorPool"] = "AccessibilityEvaluatorPool"
 

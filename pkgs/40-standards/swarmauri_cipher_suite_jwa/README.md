@@ -110,13 +110,14 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from swarmauri_cipher_suite_jwa import JwaCipherSuite
-from swarmauri_core.crypto.types import KeyRef, KeyType, KeyUse, ExportPolicy
+from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 
 # Construct a key reference representative of the caller's key inventory
-key = KeyRef(
+key = CryptoKeyRef(
     kid="demo-rsa",
     version=1,
-    type=KeyType.RSA,
+    key_type=KeyType.RSA,
     uses=(KeyUse.SIGN, KeyUse.VERIFY),
     export_policy=ExportPolicy.PUBLIC_ONLY,
 )
@@ -145,13 +146,14 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from swarmauri_cipher_suite_jwa import JwaCipherSuite
-from swarmauri_core.crypto.types import KeyRef, KeyType, KeyUse, ExportPolicy
+from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 
 # Construct a key reference representative of the caller's key inventory
-key = KeyRef(
+key = CryptoKeyRef(
     kid="demo-rsa",
     version=1,
-    type=KeyType.RSA,
+    key_type=KeyType.RSA,
     uses=(KeyUse.SIGN, KeyUse.VERIFY),
     export_policy=ExportPolicy.PUBLIC_ONLY,
 )

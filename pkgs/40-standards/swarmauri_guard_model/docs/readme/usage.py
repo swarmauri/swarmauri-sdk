@@ -1,6 +1,6 @@
-from swarmauri_core.guardrails import (
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_guardrailrecords_default import (
     GuardrailResult,
-    IGuardrail,
     ModelGuardrailContext,
 )
 from swarmauri_guard_model import ModelGuard

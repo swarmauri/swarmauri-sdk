@@ -37,7 +37,7 @@
 
 ### Why This Package
 
-Use this package when Swarmauri certificate workflows need to integrate with Google Cloud KMS key versions while preserving the common `CertServiceBase` interface. The service accepts a caller-provided KMS client or creates `KeyManagementServiceClient`, resolves key versions from `KeyRef`, and uses `cryptography` certificate builders for X.509 output.
+Use this package when Swarmauri certificate workflows need to integrate with Google Cloud KMS key versions while preserving the common `CertServiceBase` interface. The service accepts a caller-provided KMS client or creates `KeyManagementServiceClient`, resolves key versions from `CryptoKeyRef`, and uses `cryptography` certificate builders for X.509 output.
 
 ### When to Use
 
@@ -48,7 +48,7 @@ Choose `swarmauri_certservice_gcpkms` when your integration needs google Cloud K
 - `GcpKmsCertService` class registered under the `swarmauri.cert_services` entry point.
 - Optional Google Cloud KMS client creation through `google-cloud-kms`.
 - Caller-provided client support for tests and custom runtimes.
-- Key-version resolution from Swarmauri `KeyRef`.
+- Key-version resolution from Swarmauri `CryptoKeyRef`.
 - CSR creation with subject and DNS/IP SAN support.
 - Self-signed certificate creation with KMS-backed private-key adapter.
 - CSR signing with issuer metadata and optional extensions.
@@ -121,11 +121,15 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from swarmauri_certservice_gcpkms import GcpKmsCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 service = GcpKmsCertService()
-key = KeyRef(
-    kid="projects/my-project/locations/us-central1/keyRings/pki/cryptoKeys/root/cryptoKeyVersions/1"
+key = CryptoKeyRef(
+    version=1,
+    key_type="opaque",
+    uses=("sign",),
+    export_policy="none",
+    kid="projects/my-project/locations/us-central1/keyRings/pki/cryptoKeys/root/cryptoKeyVersions/1",
 )
 
 print(service.supports()["features"])
@@ -147,18 +151,22 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from swarmauri_certservice_gcpkms import GcpKmsCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 service = GcpKmsCertService()
-key = KeyRef(
-    kid="projects/my-project/locations/us-central1/keyRings/pki/cryptoKeys/root/cryptoKeyVersions/1"
+key = CryptoKeyRef(
+    version=1,
+    key_type="opaque",
+    uses=("sign",),
+    export_policy="none",
+    kid="projects/my-project/locations/us-central1/keyRings/pki/cryptoKeys/root/cryptoKeyVersions/1",
 )
 
 print(service.supports()["features"])
 ```
 <!-- readme-standards:end example.usage -->
 
-Create a service and resolve a KMS key version from `KeyRef`:
+Create a service and resolve a KMS key version from `CryptoKeyRef`:
 
 
 Generate a CSR:
@@ -167,13 +175,12 @@ Generate a CSR:
 import asyncio
 
 from swarmauri_certservice_gcpkms import GcpKmsCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
     service = GcpKmsCertService()
-    key = KeyRef(
-        kid="projects/my-project/locations/us-central1/keyRings/pki/cryptoKeys/leaf/cryptoKeyVersions/1"
+    key = CryptoKeyRef(version=1, key_type="opaque", uses=("sign",), export_policy="none", kid="projects/my-project/locations/us-central1/keyRings/pki/cryptoKeys/leaf/cryptoKeyVersions/1"
     )
 
     csr = await service.create_csr(
@@ -195,13 +202,12 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from swarmauri_certservice_gcpkms import GcpKmsCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
     service = GcpKmsCertService()
-    ca_key = KeyRef(
-        kid="projects/my-project/locations/us-central1/keyRings/pki/cryptoKeys/issuing-ca/cryptoKeyVersions/1"
+    ca_key = CryptoKeyRef(version=1, key_type="opaque", uses=("sign",), export_policy="none", kid="projects/my-project/locations/us-central1/keyRings/pki/cryptoKeys/issuing-ca/cryptoKeyVersions/1"
     )
 
     certificate = await service.sign_cert(
@@ -227,7 +233,7 @@ The inspected `swarmauri_certservice_gcpkms` source raises `ImportError`. Handle
 ### Best Practices
 
 - Use least-privilege IAM roles for Cloud KMS signing operations.
-- Store fully qualified key-version names in `KeyRef.kid` or `KeyRef.tags`.
+- Store fully qualified key-version names in `CryptoKeyRef.kid` or `CryptoKeyRef.tags`.
 - Validate that the signing adapter matches the KMS key algorithm before issuing certificates.
 - Log certificate serials, issuer metadata, and key-version references for auditability.
 
@@ -331,7 +337,7 @@ A: The service implements CSR creation, self-signed certificate creation, CSR si
 
 **Q: How does the service find the Google Cloud KMS key version?**
 
-A: Key versions are resolved from `KeyRef.tags["gcp_kms_key_version"]`, `KeyRef.tags["kms_key_version"]`, or `KeyRef.kid`.
+A: Key versions are resolved from `CryptoKeyRef.tags["gcp_kms_key_version"]`, `CryptoKeyRef.tags["kms_key_version"]`, or `CryptoKeyRef.kid`.
 
 ### When
 
@@ -358,7 +364,7 @@ Certificate service packages:
 
 Foundational packages:
 
-- [swarmauri_core](https://pypi.org/project/swarmauri_core/) defines certificate interfaces and `KeyRef`.
+- [swarmauri_core](https://pypi.org/project/swarmauri_core/) defines certificate interfaces and `ICryptoKeyRef`.
 - [swarmauri_base](https://pypi.org/project/swarmauri_base/) provides `CertServiceBase` and component registration.
 - [swarmauri_standard](https://pypi.org/project/swarmauri_standard/) provides standard Swarmauri components for certificate-adjacent workflows.
 - [swarmauri](https://pypi.org/project/swarmauri/) provides namespace imports and plugin discovery.

@@ -103,13 +103,13 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 ```python
 import asyncio
 
-from swarmauri_core.invocations import (
-    IInvoker,
+from swarmauri_invocationrecords_default import (
     InvocationResult,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_core.permissions import Permission
+from swarmauri_core.invocations import IInvoker
+from swarmauri_permission_default import Permission
 from swarmauri_intentresolver_rule import RuleIntentResolver
 from swarmauri_invoker_intent import IntentInvoker
 
@@ -171,13 +171,13 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 ```python
 import asyncio
 
-from swarmauri_core.invocations import (
-    IInvoker,
+from swarmauri_invocationrecords_default import (
     InvocationResult,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_core.permissions import Permission
+from swarmauri_core.invocations import IInvoker
+from swarmauri_permission_default import Permission
 from swarmauri_intentresolver_rule import RuleIntentResolver
 from swarmauri_invoker_intent import IntentInvoker
 

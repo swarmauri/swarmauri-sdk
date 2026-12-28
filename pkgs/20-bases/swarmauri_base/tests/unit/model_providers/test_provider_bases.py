@@ -1,3 +1,7 @@
+from swarmauri_base.model_providers.ProviderErrorMapperBase import (
+    ProviderErrorMapperBase,
+)
+from swarmauri_base.model_providers.ModelCatalogBase import ModelCatalogBase
 from swarmauri_base.ComponentBase import ResourceTypes
 from swarmauri_base.model_providers import (
     ModelProviderBase,
@@ -44,6 +48,9 @@ def test_connection_config_is_final_dto_with_compatibility_alias() -> None:
 
 def test_model_provider_resolves_and_authorizes_connection() -> None:
     provider = ModelProviderBase(
+        auth=ProviderAuthBase(),
+        catalog=ModelCatalogBase(),
+        error_mapper=ProviderErrorMapperBase(),
         base_url="https://example.test/v1",
         endpoints=ProviderEndpointBase(base_url="https://example.test/v1"),
     )

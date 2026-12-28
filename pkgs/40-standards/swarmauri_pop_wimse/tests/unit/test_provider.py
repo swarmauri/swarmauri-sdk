@@ -3,7 +3,8 @@ from swarmauri_pop_wimse import WimseVerifier
 
 from swarmauri_pop_wimse import WimseSigner
 from swarmauri_crypto_openssl.native import generate, signature
-from swarmauri_core.pop import HttpParts, CnfBinding, BindType
+from swarmauri_poprecords_default import HttpParts, CnfBinding
+from swarmauri_base.pop.enums import BindType
 import base64
 import hashlib
 import json
@@ -56,14 +57,13 @@ async def test_provider():
     )
     replay = DemoReplay()
     await provider.verify_http(req, cnf, replay=replay, extras=extras)
-    from swarmauri_core.pop import PoPVerificationError
-    from dataclasses import replace
+    from swarmauri_base.pop.errors import PoPVerificationError
 
     with pytest.raises(PoPVerificationError):
         await provider.verify_http(req, cnf, replay=replay, extras=extras)
     with pytest.raises(PoPVerificationError):
         await provider.verify_http(
-            replace(req, url=url + "/other"),
+            req.revised(url=url + "/other"),
             cnf,
             replay=DemoReplay(),
             extras=extras,
@@ -88,15 +88,15 @@ async def test_provider():
     with pytest.raises(PoPVerificationError):
         await provider.verify_http(
             req,
-            replace(cnf, value_b64u="wrong"),
+            cnf.revised(value_b64u="wrong"),
             replay=DemoReplay(),
             extras=extras,
         )
     proof = req.headers["Authorization"]
     token = proof.split(" ", 1)[1]
     for prefix in ("wpt ", "WpT   ", "WPT  "):
-        variant = replace(
-            req, headers=dict(req.headers, Authorization=prefix + token)
+        variant = req.revised(
+            headers=dict(req.headers, Authorization=prefix + token)
         )
         await provider.verify_http(
             variant, cnf, replay=DemoReplay(), extras=extras
@@ -106,8 +106,8 @@ async def test_provider():
                 variant, cnf, replay=replay, extras=extras
             )
     for prefix in ("Bearer ", "WPT", "WPT\t", "WPT \t", " WPT "):
-        variant = replace(
-            req, headers=dict(req.headers, Authorization=prefix + token)
+        variant = req.revised(
+            headers=dict(req.headers, Authorization=prefix + token)
         )
         with pytest.raises(PoPVerificationError):
             await provider.verify_http(
@@ -116,7 +116,7 @@ async def test_provider():
     changed = proof.rsplit(".", 1)[0] + "." + encode(bytes(64))
     with pytest.raises(PoPVerificationError):
         await provider.verify_http(
-            replace(req, headers=dict(req.headers, Authorization=changed)),
+            req.revised(headers=dict(req.headers, Authorization=changed)),
             cnf,
             replay=DemoReplay(),
             extras=extras,

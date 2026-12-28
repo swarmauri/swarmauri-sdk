@@ -1,7 +1,12 @@
+from swarmauri_core.guardrails.IGuardrailContext import IGuardrailContext
+from swarmauri_core.guardrails.IGuardrailResult import IGuardrailResult
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails.GuardrailBase import GuardrailBase
-from swarmauri_core.guardrails import GuardrailContext, GuardrailResult
+from swarmauri_guardrailrecords_default import (
+    GuardrailContext,
+    GuardrailResult,
+)
 from pathlib import Path
 from contextlib import closing
 import sqlite3
@@ -37,7 +42,7 @@ class TokenBudgetPolicy(GuardrailBase):
             and n + m <= 1000
         )
 
-    def evaluate(self, context: GuardrailContext) -> GuardrailResult:
+    def evaluate(self, context: IGuardrailContext) -> IGuardrailResult:
         if not self._budget(context):
             return GuardrailResult(False, "Invalid framed token budget")
         try:

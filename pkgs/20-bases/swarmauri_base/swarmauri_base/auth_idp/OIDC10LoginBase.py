@@ -9,6 +9,7 @@ from swarmauri_core.auth_idp.IOIDC10Login import IOIDC10Login
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
+@ComponentBase.register_model()
 class OIDC10LoginBase(IOIDC10Login, ComponentBase):
     """Base class for OpenID Connect 1.0 user login flows."""
 

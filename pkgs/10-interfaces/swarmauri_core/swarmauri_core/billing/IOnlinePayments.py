@@ -4,22 +4,21 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 
-from .protos import PaymentIntentReqProto, PaymentRefProto
+from .IPaymentIntentRequest import IPaymentIntentRequest
+from .IPaymentRef import IPaymentRef
 
 
 class IOnlinePayments(ABC):
     """Operations for managing payment intents."""
 
     @abstractmethod
-    def create_payment_intent(
-        self, req: PaymentIntentReqProto
-    ) -> PaymentRefProto:
+    def create_payment_intent(self, req: IPaymentIntentRequest) -> IPaymentRef:
         """Create a payment intent."""
 
     @abstractmethod
     def capture_payment(
         self, payment_id: str, *, idempotency_key: str | None = None
-    ) -> PaymentRefProto:
+    ) -> IPaymentRef:
         """Capture a payment intent."""
 
     @abstractmethod
@@ -29,5 +28,5 @@ class IOnlinePayments(ABC):
         *,
         reason: str | None = None,
         idempotency_key: str | None = None,
-    ) -> PaymentRefProto:
+    ) -> IPaymentRef:
         """Cancel a payment intent."""

@@ -29,7 +29,7 @@ def test_examples(script, expected, capsys):
 
 @pytest.mark.unit
 def test_contract():
-    from swarmauri_core.models.ITextGenerationModel import GenerationRequest
+    from swarmauri_modelrecords_default import GenerationRequest
 
     model = SimulatedModel()
     with pytest.raises(ValueError):

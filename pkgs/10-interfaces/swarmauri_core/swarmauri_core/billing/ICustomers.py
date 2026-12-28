@@ -5,7 +5,9 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Any, Mapping
 
-from .protos import CustomerRefProto, CustomerSpecProto, PaymentMethodRefProto
+from .ICustomerRef import ICustomerRef
+from .ICustomerSpec import ICustomerSpec
+from .IPaymentMethodRef import IPaymentMethodRef
 
 
 class ICustomers(ABC):
@@ -13,16 +15,16 @@ class ICustomers(ABC):
 
     @abstractmethod
     def create_customer(
-        self, spec: CustomerSpecProto, *, idempotency_key: str
-    ) -> CustomerRefProto:
+        self, spec: ICustomerSpec, *, idempotency_key: str
+    ) -> ICustomerRef:
         """Create a customer profile."""
 
     @abstractmethod
-    def get_customer(self, customer_id: str) -> CustomerRefProto:
+    def get_customer(self, customer_id: str) -> ICustomerRef:
         """Retrieve a customer profile."""
 
     @abstractmethod
     def attach_payment_method_to_customer(
-        self, customer: CustomerRefProto, pm: PaymentMethodRefProto
+        self, customer: ICustomerRef, pm: IPaymentMethodRef
     ) -> Mapping[str, Any]:
         """Attach a payment method to a customer."""

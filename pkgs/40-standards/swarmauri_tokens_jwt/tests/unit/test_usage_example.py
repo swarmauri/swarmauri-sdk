@@ -3,14 +3,11 @@ import base64
 import pytest
 
 from swarmauri_tokens_jwt import JWTTokenService
-from swarmauri_core.crypto.types import JWAAlg, KeyType
-from swarmauri_core.key_providers import (
-    ExportPolicy,
-    IKeyProvider,
-    KeyRef,
-    KeySpec,
-    KeyUse,
-)
+from swarmauri_base.crypto.enums import JWAAlg, KeyType
+from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
+from swarmauri_core.key_providers import IKeyProvider, IKeySpec
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 class InMemoryKeyProvider(IKeyProvider):
@@ -23,18 +20,18 @@ class InMemoryKeyProvider(IKeyProvider):
         return {}
 
     async def create_key(
-        self, spec: KeySpec
-    ) -> KeyRef:  # pragma: no cover - unused
+        self, spec: IKeySpec
+    ) -> ICryptoKeyRef:  # pragma: no cover - unused
         raise NotImplementedError
 
     async def import_key(  # pragma: no cover - unused
-        self, spec: KeySpec, material: bytes, *, public: bytes | None = None
-    ) -> KeyRef:
+        self, spec: IKeySpec, material: bytes, *, public: bytes | None = None
+    ) -> ICryptoKeyRef:
         raise NotImplementedError
 
     async def rotate_key(  # pragma: no cover - unused
         self, kid: str, *, spec_overrides: dict | None = None
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         raise NotImplementedError
 
     async def destroy_key(
@@ -48,12 +45,12 @@ class InMemoryKeyProvider(IKeyProvider):
         version: int | None = None,
         *,
         include_secret: bool = False,
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         material = self.secret if include_secret else None
-        return KeyRef(
+        return CryptoKeyRef(
             kid=self.kid,
             version=self.version,
-            type=KeyType.OPAQUE,
+            key_type=KeyType.OPAQUE,
             uses=(KeyUse.SIGN,),
             export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
             material=material,

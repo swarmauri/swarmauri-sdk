@@ -1,27 +1,29 @@
 from abc import ABC, abstractmethod
 
 from swarmauri_core.credential_use import (
-    CredentialRequest,
-    CredentialUseResult,
-    VaultStatus,
+    ICredentialRequest,
+    ICredentialUseResult,
+    IVaultStatus,
 )
 
 
 class IVault(ABC):
     @abstractmethod
-    async def status(self, request: CredentialRequest) -> VaultStatus:
+    async def status(self, request: ICredentialRequest) -> IVaultStatus:
         pass
 
     @abstractmethod
     async def request_unlock(
-        self, request: CredentialRequest
-    ) -> CredentialUseResult:
+        self, request: ICredentialRequest
+    ) -> ICredentialUseResult:
         pass
 
     @abstractmethod
-    async def lock(self, request: CredentialRequest) -> CredentialUseResult:
+    async def lock(self, request: ICredentialRequest) -> ICredentialUseResult:
         pass
 
     @abstractmethod
-    async def verify(self, request: CredentialRequest) -> CredentialUseResult:
+    async def verify(
+        self, request: ICredentialRequest
+    ) -> ICredentialUseResult:
         pass

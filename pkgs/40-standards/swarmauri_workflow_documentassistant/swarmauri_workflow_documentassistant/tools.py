@@ -1,11 +1,11 @@
 """Model-visible arguments exclude task authority and credentials."""
 
+from swarmauri_standard.tools.Parameter import Parameter
 from collections.abc import Callable
 from typing import Literal
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_base.tools.ParameterBase import ParameterBase
 
 
 @ComponentBase.register_type(ToolBase, "AuthorizedDocumentTool")
@@ -16,9 +16,9 @@ class AuthorizedDocumentTool(ToolBase):
     name: str = "ReadDocument"
     description: str = "Read a document permitted for the current task."
     callback: Callable = Field(exclude=True, repr=False)
-    parameters: list[ParameterBase] = Field(
+    parameters: list[Parameter] = Field(
         default_factory=lambda: [
-            ParameterBase(
+            Parameter(
                 name="resource",
                 input_type="string",
                 description="Exact document resource identifier",

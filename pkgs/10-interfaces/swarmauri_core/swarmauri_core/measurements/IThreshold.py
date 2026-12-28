@@ -1,5 +1,9 @@
-from abc import ABC
+from abc import ABC, abstractmethod
 
 
 class IThreshold(ABC):
-    pass
+    k: int
+
+    @abstractmethod
+    def get_k(self) -> int:
+        pass

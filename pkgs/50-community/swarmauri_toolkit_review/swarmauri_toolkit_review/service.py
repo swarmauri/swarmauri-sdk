@@ -11,8 +11,8 @@ from .quality import evaluate_quality
 from .collector import discover_quality
 from .repository import review_repository
 
-from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
-from swarmauri_core.evaluator_results import EvaluationResult
+from pydantic import BaseModel, ConfigDict, Field
+from swarmauri_evaluationrecords_default import EvaluationResult, result_schema
 from swarmauri_base.evaluators.CompositeEvaluatorBase import leaves
 from swarmauri_evaluator_missingness import (
     DataCheck,
@@ -283,7 +283,7 @@ def review_package(root, request: Package):
         and request.revision != result.context.subject.revision
     ):
         raise ValueError("Stale snapshot")
-    return TypeAdapter(EvaluationResult).dump_python(result, mode="json")
+    return result_schema.dump_python(result, mode="json")
 
 
 def review_work(root, request: Work):

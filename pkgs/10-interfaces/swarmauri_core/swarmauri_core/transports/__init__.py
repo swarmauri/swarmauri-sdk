@@ -1,14 +1,6 @@
 """Transport interfaces and shared exports for Swarmauri core."""
 
-from .capabilities import TransportCapabilities
-from .enums import (
-    AddressScheme,
-    Cast,
-    Feature,
-    IOModel,
-    Protocol,
-    SecurityMode,
-)
+from .capabilities import ITransportCapabilities
 from .i_anycast import IAnycastTransport
 from .i_appserver import HttpApp, IAppServer
 from .i_bidirectional_stream import (
@@ -17,11 +9,6 @@ from .i_bidirectional_stream import (
 )
 from .i_broadcast import IBroadcastTransport
 from .i_http_client import IHttpClient
-from .http_errors import (
-    HttpRequestError,
-    HttpStatusError,
-    HttpTransportError,
-)
 from .i_http_retry_policy import IHttpRetryPolicy
 from .i_http_response import IHttpResponse
 from .i_http_stream_response import (
@@ -40,10 +27,7 @@ from .i_websocket_multiplex import IWebSocketMultiplexConnection
 from .ITransport import ITransport
 
 __all__ = [
-    "AddressScheme",
-    "Cast",
     "ChannelHandle",
-    "Feature",
     "Handler",
     "HttpApp",
     "IAnycastTransport",
@@ -59,7 +43,6 @@ __all__ = [
     "IManagedHttpClient",
     "IMulticastTransport",
     "IMultiplexTransport",
-    "IOModel",
     "IPeerTransport",
     "IRunnable",
     "ITransport",
@@ -67,12 +50,7 @@ __all__ = [
     "IWebSocketClient",
     "IWebSocketConnection",
     "IWebSocketMultiplexConnection",
-    "Protocol",
     "Role",
-    "SecurityMode",
-    "TransportCapabilities",
+    "ITransportCapabilities",
     "WebSocketMessage",
-    "HttpRequestError",
-    "HttpStatusError",
-    "HttpTransportError",
 ]

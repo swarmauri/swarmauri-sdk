@@ -1,7 +1,7 @@
 """W3C VC 2.0 profile for SHA-256 subjects secured with compact JOSE."""
 
 from typing import Any, Literal, Mapping
-from swarmauri_core.provenance import (
+from swarmauri_provenancerecords_default import (
     Artifact,
     ProvenanceManifest,
     ProvenanceCapabilities,
@@ -18,8 +18,9 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
     Ed25519PublicKey,
 )
 from pydantic import AnyUrl, TypeAdapter, field_validator, Field
-from swarmauri_core.crypto.types import KeyRef, KeyType
-from swarmauri_core.provenance import SignedArtifact
+from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_base.crypto.enums import KeyType
+from swarmauri_provenancerecords_default import SignedArtifact
 from swarmauri_base.provenance.DetachedProvenanceBase import (
     DetachedProvenanceBase,
 )
@@ -118,7 +119,7 @@ class VcProvenance(DetachedProvenanceBase):
         self, artifact: Artifact, manifest: ProvenanceManifest, key: KeyRef
     ) -> SignedArtifact:
         material = self.signing_material(manifest, key)
-        if key.type != KeyType.ED25519 or not self.matches(
+        if key.key_type != KeyType.ED25519 or not self.matches(
             artifact, manifest.data
         ):
             raise ValueError("Expected a current matching VC and Ed25519 key")

@@ -4,10 +4,8 @@ from typing import Literal
 from pydantic import Field, StrictStr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails import GuardrailBase
-from swarmauri_core.guardrails import (
-    GuardrailContext,
-    GuardrailResult,
-)
+from swarmauri_core.guardrails import IGuardrailContext, IGuardrailResult
+from swarmauri_guardrailrecords_default import GuardrailResult
 
 
 @ComponentBase.register_type(GuardrailBase, "ToolArgumentGuardrail")
@@ -21,7 +19,7 @@ class ToolArgumentGuardrail(GuardrailBase):
     ] = Field(min_length=1)
     allow_extra: bool = Field(default=False, strict=True)
 
-    def evaluate(self, context: GuardrailContext) -> GuardrailResult:
+    def evaluate(self, context: IGuardrailContext) -> IGuardrailResult:
         args = context.input
         if context.operation != "tool.execute" or not isinstance(
             args, Mapping

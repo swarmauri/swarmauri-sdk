@@ -8,7 +8,7 @@ from typing import Literal, Self
 from pydantic import Field, PrivateAttr, model_validator
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.inference_servers import InferenceServerBase
-from swarmauri_core.transports.http_errors import HttpRequestError
+from swarmauri_base.transports.http_errors import HttpRequestError
 from swarmauri_core.transports.i_http_client import IHttpClient
 
 

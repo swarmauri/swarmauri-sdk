@@ -3,13 +3,15 @@ from typing import Literal
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guards import GuardBase
-from swarmauri_core.guardrails import GuardrailContext, IGuardrail
+from swarmauri_guardrailrecords_default import GuardrailResult
+from swarmauri_core.guardrails import IGuardrail, IGuardrailContext
 
 
 @ComponentBase.register_type(GuardBase, "Guard")
 class Guard(GuardBase):
     """Apply a fixed sequence of guardrails to every operation."""
 
+    result_factory = GuardrailResult
     type: Literal["Guard"] = "Guard"
 
     guardrails: tuple[IGuardrail, ...] = Field(
@@ -17,7 +19,7 @@ class Guard(GuardBase):
     )
 
     def policies_for(
-        self, context: GuardrailContext
+        self, context: IGuardrailContext
     ) -> tuple[IGuardrail, ...]:
         """Use the same ordered checks on every call."""
         return self.guardrails

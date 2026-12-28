@@ -220,7 +220,7 @@ if __name__ == "__main__":  # pragma: no cover - README execution path
 
 **Supported key references**
 
-Provide the signer with a `KeyRef` dictionary:
+Provide the signer with a `CryptoKeyRef` dictionary:
 
 - `{"kind": "path", "priv": "/path/to/id_ed25519", "identity": "optional"}`
   references a private key on disk.

@@ -10,7 +10,8 @@ from cryptography.hazmat.primitives.serialization import load_pem_private_key
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa, ec, ed25519
 
-from swarmauri_core.crypto.types import JWAAlg, KeyRef
+from swarmauri_base.crypto.enums import JWAAlg
+from swarmauri_core.crypto import ICryptoKeyRef
 
 
 def _b64url(data: bytes) -> str:
@@ -95,7 +96,7 @@ def _derive_public_jwk_from_priv_pem(pem_bytes: bytes) -> dict:
     raise ValueError("Unsupported key type for JWK export")
 
 
-def _resolve_keyref(key: KeyRef, alg: t.Optional[str]) -> _KeyMat:
+def _resolve_keyref(key: ICryptoKeyRef, alg: t.Optional[str]) -> _KeyMat:
     if not isinstance(key, dict):
         raise TypeError("DPoP KeyRef must be a dict")
     kind = key.get("kind")
@@ -138,7 +139,7 @@ def _resolve_keyref(key: KeyRef, alg: t.Optional[str]) -> _KeyMat:
         else:
             keyref = {"kind": "jwk", "priv": priv_jwk}
         return _KeyMat(keyref=keyref, pub_jwk=pub_jwk, alg=alg_token)
-    raise TypeError(f"Unsupported KeyRef.kind: {kind}")
+    raise TypeError(f"Unsupported CryptoKeyRef.kind: {kind}")
 
 
 __all__ = [

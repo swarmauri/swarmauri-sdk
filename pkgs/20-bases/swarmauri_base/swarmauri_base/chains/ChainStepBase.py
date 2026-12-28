@@ -24,3 +24,6 @@ class ChainStepBase(IChainStep, ComponentBase):
     ref: str | None = Field(default=None)
     resource: str | None = Field(default=ResourceTypes.CHAINSTEP.value)
     type: Literal["ChainStepBase"] = "ChainStepBase"
+
+    def get_key(self) -> str:
+        return self.key

@@ -1,7 +1,8 @@
 import pytest
 
 from swarmauri_core.certs import ICertService
-from swarmauri_core.crypto.types import KeyRef, KeyType, KeyUse, ExportPolicy
+from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 from swarmauri_certs_composite import CompositeCertService
 
 
@@ -53,10 +54,10 @@ class SignProvider(ICertService):
 @pytest.mark.asyncio
 async def test_routing_and_override() -> None:
     svc = CompositeCertService([CSRProvider(), SignProvider()])
-    key = KeyRef(
+    key = CryptoKeyRef(
         kid="k1",
         version=1,
-        type=KeyType.ED25519,
+        key_type=KeyType.ED25519,
         uses=(KeyUse.SIGN,),
         export_policy=ExportPolicy.PUBLIC_ONLY,
     )

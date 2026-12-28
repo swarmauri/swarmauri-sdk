@@ -1,5 +1,6 @@
 """Implement Deepgram Aura REST synthesis, excluding Flux and WebSockets."""
 
+from swarmauri_modelcapabilities_default import ModelCapabilities
 from typing import Any, Literal
 
 import httpx
@@ -12,6 +13,8 @@ from swarmauri_base.tts.TTSBase import TTSBase
 @ComponentBase.register_type(TTSBase, "DeepgramTTS")
 class DeepgramTTS(HttpTTSMixin, TTSBase):
     """Use Aura voice-model IDs and validated encoding/container queries."""
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     api_key: SecretStr = Field(repr=False)
     timeout: float = Field(default=60, gt=0)

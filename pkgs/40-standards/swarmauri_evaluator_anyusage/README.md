@@ -105,13 +105,13 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 ```python
 from pathlib import Path
 
-from swarmauri_base.programs.ProgramBase import ProgramBase
+from swarmauri_program_default import Program
 from swarmauri_evaluator_anyusage import AnyTypeUsageEvaluator
 
 
 workspace = Path("path/to/project")
 
-program = ProgramBase()
+program = Program()
 program.name = workspace.name
 program.path = str(
     workspace
@@ -128,12 +128,6 @@ for report in metadata["detailed_occurrences"]:
     print("-", report["file"])
     for occurrence in report["occurrences"]:
         print(f"  line {occurrence['line']}: {occurrence['context']}")
-
-# If you already depend on `swarmauri_standard`, import
-# `from swarmauri_program_default import Program` and replace the
-# ProgramBase construction above with `Program.from_workspace(workspace)`
-# before setting `program.path` to keep the on-disk directory in sync with
-# your Program content.
 ```
 <!-- readme-standards:end example.quick-start -->
 
@@ -153,13 +147,13 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 ```python
 from pathlib import Path
 
-from swarmauri_base.programs.ProgramBase import ProgramBase
+from swarmauri_program_default import Program
 from swarmauri_evaluator_anyusage import AnyTypeUsageEvaluator
 
 
 workspace = Path("path/to/project")
 
-program = ProgramBase()
+program = Program()
 program.name = workspace.name
 program.path = str(
     workspace
@@ -176,12 +170,6 @@ for report in metadata["detailed_occurrences"]:
     print("-", report["file"])
     for occurrence in report["occurrences"]:
         print(f"  line {occurrence['line']}: {occurrence['context']}")
-
-# If you already depend on `swarmauri_standard`, import
-# `from swarmauri_program_default import Program` and replace the
-# ProgramBase construction above with `Program.from_workspace(workspace)`
-# before setting `program.path` to keep the on-disk directory in sync with
-# your Program content.
 ```
 <!-- readme-standards:end example.usage -->
 

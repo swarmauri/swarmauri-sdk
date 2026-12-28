@@ -12,14 +12,12 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa, ec
 
 from swarmauri_base.key_providers.KeyProviderBase import KeyProviderBase
-from swarmauri_core.key_providers.types import (
-    KeySpec,
-    KeyAlg,
-    KeyClass,
-    ExportPolicy,
-    KeyUse,
-)
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_core.key_providers import IKeySpec
+from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 try:  # pragma: no cover - optional dependency
     import pkcs11
@@ -127,7 +125,7 @@ class Pkcs11KeyProvider(KeyProviderBase):
             ),
         }
 
-    async def create_key(self, spec: KeySpec) -> KeyRef:
+    async def create_key(self, spec: IKeySpec) -> ICryptoKeyRef:
         kid = hashlib.sha256(os.urandom(16)).hexdigest()[:16]
         version = 1
         label = f"{self._prefix}{kid}.v{version}"
@@ -163,10 +161,10 @@ class Pkcs11KeyProvider(KeyProviderBase):
                 tags={"label": spec.label, "module": "pkcs11", "kty": "oct"},
             )
             self._idx.setdefault(kid, {})[version] = entry
-            return KeyRef(
+            return CryptoKeyRef(
                 kid=kid,
                 version=version,
-                type="OPAQUE",
+                key_type="opaque",
                 uses=spec.uses,
                 export_policy=ExportPolicy.NONE,
                 public=None,
@@ -237,10 +235,10 @@ class Pkcs11KeyProvider(KeyProviderBase):
                 serialization.Encoding.PEM,
                 serialization.PublicFormat.SubjectPublicKeyInfo,
             )
-            return KeyRef(
+            return CryptoKeyRef(
                 kid=kid,
                 version=version,
-                type="OPAQUE",
+                key_type="opaque",
                 uses=spec.uses,
                 export_policy=ExportPolicy.NONE,
                 public=pub_pem,
@@ -304,10 +302,10 @@ class Pkcs11KeyProvider(KeyProviderBase):
                     serialization.PublicFormat.SubjectPublicKeyInfo,
                 )
             )
-            return KeyRef(
+            return CryptoKeyRef(
                 kid=kid,
                 version=version,
-                type="OPAQUE",
+                key_type="opaque",
                 uses=spec.uses,
                 export_policy=ExportPolicy.NONE,
                 public=pub_pem,
@@ -323,13 +321,17 @@ class Pkcs11KeyProvider(KeyProviderBase):
         raise ValueError(f"Unsupported algorithm: {spec.alg}")
 
     async def import_key(
-        self, spec: KeySpec, material: bytes, *, public: Optional[bytes] = None
-    ) -> KeyRef:
+        self,
+        spec: IKeySpec,
+        material: bytes,
+        *,
+        public: Optional[bytes] = None,
+    ) -> ICryptoKeyRef:
         raise NotImplementedError("Private key import not supported")
 
     async def rotate_key(
         self, kid: str, *, spec_overrides: Optional[dict] = None
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         entry_latest = self._latest_entry(kid)
         spec = KeySpec(
             klass=entry_latest.klass,
@@ -355,10 +357,10 @@ class Pkcs11KeyProvider(KeyProviderBase):
             tags=new_entry.tags,
         )
         del self._idx[new_ref.kid]
-        return KeyRef(
+        return CryptoKeyRef(
             kid=kid,
             version=latest_v + 1,
-            type=new_ref.type,
+            key_type=new_ref.key_type,
             uses=new_ref.uses,
             export_policy=ExportPolicy.NONE,
             public=new_ref.public,
@@ -398,7 +400,7 @@ class Pkcs11KeyProvider(KeyProviderBase):
         version: Optional[int] = None,
         *,
         include_secret: bool = False,
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         ent = self._entry(kid, version)
         public_pem = None
         if ent.klass == KeyClass.asymmetric:
@@ -435,10 +437,10 @@ class Pkcs11KeyProvider(KeyProviderBase):
                         serialization.Encoding.PEM,
                         serialization.PublicFormat.SubjectPublicKeyInfo,
                     )
-        return KeyRef(
+        return CryptoKeyRef(
             kid=ent.kid,
             version=ent.version,
-            type="OPAQUE",
+            key_type="opaque",
             uses=(KeyUse.sign, KeyUse.verify)
             if ent.klass == KeyClass.asymmetric
             else (KeyUse.wrap, KeyUse.unwrap),

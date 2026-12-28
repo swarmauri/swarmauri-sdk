@@ -1,10 +1,11 @@
+from swarmauri_standard.tools.Parameter import Parameter
 from typing import Literal
 
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.tools.ParameterBase import ParameterBase
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_core.processes import IProcessBackend, ProcessHandle
+from swarmauri_core.processes import IProcessBackend
+from swarmauri_processrecords_default import ProcessHandle
 
 
 @ComponentBase.register_type(ToolBase, "ReadProcessOutputTool")
@@ -15,27 +16,27 @@ class ReadProcessOutputTool(ToolBase):
     description: str = "Read process output from a continuation cursor."
     type: Literal["ReadProcessOutputTool"] = "ReadProcessOutputTool"
     backend: IProcessBackend = Field(exclude=True)
-    parameters: list[ParameterBase] = Field(
+    parameters: list[Parameter] = Field(
         default_factory=lambda: [
-            ParameterBase(
+            Parameter(
                 name="process_id",
                 input_type="string",
                 description="Process handle",
                 required=True,
             ),
-            ParameterBase(
+            Parameter(
                 name="after",
                 input_type="integer",
                 description="Previous cursor",
                 required=False,
             ),
-            ParameterBase(
+            Parameter(
                 name="wait",
                 input_type="number",
                 description="Seconds to wait for output",
                 required=False,
             ),
-            ParameterBase(
+            Parameter(
                 name="release",
                 input_type="boolean",
                 description="Release a completed process after reading",

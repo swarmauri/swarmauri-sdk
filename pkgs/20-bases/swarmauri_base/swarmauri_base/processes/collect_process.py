@@ -1,15 +1,15 @@
 from swarmauri_core.processes import (
     IProcessBackend,
-    ProcessEvent,
-    ProcessRequest,
+    IProcessEvent,
+    IProcessRequest,
 )
 
 
 def collect_process(
     backend: IProcessBackend,
-    request: ProcessRequest,
+    request: IProcessRequest,
     data: bytes = b"",
-) -> tuple[bytes, bytes, ProcessEvent]:
+) -> tuple[bytes, bytes, IProcessEvent]:
     """Collect a process result for synchronous tool adapters."""
     handle = backend.start(request)
     stdout, stderr = bytearray(), bytearray()

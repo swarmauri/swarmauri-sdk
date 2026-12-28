@@ -1,9 +1,7 @@
+from swarmauri_livecapabilities_default import LiveCapabilities
 from typing import Any, Literal
 from pydantic import ConfigDict, Field
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.live_models.LiveCapabilitiesBase import (
-    LiveCapabilitiesBase,
-)
 from swarmauri_base.live_models.LiveConfigBase import LiveConfigBase
 from swarmauri_base.live_models.LiveModelBase import LiveModelBase
 from swarmauri_provider_gemini import GeminiProvider
@@ -18,8 +16,8 @@ class GeminiLiveModel(LiveModelBase):
     name: str = "gemini-3.1-flash-live-preview"
     provider: GeminiProvider = Field(default_factory=GeminiProvider)
     transport: Any = Field(default_factory=WebSocketClient, exclude=True)
-    capabilities: LiveCapabilitiesBase = Field(
-        default_factory=lambda: LiveCapabilitiesBase(
+    capabilities: LiveCapabilities = Field(
+        default_factory=lambda: LiveCapabilities(
             input_modalities=frozenset({"text", "audio", "image", "video"}),
             output_modalities=frozenset({"text", "audio"}),
             features=frozenset({"tools", "transcription"}),

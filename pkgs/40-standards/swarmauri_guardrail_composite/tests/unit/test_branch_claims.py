@@ -1,6 +1,9 @@
 import pytest
 from swarmauri_base.guardrails import GuardrailBase, GuardrailDenied, enforce
-from swarmauri_core.guardrails import GuardrailContext, GuardrailResult
+from swarmauri_guardrailrecords_default import (
+    GuardrailContext,
+    GuardrailResult,
+)
 from swarmauri_guardrail_any import AnyGuardrail
 from swarmauri_guardrail_composite import CompositeGuardrail
 from swarmauri_guardrail_conditional import ConditionalGuardrail

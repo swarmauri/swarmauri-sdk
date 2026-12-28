@@ -1,17 +1,16 @@
 """Strict JSON invocation encoding shared by local and HTTP delivery."""
 
-from dataclasses import asdict
 import json
 
-from swarmauri_core.invocations import (
+from swarmauri_invocationrecords_default import (
     InvocationRequest,
     InvocationResult,
 )
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 
 
 def encode_request(request):
-    return json.dumps(asdict(request), sort_keys=True).encode()
+    return json.dumps(request.to_payload(), sort_keys=True).encode()
 
 
 def decode_request(body):
@@ -44,7 +43,7 @@ def decode_request(body):
 
 
 def encode_result(result):
-    return json.dumps(asdict(result)).encode()
+    return json.dumps(result.to_payload()).encode()
 
 
 def decode_result(body, expected_id):

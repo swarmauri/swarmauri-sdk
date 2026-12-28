@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from swarmauri_core.image_gens.types import image_artifact_key
+from swarmauri_base.image_gens.keys import image_artifact_key
 from swarmauri_tool_generateimage import GenerateImageTool
 
 

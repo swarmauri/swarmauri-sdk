@@ -1,14 +1,13 @@
 """Issue task-bounded authority through interchangeable factors."""
 
 import time
-from dataclasses import replace
 from typing import Literal
 from uuid import uuid4
 
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.delegation import DelegationServiceBase
-from swarmauri_core.delegation import DelegatedCredential, Grant
+from swarmauri_delegationrecords_default import DelegatedCredential, Grant
 from swarmauri_core.delegation import IGrantStore
 from swarmauri_core.permissions import IPermissionPolicy
 from swarmauri_core.tasks import ITaskStore
@@ -121,7 +120,7 @@ class AttenuatingDelegationService(DelegationServiceBase):
 
     def revoke(self, grant_id):
         grant = self.grants.load(grant_id)
-        return self.grants.save(replace(grant, revoked=True))
+        return self.grants.save(grant.revised(revoked=True))
 
     async def credential(self, grant_id, actor, audience, permission):
         grant = self.grants.load(grant_id)

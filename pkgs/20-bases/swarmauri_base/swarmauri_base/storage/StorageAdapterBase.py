@@ -18,6 +18,7 @@ from swarmauri_core.storage.IStorageAdapter import IStorageAdapter
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
+@ComponentBase.register_model()
 class StorageAdapterBase(IStorageAdapter, ComponentBase):
     """Abstract base class for storage adapters."""
 

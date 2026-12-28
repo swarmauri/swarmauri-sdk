@@ -10,8 +10,9 @@ from cryptography.hazmat.primitives import serialization
 
 from swarmauri_base.signing.SigningBase import SigningBase
 from swarmauri_core.signing.ISigning import Canon, Envelope
-from swarmauri_core.signing.types import Signature
-from swarmauri_core.crypto.types import KeyRef, Alg
+from swarmauri_core.signing import ISignature
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_core.crypto.types import Alg
 
 try:  # pragma: no cover - optional dependency
     from cryptography.hazmat.primitives.asymmetric.ed25519 import (
@@ -56,7 +57,7 @@ def _ensure_crypto() -> None:
         )
 
 
-def _keyref_to_private(key: KeyRef) -> Ed25519PrivateKey:
+def _keyref_to_private(key: ICryptoKeyRef) -> Ed25519PrivateKey:
     _ensure_crypto()
     if isinstance(key, dict):
         kind = key.get("kind")
@@ -131,12 +132,12 @@ class Ed25519EnvelopeSigner(SigningBase):
     # ------------------------------------------------------------------
     async def sign_bytes(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         _ensure_crypto()
         if alg not in (None, "Ed25519"):
             raise ValueError("Unsupported alg for Ed25519EnvelopeSigner.")
@@ -148,19 +149,19 @@ class Ed25519EnvelopeSigner(SigningBase):
     # ------------------------------------------------------------------
     async def sign_digest(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         digest: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         return await self.sign_bytes(key, digest, alg=alg, opts=opts)
 
     # ------------------------------------------------------------------
     async def verify_bytes(
         self,
         payload: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -213,7 +214,7 @@ class Ed25519EnvelopeSigner(SigningBase):
     async def verify_digest(
         self,
         digest: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -239,13 +240,13 @@ class Ed25519EnvelopeSigner(SigningBase):
     # ------------------------------------------------------------------
     async def sign_envelope(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         env: Envelope,
         *,
         alg: Optional[Alg] = None,
         canon: Optional[Canon] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         payload = await self.canonicalize_envelope(env, canon=canon, opts=opts)
         return await self.sign_bytes(key, payload, alg="Ed25519", opts=opts)
 
@@ -253,7 +254,7 @@ class Ed25519EnvelopeSigner(SigningBase):
     async def verify_envelope(
         self,
         env: Envelope,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         canon: Optional[Canon] = None,
         require: Optional[Mapping[str, object]] = None,

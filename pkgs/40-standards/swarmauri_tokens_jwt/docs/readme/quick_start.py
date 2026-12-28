@@ -3,13 +3,11 @@ import base64
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from swarmauri_tokens_jwt import JWTTokenService
-from swarmauri_core.key_providers import (
-    ExportPolicy,
-    IKeyProvider,
-    KeyRef,
-    KeyUse,
-)
-from swarmauri_core.crypto.types import JWAAlg, KeyType
+from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
+from swarmauri_core.key_providers import IKeyProvider
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto.enums import JWAAlg, KeyType
 
 
 def _b64url(data: bytes) -> str:
@@ -48,12 +46,12 @@ class InMemoryKeyProvider(IKeyProvider):
 
     async def get_key(
         self, kid, version=None, *, include_secret=False
-    ) -> KeyRef:
-        material = self.private_material if include_secret else None
-        return KeyRef(
+    ) -> ICryptoKeyRef:
+        material = self.secret if include_secret else None
+        return CryptoKeyRef(
             kid=self.kid,
             version=self.version,
-            type=KeyType.ED25519,
+            key_type=KeyType.OPAQUE,
             uses=(KeyUse.SIGN,),
             export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
             material=material,
