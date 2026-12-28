@@ -1,0 +1,18 @@
+{
+  "source": "1af1561fe5b681fc9d1344a9cdbc958af5cc94db",
+  "members": [
+    "10-interfaces/swarmauri_core",
+    "20-bases/swarmauri_base",
+    "50-community/swarmauri_keyprovider_vaulttransit",
+    "50-community/swarmauri_certs_ocspverify",
+    "50-community/swarmauri_certservice_openbao",
+    "50-community/swarmauri_certservice_est",
+    "50-community/swarmauri_certs_c2pa",
+    "80-facades/swarmauri",
+    "50-community/swarmauri_certs_azure",
+    "50-community/swarmauri_certservice_trufo",
+    "50-community/swarmauri_certservice_sslcom",
+    "50-community/swarmauri_certservice_digicert",
+    "50-community/swarmauri_certservice_trustasia"
+  ]
+}
