@@ -1,3 +1,4 @@
+from swarmauri_core.measurements.types import IConfusionMatrix
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.measurements.MeasurementBase import MeasurementBase
@@ -19,7 +20,7 @@ class ConfusionMatrixMeasurement(LabelSetMeasurementBase):
         predicted: Labels,
         expected: Labels,
         universe: Labels | None = None,
-    ) -> ConfusionMatrix:
+    ) -> IConfusionMatrix:
         p, g = set(predicted), set(expected)
         tn = None
         if universe is not None:

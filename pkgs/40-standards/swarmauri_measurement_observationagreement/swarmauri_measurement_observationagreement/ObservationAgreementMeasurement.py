@@ -1,3 +1,4 @@
+from swarmauri_core.measurements.types import IObservation
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.measurements.MeasurementBase import MeasurementBase
@@ -17,7 +18,7 @@ class ObservationAgreementMeasurement(ObservationMeasurementBase):
     )
     unit: str = "fraction"
 
-    def evaluate(self, value: Observation) -> float | None:
+    def evaluate(self, value: IObservation) -> float | None:
         if not isinstance(value, Observation):
             raise ValueError("Require an observation")
         return (

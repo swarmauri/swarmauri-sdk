@@ -1,10 +1,8 @@
+from swarmauri_core.experiments.types import IExperimentPlan
+from swarmauri_core.experiments.types import IExperimentResult
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.experiments.ExperimentBase import ExperimentBase
-from swarmauri_experimentrecords_default import (
-    ExperimentPlan,
-    ExperimentResult,
-)
 
 
 @ComponentBase.register_type(ExperimentBase, "ParallelExperiment")
@@ -14,7 +12,7 @@ class ParallelExperiment(ExperimentBase):
 
     type: Literal["ParallelExperiment"] = "ParallelExperiment"
 
-    def run(self, plan: ExperimentPlan) -> ExperimentResult:
+    def run(self, plan: IExperimentPlan) -> IExperimentResult:
         from concurrent.futures import ThreadPoolExecutor
 
         with ThreadPoolExecutor(

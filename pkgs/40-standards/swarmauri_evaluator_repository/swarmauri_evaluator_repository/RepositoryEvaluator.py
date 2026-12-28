@@ -1,3 +1,9 @@
+from swarmauri_core.evaluator_results.IEvaluationResult import (
+    IEvaluationResult,
+)
+from swarmauri_core.evaluators.subjects import (
+    RepositorySnapshot as CoreRepositorySnapshot,
+)
 import swarmauri_evaluationrecords_default as default_records
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
@@ -8,10 +14,6 @@ from swarmauri_base.evaluators.CompositeEvaluatorBase import (
     CompositeEvaluatorBase,
 )
 from swarmauri_core.evaluators.IRepositoryEvaluator import IRepositoryEvaluator
-from swarmauri_evaluationrecords_default.subjects import (
-    RepositorySnapshot,
-    EvaluationReport,
-)
 from swarmauri_evaluationrecords_default import (
     CheckResult,
     Expectation,
@@ -29,8 +31,8 @@ class RepositoryEvaluator(IRepositoryEvaluator, CompositeEvaluatorBase):
     type: Literal["RepositoryEvaluator"] = "RepositoryEvaluator"
 
     def evaluate(
-        self, subject: RepositorySnapshot, **kwargs
-    ) -> EvaluationReport:
+        self, subject: CoreRepositorySnapshot, **kwargs
+    ) -> IEvaluationResult:
         rows = []
         for name in sorted(subject.required):
             present = name in subject.files

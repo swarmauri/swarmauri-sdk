@@ -1,3 +1,5 @@
+from swarmauri_core.guardrails.IGuardrailContext import IGuardrailContext
+from swarmauri_core.guardrails.IGuardrailResult import IGuardrailResult
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails.GuardrailBase import GuardrailBase
@@ -40,7 +42,7 @@ class TokenBudgetPolicy(GuardrailBase):
             and n + m <= 1000
         )
 
-    def evaluate(self, context: GuardrailContext) -> GuardrailResult:
+    def evaluate(self, context: IGuardrailContext) -> IGuardrailResult:
         if not self._budget(context):
             return GuardrailResult(False, "Invalid framed token budget")
         try:

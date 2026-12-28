@@ -1,8 +1,10 @@
+from swarmauri_core.experiments.types import IExperimentPlan
+from swarmauri_core.experiments.types import IHoldoutResult
 from swarmauri_core.experiments.IHoldoutExperiment import IHoldoutExperiment
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.experiments.ExperimentBase import ExperimentBase
-from swarmauri_experimentrecords_default import ExperimentPlan, HoldoutResult
+from swarmauri_experimentrecords_default import HoldoutResult
 
 
 @ComponentBase.register_type(ExperimentBase, "HoldoutExperiment")
@@ -12,7 +14,7 @@ class HoldoutExperiment(ExperimentBase, IHoldoutExperiment):
 
     type: Literal["HoldoutExperiment"] = "HoldoutExperiment"
 
-    def run(self, plan: ExperimentPlan) -> HoldoutResult:
+    def run(self, plan: IExperimentPlan) -> IHoldoutResult:
         if plan.holdout is None:
             raise ValueError("Missing holdout")
         result = self.select(

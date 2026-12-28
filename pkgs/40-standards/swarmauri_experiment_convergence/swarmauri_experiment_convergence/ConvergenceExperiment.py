@@ -1,10 +1,8 @@
+from swarmauri_core.experiments.types import IExperimentPlan
+from swarmauri_core.experiments.types import IExperimentResult
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.experiments.ExperimentBase import ExperimentBase
-from swarmauri_experimentrecords_default import (
-    ExperimentPlan,
-    ExperimentResult,
-)
 
 
 @ComponentBase.register_type(ExperimentBase, "ConvergenceExperiment")
@@ -14,7 +12,7 @@ class ConvergenceExperiment(ExperimentBase):
 
     type: Literal["ConvergenceExperiment"] = "ConvergenceExperiment"
 
-    def run(self, plan: ExperimentPlan) -> ExperimentResult:
+    def run(self, plan: IExperimentPlan) -> IExperimentResult:
         from copy import deepcopy
 
         if plan.reconcile is None:

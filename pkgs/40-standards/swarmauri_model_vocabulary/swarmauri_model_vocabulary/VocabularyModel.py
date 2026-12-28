@@ -1,3 +1,5 @@
+from swarmauri_core.models.IEmbeddingModel import IEmbeddingRequest
+from swarmauri_core.models.IEmbeddingModel import IEmbeddingResult
 from swarmauri_modelcapabilities_default import ModelCapabilities
 from pydantic import Field
 from typing import Literal
@@ -6,7 +8,7 @@ from swarmauri_base.models.ModelBase import ModelBase
 from collections import Counter
 from pydantic import field_validator
 from swarmauri_core.models.IEmbeddingModel import IEmbeddingModel
-from swarmauri_modelrecords_default import EmbeddingRequest, EmbeddingResult
+from swarmauri_modelrecords_default import EmbeddingResult
 
 
 @ComponentBase.register_type(ModelBase, "VocabularyModel")
@@ -30,7 +32,7 @@ class VocabularyModel(ModelBase, IEmbeddingModel):
             raise ValueError("Require distinct single tokens")
         return words
 
-    def embed(self, request: EmbeddingRequest) -> EmbeddingResult:
+    def embed(self, request: IEmbeddingRequest) -> IEmbeddingResult:
         rows = []
         for text in request.texts:
             counts = Counter(text.split())
