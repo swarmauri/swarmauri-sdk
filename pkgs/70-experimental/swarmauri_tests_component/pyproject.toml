@@ -32,7 +32,7 @@ classifiers = [
 ]
 dependencies = [
     "pytest>=8.0",
-    "swarmauri_base",
+    "swarmauri_base>=0.12.0,<0.13",
 ]
 license-files = ["LICENSE", "NOTICE"]
 

@@ -31,9 +31,9 @@ dependencies = [
     "nbconvert>=7.16.6",
     "nbformat>=5.10.4",
     "ipykernel>=6.29.5",
-    "swarmauri_core",
-    "swarmauri_base",
-    "swarmauri_standard",
+    "swarmauri_core>=0.12.0,<0.13",
+    "swarmauri_base>=0.12.0,<0.13",
+    "swarmauri_standard>=0.12.0,<0.13",
 ]
 keywords = [
     "jupyter",

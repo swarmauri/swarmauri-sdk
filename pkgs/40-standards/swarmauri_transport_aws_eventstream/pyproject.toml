@@ -8,8 +8,8 @@ authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 license = "Apache-2.0"
 dependencies = [
   "botocore>=1.35",
-  "swarmauri_base<0.12,>=0.11.0",
-  "swarmauri_core<0.12,>=0.11.0",
+  "swarmauri_base>=0.12.0,<0.13",
+  "swarmauri_core>=0.12.0,<0.13",
   "aws-sdk-bedrock-runtime~=0.2.0; python_version >= '3.12'",
 ]
 keywords = [

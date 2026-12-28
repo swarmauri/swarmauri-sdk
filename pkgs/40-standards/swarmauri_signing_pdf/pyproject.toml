@@ -37,8 +37,8 @@ classifiers = [
 ]
 dependencies = [
     "swarmauri_signingrecords_default>=0.1.0,<0.2",
-    "swarmauri_base",
-    "swarmauri_core",
+    "swarmauri_base>=0.12.0,<0.13",
+    "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_signing_cms",
 ]
 license-files = ["LICENSE", "NOTICE"]

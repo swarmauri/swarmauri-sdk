@@ -19,7 +19,7 @@ dependencies = [
     "swarmauri_invocationrecords_default",
     "swarmauri_permission_default",
     "swarmauri_workflowrecords_default",
-"swarmauri_core>=0.11.0.dev8,<0.12", "swarmauri_base>=0.11.0.dev13,<0.12", "swarmauri_workflow_documentassistant>=0.1.1,<0.2", "swarmauri_workflow_statedriven>=0.11.0.dev3,<0.12"]
+"swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13", "swarmauri_workflow_documentassistant>=0.1.1,<0.2", "swarmauri_workflow_statedriven>=0.11.0.dev3,<0.12"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]

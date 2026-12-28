@@ -8,7 +8,7 @@ authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 license = "Apache-2.0"
 dependencies = [
     "swarmauri_livecapabilities_default",
-"swarmauri_core<0.12,>=0.11.0", "swarmauri_base<0.12,>=0.11.0", "swarmauri_provider_xai>=0.1.0", "swarmauri_transport_websocket>=0.1.0"]
+"swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13", "swarmauri_provider_xai>=0.1.0", "swarmauri_transport_websocket>=0.1.0"]
 classifiers = [
     "Development Status :: 1 - Planning",
     "Programming Language :: Python :: 3.11",

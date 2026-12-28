@@ -12,7 +12,7 @@ classifiers = ["Development Status :: 1 - Planning", "Typing :: Typed", "Program
 dependencies = [
     "swarmauri_cryptorecords_default",
     "swarmauri_keyspec_default",
-"swarmauri_core>=0.11.7,<0.12", "swarmauri_base>=0.11.6,<0.12"]
+"swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13"]
 
 [build-system]
 requires = ["hatchling"]

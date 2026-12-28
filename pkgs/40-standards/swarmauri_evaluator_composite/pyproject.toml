@@ -17,7 +17,7 @@ classifiers = [
 ]
 dependencies = [
     "swarmauri_evaluationrecords_default>=0.1.0,<0.2",
-"swarmauri_optimizer_experimentwave>=0.1.0,<0.2", "swarmauri_optimizer_pareto>=0.1.0,<0.2", "swarmauri_optimizer_reconciliation>=0.1.0,<0.2", "swarmauri_base>=0.11.6,<0.12", "swarmauri_core>=0.11.7,<0.12", "swarmauri_evaluator_correctness>=0.1.0,<0.2", "swarmauri_evaluator_consistency>=0.1.0,<0.2", "swarmauri_evaluator_conformance>=0.1.0,<0.2", "swarmauri_evaluator_coverage>=0.1.0,<0.2", "swarmauri_evaluator_freshness>=0.1.0,<0.2", "swarmauri_evaluator_redundancy>=0.1.0,<0.2", "swarmauri_evaluator_drift>=0.1.0,<0.2", "swarmauri_evaluator_verifiability>=0.1.0,<0.2", "swarmauri_evaluator_missingness>=0.1.0,<0.2", "swarmauri_evaluatorpool_default>=0.1.0,<0.2", "swarmauri_metric_jaccard>=0.1.0,<0.2"]
+"swarmauri_optimizer_experimentwave>=0.1.0,<0.2", "swarmauri_optimizer_pareto>=0.1.0,<0.2", "swarmauri_optimizer_reconciliation>=0.1.0,<0.2", "swarmauri_base>=0.12.0,<0.13", "swarmauri_core>=0.12.0,<0.13", "swarmauri_evaluator_correctness>=0.1.0,<0.2", "swarmauri_evaluator_consistency>=0.1.0,<0.2", "swarmauri_evaluator_conformance>=0.1.0,<0.2", "swarmauri_evaluator_coverage>=0.1.0,<0.2", "swarmauri_evaluator_freshness>=0.1.0,<0.2", "swarmauri_evaluator_redundancy>=0.1.0,<0.2", "swarmauri_evaluator_drift>=0.1.0,<0.2", "swarmauri_evaluator_verifiability>=0.1.0,<0.2", "swarmauri_evaluator_missingness>=0.1.0,<0.2", "swarmauri_evaluatorpool_default>=0.1.0,<0.2", "swarmauri_metric_jaccard>=0.1.0,<0.2"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]

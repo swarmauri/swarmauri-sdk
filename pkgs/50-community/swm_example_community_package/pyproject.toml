@@ -22,7 +22,7 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
-    "tomli>=2; python_version < '3.11'","swarmauri_core", "swarmauri_base"]
+    "tomli>=2; python_version < '3.11'","swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13"]
 keywords = [
     "swarmauri",
     "swm",

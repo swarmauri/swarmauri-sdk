@@ -19,7 +19,7 @@ classifiers = [
 ]
 dependencies = [
     "swarmauri_tooldefinition_default>=0.1.0,<0.2",
-"swarmauri_base>=0.11.6", "swarmauri_core>=0.11.7", "grpcio>=1.60", "protobuf>=5"]
+"swarmauri_base>=0.12.0,<0.13", "swarmauri_core>=0.12.0,<0.13", "grpcio>=1.60", "protobuf>=5"]
 
 [project.urls]
 Repository = "https://github.com/swarmauri/swarmauri-sdk"

@@ -73,6 +73,15 @@ def test_parse():
         ("(see https://example.com/docs)", ["https://example.com/docs"]),
         ("[x](https://example.com)", ["https://example.com"]),
         (
+            "See HTTPS://Example.org/Case?ID=AbC and Http://example.org/a(b).",
+            ["HTTPS://Example.org/Case?ID=AbC", "Http://example.org/a(b)"],
+        ),
+        (
+            "HTTP://a.test, hTTpS://b.test/X! http://c.test FTP://d.test",
+            ["HTTP://a.test", "hTTpS://b.test/X", "http://c.test"],
+        ),
+        ("ftp://a.test and http\u017f://b.test", []),
+        (
             "Read https://en.wikipedia.org/wiki/Foo_(bar) now.",
             ["https://en.wikipedia.org/wiki/Foo_(bar)"],
         ),

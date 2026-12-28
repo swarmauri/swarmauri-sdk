@@ -27,8 +27,8 @@ dependencies = [
 
     "weaviate-client>=4.9.2",
     "grpcio>=1.72.0",
-    "swarmauri_core",
-    "swarmauri_base",
+    "swarmauri_core>=0.12.0,<0.13",
+    "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_embedding_doc2vec",
 ]
 keywords = [

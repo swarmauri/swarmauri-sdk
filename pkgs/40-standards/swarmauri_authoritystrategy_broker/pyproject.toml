@@ -15,7 +15,7 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["swarmauri_base", "swarmauri_core", "swarmauri_permission_default", "swarmauri_invocationrecords_default", "swarmauri_invocationendpoint_default", "swarmauri_authoritystrategy_delegated", "pydantic>=2"]
+dependencies = ["swarmauri_base>=0.12.0,<0.13", "swarmauri_core>=0.12.0,<0.13", "swarmauri_permission_default", "swarmauri_invocationrecords_default", "swarmauri_invocationendpoint_default", "swarmauri_authoritystrategy_delegated", "pydantic>=2"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
