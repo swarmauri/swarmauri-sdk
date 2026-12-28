@@ -1,13 +1,11 @@
-"""Generate one SDK report from a pinned local checkout of BlastImpact."""
+"""Generate one SDK report from the pinned BlastImpact PyPI distribution."""
 
 import argparse
 import json
-import subprocess
-import sys
+from importlib.metadata import version
 from pathlib import Path
 
-RELEASE = "v0.1.0a1"
-ENGINE = "d2aa9abc123e2f974dd2a8136b081942e219babd"
+RELEASE = "0.1.0a2"
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -20,7 +18,7 @@ def summary(report):
         "",
         "Required checks and package selection are unchanged.",
         "",
-        f"BlastImpact `{RELEASE}` (`{ENGINE[:12]}`).",
+        f"PyPI `blastimpact=={RELEASE}`.",
         "",
         f"Compared `{report['base'][:12]}` to `{report['head'][:12]}`.",
         "",
@@ -62,26 +60,20 @@ def summary(report):
 def main():
     """Run the trusted analyzer against committed SDK trees."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--engine", type=Path, required=True)
     parser.add_argument("--base", required=True)
     parser.add_argument("--head", required=True)
     parser.add_argument("--json", type=Path, help="Optional local evidence file")
     parser.add_argument("--summary", type=Path, required=True)
     parser.add_argument("--external-site", type=Path, action="append", default=[])
     args = parser.parse_args()
-    rev = subprocess.check_output(
-        ["git", "-C", str(args.engine), "rev-parse", "HEAD"], text=True
-    ).strip()
-    if rev != ENGINE:
-        raise SystemExit("BlastImpact revision mismatch")
-    sys.path.insert(0, str(args.engine.resolve() / "packages" / "blastimpact"))
+    if version("blastimpact") != RELEASE:
+        raise SystemExit("BlastImpact version mismatch")
     from blastimpact import BlastImpact
 
     report = BlastImpact(ROOT, external_sites=args.external_site).impact(
         args.base, args.head
     )
     report["engine_release"] = RELEASE
-    report["engine_commit"] = rev
     if args.json is not None:
         args.json.write_text(
             json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf8"
