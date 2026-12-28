@@ -3,6 +3,10 @@ name: v0.10.0-Single-Prepare-Validate-Publish
 on:
   workflow_dispatch:
     inputs:
+      release_plan:
+        description: "Optional reviewed release plan name from .github/release-plans"
+        type: string
+        default: ""
       bump_type:
         description: "Bump type {major,minor,patch,finalize,preserve}"
         required: false
@@ -43,18 +47,35 @@ jobs:
       contents: read
     runs-on: ubuntu-latest
     outputs:
+      source: ${{ steps.source.outputs.sha }}
       package_name: ${{ steps.package_metadata.outputs.package_name }}
       new_package: ${{ steps.package_metadata.outputs.new_package }}
       publish_environment: ${{ steps.package_metadata.outputs.publish_environment }}
       requires_approval: ${{ steps.package_metadata.outputs.requires_approval }}
     steps:
-      - name: Checkout code
+      - name: Checkout dispatch revision
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
 
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
+      - name: Select immutable release source
+        id: source
+        env:
+          RELEASE_PLAN: ${{ inputs.release_plan }}
+          SAFE_MODE: ${{ github.ref == 'refs/heads/master' && inputs.project_scoped && inputs.publish_mode == 'trusted' && inputs.bump_type == 'preserve' && inputs.set_version == '' }}
+          MEMBER: ${{ inputs.member }}
+        run: python scripts/select_release_source.py
+
+      - name: Checkout planned source
+        if: inputs.release_plan != ''
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.source.outputs.sha }}
 
       - name: Gather package metadata
         id: package_metadata
@@ -79,6 +100,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.package-info.outputs.source }}
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -211,7 +234,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          ref: ${{ needs.commit.outputs.release_sha || github.sha }}
+          ref: ${{ needs.commit.outputs.release_sha || needs.package-info.outputs.source }}
           fetch-depth: 0
           filter: blob:none
 
