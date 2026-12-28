@@ -25,23 +25,21 @@ bundle is a marketplace directory without a Python distribution. The repo
 review bundle already lives in layer 60. The SDK authoring plugin remains in
 `plugins/swarmauri-sdk-authoring` by explicit exception.
 
-## Seven remaining component packages
+## Component migrations after #6533
 
-These are migration recommendations for existing layer 60 packages.
-Move their facade registrations with the packages and preserve dependency order.
+Seven components moved out of layer 60. GenerateImageTool moved from 40
+to 50. All eight retain their distribution names and public imports.
 
-| Package | Required runtime dependency evidence | Target |
+| Package | Required runtime dependency evidence | Layer |
 | --- | --- | --- |
 | `swarmauri_tool_inspectcontent` | Core, base and Pydantic | 40 |
 | `swarmauri_tool_signcontent` | Core, base and Pydantic. The provider is caller-supplied. | 40 |
 | `swarmauri_tool_verifycontent` | Core, base and Pydantic. The provider is caller-supplied. | 40 |
+| `swarmauri_tool_generateimage` | Requires Pillow | 50 |
 | `swarmauri_toolkit_image` | Generation requires Pillow and signing requires cryptography | 50 |
 | `swarmauri_agent_image_tool` | Requires ImageToolkit | 50 |
 | `swarmauri_agent_image_skill` | Requires ImageToolAgent | 50 |
-| `swarmauri_toolkit_review` | Requires `swarmauri_evaluator_missingness`, which requires pandas. MCP alone is optional. Replace the third-class facade entry with second-class membership. | 50 |
-
-The existing `swarmauri_tool_generateimage` in 40 also needs review for a
-move to 50 because it requires Pillow. It is outside this layer 60 inventory.
+| `swarmauri_toolkit_review` | Requires `swarmauri_evaluator_missingness`, which requires pandas. MCP alone is optional. | 50 |
 
 ## Other layer 60 directories
 

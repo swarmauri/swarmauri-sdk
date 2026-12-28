@@ -171,6 +171,15 @@ class PluginCitizenshipRegistry:
         "swarmauri.verify_intents.VerifyIntent": "swarmauri_signingrecords_default.VerifyIntent",
         "swarmauri.workflow_guardrail_contexts.WorkflowGuardrailContext": "swarmauri_guardrailrecords_default.WorkflowGuardrailContext",
         "swarmauri.wrapped_keys.WrappedKey": "swarmauri_cryptorecords_default.WrappedKey",
+        "swarmauri.tools.VerifyContentTool": (
+            "swarmauri_tool_verifycontent.VerifyContentTool"
+        ),
+        "swarmauri.tools.SignContentTool": (
+            "swarmauri_tool_signcontent.SignContentTool"
+        ),
+        "swarmauri.tools.InspectContentTool": (
+            "swarmauri_tool_inspectcontent.InspectContentTool"
+        ),
         "swarmauri.authenticators.TbaAuthenticator": (
             "swarmauri_authenticator_tba.TbaAuthenticator"
         ),
@@ -360,9 +369,6 @@ class PluginCitizenshipRegistry:
         ),
         "swarmauri.tools.ReadSkillResource": (
             "swarmauri_tool_readskillresource.ReadSkillResource"
-        ),
-        "swarmauri.tools.GenerateImageTool": (
-            "swarmauri_tool_generateimage.GenerateImageTool"
         ),
         "swarmauri.tools.ActivateSkill": (
             "swarmauri_tool_activateskill.ActivateSkill"
@@ -1461,6 +1467,21 @@ class PluginCitizenshipRegistry:
     }
     _KNOWN_GROUPS_CACHE: set[str] | None = None
     SECOND_CLASS_REGISTRY: dict[str, str] = {
+        "swarmauri.toolkits.ImageToolkit": (
+            "swarmauri_toolkit_image.ImageToolkit"
+        ),
+        "swarmauri.agents.ImageToolAgent": (
+            "swarmauri_agent_image_tool.ImageToolAgent"
+        ),
+        "swarmauri.agents.ImageSkillAgent": (
+            "swarmauri_agent_image_skill.ImageSkillAgent"
+        ),
+        "swarmauri.tools.GenerateImageTool": (
+            "swarmauri_tool_generateimage.GenerateImageTool"
+        ),
+        "swarmauri.toolkits.ReviewToolkit": (
+            "swarmauri_toolkit_review.ReviewToolkit"
+        ),
         "swarmauri.tools.SignImageTool": (
             "swarmauri_tool_signimage.SignImageTool"
         ),
@@ -1824,9 +1845,6 @@ class PluginCitizenshipRegistry:
         ),
         "swarmauri.plugins.RepoReviewPlugin": (
             "swarmauri_plugin_repo_review.RepoReviewPlugin"
-        ),
-        "swarmauri.toolkits.ReviewToolkit": (
-            "swarmauri_toolkit_review.ReviewToolkit"
         ),
     }
 

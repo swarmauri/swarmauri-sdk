@@ -10,8 +10,9 @@ from cryptography.hazmat.primitives.asymmetric.utils import (
 from pydantic import Field, HttpUrl, InstanceOf, field_validator
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.signing.SigningBase import SigningBase
-from swarmauri_core.crypto.types import KeyRef, KeyType, KeyUse
-from swarmauri_core.signing import Signature
+from swarmauri_base.crypto.enums import KeyType, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_signingrecords_default import Signature
 from swarmauri_core.transports import IHttpClient
 
 
@@ -87,7 +88,7 @@ class OpenBaoSigner(SigningBase):
         if (
             key.kid != self.name
             or key.version != self.version_number
-            or key.type != KeyType.EC
+            or key.key_type != KeyType.EC
             or KeyUse.SIGN not in key.uses
             or key.material is not None
             or alg != "ES256"

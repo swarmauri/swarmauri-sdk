@@ -1,12 +1,12 @@
 [project]
-name = "swarmauri_tool_signcontent"
+name = "swarmauri_tool_verifycontent"
 version = "0.1.0"
-description = "Sign a configured artifact and send the result to application storage."
+description = "Verify an artifact against an application-defined provenance policy."
 license = "Apache-2.0"
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
-keywords = ["swarmauri", "provenance", "sign", "agent-tool", "content-authenticity", "artifact-integrity", "digital-signature", "attestation"]
+keywords = ["swarmauri", "provenance", "verify", "agent-tool", "content-authenticity", "artifact-integrity", "digital-signature", "attestation"]
 classifiers = [
     "Development Status :: 1 - Planning",
     "Natural Language :: English",
@@ -35,8 +35,8 @@ license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
 Homepage = "https://github.com/swarmauri/swarmauri-sdk"
-Source = "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/60-plugins/swarmauri_tool_signcontent"
-Documentation = "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/60-plugins/swarmauri_tool_signcontent#readme"
+Source = "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_tool_verifycontent"
+Documentation = "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_tool_verifycontent#readme"
 
 [tool.uv.sources]
 swarmauri_provenancerecords_default = { workspace = true }
@@ -71,14 +71,14 @@ brand = "swarmauri"
 brand_catalog = "../../../tools/readme/brands.toml"
 repository = "https://github.com/swarmauri/swarmauri-sdk"
 ref = "master"
-package_path = "pkgs/60-plugins/swarmauri_tool_signcontent"
-layer = "plugins"
+package_path = "pkgs/40-standards/swarmauri_tool_verifycontent"
+layer = "standards"
 lifecycle = "active"
 license_file = "LICENSE"
 notice_file = "NOTICE"
 
 [tool.readme_standards.distributions.pypi]
-name = "swarmauri_tool_signcontent"
+name = "swarmauri_tool_verifycontent"
 published = false
 
 [tool.readme_standards.examples.quick_start]
@@ -99,11 +99,11 @@ url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-stand
 
 [tool.readme_standards.statuses.tests]
 label = "example source"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_tool_signcontent/tests/unit/test_readme_sources.py"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_verifycontent/tests/unit/test_readme_sources.py"
 
 [tool.readme_standards.statuses.certification]
 label = "not certified"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_tool_signcontent/README.md#certification-status"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_verifycontent/README.md#certification-status"
 
 [tool.readme_standards.statuses.governance]
 label = "repository policy"
@@ -132,4 +132,4 @@ requires = ["poetry-core>=1.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [project.entry-points."swarmauri.tools"]
-SignContentTool = "swarmauri_tool_signcontent:SignContentTool"
+VerifyContentTool = "swarmauri_tool_verifycontent:VerifyContentTool"

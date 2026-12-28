@@ -1,13 +1,13 @@
 [project]
-name = "swarmauri_tool_generateimage"
+name = "swarmauri_toolkit_image"
 version = "0.1.0"
-description = "Generate and store images from an injected SDK image model."
+description = "Compose image generation and enforce the configured signing policy."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.11,<3.16"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
-keywords = ["swarmauri","tools","injected image model","bounded image decoding","scoped artifact storage"]
+keywords = ["swarmauri","toolkits","automatic image signing","staged file publication","signing retry"]
 classifiers = [
     "Development Status :: 1 - Planning",
     "Programming Language :: Python :: 3.11",
@@ -18,26 +18,30 @@ classifiers = [
 ]
 dependencies = [
     "swarmauri_standard",
-    "swarmauri_imageartifact_default>=0.1.0,<0.2",
+    "swarmauri_guardrailrecords_default>=0.1.0,<0.2",
+    "swarmauri_toolstep_default>=0.1.0,<0.2",
     "swarmauri_base>=0.11.0,<0.12",
     "swarmauri_core>=0.11.1,<0.12",
-    "httpx>=0.27,<0.29",
-    "pillow>=11",
+    "swarmauri_tool_generateimage>=0.1,<0.2",
+    "swarmauri_tool_signimage>=0.1,<0.2",
 ]
 
 [project.urls]
 Repository = "https://github.com/swarmauri/swarmauri-sdk"
 
-[project.entry-points."swarmauri.tools"]
-GenerateImageTool = "swarmauri_tool_generateimage:GenerateImageTool"
+[project.entry-points."swarmauri.toolkits"]
+ImageToolkit = "swarmauri_toolkit_image:ImageToolkit"
 
 [tool.uv.sources]
-swarmauri_imageartifact_default = { workspace = true }
-swarmauri_imagegen_deepinfra = { workspace = true }
+swarmauri_guardrailrecords_default = { workspace = true }
+swarmauri_standard = { workspace = true }
+swarmauri_toolstep_default = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_core = { workspace = true }
+swarmauri_keyprovider_inmemory = { workspace = true }
 swarmauri_storage_memory = { workspace = true }
-swarmauri_standard = { workspace = true }
+swarmauri_tool_generateimage = { workspace = true }
+swarmauri_tool_signimage = { workspace = true }
 
 [tool.pytest.ini_options]
 markers = ["unit: Unit tests", "i9n: Integration tests"]
@@ -47,9 +51,7 @@ requires = ["poetry-core>=2.2"]
 build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
-dev = [
-    "swarmauri_imagegen_deepinfra>=0.1.0,<0.2",
-"pytest>=8", "ruff>=0.9.9", "readme-standards==0.1.6; python_version >= '3.11'", "swarmauri_storage_memory", "swarmauri_standard; python_version >= '3.11'"]
+dev = ["pytest>=8", "ruff>=0.9.9", "readme-standards==0.1.6; python_version >= '3.11'", "swarmauri_keyprovider_inmemory", "swarmauri_storage_memory"]
 
 [tool.readme_standards]
 policy = "package-guide-v1"
@@ -58,14 +60,14 @@ brand = "swarmauri"
 brand_catalog = "../../../tools/readme/brands.toml"
 repository = "https://github.com/swarmauri/swarmauri-sdk"
 ref = "master"
-package_path = "pkgs/40-standards/swarmauri_tool_generateimage"
-layer = "standards"
+package_path = "pkgs/50-community/swarmauri_toolkit_image"
+layer = "community"
 lifecycle = "active"
 license_file = "LICENSE"
 notice_file = "NOTICE"
 
 [tool.readme_standards.distributions.pypi]
-name = "swarmauri_tool_generateimage"
+name = "swarmauri_toolkit_image"
 published = false
 
 [tool.readme_standards.examples.quick_start]
@@ -86,11 +88,11 @@ url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-stand
 
 [tool.readme_standards.statuses.tests]
 label = "example source"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_generateimage/tests/unit/test_readme_sources.py"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_image/tests/unit/test_readme_sources.py"
 
 [tool.readme_standards.statuses.certification]
 label = "not certified"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_generateimage/README.md#certification-status"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_image/README.md#certification-status"
 
 [tool.readme_standards.statuses.governance]
 label = "repository policy"
