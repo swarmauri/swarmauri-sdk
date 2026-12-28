@@ -3,13 +3,25 @@
 from __future__ import annotations
 
 import random
-from collections.abc import Collection
+from collections.abc import Collection, Mapping
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from typing import Literal
 
 from swarmauri_core.transports.i_http_response import IHttpResponse
 from swarmauri_core.transports.i_http_retry_policy import IHttpRetryPolicy
+
+
+def _header_value(headers: Mapping[str, str], name: str) -> str | None:
+    """Return a header value, matching the name case-insensitively."""
+    value = headers.get(name)
+    if value is not None:
+        return value
+    folded = name.lower()
+    for key, candidate in headers.items():
+        if key.lower() == folded:
+            return candidate
+    return None
 
 
 class ExponentialBackoffRetryPolicy(IHttpRetryPolicy):
@@ -95,7 +107,7 @@ class ExponentialBackoffRetryPolicy(IHttpRetryPolicy):
     ) -> float | None:
         if not self.respect_retry_after or response is None:
             return None
-        value = response.headers.get("Retry-After")
+        value = _header_value(response.headers, "Retry-After")
         if not value:
             return None
         try:

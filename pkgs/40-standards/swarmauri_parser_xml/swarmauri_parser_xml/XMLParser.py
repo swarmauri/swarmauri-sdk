@@ -23,7 +23,9 @@ class XMLParser(ParserBase):
     def parse(self, data: str | Any) -> List[Document]:
         """
         Parses XML data and converts elements with the specified tag into
-        IDocument instances.
+        IDocument instances. Metadata maps each direct child tag to its text
+        or None for an empty child. Repeated tags keep all values in a list
+        in document order.
 
         Parameters:
         - data (Union[str, Any]): The XML data as a string to be parsed.
@@ -45,9 +47,13 @@ class XMLParser(ParserBase):
         for element in root.findall(self.element_tag):
             # Extracting content and metadata from each element
             content = "".join(element.itertext())  # Get text content
+            values_by_tag: dict[str, list[str | None]] = {}
+            for child in element:
+                values_by_tag.setdefault(child.tag, []).append(child.text)
             metadata = {
-                child.tag: child.text for child in element
-            }  # Extract child elements as metadata
+                tag: values[0] if len(values) == 1 else values
+                for tag, values in values_by_tag.items()
+            }
 
             # Create a Document instance for each element
             doc = Document(content=content, metadata=metadata)
