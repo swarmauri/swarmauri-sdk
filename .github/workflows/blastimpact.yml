@@ -27,62 +27,56 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Check private analyzer access
-        id: access
-        env:
-          HAS_KEY: ${{ secrets.BLASTIMPACT_READ_KEY != '' }}
-        run: |
-          if test "$HAS_KEY" = true; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo 'BlastImpact skipped. Private analyzer access is not configured.' >> "$GITHUB_STEP_SUMMARY"
-          fi
-
       # Use only trusted base scripts. The PR revision is input to Git plumbing.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        if: steps.access.outputs.ready == 'true'
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           path: sdk
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Check for the trusted wrapper on the base revision
-        id: wrapper
-        if: steps.access.outputs.ready == 'true'
-        run: |
-          if test -f sdk/tools/impact/report.py; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo 'BlastImpact skipped. The base revision has no advisory wrapper.' >> "$GITHUB_STEP_SUMMARY"
-          fi
-
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
-        if: steps.wrapper.outputs.ready == 'true'
         with:
           python-version: '3.12'
 
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        if: steps.wrapper.outputs.ready == 'true'
-        with:
-          repository: swarmauri/blastimpact
-          ref: d2aa9abc123e2f974dd2a8136b081942e219babd  # v0.1.0a1
-          ssh-key: ${{ secrets.BLASTIMPACT_READ_KEY }}
-          path: analyzer
-          persist-credentials: false
-          sparse-checkout: packages/blastimpact
+      - name: Install the pinned PyPI wheel
+        run: |
+          python -I -m venv "$RUNNER_TEMP/impact"
+          requirements=sdk/tools/impact/requirements.lock
+          if [[ ! -f "$requirements" ]]; then
+            # Older trusted bases have a checkout-only wrapper. Never load the PR copy.
+            requirements="$RUNNER_TEMP/impact.txt"
+            echo 'blastimpact==0.1.0a2 --hash=sha256:938c8a707df2be9f712846cc7e95f30d30f3448439fd9df2f9cb0f4cfcf9e667' > "$requirements"
+          fi
+          "$RUNNER_TEMP/impact/bin/python" -I -m pip --isolated install \
+            --index-url https://pypi.org/simple --only-binary=:all: --no-deps \
+            --require-hashes -r "$requirements"
 
       - name: Compare committed trees without importing SDK packages
-        if: steps.wrapper.outputs.ready == 'true'
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
+          py="$RUNNER_TEMP/impact/bin/python"
           summary="$RUNNER_TEMP/blastimpact-summary.md"
-          if ! python -I -S sdk/tools/impact/report.py --engine analyzer --base "$BASE" --head "$HEAD_SHA" \
-            --summary "$summary" > /dev/null 2>&1; then
-            echo 'BlastImpact could not produce a report. Required checks are unchanged.' >> "$GITHUB_STEP_SUMMARY"
-            exit 1
+          trap 'echo "BlastImpact could not produce a report. Required checks are unchanged." >> "$GITHUB_STEP_SUMMARY"' ERR
+          if [[ -f sdk/tools/impact/requirements.lock ]]; then
+            "$py" -I sdk/tools/impact/report.py --base "$BASE" --head "$HEAD_SHA" \
+              --summary "$summary" > /dev/null 2>&1
+          else
+            "$py" -I -m blastimpact impact --repo sdk --base "$BASE" --head "$HEAD_SHA" \
+              --output "$RUNNER_TEMP/impact.json" > /dev/null 2>&1
+            {
+              echo '## BlastImpact · advisory only'
+              echo 'Required checks and package selection are unchanged.'
+              echo
+              "$py" -I -m pip show blastimpact | awk '/^Version:/ {print "PyPI `blastimpact==" $2 "`."}'
+              echo "Compared $BASE to $HEAD_SHA."
+              echo
+              echo '| Measure | Count |'
+              echo '|---|---:|'
+              jq -r '"| Direct packages | \(.direct | length) |", "| Total including fallback | \(.packages | length) |"' "$RUNNER_TEMP/impact.json"
+            } > "$summary"
           fi
           cat "$summary" >> "$GITHUB_STEP_SUMMARY"
-          grep -E '^\| (Direct packages|Total including fallback) \| [0-9]+ \|$' "$summary"
+          grep -E '^(PyPI |Compared |\| (Direct packages|Total including fallback) \| [0-9]+ \|$)' "$summary"
