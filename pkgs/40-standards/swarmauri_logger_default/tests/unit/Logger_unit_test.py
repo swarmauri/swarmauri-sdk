@@ -158,3 +158,22 @@ def test_logger_does_not_construct_another_logger(monkeypatch):
         .format(record)
         == "ready"
     )
+
+
+@pytest.mark.unit
+def test_observers_do_not_inject_the_component_default(monkeypatch):
+    from swarmauri_base.ComponentBase import ComponentBase
+    from swarmauri_base.LoggerMixin import LoggerMixin
+
+    handler = StreamLoggingHandler(formatter=LoggerFormatter())
+    default = Logger(name="component-default", handlers=[handler])
+    monkeypatch.setattr(LoggerMixin, "default_logger", default)
+    assert ComponentBase().logger is default
+    assert StreamLoggingHandler().logger is None
+    assert LoggerFormatter().logger is None
+    assert isinstance(Logger().logger, logging.Logger)
+    payload = ComponentBase(logger=default).model_dump_json()
+    restored = ComponentBase.model_validate_json(payload)
+    assert isinstance(restored.logger, Logger)
+    assert isinstance(restored.logger.handlers[0], StreamLoggingHandler)
+    assert isinstance(restored.logger.handlers[0].formatter, LoggerFormatter)

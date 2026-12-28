@@ -562,7 +562,7 @@ workspace = true
 id = "swarmauri-llm-default"
 path = "pkgs/40-standards/swarmauri_llm_default"
 layer = "40-standards"
-order = 1
+order = 2
 order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]

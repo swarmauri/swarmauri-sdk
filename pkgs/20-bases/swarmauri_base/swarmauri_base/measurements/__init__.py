@@ -1,4 +1,7 @@
-from .PairwiseMeasurementBase import PairwiseMeasurementBase
+from .PairwiseMeasurementBase import (
+    PairwiseMeasurementBase,
+    PairwiseMeasurementMixin,
+)
 
 from .MeasurementResult import MeasurementResult
 from .ConfusionMatrix import ConfusionMatrix
@@ -9,4 +12,5 @@ __all__ = [
     "ConfusionMatrix",
     "Observation",
     "PairwiseMeasurementBase",
+    "PairwiseMeasurementMixin",
 ]

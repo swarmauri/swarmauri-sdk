@@ -1,3 +1,5 @@
+from pydantic import Field
+
 # swarmauri_base/logging/logger_formatters/LoggerFormatterBase.py
 import logging
 from abc import abstractmethod
@@ -10,6 +12,8 @@ from swarmauri_base.ObserveBase import ObserveBase
 @ObserveBase.register_model()
 class FormatterBase(IFormatter, ObserveBase):
     """Base implementation of a logger formatter."""
+
+    resource: str = Field(default="Formatter", exclude=True)
 
     format: str = "[%(name)s][%(levelname)s] %(message)s"
     date_format: str | None = None

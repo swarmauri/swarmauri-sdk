@@ -1,22 +1,19 @@
-"""Base class for observable SwarmAuri components."""
+"""Logging components share identity without injecting a second logger."""
 
-from typing import (
-    ClassVar,
-    Literal,
-    TypeVar,
-)
+from typing import Literal, Any
 
-from swarmauri_base.DynamicBase import DynamicBase
-from swarmauri_base._component_metadata import _ComponentMetadata
+from pydantic import Field
 
-T = TypeVar("T", bound="ObserveBase")
+from swarmauri_base.ComponentBase import ComponentBase
 
 
-@DynamicBase.register_model()
-class ObserveBase(_ComponentMetadata):
-    """Provide metadata and serialization for logging components."""
+@ComponentBase.register_model()
+class ObserveBase(ComponentBase):
+    """Retain the historical observer payload and suppress default logging."""
 
-    _type: ClassVar[str] = "ObserveBase"
-
-    # Instance-attribute type (to support deserialization)
     type: Literal["ObserveBase"] = "ObserveBase"
+    resource: str = Field(default="Observe", exclude=True)
+    logger: Any = Field(default=None, exclude=True, repr=False)
+
+    def model_post_init(self, context: Any) -> None:
+        """Observer implementations manage their own runtime handles."""

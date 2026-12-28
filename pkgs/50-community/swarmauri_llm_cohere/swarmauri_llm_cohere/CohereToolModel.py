@@ -32,7 +32,7 @@ from swarmauri_schemaconverter_cohere.CohereSchemaConverter import (
     CohereSchemaConverter,
 )
 from swarmauri_toolkit_default.Toolkit import Toolkit
-from swarmauri_base.duration_manager import DurationManager
+from swarmauri_chat_support.timing import DurationManager
 from swarmauri_retry_http import retry_on_status_codes
 
 

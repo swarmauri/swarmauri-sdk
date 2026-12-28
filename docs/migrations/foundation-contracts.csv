@@ -286,11 +286,11 @@ Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/measurements/FractionMeasuremen
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/measurements/MeasurementAggregateMixin.py,MeasurementAggregateMixin,"add_measurement, reset"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/measurements/MeasurementBase.py,MeasurementBase,__call__
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/measurements/MeasurementCalculateMixin.py,MeasurementCalculateMixin,"update, calculate, __call__"
-Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/measurements/PairwiseMeasurementBase.py,PairwiseMeasurementBase,"evaluate, evaluate_many, check_zero_diagonal, check_non_negativity, check_identity_of_indiscernibles, check_symmetry"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/measurements/PairwiseMeasurementBase.py,PairwiseMeasurementMixin,"evaluate, evaluate_many, check_zero_diagonal, check_non_negativity, check_identity_of_indiscernibles, check_symmetry"
 Hold,pkgs/20-bases/swarmauri_base/swarmauri_base/measurements/ScalarMeasurementBase.py,ScalarMeasurementBase,"calculate, evaluate, __call__"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/measurements/diagnostics.py,Diagnostics,"check_non_negativity, check_zero_diagonal, check_separation, check_symmetry, check_triangle_inequality, check_unit_diagonal, check_unit_separation, check_bounds"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/measurements/pairwise.py,_MeasurementComponent,
-Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/measurements/pairwise.py,DistanceCompatibility,"__init_subclass__, distance, distances"
+Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/measurements/pairwise.py,DistanceCompatibilityMixin,"__init_subclass__, distance, distances"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/metrics/MetricBase.py,MetricBase,check_triangle_inequality
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/metrics/MetricChecksMixin.py,MetricChecksMixin,"distance, distances, check_non_negativity, check_identity_of_indiscernibles, check_symmetry, check_triangle_inequality"
 Keep,pkgs/20-bases/swarmauri_base/swarmauri_base/middlewares/MiddlewareBase.py,MiddlewareBase,"__init__, bind, app, call_next, on_scope, on_receive, on_send, dispatch, __call__"

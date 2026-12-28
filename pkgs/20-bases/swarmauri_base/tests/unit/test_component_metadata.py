@@ -1,4 +1,4 @@
-"""Protect the two public registry roots and their shared wire fields."""
+"""Protect component and observer registries and wire fields."""
 
 import logging
 
@@ -73,9 +73,11 @@ def test_observer_family_contracts():
         assert inspect.isabstract(model)
     assert issubclass(FormatterBase, IFormatter)
     assert issubclass(HandlerBase, IHandler)
-    assert not issubclass(ObserveBase, LoggerMixin)
+    assert issubclass(ObserveBase, LoggerMixin)
     assert not issubclass(ComponentBase, ObserveBase)
-    assert not issubclass(ObserveBase, ComponentBase)
+    for model in (ObserveBase, FormatterBase, HandlerBase, LoggerBase):
+        assert model.__mro__.count(ComponentBase) == 1
+        assert DynamicBase._registry[model.__name__]["model_cls"] is model
     assert "_ComponentMetadata" not in DynamicBase._registry
     assert "_Identity" not in DynamicBase._registry
     assert DynamicBase._registry["ServiceMixin"]["mixin"]

@@ -1,3 +1,4 @@
+from pydantic import Field
 import logging
 from typing import Union
 
@@ -10,5 +11,6 @@ from swarmauri_base.ObserveBase import ObserveBase
 
 @ObserveBase.register_model()
 class HandlerBase(IHandler, ObserveBase):
+    resource: str = Field(default="Handler", exclude=True)
     level: int = logging.INFO
     formatter: Union[str, FullUnion[FormatterBase]] | None = None
