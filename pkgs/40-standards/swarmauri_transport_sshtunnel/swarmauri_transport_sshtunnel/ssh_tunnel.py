@@ -57,6 +57,10 @@ class SSHTunnelTransport(
     async def _start_server(self, **kwargs) -> None:
         raise NotImplementedError("SSH tunnel acts as a client")
 
+    async def _stop_server(self) -> None:
+        """There is no server to tear down on this client-only transport."""
+        return None
+
     async def _open_client(self) -> None:
         args = [
             "ssh",

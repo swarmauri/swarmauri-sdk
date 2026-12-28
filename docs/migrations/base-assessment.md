@@ -33,3 +33,31 @@ The CSV is the review baseline. The table below maps the 14 changed declarations
 | FormatterBase | IFormatter and ObserveBase. Existing formatter registrations retain their wire identity. |
 
 Use model_dump(), model_dump_json() or portable() for plan snapshots. The legacy to_payload() method supplies in-process constructor arguments to revised() and includes runtime handles. Never send those arguments over the wire.
+
+## Family contracts after the observer correction
+
+Both ComponentBase and ObserveBase reach DynamicBase through the private
+_ComponentMetadata parent. ServiceMixin now owns the generated id directly.
+Keep these roots independent. See the [base authoring guide](../../pkgs/20-bases/swarmauri_base/swarmauri_base/AGENTS.md).
+
+These four existing base classes now inherit behavior contracts. No new
+distribution or facade namespace is introduced.
+
+| Base | Core contract and reuse decision |
+| --- | --- |
+| RealtimeInputAdapterBase | IRealtimeInputAdapter.adapt returns ILiveInput. The agent and session already accept live input. A live model owns the connection and has a different responsibility. |
+| RealtimeOutputAdapterBase | IRealtimeOutputAdapter.handle and ahandle consume ILiveEvent. Register variants under the output adapter base for agent round trips. |
+| VisionEmbeddingBase | IVisionEmbedding.represent converts IStoredImage to RealVector. IEmbeddingModel accepts text batches and IVectorize requires fitting and text transformation. Neither describes image-only representation. |
+| VisionVectorStoreBase | IVisionVectorStore.find accepts RealVector and returns ranked IStoredImage records. IRetriever returns documents for a text query and IVectorStore mandates document CRUD. The resource is VectorStore. |
+
+The only DeepFace implementations found were in the deprecated tree. Their
+path and data-frame APIs need explicit adapters if revived. For persisted
+vision store configurations previously tagged Embedding, migrate the
+resource to VectorStore after checking the concrete type. Register realtime
+adapter variants before loading persisted agents.
+
+Mandatory provider hooks are abstract. Implement them before instantiating
+a provider. Certificate enrollment and crypto operations vary by advertised
+capability. Unavailable operations fail explicitly and conflicting capability
+claims are implementation errors. Envelope signing requires explicit opt-in
+and a concrete canonicalization method. Byte-only signers remain byte-only.

@@ -1,3 +1,4 @@
+from abc import abstractmethod
 import argparse
 import asyncio
 from pathlib import Path
@@ -16,7 +17,17 @@ from swarmauri_taskmanager_default import DefaultTaskManager
 from swarmauri_taskstore_sqlite import SqliteTaskStore
 
 
-class InventoryAgent(AgentBase):
+class _AsyncWorker(AgentBase):
+    """Run the demo's async workers from synchronous agent consumers."""
+
+    @abstractmethod
+    async def aexec(self, input_str="", llm_kwargs=None): ...
+
+    def exec(self, input_data="", llm_kwargs=None):
+        return asyncio.run(self.aexec(input_data, llm_kwargs))
+
+
+class InventoryAgent(_AsyncWorker):
     """Return stock from the local warehouse."""
 
     llm: None = None
@@ -27,7 +38,7 @@ class InventoryAgent(AgentBase):
         return {"available": self.units}
 
 
-class FulfillmentAgent(AgentBase):
+class FulfillmentAgent(_AsyncWorker):
     """Prepare a local packing list from the approved upstream stock check."""
 
     llm: None = None
@@ -40,7 +51,7 @@ class FulfillmentAgent(AgentBase):
         return {"packed": 3, "remaining": stock - 3}
 
 
-class ReserveAgent(AgentBase):
+class ReserveAgent(_AsyncWorker):
     """Hold the last three items for pickup rather than shipping them."""
 
     llm: None = None
