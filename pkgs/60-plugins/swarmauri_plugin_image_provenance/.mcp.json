@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "image_provenance": {
+      "command": "python",
+      "args": ["-I", "-B", "./skills/sign-and-verify-images/scripts/server.py"],
+      "env_vars": ["IMAGE_PROVENANCE_ROOT", "IMAGE_SIGNING_KEY_PATH", "IMAGE_TRUSTED_KEY_SHA256"],
+      "startup_timeout_sec": 60,
+      "tool_timeout_sec": 90
+    }
+  }
+}

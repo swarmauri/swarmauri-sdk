@@ -278,6 +278,9 @@ class PluginCitizenshipRegistry:
         "swarmauri.skills.ImageGenerationSkill": (
             "swarmauri_skill_image_generation.ImageGenerationSkill"
         ),
+        "swarmauri.skills.ImageVerificationSkill": (
+            "swarmauri_skill_image_verification.ImageVerificationSkill"
+        ),
         "swarmauri.skills.ImageSigningSkill": (
             "swarmauri_skill_image_signing.ImageSigningSkill"
         ),
@@ -1337,6 +1340,12 @@ class PluginCitizenshipRegistry:
     }
     _KNOWN_GROUPS_CACHE: set[str] | None = None
     SECOND_CLASS_REGISTRY: dict[str, str] = {
+        "swarmauri.tools.SignImageTool": (
+            "swarmauri_tool_signimage.SignImageTool"
+        ),
+        "swarmauri.tools.VerifyImageTool": (
+            "swarmauri_tool_verifyimage.VerifyImageTool"
+        ),
         "swarmauri.benchmarks.RepositoryDevelopmentBenchmark": (
             "swarmauri_benchmark_repositorydevelopment"
             ".RepositoryDevelopmentBenchmark"
@@ -1376,6 +1385,9 @@ class PluginCitizenshipRegistry:
         ),
         "swarmauri.signings.MlDsaSigner": (
             "swarmauri_signing_mldsa.MlDsaSigner"
+        ),
+        "swarmauri.signings.OpenBaoSigner": (
+            "swarmauri_signing_openbao.OpenBaoSigner"
         ),
         "swarmauri.signings.SlhDsaSigner": (
             "swarmauri_signing_slhdsa.SlhDsaSigner"
