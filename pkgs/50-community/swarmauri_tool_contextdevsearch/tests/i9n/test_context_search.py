@@ -333,7 +333,13 @@ def test_highly_compressed_response_is_not_expanded_in_memory(recipient):
 
 
 @pytest.mark.parametrize(
-    ("encoding", "raw"), [("gzip", b"not gzip"), ("br", b"{}")]
+    ("encoding", "raw"),
+    [
+        ("gzip", b"not gzip"),
+        ("br", b"{}"),
+        ("gzip", gzip.compress(b'{"results": []}')[:-1]),
+        ("gzip", gzip.compress(b'{"results": []}') + gzip.compress(b" ")),
+    ],
 )
 def test_undecodable_response_has_private_error(recipient, encoding, raw):
     state, _ = recipient

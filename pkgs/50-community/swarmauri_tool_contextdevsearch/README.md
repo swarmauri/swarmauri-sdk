@@ -197,6 +197,7 @@ must handle errors; this tool does not silently try another provider.
 
 A response may be at most 2 MiB after decompression. The tool stops reading and
 raises `RuntimeError` when a response is larger, and returns no partial results.
+Only identity responses and a single complete gzip stream are accepted.
 This limit belongs to the package and is separate from any Context.dev limit.
 
 ### Best Practices

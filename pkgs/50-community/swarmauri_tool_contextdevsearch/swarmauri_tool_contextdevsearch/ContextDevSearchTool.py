@@ -27,10 +27,16 @@ def _read_body(response: httpx.Response) -> bytes | None:
     decoder = zlib.decompressobj(wbits=31) if encoding == "gzip" else None
     body = bytearray()
     for chunk in response.iter_raw():
+        if decoder and decoder.eof and chunk:
+            raise httpx.DecodingError("Unexpected data after gzip stream.")
         room = MAX_RESPONSE_BYTES + 1 - len(body)
         body += decoder.decompress(chunk, room) if decoder else chunk[:room]
         if len(body) > MAX_RESPONSE_BYTES:
             return None
+        if decoder and decoder.unused_data:
+            raise httpx.DecodingError("Unexpected data after gzip stream.")
+    if decoder and not decoder.eof:
+        raise httpx.DecodingError("Incomplete gzip stream.")
     return bytes(body)
 
 
