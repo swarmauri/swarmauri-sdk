@@ -12,6 +12,7 @@ class AnthropicSchemaConverter(SchemaConverterBase):
     type: Literal["AnthropicSchemaConverter"] = "AnthropicSchemaConverter"
 
     def convert(self, tool: SubclassUnion[ToolBase]) -> Dict[str, Any]:
+        """Convert a tool while preserving its declared schema constraints."""
         input_schema = getattr(tool, "input_schema", None)
         if input_schema is not None:
             return {
@@ -28,6 +29,10 @@ class AnthropicSchemaConverter(SchemaConverterBase):
                 "type": param.input_type,
                 "description": param.description,
             }
+            if param.enum:
+                properties[param.name]["enum"] = param.enum
+            if param.input_type == "array":
+                properties[param.name]["items"] = param.items or {}
             if param.required:
                 required.append(param.name)
 
