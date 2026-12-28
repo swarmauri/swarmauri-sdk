@@ -1,0 +1,3 @@
+from swarmauri_authoritystrategy_delegated import DelegatedAuthorityStrategy
+
+print(DelegatedAuthorityStrategy.__name__)

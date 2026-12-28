@@ -356,6 +356,9 @@ class InterfaceRegistry:
         ),
         "swarmauri.grant_stores": "swarmauri_base.delegation.GrantStoreBase",
         "swarmauri.invocations": "swarmauri_base.invocations.InvokerBase",
+        "swarmauri.inference_servers": (
+            "swarmauri_base.inference_servers.InferenceServerBase"
+        ),
         "swarmauri.authority_strategies": (
             "swarmauri_base.invocations.AuthorityStrategyBase"
         ),

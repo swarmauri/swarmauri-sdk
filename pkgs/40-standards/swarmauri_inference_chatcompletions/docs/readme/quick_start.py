@@ -1,0 +1,3 @@
+from swarmauri_inference_chatcompletions import ChatCompletionsClient
+
+print(ChatCompletionsClient.__name__)

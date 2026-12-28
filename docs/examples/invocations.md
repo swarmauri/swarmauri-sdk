@@ -43,16 +43,13 @@ For a delegated call, supply a configured DefaultInvoker with DelegatedAuthority
 
 ## Delegated HTTPS agents
 
-[Run the full example](delegated_https_agents.py) with a TLS-enabled llama.cpp server binary and the Qwen3-1.7B Q8_0 GGUF. The host launches the model on loopback. Provide file paths to existing assets. The example does not download or publish data.
-
-From the checkout root in PowerShell, replace the two example paths and run
+[Open the standalone project](../../pkgs/90-demos/swarmauri_demo_delegated_https_agents/README.md) or [read the implementation](../../pkgs/90-demos/swarmauri_demo_delegated_https_agents/src/swarmauri_delegated_https_agents_demo/demo.py). From the checkout root, supply a local GGUF and a TLS-enabled llama.cpp binary.
 
 ```powershell
+cd pkgs/90-demos/swarmauri_demo_delegated_https_agents
 $env:QWEN_GGUF = 'D:\Models\Qwen3-1.7B-Q8_0.gguf'
 $env:LLAMA_SERVER = 'D:\llama\llama-server.exe'
-$env:UV_PROJECT_ENVIRONMENT = Join-Path $PWD '.tmp/delegation-wheel-demo'
-uv sync --directory pkgs --python 3.12 --no-dev --no-editable --package swarmauri_workflow_documentassistant --package swarmauri_authoritystrategy_broker --package swarmauri_llm_llamacpp --package swarmauri_inference_chatcompletions --package swarmauri_schemaconverter_chatcompletions --package swarmauri_transport_asgi --package swarmauri_certs_x509 --package swarmauri_invoker_delegated
-& "$env:UV_PROJECT_ENVIRONMENT/Scripts/python.exe" -I -u docs/examples/delegated_https_agents.py
+uv run --python 3.12 --locked --no-editable delegated-https-agents
 ```
 
 The editor uses the compatibility adapter `DelegatedInvoker`. The reviewer uses `DefaultInvoker` directly. Both use the same dispatch checks. When migrating a custom strategy, explicitly declare `authority_kind` as `"delegated"` or `"workload"`. A missing or incompatible declaration denies dispatch before credential issuance. The endpoint independently checks credentials and live grant ancestry.
