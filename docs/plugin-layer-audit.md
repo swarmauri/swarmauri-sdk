@@ -9,7 +9,8 @@ toolkits using their required runtime dependencies, including those reached
 through workspace packages. Exclude test and optional dependencies unless
 required by the consumer. The core/base runtime manifests include Pydantic,
 HTTPX, NumPy, PyYAML, TOML and a conditional tomli dependency. Additional
-required third-party dependencies place a component in 50.
+required third-party dependencies place a component in 50, with the
+explicit exception of `jsonschema` for JSON Schema validation.
 
 ## Image provenance changes in #6533
 

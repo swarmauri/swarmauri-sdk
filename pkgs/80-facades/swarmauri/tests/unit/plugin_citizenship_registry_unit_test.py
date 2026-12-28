@@ -162,9 +162,9 @@ def test_sqlite_run_store_has_first_class_citizenship():
         ("tools", "WimseFileTool"),
     ],
 )
-def test_wimse_research_components_are_first_class(namespace, component):
+def test_wimse_research_components_are_second_class(namespace, component):
     assert (
-        PluginCitizenshipRegistry.FIRST_CLASS_REGISTRY[
+        PluginCitizenshipRegistry.SECOND_CLASS_REGISTRY[
             f"swarmauri.{namespace}.{component}"
         ]
         == f"swarmauri_agent_wimse.{component}"
@@ -264,3 +264,13 @@ def test_component_citizenship(key, target, expected):
         for level, entries in registries.items()
         if key in entries
     } == {expected: target}
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("component", ["MatplotlibTool", "MatplotlibCsvTool"])
+def test_matplotlib_tools_are_second_class(component):
+    key = f"swarmauri.tools.{component}"
+    assert key not in PluginCitizenshipRegistry.FIRST_CLASS_REGISTRY
+    assert PluginCitizenshipRegistry.SECOND_CLASS_REGISTRY[key] == (
+        f"swarmauri_tool_matplotlib.{component}"
+    )

@@ -2471,7 +2471,7 @@
     },
     {
       "name": "swarmauri_tool_matplotlib",
-      "manifest": "pkgs/40-standards/swarmauri_tool_matplotlib/pyproject.toml",
+      "manifest": "pkgs/50-community/swarmauri_tool_matplotlib/pyproject.toml",
       "before_sha256": "a3414d1736e0ce33ef484c5358885eb232187cacd04811d94fbae7808b16bb44",
       "after_sha256": "da881cc7ea57349aa945c262ffe9d98039b69d46ee8a397747f152b2f1740742",
       "example_origin": "existing README Python example"
