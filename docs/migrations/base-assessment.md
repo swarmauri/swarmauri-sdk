@@ -2,7 +2,7 @@
 
 The [class inventory](base-assessment.csv) reviews all 55 top-level declarations outside the component hierarchy and named mixins at the merge of #6574. Each row links to the reviewed source. Named imports count only explicit absolute imports from base in active runtime Python files. Relative imports, re-exports and dynamic lookups require separate review. An empty cell does not establish that a class is unused.
 
-## Proposed decisions
+## Original decisions
 
 | Decision | Count | Meaning |
 | --- | ---: | --- |
@@ -11,12 +11,25 @@ The [class inventory](base-assessment.csv) reviews all 55 top-level declarations
 | Move | 3 | Move provider-specific exceptions, SQLite persistence and timing to their consumers or shared support. |
 | Register | 4 | Give the synchronous session proxy and the three logging families a single ComponentBase identity. |
 
-These are proposals. The logging families already register under ObserveBase. First break the import cycle from ComponentBase through LoggerMixin to LoggerBase. Preserve subtype resolution, private session handles, existing serialization and non-recursive logger construction. Exercise alternate implementations of shared behavior before extracting any more methods from family bases.
+## Implementation after #6579
 
-## Migration order
+The CSV is the review baseline. The table below maps the 14 changed declarations to their current owners. No new distribution or discovery namespace is required.
 
-1. Remove frame retention and printing from IndexErrorWithContext. Check exception chaining and the legacy import.
-2. Move elapsed-time measurement and SQLite persistence only after verifying package order and avoiding dependency cycles. Test atomic revision conflicts in both stores.
-3. Rename live plan bindings separately from the portable values. Exclude credentials and callbacks from public connection data.
-4. Check pairwise method resolution and feature parity on legacy and modern providers before introducing mixin aliases.
-5. Migrate session and observer identities with registry, serialization and lifecycle tests. Keep DynamicBase below ComponentBase.
+| Reviewed declaration | Current owner and compatibility |
+| --- | --- |
+| SqliteRecords | SqliteTaskStore and SqliteGrantStore own their schema, identifier and conditional revision update. Both use sqlite3 transactions directly. This repeats a small amount of SQL, keeps standalone installs independent and removes table-name dispatch from base. |
+| IndexErrorWithContext | swarmauri_conversation_maxsystemcontext.errors chains the original error. Base keeps the legacy catch type. Neither constructor logs code or collects frames. |
+| DurationManager | Import from swarmauri_chat_support.timing. The former base module was removed. Elapsed seconds now use perf_counter. |
+| ExperimentPlan | swarmauri_base.experiments.ExperimentBinding binds callbacks to a values plan. The old plan import aliases it. |
+| BenchmarkPlan | swarmauri_base.benchmarks.BenchmarkBinding binds a runner and tasks to a values plan. The old plan import aliases it. |
+| ProviderConnectionConfig | swarmauri_base.model_providers.ResolvedProviderConnection retains the old import and discriminator. Use portable() for a public endpoint. Credentials, transport options and raw URLs stay out of repr and model dumps. |
+| PairwiseMeasurementBase | PairwiseMeasurementMixin owns Cartesian evaluation and diagnostics. The former name aliases it. |
+| DistanceCompatibility | DistanceCompatibilityMixin adapts scalar distance implementations and keeps provider batch overrides. The former name aliases it. |
+| PairwiseOperations | Canberra and Jaccard use MetricBase directly. The alias retains a distinct legacy mixin because aliasing its parent would invalidate the method resolution order of existing providers inheriting both it and MetricBase. |
+| SyncLiveSessionBase | Registered ILiveSession component. Session properties delegate to one live session. Loop, iterator and transport remain private. A metadata dump cannot reopen a session. |
+| ObserveBase | Registered ComponentBase descendant. LoggerMixin resolves the current logger union on input. Observers skip default injection and preserve historical payload fields. |
+| LoggerBase | ILogger and ObserveBase. Only the logger implementation compiles the runtime logger. |
+| HandlerBase | IHandler and ObserveBase. Existing handler registrations and nested formatter selection remain active. |
+| FormatterBase | IFormatter and ObserveBase. Existing formatter registrations retain their wire identity. |
+
+Use model_dump(), model_dump_json() or portable() for plan snapshots. The legacy to_payload() method supplies in-process constructor arguments to revised() and includes runtime handles. Never send those arguments over the wire.

@@ -15,7 +15,7 @@ The following table maps old module suffixes under swarmauri_standard to their o
 | decorators.deprecate | swarmauri_reflection.deprecate |
 | decorators.maybe_async | swarmauri_reflection.maybe_async |
 | decorators.tool_decorator | swarmauri_tool_dynamic.tool_decorator |
-| exceptions.IndexErrorWithContext | swarmauri_base.conversations.IndexErrorWithContext |
+| exceptions.IndexErrorWithContext | swarmauri_conversation_maxsystemcontext.errors.IndexErrorWithContext |
 | factories.AgentFactory | swarmauri_factory_agent.AgentFactory |
 | factories.Factory | swarmauri_factory_resource.Factory |
 | key_providers | swarmauri_keyprovider_inmemory |
@@ -46,7 +46,7 @@ The following table maps old module suffixes under swarmauri_standard to their o
 | utils.base64_to_file_path | swarmauri_utils_image.base64_to_file_path |
 | utils.base64_to_in_memory_img | swarmauri_utils_image.base64_to_in_memory_img |
 | utils.decorate | swarmauri_reflection.decorate |
-| utils.duration_manager | swarmauri_base.duration_manager |
+| utils.duration_manager | swarmauri_chat_support.timing |
 | utils.file_path_to_base64 | swarmauri_utils_image.file_path_to_base64 |
 | utils.file_path_to_in_memory_img | swarmauri_utils_image.file_path_to_in_memory_img |
 | utils.get_class_hash | swarmauri_reflection.get_class_hash |

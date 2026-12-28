@@ -1,11 +1,11 @@
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.metrics.MetricBase import MetricBase
-from swarmauri_base.measurements.pairwise import PairwiseOperations, jaccard
+from swarmauri_base.measurements.pairwise import jaccard
 
 
 @ComponentBase.register_type(MetricBase, "JaccardMetric")
-class JaccardMetric(PairwiseOperations, MetricBase):
+class JaccardMetric(MetricBase):
     """Jaccard metric on finite sets."""
 
     type: Literal["JaccardMetric"] = "JaccardMetric"

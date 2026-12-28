@@ -11,13 +11,19 @@ from urllib.parse import urlencode
 from pydantic import BaseModel, ConfigDict, Field
 
 
-class ProviderConnectionConfig(BaseModel):
-    """Final value object for a provider connection attempt."""
+class ResolvedProviderConnection(BaseModel):
+    """Bind an endpoint to local credentials and transport options."""
 
-    endpoint: str | None = None
-    headers: dict[str, str] = Field(default_factory=dict)
-    query: dict[str, str] = Field(default_factory=dict)
-    transport_options: dict[str, Any] = Field(default_factory=dict)
+    endpoint: str | None = Field(default=None, exclude=True, repr=False)
+    headers: dict[str, str] = Field(
+        default_factory=dict, exclude=True, repr=False
+    )
+    query: dict[str, str] = Field(
+        default_factory=dict, exclude=True, repr=False
+    )
+    transport_options: dict[str, Any] = Field(
+        default_factory=dict, exclude=True, repr=False
+    )
     auth_context: Any = Field(default=None, exclude=True, repr=False)
     type: Literal["ProviderConnectionConfig"] = "ProviderConnectionConfig"
     model_config = ConfigDict(arbitrary_types_allowed=True)
@@ -33,3 +39,7 @@ class ProviderConnectionConfig(BaseModel):
             return self.endpoint
         separator = "&" if "?" in self.endpoint else "?"
         return f"{self.endpoint}{separator}{urlencode(self.query)}"
+
+
+# Compatibility for existing imports and positional callers.
+ProviderConnectionConfig = ResolvedProviderConnection

@@ -9,7 +9,7 @@ from typing_extensions import Literal
 
 from swarmauri_conversation_default.Conversation import Conversation
 from swarmauri_message_agent.AgentMessage import AgentMessage, UsageData
-from swarmauri_base.duration_manager import DurationManager
+from swarmauri_chat_support.timing import DurationManager
 from swarmauri_retry_http import retry_on_status_codes
 
 

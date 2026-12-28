@@ -7,7 +7,7 @@ from swarmauri_base.messages.MessageBase import MessageBase
 from swarmauri_base.llms.LLMBase import LLMBase
 
 from swarmauri_message_agent.AgentMessage import AgentMessage, UsageData
-from swarmauri_base.duration_manager import DurationManager
+from swarmauri_chat_support.timing import DurationManager
 from swarmauri_base.ComponentBase import ComponentBase, SubclassUnion
 
 

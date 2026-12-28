@@ -13,6 +13,8 @@ from swarmauri_base.ObserveBase import ObserveBase
 class LoggerBase(ILogger, ObserveBase):
     """Shared logger configuration and delegation to a compiled logger."""
 
+    resource: str = Field(default="Logger", exclude=True)
+
     name: str = __name__
     handlers: list[FullUnion[HandlerBase]] = []
     default_level: int = logging.INFO

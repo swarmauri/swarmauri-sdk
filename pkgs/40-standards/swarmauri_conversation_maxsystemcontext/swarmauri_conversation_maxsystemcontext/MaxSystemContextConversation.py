@@ -11,9 +11,7 @@ from swarmauri_base.conversations.ConversationMaxSizeMixin import (
 )
 from swarmauri_core.messages.IMessage import IMessage
 
-from swarmauri_base.conversations.IndexErrorWithContext import (
-    IndexErrorWithContext,
-)
+from .errors import IndexErrorWithContext
 from swarmauri_message_agent.AgentMessage import AgentMessage
 from swarmauri_message_function.FunctionMessage import FunctionMessage
 from swarmauri_message_human.HumanMessage import HumanMessage
@@ -117,4 +115,4 @@ class MaxSystemContextConversation(
                 self._history.pop(0)
                 self._history.pop(0)
         except IndexError as e:
-            raise IndexErrorWithContext(e)
+            raise IndexErrorWithContext(e) from e
