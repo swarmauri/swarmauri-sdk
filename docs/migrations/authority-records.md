@@ -47,7 +47,7 @@ assert TaskRecord(**task.to_payload()) == task
 From the repository root, run the offline delegation example.
 
 ```sh
-uv run --package swarmauri_delegation_attenuating --directory pkgs/40-standards/swarmauri_delegation_attenuating python examples/delegation_demo.py
+uv run --locked --directory pkgs/90-demos/swarmauri_demo_attenuating_delegation demo-attenuating-delegation
 ```
 
 The editor can write the document. The reviewer can read it until the parent

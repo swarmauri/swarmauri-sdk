@@ -64,6 +64,22 @@ editor (2)  --review--> reviewer (1) --fetch--> documents (0)
 
 Numbers in parentheses count remaining delegations. The broker narrows the first child to doc:123. At zero the service can read it but cannot delegate again.
 
+**Technical atlas**
+
+[Open all seven panels (PDF)](docs/infographics/delegation.pdf) or open
+[the standalone HTML](docs/infographics/index.html) locally. Process IDs
+and ports describe one run and change each time.
+
+[![Architecture, depth and verification overview](docs/infographics/overview.png)](docs/infographics/delegation.pdf)
+
+1. [Process architecture](docs/infographics/01-architecture.svg)
+2. [Delegation depth](docs/infographics/02-depth.svg)
+3. [Request sequence](docs/infographics/03-sequence.svg)
+4. [Invoker and broker](docs/infographics/04-invoker.svg)
+5. [Grant invariants](docs/infographics/05-invariants.svg)
+6. [Revocation and replay](docs/infographics/06-revocation.svg)
+7. [Workload identity](docs/infographics/07-identity.svg)
+
 ### Non-Goals
 
 All five processes share an OS account. The demo does not isolate hostile local processes.

@@ -1,0 +1,115 @@
+[project]
+name = "swarmauri-demo-supervisor-agent"
+version = "0.1.0"
+description = "Route an order to packing or reservation based on stock."
+readme = "README.md"
+authors = [{name = "Jacob Stewart", email = "jacob@swarmauri.com"}]
+requires-python = ">=3.11,<3.16"
+keywords = ["swarmauri", "agent", "runnable demo", "supervisor agent", "swarmauri_agent_execution", "swarmauri_agent_supervisor"]
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
+dependencies = [
+    "swarmauri_agent_execution==0.1.0",
+    "swarmauri_agent_supervisor==0.1.0",
+    "swarmauri_base>=0.11.9,<0.12",
+    "swarmauri_decisionprovider_rule==0.1.0",
+    "swarmauri_decisionrecords_default==0.1.0",
+    "swarmauri_execution_default==0.1.1",
+    "swarmauri_permission_default==0.1.0",
+    "swarmauri_runstore_sqlite==0.1.0",
+    "swarmauri_skill_human_interaction==0.1.0",
+    "swarmauri_taskmanager_default==0.1.1",
+    "swarmauri_taskstore_sqlite==0.1.1",
+]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+
+[project.scripts]
+demo-supervisor-agent = "swarmauri_demo_supervisor_agent.demo:cli"
+
+[tool.uv.sources]
+swarmauri_agent_execution = { path = "../../40-standards/swarmauri_agent_execution", editable = true }
+swarmauri_agent_supervisor = { path = "../../40-standards/swarmauri_agent_supervisor", editable = true }
+swarmauri_base = { path = "../../20-bases/swarmauri_base", editable = true }
+swarmauri_decisionprovider_rule = { path = "../../40-standards/swarmauri_decisionprovider_rule", editable = true }
+swarmauri_decisionrecords_default = { path = "../../30-standard-kernel/swarmauri_decisionrecords_default", editable = true }
+swarmauri_execution_default = { path = "../../40-standards/swarmauri_execution_default", editable = true }
+swarmauri_permission_default = { path = "../../30-standard-kernel/swarmauri_permission_default", editable = true }
+swarmauri_runstore_sqlite = { path = "../../40-standards/swarmauri_runstore_sqlite", editable = true }
+swarmauri_skill_human_interaction = { path = "../../40-standards/swarmauri_skill_human_interaction", editable = true }
+swarmauri_taskmanager_default = { path = "../../40-standards/swarmauri_taskmanager_default", editable = true }
+swarmauri_taskstore_sqlite = { path = "../../40-standards/swarmauri_taskstore_sqlite", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/swarmauri_demo_supervisor_agent"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/README.md", "/pyproject.toml"]
+
+[tool.readme_standards]
+policy = "package-guide-v1"
+readme = "README.md"
+brand = "swarmauri"
+brand_catalog = "../../../tools/readme/brands.toml"
+repository = "https://github.com/swarmauri/swarmauri-sdk"
+ref = "master"
+package_path = "pkgs/90-demos/swarmauri_demo_supervisor_agent"
+layer = "demos"
+lifecycle = "active"
+license_file = "LICENSE"
+notice_file = "NOTICE"
+
+[tool.readme_standards.distributions.pypi]
+name = "swarmauri-demo-supervisor-agent"
+published = false
+
+[tool.readme_standards.examples.quick_start]
+source = "docs/readme/quick_start.py"
+test = "tests/unit/test_readme_sources.py"
+language = "python"
+expected_exit_code = 0
+
+[tool.readme_standards.examples.usage]
+source = "docs/readme/usage.py"
+test = "tests/unit/test_readme_sources.py"
+language = "python"
+expected_exit_code = 0
+
+[tool.readme_standards.statuses.readme]
+label = "CI gate"
+url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
+
+[tool.readme_standards.statuses.tests]
+label = "example source"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/90-demos/swarmauri_demo_supervisor_agent/tests/unit/test_readme_sources.py"
+
+[tool.readme_standards.statuses.certification]
+label = "not certified"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/90-demos/swarmauri_demo_supervisor_agent/README.md#certification-status"
+
+[tool.readme_standards.statuses.governance]
+label = "repository policy"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLICY.md"
+
+[tool.readme_standards.statuses.evidence]
+label = "source and CI"
+url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
+
+[dependency-groups]
+dev = ["pytest", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= \"3.11\""]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["unit: offline checks"]
+pythonpath = ["../../../tools/pytest-demo-contract/src"]
+addopts = "-p pytest_demo_contract"

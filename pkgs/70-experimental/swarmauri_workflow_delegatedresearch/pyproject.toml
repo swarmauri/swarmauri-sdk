@@ -28,10 +28,8 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 [project.entry-points."swarmauri.workflows"]
 DelegatedResearchWorkflow = "swarmauri_workflow_delegatedresearch:DelegatedResearchWorkflow"
 
-[project.scripts]
-swarmauri-workflow-delegatedresearch = "swarmauri_workflow_delegatedresearch.cli:main"
-
 [tool.uv.sources]
+swarmauri_tests_workflow = { workspace = true }
 swarmauri_invocationrecords_default = { workspace = true }
 swarmauri_permission_default = { workspace = true }
 swarmauri_workflowrecords_default = { workspace = true }
@@ -89,7 +87,7 @@ url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLIC
 label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
-dev = ["pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= \"3.11\""]
+dev = ["swarmauri_tests_workflow", "pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= \"3.11\""]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

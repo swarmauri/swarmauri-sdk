@@ -1,22 +1,20 @@
 import pytest
 from swarmauri_permission_default import Permission
 from swarmauri_workflow_documentassistant import DocumentAssistantWorkflow
-from swarmauri_workflow_documentassistant.demo import (
-    ScriptedDocumentModel,
-    demo_tokens,
-)
 from swarmauri_workflow_documentassistant.login import OIDCAdmission
 
 pytestmark = pytest.mark.i9n
 
 
-async def test_real_agent_tool_grants_and_restart(tmp_path):
-    tokens, kid, issuer = await demo_tokens()
+async def test_real_agent_tool_grants_and_restart(
+    tmp_path, workflow_tokens, document_model_factory
+):
+    tokens, kid, issuer = workflow_tokens
     kwargs = dict(
         tokens=tokens,
         kid=kid,
         issuer=issuer,
-        model_factory=ScriptedDocumentModel,
+        model_factory=document_model_factory,
         authorize=lambda subject, p: subject == "alice",
         documents={"document:123": "test content"},
         permission=Permission("documents:read", "document:123", "tenant"),

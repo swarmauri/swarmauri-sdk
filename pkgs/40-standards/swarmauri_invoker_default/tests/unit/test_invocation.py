@@ -9,23 +9,20 @@ from swarmauri_invocationrecords_default import (
 from swarmauri_permission_default import Permission
 from swarmauri_transport_httpx import HttpxClient
 from swarmauri_workflow_documentassistant import DocumentAssistantWorkflow
-from swarmauri_workflow_documentassistant.demo import (
-    ScriptedDocumentModel,
-    demo_tokens,
-)
 
 pytestmark = pytest.mark.unit
 
 
-async def setup_workflow(tmp_path):
-    tokens, kid, issuer = await demo_tokens()
+@pytest.fixture
+async def setup_workflow(tmp_path, workflow_tokens, document_model_factory):
+    tokens, kid, issuer = workflow_tokens
     permission = Permission("documents:read", "document:123", "tenant")
     workflow = DocumentAssistantWorkflow.create(
         tmp_path,
         tokens=tokens,
         kid=kid,
         issuer=issuer,
-        model_factory=ScriptedDocumentModel,
+        model_factory=document_model_factory,
         authorize=lambda subject, p: subject == "alice",
         documents={"document:123": "allowed", "document:456": "secret"},
         permission=permission,
@@ -45,8 +42,8 @@ async def setup_workflow(tmp_path):
     return workflow, request, context
 
 
-async def test_local_and_real_http_contract_share_idempotency(tmp_path):
-    workflow, request, context = await setup_workflow(tmp_path)
+async def test_local_and_real_http_contract_share_idempotency(setup_workflow):
+    workflow, request, context = setup_workflow
     endpoint = workflow.runtime.endpoints["documents"]
     calls = []
     handler = endpoint.handler
@@ -74,8 +71,8 @@ async def test_local_and_real_http_contract_share_idempotency(tmp_path):
     assert calls == [request.invocation_id]
 
 
-async def test_resource_arguments_cannot_bypass_permission(tmp_path):
-    workflow, request, context = await setup_workflow(tmp_path)
+async def test_resource_arguments_cannot_bypass_permission(setup_workflow):
+    workflow, request, context = setup_workflow
     with pytest.raises(PermissionError):
         await workflow.runtime.invoker.invoke(
             request.revised(arguments={"resource": "document:456"}), context
@@ -88,8 +85,10 @@ async def test_resource_arguments_cannot_bypass_permission(tmp_path):
     assert (await endpoint("POST", "/invocations", {}, b"{}"))[0] == 403
 
 
-async def test_receiver_rechecks_revocation_before_cached_result(tmp_path):
-    workflow, request, context = await setup_workflow(tmp_path)
+async def test_receiver_rechecks_revocation_before_cached_result(
+    setup_workflow,
+):
+    workflow, request, context = setup_workflow
     edge = request.edge_id
     token = await workflow.runtime.invoker.authorities[edge].credential(
         request, context, "service:documents"
@@ -101,8 +100,8 @@ async def test_receiver_rechecks_revocation_before_cached_result(tmp_path):
         await endpoint.invoke(request, token)
 
 
-async def test_uncertain_side_effect_is_not_repeated(tmp_path):
-    workflow, request, context = await setup_workflow(tmp_path)
+async def test_uncertain_side_effect_is_not_repeated(setup_workflow):
+    workflow, request, context = setup_workflow
     endpoint = workflow.runtime.endpoints["documents"]
     calls = []
 
@@ -118,10 +117,10 @@ async def test_uncertain_side_effect_is_not_repeated(tmp_path):
     assert calls == [request.invocation_id]
 
 
-async def test_standing_workload_authority_is_interchangeable(tmp_path):
+async def test_standing_workload_authority_is_interchangeable(setup_workflow):
     from swarmauri_invoker_default import WorkloadAuthorityStrategy
 
-    workflow, request, context = await setup_workflow(tmp_path)
+    workflow, request, context = setup_workflow
     runtime = workflow.runtime
     edge = runtime.edges[request.edge_id].revised(delegated=False)
     runtime.invoker.edges[edge.edge_id] = edge

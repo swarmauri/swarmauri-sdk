@@ -1,3 +1,1 @@
-uv run --directory pkgs/70-experimental/layout_engine_atoms \
-  --package layout-engine-atoms \
-  uvicorn examples.simple_demo.server:app --reload
+uv run --locked --directory pkgs/90-demos/swarmauri_demo_layout_engine demo-layout-engine simple

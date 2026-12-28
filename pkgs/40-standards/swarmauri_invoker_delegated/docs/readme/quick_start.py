@@ -15,12 +15,12 @@ async def main():
     from tempfile import TemporaryDirectory
 
     from swarmauri_workflow_documentassistant import DocumentAssistantWorkflow
-    from swarmauri_workflow_documentassistant.demo import (
+    from swarmauri_tests_workflow.local import (
         ScriptedDocumentModel,
-        demo_tokens,
+        ephemeral_tokens,
     )
 
-    tokens, kid, issuer = await demo_tokens()
+    tokens, kid, issuer = await ephemeral_tokens()
     permission = Permission("documents:read", "document:123", "studio")
     with TemporaryDirectory() as directory:
         app = DocumentAssistantWorkflow.create(

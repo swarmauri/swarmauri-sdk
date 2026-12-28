@@ -39,7 +39,10 @@ from swarmauri_invocationrecords_default import (
 )
 from swarmauri_permission_default import Permission
 from swarmauri_workflow_documentassistant.composition import create_runtime
-from swarmauri_workflow_documentassistant.demo import demo_tokens
+from swarmauri_keyprovider_local import LocalKeyProvider
+from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_tokens_jwt import JWTTokenService
 from swarmauri_workflow_documentassistant.tools import AuthorizedDocumentTool
 
 from swarmauri_invoker_default import DefaultInvoker
@@ -512,7 +515,19 @@ async def supervisor(folder, stack):
         "compared to the previous quarter.\nSource: demo data."
     )
     (folder / "private.txt").write_text("Internal draft.")
-    tokens, kid, issuer = await demo_tokens()
+    signing_keys = LocalKeyProvider()
+    ref = await signing_keys.create_key(
+        KeySpec(
+            klass=KeyClass.asymmetric,
+            alg=KeyAlg.RSA_PSS_SHA256,
+            uses=(KeyUse.SIGN, KeyUse.VERIFY),
+            export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
+            size_bits=2048,
+        )
+    )
+    issuer = "https://reference.local"
+    tokens = JWTTokenService(signing_keys, default_issuer=issuer)
+    kid = ref.kid
     runtime = create_runtime(
         folder,
         tokens=tokens,

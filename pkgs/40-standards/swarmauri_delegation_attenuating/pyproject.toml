@@ -27,10 +27,13 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 AttenuatingDelegationService = "swarmauri_delegation_attenuating:AttenuatingDelegationService"
 
 [tool.uv.sources]
+swarmauri_taskstore_sqlite = { workspace = true }
+swarmauri_grantstore_sqlite = { workspace = true }
+swarmauri_permission_explicit = { workspace = true }
+swarmauri_tests_workflow = { workspace = true }
 swarmauri_delegationrecords_default = { workspace = true }
 swarmauri_permission_default = { workspace = true }
 swarmauri_taskrecord_default = { workspace = true }
-swarmauri_workflow_documentassistant = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 
@@ -84,9 +87,13 @@ label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
 dev = [
+    "swarmauri_taskstore_sqlite",
+    "swarmauri_grantstore_sqlite",
+    "swarmauri_permission_explicit",
+    "swarmauri_tests_workflow",
     "swarmauri_taskrecord_default>=0.1.0,<0.2",
     "swarmauri_permission_default>=0.1.0,<0.2",
-"pytest>=8", "pytest-asyncio", "ruff==0.15.21", "swarmauri_workflow_documentassistant", "readme-standards==0.1.6; python_version >= \"3.11\""]
+"pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= \"3.11\""]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

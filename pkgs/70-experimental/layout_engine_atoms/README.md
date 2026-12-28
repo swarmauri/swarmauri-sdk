@@ -128,9 +128,7 @@ poetry add /path/to/layout_engine_atoms
 Source: [docs/readme/quick_start.sh](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/layout_engine_atoms/docs/readme/quick_start.sh).
 
 ```bash
-uv run --directory pkgs/70-experimental/layout_engine_atoms \
-  --package layout-engine-atoms \
-  uvicorn examples.simple_demo.server:app --reload
+uv run --locked --directory pkgs/90-demos/swarmauri_demo_layout_engine demo-layout-engine simple
 ```
 <!-- readme-standards:end example.quick-start -->
 
@@ -148,40 +146,13 @@ The example demonstrates the documented `layout_engine_atoms` source boundary or
 Source: [docs/readme/usage.sh](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/layout_engine_atoms/docs/readme/usage.sh).
 
 ```bash
-uv run --directory pkgs/70-experimental/layout_engine_atoms \
-  --package layout-engine-atoms \
-  uvicorn examples.simple_demo.server:app --reload
+uv run --locked --directory pkgs/90-demos/swarmauri_demo_layout_engine demo-layout-engine events
 ```
 <!-- readme-standards:end example.usage -->
 
-- **Simple manifest** ? minimal script that builds a SwarmaKit manifest with
-  layout-engine (`pkgs/70-experimental/layout_engine_atoms/examples/simple_demo`).
-- **UiEvent Counter Demo** ? showcases a single button triggering a Python
-  handler and realtime counter patches
-  (`pkgs/70-experimental/layout_engine_atoms/examples/events_demo`).
-- **UiEvents Command Center** ? richer control deck with multiple UiEvents,
-  realtime bindings, and action logs
-  (`pkgs/70-experimental/layout_engine_atoms/examples/event_hub_demo`).
-- **Customer Success Command Center** ? demonstrates multi-page manifests and
-  realtime incident streaming via websocket patches
-  (`pkgs/70-experimental/layout_engine_atoms/examples/customer_success`).
-- **Hybrid SPA/MPA Demo** ? mounts both a single-page and multi-page runtime in
-  one Starlette app, showcasing realtime updates
-  (`pkgs/70-experimental/layout_engine_atoms/examples/hybrid_demo`).
-- **Revenue Ops Command Center** ? richer stream routing and manifest patches
-  (`pkgs/70-experimental/layout_engine_atoms/examples/revenue_ops`).
-
-You can run any example directly with `uvicorn`:
-
-
-This demo mounts the packaged Vue shell and manifest under `/`. Visit
-`http://127.0.0.1:8000/` to view the dashboard.
-
-```bash
-uv run --directory pkgs/70-experimental/layout_engine_atoms \
-  --package layout-engine-atoms \
-  uvicorn examples.events_demo.server:app --reload
-```
+Launch the [layout demos](../../90-demos/swarmauri_demo_layout_engine/README.md)
+from the repository root. Select simple, events, crud or mpa and visit
+http://127.0.0.1:8000/ in a browser.
 
 ### Configuration
 

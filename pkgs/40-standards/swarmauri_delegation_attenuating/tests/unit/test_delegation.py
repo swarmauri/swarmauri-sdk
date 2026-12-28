@@ -6,13 +6,13 @@ from swarmauri_taskstore_sqlite import SqliteTaskStore
 from swarmauri_grantstore_sqlite import SqliteGrantStore
 from swarmauri_permission_explicit import ExplicitPermissionPolicy
 from swarmauri_delegation_attenuating import AttenuatingDelegationService
-from swarmauri_workflow_documentassistant.demo import demo_tokens
 
 pytestmark = pytest.mark.unit
 
 
-async def setup_service(tmp_path):
-    tokens, kid, issuer = await demo_tokens()
+@pytest.fixture
+async def setup_service(tmp_path, workflow_tokens):
+    tokens, kid, issuer = workflow_tokens
     tasks = SqliteTaskStore(path=tmp_path / "tasks.db")
     permission = Permission("read", "doc:123", "tenant")
     tasks.create(
@@ -36,8 +36,8 @@ async def setup_service(tmp_path):
     return service, permission
 
 
-async def test_real_jwt_and_live_ancestry_revocation(tmp_path):
-    service, permission = await setup_service(tmp_path)
+async def test_real_jwt_and_live_ancestry_revocation(setup_service):
+    service, permission = setup_service
     root = service.root("task", "A", (permission,), 2)
     child = service.delegate(root.grant_id, "A", "B", (permission,))
     credential = await service.credential(child.grant_id, "A", "B", permission)
@@ -49,8 +49,8 @@ async def test_real_jwt_and_live_ancestry_revocation(tmp_path):
         await service.verify(credential.token, "B", permission)
 
 
-async def test_narrowing_depth_actor_tenant_and_task_state(tmp_path):
-    service, permission = await setup_service(tmp_path)
+async def test_narrowing_depth_actor_tenant_and_task_state(setup_service):
+    service, permission = setup_service
     root = service.root("task", "A", (permission,), 1)
     for requested in (
         Permission("write", "doc:123", "tenant"),
@@ -70,8 +70,8 @@ async def test_narrowing_depth_actor_tenant_and_task_state(tmp_path):
         service.validate(child.grant_id, "B", permission)
 
 
-async def test_expired_and_cyclic_grants_fail_closed(tmp_path):
-    service, permission = await setup_service(tmp_path)
+async def test_expired_and_cyclic_grants_fail_closed(setup_service):
+    service, permission = setup_service
     root = service.root("task", "A", (permission,), 2)
     service.grants.save(root.revised(parent_id=root.grant_id))
     with pytest.raises(PermissionError):

@@ -1,0 +1,121 @@
+[project]
+name = "swarmauri-demo-http-ip-trust"
+version = "0.1.0"
+description = "Verify a loopback IP certificate, JWT and signed request and response over HTTPS."
+readme = "README.md"
+authors = [{name = "Jacob Stewart", email = "jacob@swarmauri.com"}]
+requires-python = ">=3.11,<3.16"
+keywords = ["swarmauri", "transport", "runnable demo", "http ip trust", "swarmauri_base", "swarmauri_certs_self_signed"]
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
+dependencies = [
+    "swarmauri_base>=0.11.9,<0.12",
+    "swarmauri_certs_self_signed==0.11.0",
+    "swarmauri_certs_x509verify==0.11.0",
+    "swarmauri_cipher_suite_tls13==0.11.1",
+    "swarmauri_core>=0.11.9,<0.12",
+    "swarmauri_cryptorecords_default==0.1.0",
+    "swarmauri_middleware_httpsig==0.11.1",
+    "swarmauri_signing_ecdsa==0.11.0",
+    "swarmauri_signing_ed25519==0.11.0",
+    "swarmauri_signing_hmac==0.11.0",
+    "swarmauri_signing_jws==0.11.0",
+    "swarmauri_signing_rsa==0.11.0",
+    "swarmauri_tokens_jwt==0.11.0",
+    "httpx>=0.27",
+    "cryptography>=43",
+]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+
+[project.scripts]
+demo-http-ip-trust = "swarmauri_demo_http_ip_trust.demo:main"
+
+[tool.uv.sources]
+swarmauri_base = { path = "../../20-bases/swarmauri_base", editable = true }
+swarmauri_certs_self_signed = { path = "../../40-standards/swarmauri_certs_self_signed", editable = true }
+swarmauri_certs_x509verify = { path = "../../40-standards/swarmauri_certs_x509verify", editable = true }
+swarmauri_cipher_suite_tls13 = { path = "../../40-standards/swarmauri_cipher_suite_tls13", editable = true }
+swarmauri_core = { path = "../../10-interfaces/swarmauri_core", editable = true }
+swarmauri_cryptorecords_default = { path = "../../30-standard-kernel/swarmauri_cryptorecords_default", editable = true }
+swarmauri_middleware_httpsig = { path = "../../40-standards/swarmauri_middleware_httpsig", editable = true }
+swarmauri_signing_ecdsa = { path = "../../40-standards/swarmauri_signing_ecdsa", editable = true }
+swarmauri_signing_ed25519 = { path = "../../40-standards/swarmauri_signing_ed25519", editable = true }
+swarmauri_signing_hmac = { path = "../../40-standards/swarmauri_signing_hmac", editable = true }
+swarmauri_signing_jws = { path = "../../40-standards/swarmauri_signing_jws", editable = true }
+swarmauri_signing_rsa = { path = "../../40-standards/swarmauri_signing_rsa", editable = true }
+swarmauri_tokens_jwt = { path = "../../40-standards/swarmauri_tokens_jwt", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/swarmauri_demo_http_ip_trust"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/README.md", "/pyproject.toml"]
+
+[tool.readme_standards]
+policy = "package-guide-v1"
+readme = "README.md"
+brand = "swarmauri"
+brand_catalog = "../../../tools/readme/brands.toml"
+repository = "https://github.com/swarmauri/swarmauri-sdk"
+ref = "master"
+package_path = "pkgs/90-demos/swarmauri_demo_http_ip_trust"
+layer = "demos"
+lifecycle = "active"
+license_file = "LICENSE"
+notice_file = "NOTICE"
+
+[tool.readme_standards.distributions.pypi]
+name = "swarmauri-demo-http-ip-trust"
+published = false
+
+[tool.readme_standards.examples.quick_start]
+source = "docs/readme/quick_start.py"
+test = "tests/unit/test_readme_sources.py"
+language = "python"
+expected_exit_code = 0
+
+[tool.readme_standards.examples.usage]
+source = "docs/readme/usage.py"
+test = "tests/unit/test_readme_sources.py"
+language = "python"
+expected_exit_code = 0
+
+[tool.readme_standards.statuses.readme]
+label = "CI gate"
+url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
+
+[tool.readme_standards.statuses.tests]
+label = "example source"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/90-demos/swarmauri_demo_http_ip_trust/tests/unit/test_readme_sources.py"
+
+[tool.readme_standards.statuses.certification]
+label = "not certified"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/90-demos/swarmauri_demo_http_ip_trust/README.md#certification-status"
+
+[tool.readme_standards.statuses.governance]
+label = "repository policy"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLICY.md"
+
+[tool.readme_standards.statuses.evidence]
+label = "source and CI"
+url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
+
+[dependency-groups]
+dev = ["pytest", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= \"3.11\""]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["unit: offline checks"]
+pythonpath = ["../../../tools/pytest-demo-contract/src"]
+addopts = "-p pytest_demo_contract"

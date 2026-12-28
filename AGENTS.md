@@ -11,6 +11,14 @@ Follow these high-level steps when updating this repository:
 Plugins should be instantiated directly;
 avoid using the ``PluginManager`` unless explicitly directed otherwise.
 
+## Package families and architecture
+
+Before creating or splitting a standalone package, follow the family audit in
+[pkgs/AGENTS.md](pkgs/AGENTS.md). Include the audit and placement decision in
+the PR. Do not introduce a standalone component under a nonexistent family.
+A new family requires an architectural justification, interfaces, bases, a
+default or generic implementation and a distinct variant in the same change.
+
 ## Test placement
 
 Write new tests as pytest modules. The scope of the check determines where it belongs.

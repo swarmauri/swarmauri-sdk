@@ -25,6 +25,7 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 DelegatedInvoker = "swarmauri_invoker_delegated:DelegatedInvoker"
 
 [tool.uv.sources]
+swarmauri_tests_workflow = { workspace = true }
 swarmauri_invocationrecords_default = { workspace = true }
 swarmauri_permission_default = { workspace = true }
 swarmauri_core = { workspace = true }
@@ -82,6 +83,7 @@ label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
 dev = [
+    "swarmauri_tests_workflow",
     "swarmauri_invocationrecords_default>=0.1.0,<0.2",
     "swarmauri_permission_default>=0.1.0,<0.2",
 "pytest>=8", "pytest-asyncio", "ruff==0.15.21", "swarmauri_workflow_documentassistant", "readme-standards==0.1.6; python_version >= \"3.11\""]

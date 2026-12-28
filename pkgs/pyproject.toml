@@ -936,6 +936,7 @@ members = [
     "40-standards/swm_example_package",
     "80-facades/swarmauri",
     "95-tests/swarmauri_tests_lean_proof",
+    "95-tests/swarmauri_tests_workflow",
     "30-standard-kernel/swarmauri_standard",
     "00-typing/swarmauri_typing",
 ]
@@ -1322,6 +1323,7 @@ swarmauri_permission_explicit = { workspace = true }
 swarmauri_taskmanager_default = { workspace = true }
 swarmauri_taskstore_sqlite = { workspace = true }
 swarmauri_workflow_delegatedresearch = { workspace = true }
+swarmauri_tests_workflow = { workspace = true }
 swarmauri_workflow_documentassistant = { workspace = true }
 # 6w = { workspace = true }
 # 6x = { workspace = true }

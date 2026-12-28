@@ -7,7 +7,7 @@
   "packages": [
     {
       "name": "swarmauri-demo-package-maintenance",
-      "manifest": "docs/examples/package-maintenance/pyproject.toml",
+      "manifest": "pkgs/90-demos/swarmauri_demo_package_maintenance/pyproject.toml",
       "before_sha256": "10e059ebc4752c7219bb771c308c9bd26cda6613f499a2cb36b95a2e87045385",
       "after_sha256": "8c3d7b3c24ad277f65a362c28fda71f9c40d6ee63337a1d3751e16dbc0c62bf3",
       "example_origin": "public-module import smoke check; no application behavior is certified"

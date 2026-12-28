@@ -6,6 +6,17 @@ workflow, checkpoint store, token services and transport contracts. It does not
 add an authenticator or transport family. Nothing is deprecated or published
 by this change.
 
+## Run the scenarios
+
+From the repository root, run the offline scenarios with temporary keys.
+
+~~~sh
+uv run --locked --directory pkgs/90-demos/swarmauri_demo_document_assistant demo-document-assistant
+uv run --locked --directory pkgs/90-demos/swarmauri_demo_delegated_research demo-delegated-research
+~~~
+
+See the [demo catalog](../../../pkgs/90-demos/README.md) for the live HTTPS version.
+
 ## Package inventory
 
 | Kind | Package | Responsibility |
@@ -65,12 +76,10 @@ works when its full dependency set is available.
 From an environment containing the workspace packages:
 
 ```sh
-python -m swarmauri_workflow_documentassistant.cli
-python -m swarmauri_workflow_delegatedresearch.cli
 python scripts/verify_composable_execution.py
 ```
 
-Both commands explicitly run offline fixtures: ScriptedDocumentModel and a
+The two standalone demos above use local scripted models and a
 host-admitted demo:alice subject. They do not fake an IdP exchange. The
 LocalKeyProvider, JWTTokenService/JWS verification, SQLite records, agent tool
 execution, graph conditions and delegation checks are real. Keys are generated

@@ -92,7 +92,7 @@ url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-stand
 dev = [
     "pytest>=8.2",
     "pytest-asyncio>=0.23",
-    "ruff>=0.6",
+    "ruff==0.15.21",
     "readme-standards==0.1.6; python_version >= \"3.11\"",
 ]
 

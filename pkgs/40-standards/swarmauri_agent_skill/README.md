@@ -163,7 +163,7 @@ Use `name: drafting` with drafting instructions for the other skill. Save a draf
 uv run --no-project --with swarmauri_agent_skill --with swarmauri_llm_groq --with swarmauri_skill_local python docs/readme/usage.py skills/drafting skills/review draft.md
 ```
 
-The [Groq example](examples/groq_skill_agent.py) also demonstrates a model invoking the skill execution tool against a local skill script.
+The [Groq example](../../90-demos/swarmauri_demo_groq_skill_agent/README.md) also demonstrates a model invoking the skill execution tool against a local skill script.
 
 <!-- readme-standards:begin example.usage -->
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_skill/docs/readme/usage.py).

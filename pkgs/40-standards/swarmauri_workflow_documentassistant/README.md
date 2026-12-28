@@ -131,15 +131,9 @@ assert package.__name__ == "swarmauri_workflow_documentassistant"
 ```
 <!-- readme-standards:end example.usage -->
 
-The following is composition code. Injected dependency names are host configuration, not bundled mock providers. Async statements run inside an async function.
+Run the [standalone example](../../90-demos/swarmauri_demo_document_assistant/README.md) for the offline scenario. The following is composition code. Injected dependency names are host configuration, not bundled mock providers. Async statements run inside an async function.
 
 ```python
-# Explicit offline mode: scripted model and host-admitted demo identity.
-# Real local keys, JWT verification, SQLite records and authority checks.
-# No live IdP or model provider is impersonated.
-# Run the installed reference command:
-# swarmauri-workflow-documentassistant
-
 from swarmauri_workflow_documentassistant import DocumentAssistantWorkflow
 
 workflow = DocumentAssistantWorkflow.create(
@@ -184,7 +178,6 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 ### Entry Points
 
 <!-- readme-standards:begin entry-points -->
-- `console_scripts` → `swarmauri-workflow-documentassistant` → `swarmauri_workflow_documentassistant.cli:main`
 - `swarmauri.workflows` → `DocumentAssistantWorkflow` → `swarmauri_workflow_documentassistant:DocumentAssistantWorkflow`
 <!-- readme-standards:end entry-points -->
 
