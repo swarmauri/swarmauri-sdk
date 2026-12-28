@@ -1,33 +1,95 @@
-# Base and standards runtime dependency migration
+# Runtime dependencies in base, the standard kernel and standards
 
-Build a third-party-free default runtime for `swarmauri_base`, the `swarmauri_standard` kernel, and standalone standards. Keep provider integrations and library-backed implementations in community packages. Preserve distribution names, Python import paths, and plugin entry points where possible.
+Keep default installations small. Preserve distribution names, imports and
+entry points when moving provider integrations to community. This tracker
+describes the work. Package moves and runtime changes land separately.
 
-## Audit baseline
+## Current inventory
 
-The December 2026 development checkout audit inspected 217 package manifests and their runtime Python imports. It found 83 packages with direct requirements on 51 external distributions, 93 packages with direct requirements or published extras, and 216 packages with an external requirement reachable through default workspace dependencies. These figures describe the audited development checkout. Refresh them against `master` before implementing the migration, since the package layout and membership have changed. The scan excluded build and development requirements, and it did not resolve clean environments across supported platforms.
+The [per-package inventory](base-and-standards-runtime-dependencies.csv)
+covers the 606 active workspace members in layers 20, 30 and 40 at
+[6afeb2a753](https://github.com/swarmauri/swarmauri-sdk/commit/6afeb2a753a6edf5979693a04397ece1d1119364),
+including the storage changes in #6539. The previous development checkout
+covered 217 packages. The different scopes preclude a direct growth comparison.
 
-## Work items
+| Layer | Members | Direct external | Direct or optional external | Reachable external | Beyond core/base |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 20 base | 1 | 1 | 1 | 1 | 0 |
+| 30 kernel | 6 | 4 | 4 | 6 | 2 |
+| 40 standards | 599 | 256 | 266 | 596 | 150 |
+| Total | 606 | 261 | 271 | 603 | 152 |
 
-- [ ] Land the Starlette/FastAPI middleware cleanup. Use Swarmauri-owned dispatch protocols, verify incremental ASGI response streaming and cancellation, and keep framework-specific interoperability tests optional.
-- [ ] Remove the redundant kernel `toml` declaration and duplicate AWS identity requirements. Preserve compatibility extras. Verify the effective `h11` minimum and `pycparser` ceiling with clean resolution before changing either constraint.
-- [ ] Refresh the dependency inventory on `master`. Include published extras, platform markers, runtime imports, and incoming workspace edges. Check undeclared dependencies such as the base identity HTTP client and key loaders, plus Uvicorn, `h2`, and `websockets` transport backends.
-- [ ] Move provider and library-backed packages to community. Update the package index, workspace membership, citizenship registry, and facade extras together. Move Doc2Vec embedding and its vector store together.
-- [ ] Split protocol policy from backend code for JWT/JWS, X.509, signing, key providers, and transports. Start with the JWT middleware HMAC path so it can run without installing the default asymmetric JWS backends. Validate security behavior against the existing implementations and tests.
-- [ ] Extract YAML/TOML codecs, skill front-matter parsing, and NumPy interop from the base default runtime. Preserve existing data-format and vector behavior. Keep Python 3.10 TOML compatibility covered while support remains.
-- [ ] Slim the bundled standard kernel. Move provider clients, scientific and image adapters, console integrations, and optional utilities out of the default runtime. Replace the single SciPy Minkowski call with a parity-tested implementation or retire the deprecated component.
-- [ ] Propose the Pydantic foundation migration separately. Inventory validation, serialization, schemas, and component inheritance before changing the model boundary.
+Each count refers to packages. The direct requirements span 51 distinct
+external distributions. Counts include approved dependencies so that policy
+changes do not change the measured baseline.
 
-## Community candidates
+### How to refresh
 
-| Family | Candidates from the audit |
-| --- | --- |
-| Provider identity, billing, and models | The 12 vendor `swarmauri_auth_idp_*` packages, Stripe billing, PlayHT TTS, Groq-backed LlamaGuard, AWS EventStream, and the WIMSE agent integration. |
-| Hosted storage and messaging | GitHub and GitHub Release storage, GitHub loader, GitHub Release/MinIO/S3FS Git filters, MinIO/S3/S3FS/S3-over-SFTP storage, and RabbitMQ and Redis publishers. |
-| Scientific and document tooling | Doc2Vec embedding and vector store, NMF embedding, BeautifulSoup and YAKE parsers, Jinja2 prompts, Matplotlib tooling, and the NLTK accessibility evaluator. |
-| Concrete transport and crypto backends | HTTPX and `websockets` transports, and the Paramiko, GnuPG, and PyNaCl/PKCS#11 crypto adapters. Review the Uvicorn runner and shared `h2` engine as backend splits. |
+1. Read the members listed in `pkgs/pyproject.toml` and normalize project
+   names across all 817 workspace distributions at the pinned commit.
+2. Evaluate runtime requirement markers for CPython 3.12 on Linux x86-64.
+   Record external requirements in published extras separately. Exclude
+   build and development groups.
+3. Walk each member's default workspace edges, including explicitly requested
+   extras, until no new edges remain. Stop at external distributions. Record
+   incoming direct workspace dependents for each member. Repeat the walk
+   without following edges out of `swarmauri_standard` to isolate kernel costs.
+4. Compare against the active core/base external requirements of HTTPX,
+   NumPy, Pydantic, PyYAML and TOML. Review actual imports and clean wheel
+   installs before moving a package. Manifest analysis cannot establish
+   runtime usage, resolve external subdependencies or certify other platforms.
 
-## Completion checks
+## Placement decisions
 
-- Build wheels for the affected base and standards packages and inspect the generated runtime metadata.
-- Resolve clean installations across supported Python versions and relevant platform markers. Check the full dependency closure and separately test opt-in integrations.
-- Verify existing facade imports, plugin discovery, serialized models, and the public middleware dispatch contract. Run the repository’s package-isolated tests for migrated implementations.
+Standards may use `jsonschema` for JSON Schema validation, including through
+workspace dependencies. This allowance does not require adding it to base.
+A required third-party implementation outside the baseline and this exception
+places tools, agents and toolkits in community. Caller-supplied providers and
+unrequested optional extras do not count.
+
+Of 31 layer-40 tools, agents and toolkits beyond the baseline, 25 reach
+additional dependencies only via the standard kernel. Reassess these after
+the kernel cleanup. The six remaining cases have independent paths.
+
+| Distribution | Additional requirements outside kernel paths | Decision |
+| --- | --- | --- |
+| `swarmauri_agent_missingness` | pandas through the evaluator | Move to 50 |
+| `swarmauri_agent_wimse` | TBA JWT, WIMSE and JOSE integrations | Move to 50 |
+| `swarmauri_tool_matplotlib` | matplotlib and pandas | Move to 50 |
+| `swarmauri_agent_package_maintenance` | jsonschema | Keep in 40 |
+| `swarmauri_agent_runner` | jsonschema | Keep in 40 |
+| `swarmauri_tool_askuser` | jsonschema | Keep in 40 |
+
+## Phased implementation
+
+1. **Move the three confirmed integrations.** Update the workspace, catalog,
+   facade registration and extras, examples and README metadata together.
+   Test both WIMSE exports and both plotting tools. Verify installed entry
+   points and ensure the default facade does not pull in Matplotlib.
+2. **Reduce the standard kernel.** Trace consumers of HTTP, file, image and
+   numeric helpers. Remove duplicate requirements after checking effective
+   constraints, including h11 and pycparser. Measure the 25 kernel-only
+   cases again and document any remaining independent dependencies.
+3. **Isolate framework and provider integrations.** Check Starlette and
+   FastAPI middleware against SDK dispatch protocols, including incremental
+   ASGI response streaming and cancellation. Audit identity, billing,
+   messaging and transport providers, optional imports and remaining storage
+   adapters. Keep paired Doc2Vec packages together. Check reverse dependents
+   before moving each family.
+4. **Separate policy from backends.** Start with JWT middleware and its
+   optional signing providers. Preserve existing verification behavior and
+   run compatibility tests before splitting key, signing, X.509 and transport
+   adapters. Review Uvicorn, h2 and websockets requirements explicitly.
+5. **Narrow foundation dependencies.** Measure YAML and TOML parsing, skill
+   front matter and NumPy interoperability separately. Treat Pydantic as
+   its own design decision with an inventory of schema generation, model
+   inheritance, serialization and validation behavior.
+6. **Enforce placement in CI.** Compare manifests and runtime imports with
+   the approved baseline. Test transitive edges, explicit extras, platform
+   markers and the jsonschema exception. Report dependency paths for new
+   violations and require a documented owner for exceptions.
+
+For every phase, build wheels, inspect metadata and resolve clean default and
+opt-in installations on supported Python versions. Run isolated package
+tests, verify public imports, plugin discovery and serialized model round
+trips, then refresh the inventory against the resulting master commit.

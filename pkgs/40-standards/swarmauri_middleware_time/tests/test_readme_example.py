@@ -22,6 +22,7 @@ def test_readme_example_runs():
     )
 
     namespace: dict[str, object] = {"__name__": "__main__"}
+    pytest.importorskip("starlette")
     exec(example_block, namespace)
 
     response = namespace.get("response")

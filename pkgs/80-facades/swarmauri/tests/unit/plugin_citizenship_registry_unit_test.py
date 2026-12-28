@@ -169,3 +169,98 @@ def test_wimse_research_components_are_first_class(namespace, component):
         ]
         == f"swarmauri_agent_wimse.{component}"
     )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("model", ["BoundedLlamaModel", "QwenCoderModel"])
+def test_bounded_models_are_community_providers(model):
+    registry = PluginCitizenshipRegistry.SECOND_CLASS_REGISTRY
+    package = model.removesuffix("Model").lower()
+    assert registry[f"swarmauri.models.{model}"] == (
+        f"swarmauri_model_{package}.{model}"
+    )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "namespace,name,package",
+    [
+        ("tools", "SignImageTool", "swarmauri_tool_signimage"),
+        ("tools", "VerifyImageTool", "swarmauri_tool_verifyimage"),
+        (
+            "skills",
+            "ImageVerificationSkill",
+            "swarmauri_skill_image_verification",
+        ),
+    ],
+)
+def test_image_component_citizenship(namespace, name, package):
+    key = f"swarmauri.{namespace}.{name}"
+    registry = PluginCitizenshipRegistry
+    first = registry.FIRST_CLASS_REGISTRY
+    second = registry.SECOND_CLASS_REGISTRY
+    expected, other = (
+        (second, first) if namespace == "tools" else (first, second)
+    )
+    assert expected[key] == f"{package}.{name}"
+    assert key not in other
+    assert key not in registry.THIRD_CLASS_REGISTRY
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "key, target, expected",
+    [
+        (
+            "swarmauri.agents.ImageSkillAgent",
+            "swarmauri_agent_image_skill.ImageSkillAgent",
+            "second",
+        ),
+        (
+            "swarmauri.agents.ImageToolAgent",
+            "swarmauri_agent_image_tool.ImageToolAgent",
+            "second",
+        ),
+        (
+            "swarmauri.toolkits.ImageToolkit",
+            "swarmauri_toolkit_image.ImageToolkit",
+            "second",
+        ),
+        (
+            "swarmauri.toolkits.ReviewToolkit",
+            "swarmauri_toolkit_review.ReviewToolkit",
+            "second",
+        ),
+        (
+            "swarmauri.tools.GenerateImageTool",
+            "swarmauri_tool_generateimage.GenerateImageTool",
+            "second",
+        ),
+        (
+            "swarmauri.tools.InspectContentTool",
+            "swarmauri_tool_inspectcontent.InspectContentTool",
+            "first",
+        ),
+        (
+            "swarmauri.tools.SignContentTool",
+            "swarmauri_tool_signcontent.SignContentTool",
+            "first",
+        ),
+        (
+            "swarmauri.tools.VerifyContentTool",
+            "swarmauri_tool_verifycontent.VerifyContentTool",
+            "first",
+        ),
+    ],
+)
+def test_component_citizenship(key, target, expected):
+    registries = {
+        "first": PluginCitizenshipRegistry.FIRST_CLASS_REGISTRY,
+        "second": PluginCitizenshipRegistry.SECOND_CLASS_REGISTRY,
+        "third": PluginCitizenshipRegistry.THIRD_CLASS_REGISTRY,
+    }
+    assert {
+        level: entries[key]
+        for level, entries in registries.items()
+        if key in entries
+    } == {expected: target}

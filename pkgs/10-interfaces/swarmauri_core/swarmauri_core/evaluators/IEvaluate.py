@@ -1,4 +1,5 @@
-from abc import ABC, abstractmethod
+from abc import abstractmethod
+from .IEvaluator import IEvaluator
 from typing import Any
 
 from swarmauri_core.programs.IProgram import IProgram
@@ -16,7 +17,7 @@ class EvaluationError(Exception):
     """
 
 
-class IEvaluate(ABC):
+class IEvaluate(IEvaluator[IProgram, tuple[float, dict[str, Any]]]):
     """
     Interface for program evaluation functions.
 

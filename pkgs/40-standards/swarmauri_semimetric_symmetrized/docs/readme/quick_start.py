@@ -1,0 +1,3 @@
+from swarmauri_semimetric_symmetrized import SymmetrizedSemimetric
+
+print(SymmetrizedSemimetric.__name__)

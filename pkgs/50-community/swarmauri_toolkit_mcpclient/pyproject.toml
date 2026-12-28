@@ -1,11 +1,11 @@
 [project]
 name = "swarmauri_toolkit_mcpclient"
-version = "0.1.0"
+version = "0.1.1"
 description = "Discover and call Model Context Protocol server tools from Swarmauri agents."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
-requires-python = ">=3.10,<3.15"
+requires-python = ">=3.11,<3.16"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 keywords = [
     "swarmauri", "toolkit", "agents", "mcp", "model-context-protocol",
@@ -14,13 +14,15 @@ keywords = [
 classifiers = [
     "Development Status :: 1 - Planning",
     "License :: OSI Approved :: Apache Software License",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
+    "swarmauri_toolkit_client>=0.1.0",
+    "swarmauri_client_mcp>=0.1.0",
     "anyio>=4.7,<5",
     "httpx>=0.28.1,<1",
     "mcp>=1.30,<2",
@@ -35,6 +37,10 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 MCPToolkit = "swarmauri_toolkit_mcpclient:MCPToolkit"
 
 [tool.uv.sources]
+swarmauri_agent_tool = { workspace = true }
+swarmauri_llm_openai = { workspace = true }
+swarmauri_toolkit_client = { workspace = true }
+swarmauri_client_mcp = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_standard = { workspace = true }
 
@@ -46,7 +52,15 @@ requires = ["poetry-core>=1.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
-dev = ["pytest>=8.0", "ruff>=0.9.9", "swarmauri_standard; python_version >= '3.11'"]
+dev = [
+    "swarmauri_agent_tool>=0.1.0,<0.2",
+    "swarmauri_llm_openai",
+
+    "pytest>=8.0",
+    "ruff>=0.9.9",
+    "swarmauri_standard; python_version >= '3.11'",
+    "readme-standards==0.1.6; python_version >= '3.11'",
+]
 
 [tool.readme_standards]
 policy = "package-guide-v1"

@@ -7,7 +7,7 @@ from typing import BinaryIO
 
 import s3fs
 from swarmauri_base.git_filters.config import (
-    load_filter_config as load_peagen_toml,
+    load_filter_config,
 )
 from pydantic import SecretStr
 from swarmauri_base.ComponentBase import ComponentBase
@@ -75,13 +75,7 @@ class S3FSFilter(StorageAdapterBase, GitFilterBase):
         return self._fs.open(src, "rb")
 
     def upload_dir(self, src: str | os.PathLike, *, prefix: str = "") -> None:
-        base = Path(src)
-        for path in base.rglob("*"):
-            if path.is_file():
-                rel = path.relative_to(base).as_posix()
-                key = self.compose_key(prefix, rel)
-                with path.open("rb") as fh:
-                    self.upload(key, fh)
+        super().upload_dir(src, prefix=prefix)
 
     def iter_prefix(self, prefix: str):
         base = self._full_key(prefix)
@@ -113,7 +107,7 @@ class S3FSFilter(StorageAdapterBase, GitFilterBase):
         bucket = p.netloc
         prefix = p.path.lstrip("/")
 
-        cfg = load_peagen_toml()
+        cfg = load_filter_config()
         s3_cfg = cfg.get("storage", {}).get("filters", {}).get("s3fs", {})
 
         key = s3_cfg.get("key") or os.getenv("AWS_ACCESS_KEY_ID", "")

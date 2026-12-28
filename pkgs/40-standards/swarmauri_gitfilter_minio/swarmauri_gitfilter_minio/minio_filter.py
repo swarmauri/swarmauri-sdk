@@ -15,7 +15,7 @@ from minio.error import S3Error
 from pydantic import SecretStr
 
 from swarmauri_base.git_filters.config import (
-    load_filter_config as load_peagen_toml,
+    load_filter_config,
 )
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.storage import StorageAdapterBase
@@ -27,7 +27,7 @@ class MinioFilter(StorageAdapterBase, GitFilterBase):
     """Interact with MinIO for storing Git objects.
 
     Provides helpers to upload and download individual files or directory
-    trees, allowing Peagen to offload repository data to object storage.
+    trees, allowing Git to offload repository data to object storage.
     """
 
     def __init__(
@@ -136,13 +136,7 @@ class MinioFilter(StorageAdapterBase, GitFilterBase):
 
         RETURNS (None): This method does not return anything.
         """
-        base = Path(src)
-        for path in base.rglob("*"):
-            if path.is_file():
-                rel = path.relative_to(base).as_posix()
-                key = self.compose_key(prefix, rel)
-                with path.open("rb") as fh:
-                    self.upload(key, fh)
+        super().upload_dir(src, prefix=prefix)
 
     def iter_prefix(self, prefix: str):
         """Iterate over object keys matching a prefix.
@@ -193,7 +187,7 @@ class MinioFilter(StorageAdapterBase, GitFilterBase):
         bucket, *rest = p.path.lstrip("/").split("/", 1)
         prefix = rest[0] if rest else ""
 
-        cfg = load_peagen_toml()
+        cfg = load_filter_config()
         minio_cfg = cfg.get("storage", {}).get("filters", {}).get("minio", {})
 
         access_key = minio_cfg.get("access_key") or os.getenv(

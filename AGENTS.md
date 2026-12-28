@@ -8,12 +8,26 @@ Follow these high-level steps when updating this repository:
 - **Pull Requests** – ensure commits are well described and reference related issues if applicable.
 - **Default Branch** – the repository's default branch is `master`.
 
-Changes to the **peagen** package require additional validation steps detailed in
-`pkgs/40-standards/peagen/AGENTS.md`. Plugins should be instantiated directly;
+Plugins should be instantiated directly;
 avoid using the ``PluginManager`` unless explicitly directed otherwise.
 
-## Swarmauri & Tigrbl Package Requirements
+## Test placement
 
+Write new tests as pytest modules. Either of these approaches is valid.
+
+- Add a test to the owning package’s `tests/` directory.
+- Create or extend a standalone pytest plugin and place the test in its `src/` tree.
+
+A plugin is useful when several packages share the same checks.
+
+## Swarmauri Package Requirements
+
+- Every active Python package must declare `"readme-standards==0.1.6; python_version >= '3.11'"`
+  in its own `[dependency-groups].dev` list and configure
+  `[tool.readme_standards]` with `policy = "package-guide-v1"`. The workspace
+  dependency alone is insufficient. Follow the [README policy](tools/readme/POLICY.md)
+  and [contributor steps](CONTRIBUTING.md#package-readme-requirements) to maintain
+  examples, render generated regions and pass the package check before submitting.
 - All Swarmauri packages must include the Swarmauri SVG branding in their
   `README.md`, the completed badge set (downloads, hits, supported Python
   versions, license, and release version), a dedicated **Features** section,
@@ -23,14 +37,8 @@ avoid using the ``PluginManager`` unless explicitly directed otherwise.
   development-stage classifier, a descriptive summary, detailed keywords, and
   list Jacob Stewart `<jacob@swarmauri.com>` as an author (do not add the
   Swarmauri organization as a separate author entry).
-- Package metadata and documentation must communicate support for Python 3.10
-  through 3.14, and classifiers should be added accordingly.
-- When working on Tigrbl packages the same rules apply, but swap the branding
-  image with the Tigrbl SVG theme.
+- Set `requires-python = ">=3.11,<3.16"` and include a classifier for each
+  Python version from 3.11 through 3.15. Document the same supported range.
 - Branding asset locations:
   - Swarmauri theme SVG:
     `https://github.com/swarmauri/swarmauri-sdk/blob/3d4d1cfa949399d7019ae9d8f296afba773dfb7f/assets/swarmauri.brand.theme.svg`
-  - Tigrbl theme SVG:
-    `https://github.com/swarmauri/swarmauri-sdk/blob/a170683ecda8ca1c4f912c966d4499649ffb8224/assets/tigrbl.brand.theme.svg`
-- If you are unsure which branding to use, default to the Swarmauri SVG.
-

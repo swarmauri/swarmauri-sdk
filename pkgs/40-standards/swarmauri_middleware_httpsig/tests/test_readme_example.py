@@ -24,4 +24,5 @@ def test_readme_example_executes():
 
     code = match.group("code")
     exec_globals = {"__name__": "__main__"}
+    pytest.importorskip("starlette")
     exec(compile(code, str(README_PATH), "exec"), exec_globals)  # noqa: S102

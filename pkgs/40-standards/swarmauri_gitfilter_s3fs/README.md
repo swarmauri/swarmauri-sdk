@@ -3,11 +3,11 @@
 <!-- readme-standards:begin branding -->
 <p align="center"><a href="https://github.com/swarmauri/swarmauri-sdk"><img src="https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri.brand.theme.svg" alt="Swarmauri SDK" width="300"></a></p>
 <p align="center"><strong>swarmauri_gitfilter_s3fs</strong></p>
-<p align="center">S3 git filter for Peagen using s3fs</p>
+<p align="center">S3 git filter using s3fs</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_gitfilter_s3fs/"><img alt="pypi: swarmauri_gitfilter_s3fs" src="https://img.shields.io/pypi/v/swarmauri_gitfilter_s3fs?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_s3fs/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_s3fs/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_s3fs/pyproject.toml"><img alt="Source version: 0.11.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.1&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_s3fs/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_s3fs/pyproject.toml"><img alt="Layer: standards" src="https://img.shields.io/static/v1?label=Layer&amp;message=standards&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_s3fs/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_s3fs/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -33,18 +33,18 @@
 
 ### Summary
 
-Git filter implementation for Peagen that streams artifacts to Amazon S3 (or
+Git filter implementation that streams artifacts to Amazon S3 (or
 S3-compatible services) through ``s3fs``.  The filter registers as a
 ``StorageAdapter`` named ``S3FSFilter`` and supports the full git clean/smudge
 cycle by delegating reads and writes to the configured S3 bucket.
 
 ### Why This Package
 
-`swarmauri_gitfilter_s3fs` isolates this responsibility: S3 git filter for Peagen using s3fs. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_s3fs/swarmauri_gitfilter_s3fs/__init__.py) exposes `S3FSFilter`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
+`swarmauri_gitfilter_s3fs` isolates this responsibility: S3 git filter using s3fs. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_s3fs/swarmauri_gitfilter_s3fs/__init__.py) exposes `S3FSFilter`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
 
 ### When to Use
 
-Choose `swarmauri_gitfilter_s3fs` when your integration needs s3 git filter for Peagen using s3fs. Match the imports below to your application boundary and install its declared dependencies before using the example.
+Choose `swarmauri_gitfilter_s3fs` when your integration needs s3 git filter using s3fs. Match the imports below to your application boundary and install its declared dependencies before using the example.
 
 ### Features
 
@@ -55,13 +55,13 @@ Choose `swarmauri_gitfilter_s3fs` when your integration needs s3 git filter for 
   prefixes back onto disk with ``download_prefix``.
 - Lists existing objects under a prefix with ``iter_prefix`` to back git
   history reconstruction.
-- Reads configuration from ``peagen.toml`` (``[storage.filters.s3fs]``) or the
+- Reads configuration from ``swarmauri.toml`` (``[storage.filters.s3fs]``) or the
   ``AWS_*`` environment variables when instantiated through
   :meth:`S3FSFilter.from_uri`.
 
 ### Non-Goals
 
-`swarmauri_gitfilter_s3fs` owns s3 git filter for Peagen using s3fs. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
+`swarmauri_gitfilter_s3fs` owns s3 git filter using s3fs. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
 
 ---
 
@@ -69,7 +69,7 @@ Choose `swarmauri_gitfilter_s3fs` when your integration needs s3 git filter for 
 
 ### Prerequisites
 
-Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_s3fs/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `s3fs`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_s3fs/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `s3fs`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -195,7 +195,7 @@ parameters:
 - ``region_name`` ? Region for the endpoint.
 
 When using :meth:`S3FSFilter.from_uri`, the URI sets the ``bucket`` and
-``prefix`` while credentials are loaded from ``peagen.toml`` at
+``prefix`` while credentials are loaded from ``swarmauri.toml`` at
 ``[storage.filters.s3fs]`` (``key``, ``secret``, ``endpoint_url``, and
 ``region``).  Missing configuration falls back to
 ``AWS_ACCESS_KEY_ID``, ``AWS_SECRET_ACCESS_KEY``, ``AWS_ENDPOINT_URL``, and
@@ -215,7 +215,7 @@ Use the explicit `swarmauri_gitfilter_s3fs` imports documented below and keep co
 
 ### What It Owns
 
-`swarmauri_gitfilter_s3fs` is located in `standards` and owns s3 git filter for Peagen using s3fs. Source-declared APIs include `S3FSFilter`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_s3fs/pyproject.toml) records its direct dependency boundary.
+`swarmauri_gitfilter_s3fs` is located in `standards` and owns s3 git filter using s3fs. Source-declared APIs include `S3FSFilter`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_s3fs/pyproject.toml) records its direct dependency boundary.
 
 ### Public API and Import Surfaces
 
@@ -262,7 +262,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 ### Compatibility
 
-This source version of `swarmauri_gitfilter_s3fs` declares Python `>=3.10,<3.15`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+This source version of `swarmauri_gitfilter_s3fs` declares Python `>=3.11,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
 
 ---
 
@@ -292,7 +292,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 ### Why
 
-**Why select this package?** `swarmauri_gitfilter_s3fs` provides s3 git filter for Peagen using s3fs; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
+**Why select this package?** `swarmauri_gitfilter_s3fs` provides s3 git filter using s3fs; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
 
 ### How
 

@@ -96,3 +96,32 @@ theorem finiteHausdorffCost_eq {X : Type*} [MetricSpace X]
 #print axioms finiteHausdorffCost_eq
 
 end SwarmauriProofs
+
+-- Per-property exports
+namespace swarmauri_metric_hausdorff
+open SwarmauriProofs
+variable {X : Type*} [MetricSpace X]
+variable (x y z : TopologicalSpace.NonemptyCompacts X)
+theorem distance_M_nonnegative : 0 ≤ hausdorff x y := hausdorff_axioms.nonnegative x y
+theorem distance_M_zero_diagonal : hausdorff x x = 0 := (hausdorff_axioms.separates x x).mpr rfl
+theorem distance_M_separation : hausdorff x y = 0 → x = y := (hausdorff_axioms.separates x y).mp
+theorem distance_M_symmetry : hausdorff x y = hausdorff y x := hausdorff_axioms.symmetric x y
+theorem distance_M_triangle : hausdorff x z ≤ hausdorff x y + hausdorff y z := hausdorff_axioms.triangle x y z
+abbrev NonemptyList (X : Type*) := X × List X
+def image (u : NonemptyList X) : TopologicalSpace.NonemptyCompacts X :=
+  ⟨⟨{z | z ∈ u.1 :: u.2}, (List.finite_toSet _).isCompact⟩, ⟨u.1, by simp⟩⟩
+variable (u v w : NonemptyList X)
+theorem distance_P_nonnegative : 0 ≤ hausdorff (image u) (image v) := hausdorff_axioms.nonnegative _ _
+theorem distance_P_zero_diagonal : hausdorff (image u) (image u) = 0 := (hausdorff_axioms.separates _ _).mpr rfl
+theorem distance_P_symmetry : hausdorff (image u) (image v) = hausdorff (image v) (image u) := hausdorff_axioms.symmetric _ _
+theorem distance_P_triangle : hausdorff (image u) (image w) ≤ hausdorff (image u) (image v) + hausdorff (image v) (image w) := hausdorff_axioms.triangle _ _ _
+#print axioms distance_M_nonnegative
+#print axioms distance_M_zero_diagonal
+#print axioms distance_M_separation
+#print axioms distance_M_symmetry
+#print axioms distance_M_triangle
+#print axioms distance_P_nonnegative
+#print axioms distance_P_zero_diagonal
+#print axioms distance_P_symmetry
+#print axioms distance_P_triangle
+end swarmauri_metric_hausdorff

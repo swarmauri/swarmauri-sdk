@@ -29,4 +29,5 @@ def test_readme_basic_request_filtering_example_executes() -> None:
     """Execute the README's basic request filtering example."""
 
     namespace: dict[str, object] = {"__name__": "__main__"}
+    pytest.importorskip("starlette")
     exec(_extract_basic_request_filtering_example(), namespace)

@@ -1,0 +1,3 @@
+from swarmauri_quasimetric_directed_graph import DirectedGraphQuasimetric
+
+print(DirectedGraphQuasimetric.__name__)

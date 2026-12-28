@@ -1,0 +1,3 @@
+from swarmauri_semimetric_sorensen_dice import SorensenDiceSemimetric
+
+print(SorensenDiceSemimetric.__name__)

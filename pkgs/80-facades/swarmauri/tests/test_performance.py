@@ -1,4 +1,5 @@
 import importlib
+import os
 import random
 import string
 import sys
@@ -25,6 +26,24 @@ def restore_plugin_registries():
     invalidate_entry_point_cache()
 
 
+def test_first_class_registration(monkeypatch):
+    registry = PluginCitizenshipRegistry
+    monkeypatch.setattr(registry, "FIRST_CLASS_REGISTRY", {})
+    module = types.ModuleType("fixture_provider")
+    monkeypatch.setitem(sys.modules, module.__name__, module)
+    resource = "swarmauri.tools.Fixture"
+    registry.add_to_registry("first", resource, module.__name__)
+    assert (
+        importlib.import_module(registry.FIRST_CLASS_REGISTRY[resource])
+        is module
+    )
+
+
+@pytest.mark.perf
+@pytest.mark.skipif(
+    os.environ.get("SDK_FULL_REGISTRY", "1") != "1",
+    reason="Full provider sweep runs in the dedicated registry job",
+)
 def test_startup_and_first_class_registration_performance() -> None:
     start = time.perf_counter()
     importlib.import_module("swarmauri")
@@ -44,6 +63,11 @@ def test_startup_and_first_class_registration_performance() -> None:
         )
     registration_time = time.perf_counter() - start
 
+    assert PluginCitizenshipRegistry.FIRST_CLASS_REGISTRY
+    assert (
+        PluginCitizenshipRegistry.FIRST_CLASS_REGISTRY.items()
+        <= original_registry.items()
+    )
     PluginCitizenshipRegistry.FIRST_CLASS_REGISTRY = original_registry
 
     print(
@@ -51,8 +75,9 @@ def test_startup_and_first_class_registration_performance() -> None:
         f"{registration_time:.4f}s"
     )
 
-    assert startup_time >= 0
-    assert registration_time >= 0
+    assert registration_time < float(
+        os.environ.get("SDK_REGISTRY_BUDGET_SECONDS", "120")
+    )
 
 
 def test_namespace_startup_and_registration_of_random_classes():
@@ -97,9 +122,7 @@ def test_namespace_startup_and_registration_of_random_classes():
         f"Import10: {import_time:.4f}s",
     )
 
-    assert startup_time >= 0
-    assert registration_time >= 0
-    assert import_time >= 0
+    assert all(f"swarmauri.plugins.{name}" in sys.modules for name in names)
 
     for name, module_name in zip(names, module_names):
         sys.modules.pop(module_name, None)

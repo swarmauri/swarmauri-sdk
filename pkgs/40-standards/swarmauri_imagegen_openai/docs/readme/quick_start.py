@@ -1,0 +1,3 @@
+from swarmauri_imagegen_openai import OpenAIImgGenModel
+
+print(OpenAIImgGenModel.__name__)

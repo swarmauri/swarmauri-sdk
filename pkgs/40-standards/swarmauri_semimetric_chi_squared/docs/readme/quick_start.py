@@ -1,0 +1,3 @@
+from swarmauri_semimetric_chi_squared import ChiSquaredSemimetric
+
+print(ChiSquaredSemimetric.__name__)

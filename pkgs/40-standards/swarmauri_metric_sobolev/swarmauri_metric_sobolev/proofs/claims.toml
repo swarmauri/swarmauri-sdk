@@ -1,0 +1,64 @@
+project = "swarmauri-metric-sobolev"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "nonnegative"
+Domain = "equal-length real vectors with positive zeroth weight"
+ProposedTheorem = "swarmauri_metric_sobolev.distance_M_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "zero_diagonal"
+Domain = "equal-length real vectors with positive zeroth weight"
+ProposedTheorem = "swarmauri_metric_sobolev.distance_M_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "separation"
+Domain = "equal-length real vectors with positive zeroth weight"
+ProposedTheorem = "swarmauri_metric_sobolev.distance_M_separation"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "symmetry"
+Domain = "equal-length real vectors with positive zeroth weight"
+ProposedTheorem = "swarmauri_metric_sobolev.distance_M_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "triangle"
+Domain = "equal-length real vectors with positive zeroth weight"
+ProposedTheorem = "swarmauri_metric_sobolev.distance_M_triangle"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "nonnegative"
+Domain = "functions with a fixed linear sampling and derivative map"
+ProposedTheorem = "swarmauri_metric_sobolev.distance_P_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "zero_diagonal"
+Domain = "functions with a fixed linear sampling and derivative map"
+ProposedTheorem = "swarmauri_metric_sobolev.distance_P_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "symmetry"
+Domain = "functions with a fixed linear sampling and derivative map"
+ProposedTheorem = "swarmauri_metric_sobolev.distance_P_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "triangle"
+Domain = "functions with a fixed linear sampling and derivative map"
+ProposedTheorem = "swarmauri_metric_sobolev.distance_P_triangle"

@@ -1,11 +1,11 @@
 [project]
 name = "swarmauri_parser_bertembedding"
-version = "0.11.0"
+version = "0.11.1"
 description = "BERT-based dense embedding parser for Swarmauri with batch text encoding and document metadata vectors."
 license = "Apache-2.0"
 readme = "README.md"
 repository = "http://github.com/swarmauri/swarmauri-sdk"
-requires-python = ">=3.10,<3.15"
+requires-python = ">=3.11,<3.16"
 classifiers = [
     "Natural Language :: English",
     "Development Status :: 3 - Alpha",
@@ -19,14 +19,16 @@ classifiers = [
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
+    "swarmauri_document_default>=0.1.0,<0.2",
+
     "transformers>=4.45.0",
     "torch",
     "swarmauri_core",
@@ -49,6 +51,7 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_document_default = { workspace = true }
 torch = { index = "pytorch-cpu", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }
 swarmauri_tests_pylicense = { workspace = true }
 swarmauri_core = { workspace = true }
@@ -56,7 +59,7 @@ swarmauri_base = { workspace = true }
 swarmauri_standard = { workspace = true }
 
 [tool.pytest.ini_options]
-addopts = "--pylicense-accept-deps=tqdm"
+addopts = "--pylicense-accept-deps=huggingface-hub,tqdm"
 norecursedirs = ["combined", "scripts"]
 markers = [
     "test: standard test",
@@ -132,6 +135,9 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    # The 0.36.2 wheel ships Apache-2.0 in licenses/LICENSE but reports "Apache".
+    # Review the license again before changing this test pin or its pytest exception.
+    "huggingface-hub==2.8.0",
     "swarmauri_tests_pylicense",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",

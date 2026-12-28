@@ -1,0 +1,5 @@
+from inspect import signature
+
+from swarmauri_innerproduct_frobeniusreal import FrobeniusRealInnerProduct
+
+print(signature(FrobeniusRealInnerProduct.compute))

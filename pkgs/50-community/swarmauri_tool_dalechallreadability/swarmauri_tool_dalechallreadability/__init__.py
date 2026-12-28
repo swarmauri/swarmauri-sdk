@@ -2,7 +2,7 @@ from .DaleChallReadabilityTool import (
     DaleChallReadabilityTool as DaleChallReadabilityTool,
 )
 
-__version__ = "0.6.0.dev26"
+__version__ = "0.11.1"
 __long_desc__ = """
 
 # Swarmauri DaleChallReadability Tool Plugin

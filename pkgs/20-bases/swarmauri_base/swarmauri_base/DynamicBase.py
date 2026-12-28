@@ -15,13 +15,13 @@ All classes and methods in this module use Spacy-style docstrings.
 import builtins
 import functools
 from collections.abc import Callable
+from contextlib import ExitStack, contextmanager
 from threading import Lock
 from typing import (
     Annotated,
     Any,
     ClassVar,
     Literal,
-    Optional,
     TypeVar,
     Union,
     get_args,
@@ -29,11 +29,18 @@ from typing import (
 )
 
 from pydantic import BaseModel, ConfigDict, Field
-from swarmauri_typing import UnionFactory, UnionFactoryMetadata
+from swarmauri_typing import (
+    IntersectionFactory,
+    IntersectionFactoryMetadata,
+    UnionFactory,
+    UnionFactoryMetadata,
+)
+from pydantic_core import core_schema
 
 from swarmauri_base.glogging import glogger
 
 T = TypeVar("T", bound="DynamicBase")
+M = TypeVar("M")
 
 
 class DynamicBase(BaseModel):
@@ -217,396 +224,181 @@ class DynamicBase(BaseModel):
                 continue
             annotations = getattr(base, "__annotations__", {})
             for field_name, field_annotation in annotations.items():
+                if isinstance(field_annotation, str):
+                    # Pydantic resolves postponed annotations and lifts
+                    # Annotated metadata onto the field during construction.
+                    field = model_class.model_fields.get(field_name)
+                    if field is not None:
+                        field_annotation = field.rebuild_annotation()
                 if cls._field_contains_subclass_union(field_annotation):
-                    # Extract parent classes from the annotation.
-                    parent_classes = cls._extract_parent_classes_from_field(
-                        field_annotation
+                    union_fields[field_name] = (
+                        cls._update_annotation_recursively(field_annotation)
                     )
-                    for parent in parent_classes:
-                        # Calculate the updated union type.
-                        new_type = cls._update_annotation_recursively(
-                            field_annotation, parent
-                        )
-                        union_fields[field_name] = new_type
+                else:
+                    # A concrete field or protocol shadows the parent union.
+                    union_fields.pop(field_name, None)
         return union_fields
 
     @classmethod
     @functools.cache
     def _field_contains_subclass_union(cls, field_annotation) -> bool:
-        """
-        Determine if the field annotation contains a UnionFactory or
-        UnionFactoryMetadata.
-
-        Parameters:
-            field_annotation: The type annotation to inspect.
-
-        Returns:
-            bool: True if the annotation contains UnionFactoryMetadata, False
-            otherwise.
-        """
-        if type(field_annotation).__name__ == "UnionFactoryMetadata":
-            glogger.debug(
-                "Detected UnionFactoryMetadata directly in field: %s",
-                field_annotation,
-            )
-            return True
-
+        """Only registry unions need their member lists refreshed."""
         origin = get_origin(field_annotation)
         args = get_args(field_annotation)
-        glogger.debug(
-            "Checking field annotation. Origin: %s, Args: %s", origin, args
-        )
-
         if origin is Annotated:
-            for arg in args:
-                if type(arg).__name__ == "UnionFactoryMetadata":
-                    glogger.debug(
-                        "Field has UnionFactoryMetadata for: %s",
-                        getattr(arg, "data", arg),
-                    )
-                    return True
-                if cls._field_contains_subclass_union(arg):
-                    glogger.debug(
-                        "Annotated field contains UnionFactory in: %s", arg
-                    )
-                    return True
-        elif origin in {
-            Union,
-            list,
-            list,
-            dict,
-            dict,
-            set,
-            set,
-            tuple,
-            tuple,
-            Optional,
-        }:
-            for arg in args:
-                if cls._field_contains_subclass_union(arg):
-                    glogger.debug(
-                        "Container field %s contains UnionFactory in its "
-                        "arguments.",
-                        field_annotation,
-                    )
-                    return True
-
-        glogger.debug(
-            (
-                "Field annotation %s does not contain UnionFactory or "
-                "UnionFactoryMetadata."
-            ),
-            field_annotation,
+            return any(
+                isinstance(arg, UnionFactoryMetadata) for arg in args[1:]
+            )
+        return origin in (Union, list, dict, set, tuple) and any(
+            cls._field_contains_subclass_union(arg) for arg in args
         )
-        return False
 
     @classmethod
-    @functools.cache
-    def _extract_parent_classes_from_field(
-        cls, field_annotation
-    ) -> list[builtins.type["DynamicBase"]]:
-        """
-        Extract parent DynamicBase classes from a field annotation.
-
-        Parameters:
-            field_annotation: The type annotation to inspect.
-
-        Returns:
-            List[Type[DynamicBase]]: A list of parent classes extracted from
-            the annotation.
-        """
-        glogger.debug(
-            "Extracting resource types from field annotation: %s",
-            field_annotation,
-        )
-        parent_classes = []
-        try:
-            origin = get_origin(field_annotation)
-            args = get_args(field_annotation)
-            glogger.debug(
-                "Extraction details - Origin: %s, Args: %s", origin, args
-            )
-            if origin is Annotated:
-                # Skip the first argument (base type) and process metadata.
-                for arg in args[1:]:
-                    glogger.debug("Annotated metadata encountered: %s", arg)
-                    if type(arg).__name__ == "UnionFactoryMetadata":
-                        parent_classes.append(arg.data)
-                    else:
-                        parent_classes.extend(
-                            cls._extract_parent_classes_from_field(arg)
-                        )
-            elif origin in {
-                Union,
-                list,
-                list,
-                dict,
-                dict,
-                set,
-                set,
-                tuple,
-                tuple,
-                Optional,
-            }:
-                for arg in args:
-                    glogger.debug("Processing container argument: %s", arg)
-                    parent_classes.extend(
-                        cls._extract_parent_classes_from_field(arg)
-                    )
-            glogger.debug("Extracted parent classes: %s", parent_classes)
-            return parent_classes
-        except TypeError as e:
-            glogger.error("TypeError while extracting resource types: %s", e)
-            return parent_classes
-
-    @classmethod
-    def _determine_new_type(cls, field_annotation, parent_class):
-        """
-        Determine a new type annotation for a field based on the parent class.
-
-        Parameters:
-            field_annotation: The original field annotation.
-            parent_class: The parent DynamicBase class to consider.
-
-        Returns:
-            The updated type annotation incorporating the subclass union.
-        """
-        glogger.debug(
-            "Determining new type for field %s with parent %s",
-            field_annotation,
-            parent_class,
-        )
-        try:
-            origin = get_origin(field_annotation)
-            args = get_args(field_annotation)
-            is_optional = False
-
-            # Handle Optional[...] (i.e. Union[..., None])
-            if origin is Union and type(None) in args:
-                glogger.debug(f"\n\norigin - {args}\n\n")
-                non_none_args = [arg for arg in args if arg is not type(None)]
-                if len(non_none_args) == 1:
-                    field_annotation = non_none_args[0]
-                    origin = get_origin(field_annotation)
-                    args = get_args(field_annotation)
-                    is_optional = True
-
-            # If Annotated, preserve metadata while removing previous
-            # UnionFactoryMetadata.
-            if origin is Annotated:
-                glogger.debug(f"\n\nAnnotated - {args}")
-                base_type = args[0]
-                union_factory_metadata = args[1]
-                glogger.debug(f"Annotated - {union_factory_metadata}\n\n")
-                metadata = [
-                    m
-                    for m in args[1:]
-                    if not isinstance(m, UnionFactoryMetadata)
-                ]
-                metadata.append(cls._subclass_union_factory[parent_class])
-                field_annotation = Annotated[tuple([base_type, *metadata])]
-
-            # Generate the subclass union using the instance's UnionFactory.
-            if union_factory_metadata.name == "full_union":
-                union_type = cls._full_union_factory[parent_class]
-            else:
-                union_type = cls._subclass_union_factory[parent_class]
-
-            # Reapply Optional if needed.
-            new_type = (
-                Union[union_type, type(None)] if is_optional else union_type
-            )
-            glogger.debug(
-                "Determined new type for:\n\t field %s \n\t with parent %s "
-                "\n\t to be %s \n",
-                field_annotation,
-                parent_class,
-                new_type,
-            )
-            return new_type
-        except TypeError as e:
-            glogger.error("TypeError in _determine_new_type: %s", e)
-            return field_annotation
-
-    ###############################################################
-    # Helpers to Generate Field Updates
-    ###############################################################
-
-    @classmethod
-    def _update_annotation_recursively(cls, annotation, parent_class) -> Any:
-        """
-        Recursively update a type annotation by replacing any Annotated block
-        containing
-        UnionFactoryMetadata with an updated type based on the parent class.
-
-        Parameters:
-            annotation: The original type annotation.
-            parent_class: The parent DynamicBase class to consider.
-
-        Returns:
-            The updated type annotation.
-        """
-        glogger.debug(
-            "Recursively updating annotation %s with parent %s",
-            annotation,
-            parent_class,
-        )
-        origin = get_origin(annotation)
-        if origin is Annotated:
-            return cls._determine_new_type(annotation, parent_class)
-        elif origin in {
-            Union,
-            list,
-            list,
-            dict,
-            dict,
-            set,
-            set,
-            tuple,
-            tuple,
-            Optional,
-        }:
-            args = get_args(annotation)
-            new_args = tuple(
-                cls._update_annotation_recursively(arg, parent_class)
-                for arg in args
-            )
-            try:
-                if origin is Union:
-                    return Union[new_args]
-                else:
-                    return origin[new_args]
-            except Exception:
-                return annotation
-        else:
+    def _update_annotation_recursively(cls, annotation) -> Any:
+        """Resolve each union independently and preserve sibling types."""
+        if not cls._field_contains_subclass_union(annotation):
             return annotation
 
-    @classmethod
-    def _generate_models_with_fields(
-        cls,
-    ) -> dict[builtins.type[BaseModel], dict[str, Any]]:
-        """
-        Generate a mapping of model classes to their fields with updated type
-        annotations.
+        origin = get_origin(annotation)
+        args = get_args(annotation)
+        if origin is Annotated:
+            metadata = next(
+                arg
+                for arg in args[1:]
+                if isinstance(arg, UnionFactoryMetadata)
+            )
+            factory = (
+                cls._full_union_factory
+                if metadata.name == "full_union"
+                else cls._subclass_union_factory
+            )
+            return factory[metadata.data]
 
-        Returns:
-            Dict[Type[BaseModel], Dict[str, Any]]:
-                A dictionary mapping each model class to a dictionary of its
-                fields and their new type annotations.
-        """
-        glogger.debug(
-            "Generating models with updated field annotations from the "
-            "unified registry."
+        updated = tuple(
+            cls._update_annotation_recursively(arg) for arg in args
         )
-        models_with_fields: dict[type[BaseModel], dict[str, Any]] = {}
-
-        # Process each base model in the registry.
-        for model_name, entry in cls._registry.items():
-            base_model = entry["model_cls"]
-            models_with_fields.setdefault(base_model, {})
-            for field_name, field_info in base_model.model_fields.items():
-                field_annotation = base_model.__annotations__.get(field_name)
-                if not field_annotation:
-                    continue
-                if not cls._field_contains_subclass_union(field_annotation):
-                    continue
-                parent_classes = cls._extract_parent_classes_from_field(
-                    field_annotation
-                )
-                glogger.debug(
-                    "Parent classes for field %s: %s",
-                    field_name,
-                    parent_classes,
-                )
-                for parent in parent_classes:
-                    new_type = cls._update_annotation_recursively(
-                        field_annotation, parent
-                    )
-                    models_with_fields[base_model][field_name] = new_type
-
-            # Process each subtype registered under the base model.
-            for subtype in entry["subtypes"].values():
-                models_with_fields.setdefault(subtype, {})
-                for field_name, field_info in subtype.model_fields.items():
-                    field_annotation = subtype.__annotations__.get(field_name)
-                    if not field_annotation:
-                        continue
-                    if not cls._field_contains_subclass_union(
-                        field_annotation
-                    ):
-                        continue
-                    parent_classes = cls._extract_parent_classes_from_field(
-                        field_annotation
-                    )
-                    glogger.debug(
-                        "Parent classes for field %s in subtype %s: %s",
-                        field_name,
-                        subtype.__name__,
-                        parent_classes,
-                    )
-                    for parent in parent_classes:
-                        new_type = cls._update_annotation_recursively(
-                            field_annotation, parent
-                        )
-                        models_with_fields[subtype][field_name] = new_type
-
-        glogger.debug("Completed generating models with updated fields.")
-        return models_with_fields
+        return origin[updated]
 
     @classmethod
-    def _recreate_models(cls):
-        """Rebuild registered ``pydantic`` models after registry changes."""
-        with cls._lock:
-            models_with_fields = cls._generate_models_with_fields()
-            glogger.debug(
-                "Recreating models with updated fields: %s", models_with_fields
-            )
+    def _registered_models(cls):
+        """Keep insertion order and deduplicate multiple registrations."""
+        models = {}
+        for entry in cls._registry.values():
+            if entry.get("mixin"):
+                continue
+            base = entry["model_cls"]
+            if base is not BaseModel and issubclass(base, BaseModel):
+                models[base] = None
+            for subtype in entry["subtypes"].values():
+                models[subtype] = None
+        return models
 
-            # Now, for every registered model (base or subtype), merge in union
-            # updates
-            for model_class in models_with_fields.keys():
-                if model_class.__name__ != "BaseModel":
-                    # Merge in any inherited union field updates:
-                    merged_union_fields = cls._collect_union_field_updates(
-                        model_class
+    @staticmethod
+    def _schema_dependencies(model):
+        """Read resolved fields, including metadata lifted out of Annotated."""
+        parents = set()
+        nested = set()
+        intersection = False
+        pending = []
+        for field in model.model_fields.values():
+            pending.append(field.annotation)
+            pending.extend(field.metadata)
+        while pending:
+            item = pending.pop()
+            if isinstance(item, UnionFactoryMetadata):
+                parents.add(item.data)
+            elif isinstance(item, IntersectionFactoryMetadata):
+                intersection = True
+            elif isinstance(item, type) and issubclass(item, BaseModel):
+                nested.add(item)
+            else:
+                pending.extend(get_args(item))
+        return parents, nested, intersection
+
+    @classmethod
+    def _recreate_models(cls, previous=None, changed=None):
+        """Rebuild affected schemas before the models that embed them.
+
+        Registrations only append. No dependency cache survives a rollback,
+        a registry replacement or resolution of a forward reference.
+        """
+        models = cls._registered_models()
+        dirty = set()
+        dependencies = {}
+        consumers = {}
+        for model in models:
+            parents, nested, intersection = cls._schema_dependencies(model)
+            # Resolved annotations still contain the old union. Include
+            # newly registered members before building the enclosing schema.
+            for name in parents:
+                entry = cls._registry.get(name)
+                if entry:
+                    nested.update(entry["subtypes"].values())
+            dependencies[model] = nested
+            for child in nested:
+                consumers.setdefault(child, set()).add(model)
+            if (
+                previous is None
+                or model not in previous
+                or not model.__pydantic_complete__
+                or parents.intersection(changed)
+                or (intersection and changed)
+            ):
+                dirty.add(model)
+
+        pending = list(dirty)
+        while pending:
+            for consumer in consumers.get(pending.pop(), ()):
+                if consumer not in dirty:
+                    dirty.add(consumer)
+                    pending.append(consumer)
+
+        def refresh(model):
+            if model not in dirty:
+                return
+            dirty.remove(model)  # Break recursive model cycles.
+            for child in dependencies[model]:
+                refresh(child)
+            for name, updated in cls._collect_union_field_updates(
+                model
+            ).items():
+                if name in model.model_fields:
+                    model.model_fields[name].annotation = updated
+            # Forward references can remain unresolved until later imports.
+            model.model_rebuild(force=True, raise_errors=False)
+
+        for model in models:
+            refresh(model)
+
+    @classmethod
+    @contextmanager
+    def _registration(cls):
+        """Undo new entries before restoring schemas on a failed rebuild."""
+        with cls._lock, ExitStack() as rollback:
+            previous = cls._registered_models()
+            # A new namespace or appended subtype invalidates its unions.
+            sizes = {
+                key: len(entry["subtypes"])
+                for key, entry in cls._registry.items()
+            }
+            yield rollback
+            try:
+                changed = {
+                    key
+                    for key, entry in cls._registry.items()
+                    if sizes.get(key) != len(entry["subtypes"])
+                }
+                cls._recreate_models(previous, changed)
+            except Exception:
+                rollback.close()
+                try:
+                    cls._recreate_models()
+                except Exception:
+                    glogger.exception(
+                        "Failed to restore previous model schemas"
                     )
-                    for field_name, new_type in merged_union_fields.items():
-                        if field_name in model_class.model_fields:
-                            original_type = model_class.model_fields[
-                                field_name
-                            ].annotation
-                            # Only update if there's a change.
-                            if original_type != new_type:
-                                model_class.model_fields[
-                                    field_name
-                                ].annotation = new_type
-                                glogger.debug(
-                                    (
-                                        "Merged union update for field '%s' "
-                                        "in model '%s' from '%s' "
-                                        "to '%s'"
-                                    ),
-                                    field_name,
-                                    model_class.__name__,
-                                    original_type,
-                                    new_type,
-                                )
-                    try:
-                        model_class.model_rebuild(force=True)
-                        glogger.debug(
-                            "Rebuilt model '%s'.", model_class.__name__
-                        )
-                    except Exception as e:
-                        glogger.error(
-                            "Error rebuilding '%s': %s",
-                            model_class.__name__,
-                            e,
-                        )
-
-            glogger.debug(
-                "All models have been successfully recreated following the "
-                "dependency chain."
-            )
+                raise
+            rollback.pop_all()
 
     ###############################################################
     # Registration Decorators
@@ -615,30 +407,34 @@ class DynamicBase(BaseModel):
     @classmethod
     def register_model(
         cls,
-    ) -> Callable[[builtins.type[BaseModel]], builtins.type[BaseModel]]:
+        *,
+        mixin: bool = False,
+    ) -> Callable[[builtins.type[M]], builtins.type[M]]:
         """
-        Decorator to register a base model in the unified registry.
+        Register a model, or a constraint-only mixin with no subtype namespace.
 
         Returns:
             Callable: A decorator function that registers the model class.
         """
 
-        def decorator(model_cls: type[BaseModel]):
+        def decorator(model_cls: builtins.type[M]) -> builtins.type[M]:
             """Register ``model_cls`` as a base model."""
-            model_name = model_cls.__name__
-            if model_name in cls._registry:
-                glogger.warning(
-                    "Model '%s' is already registered; skipping duplicate.",
-                    model_name,
-                )
-                return model_cls
+            with DynamicBase._registration() as rollback:
+                model_name = model_cls.__name__
+                if model_name in cls._registry:
+                    glogger.warning(
+                        "Skipping duplicate model '%s'.",
+                        model_name,
+                    )
+                    return model_cls
 
-            cls._registry[model_name] = {
-                "model_cls": model_cls,
-                "subtypes": {},
-            }
-            glogger.debug("Registered base model '%s'.", model_name)
-            DynamicBase._recreate_models()
+                cls._registry[model_name] = {
+                    "model_cls": model_cls,
+                    "mixin": mixin,
+                    "subtypes": {},
+                }
+                rollback.callback(cls._registry.pop, model_name)
+                glogger.debug("Registered base model '%s'.", model_name)
             return model_cls
 
         return decorator
@@ -659,8 +455,8 @@ class DynamicBase(BaseModel):
         Parameters:
             resource_type (Optional[Union[Type[T], List[Type[T]]]]):
                 The base model(s) under which to register the subtype. If None,
-                all direct base classes (except DynamicBase)
-                are used.
+                direct bases and registered ancestors are used. Mixins
+                participate in constraints but never own subtype entries.
             type_name (Optional[str]): An optional custom type name for the
             subtype.
 
@@ -672,63 +468,106 @@ class DynamicBase(BaseModel):
             """Register ``subclass`` as a subtype."""
             if resource_type is None:
                 resource_types = [
-                    base for base in subclass.__bases__ if base is not cls
+                    base
+                    for base in subclass.__mro__[1:]
+                    if base not in (DynamicBase, BaseModel, object)
+                    and (
+                        base in subclass.__bases__
+                        or cls._registry.get(base.__name__, {}).get(
+                            "model_cls"
+                        )
+                        is base
+                    )
                 ]
             elif not isinstance(resource_type, list):
                 resource_types = [resource_type]
             else:
                 resource_types = resource_type
 
-            for rt in resource_types:
-                if not issubclass(subclass, rt):
-                    raise TypeError(
-                        f"'{subclass.__name__}' must be a subclass of "
-                        f"'{rt.__name__}'."
+            with DynamicBase._registration() as rollback:
+                for rt in resource_types:
+                    if not issubclass(subclass, rt):
+                        raise TypeError(
+                            f"'{subclass.__name__}' must be a subclass of "
+                            f"'{rt.__name__}'."
+                        )
+                    if cls._registry.get(rt.__name__, {}).get("mixin"):
+                        continue
+                    final_type_name = type_name or getattr(
+                        subclass, "_type", subclass.__name__
                     )
-                final_type_name = type_name or getattr(
-                    subclass, "_type", subclass.__name__
-                )
-                base_model_name = rt.__name__
+                    base_model_name = rt.__name__
 
-                if base_model_name not in cls._registry:
-                    cls._registry[base_model_name] = {
-                        "model_cls": rt,
-                        "subtypes": {},
-                    }
+                    if base_model_name not in cls._registry:
+                        cls._registry[base_model_name] = {
+                            "model_cls": rt,
+                            "subtypes": {},
+                        }
+                        rollback.callback(cls._registry.pop, base_model_name)
+                        glogger.debug(
+                            "Created new registry entry for base model '%s'.",
+                            base_model_name,
+                        )
+
+                    subtypes_dict = cls._registry[base_model_name]["subtypes"]
+                    if final_type_name in subtypes_dict:
+                        glogger.warning(
+                            "Skipping duplicate type '%s' under '%s'.",
+                            final_type_name,
+                            base_model_name,
+                        )
+                        continue
+
+                    subtypes_dict[final_type_name] = subclass
+                    rollback.callback(subtypes_dict.pop, final_type_name)
                     glogger.debug(
-                        "Created new registry entry for base model '%s'.",
-                        base_model_name,
-                    )
-
-                subtypes_dict = cls._registry[base_model_name]["subtypes"]
-                if final_type_name in subtypes_dict:
-                    glogger.warning(
-                        (
-                            "Type '%s' already exists under '%s'; skipping "
-                            "duplicate."
-                        ),
+                        "Registered '%s' as '%s' under '%s'.",
+                        subclass.__name__,
                         final_type_name,
                         base_model_name,
                     )
-                    continue
 
-                subtypes_dict[final_type_name] = subclass
-                glogger.debug(
-                    "Registered '%s' as '%s' under '%s'.",
-                    subclass.__name__,
-                    final_type_name,
-                    base_model_name,
-                )
-
-            DynamicBase._recreate_models()
             return subclass
 
         return decorator
 
 
 ###########################################
-# Exports: Subclass Union
+# Registry-backed annotations
 ###########################################
+def _registered_subtypes():
+    """Yield registered subtypes across all namespaces."""
+    for entry in DynamicBase._registry.values():
+        yield from entry["subtypes"].values()
+
+
+class _SubclassConstraints(IntersectionFactoryMetadata):
+    """Resolve the intersection again whenever Pydantic rebuilds a model."""
+
+    def __get_pydantic_core_schema__(self, source, handler):
+        matches = self.matches(_registered_subtypes())
+        if not matches:
+            return core_schema.no_info_plain_validator_function(
+                self._reject,
+            )
+        return handler.generate_schema(
+            Annotated[Union[matches], Field(discriminator="type")]
+        )
+
+    def __get_pydantic_json_schema__(self, schema, handler):
+        if schema["type"] == "function-plain":
+            # No JSON value can satisfy an empty intersection.
+            return {"not": {}}
+        return handler(schema)
+
+    def _reject(self, value):
+        names = ", ".join(base.__name__ for base in self.classes)
+        raise ValueError(f"No registered subtype satisfies {names}")
+
+
+SubclassIntersection = IntersectionFactory(
+    _registered_subtypes, _SubclassConstraints
+)
 DynamicBase._set_subclass_union_factory()
 DynamicBase._set_full_union_factory()
 SubclassUnion = DynamicBase._get_subclass_union_factory()

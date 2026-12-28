@@ -1,0 +1,3 @@
+from swarmauri_measurement_ratioofsums import RatioOfSumsMeasurement
+
+print(RatioOfSumsMeasurement.__name__)

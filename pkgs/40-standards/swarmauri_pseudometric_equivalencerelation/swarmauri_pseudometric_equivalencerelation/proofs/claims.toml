@@ -1,0 +1,29 @@
+project = "swarmauri-pseudometric-equivalencerelation"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "nonnegative"
+Domain = "Values with a proved equivalence relation"
+ProposedTheorem = "swarmauri_pseudometric_equivalencerelation.distance_P_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "zero_diagonal"
+Domain = "Values with a proved equivalence relation"
+ProposedTheorem = "swarmauri_pseudometric_equivalencerelation.distance_P_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "symmetry"
+Domain = "Values with a proved equivalence relation"
+ProposedTheorem = "swarmauri_pseudometric_equivalencerelation.distance_P_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "triangle"
+Domain = "Values with a proved equivalence relation"
+ProposedTheorem = "swarmauri_pseudometric_equivalencerelation.distance_P_triangle"

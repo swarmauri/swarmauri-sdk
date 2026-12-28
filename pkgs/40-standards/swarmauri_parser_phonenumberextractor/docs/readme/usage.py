@@ -1,0 +1,5 @@
+from inspect import signature
+
+from swarmauri_parser_phonenumberextractor import PhoneNumberExtractorParser
+
+print(signature(PhoneNumberExtractorParser.parse))

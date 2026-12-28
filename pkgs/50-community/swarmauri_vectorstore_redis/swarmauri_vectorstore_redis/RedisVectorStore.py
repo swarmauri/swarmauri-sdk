@@ -26,9 +26,9 @@ from swarmauri_base.vector_stores.VectorStoreSaveLoadMixin import (
     VectorStoreSaveLoadMixin,
 )
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_embedding_doc2vec.Doc2VecEmbedding import Doc2VecEmbedding
-from swarmauri_standard.documents.Document import Document
-from swarmauri_standard.vectors.Vector import Vector
+from swarmauri_document_default import Document
+from swarmauri_similarity_cosine import CosineSimilarity
+from swarmauri_vector_default import Vector
 
 
 @ComponentBase.register_type(VectorStoreBase, "RedisVectorStore")
@@ -40,7 +40,9 @@ class RedisVectorStore(
     embedding_dimension: int = 8000  # Default embedding dimension
 
     # Private attributes
-    _embedder: Doc2VecEmbedding = PrivateAttr()
+    _similarity: CosineSimilarity = PrivateAttr(
+        default_factory=CosineSimilarity
+    )
     _redis_client: Optional[redis.Redis] = PrivateAttr(default=None)
 
     # Configuration attributes with default values
@@ -48,9 +50,15 @@ class RedisVectorStore(
     redis_port: int = 6379
     redis_password: Optional[str] = None
 
-    def __init__(self, **kwargs):
+    def __init__(self, *, embedder=None, **kwargs):
         super().__init__(**kwargs)
-        self._embedder = Doc2VecEmbedding(vector_size=self.embedding_dimension)
+        if embedder is None:
+            from swarmauri_embedding_doc2vec.Doc2VecEmbedding import (
+                Doc2VecEmbedding,
+            )
+
+            embedder = Doc2VecEmbedding(vector_size=self.embedding_dimension)
+        self._embedder = embedder
 
         # Initialize Redis client using class attributes
         self.connect()
@@ -232,31 +240,22 @@ class RedisVectorStore(
         self.add_documents([document])
 
     def cosine_similarity(self, vec1, vec2):
-        dot_product = np.dot(vec1, vec2)
-        norm_vec1 = np.linalg.norm(vec1)
-        norm_vec2 = np.linalg.norm(vec2)
-        if norm_vec1 == 0 or norm_vec2 == 0:
-            return 0
-        return dot_product / (norm_vec1 * norm_vec2)
+        # Preserve Redis's neutral score for missing vector magnitude.
+        if not np.any(vec1) or not np.any(vec2):
+            return 0.0
+        return self._similarity.similarity(vec1, vec2)
 
     def retrieve(self, query: str, top_k: int = 5) -> List[Document]:
         query_vector = self._embedder.infer_vector(query)
 
-        all_documents = self.get_all_documents()
-        # print("ALL DOCUMENTS ::::::::::::::::::::", all_documents[:10])
-        similarities = []
-        for doc in all_documents:
-            if doc.embedding is not None:
-                doc_vector = doc.embedding
-                # print("DOC VECTOR ::::::::::::::::::::",
-                # doc_vector.value[:10])
-                similarity = self.cosine_similarity(
-                    query_vector.value, doc_vector.value
-                )
-                similarities.append((doc, similarity))
-
-        similarities.sort(key=lambda x: x[1], reverse=True)
-        # print("SIMILARITIES ::::::::::::::::::::", similarities[:10])
-        top_documents = [doc for doc, _ in similarities[:top_k]]
-        # print(f"Found {len(top_documents)} similar documents.")
-        return top_documents
+        documents = [
+            doc
+            for doc in self.get_all_documents()
+            if doc.embedding is not None
+        ]
+        scores = [
+            self.cosine_similarity(query_vector.value, doc.embedding.value)
+            for doc in documents
+        ]
+        indices = self.top_k_indices(scores, top_k, descending=True)
+        return [documents[i] for i in indices]

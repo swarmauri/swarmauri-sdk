@@ -16,10 +16,13 @@ class GeminiToolSchemaConverter:
             for parameter in parameters
             if getattr(parameter, "required", False)
         ]
+        schema = getattr(tool, "input_schema", None)
         return {
             "name": tool.name,
             "description": getattr(tool, "description", None),
-            "parameters": {
+            "parameters": schema
+            if isinstance(schema, dict)
+            else {
                 "type": "object",
                 "properties": properties,
                 "required": required,

@@ -1,0 +1,5 @@
+from inspect import signature
+
+from swarmauri_dataconnector_googledrive import GoogleDriveDataConnector
+
+print(signature(GoogleDriveDataConnector.generate_authorization_url))

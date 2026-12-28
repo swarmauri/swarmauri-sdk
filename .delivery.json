@@ -1,0 +1,24 @@
+{
+  "catalog": "index.toml",
+  "checks": {
+    "circular_dependencies": true,
+    "dependencies": true,
+    "layer_boundaries": true,
+    "metadata": true,
+    "package_ci": true,
+    "pypi_environments": true,
+    "readme_standards": true
+  },
+  "extends": "python-workspace",
+  "release": {
+    "concurrency": 1,
+    "order": "dependency",
+    "registry": "pypi",
+    "verify_artifacts": true
+  },
+  "exclude_layers": [
+    "990_deprecated_unpublished",
+    "997_deprecated_pending_migration",
+    "999_deprecated_dead"
+  ]
+}

@@ -1,0 +1,5 @@
+from inspect import signature
+
+from swarmauri_semimetric_squared_euclidean import SquaredEuclideanSemimetric
+
+print(signature(SquaredEuclideanSemimetric.distance))

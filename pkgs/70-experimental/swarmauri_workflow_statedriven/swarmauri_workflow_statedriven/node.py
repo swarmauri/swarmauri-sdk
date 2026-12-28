@@ -2,6 +2,7 @@
 from __future__ import annotations
 from typing import Any, Dict, List, Optional
 import json
+import logging
 from swarmauri_workflow_statedriven.input_modes.base import InputMode
 from swarmauri_workflow_statedriven.input_modes.first import FirstInputMode
 from swarmauri_workflow_statedriven.join_strategies.base import JoinStrategy
@@ -14,6 +15,8 @@ from swarmauri_workflow_statedriven.merge_strategies.list_merge import (
 )
 from swarmauri_workflow_statedriven.state_manager import StateManager
 from swarmauri_workflow_statedriven.exceptions import WorkflowError
+
+logger = logging.getLogger(__name__)
 
 
 class Node:
@@ -55,9 +58,8 @@ class Node:
             ValueError if neither or both of agent/tool are provided.
         """
         if (agent is None) == (tool is None):
-            raise ValueError(
-                f"Node '{name}' requires exactly one of agent or tool"
-            )
+            message = f"Node '{name}' requires exactly one of agent or tool"
+            raise ValueError(message)
 
         self.name = name
         self.agent = agent
@@ -90,20 +92,16 @@ class Node:
             if isinstance(input_data, (dict, list)):
                 try:
                     input_data = json.dumps(input_data)
-                    res = self.agent.exec(input_data)
-                    print(res)
-                    return res
-                except Exception:
-                    res = self.agent.exec(input_data)
-                    print(res)
-                    return res
-            else:
-                res = self.agent.exec(input_data)
-                print(res)
-                return res
+                except (TypeError, ValueError, OverflowError, RecursionError):
+                    # Some agents accept Python objects directly. Only
+                    # conversion can fall back: exec may have side effects.
+                    pass
+            res = self.agent.exec(input_data)
+            logger.debug("node.execute.complete backend=agent")
+            return res
         if self.tool:
             res = self.tool.call(input_data)
-            print(res)
+            logger.debug("node.execute.complete backend=tool")
             return res
         raise WorkflowError(f"No execution backend for node '{self.name}'")
 
@@ -118,14 +116,23 @@ class Node:
         """
         if self.agent and hasattr(self.agent, "batch"):
             res = self.agent.batch(inputs)
-            print(res)
+            logger.debug(
+                "node.batch.complete backend=agent mode=native input_count=%d",
+                len(inputs),
+            )
             return res
         if self.tool and hasattr(self.tool, "batch"):
             res = self.tool.batch(inputs)
-            print(res)
+            logger.debug(
+                "node.batch.complete backend=tool mode=native input_count=%d",
+                len(inputs),
+            )
             return res
         res = [self.execute(item) for item in inputs]
-        print(res)
+        logger.debug(
+            "node.batch.complete mode=per_item input_count=%d",
+            len(inputs),
+        )
         return res
 
     def run(

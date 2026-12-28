@@ -2,8 +2,8 @@ import logging
 import time
 from typing import Any, Callable
 
-from starlette.exceptions import HTTPException
-from starlette.requests import Request
+from swarmauri_base.middlewares.http import HTTPException
+from swarmauri_base.middlewares.http import RequestProtocol as Request
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.middlewares.MiddlewareBase import MiddlewareBase
 

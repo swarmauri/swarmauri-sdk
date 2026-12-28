@@ -257,3 +257,19 @@ end ConcretePaths
 
 
 end SwarmauriWGS84
+
+-- Per-property exports
+namespace swarmauri_metric_wgs84
+open SwarmauriWGS84
+variable (x y z : Surface)
+theorem distance_M_nonnegative : 0 ≤ geodesic x y := geodesic_axioms.1 x y
+theorem distance_M_zero_diagonal : geodesic x x = 0 := (geodesic_axioms.2.1 x x).mpr rfl
+theorem distance_M_separation : geodesic x y = 0 → x = y := (geodesic_axioms.2.1 x y).mp
+theorem distance_M_symmetry : geodesic x y = geodesic y x := geodesic_axioms.2.2.1 x y
+theorem distance_M_triangle : geodesic x z ≤ geodesic x y + geodesic y z := geodesic_axioms.2.2.2 x y z
+#print axioms distance_M_nonnegative
+#print axioms distance_M_zero_diagonal
+#print axioms distance_M_separation
+#print axioms distance_M_symmetry
+#print axioms distance_M_triangle
+end swarmauri_metric_wgs84

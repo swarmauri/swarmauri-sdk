@@ -6,8 +6,8 @@
 <p align="center">Middleware for inspecting and filtering unsafe content using LlamaGuard</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_middleware_llamaguard/"><img alt="pypi: swarmauri_middleware_llamaguard" src="https://img.shields.io/pypi/v/swarmauri_middleware_llamaguard?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_llamaguard/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_llamaguard/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_llamaguard/pyproject.toml"><img alt="Source version: 0.11.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.1&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_llamaguard/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_llamaguard/pyproject.toml"><img alt="Layer: standards" src="https://img.shields.io/static/v1?label=Layer&amp;message=standards&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_llamaguard/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_llamaguard/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -46,7 +46,7 @@ Choose `swarmauri_middleware_llamaguard` when your integration needs middleware 
 ### Features
 
 - Real-time scanning of incoming request bodies and outgoing responses (including streaming responses).
-- Configurable language model injection ? provide your own :class:`~swarmauri_standard.llms.GroqModel` or let the middleware create one for you.
+- Configurable language model injection ? provide your own :class:`~swarmauri_llm_groq.GroqModel` or let the middleware create one for you.
 - Graceful degradation when no model is configured (traffic is allowed but logged).
 
 ### Non-Goals
@@ -59,7 +59,7 @@ Choose `swarmauri_middleware_llamaguard` when your integration needs middleware 
 
 ### Prerequisites
 
-Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_llamaguard/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `starlette`, `python-dotenv`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_llamaguard/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `starlette`, `python-dotenv`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -108,21 +108,12 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from starlette.applications import Starlette
-from starlette.middleware.base import BaseHTTPMiddleware
-from starlette.requests import Request
 from starlette.responses import JSONResponse
 
 from swarmauri_middleware_llamaguard import LlamaGuardMiddleware
 
 app = Starlette()
-middleware = LlamaGuardMiddleware()  # Uses GROQ_API_KEY from the environment
-
-
-async def llama_guard(request: Request, call_next):
-    return await middleware.dispatch(request, call_next)
-
-
-app.add_middleware(BaseHTTPMiddleware, dispatch=llama_guard)
+app.add_middleware(lambda downstream: LlamaGuardMiddleware(app=downstream))
 
 
 async def health_check(_request):
@@ -148,21 +139,12 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from starlette.applications import Starlette
-from starlette.middleware.base import BaseHTTPMiddleware
-from starlette.requests import Request
 from starlette.responses import JSONResponse
 
 from swarmauri_middleware_llamaguard import LlamaGuardMiddleware
 
 app = Starlette()
-middleware = LlamaGuardMiddleware()  # Uses GROQ_API_KEY from the environment
-
-
-async def llama_guard(request: Request, call_next):
-    return await middleware.dispatch(request, call_next)
-
-
-app.add_middleware(BaseHTTPMiddleware, dispatch=llama_guard)
+app.add_middleware(lambda downstream: LlamaGuardMiddleware(app=downstream))
 
 
 async def health_check(_request):
@@ -174,6 +156,8 @@ app.add_route("/health", health_check)
 <!-- readme-standards:end example.usage -->
 
 ### Configuration
+
+Install `swarmauri_middleware_llamaguard[groq]` for API key authentication. Callers that inject an LLM can omit this extra. A configured key with a missing provider raises an import error.
 
 Configure `swarmauri_middleware_llamaguard` through the APIs in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_llamaguard/swarmauri_middleware_llamaguard/__init__.py); its [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_llamaguard/pyproject.toml) describes installation requirements, not an implicit service configuration. No additional package-global configuration contract is inferred from dependencies.
 
@@ -237,7 +221,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 ### Compatibility
 
-This source version of `swarmauri_middleware_llamaguard` declares Python `>=3.10,<3.15`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+This source version of `swarmauri_middleware_llamaguard` declares Python `>=3.11,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
 
 ---
 
@@ -328,7 +312,6 @@ The middleware also accepts a custom language model implementation. The followin
 ```python
 # README Example: Basic request filtering
 from starlette.applications import Starlette
-from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 from starlette.testclient import TestClient
@@ -345,14 +328,9 @@ class StubGuardModel:
 
 
 app = Starlette()
-middleware = LlamaGuardMiddleware(llm=StubGuardModel())
-
-
-async def llama_guard(request: Request, call_next):
-    return await middleware.dispatch(request, call_next)
-
-
-app.add_middleware(BaseHTTPMiddleware, dispatch=llama_guard)
+app.add_middleware(
+    lambda downstream: LlamaGuardMiddleware(llm=StubGuardModel(), app=downstream)
+)
 
 async def echo(request: Request):
     return JSONResponse(await request.json())

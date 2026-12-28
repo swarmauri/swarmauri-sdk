@@ -1,12 +1,15 @@
 import pytest
 from httpx import ASGITransport, AsyncClient
-from starlette.applications import Starlette
-from starlette.requests import Request
-from starlette.responses import JSONResponse
-from starlette.routing import Route
 from swarmauri_core.middlewares.IMiddleware import ASGIApp, Message, Scope
 
 from swarmauri_base.middlewares.MiddlewareBase import MiddlewareBase
+from swarmauri_base.middlewares.http import RequestProtocol
+
+Starlette = pytest.importorskip("starlette.applications").Starlette
+JSONResponse = pytest.importorskip("starlette.responses").JSONResponse
+Route = pytest.importorskip("starlette.routing").Route
+
+pytestmark = [pytest.mark.i9n, pytest.mark.asyncio]
 
 
 class TrackingMiddleware(MiddlewareBase):
@@ -28,7 +31,7 @@ class TrackingMiddleware(MiddlewareBase):
         self.tracker.append(f"on_send:{message['type']}")
         return message
 
-    async def dispatch(self, request: Request, call_next):  # type: ignore[override]
+    async def dispatch(self, request: RequestProtocol, call_next):
         self.tracker.append("dispatch:before_call_next")
         response = await call_next(request)
         self.tracker.append("dispatch:after_call_next")
@@ -36,11 +39,10 @@ class TrackingMiddleware(MiddlewareBase):
         return response
 
 
-async def echo(request: Request) -> JSONResponse:
+async def echo(request):
     return JSONResponse({"payload": await request.json()})
 
 
-@pytest.mark.asyncio
 async def test_middleware_wrapping_starlette_app() -> None:
     tracker: list[str] = []
     app = Starlette(routes=[Route("/echo", echo, methods=["POST"])])
@@ -71,7 +73,6 @@ async def test_middleware_wrapping_starlette_app() -> None:
     ]
 
 
-@pytest.mark.asyncio
 async def test_middleware_added_to_starlette_stack() -> None:
     tracker: list[str] = []
     app = Starlette(routes=[Route("/echo", echo, methods=["POST"])])

@@ -1,5 +1,5 @@
 import pytest
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 from swarmauri_vectorstore_mlm.MlmVectorStore import MlmVectorStore
 
 
@@ -12,13 +12,15 @@ def test_ubc_resource():
 
 @pytest.mark.unit
 def test_ubc_type():
-    vs = MlmVectorStore()
+    embedding = object()
+    vs = MlmVectorStore(embedder=embedding)
+    assert vs.embedder is embedding
     assert vs.type == "MlmVectorStore"
 
 
 @pytest.mark.unit
 def test_serialization():
-    vs = MlmVectorStore()
+    vs = MlmVectorStore(embedder=object())
     assert vs.id == MlmVectorStore.model_validate_json(vs.model_dump_json()).id
 
 

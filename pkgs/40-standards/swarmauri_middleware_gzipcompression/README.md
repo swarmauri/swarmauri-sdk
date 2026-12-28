@@ -6,8 +6,8 @@
 <p align="center">Gzip compression middleware for Swarmauri</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_middleware_gzipcompression/"><img alt="pypi: swarmauri_middleware_gzipcompression" src="https://img.shields.io/pypi/v/swarmauri_middleware_gzipcompression?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_gzipcompression/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_gzipcompression/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_gzipcompression/pyproject.toml"><img alt="Source version: 0.11.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.1&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_gzipcompression/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_gzipcompression/pyproject.toml"><img alt="Layer: standards" src="https://img.shields.io/static/v1?label=Layer&amp;message=standards&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_gzipcompression/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_gzipcompression/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -59,7 +59,7 @@ Choose `swarmauri_middleware_gzipcompression` when your integration needs gzip c
 
 ### Prerequisites
 
-Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_gzipcompression/pyproject.toml) declares runtime dependencies including `starlette`, `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_gzipcompression/pyproject.toml) declares runtime dependencies including `starlette`, `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -99,8 +99,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 ```python
 import asyncio
 import gzip
-from starlette.requests import Request
-from starlette.responses import Response
+from swarmauri_base.middlewares.http import Request, Response
 
 from swarmauri_middleware_gzipcompression import GzipCompressionMiddleware
 
@@ -159,8 +158,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 ```python
 import asyncio
 import gzip
-from starlette.requests import Request
-from starlette.responses import Response
+from swarmauri_base.middlewares.http import Request, Response
 
 from swarmauri_middleware_gzipcompression import GzipCompressionMiddleware
 
@@ -265,7 +263,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 ### Compatibility
 
-This source version of `swarmauri_middleware_gzipcompression` declares Python `>=3.10,<3.15`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+This source version of `swarmauri_middleware_gzipcompression` declares Python `>=3.11,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
 
 ---
 
@@ -341,7 +339,7 @@ Work from the `pkgs/40-standards/swarmauri_middleware_gzipcompression` checkout.
 
 **How it works**
 
-Register the `dispatch` method with Starlette’s `BaseHTTPMiddleware`. Compression is only applied when all of the following are true:
+Register `GzipCompressionMiddleware` with the ASGI application. Compression is only applied when all of the following are true:
 
 - The downstream component returns a `starlette.responses.Response` (non-`Response` results pass through unchanged).
 - The response has a compressible media type such as `application/json` or any `text/*` content type.

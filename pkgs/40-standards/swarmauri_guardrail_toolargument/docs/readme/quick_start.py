@@ -1,0 +1,7 @@
+from swarmauri_core.guardrails import GuardrailContext
+from swarmauri_guardrail_toolargument import ToolArgumentGuardrail
+
+policy = ToolArgumentGuardrail(allowed_values={"limit": [1, 2]})
+
+context = GuardrailContext("tool.execute", input={"limit": 1})
+assert policy.evaluate(context).allowed

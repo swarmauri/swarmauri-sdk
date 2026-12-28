@@ -21,7 +21,6 @@ from swarmauri_base.billing import (
     RiskMixin,
     WebhooksMixin,
 )
-from swarmauri_core.billing import Capability
 
 
 class AuthorizeNetBillingProvider(
@@ -40,13 +39,13 @@ class AuthorizeNetBillingProvider(
 
     CAPABILITIES = frozenset(
         {
-            Capability.ONLINE_PAYMENTS,
-            Capability.REFUNDS,
-            Capability.CUSTOMERS,
-            Capability.PAYMENT_METHODS,
-            Capability.REPORTS,
-            Capability.RISK,
-            Capability.WEBHOOKS,
+            "online_payments",
+            "refunds",
+            "customers",
+            "payment_methods",
+            "reports",
+            "risk",
+            "webhooks",
         }
     )
     component_name: str = "authorize_net"

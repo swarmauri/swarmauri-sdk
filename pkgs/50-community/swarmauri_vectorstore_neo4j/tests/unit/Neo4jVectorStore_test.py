@@ -1,6 +1,6 @@
 import pytest
 from unittest.mock import patch, MagicMock
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 from swarmauri_vectorstore_neo4j.Neo4jVectorStore import Neo4jVectorStore
 
 
@@ -119,6 +119,30 @@ def test_retrieve(vector_store, mock_driver):
     assert len(results) == 2
     assert results[0].id == "doc1"
     assert results[1].id == "doc2"
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "string_field",
+    ["title", "content`) MATCH (secret) DETACH DELETE secret //"],
+)
+def test_retrieve_parameterizes_string_field(
+    vector_store, mock_driver, string_field
+):
+    """Test property names remain query parameters."""
+    mock_session = mock_driver.session().__enter__()
+    mock_session.run.return_value = []
+
+    vector_store.retrieve("test query", top_k=2, string_field=string_field)
+
+    cypher_query = mock_session.run.call_args.args[0]
+    assert "d[$string_field]" in cypher_query
+    assert string_field not in cypher_query
+    assert mock_session.run.call_args.kwargs == {
+        "input_text": "test query",
+        "top_k": 2,
+        "string_field": string_field,
+    }
 
 
 @pytest.mark.unit

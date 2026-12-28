@@ -7,7 +7,7 @@
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_tokens_dpopboundjwt/"><img alt="pypi: swarmauri_tokens_dpopboundjwt" src="https://img.shields.io/pypi/v/swarmauri_tokens_dpopboundjwt?labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tokens_dpopboundjwt/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tokens_dpopboundjwt/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tokens_dpopboundjwt/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tokens_dpopboundjwt/pyproject.toml"><img alt="Layer: standards" src="https://img.shields.io/static/v1?label=Layer&amp;message=standards&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tokens_dpopboundjwt/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tokens_dpopboundjwt/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -48,7 +48,7 @@ Choose `swarmauri_tokens_dpopboundjwt` when your integration needs dPoP-bound JW
 - Mints and verifies DPoP-bound JWT access tokens using the algorithms provided by the base `JWTTokenService` (`HS256`, `RS256`, `PS256`, `ES256`, `EdDSA`).
 - Automatically injects the RFC 7638 thumbprint into the `cnf.jkt` claim when the DPoP context exposes the caller's public JWK.
 - Enforces DPoP proof validation by checking the `dpop+jwt` header type, verifying the proof signature against the embedded JWK, and binding the HTTP method/URI, `iat`, and optional nonce (`proof_max_age_s` controls the allowed clock skew).
-- Accepts an optional `replay_check(jti)` callback to harden against proof re-use and a `dpop_ctx_getter` to integrate with request-scoped metadata providers.
+- Requires `replay_check(jti)` to atomically reserve each proof identifier during protected verification and validates the proof's `ath` access-token binding.
 - Compatible with the `JWTTokenService` surface for issuer, subject, audience, scope, key selection, and header overrides.
 
 ### Non-Goals
@@ -61,7 +61,7 @@ Choose `swarmauri_tokens_dpopboundjwt` when your integration needs dPoP-bound JW
 
 ### Prerequisites
 
-Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tokens_dpopboundjwt/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `pyjwt`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tokens_dpopboundjwt/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `pyjwt`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -96,10 +96,13 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 ```python
 # README example: mint and verify a DPoP-bound JWT
 import asyncio
+import base64
+import hashlib
 import json
 import os
 import time
 import uuid
+from threading import Lock
 from typing import Any, Iterable, Mapping, Optional
 
 import jwt
@@ -115,6 +118,11 @@ from swarmauri_core.crypto.types import (
 )
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
 from swarmauri_tokens_dpopboundjwt import DPoPBoundJWTTokenService
+
+
+def _ath(access_token: str) -> str:
+    digest = hashlib.sha256(access_token.encode("ascii")).digest()
+    return base64.urlsafe_b64encode(digest).rstrip(b"=").decode("ascii")
 
 
 class StaticKeyProvider(IKeyProvider):
@@ -195,11 +203,22 @@ async def main() -> None:
     def get_ctx() -> dict[str, object]:
         return request_context
 
+    seen_jtis: set[str] = set()
+    replay_lock = Lock()
+
+    def check_and_store_jti(jti: str) -> bool:
+        with replay_lock:
+            if jti in seen_jtis:
+                return False
+            seen_jtis.add(jti)
+            return True
+
     service = DPoPBoundJWTTokenService(
         key_provider,
         default_issuer="https://issuer.test",
         dpop_ctx_getter=get_ctx,
         proof_max_age_s=300,
+        replay_check=check_and_store_jti,
     )
 
     # Bind cnf.jkt to the client public key at issuance.
@@ -227,6 +246,7 @@ async def main() -> None:
         "iat": int(time.time()),
         "jti": str(uuid.uuid4()),
         "nonce": nonce,
+        "ath": _ath(access_token),
     }
     proof_headers = {"typ": "dpop+jwt", "jwk": jwk_public}
     proof_jwt = jwt.encode(
@@ -273,10 +293,13 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 ```python
 # README example: mint and verify a DPoP-bound JWT
 import asyncio
+import base64
+import hashlib
 import json
 import os
 import time
 import uuid
+from threading import Lock
 from typing import Any, Iterable, Mapping, Optional
 
 import jwt
@@ -292,6 +315,11 @@ from swarmauri_core.crypto.types import (
 )
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
 from swarmauri_tokens_dpopboundjwt import DPoPBoundJWTTokenService
+
+
+def _ath(access_token: str) -> str:
+    digest = hashlib.sha256(access_token.encode("ascii")).digest()
+    return base64.urlsafe_b64encode(digest).rstrip(b"=").decode("ascii")
 
 
 class StaticKeyProvider(IKeyProvider):
@@ -372,11 +400,22 @@ async def main() -> None:
     def get_ctx() -> dict[str, object]:
         return request_context
 
+    seen_jtis: set[str] = set()
+    replay_lock = Lock()
+
+    def check_and_store_jti(jti: str) -> bool:
+        with replay_lock:
+            if jti in seen_jtis:
+                return False
+            seen_jtis.add(jti)
+            return True
+
     service = DPoPBoundJWTTokenService(
         key_provider,
         default_issuer="https://issuer.test",
         dpop_ctx_getter=get_ctx,
         proof_max_age_s=300,
+        replay_check=check_and_store_jti,
     )
 
     # Bind cnf.jkt to the client public key at issuance.
@@ -404,6 +443,7 @@ async def main() -> None:
         "iat": int(time.time()),
         "jti": str(uuid.uuid4()),
         "nonce": nonce,
+        "ath": _ath(access_token),
     }
     proof_headers = {"typ": "dpop+jwt", "jwk": jwk_public}
     proof_jwt = jwt.encode(
@@ -443,6 +483,10 @@ if __name__ == "__main__":
 - `htm`: HTTP method used for the protected resource request.
 - `htu`: absolute HTTP URI for the protected resource request.
 - `nonce`: optional server-provided nonce that, when present, must match the proof.
+
+Protected verification also requires `replay_check(jti)`. It must atomically
+store each newly accepted JTI and return `False` when that JTI was already
+seen; use shared storage when requests can reach multiple processes or hosts.
 
 Set `enforce_proof=False` only when you intentionally want to accept tokens without a proof (for example during incremental rollout).
 
@@ -516,7 +560,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 ### Compatibility
 
-This source version of `swarmauri_tokens_dpopboundjwt` declares Python `>=3.10,<3.15`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+This source version of `swarmauri_tokens_dpopboundjwt` declares Python `>=3.11,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
 
 ---
 

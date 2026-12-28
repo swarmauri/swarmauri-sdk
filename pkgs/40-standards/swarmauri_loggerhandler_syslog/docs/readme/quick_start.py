@@ -1,0 +1,3 @@
+from swarmauri_loggerhandler_syslog import SysLogLoggingHandler
+
+print(SysLogLoggingHandler.__name__)

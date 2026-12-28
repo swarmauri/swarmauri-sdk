@@ -1,0 +1,29 @@
+project = "swarmauri-pseudometric-zero"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "nonnegative"
+Domain = "Any inhabited domain"
+ProposedTheorem = "swarmauri_pseudometric_zero.distance_P_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "zero_diagonal"
+Domain = "Any inhabited domain"
+ProposedTheorem = "swarmauri_pseudometric_zero.distance_P_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "symmetry"
+Domain = "Any inhabited domain"
+ProposedTheorem = "swarmauri_pseudometric_zero.distance_P_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "triangle"
+Domain = "Any inhabited domain"
+ProposedTheorem = "swarmauri_pseudometric_zero.distance_P_triangle"

@@ -1,0 +1,64 @@
+project = "swarmauri-metric-discrete-frechet"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "nonnegative"
+Domain = "raw nonempty traces with metric ground"
+ProposedTheorem = "swarmauri_metric_discrete_frechet.distance_P_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "zero_diagonal"
+Domain = "raw nonempty traces with metric ground"
+ProposedTheorem = "swarmauri_metric_discrete_frechet.distance_P_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "symmetry"
+Domain = "raw nonempty traces with metric ground"
+ProposedTheorem = "swarmauri_metric_discrete_frechet.distance_P_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "triangle"
+Domain = "raw nonempty traces with metric ground"
+ProposedTheorem = "swarmauri_metric_discrete_frechet.distance_P_triangle"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "nonnegative"
+Domain = "traces modulo stuttering with metric ground"
+ProposedTheorem = "swarmauri_metric_discrete_frechet.distance_M_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "zero_diagonal"
+Domain = "traces modulo stuttering with metric ground"
+ProposedTheorem = "swarmauri_metric_discrete_frechet.distance_M_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "separation"
+Domain = "traces modulo stuttering with metric ground"
+ProposedTheorem = "swarmauri_metric_discrete_frechet.distance_M_separation"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "symmetry"
+Domain = "traces modulo stuttering with metric ground"
+ProposedTheorem = "swarmauri_metric_discrete_frechet.distance_M_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "triangle"
+Domain = "traces modulo stuttering with metric ground"
+ProposedTheorem = "swarmauri_metric_discrete_frechet.distance_M_triangle"

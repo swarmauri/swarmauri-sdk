@@ -1,0 +1,85 @@
+project = "swarmauri-similarity-trianglecosine"
+
+[[claim]]
+Operation = "similarity"
+Contract = "B"
+Property = "unit_range"
+Domain = "nonzero vectors"
+ProposedTheorem = "swarmauri_similarity_trianglecosine.similarity_B_unit_range"
+
+[[claim]]
+Operation = "similarity"
+Contract = "B"
+Property = "unit_diagonal"
+Domain = "nonzero vectors"
+ProposedTheorem = "swarmauri_similarity_trianglecosine.similarity_B_unit_diagonal"
+
+[[claim]]
+Operation = "similarity"
+Contract = "B"
+Property = "symmetry"
+Domain = "nonzero vectors"
+ProposedTheorem = "swarmauri_similarity_trianglecosine.similarity_B_symmetry"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "P"
+Property = "nonnegative"
+Domain = "nonzero vectors"
+ProposedTheorem = "swarmauri_similarity_trianglecosine.dissimilarity_P_nonnegative"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "P"
+Property = "zero_diagonal"
+Domain = "nonzero vectors"
+ProposedTheorem = "swarmauri_similarity_trianglecosine.dissimilarity_P_zero_diagonal"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "P"
+Property = "symmetry"
+Domain = "nonzero vectors"
+ProposedTheorem = "swarmauri_similarity_trianglecosine.dissimilarity_P_symmetry"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "P"
+Property = "triangle"
+Domain = "nonzero vectors"
+ProposedTheorem = "swarmauri_similarity_trianglecosine.dissimilarity_P_triangle"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "M"
+Property = "nonnegative"
+Domain = "unit directions"
+ProposedTheorem = "swarmauri_similarity_trianglecosine.dissimilarity_M_nonnegative"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "M"
+Property = "zero_diagonal"
+Domain = "unit directions"
+ProposedTheorem = "swarmauri_similarity_trianglecosine.dissimilarity_M_zero_diagonal"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "M"
+Property = "separation"
+Domain = "unit directions"
+ProposedTheorem = "swarmauri_similarity_trianglecosine.dissimilarity_M_separation"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "M"
+Property = "symmetry"
+Domain = "unit directions"
+ProposedTheorem = "swarmauri_similarity_trianglecosine.dissimilarity_M_symmetry"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "M"
+Property = "triangle"
+Domain = "unit directions"
+ProposedTheorem = "swarmauri_similarity_trianglecosine.dissimilarity_M_triangle"

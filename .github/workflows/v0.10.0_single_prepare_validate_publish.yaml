@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       bump_type:
-        description: "Bump type {major,minor,patch,finalize}"
+        description: "Bump type {major,minor,patch,finalize,preserve}"
         required: false
         default: "patch"
       set_version:
@@ -22,6 +22,11 @@ on:
           - auto
           - trusted
           - token
+      project_scoped:
+        description: "Use pypi-<normalized-package-name> (requires publish_mode=trusted)"
+        required: false
+        type: boolean
+        default: false
 
 concurrency:
   group: dev-branch-prepare-workflow-${{ github.event.inputs.member }}
@@ -33,9 +38,14 @@ permissions:
 
 jobs:
   package-info:
+    permissions:
+      actions: read
+      contents: read
     runs-on: ubuntu-latest
     outputs:
       package_name: ${{ steps.package_metadata.outputs.package_name }}
+      new_package: ${{ steps.package_metadata.outputs.new_package }}
+      publish_environment: ${{ steps.package_metadata.outputs.publish_environment }}
       requires_approval: ${{ steps.package_metadata.outputs.requires_approval }}
     steps:
       - name: Checkout code
@@ -50,46 +60,21 @@ jobs:
         id: package_metadata
         env:
           MEMBER: ${{ github.event.inputs.member }}
-        run: |
-          python - <<'PY'
-          import os
-          import pathlib
-          import urllib.error
-          import urllib.request
-          import tomllib
+          PROJECT_SCOPED: ${{ inputs.project_scoped }}
+          PUBLISH_MODE: ${{ inputs.publish_mode }}
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/pypi_environment.py
 
-          member = os.environ["MEMBER"]
-          pyproject = pathlib.Path("pkgs") / member / "pyproject.toml"
-          if not pyproject.is_file():
-              raise FileNotFoundError(f"Unable to locate pyproject.toml for member '{member}'.")
-          with pyproject.open("rb") as fh:
-              config = tomllib.load(fh)
-
-          package_name = config.get("project", {}).get("name")
-          if not package_name:
-              raise RuntimeError(f"Unable to determine package name for member '{member}'.")
-
-          requires_approval = "true"
-          try:
-              with urllib.request.urlopen(f"https://pypi.org/pypi/{package_name}/json") as response:
-                  requires_approval = "false" if response.status == 200 else "true"
-          except urllib.error.HTTPError as exc:
-              if exc.code == 404:
-                  requires_approval = "true"
-              else:
-                  raise
-
-          with open(os.environ["GITHUB_OUTPUT"], "a") as gh_out:
-              print(f"package_name={package_name}", file=gh_out)
-              print(f"requires_approval={requires_approval}", file=gh_out)
-
-          print(f"::notice::Package name detected: {package_name}")
-          print(f"::notice::Approval required: {requires_approval}")
-          PY
+      - name: Check package formatting and lint
+        uses: ./.github/actions/lint-members
+        with:
+          members: '[${{ toJSON(inputs.member) }}]'
 
   test:
+    outputs:
+      changed: ${{ steps.patch.outputs.changed }}
     needs: package-info
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.package-info.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -101,38 +86,26 @@ jobs:
           python-version: '3.12'
 
       - name: Install dependencies for testing
-        run: pip install uv pytest toml packaging
+        run: pip install uv==0.13.6 toml packaging
 
       - name: Bump Version Placeholder
+        if: inputs.bump_type != 'preserve' || inputs.set_version != ''
+        env:
+          SET_VERSION: ${{ inputs.set_version }}
+          BUMP_TYPE: ${{ inputs.bump_type }}
         run: |
           MEMBER="${{ github.event.inputs.member }}"
           echo "::notice::Running bump version process for workspace member: $MEMBER"
           PACKAGE_NAME="${{ needs.package-info.outputs.package_name }}"
           echo "::notice::Package name detected: $PACKAGE_NAME"
 
-          if [ -n "${{ github.event.inputs.set_version }}" ]; then
-            VERSION_ARG="--set ${{ github.event.inputs.set_version }}"
+          if [ -n "$SET_VERSION" ]; then
+            VERSION_ARG=(--set "$SET_VERSION")
           else
-            VERSION_ARG="--bump ${{ github.event.inputs.bump_type }}"
+            VERSION_ARG=(--bump "$BUMP_TYPE")
           fi
 
-          uv run --active scripts/bump_pyproject_version.py $VERSION_ARG ${{ github.workspace }}/pkgs/${MEMBER}/pyproject.toml
-
-      - name: Ruff format
-        run: |
-          cd pkgs
-          MEMBER="${{ github.event.inputs.member }}"
-          PACKAGE_NAME="${{ needs.package-info.outputs.package_name }}"
-          echo "::notice::Running Ruff format on $MEMBER"
-          uv run --directory "$MEMBER" --package "$PACKAGE_NAME" --isolated --active --with "ruff==0.15.21" ruff format --check . --config "${{ github.workspace }}/pkgs/pyproject.toml"
-
-      - name: Ruff lint check
-        run: |
-          cd pkgs
-          MEMBER="${{ github.event.inputs.member }}"
-          PACKAGE_NAME="${{ needs.package-info.outputs.package_name }}"
-          echo "::notice::Running Ruff lint check on $MEMBER"
-          uv run --directory "$MEMBER" --package "$PACKAGE_NAME" --isolated --active --with "ruff==0.15.21" ruff check . --config "${{ github.workspace }}/pkgs/pyproject.toml"
+          uv run --active scripts/bump_pyproject_version.py "${VERSION_ARG[@]}" "$GITHUB_WORKSPACE/pkgs/$MEMBER/pyproject.toml"
 
       - name: Run tests
         run: |
@@ -142,64 +115,49 @@ jobs:
           echo "::notice::Running pytest for package: $PACKAGE_NAME"
           uv run --directory "$MEMBER" --package "$PACKAGE_NAME" --isolated --active pytest -vvv
 
-      - name: Create patch for changes
-        if: always()
+      - name: Record tested member changes
+        id: patch
+        env:
+          PRESERVE: ${{ inputs.bump_type == 'preserve' && inputs.set_version == '' }}
+          MEMBER: ${{ inputs.member }}
         run: |
-          mkdir -p patches
-          MEMBER="${{ github.event.inputs.member }}"
-          SAFE_MEMBER=$(echo "$MEMBER" | tr '/' '-')
-          echo "::notice::Creating patch file for changed files in $MEMBER..."
-          git diff HEAD -- pkgs/"$MEMBER" > patches/patch_${SAFE_MEMBER}.patch
-          if [ ! -s "patches/patch_${SAFE_MEMBER}.patch" ]; then
-            echo "::warning::No changes detected for $MEMBER, the patch file is empty."
+          git diff --binary HEAD -- "pkgs/$MEMBER" > member.patch
+          if test -s member.patch; then
+            if [[ "$PRESERVE" == true ]]; then
+              echo "::error::Preserve mode produced unexpected changes"
+              exit 1
+            fi
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Set safe member variable
-        if: always()
-        id: set_safe_member
-        run: |
-          echo "SAFE_MEMBER=$(echo '${{ github.event.inputs.member }}' | tr '/' '-')" >> $GITHUB_OUTPUT
-          echo "::notice::Safe member name set to $SAFE_MEMBER"
-
-      - name: Upload patch artifact
-        if: always()
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
+        if: steps.patch.outputs.changed == 'true'
         with:
-          name: patch-${{ steps.set_safe_member.outputs.SAFE_MEMBER }}
-          path: patches/patch_${{ steps.set_safe_member.outputs.SAFE_MEMBER }}.patch
-          if-no-files-found: warn
+          name: tested-patch
+          path: member.patch
+          if-no-files-found: error
 
   commit:
     name: Commit Changes
+    outputs:
+      release_sha: ${{ steps.commit.outputs.release_sha }}
     needs: test
     runs-on: ubuntu-latest
-    if: ${{ !cancelled() && needs.test.result == 'success' }}
+    if: ${{ !cancelled() && needs.test.result == 'success' && needs.test.outputs.changed == 'true' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref }}
+          ref: ${{ github.sha }}
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/download-artifact@v4
         with:
-          python-version: '3.12'
-
-      - name: Download patch artifacts
-        uses: actions/download-artifact@v4
-        with:
+          name: tested-patch
           path: patches
-
-      - name: List downloaded artifacts
-        run: ls -R patches || true
-
-      - name: Apply patches
-        run: |
-          find patches -type f -name "*.patch" | while read patch; do
-            echo "Applying patch $patch"
-            git apply -p1 "$patch" || echo "Warning: Patch $patch failed, continuing..."
-          done
-          rm -rf patches
+      - name: Apply tested changes
+        run: git apply --index patches/member.patch
 
       - name: Configure SSH for deploy key
         run: |
@@ -210,21 +168,23 @@ jobs:
           git remote set-url origin git@github.com:${{ github.repository }}.git
 
       - name: Git Commit and Push
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add .
           if ! git diff-index --quiet HEAD; then
             echo "::notice::Changes detected; committing and pushing..."
             git commit -m "chore: apply automatic formatting and lint fixes"
-            git push --force origin "HEAD:${{ github.ref_name }}"
+            git push origin "HEAD:$GITHUB_REF"
           else
             echo "::notice::No changes to commit."
           fi
 
+          echo "release_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
   pypi_approval_gate:
     needs: [test, commit, package-info]
-    if: ${{ !cancelled() && needs.test.result == 'success' && needs.commit.result == 'success' && needs.package-info.outputs.requires_approval == 'true' }}
+    if: ${{ !cancelled() && needs.test.result == 'success' && ((needs.test.outputs.changed == 'false' && needs.commit.result == 'skipped') || (needs.commit.result == 'success' && needs.commit.outputs.release_sha != '')) && needs.package-info.outputs.requires_approval == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
@@ -236,11 +196,11 @@ jobs:
           echo "::notice::Approval gate for '${{ needs.package-info.outputs.package_name }}'. Use the 'Review deployments' banner to Approve and deploy."
 
   release:
-    needs: [commit, package-info, pypi_approval_gate]
+    needs: [test, commit, package-info, pypi_approval_gate]
     runs-on: ubuntu-latest
-    if: ${{ !cancelled() && needs.commit.result == 'success' && (needs.package-info.outputs.requires_approval != 'true' || needs.pypi_approval_gate.result == 'success') }}
+    if: ${{ !cancelled() && needs.test.result == 'success' && ((needs.test.outputs.changed == 'false' && needs.commit.result == 'skipped') || (needs.commit.result == 'success' && needs.commit.outputs.release_sha != '')) && ((needs.package-info.outputs.requires_approval == 'false' && needs.pypi_approval_gate.result == 'skipped') || needs.pypi_approval_gate.result == 'success') }}
     environment:
-      name: pypi-trusted-publishing
+      name: ${{ needs.package-info.outputs.publish_environment }}
       url: https://pypi.org/project/${{ needs.package-info.outputs.package_name }}/
     permissions:
       actions: read
@@ -251,8 +211,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref }}
+          ref: ${{ needs.commit.outputs.release_sha || github.sha }}
           fetch-depth: 0
+          filter: blob:none
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -260,7 +221,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install build tooling
-        run: pip install uv pytest toml packaging
+        run: pip install uv==0.13.6 toml packaging
 
       - name: Build
         run: |
@@ -276,11 +237,11 @@ jobs:
         id: pypi_auth
         env:
           REQUESTED_MODE: ${{ github.event.inputs.publish_mode || 'auto' }}
-          REQUIRES_APPROVAL: ${{ needs.package-info.outputs.requires_approval }}
+          NEW_PACKAGE: ${{ needs.package-info.outputs.new_package }}
         run: |
           case "$REQUESTED_MODE" in
             auto)
-              if [ "$REQUIRES_APPROVAL" = "true" ]; then
+              if [ "$NEW_PACKAGE" = "true" ]; then
                 MODE="trusted"
               else
                 MODE="token"

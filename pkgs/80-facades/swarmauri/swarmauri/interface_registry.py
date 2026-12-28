@@ -52,6 +52,11 @@ class InterfaceRegistry:
         "swarmauri.run_stores": "swarmauri_base.run_stores.RunStoreBase",
         "swarmauri.geo_stores": "swarmauri_base.geo_stores.GeoStoreBase",
         "swarmauri.image_stores": "swarmauri_base.image_stores.ImageStoreBase",
+        "swarmauri.pseudometrics": (
+            "swarmauri_base.pseudometrics.PseudometricBase"
+        ),
+        "swarmauri.semimetrics": "swarmauri_base.semimetrics.SemimetricBase",
+        "swarmauri.divergences": "swarmauri_base.divergences.DivergenceBase",
         "swarmauri.metrics": "swarmauri_base.metrics.MetricBase",
         "swarmauri.agents": "swarmauri_base.agents.AgentBase",
         "swarmauri.chains": "swarmauri_base.chains.ChainBase",
@@ -67,7 +72,9 @@ class InterfaceRegistry:
         ),
         "swarmauri.decorators": None,
         # Deprecated compatibility namespace scheduled for removal in v0.12.0.
-        "swarmauri.distances": "swarmauri_base.distances.DistanceBase",
+        "swarmauri.quasimetrics": (
+            "swarmauri_base.quasimetrics.QuasimetricBase"
+        ),
         "swarmauri.documents": "swarmauri_base.documents.DocumentBase",
         "swarmauri.embeddings": "swarmauri_base.embeddings.EmbeddingBase",
         "swarmauri.exceptions": None,
@@ -85,10 +92,29 @@ class InterfaceRegistry:
         ),
         "swarmauri.ocrs": "swarmauri_base.ocrs.OCRBase",
         "swarmauri.stt": "swarmauri_base.stt.STTBase",
+        "swarmauri.image_storage": "swarmauri_base.storage.ImageStorageBase",
         "swarmauri.storage_adapters": (
             "swarmauri_base.storage.StorageAdapterBase"
         ),
         "swarmauri.vlms": "swarmauri_base.vlms.VLMBase",
+        "swarmauri.distributions": (
+            "swarmauri_base.distributions.DistributionBase"
+        ),
+        "swarmauri.evaluators": "swarmauri_core.evaluators.IEvaluator",
+        "swarmauri.knowledge_archives": (
+            "swarmauri_base.knowledge_archives.KnowledgeArchiveBase"
+        ),
+        "swarmauri.optimizers": "swarmauri_base.optimizers.OptimizerBase",
+        "swarmauri.search_strategies": (
+            "swarmauri_base.search_strategies.SearchStrategyBase"
+        ),
+        "swarmauri.evolution_strategies": (
+            "swarmauri_base.evolution_strategies.EvolutionStrategyBase"
+        ),
+        "swarmauri.models": "swarmauri_base.models.ModelBase",
+        "swarmauri.experiments": "swarmauri_base.experiments.ExperimentBase",
+        "swarmauri.benchmarks": "swarmauri_base.benchmarks.BenchmarkBase",
+        "swarmauri.guardrails": "swarmauri_base.guardrails.GuardrailBase",
         "swarmauri.measurements": (
             "swarmauri_base.measurements.MeasurementBase"
         ),
@@ -118,6 +144,18 @@ class InterfaceRegistry:
             "swarmauri_base.task_mgmt_strategies.TaskMgmtStrategyBase"
         ),
         "swarmauri.toolkits": "swarmauri_base.toolkits.ToolkitBase",
+        "swarmauri.clients": "swarmauri_base.clients.ClientBase",
+        "swarmauri.browsers": "swarmauri_base.browsers.BrowserBase",
+        "swarmauri.credential_providers": (
+            "swarmauri_base.credential_providers.CredentialProviderBase"
+        ),
+        "swarmauri.credential_brokers": (
+            "swarmauri_base.credential_brokers.CredentialBrokerBase"
+        ),
+        "swarmauri.vaults": "swarmauri_base.vaults.VaultBase",
+        "swarmauri.authenticators": (
+            "swarmauri_base.authenticators.AuthenticatorBase"
+        ),
         "swarmauri.tools": "swarmauri_base.tools.ToolBase",
         "swarmauri.tracing": None,
         "swarmauri.transports": "swarmauri_base.transports.TransportBase",
@@ -128,9 +166,13 @@ class InterfaceRegistry:
         "swarmauri.vectors": "swarmauri_base.vectors.VectorBase",
         "swarmauri.mre_cryptos": "swarmauri_base.mre_crypto.MreCryptoBase",
         "swarmauri.crypto": "swarmauri_base.crypto.CryptoBase",
+        "swarmauri.cryptos": "swarmauri_base.crypto.CryptoBase",
         "swarmauri.cipher_suites": (
             "swarmauri_base.cipher_suites.CipherSuiteBase"
         ),
+        "swarmauri.pop_signers": "swarmauri_base.pop.PopSigningBase",
+        "swarmauri.pop_verifiers": "swarmauri_base.pop.PopVerifierBase",
+        "swarmauri.provenance": "swarmauri_base.provenance.ProvenanceBase",
         "swarmauri.signings": "swarmauri_base.signing.SigningBase",
         "swarmauri.key_providers": (
             "swarmauri_base.key_providers.KeyProviderBase"

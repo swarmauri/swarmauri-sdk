@@ -1,0 +1,3 @@
+from swarmauri_metric_absolutevalue import AbsoluteValueMetric
+
+print(AbsoluteValueMetric.__name__)

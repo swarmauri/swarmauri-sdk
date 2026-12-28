@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import json
+from dataclasses import replace
 import os
 import secrets
 from typing import Iterable, Mapping, Optional, Tuple, Dict, Literal
@@ -23,7 +25,13 @@ from swarmauri_core.key_providers.types import (
     KeyClass,
     ExportPolicy,
 )
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_core.crypto.types import KeyRef, KeyType
+from swarmauri_crypto_mlkem.parameters import (
+    KEY_ALGS,
+    available,
+    key_pair,
+    key_type,
+)
 
 
 def _b64u(b: bytes) -> str:
@@ -109,6 +117,8 @@ class LocalKeyProvider(KeyProviderBase):
             KeyAlg.AES256_GCM.value,
             KeyAlg.ED25519.value,
             KeyAlg.X25519.value,
+            KeyAlg.X25519MLKEM768.value,
+            *(a.value for a in available()),
             KeyAlg.RSA_OAEP_SHA256.value,
             KeyAlg.RSA_PSS_SHA256.value,
             KeyAlg.ECDSA_P256_SHA256.value,
@@ -130,7 +140,13 @@ class LocalKeyProvider(KeyProviderBase):
         kid = hashlib.sha256(os.urandom(16)).hexdigest()[:16]
         version = 1
 
-        if spec.klass == KeyClass.symmetric:
+        if spec.alg in KEY_ALGS:
+            if spec.klass != KeyClass.asymmetric:
+                raise ValueError("KEM keys must be asymmetric")
+            public, material = key_pair(spec.alg)
+            if spec.export_policy != ExportPolicy.SECRET_WHEN_ALLOWED:
+                material = None
+        elif spec.klass == KeyClass.symmetric:
             if spec.alg != KeyAlg.AES256_GCM:
                 raise ValueError(f"Unsupported symmetric alg: {spec.alg}")
             material = secrets.token_bytes(32)
@@ -154,7 +170,7 @@ class LocalKeyProvider(KeyProviderBase):
         ref = KeyRef(
             kid=kid,
             version=version,
-            type="OPAQUE",
+            type=key_type(spec.alg) if spec.alg in KEY_ALGS else "OPAQUE",
             uses=tuple(spec.uses),
             export_policy=spec.export_policy,
             public=public,
@@ -163,8 +179,8 @@ class LocalKeyProvider(KeyProviderBase):
             ),
             tags={
                 "label": spec.label,
-                "alg": spec.alg.value,
                 **(spec.tags or {}),
+                "alg": spec.alg.value,
             },
             fingerprint=self._fingerprint(
                 public=public, material=material, kid=kid
@@ -180,11 +196,25 @@ class LocalKeyProvider(KeyProviderBase):
         *,
         public: Optional[bytes] = None,
     ) -> KeyRef:
-        kid = hashlib.sha256(material).hexdigest()[:16]
+        if spec.alg in KEY_ALGS and not isinstance(material, bytes):
+            raise ValueError("Private key material must be bytes")
+        if spec.alg in KEY_ALGS:
+            if spec.klass != KeyClass.asymmetric:
+                raise ValueError("KEM keys must be asymmetric")
+            public, material = key_pair(spec.alg, material, public)
+        kid = hashlib.sha256(
+            (spec.alg.value.encode() if spec.alg in KEY_ALGS else b"")
+            + material
+        ).hexdigest()[:16]
+        if (
+            spec.alg in KEY_ALGS
+            and spec.export_policy != ExportPolicy.SECRET_WHEN_ALLOWED
+        ):
+            material = None
         ref = KeyRef(
             kid=kid,
             version=1,
-            type="OPAQUE",
+            type=key_type(spec.alg) if spec.alg in KEY_ALGS else "OPAQUE",
             uses=tuple(spec.uses),
             export_policy=spec.export_policy,
             public=public,
@@ -193,9 +223,9 @@ class LocalKeyProvider(KeyProviderBase):
             ),
             tags={
                 "label": spec.label,
+                **(spec.tags or {}),
                 "alg": spec.alg.value,
                 "imported": True,
-                **(spec.tags or {}),
             },
             fingerprint=self._fingerprint(
                 public=public, material=material, kid=kid
@@ -226,6 +256,7 @@ class LocalKeyProvider(KeyProviderBase):
             tags=base.tags,
         )
         new_ref = await self.create_key(spec)
+        self._store.pop(new_ref.kid)
         rotated = new_ref.__class__(
             **{**new_ref.__dict__, "kid": kid, "version": latest + 1}
         )
@@ -256,6 +287,11 @@ class LocalKeyProvider(KeyProviderBase):
         bucket = self._store[kid]
         v = version or max(bucket)
         ref = bucket[v]
+        if (
+            ref.type in (KeyType.X25519_MLKEM768, KeyType.MLKEM)
+            and not include_secret
+        ):
+            return replace(ref, material=None)
         if include_secret or ref.material is None:
             return ref
         return ref
@@ -268,6 +304,8 @@ class LocalKeyProvider(KeyProviderBase):
     ) -> dict:
         ref = await self.get_key(kid, version)
         alg = KeyAlg(ref.tags["alg"])
+        if alg == KeyAlg.X25519MLKEM768:
+            return {**json.loads(ref.public), "kid": ref.kid}
         if alg == KeyAlg.ED25519:
             pk = serialization.load_pem_public_key(ref.public)
             raw = pk.public_bytes(

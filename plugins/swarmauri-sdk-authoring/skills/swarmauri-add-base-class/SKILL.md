@@ -19,11 +19,13 @@ description: Add or update a Swarmauri SDK base class in pkgs/20-bases/swarmauri
 Read these before changing files:
 
 - `../../references/repo-patterns.md`
+- `../../references/package-readme.md`
 - `../../references/inheritance-entrypoints.md`
 - `../../references/registry-rules.md`
 
 ## Completion Checks
 
+- Verify the package-local `readme-standards` dev dependency and `[tool.readme_standards]` configuration. Follow the README reference to render, review and pass `readme-standards check` for each changed package.
 - Keep concrete implementations out of `swarmauri_base`.
 - Do not add entry points for base classes.
 - Run validation for `pkgs/20-bases/swarmauri_base`; also run `pkgs/80-facades/swarmauri` tests if `InterfaceRegistry` changed.

@@ -1,6 +1,6 @@
 from textblob import TextBlob
 from typing import List, Union, Any, Literal
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 from swarmauri_base.parsers.ParserBase import ParserBase
 from swarmauri_base.ComponentBase import ComponentBase
 

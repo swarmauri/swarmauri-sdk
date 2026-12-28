@@ -1,0 +1,967 @@
+{
+  "swamauri-metric-wasserstein": {
+    "api": {
+      "WassersteinMetric": [
+        "distance(self, vector_a: Vector, vector_b: Vector)",
+        "similarity(self, vector_a: Vector, vector_b: Vector)",
+        "distances(self, vector_a: Vector, vectors_b: List[Vector])",
+        "similarities(self, vector_a: Vector, vectors_b: List[Vector])"
+      ]
+    },
+    "path": "pkgs/40-standards/swamauri_metric_wasserstein",
+    "plugins": {
+      "swarmauri.metrics": {
+        "WassersteinMetric": "swamauri_metric_wasserstein:WassersteinMetric"
+      }
+    },
+    "version": "0.11.0.dev3"
+  },
+  "swarmauri-distance-canberra": {
+    "api": {
+      "CanberraDistance": []
+    },
+    "path": "pkgs/40-standards/swarmauri_distance_canberra",
+    "plugins": {
+      "swarmauri.distances": {
+        "CanberraDistance": "swarmauri_distance_canberra:CanberraDistance"
+      }
+    },
+    "version": "0.11.0.dev4"
+  },
+  "swarmauri-distance-chebyshev": {
+    "api": {
+      "ChebyshevDistance": []
+    },
+    "path": "pkgs/40-standards/swarmauri_distance_chebyshev",
+    "plugins": {
+      "swarmauri.distances": {
+        "ChebyshevDistance": "swarmauri_distance_chebyshev:ChebyshevDistance"
+      }
+    },
+    "version": "0.11.0.dev4"
+  },
+  "swarmauri-distance-chi-squared": {
+    "api": {
+      "ChiSquaredDistance": []
+    },
+    "path": "pkgs/40-standards/swarmauri_distance_chi_squared",
+    "plugins": {
+      "swarmauri.distances": {
+        "ChiSquaredDistance": "swarmauri_distance_chi_squared:ChiSquaredDistance"
+      }
+    },
+    "version": "0.11.0.dev3"
+  },
+  "swarmauri-distance-cosine": {
+    "api": {
+      "CosineDistance": []
+    },
+    "path": "pkgs/997_deprecated_pending_migration/swarmauri_distance_cosine",
+    "plugins": {
+      "swarmauri.distances": {
+        "CosineDistance": "swarmauri_distance_cosine:CosineDistance"
+      }
+    },
+    "version": "0.11.0.dev4"
+  },
+  "swarmauri-distance-euclidean": {
+    "api": {
+      "EuclideanDistance": []
+    },
+    "path": "pkgs/40-standards/swarmauri_distance_euclidean",
+    "plugins": {
+      "swarmauri.distances": {
+        "EuclideanDistance": "swarmauri_distance_euclidean:EuclideanDistance"
+      }
+    },
+    "version": "0.11.0.dev4"
+  },
+  "swarmauri-distance-haversine": {
+    "api": {
+      "HaversineDistance": []
+    },
+    "path": "pkgs/40-standards/swarmauri_distance_haversine",
+    "plugins": {
+      "swarmauri.distances": {
+        "HaversineDistance": "swarmauri_distance_haversine:HaversineDistance"
+      }
+    },
+    "version": "0.11.0.dev4"
+  },
+  "swarmauri-distance-jaccard-index": {
+    "api": {
+      "JaccardIndexDistance": []
+    },
+    "path": "pkgs/40-standards/swarmauri_distance_jaccard_index",
+    "plugins": {
+      "swarmauri.distances": {
+        "JaccardIndexDistance": "swarmauri_distance_jaccard_index:JaccardIndexDistance"
+      }
+    },
+    "version": "0.11.0.dev4"
+  },
+  "swarmauri-distance-levenshtein": {
+    "api": {
+      "LevenshteinDistance": []
+    },
+    "path": "pkgs/40-standards/swarmauri_distance_levenshtein",
+    "plugins": {
+      "swarmauri.distances": {
+        "LevenshteinDistance": "swarmauri_distance_levenshtein:LevenshteinDistance"
+      }
+    },
+    "version": "0.11.0.dev5"
+  },
+  "swarmauri-distance-manhattan": {
+    "api": {
+      "ManhattanDistance": []
+    },
+    "path": "pkgs/40-standards/swarmauri_distance_manhattan",
+    "plugins": {
+      "swarmauri.distances": {
+        "ManhattanDistance": "swarmauri_distance_manhattan:ManhattanDistance"
+      }
+    },
+    "version": "0.11.0.dev5"
+  },
+  "swarmauri-distance-minkowski": {
+    "api": {
+      "MinkowskiDistance": [
+        "distance(self, vector_a: Vector, vector_b: Vector)",
+        "similarity(self, vector_a: Vector, vector_b: Vector)",
+        "distances(self, vector_a: Vector, vectors_b: List[Vector])",
+        "similarities(self, vector_a: Vector, vectors_b: List[Vector])"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_distance_minkowski",
+    "plugins": {
+      "swarmauri.distances": {
+        "MinkowskiDistance": "swarmauri_distance_minkowski:MinkowskiDistance"
+      }
+    },
+    "version": "0.11.0.dev4"
+  },
+  "swarmauri-distance-sorensen-dice": {
+    "api": {
+      "SorensenDiceDistance": []
+    },
+    "path": "pkgs/40-standards/swarmauri_distance_sorensen_dice",
+    "plugins": {
+      "swarmauri.distances": {
+        "SorensenDiceDistance": "swarmauri_distance_sorensen_dice:SorensenDiceDistance"
+      }
+    },
+    "version": "0.11.0.dev5"
+  },
+  "swarmauri-distance-squared-euclidean": {
+    "api": {
+      "SquaredEuclideanDistance": []
+    },
+    "path": "pkgs/40-standards/swarmauri_distance_squared_euclidean",
+    "plugins": {
+      "swarmauri.distances": {
+        "SquaredEuclideanDistance": "swarmauri_distance_squared_euclidean:SquaredEuclideanDistance"
+      }
+    },
+    "version": "0.11.0.dev5"
+  },
+  "swarmauri-measurement-completeness": {
+    "api": {
+      "CompletenessMeasurement": [
+        "calculate_completeness(self, data: pd.DataFrame | List | Dict)",
+        "__call__(self, data: pd.DataFrame | List | Dict, **kwargs)",
+        "get_column_completeness(self, df: pd.DataFrame)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_measurement_completeness",
+    "plugins": {
+      "swarmauri.measurements": {
+        "CompletenessMeasurement": "swarmauri_measurement_completeness:CompletenessMeasurement"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-measurement-distinctiveness": {
+    "api": {
+      "DistinctivenessMeasurement": [
+        "calculate_distinctiveness(self, data: pd.DataFrame | List | Dict)",
+        "call(self, data: pd.DataFrame | List | Dict, kwargs: Dict[str, Any] | None=None)",
+        "get_column_distinctiveness(self, df: pd.DataFrame)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_measurement_distinctiveness",
+    "plugins": {
+      "swarmauri.measurements": {
+        "DistinctivenessMeasurement": "swarmauri_measurement_distinctiveness:DistinctivenessMeasurement"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-measurement-firstimpression": {
+    "api": {
+      "FirstImpressionMeasurement": [
+        "__call__(self, **kwargs)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_measurement_firstimpression",
+    "plugins": {
+      "swarmauri.measurements": {
+        "FirstImpressionMeasurement": "swarmauri_measurement_firstimpression:FirstImpressionMeasurement"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-measurement-maximum": {
+    "api": {
+      "MaximumMeasurement": [
+        "__call__(self, data: list[int | float] | Series)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_measurement_maximum",
+    "plugins": {
+      "swarmauri.measurements": {
+        "MaximumMeasurement": "swarmauri_measurement_maximum:MaximumMeasurement"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-measurement-maximumlength": {
+    "api": {
+      "MaximumLengthMeasurement": [
+        "__call__(self, data: list[str] | Series)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_measurement_maximumlength",
+    "plugins": {
+      "swarmauri.measurements": {
+        "MaximumLengthMeasurement": "swarmauri_measurement_maximumlength:MaximumLengthMeasurement"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-measurement-mean": {
+    "api": {
+      "MeanMeasurement": [
+        "add_measurement(self, measurement: int)",
+        "calculate(self)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_measurement_mean",
+    "plugins": {
+      "swarmauri.measurements": {
+        "MeanMeasurement": "swarmauri_measurement_mean:MeanMeasurement"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-measurement-minimum": {
+    "api": {
+      "MinimumMeasurement": [
+        "__call__(self, data: list[int | float] | Series)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_measurement_minimum",
+    "plugins": {
+      "swarmauri.measurements": {
+        "MinimumMeasurement": "swarmauri_measurement_minimum:MinimumMeasurement"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-measurement-minimumlength": {
+    "api": {
+      "MinimumLengthMeasurement": [
+        "__call__(self, data: list[str] | Series)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_measurement_minimumlength",
+    "plugins": {
+      "swarmauri.measurements": {
+        "MinimumLengthMeasurement": "swarmauri_measurement_minimumlength:MinimumLengthMeasurement"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-measurement-missingness": {
+    "api": {
+      "MissingnessMeasurement": [
+        "calculate_missingness(self, data: pd.DataFrame | List | Dict)",
+        "__call__(self, data: pd.DataFrame | List | Dict, **kwargs)",
+        "get_column_missingness(self, df: pd.DataFrame)",
+        "calculate(self)",
+        "add_measurement(self, measurement: Optional[float])"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_measurement_missingness",
+    "plugins": {
+      "swarmauri.measurements": {
+        "MissingnessMeasurement": "swarmauri_measurement_missingness:MissingnessMeasurement"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-measurement-mutualinformation": {
+    "api": {
+      "MutualInformationMeasurement": [
+        "calculate(self, data: pd.DataFrame, target_column: str)"
+      ]
+    },
+    "path": "pkgs/50-community/swarmauri_measurement_mutualinformation",
+    "plugins": {
+      "swarmauri.measurements": {
+        "MutualInformationMeasurement": "swarmauri_measurement_mutualinformation.MutualInformationMeasurement:MutualInformationMeasurement"
+      }
+    },
+    "version": "0.11.0"
+  },
+  "swarmauri-measurement-patternmatching": {
+    "api": {
+      "PatternMatchingMeasurement": [
+        "calculate(self, data: pd.DataFrame, column: str, pattern: str)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_measurement_patternmatching",
+    "plugins": {
+      "swarmauri.measurements": {
+        "PatternMatchingMeasurement": "swarmauri_measurement_patternmatching:PatternMatchingMeasurement"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-measurement-ratioofsums": {
+    "api": {
+      "RatioOfSumsMeasurement": [
+        "calculate(self, data: pd.DataFrame, column_a: str, column_b: str)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_measurement_ratioofsums",
+    "plugins": {
+      "swarmauri.measurements": {
+        "RatioOfSumsMeasurement": "swarmauri_measurement_ratioofsums:RatioOfSumsMeasurement"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-measurement-static": {
+    "api": {
+      "StaticMeasurement": [
+        "__call__(self, **kwargs)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_measurement_static",
+    "plugins": {
+      "swarmauri.measurements": {
+        "StaticMeasurement": "swarmauri_measurement_static:StaticMeasurement"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-measurement-sum": {
+    "api": {
+      "SumMeasurement": [
+        "__call__(self, data: list[int | float] | Series)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_measurement_sum",
+    "plugins": {
+      "swarmauri.measurements": {
+        "SumMeasurement": "swarmauri_measurement_sum:SumMeasurement"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-measurement-tokencountestimator": {
+    "api": {
+      "TokenCountEstimatorMeasurement": [
+        "calculate(self, text: str, encoding='cl100k_base')"
+      ]
+    },
+    "path": "pkgs/50-community/swarmauri_measurement_tokencountestimator",
+    "plugins": {
+      "swarmauri.measurements": {
+        "TokenCountEstimatorMeasurement": "swarmauri_measurement_tokencountestimator.TokenCountEstimatorMeasurement:TokenCountEstimatorMeasurement"
+      }
+    },
+    "version": "0.11.0"
+  },
+  "swarmauri-measurement-uniqueness": {
+    "api": {
+      "UniquenessMeasurement": [
+        "calculate_uniqueness(self, data: pd.DataFrame | List | Dict)",
+        "call(self, data: pd.DataFrame | List | Dict, kwargs: Dict[str, Any] | None=None)",
+        "get_column_uniqueness(self, df: pd.DataFrame)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_measurement_uniqueness",
+    "plugins": {
+      "swarmauri.measurements": {
+        "UniquenessMeasurement": "swarmauri_measurement_uniqueness:UniquenessMeasurement"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-measurement-zero": {
+    "api": {
+      "ZeroMeasurement": [
+        "__call__(self)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_measurement_zero",
+    "plugins": {
+      "swarmauri.measurements": {
+        "ZeroMeasurement": "swarmauri_measurement_zero:ZeroMeasurement"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-metric-absolutevalue": {
+    "api": {
+      "AbsoluteValueMetric": [
+        "distance(self, x: MetricInput, y: MetricInput)",
+        "distances(self, x: MetricInput | MetricInputCollection, y: MetricInput | MetricInputCollection)",
+        "check_non_negativity(self, x: MetricInput, y: MetricInput)",
+        "check_identity_of_indiscernibles(self, x: MetricInput, y: MetricInput)",
+        "check_symmetry(self, x: MetricInput, y: MetricInput)",
+        "check_triangle_inequality(self, x: MetricInput, y: MetricInput, z: MetricInput)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_metric_absolutevalue",
+    "plugins": {
+      "swarmauri.metrics": {
+        "AbsoluteValueMetric": "swarmauri_metric_absolutevalue:AbsoluteValueMetric"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-metric-angular": {
+    "api": {
+      "AngularMetric": [
+        "distance(self, x: Sequence[float], y: Sequence[float])"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_metric_angular",
+    "plugins": {
+      "swarmauri.metrics": {
+        "AngularMetric": "swarmauri_metric_angular:AngularMetric"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-metric-discrete": {
+    "api": {
+      "DiscreteMetric": [
+        "distance(self, x: MetricInput, y: MetricInput)",
+        "distances(self, x: MetricInput | MetricInputCollection, y: MetricInput | MetricInputCollection)",
+        "check_non_negativity(self, x: MetricInput, y: MetricInput)",
+        "check_identity_of_indiscernibles(self, x: MetricInput, y: MetricInput)",
+        "check_symmetry(self, x: MetricInput, y: MetricInput)",
+        "check_triangle_inequality(self, x: MetricInput, y: MetricInput, z: MetricInput)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_metric_discrete",
+    "plugins": {
+      "swarmauri.metrics": {
+        "DiscreteMetric": "swarmauri_metric_discrete:DiscreteMetric"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-metric-discrete-frechet": {
+    "api": {
+      "DiscreteFrechetMetric": [
+        "distance(self, x: Sequence[Any], y: Sequence[Any])"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_metric_discrete_frechet",
+    "plugins": {
+      "swarmauri.metrics": {
+        "DiscreteFrechetMetric": "swarmauri_metric_discrete_frechet:DiscreteFrechetMetric"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-metric-euclidean": {
+    "api": {
+      "EuclideanMetric": [
+        "distance(self, x: MetricInput, y: MetricInput)",
+        "distances(self, x: MetricInput | MetricInputCollection, y: MetricInput | MetricInputCollection)",
+        "check_non_negativity(self, x: MetricInput, y: MetricInput)",
+        "check_identity_of_indiscernibles(self, x: MetricInput, y: MetricInput)",
+        "check_symmetry(self, x: MetricInput, y: MetricInput)",
+        "check_triangle_inequality(self, x: MetricInput, y: MetricInput, z: MetricInput)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_metric_euclidean",
+    "plugins": {
+      "swarmauri.metrics": {
+        "EuclideanMetric": "swarmauri_metric_euclidean:EuclideanMetric"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-metric-frobenius": {
+    "api": {
+      "FrobeniusMetric": [
+        "distance(self, x: MetricInput, y: MetricInput)",
+        "distances(self, x: MetricInput | MetricInputCollection, y: MetricInput | MetricInputCollection)",
+        "check_non_negativity(self, x: MetricInput, y: MetricInput)",
+        "check_identity_of_indiscernibles(self, x: MetricInput, y: MetricInput)",
+        "check_symmetry(self, x: MetricInput, y: MetricInput)",
+        "check_triangle_inequality(self, x: MetricInput, y: MetricInput, z: MetricInput)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_metric_frobenius",
+    "plugins": {
+      "swarmauri.metrics": {
+        "FrobeniusMetric": "swarmauri_metric_frobenius:FrobeniusMetric"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-metric-hamming": {
+    "api": {
+      "HammingMetric": [
+        "normalise(self, value: MetricInput)",
+        "distance(self, x: MetricInput, y: MetricInput)",
+        "distances(self, x: Union[MetricInput, MetricInputCollection], y: Union[MetricInput, MetricInputCollection])",
+        "check_non_negativity(self, x: MetricInput, y: MetricInput)",
+        "check_identity_of_indiscernibles(self, x: MetricInput, y: MetricInput)",
+        "check_symmetry(self, x: MetricInput, y: MetricInput)",
+        "check_triangle_inequality(self, x: MetricInput, y: MetricInput, z: MetricInput)"
+      ]
+    },
+    "path": "pkgs/50-community/swarmauri_metric_hamming",
+    "plugins": {
+      "swarmauri.metrics": {
+        "HammingMetric": "swarmauri_metric_hamming.HammingMetric:HammingMetric"
+      }
+    },
+    "version": "0.11.0"
+  },
+  "swarmauri-metric-hausdorff": {
+    "api": {
+      "HausdorffMetric": [
+        "distance(self, x: Sequence[Any], y: Sequence[Any])"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_metric_hausdorff",
+    "plugins": {
+      "swarmauri.metrics": {
+        "HausdorffMetric": "swarmauri_metric_hausdorff:HausdorffMetric"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-metric-haversine": {
+    "api": {
+      "HaversineMetric": [
+        "distance(self, x: GeoPoint, y: GeoPoint)",
+        "distances(self, x: GeoPoint | Sequence[GeoPoint], y: GeoPoint | Sequence[GeoPoint])",
+        "check_non_negativity(self, x: GeoPoint, y: GeoPoint)",
+        "check_identity_of_indiscernibles(self, x: GeoPoint, y: GeoPoint)",
+        "check_symmetry(self, x: GeoPoint, y: GeoPoint)",
+        "check_triangle_inequality(self, x: GeoPoint, y: GeoPoint, z: GeoPoint)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_metric_haversine",
+    "plugins": {
+      "swarmauri.metrics": {
+        "HaversineMetric": "swarmauri_metric_haversine:HaversineMetric"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-metric-levenshtein": {
+    "api": {
+      "LevenshteinMetric": [
+        "distance(self, x: MetricInput, y: MetricInput)",
+        "distances(self, x: MetricInput | MetricInputCollection, y: MetricInput | MetricInputCollection)",
+        "check_non_negativity(self, x: MetricInput, y: MetricInput)",
+        "check_identity_of_indiscernibles(self, x: MetricInput, y: MetricInput)",
+        "check_symmetry(self, x: MetricInput, y: MetricInput)",
+        "check_triangle_inequality(self, x: MetricInput, y: MetricInput, z: MetricInput)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_metric_levenshtein",
+    "plugins": {
+      "swarmauri.metrics": {
+        "LevenshteinMetric": "swarmauri_metric_levenshtein:LevenshteinMetric"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-metric-lp": {
+    "api": {
+      "LpMetric": [
+        "validate_p(cls, v)",
+        "distance(self, x: MetricInput, y: MetricInput)",
+        "distances(self, x: MetricInput | MetricInputCollection, y: MetricInput | MetricInputCollection)",
+        "check_non_negativity(self, x: MetricInput, y: MetricInput)",
+        "check_identity_of_indiscernibles(self, x: MetricInput, y: MetricInput)",
+        "check_symmetry(self, x: MetricInput, y: MetricInput)",
+        "check_triangle_inequality(self, x: MetricInput, y: MetricInput, z: MetricInput)",
+        "get_norm(self)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_metric_lp",
+    "plugins": {
+      "swarmauri.metrics": {
+        "LpMetric": "swarmauri_metric_lp:LpMetric"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-metric-sobolev": {
+    "api": {
+      "SobolevMetric": [
+        "distance(self, x: MetricInput, y: MetricInput)",
+        "distances(self, x: MetricInput | MetricInputCollection, y: MetricInput | MetricInputCollection)",
+        "check_non_negativity(self, x: MetricInput, y: MetricInput)",
+        "check_identity_of_indiscernibles(self, x: MetricInput, y: MetricInput)",
+        "check_symmetry(self, x: MetricInput, y: MetricInput)",
+        "check_triangle_inequality(self, x: MetricInput, y: MetricInput, z: MetricInput)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_metric_sobolev",
+    "plugins": {
+      "swarmauri.metrics": {
+        "SobolevMetric": "swarmauri_metric_sobolev:SobolevMetric"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-metric-supremum": {
+    "api": {
+      "SupremumMetric": [
+        "distance(self, x: MetricInput, y: MetricInput)",
+        "distances(self, x: MetricInput | MetricInputCollection, y: MetricInput | MetricInputCollection)",
+        "check_non_negativity(self, x: MetricInput, y: MetricInput)",
+        "check_identity_of_indiscernibles(self, x: MetricInput, y: MetricInput)",
+        "check_symmetry(self, x: MetricInput, y: MetricInput)",
+        "check_triangle_inequality(self, x: MetricInput, y: MetricInput, z: MetricInput)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_metric_supremum",
+    "plugins": {
+      "swarmauri.metrics": {
+        "SupremumMetric": "swarmauri_metric_supremum:SupremumMetric"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-metric-wgs84": {
+    "api": {
+      "WGS84GeodesicMetric": [
+        "distance(self, x: GeoPoint, y: GeoPoint)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_metric_wgs84",
+    "plugins": {
+      "swarmauri.metrics": {
+        "WGS84GeodesicMetric": "swarmauri_metric_wgs84:WGS84GeodesicMetric"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-pseudometric-equivalencerelation": {
+    "api": {
+      "EquivalenceRelationPseudometric": [
+        "distance(self, x: VectorType | MatrixType | Sequence[T] | str | Callable, y: VectorType | MatrixType | Sequence[T] | str | Callable)",
+        "distances(self, xs: Sequence[VectorType | MatrixType | Sequence[T] | str | Callable], ys: Sequence[VectorType | MatrixType | Sequence[T] | str | Callable])",
+        "check_non_negativity(self, x: VectorType | MatrixType | Sequence[T] | str | Callable, y: VectorType | MatrixType | Sequence[T] | str | Callable)",
+        "check_symmetry(self, x: VectorType | MatrixType | Sequence[T] | str | Callable, y: VectorType | MatrixType | Sequence[T] | str | Callable, tolerance: float=1e-10)",
+        "check_triangle_inequality(self, x: VectorType | MatrixType | Sequence[T] | str | Callable, y: VectorType | MatrixType | Sequence[T] | str | Callable, z: VectorType | MatrixType | Sequence[T] | str | Callable, tolerance: float=1e-10)",
+        "check_weak_identity(self, x: VectorType | MatrixType | Sequence[T] | str | Callable, y: VectorType | MatrixType | Sequence[T] | str | Callable)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_pseudometric_equivalencerelation",
+    "plugins": {
+      "swarmauri.pseudometrics": {
+        "EquivalenceRelationPseudometric": "swarmauri_pseudometric_equivalencerelation:EquivalenceRelationPseudometric"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-pseudometric-functiondifference": {
+    "api": {
+      "FunctionDifferencePseudometric": [
+        "distance(self, x: Callable, y: Callable)",
+        "distances(self, xs: Sequence[Callable], ys: Sequence[Callable])",
+        "check_non_negativity(self, x: Callable, y: Callable)",
+        "check_symmetry(self, x: Callable, y: Callable, tolerance: float=1e-10)",
+        "check_triangle_inequality(self, x: Callable, y: Callable, z: Callable, tolerance: float=1e-10)",
+        "check_weak_identity(self, x: Callable, y: Callable)",
+        "to_dict(self)",
+        "from_dict(cls, data: Dict[str, Any])"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_pseudometric_functiondifference",
+    "plugins": {
+      "swarmauri.pseudometrics": {
+        "FunctionDifferencePseudometric": "swarmauri_pseudometric_functiondifference:FunctionDifferencePseudometric"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-pseudometric-lp": {
+    "api": {
+      "LpPseudometric": [
+        "distance(self, x: InputType, y: InputType)",
+        "distances(self, xs: Sequence[InputType], ys: Sequence[InputType])",
+        "check_non_negativity(self, x: InputType, y: InputType)",
+        "check_symmetry(self, x: InputType, y: InputType, tolerance: float=1e-10)",
+        "check_triangle_inequality(self, x: InputType, y: InputType, z: InputType, tolerance: float=1e-10)",
+        "check_weak_identity(self, x: InputType, y: InputType)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_pseudometric_lp",
+    "plugins": {
+      "swarmauri.pseudometrics": {
+        "LpPseudometric": "swarmauri_pseudometric_lp:LpPseudometric"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-pseudometric-projectionpseudometricr2": {
+    "api": {
+      "ProjectionPseudometricR2": [
+        "distance(self, x: VectorType | MatrixType | Sequence[T] | str | Callable, y: VectorType | MatrixType | Sequence[T] | str | Callable)",
+        "distances(self, xs: Sequence[VectorType | MatrixType | Sequence[T] | str | Callable], ys: Sequence[VectorType | MatrixType | Sequence[T] | str | Callable])",
+        "check_non_negativity(self, x: VectorType | MatrixType | Sequence[T] | str | Callable, y: VectorType | MatrixType | Sequence[T] | str | Callable)",
+        "check_symmetry(self, x: VectorType | MatrixType | Sequence[T] | str | Callable, y: VectorType | MatrixType | Sequence[T] | str | Callable, tolerance: float=1e-10)",
+        "check_triangle_inequality(self, x: VectorType | MatrixType | Sequence[T] | str | Callable, y: VectorType | MatrixType | Sequence[T] | str | Callable, z: VectorType | MatrixType | Sequence[T] | str | Callable, tolerance: float=1e-10)",
+        "check_weak_identity(self, x: VectorType | MatrixType | Sequence[T] | str | Callable, y: VectorType | MatrixType | Sequence[T] | str | Callable)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_pseudometric_projectionpseudometricr2",
+    "plugins": {
+      "swarmauri.pseudometrics": {
+        "ProjectionPseudometricR2": "swarmauri_pseudometric_projectionpseudometricr2:ProjectionPseudometricR2"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-pseudometric-zero": {
+    "api": {
+      "ZeroPseudometric": [
+        "distance(self, x: VectorType | MatrixType | Sequence[T] | str | Callable, y: VectorType | MatrixType | Sequence[T] | str | Callable)",
+        "distances(self, xs: Sequence[VectorType | MatrixType | Sequence[T] | str | Callable], ys: Sequence[VectorType | MatrixType | Sequence[T] | str | Callable])",
+        "check_non_negativity(self, x: VectorType | MatrixType | Sequence[T] | str | Callable, y: VectorType | MatrixType | Sequence[T] | str | Callable)",
+        "check_symmetry(self, x: VectorType | MatrixType | Sequence[T] | str | Callable, y: VectorType | MatrixType | Sequence[T] | str | Callable, tolerance: float=1e-10)",
+        "check_triangle_inequality(self, x: VectorType | MatrixType | Sequence[T] | str | Callable, y: VectorType | MatrixType | Sequence[T] | str | Callable, z: VectorType | MatrixType | Sequence[T] | str | Callable, tolerance: float=1e-10)",
+        "check_weak_identity(self, x: VectorType | MatrixType | Sequence[T] | str | Callable, y: VectorType | MatrixType | Sequence[T] | str | Callable)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_pseudometric_zero",
+    "plugins": {
+      "swarmauri.pseudometrics": {
+        "ZeroPseudometric": "swarmauri_pseudometric_zero:ZeroPseudometric"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-similarity-bhattacharyyacoefficient": {
+    "api": {
+      "BhattacharyyaCoefficientSimilarity": [
+        "similarity(self, x: ComparableType, y: ComparableType)",
+        "similarities(self, x: ComparableType, ys: Sequence[ComparableType])",
+        "dissimilarity(self, x: ComparableType, y: ComparableType)",
+        "check_bounded(self)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_similarity_bhattacharyyacoefficient",
+    "plugins": {
+      "swarmauri.similarities": {
+        "BhattacharyyaCoefficientSimilarity": "swarmauri_similarity_bhattacharyyacoefficient:BhattacharyyaCoefficientSimilarity"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-similarity-braycurtis": {
+    "api": {
+      "BrayCurtisSimilarity": [
+        "similarity(self, x: ComparableType, y: ComparableType)",
+        "similarities(self, x: ComparableType, ys: Sequence[ComparableType])",
+        "dissimilarity(self, x: ComparableType, y: ComparableType)",
+        "check_bounded(self)",
+        "check_symmetry(self, x: ComparableType, y: ComparableType)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_similarity_braycurtis",
+    "plugins": {
+      "swarmauri.similarities": {
+        "BrayCurtisSimilarity": "swarmauri_similarity_braycurtis:BrayCurtisSimilarity"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-similarity-cosine": {
+    "api": {
+      "CosineSimilarity": [
+        "similarity(self, x: ComparableType, y: ComparableType)",
+        "similarities(self, x: ComparableType, ys: Sequence[ComparableType])",
+        "dissimilarity(self, x: ComparableType, y: ComparableType)",
+        "check_bounded(self)",
+        "check_symmetry(self, x: ComparableType, y: ComparableType)",
+        "check_identity_of_discernibles(self, x: ComparableType, y: ComparableType)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_similarity_cosine",
+    "plugins": {
+      "swarmauri.similarities": {
+        "CosineSimilarity": "swarmauri_similarity_cosine:CosineSimilarity"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-similarity-dice": {
+    "api": {
+      "DiceSimilarity": [
+        "similarity(self, x: ComparableType, y: ComparableType)",
+        "similarities(self, x: ComparableType, ys: Sequence[ComparableType])",
+        "dissimilarity(self, x: ComparableType, y: ComparableType)",
+        "check_bounded(self)",
+        "check_symmetry(self, x: ComparableType, y: ComparableType)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_similarity_dice",
+    "plugins": {
+      "swarmauri.similarities": {
+        "DiceSimilarity": "swarmauri_similarity_dice:DiceSimilarity"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-similarity-gaussianrbf": {
+    "api": {
+      "GaussianRBFSimilarity": [
+        "similarity(self, x: ComparableType, y: ComparableType)",
+        "similarities(self, x: ComparableType, ys: Sequence[ComparableType])",
+        "dissimilarity(self, x: ComparableType, y: ComparableType)",
+        "check_bounded(self)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_similarity_gaussianrbf",
+    "plugins": {
+      "swarmauri.similarities": {
+        "GaussianRBFSimilarity": "swarmauri_similarity_gaussianrbf:GaussianRBFSimilarity"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-similarity-gzip": {
+    "api": {
+      "GzipSimilarity": [
+        "similarity(self, x: ComparableType, y: ComparableType)",
+        "ncd(self, x: ComparableType, y: ComparableType)",
+        "compressed_size(self, value: ComparableType)",
+        "check_bounded(self)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_similarity_gzip",
+    "plugins": {
+      "swarmauri.similarities": {
+        "GzipSimilarity": "swarmauri_similarity_gzip:GzipSimilarity"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-similarity-hellingeraffinity": {
+    "api": {
+      "HellingerAffinitySimilarity": [
+        "similarity(self, x: ComparableType, y: ComparableType)",
+        "similarities(self, x: ComparableType, ys: Sequence[ComparableType])",
+        "dissimilarity(self, x: ComparableType, y: ComparableType)",
+        "dissimilarities(self, x: ComparableType, ys: Sequence[ComparableType])",
+        "check_bounded(self)",
+        "check_reflexivity(self, x: ComparableType)",
+        "check_symmetry(self, x: ComparableType, y: ComparableType)",
+        "check_identity_of_discernibles(self, x: ComparableType, y: ComparableType)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_similarity_hellingeraffinity",
+    "plugins": {
+      "swarmauri.similarities": {
+        "HellingerAffinitySimilarity": "swarmauri_similarity_hellingeraffinity:HellingerAffinitySimilarity"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-similarity-jaccardindex": {
+    "api": {
+      "JaccardIndexSimilarity": [
+        "similarity(self, x: Set, y: Set)",
+        "similarities(self, x: Set, ys: Sequence[Set])",
+        "dissimilarity(self, x: Set, y: Set)",
+        "check_bounded(self)",
+        "check_symmetry(self, x: Set, y: Set)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_similarity_jaccardindex",
+    "plugins": {
+      "swarmauri.similarities": {
+        "JaccardIndexSimilarity": "swarmauri_similarity_jaccardindex:JaccardIndexSimilarity"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-similarity-overlapcoefficient": {
+    "api": {
+      "OverlapCoefficientSimilarity": [
+        "similarity(self, x: ComparableType, y: ComparableType)",
+        "similarities(self, x: ComparableType, ys: Sequence[ComparableType])",
+        "dissimilarity(self, x: ComparableType, y: ComparableType)",
+        "check_bounded(self)",
+        "check_reflexivity(self, x: ComparableType)",
+        "check_symmetry(self, x: ComparableType, y: ComparableType)",
+        "check_identity_of_discernibles(self, x: ComparableType, y: ComparableType)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_similarity_overlapcoefficient",
+    "plugins": {
+      "swarmauri.similarities": {
+        "OverlapCoefficientSimilarity": "swarmauri_similarity_overlapcoefficient:OverlapCoefficientSimilarity"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-similarity-tanimoto": {
+    "api": {
+      "TanimotoSimilarity": [
+        "similarity(self, x: ComparableType, y: ComparableType)",
+        "similarities(self, x: ComparableType, ys: Sequence[ComparableType])",
+        "dissimilarity(self, x: ComparableType, y: ComparableType)",
+        "check_bounded(self)",
+        "check_reflexivity(self, x: ComparableType)",
+        "check_symmetry(self, x: ComparableType, y: ComparableType)",
+        "check_identity_of_discernibles(self, x: ComparableType, y: ComparableType)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_similarity_tanimoto",
+    "plugins": {
+      "swarmauri.similarities": {
+        "TanimotoSimilarity": "swarmauri_similarity_tanimoto:TanimotoSimilarity"
+      }
+    },
+    "version": "0.1.0"
+  },
+  "swarmauri-similarity-trianglecosine": {
+    "api": {
+      "TriangleCosineSimilarity": [
+        "similarity(self, x: ComparableType, y: ComparableType)",
+        "similarities(self, x: ComparableType, ys: Sequence[ComparableType])",
+        "dissimilarity(self, x: ComparableType, y: ComparableType)",
+        "check_bounded(self)",
+        "check_reflexivity(self, x: ComparableType)",
+        "check_symmetry(self, x: ComparableType, y: ComparableType)"
+      ]
+    },
+    "path": "pkgs/40-standards/swarmauri_similarity_trianglecosine",
+    "plugins": {
+      "swarmauri.similarities": {
+        "TriangleCosineSimilarity": "swarmauri_similarity_trianglecosine:TriangleCosineSimilarity"
+      }
+    },
+    "version": "0.1.0"
+  }
+}

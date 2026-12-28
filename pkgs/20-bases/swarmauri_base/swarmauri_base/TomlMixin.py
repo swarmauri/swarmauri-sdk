@@ -11,6 +11,10 @@ except ModuleNotFoundError:  # pragma: no cover - Python 3.10
     import tomli as tomllib
 
 
+from swarmauri_base.DynamicBase import DynamicBase
+
+
+@DynamicBase.register_model(mixin=True)
 class TomlMixin(BaseModel):
     """Provide TOML-based validation and serialization helpers."""
 

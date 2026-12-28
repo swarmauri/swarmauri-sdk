@@ -3,6 +3,7 @@ from typing import Any, Dict, List
 import pytest
 from swarmauri_base.tools.ToolBase import ToolBase
 
+from swarmauri_standard.decorators.tool_decorator import tool as legacy_tool
 from swarmauri_standard.utils.tool_decorator import tool
 
 
@@ -113,3 +114,17 @@ def test_tool_decorator_no_docstring():
     # Test calling the tool
     result = no_docs_function(x="hello")
     assert result == "HELLO"
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("decorate", [tool, legacy_tool])
+def test_function_tool_discriminator(decorate):
+    def echo(text: str) -> str:
+        return text
+
+    echo.__name__ = f"echo_{decorate.__module__.split('.')[1]}"
+    instance = decorate(echo)
+    assert instance.type == echo.__name__
+    schema = type(instance).model_json_schema()
+    assert schema["properties"]["type"]["const"] == echo.__name__
+    assert instance("hello") == "hello"

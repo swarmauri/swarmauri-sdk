@@ -1,0 +1,20 @@
+from swarmauri_core.guardrails import (
+    GuardrailContext,
+    GuardrailResult,
+    IGuardrail,
+)
+from swarmauri_guardrail_not import NotGuardrail
+
+
+class Matches(IGuardrail):
+    def __init__(self, name):
+        self.name = name
+
+    def evaluate(self, context):
+        return GuardrailResult(context.operation == self.name)
+
+
+policy = NotGuardrail(guardrail=Matches("write"))
+
+context = GuardrailContext("read")
+assert policy.evaluate(context).allowed

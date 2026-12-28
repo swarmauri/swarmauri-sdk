@@ -10,7 +10,7 @@ import httpx
 from swarmauri_standard.messages.AgentMessage import AgentMessage, UsageData
 from swarmauri_standard.messages.FunctionMessage import FunctionMessage
 from swarmauri_standard.utils.duration_manager import DurationManager
-from swarmauri_standard.utils.retry_decorator import retry_on_status_codes
+from swarmauri_retry_http import retry_on_status_codes
 
 
 def _request(model: Any, method: str, url: str, **kwargs: Any):

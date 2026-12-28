@@ -11,9 +11,12 @@ class OpenAIToolSchemaConverter:
             }
             for parameter in parameters
         }
+        schema = getattr(tool, "input_schema", None)
         return {
             "type": "function",
             "name": tool.name,
             "description": getattr(tool, "description", None),
-            "parameters": {"type": "object", "properties": properties},
+            "parameters": schema
+            if isinstance(schema, dict)
+            else {"type": "object", "properties": properties},
         }

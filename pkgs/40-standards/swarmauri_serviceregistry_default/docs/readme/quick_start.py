@@ -1,0 +1,3 @@
+from swarmauri_serviceregistry_default import ServiceRegistry
+
+print(ServiceRegistry.__name__)

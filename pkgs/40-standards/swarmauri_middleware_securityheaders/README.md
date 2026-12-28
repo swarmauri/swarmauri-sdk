@@ -6,8 +6,8 @@
 <p align="center">Middleware for adding security headers to HTTP responses</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_middleware_securityheaders/"><img alt="pypi: swarmauri_middleware_securityheaders" src="https://img.shields.io/pypi/v/swarmauri_middleware_securityheaders?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_securityheaders/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_securityheaders/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_securityheaders/pyproject.toml"><img alt="Source version: 0.11.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.1&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_securityheaders/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_securityheaders/pyproject.toml"><img alt="Layer: standards" src="https://img.shields.io/static/v1?label=Layer&amp;message=standards&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_securityheaders/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_securityheaders/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -77,7 +77,7 @@ Choose `swarmauri_middleware_securityheaders` when your integration needs middle
 
 ### Prerequisites
 
-Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_securityheaders/pyproject.toml) declares runtime dependencies including `starlette`, `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_securityheaders/pyproject.toml) declares runtime dependencies including `starlette`, `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -111,20 +111,11 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from starlette.applications import Starlette
-from starlette.middleware.base import BaseHTTPMiddleware
-from starlette.requests import Request
 from starlette.responses import JSONResponse
 from swarmauri_middleware_securityheaders import SecurityHeadersMiddleware
 
 app = Starlette()
-security_middleware = SecurityHeadersMiddleware(app)
-
-
-async def apply_security_headers(request: Request, call_next):
-    return await security_middleware.dispatch(request, call_next)
-
-
-app.add_middleware(BaseHTTPMiddleware, dispatch=apply_security_headers)
+app.add_middleware(SecurityHeadersMiddleware)
 
 
 async def read_root(_request):
@@ -150,20 +141,11 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from starlette.applications import Starlette
-from starlette.middleware.base import BaseHTTPMiddleware
-from starlette.requests import Request
 from starlette.responses import JSONResponse
 from swarmauri_middleware_securityheaders import SecurityHeadersMiddleware
 
 app = Starlette()
-security_middleware = SecurityHeadersMiddleware(app)
-
-
-async def apply_security_headers(request: Request, call_next):
-    return await security_middleware.dispatch(request, call_next)
-
-
-app.add_middleware(BaseHTTPMiddleware, dispatch=apply_security_headers)
+app.add_middleware(SecurityHeadersMiddleware)
 
 
 async def read_root(_request):
@@ -174,9 +156,7 @@ app.add_route("/", read_root)
 ```
 <!-- readme-standards:end example.usage -->
 
-This pattern instantiates the middleware once and reuses its `dispatch` method
-with Starlette’s `BaseHTTPMiddleware` so that every response includes
-the security headers listed above.
+The middleware adds the security headers before streaming the response body.
 
 ### Configuration
 
@@ -242,7 +222,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 ### Compatibility
 
-This source version of `swarmauri_middleware_securityheaders` declares Python `>=3.10,<3.15`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+This source version of `swarmauri_middleware_securityheaders` declares Python `>=3.11,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
 
 ---
 

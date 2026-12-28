@@ -1,6 +1,6 @@
 import pytest
 
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 from swarmauri_tool_addcontenttorag.AddContentToRAGTool import (
     AddContentToRAGTool as Tool,
 )

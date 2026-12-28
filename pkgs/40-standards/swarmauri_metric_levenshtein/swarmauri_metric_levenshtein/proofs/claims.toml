@@ -1,0 +1,36 @@
+project = "swarmauri-metric-levenshtein"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "nonnegative"
+Domain = "Strings of Unicode code points"
+ProposedTheorem = "swarmauri_metric_levenshtein.distance_M_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "zero_diagonal"
+Domain = "Strings of Unicode code points"
+ProposedTheorem = "swarmauri_metric_levenshtein.distance_M_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "separation"
+Domain = "Strings of Unicode code points"
+ProposedTheorem = "swarmauri_metric_levenshtein.distance_M_separation"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "symmetry"
+Domain = "Strings of Unicode code points"
+ProposedTheorem = "swarmauri_metric_levenshtein.distance_M_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "triangle"
+Domain = "Strings of Unicode code points"
+ProposedTheorem = "swarmauri_metric_levenshtein.distance_M_triangle"

@@ -1,0 +1,29 @@
+project = "swarmauri-semimetric-chi-squared"
+
+[[claim]]
+Operation = "distance"
+Contract = "D"
+Property = "nonnegative"
+Domain = "Equal length nonnegative vectors"
+ProposedTheorem = "swarmauri_semimetric_chi_squared.distance_D_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "D"
+Property = "zero_diagonal"
+Domain = "Equal length nonnegative vectors"
+ProposedTheorem = "swarmauri_semimetric_chi_squared.distance_D_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "D"
+Property = "separation"
+Domain = "Equal length nonnegative vectors"
+ProposedTheorem = "swarmauri_semimetric_chi_squared.distance_D_separation"
+
+[[claim]]
+Operation = "distance"
+Contract = "D"
+Property = "symmetry"
+Domain = "Equal length nonnegative vectors"
+ProposedTheorem = "swarmauri_semimetric_chi_squared.distance_D_symmetry"

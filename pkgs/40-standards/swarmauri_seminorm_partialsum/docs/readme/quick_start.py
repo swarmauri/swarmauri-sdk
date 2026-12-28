@@ -1,0 +1,3 @@
+from swarmauri_seminorm_partialsum import PartialSumSeminorm
+
+print(PartialSumSeminorm.__name__)

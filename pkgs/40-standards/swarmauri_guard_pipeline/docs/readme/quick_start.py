@@ -1,0 +1,19 @@
+from swarmauri_core.guardrails import (
+    GuardrailResult,
+    IGuardrail,
+    PipelineGuardrailContext,
+)
+from swarmauri_guard_pipeline import PipelineGuard
+
+
+class Check(IGuardrail):
+    def evaluate(self, context):
+        return GuardrailResult(context.operation == "pipeline.execute")
+
+
+policy = PipelineGuard(pipeline_ids=["daily"], guardrails=[Check()])
+
+context = PipelineGuardrailContext(
+    "pipeline.execute", pipeline_id="daily", task_count=2
+)
+assert policy.evaluate(context).allowed

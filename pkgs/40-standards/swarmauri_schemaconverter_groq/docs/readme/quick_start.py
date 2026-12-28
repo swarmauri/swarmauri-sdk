@@ -1,0 +1,3 @@
+from swarmauri_schemaconverter_groq import GroqSchemaConverter
+
+print(GroqSchemaConverter.__name__)

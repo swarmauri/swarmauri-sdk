@@ -1,0 +1,3 @@
+from swarmauri_loggerhandler_memory import MemoryLoggingHandler
+
+print(MemoryLoggingHandler.__name__)

@@ -1,4 +1,4 @@
-from math import atan2, cos, isfinite, radians, sin, sqrt
+from math import isfinite
 from typing import Literal, Sequence
 
 from pydantic import Field
@@ -19,23 +19,11 @@ class HaversineMetric(MetricBase):
     def distance(self, x: GeoPoint, y: GeoPoint) -> float:
         if x == y:
             return 0.0
-        delta_lon = abs(x.longitude - y.longitude)
-        if delta_lon > 180:
-            delta_lon = 360 - delta_lon
-        cos_x = 0.0 if abs(x.latitude) == 90 else cos(radians(x.latitude))
-        cos_y = 0.0 if abs(y.latitude) == 90 else cos(radians(y.latitude))
-        cosine_product = cos_x * cos_y
-        a = sin(radians(x.latitude - y.latitude) / 2) ** 2
-        a += cosine_product * sin(radians(delta_lon) / 2) ** 2
-        if a <= 0.5:
-            complement = 1 - a
-        else:
-            # The haversine to the antipode equals 1 - a without cancellation.
-            complement = sin(radians(x.latitude + y.latitude) / 2) ** 2
-            complement += (
-                cosine_product * sin(radians(180 - delta_lon) / 2) ** 2
-            )
-        distance = self.radius_m * (2 * atan2(sqrt(a), sqrt(complement)))
+        from swarmauri_base.measurements.pairwise import central_angle
+
+        distance = self.radius_m * central_angle(
+            x.latitude, x.longitude, y.latitude, y.longitude
+        )
         if not isfinite(distance):
             raise OverflowError(
                 "distance exceeds the supported floating-point range"

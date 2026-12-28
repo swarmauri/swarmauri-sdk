@@ -6,8 +6,8 @@
 <p align="center">Reusable Swarmauri base classes, mixins, and dynamic Pydantic component models for composable intelligence infrastructure.</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_base/"><img alt="pypi: swarmauri_base" src="https://img.shields.io/pypi/v/swarmauri_base?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/pyproject.toml"><img alt="Source version: 0.11.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.1&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/pyproject.toml"><img alt="Source version: 0.11.9" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.9&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/pyproject.toml"><img alt="Layer: base" src="https://img.shields.io/static/v1?label=Layer&amp;message=base&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -45,12 +45,21 @@ Use `swarmauri_base` when implementing a Swarmauri component that needs serializ
 
 ### Features
 
+CredentialProviderBase, CredentialBrokerBase, AuthenticatorBase and VaultBase store live clients in private attributes. Reinject a trusted client after loading configuration.
+
+- Use `guard=...` or `guardrails=[...]` on agents, models, tools and providers. GuardrailMixin runs checks on agent exec and batch methods, model prediction, batching and streaming, tool calls and provider prepare_connection. Live policies are excluded from serialization. Reattach them when loading resources.
+- Use `output_guardrails` to check results. Streaming checks accumulated text or individual structured chunks. Earlier chunks may already be visible. Pass trusted counts via `guardrail_metadata` to guarded agent and model calls.
+- Configure `ToolExecutionPolicy(guard=policy)` to check `tool.execute` after approval. A denial returns a denied result. Policy errors return a failed result. Both prevent invocation. The actual tool name overrides context metadata.
+- Direct enforcement raises `GuardrailDenied` on rejection. Cost evaluation remains advisory. Reserve and settle charges separately.
+
+- GuardrailBase provides a common resource identity for execution policies.
+- PromptSamplerBase validates requests and manages the stored prompt collection.
 - `ComponentBase` for Pydantic-backed Swarmauri components with `type`, `resource`, `name`, and `version` fields.
 - `DynamicBase` and `SubclassUnion` for discriminated-union deserialization from concrete `type` values.
 - JSON, YAML, and TOML serialization through Pydantic plus Swarmauri mixins.
 - Base classes for agents, chains, chunkers, conversations, documents, embeddings, LLMs, tools, toolkits, vector stores, parsers, prompts, transports, middleware, signing, crypto, key providers, tokens, billing, XMP, and more.
 - Default mixins for logging, service metadata, batch behavior, retrieval behavior, storage behavior, and component-family-specific workflows.
-- Python 3.10, 3.11, 3.12, 3.13, and 3.14 support.
+- Python 3.11, 3.12, 3.13, 3.14, and 3.15 support.
 
 ### Non-Goals
 
@@ -62,7 +71,7 @@ Use `swarmauri_base` when implementing a Swarmauri component that needs serializ
 
 ### Prerequisites
 
-Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/pyproject.toml) declares runtime dependencies including `pyyaml`, `httpx`, `numpy`, `pydantic`, `starlette`, `swarmauri-core`, `swarmauri-typing`, `toml`, `tomli`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/pyproject.toml) declares runtime dependencies including `pyyaml`, `httpx`, `numpy`, `pydantic`, `swarmauri-core`, `swarmauri-typing`, `toml`, `tomli`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -119,6 +128,8 @@ The example demonstrates the documented `swarmauri_base` source boundary or work
 ## Usage
 
 ### Common Workflows
+
+Implement `evaluate(x, y)` on a measurement base. The default `evaluate_many(xs, ys)` returns a Cartesian matrix and preserves operand order. Existing distance providers keep their original `distance` and `distances` methods, including single-row batch formats. For a reverse comparison call `evaluate(y, x)`. Use `ReverseDivergence` or `SymmetrizedSemimetric` to pass a transformed provider to another consumer.
 
 <!-- readme-standards:begin example.usage -->
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/docs/readme/usage.py).
@@ -194,9 +205,62 @@ assert tool("hello") == "hello"
 assert tool.batch(["a", "b"]) == ["a", "b"]
 ```
 
+**ASGI middleware dispatch**
+
+`MiddlewareBase` supports `dispatch(request, call_next)` on any ASGI HTTP app,
+including Starlette apps. Type middleware against `RequestProtocol` and
+`ResponseProtocol` from `swarmauri_base.middlewares.http`. The request exposes
+the method, URL, headers, client, shared state, and body readers. `call_next`
+returns a buffered response with a status code, body, and mutable headers.
+Call `await call_next(request, stream=True)` to inspect or modify the status
+and headers while ASGI sends the body incrementally. Return the response from
+`dispatch` to send it. Middleware that needs the complete body can use the
+default `await call_next(request)`. Middleware can also return its own ASGI
+response, including `Response` or `JSONResponse` from the same module.
+
+**Require multiple capabilities**
+
+Use `SubclassIntersection[Model, Vision]` for a field that accepts registered
+implementations of both classes. Mark a capability with
+`@register_model(mixin=True)` to keep it out of the subtype namespaces.
+
+```python
+from swarmauri_base import SubclassIntersection, register_model, register_type
+from swarmauri_base.DynamicBase import DynamicBase
+
+
+@register_model()
+class Model(DynamicBase):
+    pass
+
+
+@register_model(mixin=True)
+class Vision:
+    pass
+
+
+@register_model()
+class Request(DynamicBase):
+    model: SubclassIntersection[Model, Vision]
+
+
+@register_type()
+class Camera(Model, Vision):
+    pass
+
+
+request = Request.model_validate({"model": {"type": "Camera"}})
+assert isinstance(request.model, Camera)
+```
+
+Registration rebuilds registered consumers such as `Request`. Until a match
+exists, validation rejects every value. Registering a type without an explicit
+resource includes its direct bases and registered ancestors, skipping mixins.
+An explicit resource list limits which namespaces receive the type.
+
 ### Configuration
 
-The [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/swarmauri_base/__init__.py) references configuration keys `PATH`, `PEAGEN_CONFIG`. Consult the constructor or function signature before supplying them; a referenced key is not necessarily a global environment variable.
+The [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/swarmauri_base/__init__.py) references configuration keys `PATH`, `SWARMAURI_CONFIG`. Consult the constructor or function signature before supplying them; a referenced key is not necessarily a global environment variable.
 
 ### Error Handling
 
@@ -230,7 +294,7 @@ This package declares no command-line, GUI, or plugin entry points in its manife
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_base` are `pyyaml`, `httpx`, `numpy`, `pydantic`, `starlette`, `swarmauri-core`, `swarmauri-typing`, `toml`, `tomli`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/swarmauri_base/__init__.py).
+The direct installation dependencies of `swarmauri_base` are `pyyaml`, `httpx`, `numpy`, `pydantic`, `swarmauri-core`, `swarmauri-typing`, `toml`, `tomli`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/20-bases/swarmauri_base/swarmauri_base/__init__.py).
 
 ### Protocol Consumers
 
@@ -258,7 +322,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 ### Compatibility
 
-This source version of `swarmauri_base` declares Python `>=3.10,<3.15`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+This source version of `swarmauri_base` declares Python `>=3.11,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
 
 ---
 
@@ -369,7 +433,7 @@ See the [composition guide](../../../docs/examples/composable-execution/README.m
 
 - AI and agent workflow: agents, chains, conversations, prompts, prompt templates, pipelines, swarms, task management strategies, tool LLMs, tools, toolkits, LLMs, VLMs, OCR, STT, and TTS.
 - Data and retrieval: documents, document stores, embeddings, vectors, vector stores, parsers, schema converters, data connectors, state, service registries, and storage adapters.
-- Math and evaluation: vector-store comparators, deprecated distance compatibility shims, inner products, matrices, measurements, metrics, norms, pseudometrics, seminorms, similarities, tensors, evaluators, evaluator pools, and evaluator results.
+- Math and evaluation: vector-store ranking with `VectorStoreRetrieveMixin.top_k_indices`, deprecated distance compatibility shims, inner products, matrices, measurements, metrics, norms, pseudometrics, seminorms, similarities, tensors, evaluators, evaluator pools, and evaluator results.
 - Runtime and infrastructure: transports, middleware, publishers, rate limits, logging handlers, logging formatters, loggers, tracing-oriented mixins, services, and programs.
 - Security and trust: cert services, crypto, MRE crypto, cipher suites, signing, proof-of-possession helpers, key providers, token services, XMP embedding, and git filters.
 - Business integrations: billing provider base classes and mixins for customers, hosted checkout, payments, invoices, subscriptions, refunds, payouts, reports, promotions, risk, marketplace, and webhooks.
@@ -419,7 +483,7 @@ Changes to `swarmauri_base` follow the maintainer review process of [swarmauri/s
 
 ### Lifecycle and Migration
 
-The `swarmauri_base` source version is `0.11.0`.
+The `swarmauri_base` source version is `0.11.6`.
 
 ---
 

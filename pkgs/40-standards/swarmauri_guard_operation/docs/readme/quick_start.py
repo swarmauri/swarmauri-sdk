@@ -1,0 +1,15 @@
+from swarmauri_core.guardrails import (
+    GuardrailContext,
+    GuardrailResult,
+    IGuardrail,
+)
+from swarmauri_guard_operation import OperationGuard
+
+
+class ReadOnly(IGuardrail):
+    def evaluate(self, context):
+        return GuardrailResult(context.operation == "read")
+
+
+guard = OperationGuard(bindings={"read": [ReadOnly()]})
+guard.enforce(GuardrailContext("read"))

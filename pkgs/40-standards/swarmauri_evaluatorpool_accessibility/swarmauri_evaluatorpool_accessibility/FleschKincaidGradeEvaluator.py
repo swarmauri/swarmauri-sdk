@@ -4,7 +4,7 @@ from typing import Any, Dict, Literal, Tuple
 
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.evaluators.EvaluatorBase import EvaluatorBase
-from swarmauri_standard.programs.Program import Program
+from swarmauri_program_default import Program
 
 
 @ComponentBase.register_type(EvaluatorBase, "FleschKincaidGradeEvaluator")

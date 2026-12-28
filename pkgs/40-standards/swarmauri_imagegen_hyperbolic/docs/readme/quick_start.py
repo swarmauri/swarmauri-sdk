@@ -1,0 +1,3 @@
+from swarmauri_imagegen_hyperbolic import HyperbolicImgGenModel
+
+print(HyperbolicImgGenModel.__name__)

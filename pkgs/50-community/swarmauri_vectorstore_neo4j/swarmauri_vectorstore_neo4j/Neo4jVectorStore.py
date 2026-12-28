@@ -3,7 +3,7 @@ from pydantic import PrivateAttr
 from neo4j import GraphDatabase
 import json
 
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
     VectorStoreRetrieveMixin,
@@ -196,19 +196,22 @@ class Neo4jVectorStore(
         input_text = query
 
         with self._driver.session() as session:
-            cypher_query = f"""
+            cypher_query = """
                 MATCH (d:Document)
                 RETURN d.id AS id,
                        d.content AS content,
                        d.metadata AS metadata,
                        apoc.text.distance(
-                           d.{string_field}, $input_text
+                           d[$string_field], $input_text
                        ) AS distance
                 ORDER BY distance ASC
                 LIMIT $top_k
             """
             results = session.run(
-                cypher_query, input_text=input_text, top_k=top_k
+                cypher_query,
+                input_text=input_text,
+                top_k=top_k,
+                string_field=string_field,
             )
 
             documents = []

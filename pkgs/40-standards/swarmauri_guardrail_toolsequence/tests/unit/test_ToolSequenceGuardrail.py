@@ -1,0 +1,28 @@
+import pytest
+from swarmauri_core.guardrails import GuardrailContext
+from swarmauri_guardrail_toolsequence import ToolSequenceGuardrail
+
+policy = ToolSequenceGuardrail(sequence=["read", "submit"])
+
+
+@pytest.mark.unit
+def test_accept_and_reject():
+    assert policy.resource == "Guardrail"
+    assert policy.type == "ToolSequenceGuardrail"
+    assert policy.evaluate(
+        GuardrailContext(
+            "tool.execute",
+            metadata={"completed_tools": ["read"], "tool_name": "submit"},
+        )
+    ).allowed
+    assert not policy.evaluate(
+        GuardrailContext(
+            "tool.execute",
+            metadata={"completed_tools": [], "tool_name": "submit"},
+        )
+    ).allowed
+
+
+@pytest.mark.unit
+def test_unbound_operation():
+    assert not policy.evaluate(GuardrailContext("unbound")).allowed

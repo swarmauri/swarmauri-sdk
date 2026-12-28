@@ -1,0 +1,3 @@
+from swarmauri_chunker_mdsnippet import MdSnippetChunker
+
+print(MdSnippetChunker.__name__)

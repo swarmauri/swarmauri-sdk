@@ -7,7 +7,7 @@
 <p align="center">
 <a href="https://pypi.org/project/IndexBuilder/"><img alt="pypi: IndexBuilder unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=IndexBuilder%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/RapidSimilarity/IndexBuilder/pyproject.toml"><img alt="Source version: 0.1.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/RapidSimilarity/IndexBuilder/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/RapidSimilarity/IndexBuilder/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/RapidSimilarity/IndexBuilder/pyproject.toml"><img alt="Layer: experimental" src="https://img.shields.io/static/v1?label=Layer&amp;message=experimental&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/RapidSimilarity/IndexBuilder/README.md#lifecycle-and-migration"><img alt="Lifecycle: experimental" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=experimental&amp;labelColor=292421&amp;color=67437E"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/RapidSimilarity/IndexBuilder/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -59,11 +59,11 @@ Choose `IndexBuilder` when your integration needs configuration for package Inde
 
 ### Prerequisites
 
-Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/RapidSimilarity/IndexBuilder/pyproject.toml) declares runtime dependencies including `numpy`, `scipy`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/RapidSimilarity/IndexBuilder/pyproject.toml) declares runtime dependencies including `numpy`, `scipy`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
-To install the `IndexBuilder` package, you need to have Python 3.10 or later, along with Meson and Ninja build systems.
+To install the `IndexBuilder` package, you need to have Python 3.11 through 3.15, along with Meson and Ninja build systems.
 
 1. Ensure you have `meson` and `ninja` installed:
    ```bash
@@ -197,7 +197,7 @@ print("LSH Query Results:", results)
 
 The `IndexBuilder` package has the following dependencies:
 
-- Python 3.10 or later
+- Python 3.11 through 3.15
 - NumPy
 - SciPy
 
@@ -272,7 +272,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 ### Compatibility
 
-This source version of `IndexBuilder` declares Python `>=3.10,<3.15`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+This source version of `IndexBuilder` declares Python `>=3.11,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
 
 ---
 

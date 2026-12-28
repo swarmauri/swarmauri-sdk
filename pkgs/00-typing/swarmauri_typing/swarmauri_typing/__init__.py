@@ -1,9 +1,15 @@
 from .UnionFactory import UnionFactory, UnionFactoryMetadata
+from .IntersectionFactory import (
+    IntersectionFactory,
+    IntersectionFactoryMetadata,
+)
 from .Intersection import Intersection, IntersectionMetadata
 
 __all__ = [
     "UnionFactory",
     "UnionFactoryMetadata",
+    "IntersectionFactory",
+    "IntersectionFactoryMetadata",
     "Intersection",
     "IntersectionMetadata",
 ]

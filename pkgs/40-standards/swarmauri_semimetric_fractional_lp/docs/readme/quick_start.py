@@ -1,0 +1,3 @@
+from swarmauri_semimetric_fractional_lp import FractionalLpSemimetric
+
+print(FractionalLpSemimetric.__name__)

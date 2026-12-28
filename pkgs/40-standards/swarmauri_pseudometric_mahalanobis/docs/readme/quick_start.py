@@ -1,0 +1,3 @@
+from swarmauri_pseudometric_mahalanobis import MahalanobisPseudometric
+
+print(MahalanobisPseudometric.__name__)

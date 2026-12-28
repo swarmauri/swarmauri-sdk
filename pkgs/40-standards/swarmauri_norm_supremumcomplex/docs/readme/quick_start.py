@@ -1,0 +1,3 @@
+from swarmauri_norm_supremumcomplex import SupremumComplexNorm
+
+print(SupremumComplexNorm.__name__)

@@ -3,7 +3,7 @@
 Run isolated package checks from the repository root:
 
 ```powershell
-uv run scripts/run_all_tests.py --python 3.10 3.11 3.12 3.13 3.14 --jobs 4
+uv run scripts/run_all_tests.py --python 3.11 3.12 3.13 3.14 3.15 --jobs 4
 ```
 
 The runner builds the selected package and its local dependency closure, installs
@@ -31,11 +31,12 @@ extras, other operating systems, or skipped features.
 
 ## Dependency limitations
 
-The November 2026 Windows validation uses an explicit local Gensim 4.4.0 rebuild
-for Python 3.14. Reproduce it with:
+On Windows, the Gensim 4.4.0 source distribution can fail to compile with
+newer CPython headers. For packages using Doc2Vec, build local wheels for
+Python 3.14 and 3.15 before running the compatibility suite.
 
 ```powershell
-uv run scripts/build_gensim_compat.py --python 3.14
+uv run scripts/build_gensim_compat.py --python 3.14 3.15
 uv run scripts/run_all_tests.py --find-links .tmp/compatibility-dependency-wheels
 ```
 
@@ -43,6 +44,11 @@ The recipe verifies pinned upstream source hashes and regenerates extension code
 with Cython. It writes wheel hashes and build provenance beside the artifacts.
 This is a local dependency workaround, not evidence that a normal PyPI-only
 installation works on those interpreters.
+
+For the Chroma vector store, Python 3.15 uses the HTTP client. Set
+`CHROMADB_TEST_URL` to a dedicated test server to exercise retrieval. Use a
+unique `CHROMADB_COLLECTION_NAME` for each run. Tests write sample documents.
+Python 3.11 through 3.14 can run that test in embedded mode.
 
 The deprecated experimental umbrella keeps TensorFlow/DeepFace and PaCMAP in
 optional `vision` and `manifold` extras. Its default unit checks do not validate

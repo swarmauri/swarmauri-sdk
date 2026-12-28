@@ -1,0 +1,43 @@
+project = "swarmauri-distance-cosine"
+
+[[claim]]
+Operation = "distance"
+Contract = "U"
+Property = "nonnegative"
+Domain = "Nonzero real vectors"
+ProposedTheorem = "swarmauri_distance_cosine.distance_U_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "U"
+Property = "zero_diagonal"
+Domain = "Nonzero real vectors"
+ProposedTheorem = "swarmauri_distance_cosine.distance_U_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "U"
+Property = "symmetry"
+Domain = "Nonzero real vectors"
+ProposedTheorem = "swarmauri_distance_cosine.distance_U_symmetry"
+
+[[claim]]
+Operation = "similarity"
+Contract = "C"
+Property = "signed_range"
+Domain = "Nonzero real vectors"
+ProposedTheorem = "swarmauri_distance_cosine.similarity_C_signed_range"
+
+[[claim]]
+Operation = "similarity"
+Contract = "C"
+Property = "unit_diagonal"
+Domain = "Nonzero real vectors"
+ProposedTheorem = "swarmauri_distance_cosine.similarity_C_unit_diagonal"
+
+[[claim]]
+Operation = "similarity"
+Contract = "C"
+Property = "symmetry"
+Domain = "Nonzero real vectors"
+ProposedTheorem = "swarmauri_distance_cosine.similarity_C_symmetry"

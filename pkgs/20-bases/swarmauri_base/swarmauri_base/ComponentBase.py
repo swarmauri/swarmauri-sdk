@@ -16,6 +16,7 @@ from swarmauri_base.DynamicBase import DynamicBase
 # Export Subclass Union for Legacy Support
 ###########################################
 from swarmauri_base.DynamicBase import (
+    SubclassIntersection as SubclassIntersection,
     SubclassUnion as SubclassUnion,  # noqa: PLC0414
 )
 from swarmauri_base.LoggerMixin import LoggerMixin
@@ -30,7 +31,7 @@ from swarmauri_base.YamlMixin import YamlMixin
 T = TypeVar("T", bound="ComponentBase")
 
 
-@DynamicBase.register_type()
+@DynamicBase.register_model()
 class ComponentBase(
     LoggerMixin, YamlMixin, TomlMixin, ServiceMixin, DynamicBase
 ):
@@ -55,6 +56,10 @@ class ComponentBase(
 class ResourceTypes(Enum):
     """Enumeration of built-in resource type names."""
 
+    CREDENTIAL_PROVIDER = "CredentialProvider"
+    CREDENTIAL_BROKER = "CredentialBroker"
+    AUTHENTICATOR = "Authenticator"
+    VAULT = "Vault"
     PERMISSION_POLICY = "PermissionPolicy"
     TASK_STORE = "TaskStore"
     TASK_MANAGER = "TaskManager"
@@ -63,6 +68,8 @@ class ResourceTypes(Enum):
     EXECUTION_DRIVER = "ExecutionDriver"
     EXECUTION_CONTROLLER = "ExecutionController"
     WORKFLOW_DEFINITION = "WorkflowDefinition"
+    DECISION_PROVIDER = "DecisionProvider"
+    INTENT_RESOLVER = "IntentResolver"
     INVOKER = "Invoker"
     AUTHORITY_STRATEGY = "AuthorityStrategy"
 
@@ -72,6 +79,7 @@ class ResourceTypes(Enum):
     GEO_STORE = "GeoStore"
     IMAGE_STORE = "ImageStore"
     AGENT_FACTORY = "AgentFactory"
+    GUARD = "Guard"
     MODEL = "Model"
     MODEL_PROVIDER = "ModelProvider"
     LIVE_MODEL = "LiveModel"
@@ -89,9 +97,18 @@ class ResourceTypes(Enum):
     VIDEO_LIP_SYNC = "VideoLipSync"
     LLM = "LLM"
     MESSAGE = "Message"
+    DISTRIBUTION = "Distribution"
+    KNOWLEDGEARCHIVE = "KnowledgeArchive"
+    OPTIMIZER = "Optimizer"
+    SEARCHSTRATEGY = "SearchStrategy"
+    EVOLUTIONSTRATEGY = "EvolutionStrategy"
+    EXPERIMENT = "Experiment"
+    BENCHMARK = "Benchmark"
     MEASUREMENT = "Measurement"
     PARSER = "Parser"
+    GUARDRAIL = "Guardrail"
     PROMPT = "Prompt"
+    PROMPT_SAMPLER = "PromptSampler"
     STATE = "State"
     CHAINSTEP = "ChainStep"
     SCHEMA_CONVERTER = "SchemaConverter"
@@ -107,6 +124,8 @@ class ResourceTypes(Enum):
     VECTOR = "Vector"
     VLM = "VLM"
     DATA_CONNECTOR = "DataConnector"
+    CLIENT = "Client"
+    BROWSER = "Browser"
     TRANSPORT = "Transport"
     PUBLISHER = "Publisher"
     FACTORY = "Factory"
@@ -123,6 +142,12 @@ class ResourceTypes(Enum):
     EVALUATOR_POOL = "EvaluatorPool"
     RATE_LIMIT = "RateLimit"
     INNER_PRODUCT = "InnerProduct"
+    QUASIMETRIC = "Quasimetric"
+    DIVERGENCE = "Divergence"
+    DISSIMILARITY = "Dissimilarity"
+    PSEUDOSEMIMETRIC = "Pseudosemimetric"
+    QUASIPSEUDOMETRIC = "Quasipseudometric"
+    SEMIMETRIC = "Semimetric"
     METRIC = "Metric"
     NORM = "Norm"
     SIMILARITY = "Similarity"
@@ -143,11 +168,13 @@ class ResourceTypes(Enum):
     MATRIX = "Matrix"
     MRE_CRYPTO = "MreCrypto"
     PROMPT_TEMPLATE = "PromptTemplate"
+    PROVENANCE = "Provenance"
     SIGNING = "Signing"
     CIPHER_SUITE = "CipherSuite"
     TRACER = "Tracer"
     TENSOR = "Tensor"
     TOKEN_SERVICE = "TokenService"
+    IMAGE_STORAGE = "ImageStorage"
     STORAGE_ADAPTER = "StorageAdapter"
     SST = "SST"
     OAuth20AppClient = "OAuth20AppClient"

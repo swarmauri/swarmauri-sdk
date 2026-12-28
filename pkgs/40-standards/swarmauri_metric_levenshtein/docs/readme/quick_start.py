@@ -1,0 +1,3 @@
+from swarmauri_metric_levenshtein import LevenshteinMetric
+
+print(LevenshteinMetric.__name__)

@@ -1,0 +1,30 @@
+import asyncio
+from types import SimpleNamespace
+
+import pytest
+from swarmauri_core.credential_use import (
+    CredentialRef,
+    CredentialRequest,
+    CredentialTarget,
+    Outcome,
+)
+from swarmauri_vault_gsvault import GSvaultVault
+
+q = CredentialRequest(
+    "me",
+    CredentialTarget("t", "https://example.test"),
+    "login",
+    "tx",
+    CredentialRef("id", 1),
+)
+
+
+@pytest.mark.unit
+def test_locked():
+    x = GSvaultVault(
+        client=SimpleNamespace(
+            status=lambda: (True, ()), request_unlock=lambda: False
+        )
+    )
+    assert asyncio.run(x.status(q)).locked
+    assert asyncio.run(x.request_unlock(q)).outcome == Outcome.DENIED

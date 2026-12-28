@@ -6,8 +6,8 @@
 <p align="center">HTTP signature verification middleware for Swarmauri</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_middleware_httpsig/"><img alt="pypi: swarmauri_middleware_httpsig" src="https://img.shields.io/pypi/v/swarmauri_middleware_httpsig?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_httpsig/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_httpsig/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_httpsig/pyproject.toml"><img alt="Source version: 0.11.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.1&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_httpsig/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_httpsig/pyproject.toml"><img alt="Layer: standards" src="https://img.shields.io/static/v1?label=Layer&amp;message=standards&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_httpsig/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_httpsig/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -63,7 +63,7 @@ Choose `swarmauri_middleware_httpsig` when your integration needs hTTP signature
 
 ### Prerequisites
 
-Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_httpsig/pyproject.toml) declares runtime dependencies including `starlette`, `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_middleware_httpsig/pyproject.toml) declares runtime dependencies including `starlette`, `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -105,8 +105,6 @@ import hmac
 import json
 
 from starlette.applications import Starlette
-from starlette.exceptions import HTTPException
-from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 from starlette.testclient import TestClient
@@ -115,19 +113,11 @@ from swarmauri_middleware_httpsig import HttpSigMiddleware
 
 
 app = Starlette()
-http_sig = HttpSigMiddleware(secret_key="supersecret")
-
-
-async def verify_signature(request: Request, call_next):
-    try:
-        return await http_sig.dispatch(request, call_next)
-    except HTTPException as exc:
-        return JSONResponse(
-            status_code=exc.status_code, content={"detail": exc.detail}
-        )
-
-
-app.add_middleware(BaseHTTPMiddleware, dispatch=verify_signature)
+app.add_middleware(
+    lambda downstream: HttpSigMiddleware(
+        secret_key="supersecret", app=downstream
+    )
+)
 
 
 async def echo(request: Request):
@@ -172,7 +162,7 @@ if __name__ == "__main__":
 ```
 <!-- readme-standards:end example.quick-start -->
 
-The example registers the signature check with Starlette’s `BaseHTTPMiddleware`,
+The example registers the signature check with a Starlette application,
 signs a request body, and demonstrates the `401` response that
 occurs when a tampered signature is supplied. The middleware raises
 `HTTPException`, so the example also converts those errors to JSON responses.
@@ -197,8 +187,6 @@ import hmac
 import json
 
 from starlette.applications import Starlette
-from starlette.exceptions import HTTPException
-from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 from starlette.testclient import TestClient
@@ -207,19 +195,11 @@ from swarmauri_middleware_httpsig import HttpSigMiddleware
 
 
 app = Starlette()
-http_sig = HttpSigMiddleware(secret_key="supersecret")
-
-
-async def verify_signature(request: Request, call_next):
-    try:
-        return await http_sig.dispatch(request, call_next)
-    except HTTPException as exc:
-        return JSONResponse(
-            status_code=exc.status_code, content={"detail": exc.detail}
-        )
-
-
-app.add_middleware(BaseHTTPMiddleware, dispatch=verify_signature)
+app.add_middleware(
+    lambda downstream: HttpSigMiddleware(
+        secret_key="supersecret", app=downstream
+    )
+)
 
 
 async def echo(request: Request):
@@ -328,7 +308,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 ### Compatibility
 
-This source version of `swarmauri_middleware_httpsig` declares Python `>=3.10,<3.15`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+This source version of `swarmauri_middleware_httpsig` declares Python `>=3.11,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
 
 ---
 

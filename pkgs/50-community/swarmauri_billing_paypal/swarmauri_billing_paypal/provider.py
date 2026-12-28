@@ -24,7 +24,6 @@ from swarmauri_base.billing import (
     SubscriptionsMixin,
     WebhooksMixin,
 )
-from swarmauri_core.billing import Capability
 
 
 class PayPalBillingProvider(
@@ -46,18 +45,18 @@ class PayPalBillingProvider(
 
     CAPABILITIES = frozenset(
         {
-            Capability.PRODUCTS_PRICES,
-            Capability.HOSTED_CHECKOUT,
-            Capability.ONLINE_PAYMENTS,
-            Capability.SUBSCRIPTIONS,
-            Capability.INVOICING,
-            Capability.REFUNDS,
-            Capability.CUSTOMERS,
-            Capability.PAYMENT_METHODS,
-            Capability.PAYOUTS,
-            Capability.REPORTS,
-            Capability.RISK,
-            Capability.WEBHOOKS,
+            "products_prices",
+            "hosted_checkout",
+            "online_payments",
+            "subscriptions",
+            "invoicing",
+            "refunds",
+            "customers",
+            "payment_methods",
+            "payouts",
+            "reports",
+            "risk",
+            "webhooks",
         }
     )
     component_name: str = "paypal"

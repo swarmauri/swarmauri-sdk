@@ -1,0 +1,12 @@
+from swarmauri_core.guardrails import GuardrailContext
+from swarmauri_guardrail_goaladherence import GoalAdherenceGuardrail
+
+
+def score(context):
+    return 0.9 if context.input == "ok" else 0.1
+
+
+policy = GoalAdherenceGuardrail(threshold=0.7, scorer=score)
+
+context = GuardrailContext("run", input="ok", metadata={"goal": "summarize"})
+assert policy.evaluate(context).allowed

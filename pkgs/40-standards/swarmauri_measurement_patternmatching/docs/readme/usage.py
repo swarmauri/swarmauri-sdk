@@ -1,0 +1,5 @@
+from inspect import signature
+
+from swarmauri_measurement_patternmatching import PatternMatchingMeasurement
+
+print(signature(PatternMatchingMeasurement.calculate))

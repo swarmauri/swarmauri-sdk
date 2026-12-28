@@ -6,7 +6,7 @@
     <a href="https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/30-standard-kernel/swarmauri_standard/swarmauri_standard/">
         <img alt="Hits" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/30-standard-kernel/swarmauri_standard/swarmauri_standard.svg"/></a>
     <a href="https://pypi.org/project/swarmauri-standard/">
-        <img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue" alt="PyPI - Python Version"/></a>
+        <img src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14%20%7C%203.15-blue" alt="PyPI - Python Version"/></a>
     <a href="https://pypi.org/project/swarmauri-standard/">
         <img src="https://img.shields.io/pypi/l/swarmauri-standard" alt="PyPI - License"/></a>
     <a href="https://pypi.org/project/swarmauri-standard/">
@@ -33,7 +33,7 @@ To make the best use of the Standard Library, first ensure that the Core Library
 
 ```python
 # Example usage of a concrete model from the Standard Library
-from swarmauri_standard.llms.OpenAIModel import OpenAIModel
+from swarmauri_llm_openai.OpenAIModel import OpenAIModel
 
 # Initialize the model with necessary configuration
 model = OpenAIModel(api_key="your_api_key_here")

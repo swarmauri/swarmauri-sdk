@@ -1,0 +1,36 @@
+project = "swarmauri-metric-wasserstein"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "nonnegative"
+Domain = "finite empirical probability measures"
+ProposedTheorem = "swarmauri_metric_wasserstein.distance_M_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "zero_diagonal"
+Domain = "finite empirical probability measures"
+ProposedTheorem = "swarmauri_metric_wasserstein.distance_M_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "separation"
+Domain = "finite empirical probability measures"
+ProposedTheorem = "swarmauri_metric_wasserstein.distance_M_separation"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "symmetry"
+Domain = "finite empirical probability measures"
+ProposedTheorem = "swarmauri_metric_wasserstein.distance_M_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "triangle"
+Domain = "finite empirical probability measures"
+ProposedTheorem = "swarmauri_metric_wasserstein.distance_M_triangle"

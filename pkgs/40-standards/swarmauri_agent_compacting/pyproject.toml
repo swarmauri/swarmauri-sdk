@@ -3,7 +3,7 @@ name = "swarmauri_agent_compacting"
 version = "0.1.0"
 description = "Swarmauri text agent with manual and token-triggered conversation compaction."
 readme = "README.md"
-requires-python = ">=3.11,<3.15"
+requires-python = ">=3.11,<3.16"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 license = "Apache-2.0"
 dependencies = [
@@ -19,6 +19,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 keywords = ["swarmauri", "agent", "conversation", "summarization", "compaction"]
 

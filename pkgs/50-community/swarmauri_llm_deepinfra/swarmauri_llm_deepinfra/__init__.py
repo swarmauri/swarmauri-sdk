@@ -1,6 +1,7 @@
+from .DeepInfraToolModel import DeepInfraToolModel
 from .DeepInfraModel import DeepInfraModel
 
-__all__ = ["DeepInfraModel"]
+__all__ = ["DeepInfraModel", "DeepInfraToolModel"]
 
 try:
     from importlib.metadata import PackageNotFoundError, version

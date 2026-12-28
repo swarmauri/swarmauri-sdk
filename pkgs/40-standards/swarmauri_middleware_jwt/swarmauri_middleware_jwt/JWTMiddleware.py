@@ -5,22 +5,18 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-from collections.abc import Awaitable, Callable, Iterable
+from collections.abc import Iterable
 from typing import Any
 
-from starlette.exceptions import HTTPException
-from starlette.middleware.base import BaseHTTPMiddleware
-from starlette.requests import Request
-from starlette.responses import JSONResponse
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.middlewares.MiddlewareBase import MiddlewareBase
-from swarmauri_core.crypto.types import JWAAlg
-from swarmauri_core.middlewares.IMiddleware import (
-    ASGIApp,
-    ReceiveCallable,
-    Scope,
-    SendCallable,
+from swarmauri_base.middlewares.http import (
+    CallNext,
+    HTTPException,
+    RequestProtocol,
 )
+from swarmauri_core.crypto.types import JWAAlg
+from swarmauri_core.middlewares.IMiddleware import ASGIApp
 from swarmauri_signing_jws import JwsSignerVerifier
 from swarmauri_tokens_jwt import JWTClaimsValidator
 
@@ -78,39 +74,12 @@ class JWTMiddleware(MiddlewareBase, ComponentBase):
         )
         self.token_extractor = token_extractor or BearerTokenExtractor()
         self._jws = JwsSignerVerifier()
-        self._asgi_adapter = BaseHTTPMiddleware(
-            self.app, dispatch=self.dispatch
-        )
-
-    def bind(self, app: ASGIApp) -> None:
-        """Bind an ASGI application without requiring FastAPI."""
-
-        super().bind(app)
-        self._asgi_adapter = BaseHTTPMiddleware(
-            self.app, dispatch=self.dispatch
-        )
-
-    async def __call__(
-        self,
-        scope: Scope,
-        receive: ReceiveCallable,
-        send: SendCallable,
-    ) -> None:
-        """Serve the Starlette-compatible ASGI middleware adapter."""
-
-        try:
-            await self._asgi_adapter(scope, receive, send)
-        except HTTPException as exc:
-            response = JSONResponse(
-                {"detail": exc.detail}, status_code=exc.status_code
-            )
-            await response(scope, receive, send)
 
     async def dispatch(
         self,
-        request: Request,
-        call_next: Callable[[Request], Awaitable[Any]],
-    ) -> Any:
+        request: RequestProtocol,
+        call_next: CallNext,
+    ) -> ASGIApp:
         """Authenticate and attach validated claims to the request state."""
 
         try:
@@ -128,7 +97,7 @@ class JWTMiddleware(MiddlewareBase, ComponentBase):
             ) from exc
 
         setattr(request.state, self.state_attribute, claims)
-        return await call_next(request)
+        return await call_next(request, stream=True)
 
     async def verify_token_async(self, token: str) -> dict[str, Any]:
         """Verify a compact JWS and validate its JWT claims asynchronously."""

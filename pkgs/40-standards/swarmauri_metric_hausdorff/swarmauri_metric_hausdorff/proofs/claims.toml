@@ -1,0 +1,64 @@
+project = "swarmauri-metric-hausdorff"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "nonnegative"
+Domain = "nonempty finite sets with metric ground"
+ProposedTheorem = "swarmauri_metric_hausdorff.distance_M_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "zero_diagonal"
+Domain = "nonempty finite sets with metric ground"
+ProposedTheorem = "swarmauri_metric_hausdorff.distance_M_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "separation"
+Domain = "nonempty finite sets with metric ground"
+ProposedTheorem = "swarmauri_metric_hausdorff.distance_M_separation"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "symmetry"
+Domain = "nonempty finite sets with metric ground"
+ProposedTheorem = "swarmauri_metric_hausdorff.distance_M_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "triangle"
+Domain = "nonempty finite sets with metric ground"
+ProposedTheorem = "swarmauri_metric_hausdorff.distance_M_triangle"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "nonnegative"
+Domain = "nonempty lists mapped to sets with metric ground"
+ProposedTheorem = "swarmauri_metric_hausdorff.distance_P_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "zero_diagonal"
+Domain = "nonempty lists mapped to sets with metric ground"
+ProposedTheorem = "swarmauri_metric_hausdorff.distance_P_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "symmetry"
+Domain = "nonempty lists mapped to sets with metric ground"
+ProposedTheorem = "swarmauri_metric_hausdorff.distance_P_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "triangle"
+Domain = "nonempty lists mapped to sets with metric ground"
+ProposedTheorem = "swarmauri_metric_hausdorff.distance_P_triangle"

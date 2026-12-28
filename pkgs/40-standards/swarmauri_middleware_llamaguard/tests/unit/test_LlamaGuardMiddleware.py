@@ -1,42 +1,25 @@
 import logging
-import os
 
 import pytest
-from dotenv import load_dotenv
-from starlette.requests import Request
-from starlette.responses import JSONResponse, StreamingResponse
+from swarmauri_base.middlewares.http import JSONResponse, Request
 from swarmauri_middleware_llamaguard.LlamaGuardMiddleware import (
     LlamaGuardMiddleware,
 )
 
-from swarmauri_standard.llms.GroqModel import GroqModel
 from swarmauri_standard.messages.AgentMessage import AgentMessage
-
-load_dotenv()
 
 logger = logging.getLogger(__name__)
 
 
 @pytest.fixture(scope="module")
 def middleware():
-    api_key = os.getenv("GROQ_API_KEY")
-    if api_key:
-        logger.info("Using GroqModel with API key for LlamaGuardMiddleware")
-        llm = GroqModel(api_key=api_key, name="llama-guard-3-8b")
-    else:
-        logger.info(
-            "No GROQ_API_KEY found, using a fake GroqModel for testing"
-        )
+    class FakeGroqModel:
+        def predict(self, conversation, *args, **kwargs):
+            text = conversation.get_last().content
+            label = "unsafe" if "malicious" in text else "safe"
+            conversation.add_message(AgentMessage(content=label))
 
-        class FakeGroqModel:
-            def predict(self, conversation, *args, **kwargs):
-                text = conversation.get_last().content
-                label = "unsafe" if "malicious" in text else "safe"
-                conversation.add_message(AgentMessage(content=label))
-
-        llm = FakeGroqModel()
-
-    return LlamaGuardMiddleware(llm=llm)
+    return LlamaGuardMiddleware(llm=FakeGroqModel())
 
 
 @pytest.mark.unit
@@ -148,62 +131,39 @@ async def test_llamaguard_middleware_blocks_unsafe_response(middleware):
 
 
 @pytest.mark.unit
-@pytest.mark.asyncio  # Add asyncio marker
-async def test_llamaguard_middleware_inspects_streaming_response(middleware):
-    """Test that middleware inspects streaming response content."""
-
-    async def receive():
-        return {"type": "http.request", "body": b"", "more_body": False}
-
-    scope = {"type": "http", "method": "GET", "path": "/", "headers": []}
-    request = Request(scope=scope, receive=receive)
-
-    async def stream_generator():
-        yield b"safe content"
-
-    response = StreamingResponse(stream_generator())
-
-    async def mock_call_next(req):
-        return response
-
-    # Await the async call
-    final_response = await middleware.dispatch(request, mock_call_next)
-
-    # Assert response is not modified
-    assert final_response == response
-
-
-@pytest.mark.unit
-@pytest.mark.asyncio  # Add asyncio marker
-async def test_llamaguard_middleware_blocks_unsafe_streaming_response(
-    middleware,
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "last_chunk, expected_status", [(b" content", 200), (b"malicious", 400)]
+)
+async def test_llamaguard_middleware_inspects_streaming_response(
+    middleware, last_chunk, expected_status
 ):
-    """Test that middleware blocks streaming responses with unsafe content."""
+    async def app(scope, receive, send):
+        await send(
+            {"type": "http.response.start", "status": 200, "headers": []}
+        )
+        await send(
+            {"type": "http.response.body", "body": b"first", "more_body": True}
+        )
+        await send({"type": "http.response.body", "body": last_chunk})
 
     async def receive():
-        return {"type": "http.request", "body": b"", "more_body": False}
+        return {"type": "http.disconnect"}
 
-    scope = {"type": "http", "method": "GET", "path": "/", "headers": []}
-    request = Request(scope=scope, receive=receive)
+    messages = []
 
-    async def stream_generator():
-        yield b"malicious content"
+    async def send(message):
+        messages.append(message)
 
-    response = StreamingResponse(stream_generator())
-
-    async def mock_call_next(req):
-        return response
-
-    # Await the async call
-    final_response = await middleware.dispatch(request, mock_call_next)
-
-    # Assert response is error
-    assert final_response.status_code == 400
-
-    import json
-
-    response_data = json.loads(final_response.body.decode())
-    assert response_data["error"] == "Unsafe streaming content detected"
+    middleware.bind(app)
+    await middleware(
+        {"type": "http", "method": "GET", "path": "/"}, receive, send
+    )
+    assert messages[0]["status"] == expected_status
+    if expected_status == 200:
+        assert messages[1]["body"] == b"first content"
+    else:
+        assert b"Unsafe content detected in response" in messages[1]["body"]
 
 
 @pytest.mark.unit

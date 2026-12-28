@@ -3,11 +3,11 @@
 <!-- readme-standards:begin branding -->
 <p align="center"><a href="https://github.com/swarmauri/swarmauri-sdk"><img src="https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri.brand.theme.svg" alt="Swarmauri SDK" width="300"></a></p>
 <p align="center"><strong>swarmauri_standard</strong></p>
-<p align="center">First-party Swarmauri standard components for agents, tools, parsers, vectors, model adapters, and composable intelligence workflows.</p>
+<p align="center">First-party Swarmauri kernel for conversations, messages, tools and utilities.</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_standard/"><img alt="pypi: swarmauri_standard" src="https://img.shields.io/pypi/v/swarmauri_standard?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/pyproject.toml"><img alt="Source version: 0.11.2" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.2&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/pyproject.toml"><img alt="Layer: swarmauri_standard" src="https://img.shields.io/static/v1?label=Layer&amp;message=swarmauri_standard&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -33,7 +33,7 @@
 
 ### Summary
 
-`swarmauri_standard` provides first-party, ready-to-use Swarmauri components built on `swarmauri_core` interfaces and `swarmauri_base` component behavior. It is the standard component bundle for agents, chains, chunkers, conversations, documents, tools, toolkits, parsers, prompts, schema converters, metrics, similarities, deprecated distance compatibility shims, vectors, vector stores, tracing utilities, STT/TTS/VLM adapters, signing helpers, and key-provider components.
+The Swarmauri kernel contains conversations, messages, tools and utilities. See the [breaking changes and import map](../../../docs/migrations/standard-components.md) before upgrading.
 
 ### Why This Package
 
@@ -45,19 +45,18 @@ Use `swarmauri_standard` when you want maintained first-party implementations th
 
 ### Features
 
-- Standard agents including question-answering, RAG, simple conversation, and tool-using agent patterns.
-- Tool and toolkit components such as calculator, HTTP request, readability, code extraction, temperature conversion, weather, and accessibility utilities.
-- Parser and document components for CSV, XML, OpenAPI specs, markdown-to-HTML, URLs, regular expressions, Python code, and phone-number extraction.
-- Chunkers, conversations, prompts, prompt templates, chains, pipelines, service registries, state objects, and tracing helpers for application workflows.
-- Deprecated distance compatibility shims, vectors, vector stores, measurements, metrics, norms, similarities, and related numerical components.
-- Model adapter classes for LLM, tool LLM, embedding, image generation, STT, TTS, OCR, and VLM workflows where provider configuration is available.
+- Tool and toolkit components such as calculator, HTTP request, code extraction, temperature conversion, and weather.
+
+- Conversation state and messages.
+- Legacy distance adapters and the Hamming metric.
+
 - Signing and key-provider components that align with Swarmauri's security-oriented interfaces.
 - Dynamic JSON, YAML, and TOML serialization through `ComponentBase`, `DynamicBase`, and `SubclassUnion`.
-- Python 3.11, 3.12, 3.13, and 3.14 support.
+- Python 3.11 through 3.15 support.
 
 ### Non-Goals
 
-`swarmauri_standard` owns first-party Swarmauri standard components for agents, tools, parsers, vectors, model adapters, and composable intelligence workflows. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
+`swarmauri_standard` owns first-party Swarmauri standard components for conversations, messages, tools and utilities. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
 
 ---
 
@@ -65,7 +64,7 @@ Use `swarmauri_standard` when you want maintained first-party implementations th
 
 ### Prerequisites
 
-Python `>=3.11,<3.15` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/pyproject.toml) declares runtime dependencies including `toml`, `pydantic`, `h11`, `httpx`, `numpy`, `pandas`, `joblib`, `pillow`, `aiofiles`, `rich`, `typing-extensions`, `swarmauri-core`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/pyproject.toml) declares runtime dependencies including `toml`, `pydantic`, `h11`, `httpx`, `numpy`, `pandas`, `joblib`, `pillow`, `aiofiles`, `rich`, `typing-extensions`, `swarmauri-core`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -135,11 +134,10 @@ assert result == {"operation": "add", "calculated_result": "8.0"}
 
 Use standard components directly from their implementation modules:
 
-
 Create documents and serialize them as Swarmauri components:
 
 ```python
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 
 doc = Document(content="Composable intelligence infrastructure")
 payload = doc.model_dump_json()
@@ -158,10 +156,8 @@ from swarmauri_base.DynamicBase import SubclassUnion
 from swarmauri_base.toolkits.ToolkitBase import ToolkitBase
 from swarmauri_standard.toolkits.Toolkit import Toolkit
 
-
 class ToolkitEnvelope(BaseModel):
     toolkit: SubclassUnion[ToolkitBase]
-
 
 payload = ToolkitEnvelope(toolkit=Toolkit()).model_dump_json()
 restored = ToolkitEnvelope.model_validate_json(payload)
@@ -179,7 +175,7 @@ The inspected `swarmauri_standard` source raises `AttributeError`, `Exception`, 
 
 ### Best Practices
 
-Use the explicit `swarmauri_standard` imports documented below and keep collaborator configuration with the caller. Run the package’s relevant tests after changing `QAAgent`, `RagAgent`, `SimpleConversationAgent`, `ToolAgent`, `CallableChain`, `ChainStep`, `ContextChain`, `PromptContextChain`; an import or successful installation alone does not establish its runtime guarantees.
+Use direct imports and supply configuration at the call site.
 
 ---
 
@@ -187,15 +183,13 @@ Use the explicit `swarmauri_standard` imports documented below and keep collabor
 
 ### What It Owns
 
-`swarmauri_standard` is located in `swarmauri_standard` and owns first-party Swarmauri standard components for agents, tools, parsers, vectors, model adapters, and composable intelligence workflows. Source-declared APIs include `QAAgent`, `RagAgent`, `SimpleConversationAgent`, `ToolAgent`, `CallableChain`, `ChainStep`, `ContextChain`, `PromptContextChain`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/pyproject.toml) records its direct dependency boundary.
+Standard owns conversation state, messages, general-purpose tools and utilities.
 
 ### Public API and Import Surfaces
 
 Import namespace: `swarmauri_standard`.
 
-Source-declared exports or types: `QAAgent`, `RagAgent`, `SimpleConversationAgent`, `ToolAgent`, `CallableChain`, `ChainStep`, `ContextChain`, `PromptContextChain`.
-
-Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/swarmauri_standard/llms/HyperbolicAudioTTS.py) for exact signatures; this inventory does not designate every internal module as stable.
+See the [migration guide](../../../docs/migrations/standard-components.md) for standalone agents.
 
 ### Entry Points
 
@@ -205,7 +199,7 @@ This package declares no command-line, GUI, or plugin entry points in its manife
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_standard` are `toml`, `pydantic`, `h11`, `httpx`, `numpy`, `pandas`, `joblib`, `pillow`, `aiofiles`, `rich`, `typing-extensions`, `swarmauri-core`, `swarmauri-base`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/swarmauri_standard/llms/HyperbolicAudioTTS.py).
+The kernel uses the standalone document, vector and HTTP retry packages. See the [manifest](pyproject.toml) for the complete dependency list.
 
 ### Protocol Consumers
 
@@ -213,7 +207,7 @@ Direct consumers in this checkout’s package manifests include `swarmauri-demo-
 
 ### Extensions
 
-For `swarmauri_standard`, use the source-declared public interfaces (`QAAgent`, `RagAgent`, `SimpleConversationAgent`, `ToolAgent`, `CallableChain`, `ChainStep`, `ContextChain`, `PromptContextChain`) when composing or extending behavior. Its entry-point section below is authoritative for registered plugins; no additional extension loader is inferred from the package name.
+Use direct imports and supply configuration at the call site.
 
 ---
 
@@ -233,7 +227,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 ### Compatibility
 
-This source version of `swarmauri_standard` declares Python `>=3.11,<3.15`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+This source version of `swarmauri_standard` declares Python `>=3.11,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
 
 ---
 
@@ -244,10 +238,6 @@ This source version of `swarmauri_standard` declares Python `>=3.11,<3.15`. Cons
 Run `python -m pytest tests/unit/test_readme_sources.py` from the `swarmauri_standard` package directory for the maintained example source checks (Python compilation and non-Python file presence). Existing package tests include:
 
 - [tests/unit/key_providers/test_inmemory_provider_unit.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/tests/unit/key_providers/test_inmemory_provider_unit.py)
-- [tests/unit/tool_llms/test_gemini_tool_step.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/tests/unit/tool_llms/test_gemini_tool_step.py)
-- [tests/unit/tool_llms/test_openai_tool_step.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/tests/unit/tool_llms/test_openai_tool_step.py)
-- [tests/unit/tts/test_openai_tts_offline.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/tests/unit/tts/test_openai_tts_offline.py)
-- [tests/unit/tts/test_playht_tts_model_selection.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/30-standard-kernel/swarmauri_standard/tests/unit/tts/test_playht_tts_model_selection.py)
 
 The repository README gate also checks the required heading tree, metadata, managed fragments, and referenced files.
 
@@ -267,7 +257,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 **Q: What kinds of components are included?**
 
-A: The package includes agents, chains, chunkers, conversations, documents, tools, toolkits, parsers, prompts, schema converters, metrics, similarities, deprecated distance compatibility shims, vectors, vector stores, tracing utilities, STT/TTS/VLM adapters, signing helpers, and key-provider components.
+A: See the [component migration guide](COMPONENTS.md) for separate installations.
 
 **Q: Is this package the same as swarmauri?**
 
@@ -305,7 +295,7 @@ Related component packages:
 - [swarmauri_embedding_doc2vec](https://pypi.org/project/swarmauri_embedding_doc2vec/) for Doc2Vec embedding support.
 - [swarmauri_embedding_nmf](https://pypi.org/project/swarmauri_embedding_nmf/) for NMF embedding support.
 - [swarmauri_vectorstore_doc2vec](https://pypi.org/project/swarmauri_vectorstore_doc2vec/) for Doc2Vec vector-store workflows.
-- [swarmauri_standard](https://pypi.org/project/swarmauri_standard/) for the active metric, similarity, and vector-store comparator surface.
+- [Standalone components](COMPONENTS.md) for metrics, similarities and vector stores.
 - [swarmauri_tool_matplotlib](https://pypi.org/project/swarmauri_tool_matplotlib/) for Matplotlib tool support.
 - [swarmauri_parser_keywordextractor](https://pypi.org/project/swarmauri_parser_keywordextractor/) for keyword extraction parsing.
 - [swarmauri_signing_ed25519](https://pypi.org/project/swarmauri_signing_ed25519/) for Ed25519 signing.
@@ -334,29 +324,29 @@ Work from the `pkgs/30-standard-kernel/swarmauri_standard` checkout. Synchronize
 
 The package includes these standard component families:
 
-- Agents: `QAAgent`, `RagAgent`, `SimpleConversationAgent`, and `ToolAgent`.
-- Chains and workflow: callable chains, chain steps, context chains, prompt context chains, pipelines, service registries, swarms, and round-robin task management.
-- Text and document processing: chunkers, documents, conversations, prompts, prompt templates, parsers, messages, and schema converters.
-- Tools and toolkits: calculator, arithmetic, HTTP requests, JSON requests, code extraction, code interpretation, readability scoring, weather, temperature conversion, parameters, accessibility toolkit, and generic toolkit support.
-- Vector and numerical work: vectors, TF-IDF vector store, deprecated distance compatibility shims, measurements, metrics, norms, similarities, pseudometrics, seminorms, matrices, tensors, and inner products.
-- AI model surfaces: LLMs, tool LLMs, embeddings, image generators, OCR, STT, TTS, and VLM classes for supported providers.
-- Runtime support: decorators, tracing, transports, state, logging, and utility classes.
+- Tools and toolkits: calculator, arithmetic, HTTP requests, JSON requests, code extraction, code interpretation, weather, temperature conversion, parameters, and generic toolkit support.
+
+- Runtime support includes decorators and utilities.
 - Trust and security surfaces: signing and key-provider components that align with Swarmauri's core interfaces.
 
 **Distance Migration**
 
-The `swarmauri_standard.distances` module remains available only as a deprecated compatibility surface. Prefer the active metric and similarity families instead:
+The former `swarmauri_standard.distances` import paths have been removed. Use the following canonical providers. For a temporary compatibility path, install the corresponding standalone `swarmauri-distance-*` distribution and import its class directly.
 
-- `CosineDistance` -> `CosineSimilarity`
-- `EuclideanDistance` -> `EuclideanMetric`
-- `LevenshteinDistance` -> `LevenshteinMetric`
-- `JaccardIndexDistance` -> `JaccardIndexSimilarity`
-- `SorensenDiceDistance` -> `DiceSimilarity`
-- `ChebyshevDistance` -> `SupremumMetric`
-- `ManhattanDistance` -> `LpMetric(p=1)`
-- `MinkowskiDistance` -> `LpMetric(p=<order>)`
-- `SquaredEuclideanDistance` -> `EuclideanMetric` or `GaussianRBFSimilarity`, depending on whether you need metric or similarity semantics
-- `CanberraDistance`, `ChiSquaredDistance`, and `HaversineDistance` do not yet have active drop-in replacements in the workspace
+| Existing distance suffix | Canonical provider | Conversion |
+| --- | --- | --- |
+| canberra | swarmauri-metric-canberra | Sum coordinate terms, with zero for each shared zero. |
+| chebyshev | swarmauri-metric-supremum | Require matching dimensions. |
+| chi-squared | swarmauri-semimetric-chi-squared | Use nonnegative coordinates and the one-half convention. |
+| cosine | swarmauri-similarity-cosine | Use one minus the score. The old adapter retains its near-zero fallback and returns exact zero for equal nonzero vectors above that threshold. |
+| euclidean | swarmauri-metric-euclidean | Use the L2 norm. |
+| haversine | swarmauri-metric-haversine | Supply GeoPoint in latitude, longitude order with a 6,371,000 metre radius. Divide by 1,000 for legacy kilometres. |
+| jaccard-index | swarmauri-metric-jaccard | Project values to sets. Two empty sets have zero distance. |
+| levenshtein | swarmauri-metric-levenshtein | Round coordinates to Unicode code points. Different raw vectors can produce the same string. |
+| manhattan | swarmauri-metric-lp | Choose p = 1. |
+| minkowski | swarmauri-metric-lp | Use the configured positive integer p. |
+| sorensen-dice | swarmauri-semimetric-sorensen-dice | Convert nonzero coordinates to support sets. |
+| squared-euclidean | swarmauri-semimetric-squared-euclidean | Squared L2 fails the triangle inequality on 0, 1, 2. |
 
 **Resumable tool calls**
 

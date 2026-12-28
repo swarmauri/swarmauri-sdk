@@ -1,4 +1,5 @@
 import os
+import signal
 import subprocess
 import threading
 from collections import deque
@@ -18,6 +19,9 @@ from swarmauri_core.processes import (
 )
 
 
+_TERMINATION_GRACE = 0.5
+
+
 class _Session:
     def __init__(self, process: subprocess.Popen, capacity: int):
         self.process = process
@@ -27,6 +31,7 @@ class _Session:
         self.stdin_lock = threading.Lock()
         self.outcome = "exited"
         self.timer = None
+        self.job = None
         self.done = False
 
     def publish(self, kind, **fields):
@@ -53,19 +58,25 @@ class SubprocessBackend(IProcessBackend):
     def start(self, request: ProcessRequest) -> ProcessHandle:
         if request.workspace is not None:
             raise ValueError("Host processes use cwd to select a workspace")
-        executable = (
-            _windows_executable(request.argv[0]) if os.name == "nt" else None
-        )
-        process = subprocess.Popen(
-            request.argv,
-            executable=executable,
-            cwd=request.cwd,
-            env=request.env,
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-        )
+        job = None
+        if os.name == "nt":
+            from ._windows_job import start_job
+
+            process, job = start_job(
+                request, _windows_executable(request.argv[0])
+            )
+        else:
+            process = subprocess.Popen(
+                request.argv,
+                cwd=request.cwd,
+                env=request.env,
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                start_new_session=True,
+            )
         session = _Session(process, self.output_chunks)
+        session.job = job
         handle = ProcessHandle(str(uuid4()))
         with self._lock:
             self._sessions[handle.id] = session
@@ -102,13 +113,18 @@ class SubprocessBackend(IProcessBackend):
     @staticmethod
     def _finish(session: _Session, readers):
         code = session.process.wait()
-        if session.timer is not None:
-            session.timer.cancel()
         for reader in readers:
             reader.join()
+        if session.timer is not None:
+            session.timer.cancel()
         with session.stdin_lock:
             session.process.stdin.close()
         with session.condition:
+            if session.job is not None:
+                from ._windows_job import close_job
+
+                close_job(session.job)
+                session.job = None
             session.publish("exit", exit_code=code, outcome=session.outcome)
 
     def _session(self, handle):
@@ -150,10 +166,27 @@ class SubprocessBackend(IProcessBackend):
     @staticmethod
     def _stop(session, outcome):
         with session.condition:
-            if session.process.poll() is not None:
+            if session.done:
+                return False
+            if session.job is not None:
+                from ._windows_job import stop_job
+
+                stop_job(session.job)
+                session.outcome = outcome
+                session.process.wait()
+                return True
+
+            try:
+                os.killpg(session.process.pid, signal.SIGTERM)
+            except ProcessLookupError:
                 return False
             session.outcome = outcome
-            session.process.kill()
+            threading.Event().wait(_TERMINATION_GRACE)
+            try:
+                os.killpg(session.process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            session.process.wait()
             return True
 
     def cancel(self, handle):

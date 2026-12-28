@@ -6,7 +6,10 @@ from typing import Literal, Sequence
 from pydantic import ConfigDict, Field, PrivateAttr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.documents.DocumentBase import DocumentBase
-from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
+from swarmauri_base.vector_stores import (
+    VectorStoreBase,
+    VectorStoreRetrieveMixin,
+)
 from swarmauri_base.vectors.VectorBase import VectorBase
 from swarmauri_core.documents.IDocument import IDocument
 from swarmauri_core.vector_stores.IVectorStore import IVectorStore
@@ -167,10 +170,16 @@ class WorkspaceVectorStore(VectorStoreBase):
                 for ids in files.values()
                 for identity in ids
             ]
-            return sorted(
+            # Stable ranking preserves the document ID tie break.
+            candidates = sorted(
                 (doc for doc in docs if doc is not None),
-                key=lambda doc: (-float(vector.dot(doc.embedding)), doc.id),
-            )[:top_k]
+                key=lambda doc: doc.id,
+            )
+            scores = [float(vector.dot(doc.embedding)) for doc in candidates]
+            indices = VectorStoreRetrieveMixin.top_k_indices(
+                scores, top_k, descending=True
+            )
+            return [candidates[i] for i in indices]
 
     def get_document(self, doc_id: str) -> IDocument | None:
         with self._lock:

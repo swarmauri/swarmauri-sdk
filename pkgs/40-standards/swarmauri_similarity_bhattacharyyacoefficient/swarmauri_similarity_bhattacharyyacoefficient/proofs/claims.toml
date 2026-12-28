@@ -1,0 +1,57 @@
+project = "swarmauri-similarity-bhattacharyyacoefficient"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "unit_range"
+Domain = "Aligned finite probability distributions"
+ProposedTheorem = "swarmauri_similarity_bhattacharyyacoefficient.similarity_S_unit_range"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "unit_diagonal"
+Domain = "Aligned finite probability distributions"
+ProposedTheorem = "swarmauri_similarity_bhattacharyyacoefficient.similarity_S_unit_diagonal"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "unit_separation"
+Domain = "Aligned finite probability distributions"
+ProposedTheorem = "swarmauri_similarity_bhattacharyyacoefficient.similarity_S_unit_separation"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "symmetry"
+Domain = "Aligned finite probability distributions"
+ProposedTheorem = "swarmauri_similarity_bhattacharyyacoefficient.similarity_S_symmetry"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "D"
+Property = "nonnegative"
+Domain = "Aligned finite probability distributions"
+ProposedTheorem = "swarmauri_similarity_bhattacharyyacoefficient.dissimilarity_D_nonnegative"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "D"
+Property = "zero_diagonal"
+Domain = "Aligned finite probability distributions"
+ProposedTheorem = "swarmauri_similarity_bhattacharyyacoefficient.dissimilarity_D_zero_diagonal"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "D"
+Property = "separation"
+Domain = "Aligned finite probability distributions"
+ProposedTheorem = "swarmauri_similarity_bhattacharyyacoefficient.dissimilarity_D_separation"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "D"
+Property = "symmetry"
+Domain = "Aligned finite probability distributions"
+ProposedTheorem = "swarmauri_similarity_bhattacharyyacoefficient.dissimilarity_D_symmetry"

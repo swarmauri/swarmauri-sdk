@@ -1,27 +1,29 @@
 [project]
 name = "swarmauri_vectorstore_doc2vec"
-version = "0.11.0"
+version = "0.11.1"
 description = "A Doc2Vec based Vector Store and Doc2Vec Based Embedding Model."
 license = "Apache-2.0"
 readme = "README.md"
 repository = "http://github.com/swarmauri/swarmauri-sdk"
-requires-python = ">=3.10,<3.15"
+requires-python = ">=3.11,<3.16"
 classifiers = [
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
+    "swarmauri_document_default>=0.1.0,<0.2",
+    "swarmauri_similarity_cosine>=0.1.0,<0.2",
+
     "swarmauri_core",
-    "swarmauri_base",
+    "swarmauri_base>=0.11.3,<0.12",
     "swarmauri_embedding_doc2vec",
-    "swarmauri_standard",
 ]
 keywords = [
     'swarmauri',
@@ -34,10 +36,11 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_document_default = { workspace = true }
+swarmauri_similarity_cosine = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_embedding_doc2vec = { workspace = true }
-swarmauri_standard = { workspace = true }
 
 [tool.pytest.ini_options]
 norecursedirs = ["combined", "scripts"]

@@ -1,6 +1,6 @@
 {
   "name": "swarmauri-sdk-authoring",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Codex skills for adding and changing Swarmauri SDK interfaces, base classes, mixins, concretes, standalone packages, and plugin packages.",
   "author": {
     "name": "Swarmauri",
@@ -24,7 +24,7 @@
   "interface": {
     "displayName": "Swarmauri SDK Authoring",
     "shortDescription": "Author Swarmauri SDK additions with repo-native rules.",
-    "longDescription": "Provides focused Codex skills for adding Swarmauri core interfaces, base classes, mixins, swarmauri_standard concretes, standards packages, community packages, experimental packages, and plugin packages. The skills enforce interface registry updates, citizenship registry updates, entry points, inheritance patterns, README branding, and package validation.",
+    "longDescription": "Provides focused Codex skills for adding Swarmauri core interfaces, base classes, mixins, swarmauri_standard concretes, standards packages, community packages, experimental packages, and plugin packages. The skills enforce interface registry updates, citizenship registry updates, entry points, inheritance patterns, readme-standards configuration, README validation, and package tests.",
     "developerName": "Swarmauri",
     "category": "Developer Tools",
     "capabilities": [

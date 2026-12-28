@@ -1,0 +1,50 @@
+project = "swarmauri-distance-levenshtein"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "nonnegative"
+Domain = "Vectors rounding to valid Unicode code points"
+ProposedTheorem = "swarmauri_distance_levenshtein.distance_P_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "zero_diagonal"
+Domain = "Vectors rounding to valid Unicode code points"
+ProposedTheorem = "swarmauri_distance_levenshtein.distance_P_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "symmetry"
+Domain = "Vectors rounding to valid Unicode code points"
+ProposedTheorem = "swarmauri_distance_levenshtein.distance_P_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "triangle"
+Domain = "Vectors rounding to valid Unicode code points"
+ProposedTheorem = "swarmauri_distance_levenshtein.distance_P_triangle"
+
+[[claim]]
+Operation = "similarity"
+Contract = "B"
+Property = "unit_range"
+Domain = "Vectors rounding to valid Unicode code points"
+ProposedTheorem = "swarmauri_distance_levenshtein.similarity_B_unit_range"
+
+[[claim]]
+Operation = "similarity"
+Contract = "B"
+Property = "unit_diagonal"
+Domain = "Vectors rounding to valid Unicode code points"
+ProposedTheorem = "swarmauri_distance_levenshtein.similarity_B_unit_diagonal"
+
+[[claim]]
+Operation = "similarity"
+Contract = "B"
+Property = "symmetry"
+Domain = "Vectors rounding to valid Unicode code points"
+ProposedTheorem = "swarmauri_distance_levenshtein.similarity_B_symmetry"

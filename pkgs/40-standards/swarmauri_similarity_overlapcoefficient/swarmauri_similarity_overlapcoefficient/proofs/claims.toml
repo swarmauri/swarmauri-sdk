@@ -1,0 +1,43 @@
+project = "swarmauri-similarity-overlapcoefficient"
+
+[[claim]]
+Operation = "similarity"
+Contract = "B"
+Property = "unit_range"
+Domain = "Nonempty finite sets"
+ProposedTheorem = "swarmauri_similarity_overlapcoefficient.similarity_B_unit_range"
+
+[[claim]]
+Operation = "similarity"
+Contract = "B"
+Property = "unit_diagonal"
+Domain = "Nonempty finite sets"
+ProposedTheorem = "swarmauri_similarity_overlapcoefficient.similarity_B_unit_diagonal"
+
+[[claim]]
+Operation = "similarity"
+Contract = "B"
+Property = "symmetry"
+Domain = "Nonempty finite sets"
+ProposedTheorem = "swarmauri_similarity_overlapcoefficient.similarity_B_symmetry"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "U"
+Property = "nonnegative"
+Domain = "Nonempty finite sets"
+ProposedTheorem = "swarmauri_similarity_overlapcoefficient.dissimilarity_U_nonnegative"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "U"
+Property = "zero_diagonal"
+Domain = "Nonempty finite sets"
+ProposedTheorem = "swarmauri_similarity_overlapcoefficient.dissimilarity_U_zero_diagonal"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "U"
+Property = "symmetry"
+Domain = "Nonempty finite sets"
+ProposedTheorem = "swarmauri_similarity_overlapcoefficient.dissimilarity_U_symmetry"

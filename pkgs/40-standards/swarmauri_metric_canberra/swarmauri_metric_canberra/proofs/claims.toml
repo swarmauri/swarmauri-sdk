@@ -1,0 +1,36 @@
+project = "swarmauri-metric-canberra"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "nonnegative"
+Domain = "Equal length real vectors"
+ProposedTheorem = "swarmauri_metric_canberra.distance_M_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "zero_diagonal"
+Domain = "Equal length real vectors"
+ProposedTheorem = "swarmauri_metric_canberra.distance_M_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "separation"
+Domain = "Equal length real vectors"
+ProposedTheorem = "swarmauri_metric_canberra.distance_M_separation"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "symmetry"
+Domain = "Equal length real vectors"
+ProposedTheorem = "swarmauri_metric_canberra.distance_M_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "triangle"
+Domain = "Equal length real vectors"
+ProposedTheorem = "swarmauri_metric_canberra.distance_M_triangle"

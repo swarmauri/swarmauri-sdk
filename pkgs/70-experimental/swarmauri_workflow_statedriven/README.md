@@ -7,7 +7,7 @@
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_workflow_statedriven/"><img alt="pypi: swarmauri_workflow_statedriven" src="https://img.shields.io/pypi/v/swarmauri_workflow_statedriven?labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_statedriven/pyproject.toml"><img alt="Source version: 0.11.0.dev3" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0.dev3&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_statedriven/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_statedriven/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_statedriven/pyproject.toml"><img alt="Layer: experimental" src="https://img.shields.io/static/v1?label=Layer&amp;message=experimental&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_statedriven/README.md#lifecycle-and-migration"><img alt="Lifecycle: experimental" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=experimental&amp;labelColor=292421&amp;color=67437E"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_statedriven/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -45,6 +45,8 @@ Choose `swarmauri_workflow_statedriven` when your integration needs swarmauri's 
 
 ### Features
 
+- Export directed workflows as DOT or render PNGs offline with native Graphviz.
+
 - `WorkflowBase`: File: workflows/base.py
 - `Condition`: Base class for all transition and join conditions.
 - `AndCondition`: File: swarmauri/workflows/conditions/composite_condition.py
@@ -64,7 +66,7 @@ Choose `swarmauri_workflow_statedriven` when your integration needs swarmauri's 
 
 ### Prerequisites
 
-Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_statedriven/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `pyppeteer`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_statedriven/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -100,11 +102,20 @@ poetry add swarmauri_workflow_statedriven
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_statedriven/docs/readme/quick_start.py).
 
 ```python
+import json
+
 from swarmauri_workflow_statedriven.graph import WorkflowGraph
 
+
+class Greeter:
+    def exec(self, payload: str) -> str:
+        return f"Hello, {json.loads(payload)['name']}!"
+
+
 workflow = WorkflowGraph()
-# Define nodes and transitions...
-result = workflow.execute(start="start", initial_input={})
+workflow.add_state("start", agent=Greeter())
+result = workflow.execute(start="start", initial_input={"name": "Ada"})
+print(result["start"])
 ```
 <!-- readme-standards:end example.quick-start -->
 
@@ -124,19 +135,81 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 ```python
 from swarmauri_workflow_statedriven.graph import WorkflowGraph
 
+
+class Writer:
+    def __init__(self) -> None:
+        self.written: list[str] = []
+
+    def exec(self, payload: str) -> None:
+        self.written.append(payload)
+        raise TimeoutError("No acknowledgement")
+
+
+writer = Writer()
 workflow = WorkflowGraph()
-# Define nodes and transitions...
-result = workflow.execute(start="start", initial_input={})
+workflow.add_state("write", agent=writer)
+try:
+    workflow.execute(start="write", initial_input={"item": 42})
+except TimeoutError:
+    # The write completed. Reconcile it before considering a retry.
+    print(writer.written)
 ```
 <!-- readme-standards:end example.usage -->
 
-For more details, see the `docs` directory.
+**Export a workflow graph**
+
+`WorkflowGraph.to_dot()` returns Graphviz DOT. `visualize("out/workflow")`
+also writes `out/workflow.dot`. Both work without a renderer.
+
+For PNG export, install the Graphviz system package (for example,
+`apt install graphviz` or `brew install graphviz`). On Windows install
+Graphviz and add its `bin` directory to `PATH`. Verify with `dot -V`.
+No Python rendering package, browser or network connection is needed.
+
+```python
+from swarmauri_workflow_statedriven.graph import WorkflowGraph
+from swarmauri_workflow_statedriven.conditions.function_condition import (
+    FunctionCondition,
+)
+
+class Echo:
+    def exec(self, value):
+        return value
+
+
+graph = WorkflowGraph()
+graph.add_state("Draft", agent=Echo())
+graph.add_state("Review", agent=Echo())
+graph.add_transition("Draft", "Review", FunctionCondition(lambda _: True))
+graph.visualize("out/workflow")
+graph.visualize_png_headless("out/workflow.png", width=800, height=600)
+```
+
+Export does not execute nodes. Width and height are maximum pixel dimensions
+from 1 to 4096 each. Graphviz preserves the aspect ratio. Legacy `vizjs_cdn`
+and `wasm_cdn` arguments are ignored and emit a deprecation warning.
+Invalid dimensions raise `ValueError`. Missing `dot`, renderer failure or a
+15-second timeout raises `RuntimeError`. Existing output is replaced only
+after rendering succeeds. Use a trusted Graphviz installation and output
+directory. Exported files contain state names and condition class names.
 
 ### Configuration
 
 Configure `swarmauri_workflow_statedriven` through the APIs in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_statedriven/swarmauri_workflow_statedriven/__init__.py); its [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_statedriven/pyproject.toml) describes installation requirements, not an implicit service configuration. No additional package-global configuration contract is inferred from dependencies.
 
 ### Error Handling
+
+For a single agent call, `Node.execute` encodes dictionaries and lists as
+JSON when possible. If encoding fails, the agent receives the original
+value. An exception from the agent itself propagates to the caller. Check
+what the agent completed before retrying a failed workflow.
+
+By default, `WorkflowBase.run`, `Node.execute`, and `Node.batch` do not write
+workflow inputs, accumulated state results, or node outputs to `stdout` or
+`stderr`. Opt-in `DEBUG` logging on `swarmauri_workflow_statedriven` loggers
+emits fixed event names and item or state counts only, without formatting
+payloads or exception text. State and node names are also omitted because
+callers can supply them.
 
 The inspected `swarmauri_workflow_statedriven` source raises `InvalidTransitionError`, `ValueError`, `WorkflowError`. Handle these at the calling boundary and consult the implementation for the triggering conditions.
 
@@ -168,7 +241,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_workflow_statedriven` are `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `pyppeteer`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_statedriven/swarmauri_workflow_statedriven/__init__.py).
+The direct installation dependencies of `swarmauri_workflow_statedriven` are `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_statedriven/swarmauri_workflow_statedriven/__init__.py).
 
 ### Protocol Consumers
 
@@ -196,7 +269,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 ### Compatibility
 
-This source version of `swarmauri_workflow_statedriven` declares Python `>=3.10,<3.15`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+This source version of `swarmauri_workflow_statedriven` declares Python `>=3.11,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
 
 ---
 

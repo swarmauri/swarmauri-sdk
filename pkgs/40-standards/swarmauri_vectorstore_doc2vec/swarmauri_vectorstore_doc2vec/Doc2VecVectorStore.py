@@ -1,6 +1,7 @@
 from typing import List, Union, Literal
 
-from swarmauri_standard.documents.Document import Document
+from pydantic import PrivateAttr
+from swarmauri_document_default import Document
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
     VectorStoreRetrieveMixin,
@@ -8,13 +9,8 @@ from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
 from swarmauri_base.vector_stores.VectorStoreSaveLoadMixin import (
     VectorStoreSaveLoadMixin,
 )
-from swarmauri_embedding_doc2vec.Doc2VecEmbedding import (
-    Doc2VecEmbedding,
-)
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_standard.vector_stores.CosineSimilarityComparator import (
-    CosineSimilarityComparator,
-)
+from swarmauri_similarity_cosine import CosineSimilarity
 
 
 @ComponentBase.register_type(VectorStoreBase, "Doc2VecVectorStore")
@@ -23,10 +19,19 @@ class Doc2VecVectorStore(
 ):
     type: Literal["Doc2VecVectorStore"] = "Doc2VecVectorStore"
 
-    def __init__(self, **kwargs):
+    _similarity: CosineSimilarity = PrivateAttr(
+        default_factory=CosineSimilarity
+    )
+
+    def __init__(self, *, embedder=None, **kwargs):
         super().__init__(**kwargs)
-        self._embedder = Doc2VecEmbedding()
-        self._comparator = CosineSimilarityComparator()
+        if embedder is None:
+            from swarmauri_embedding_doc2vec.Doc2VecEmbedding import (
+                Doc2VecEmbedding,
+            )
+
+            embedder = Doc2VecEmbedding()
+        self._embedder = embedder
 
     def add_document(self, document: Document) -> None:
         self._embedder.fit([document.content])
@@ -50,9 +55,10 @@ class Doc2VecVectorStore(
         )
 
         # Rank documents by descending cosine similarity.
-        top_k_indices = self._comparator.top_k_indices(
-            query_vector, document_vectors, top_k
+        scores = self.similarity_scores(
+            self._similarity, query_vector, document_vectors
         )
+        top_k_indices = self.top_k_indices(scores, top_k, descending=True)
 
         return [self.documents[i] for i in top_k_indices]
 

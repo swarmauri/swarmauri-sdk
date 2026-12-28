@@ -1,0 +1,3 @@
+from swarmauri_measurement_patternmatching import PatternMatchingMeasurement
+
+print(PatternMatchingMeasurement.__name__)

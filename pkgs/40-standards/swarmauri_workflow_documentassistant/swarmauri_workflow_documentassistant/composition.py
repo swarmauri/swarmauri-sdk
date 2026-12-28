@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from swarmauri_standard.service_registries.ServiceRegistry import (
+from swarmauri_serviceregistry_default import (
     ServiceRegistry,
 )
 from swarmauri_runstore_sqlite import SqliteRunStore

@@ -1,10 +1,12 @@
 import logging
+import sys
+
 import chromadb
+from pydantic import AnyHttpUrl
 
 from typing import List, Union, Literal
 
-from swarmauri_standard.documents.Document import Document
-from swarmauri_embedding_doc2vec.Doc2VecEmbedding import Doc2VecEmbedding
+from swarmauri_document_default import Document
 
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
 from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
@@ -17,9 +19,6 @@ from swarmauri_base.vector_stores.VectorStorePersistentMixin import (
     VectorStorePersistentMixin,
 )
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_standard.vector_stores.CosineSimilarityComparator import (
-    CosineSimilarityComparator,
-)
 
 
 @ComponentBase.register_type(VectorStoreBase, "PersistentChromaDBVectorStore")
@@ -33,7 +32,9 @@ class PersistentChromaDBVectorStore(
         "PersistentChromaDBVectorStore"
     )
 
-    def __init__(self, **kwargs):
+    server_url: AnyHttpUrl | None = None
+
+    def __init__(self, *, embedder=None, **kwargs):
         """
         Initialize the PersistentChromaDBVectorStore.
 
@@ -43,27 +44,32 @@ class PersistentChromaDBVectorStore(
         """
         super().__init__(**kwargs)
 
-        self._embedder = Doc2VecEmbedding(vector_size=self.vector_size)
-        self._comparator = CosineSimilarityComparator()
+        if embedder is None:
+            from swarmauri_embedding_doc2vec.Doc2VecEmbedding import (
+                Doc2VecEmbedding,
+            )
+
+            embedder = Doc2VecEmbedding(vector_size=self.vector_size)
+        self._embedder = embedder
 
     def connect(self) -> None:
         """
         Establish a connection to ChromaDB and get or create the collection.
         """
-        # settings = Settings(
-        # chroma_api_impl="chromadb.api.fastapi.FastAPI",  # Use FastAPI if
-        # LocalAPI is not supported
-        #     chroma_server_host="localhost",  # Server host
-        #     chroma_server_http_port=8000,  # Server port
-        # )
-        #
-        # self.client = chromadb.Client(
-        #     settings=settings,
-        # )
-        self.client = chromadb.Client()
+        if self.server_url is not None:
+            self.client = chromadb.HttpClient(
+                host=str(self.server_url).rstrip("/"),
+                ssl=self.server_url.scheme == "https",
+            )
+        elif sys.version_info >= (3, 15):
+            raise ValueError(
+                "Python 3.15 requires server_url for a running Chroma server"
+            )
+        else:
+            self.client = chromadb.Client()
 
         self.collection = self.client.get_or_create_collection(
-            name=self.collection_name
+            name=self.collection_name, embedding_function=None
         )
         logging.info(
             (

@@ -5,7 +5,7 @@ from typing import BinaryIO
 
 
 class IGitFilter(ABC):
-    """Interface for git filters used by Peagen."""
+    """Interface for git filters."""
 
     @classmethod
     @abstractmethod

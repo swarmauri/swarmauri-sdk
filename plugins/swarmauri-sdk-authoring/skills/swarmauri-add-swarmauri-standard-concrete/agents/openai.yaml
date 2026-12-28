@@ -1,4 +1,4 @@
 interface:
   display_name: "Swarmauri Standard Concrete"
   short_description: "Add concretes inside swarmauri_standard."
-  default_prompt: "Use $swarmauri-add-swarmauri-standard-concrete to add a standard concrete component."
+  default_prompt: "Use $swarmauri-add-swarmauri-standard-concrete to add a standard concrete component and verify package README compliance with readme-standards."

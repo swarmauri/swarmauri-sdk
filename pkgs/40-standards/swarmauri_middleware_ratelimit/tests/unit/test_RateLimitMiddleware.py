@@ -1,5 +1,5 @@
 import pytest
-from starlette.responses import Response
+from swarmauri_base.middlewares.http import Response
 from swarmauri_middleware_ratelimit.RateLimitMiddleware import (
     RateLimitMiddleware,
 )

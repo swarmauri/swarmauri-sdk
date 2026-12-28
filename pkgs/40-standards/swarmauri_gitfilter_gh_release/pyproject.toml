@@ -1,22 +1,22 @@
 [project]
 name = "swarmauri_gitfilter_gh_release"
-version = "0.11.0"
+version = "0.11.1"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
-description = "GitHub release backed git filter for Peagen"
+description = "GitHub release backed git filter"
 readme = "README.md"
 license = "Apache-2.0"
 repository = "http://github.com/swarmauri/swarmauri-sdk"
-requires-python = ">=3.10,<3.15"
+requires-python = ">=3.11,<3.16"
 classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
     "swarmauri_core",

@@ -1,0 +1,3 @@
+from swarmauri_pseudometric_kernel import KernelPseudometric
+
+print(KernelPseudometric.__name__)

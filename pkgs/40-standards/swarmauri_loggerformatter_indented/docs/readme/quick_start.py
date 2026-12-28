@@ -1,0 +1,3 @@
+from swarmauri_loggerformatter_indented import IndentedFormatter
+
+print(IndentedFormatter.__name__)

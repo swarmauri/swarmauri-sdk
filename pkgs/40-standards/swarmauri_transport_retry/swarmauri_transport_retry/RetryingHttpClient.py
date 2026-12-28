@@ -124,6 +124,7 @@ class RetryingHttpClient(IManagedHttpClient):
         **kwargs: Any,
     ) -> Iterator[IHttpStreamResponse]:
         attempt = 1
+        yielded = False
         while True:
             try:
                 with self.client.stream(
@@ -136,13 +137,14 @@ class RetryingHttpClient(IManagedHttpClient):
                     if not self.policy.should_retry(
                         method=method, attempt=attempt, response=response
                     ):
+                        yielded = True
                         yield response
                         return
                     delay = self.policy.delay_seconds(
                         attempt=attempt, response=response
                     )
             except HttpRequestError as error:
-                if not self.policy.should_retry(
+                if yielded or not self.policy.should_retry(
                     method=method, attempt=attempt, error=error
                 ):
                     raise
@@ -161,6 +163,7 @@ class RetryingHttpClient(IManagedHttpClient):
         **kwargs: Any,
     ) -> AsyncIterator[IAsyncHttpStreamResponse]:
         attempt = 1
+        yielded = False
         while True:
             try:
                 async with self.client.astream(
@@ -173,13 +176,14 @@ class RetryingHttpClient(IManagedHttpClient):
                     if not self.policy.should_retry(
                         method=method, attempt=attempt, response=response
                     ):
+                        yielded = True
                         yield response
                         return
                     delay = self.policy.delay_seconds(
                         attempt=attempt, response=response
                     )
             except HttpRequestError as error:
-                if not self.policy.should_retry(
+                if yielded or not self.policy.should_retry(
                     method=method, attempt=attempt, error=error
                 ):
                     raise

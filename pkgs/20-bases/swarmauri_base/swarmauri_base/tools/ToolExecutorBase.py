@@ -5,12 +5,21 @@ import inspect
 import threading
 from collections.abc import Mapping
 from concurrent.futures import Future, ThreadPoolExecutor, TimeoutError
+from contextvars import copy_context
+from dataclasses import replace
 from typing import Any
 
 from pydantic import ConfigDict, Field, PrivateAttr
+from swarmauri_core.guardrails import ToolGuardrailContext
 from swarmauri_core.tools.IToolExecutor import IToolExecutor
 
 from swarmauri_base.ComponentBase import ComponentBase
+from swarmauri_base.guardrails import GuardrailDenied
+from swarmauri_base.guardrails.enforcement import (
+    RUNNER_APPROVAL,
+    enforce_all,
+    tool_scope,
+)
 
 from .ToolExecutionError import (
     DuplicateToolCallError,
@@ -127,6 +136,31 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
             error=str(error),
         )
 
+    def _guard_context(self, request, context):
+        metadata = dict(context or {})
+        metadata["human_approved"] = metadata.pop(
+            "_runner_approval", None
+        ) is RUNNER_APPROVAL or (
+            self.policy.require_approval
+            and self.policy.approval_callback is not None
+        )
+        return ToolGuardrailContext(
+            "tool.execute",
+            input=request.arguments,
+            tool_name=request.tool_name,
+            call_id=request.call_id,
+            metadata=metadata,
+        )
+
+    @staticmethod
+    def _guard_error(request, exc):
+        return ToolExecutionResult(
+            call_id=request.call_id,
+            tool_name=request.tool_name,
+            status="denied" if isinstance(exc, GuardrailDenied) else "failed",
+            error=str(exc),
+        )
+
     def execute(
         self,
         tool: Any,
@@ -150,10 +184,16 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
             return self._denied(request, self.policy.approval_callback is None)
 
         def invoke() -> Any:
-            result = self._target(tool)(**dict(arguments))
-            return (
-                asyncio.run(result) if inspect.isawaitable(result) else result
-            )
+            with tool_scope():
+                self.policy.enforce_guardrails(
+                    self._guard_context(request, context)
+                )
+                result = self._target(tool)(**request.arguments)
+                return (
+                    asyncio.run(result)
+                    if inspect.isawaitable(result)
+                    else result
+                )
 
         try:
             with self._running_lock:
@@ -169,9 +209,18 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
             value = future.result(
                 timeout=timeout if timeout is not None else self.policy.timeout
             )
+            if self.policy.output_guardrails:
+                enforce_all(
+                    self.policy.output_guardrails,
+                    replace(
+                        self._guard_context(request, context), output=value
+                    ),
+                )
             return ToolExecutionResult(
                 call_id=call_id, tool_name=request.tool_name, value=value
             )
+        except GuardrailDenied as exc:
+            return self._guard_error(request, exc)
         except DuplicateToolCallError as exc:
             return ToolExecutionResult(
                 call_id=call_id,
@@ -219,11 +268,24 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
             return self._denied(request, self.policy.approval_callback is None)
 
         async def invoke() -> Any:
-            target = self._target(tool)
-            if inspect.iscoroutinefunction(target):
-                return await target(**dict(arguments))
-            result = await asyncio.to_thread(target, **dict(arguments))
-            return await result if inspect.isawaitable(result) else result
+            with tool_scope() as cleanup:
+                await self.policy.aenforce_guardrails(
+                    self._guard_context(request, context)
+                )
+                target = self._target(tool)
+                if inspect.iscoroutinefunction(target):
+                    return await target(**request.arguments)
+                worker = self._thread_pool.submit(
+                    copy_context().run, target, **request.arguments
+                )
+                try:
+                    result = await asyncio.wrap_future(worker)
+                except asyncio.CancelledError:
+                    # A running thread can outlive its awaiting task.
+                    lease = cleanup.pop_all()
+                    worker.add_done_callback(lambda _: lease.close())
+                    raise
+                return await result if inspect.isawaitable(result) else result
 
         try:
             with self._running_lock:
@@ -244,9 +306,18 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
                 if effective_timeout
                 else await task
             )
+            if self.policy.output_guardrails:
+                enforce_all(
+                    self.policy.output_guardrails,
+                    replace(
+                        self._guard_context(request, context), output=value
+                    ),
+                )
             return ToolExecutionResult(
                 call_id=call_id, tool_name=request.tool_name, value=value
             )
+        except GuardrailDenied as exc:
+            return self._guard_error(request, exc)
         except DuplicateToolCallError as exc:
             return ToolExecutionResult(
                 call_id=call_id,

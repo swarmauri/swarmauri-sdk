@@ -979,8 +979,8 @@
       "example_origin": "public-module import smoke check; no application behavior is certified"
     },
     {
-      "name": "FastTokenizer",
-      "manifest": "pkgs/70-experimental/FastTokenizer/pyproject.toml",
+      "name": "swarmauri-rust-tokenizer",
+      "manifest": "pkgs/70-experimental/swarmauri_rust_tokenizer/pyproject.toml",
       "before_sha256": "1e34b7cb61b3367b3c9d3cf9cfd5dc11384ba49af89f579dc0011c05316190c1",
       "after_sha256": "627821ecae5f3fc8f5e58a222bdae4c0d0acfc890dcdd2d64646eeff27a8e904",
       "example_origin": "existing README Python example"
@@ -1028,8 +1028,8 @@
       "example_origin": "public-module import smoke check; no application behavior is certified"
     },
     {
-      "name": "jaml",
-      "manifest": "pkgs/70-experimental/jaml/pyproject.toml",
+      "name": "jumbl",
+      "manifest": "pkgs/70-experimental/jumbl/pyproject.toml",
       "before_sha256": "1f0e558e689a12bad28c50486d2ac48f35bdb535529511db33bf547b253877e3",
       "after_sha256": "4ff4acca95eb55a1f3f0d29ae1447238b5b360cffb186d5f375710951f1e3a1f",
       "example_origin": "public-module import smoke check; no application behavior is certified"
@@ -1071,7 +1071,7 @@
     },
     {
       "name": "ptree_dag_extension_example",
-      "manifest": "pkgs/70-experimental/ptree_dag_extension_example/pyproject.toml",
+      "manifest": "pkgs/990_deprecated_unpublished/ptree_dag_extension_example/pyproject.toml",
       "before_sha256": "5254b5649ca7e1adecc1dcbcf26c7c87ab4f630890510d376666b27df9eedac4",
       "after_sha256": "be7725ad084474a08b3ac5f4824b019a5a1b5ed85063eb4e1bcb7a4e02b530cb",
       "example_origin": "source checkout test/environment workflow"
@@ -1218,7 +1218,7 @@
     },
     {
       "name": "MediaSigner",
-      "manifest": "pkgs/60-plugins/media_signer/pyproject.toml",
+      "manifest": "pkgs/40-standards/media_signer/pyproject.toml",
       "before_sha256": "7f6ad47878ac83ae09cb79fd13a956229ce9f695cf87651eba0fc5bf8e1d41ca",
       "after_sha256": "5deac5106a7f5b84cd26d9afb5c14dd1ea4e68dcb7250ba2bcf4e2d86e0b50de",
       "example_origin": "existing README Python example"
@@ -1239,7 +1239,7 @@
     },
     {
       "name": "swamauri_metric_wasserstein",
-      "manifest": "pkgs/40-standards/swamauri_metric_wasserstein/pyproject.toml",
+      "manifest": "pkgs/997_deprecated_pending_migration/swamauri_metric_wasserstein/pyproject.toml",
       "before_sha256": "1beaac73c281046f31c61bf2c4fa327e8138890fbcc1c4ecc7fb1995b24b79a9",
       "after_sha256": "ccc18dffd882a9f3b1ecb6a918b2a917c9f545d61e34d8cb04882809d56669be",
       "example_origin": "existing README Python example"
@@ -1596,7 +1596,7 @@
     },
     {
       "name": "swarmauri_crypto_rust",
-      "manifest": "pkgs/40-standards/swarmauri_crypto_rust/pyproject.toml",
+      "manifest": "pkgs/50-community/swarmauri_crypto_rust/pyproject.toml",
       "before_sha256": "db37555b894997fe5abcb160fe121a9d885d186e2cf4f3204b74ecaf5cd053da",
       "after_sha256": "92ef8a1fbf5e739913a62c4a914d89d477c98eb5c0652f9d1ef45bb65ca88746",
       "example_origin": "existing README Python example"

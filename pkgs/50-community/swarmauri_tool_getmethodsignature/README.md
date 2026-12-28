@@ -7,7 +7,7 @@
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_tool_getmethodsignature/"><img alt="pypi: swarmauri_tool_getmethodsignature" src="https://img.shields.io/pypi/v/swarmauri_tool_getmethodsignature?labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_getmethodsignature/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_getmethodsignature/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_getmethodsignature/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_getmethodsignature/pyproject.toml"><img alt="Layer: community" src="https://img.shields.io/static/v1?label=Layer&amp;message=community&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_getmethodsignature/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_getmethodsignature/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -44,7 +44,7 @@ introspection workflows.
 
 - Inspect function and method signatures without importing source code.
 - Capture parameter names, annotations, and defaults in one call.
-- Detect overloaded definitions that share a single function name.
+- Distinguish overloads in one scope from unrelated methods with the same name.
 - Distinguish synchronous functions from `async def` coroutines.
 - Reuse the same tool in agents, notebooks, scripts, and backend
   workflows.
@@ -60,9 +60,9 @@ Choose `swarmauri_tool_getmethodsignature` when your integration needs a tool th
 - Static `ast`-based parsing with no dynamic code execution.
 - Support for positional-only, keyword-only, `*args`, and `**kwargs`
   parameters.
-- Detection of overloaded functions sharing a single name.
+- Qualified lookup through classes and nested functions.
 - Renders a human-readable `signature` string for each definition.
-- Supports Python 3.10, 3.11, 3.12, 3.13, and 3.14.
+- Supports Python 3.11, 3.12, 3.13, 3.14, and 3.15.
 
 ### Non-Goals
 
@@ -74,7 +74,7 @@ Choose `swarmauri_tool_getmethodsignature` when your integration needs a tool th
 
 ### Prerequisites
 
-Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_getmethodsignature/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_getmethodsignature/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -162,6 +162,18 @@ result = tool(source=source, method_name="fetch")
 print(result["is_async"])  # True
 print(result["return_type"])  # bytes
 ```
+
+**Select a definition by scope**
+
+Pass `method_name="Client.send"` for a method, `"Client.Options.parse"` for
+a nested class method, or `"outer.inner"` for a nested function. Include
+every enclosing class and function, with no module prefix or `<locals>`.
+
+A bare name such as `"send"` selects the module function first. If there is
+none, it can still select a method or nested function in a single scope.
+When several scopes match, the result contains an `error` listing the
+candidates. Even a dotted name is ambiguous if two enclosing classes
+with the same name both define the requested method.
 
 **Detect overloaded definitions**
 
@@ -265,7 +277,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 ### Compatibility
 
-This source version of `swarmauri_tool_getmethodsignature` declares Python `>=3.10,<3.15`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+This source version of `swarmauri_tool_getmethodsignature` declares Python `>=3.11,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
 
 ---
 
@@ -291,7 +303,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 > **What does the tool return?**
 > A dictionary with `name`, `parameters`, `return_type`, `signature`,
-> and `is_async`. When multiple definitions share the requested name, it
+> and `is_async`. When definitions share a name in one scope, it
 > returns `{"overloads": [...]}` instead.
 
 > **Does the tool execute the source code?**

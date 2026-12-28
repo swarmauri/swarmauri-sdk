@@ -1,0 +1,3 @@
+from swarmauri_loggerhandler_stream import StreamLoggingHandler
+
+print(StreamLoggingHandler.__name__)

@@ -6,6 +6,7 @@ from pydantic import ConfigDict, Field, SecretStr
 from swarmauri_core.model_providers.IModelProvider import IModelProvider
 
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
+from swarmauri_base.guardrails.GuardrailMixin import GuardrailMixin
 
 from .ModelCatalogBase import ModelCatalogBase
 from .ProviderAuthBase import ProviderAuthBase
@@ -15,7 +16,7 @@ from .ProviderErrorMapperBase import ProviderErrorMapperBase
 
 
 @ComponentBase.register_model()
-class ModelProviderBase(IModelProvider, ComponentBase):
+class ModelProviderBase(GuardrailMixin, IModelProvider, ComponentBase):
     provider_name: str = ""
     base_url: str | None = None
     api_key: SecretStr | None = Field(default=None, exclude=True)
@@ -36,6 +37,7 @@ class ModelProviderBase(IModelProvider, ComponentBase):
     timeout: float = Field(default=600.0, gt=0)
     max_retries: int = Field(default=3, ge=0)
     options: dict[str, Any] = Field(default_factory=dict)
+    _guard_operations = {"prepare_connection": "provider.prepare_connection"}
     resource: str = Field(
         default=ResourceTypes.MODEL_PROVIDER.value, frozen=True
     )

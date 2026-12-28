@@ -1,0 +1,1285 @@
+{
+  "parent": "bound",
+  "order": [
+    "bound",
+    "set()",
+    "bound & bound",
+    "bound & set()",
+    "bound - bound",
+    "bound - set()",
+    "bound ^ bound",
+    "bound ^ set()",
+    "bound | bound",
+    "bound | set()",
+    "set() & bound",
+    "set() & set()",
+    "set() - bound",
+    "set() - set()",
+    "set() ^ bound",
+    "set() ^ set()",
+    "set() | bound",
+    "set() | set()",
+    "walk(n.body, bound)",
+    "walk(n.body, set())",
+    "walk(n.orelse, bound)",
+    "walk(n.orelse, set())",
+    "bound & walk(n.body, bound)",
+    "bound & walk(n.body, set())",
+    "bound - walk(n.body, bound)",
+    "bound - walk(n.body, set())",
+    "bound ^ walk(n.body, bound)",
+    "bound ^ walk(n.body, set())",
+    "bound | walk(n.body, bound)",
+    "bound | walk(n.body, set())",
+    "set() & walk(n.body, bound)",
+    "set() & walk(n.body, set())",
+    "set() - walk(n.body, bound)",
+    "set() - walk(n.body, set())",
+    "set() ^ walk(n.body, bound)",
+    "set() ^ walk(n.body, set())",
+    "set() | walk(n.body, bound)",
+    "set() | walk(n.body, set())",
+    "walk(n.body, bound) & bound",
+    "walk(n.body, bound) & set()",
+    "walk(n.body, bound) - bound",
+    "walk(n.body, bound) - set()",
+    "walk(n.body, bound) ^ bound",
+    "walk(n.body, bound) ^ set()",
+    "walk(n.body, bound) | bound",
+    "walk(n.body, bound) | set()",
+    "walk(n.body, set()) & bound",
+    "walk(n.body, set()) & set()",
+    "walk(n.body, set()) - bound",
+    "walk(n.body, set()) - set()",
+    "walk(n.body, set()) ^ bound",
+    "walk(n.body, set()) ^ set()",
+    "walk(n.body, set()) | bound",
+    "walk(n.body, set()) | set()",
+    "bound & walk(n.orelse, bound)",
+    "bound & walk(n.orelse, set())",
+    "bound - walk(n.orelse, bound)",
+    "bound - walk(n.orelse, set())",
+    "bound ^ walk(n.orelse, bound)",
+    "bound ^ walk(n.orelse, set())",
+    "bound | walk(n.orelse, bound)",
+    "bound | walk(n.orelse, set())",
+    "set() & walk(n.orelse, bound)",
+    "set() & walk(n.orelse, set())",
+    "set() - walk(n.orelse, bound)",
+    "set() - walk(n.orelse, set())",
+    "set() ^ walk(n.orelse, bound)",
+    "set() ^ walk(n.orelse, set())",
+    "set() | walk(n.orelse, bound)",
+    "set() | walk(n.orelse, set())",
+    "walk(n.orelse, bound) & bound",
+    "walk(n.orelse, bound) & set()",
+    "walk(n.orelse, bound) - bound",
+    "walk(n.orelse, bound) - set()",
+    "walk(n.orelse, bound) ^ bound",
+    "walk(n.orelse, bound) ^ set()",
+    "walk(n.orelse, bound) | bound",
+    "walk(n.orelse, bound) | set()",
+    "walk(n.orelse, set()) & bound",
+    "walk(n.orelse, set()) & set()",
+    "walk(n.orelse, set()) - bound",
+    "walk(n.orelse, set()) - set()",
+    "walk(n.orelse, set()) ^ bound",
+    "walk(n.orelse, set()) ^ set()",
+    "walk(n.orelse, set()) | bound",
+    "walk(n.orelse, set()) | set()",
+    "walk(n.body, bound) & walk(n.body, bound)",
+    "walk(n.body, bound) & walk(n.body, set())",
+    "walk(n.body, bound) - walk(n.body, bound)",
+    "walk(n.body, bound) - walk(n.body, set())",
+    "walk(n.body, bound) ^ walk(n.body, bound)",
+    "walk(n.body, bound) ^ walk(n.body, set())",
+    "walk(n.body, bound) | walk(n.body, bound)",
+    "walk(n.body, bound) | walk(n.body, set())",
+    "walk(n.body, set()) & walk(n.body, bound)",
+    "walk(n.body, set()) & walk(n.body, set())",
+    "walk(n.body, set()) - walk(n.body, bound)",
+    "walk(n.body, set()) - walk(n.body, set())",
+    "walk(n.body, set()) ^ walk(n.body, bound)",
+    "walk(n.body, set()) ^ walk(n.body, set())",
+    "walk(n.body, set()) | walk(n.body, bound)",
+    "walk(n.body, set()) | walk(n.body, set())",
+    "walk(n.body, bound) & walk(n.orelse, bound)",
+    "walk(n.body, bound) & walk(n.orelse, set())",
+    "walk(n.body, bound) - walk(n.orelse, bound)",
+    "walk(n.body, bound) - walk(n.orelse, set())",
+    "walk(n.body, bound) ^ walk(n.orelse, bound)",
+    "walk(n.body, bound) ^ walk(n.orelse, set())",
+    "walk(n.body, bound) | walk(n.orelse, bound)",
+    "walk(n.body, bound) | walk(n.orelse, set())",
+    "walk(n.body, set()) & walk(n.orelse, bound)",
+    "walk(n.body, set()) & walk(n.orelse, set())",
+    "walk(n.body, set()) - walk(n.orelse, bound)",
+    "walk(n.body, set()) - walk(n.orelse, set())",
+    "walk(n.body, set()) ^ walk(n.orelse, bound)",
+    "walk(n.body, set()) ^ walk(n.orelse, set())",
+    "walk(n.body, set()) | walk(n.orelse, bound)",
+    "walk(n.body, set()) | walk(n.orelse, set())",
+    "walk(n.orelse, bound) & walk(n.body, bound)",
+    "walk(n.orelse, bound) & walk(n.body, set())",
+    "walk(n.orelse, bound) - walk(n.body, bound)",
+    "walk(n.orelse, bound) - walk(n.body, set())",
+    "walk(n.orelse, bound) ^ walk(n.body, bound)",
+    "walk(n.orelse, bound) ^ walk(n.body, set())",
+    "walk(n.orelse, bound) | walk(n.body, bound)",
+    "walk(n.orelse, bound) | walk(n.body, set())",
+    "walk(n.orelse, set()) & walk(n.body, bound)",
+    "walk(n.orelse, set()) & walk(n.body, set())",
+    "walk(n.orelse, set()) - walk(n.body, bound)",
+    "walk(n.orelse, set()) - walk(n.body, set())",
+    "walk(n.orelse, set()) ^ walk(n.body, bound)",
+    "walk(n.orelse, set()) ^ walk(n.body, set())",
+    "walk(n.orelse, set()) | walk(n.body, bound)",
+    "walk(n.orelse, set()) | walk(n.body, set())",
+    "walk(n.orelse, bound) & walk(n.orelse, bound)",
+    "walk(n.orelse, bound) & walk(n.orelse, set())",
+    "walk(n.orelse, bound) - walk(n.orelse, bound)",
+    "walk(n.orelse, bound) - walk(n.orelse, set())",
+    "walk(n.orelse, bound) ^ walk(n.orelse, bound)",
+    "walk(n.orelse, bound) ^ walk(n.orelse, set())",
+    "walk(n.orelse, bound) | walk(n.orelse, bound)",
+    "walk(n.orelse, bound) | walk(n.orelse, set())",
+    "walk(n.orelse, set()) & walk(n.orelse, bound)",
+    "walk(n.orelse, set()) & walk(n.orelse, set())",
+    "walk(n.orelse, set()) - walk(n.orelse, bound)",
+    "walk(n.orelse, set()) - walk(n.orelse, set())",
+    "walk(n.orelse, set()) ^ walk(n.orelse, bound)",
+    "walk(n.orelse, set()) ^ walk(n.orelse, set())",
+    "walk(n.orelse, set()) | walk(n.orelse, bound)",
+    "walk(n.orelse, set()) | walk(n.orelse, set())"
+  ],
+  "neighborhood": [
+    "bound - set()",
+    "bound & set()",
+    "bound - bound",
+    "bound ^ set()",
+    "bound | set()",
+    "set() - set()",
+    "bound - walk(n.body, bound)",
+    "bound - walk(n.body, set())",
+    "walk(n.body, bound) - set()",
+    "walk(n.body, set()) - set()",
+    "bound - walk(n.orelse, bound)",
+    "bound - walk(n.orelse, set())",
+    "walk(n.orelse, bound) - set()",
+    "walk(n.orelse, set()) - set()",
+    "bound",
+    "bound & bound",
+    "bound ^ bound",
+    "bound | bound",
+    "set() & set()",
+    "set() - bound",
+    "set() ^ set()",
+    "set() | set()",
+    "bound & walk(n.body, bound)",
+    "bound & walk(n.body, set())",
+    "bound ^ walk(n.body, bound)",
+    "bound ^ walk(n.body, set())",
+    "bound | walk(n.body, bound)",
+    "bound | walk(n.body, set())",
+    "set() - walk(n.body, bound)",
+    "set() - walk(n.body, set())",
+    "walk(n.body, bound) & set()",
+    "walk(n.body, bound) - bound",
+    "walk(n.body, bound) ^ set()",
+    "walk(n.body, bound) | set()",
+    "walk(n.body, set()) & set()",
+    "walk(n.body, set()) - bound",
+    "walk(n.body, set()) ^ set()",
+    "walk(n.body, set()) | set()",
+    "bound & walk(n.orelse, bound)",
+    "bound & walk(n.orelse, set())",
+    "bound ^ walk(n.orelse, bound)",
+    "bound ^ walk(n.orelse, set())",
+    "bound | walk(n.orelse, bound)",
+    "bound | walk(n.orelse, set())",
+    "set() - walk(n.orelse, bound)",
+    "set() - walk(n.orelse, set())",
+    "walk(n.orelse, bound) & set()",
+    "walk(n.orelse, bound) - bound",
+    "walk(n.orelse, bound) ^ set()",
+    "walk(n.orelse, bound) | set()",
+    "walk(n.orelse, set()) & set()",
+    "walk(n.orelse, set()) - bound",
+    "walk(n.orelse, set()) ^ set()",
+    "walk(n.orelse, set()) | set()",
+    "walk(n.body, bound) - walk(n.body, bound)",
+    "walk(n.body, bound) - walk(n.body, set())",
+    "walk(n.body, set()) - walk(n.body, bound)",
+    "walk(n.body, set()) - walk(n.body, set())",
+    "walk(n.body, bound) - walk(n.orelse, bound)",
+    "walk(n.body, bound) - walk(n.orelse, set())",
+    "walk(n.body, set()) - walk(n.orelse, bound)",
+    "walk(n.body, set()) - walk(n.orelse, set())",
+    "walk(n.orelse, bound) - walk(n.body, bound)",
+    "walk(n.orelse, bound) - walk(n.body, set())",
+    "walk(n.orelse, set()) - walk(n.body, bound)",
+    "walk(n.orelse, set()) - walk(n.body, set())",
+    "walk(n.orelse, bound) - walk(n.orelse, bound)",
+    "walk(n.orelse, bound) - walk(n.orelse, set())",
+    "walk(n.orelse, set()) - walk(n.orelse, bound)",
+    "walk(n.orelse, set()) - walk(n.orelse, set())",
+    "set()",
+    "set() & bound",
+    "set() ^ bound",
+    "set() | bound",
+    "walk(n.body, bound)",
+    "walk(n.body, set())",
+    "walk(n.orelse, bound)",
+    "walk(n.orelse, set())",
+    "set() & walk(n.body, bound)",
+    "set() & walk(n.body, set())",
+    "set() ^ walk(n.body, bound)",
+    "set() ^ walk(n.body, set())",
+    "set() | walk(n.body, bound)",
+    "set() | walk(n.body, set())",
+    "walk(n.body, bound) & bound",
+    "walk(n.body, bound) ^ bound",
+    "walk(n.body, bound) | bound",
+    "walk(n.body, set()) & bound",
+    "walk(n.body, set()) ^ bound",
+    "walk(n.body, set()) | bound",
+    "set() & walk(n.orelse, bound)",
+    "set() & walk(n.orelse, set())",
+    "set() ^ walk(n.orelse, bound)",
+    "set() ^ walk(n.orelse, set())",
+    "set() | walk(n.orelse, bound)",
+    "set() | walk(n.orelse, set())",
+    "walk(n.orelse, bound) & bound",
+    "walk(n.orelse, bound) ^ bound",
+    "walk(n.orelse, bound) | bound",
+    "walk(n.orelse, set()) & bound",
+    "walk(n.orelse, set()) ^ bound",
+    "walk(n.orelse, set()) | bound",
+    "walk(n.body, bound) & walk(n.body, bound)",
+    "walk(n.body, bound) & walk(n.body, set())",
+    "walk(n.body, bound) ^ walk(n.body, bound)",
+    "walk(n.body, bound) ^ walk(n.body, set())",
+    "walk(n.body, bound) | walk(n.body, bound)",
+    "walk(n.body, bound) | walk(n.body, set())",
+    "walk(n.body, set()) & walk(n.body, bound)",
+    "walk(n.body, set()) & walk(n.body, set())",
+    "walk(n.body, set()) ^ walk(n.body, bound)",
+    "walk(n.body, set()) ^ walk(n.body, set())",
+    "walk(n.body, set()) | walk(n.body, bound)",
+    "walk(n.body, set()) | walk(n.body, set())",
+    "walk(n.body, bound) & walk(n.orelse, bound)",
+    "walk(n.body, bound) & walk(n.orelse, set())",
+    "walk(n.body, bound) ^ walk(n.orelse, bound)",
+    "walk(n.body, bound) ^ walk(n.orelse, set())",
+    "walk(n.body, bound) | walk(n.orelse, bound)",
+    "walk(n.body, bound) | walk(n.orelse, set())",
+    "walk(n.body, set()) & walk(n.orelse, bound)",
+    "walk(n.body, set()) & walk(n.orelse, set())",
+    "walk(n.body, set()) ^ walk(n.orelse, bound)",
+    "walk(n.body, set()) ^ walk(n.orelse, set())",
+    "walk(n.body, set()) | walk(n.orelse, bound)",
+    "walk(n.body, set()) | walk(n.orelse, set())",
+    "walk(n.orelse, bound) & walk(n.body, bound)",
+    "walk(n.orelse, bound) & walk(n.body, set())",
+    "walk(n.orelse, bound) ^ walk(n.body, bound)",
+    "walk(n.orelse, bound) ^ walk(n.body, set())",
+    "walk(n.orelse, bound) | walk(n.body, bound)",
+    "walk(n.orelse, bound) | walk(n.body, set())",
+    "walk(n.orelse, set()) & walk(n.body, bound)",
+    "walk(n.orelse, set()) & walk(n.body, set())",
+    "walk(n.orelse, set()) ^ walk(n.body, bound)",
+    "walk(n.orelse, set()) ^ walk(n.body, set())",
+    "walk(n.orelse, set()) | walk(n.body, bound)",
+    "walk(n.orelse, set()) | walk(n.body, set())",
+    "walk(n.orelse, bound) & walk(n.orelse, bound)",
+    "walk(n.orelse, bound) & walk(n.orelse, set())",
+    "walk(n.orelse, bound) ^ walk(n.orelse, bound)",
+    "walk(n.orelse, bound) ^ walk(n.orelse, set())",
+    "walk(n.orelse, bound) | walk(n.orelse, bound)",
+    "walk(n.orelse, bound) | walk(n.orelse, set())",
+    "walk(n.orelse, set()) & walk(n.orelse, bound)",
+    "walk(n.orelse, set()) & walk(n.orelse, set())",
+    "walk(n.orelse, set()) ^ walk(n.orelse, bound)",
+    "walk(n.orelse, set()) ^ walk(n.orelse, set())",
+    "walk(n.orelse, set()) | walk(n.orelse, bound)",
+    "walk(n.orelse, set()) | walk(n.orelse, set())"
+  ],
+  "proposals": [
+    "bound - set()",
+    "bound - set()"
+  ],
+  "checks": [
+    "coverage:pair",
+    "coverage:nested",
+    "coverage:star",
+    "coverage:chain",
+    "correctness:deleted",
+    "correctness:multi-delete",
+    "correctness:tuple-delete",
+    "correctness:rebinding",
+    "consistency:annotation",
+    "consistency:imports",
+    "conformance:scope",
+    "conformance:attribute",
+    "conformance:subscript",
+    "conformance:rvalue",
+    "coverage:deep",
+    "coverage:starred_list",
+    "coverage:starred_tuple",
+    "coverage:starred_attribute",
+    "coverage:starred_subscript",
+    "coverage:nested_delete",
+    "nested-rest",
+    "tuple-rest",
+    "nested-target",
+    "mixed-attribute",
+    "mixed-item",
+    "compound-rest",
+    "empty-star",
+    "chain",
+    "delete-rebind",
+    "annotations",
+    "nested-scope",
+    "aliased-delete",
+    "both",
+    "partial",
+    "else-only",
+    "delete",
+    "preserve",
+    "overlap",
+    "nested",
+    "later"
+  ],
+  "failures": {
+    "bound": [
+      "both",
+      "delete",
+      "overlap",
+      "nested"
+    ],
+    "set()": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "bound & bound": [
+      "both",
+      "delete",
+      "overlap",
+      "nested"
+    ],
+    "bound & set()": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "bound - bound": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "bound - set()": [
+      "both",
+      "delete",
+      "overlap",
+      "nested"
+    ],
+    "bound ^ bound": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "bound ^ set()": [
+      "both",
+      "delete",
+      "overlap",
+      "nested"
+    ],
+    "bound | bound": [
+      "both",
+      "delete",
+      "overlap",
+      "nested"
+    ],
+    "bound | set()": [
+      "both",
+      "delete",
+      "overlap",
+      "nested"
+    ],
+    "set() & bound": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "set() & set()": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "set() - bound": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "set() - set()": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "set() ^ bound": [
+      "both",
+      "delete",
+      "overlap",
+      "nested"
+    ],
+    "set() ^ set()": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "set() | bound": [
+      "both",
+      "delete",
+      "overlap",
+      "nested"
+    ],
+    "set() | set()": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.body, bound)": [
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, set())": [
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.orelse, bound)": [
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap"
+    ],
+    "walk(n.orelse, set())": [
+      "else-only",
+      "preserve",
+      "overlap"
+    ],
+    "bound & walk(n.body, bound)": [
+      "both",
+      "overlap",
+      "nested"
+    ],
+    "bound & walk(n.body, set())": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "bound - walk(n.body, bound)": [
+      "both",
+      "delete",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "bound - walk(n.body, set())": [
+      "both",
+      "delete",
+      "overlap",
+      "nested"
+    ],
+    "bound ^ walk(n.body, bound)": [
+      "partial",
+      "delete",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "bound ^ walk(n.body, set())": [
+      "partial",
+      "delete",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "bound | walk(n.body, bound)": [
+      "partial",
+      "delete",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "bound | walk(n.body, set())": [
+      "partial",
+      "delete",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "set() & walk(n.body, bound)": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "set() & walk(n.body, set())": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "set() - walk(n.body, bound)": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "set() - walk(n.body, set())": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "set() ^ walk(n.body, bound)": [
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "set() ^ walk(n.body, set())": [
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "set() | walk(n.body, bound)": [
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "set() | walk(n.body, set())": [
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, bound) & bound": [
+      "both",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.body, bound) & set()": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.body, bound) - bound": [
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, bound) - set()": [
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, bound) ^ bound": [
+      "partial",
+      "delete",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, bound) ^ set()": [
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, bound) | bound": [
+      "partial",
+      "delete",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, bound) | set()": [
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, set()) & bound": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.body, set()) & set()": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.body, set()) - bound": [
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, set()) - set()": [
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, set()) ^ bound": [
+      "partial",
+      "delete",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, set()) ^ set()": [
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, set()) | bound": [
+      "partial",
+      "delete",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, set()) | set()": [
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "bound & walk(n.orelse, bound)": [
+      "both",
+      "delete",
+      "overlap",
+      "nested"
+    ],
+    "bound & walk(n.orelse, set())": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "bound - walk(n.orelse, bound)": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "bound - walk(n.orelse, set())": [
+      "both",
+      "delete",
+      "overlap",
+      "nested"
+    ],
+    "bound ^ walk(n.orelse, bound)": [
+      "else-only",
+      "preserve",
+      "overlap"
+    ],
+    "bound ^ walk(n.orelse, set())": [
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap"
+    ],
+    "bound | walk(n.orelse, bound)": [
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap"
+    ],
+    "bound | walk(n.orelse, set())": [
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap"
+    ],
+    "set() & walk(n.orelse, bound)": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "set() & walk(n.orelse, set())": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "set() - walk(n.orelse, bound)": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "set() - walk(n.orelse, set())": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "set() ^ walk(n.orelse, bound)": [
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap"
+    ],
+    "set() ^ walk(n.orelse, set())": [
+      "else-only",
+      "preserve",
+      "overlap"
+    ],
+    "set() | walk(n.orelse, bound)": [
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap"
+    ],
+    "set() | walk(n.orelse, set())": [
+      "else-only",
+      "preserve",
+      "overlap"
+    ],
+    "walk(n.orelse, bound) & bound": [
+      "both",
+      "delete",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.orelse, bound) & set()": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.orelse, bound) - bound": [
+      "else-only",
+      "preserve",
+      "overlap"
+    ],
+    "walk(n.orelse, bound) - set()": [
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap"
+    ],
+    "walk(n.orelse, bound) ^ bound": [
+      "else-only",
+      "preserve",
+      "overlap"
+    ],
+    "walk(n.orelse, bound) ^ set()": [
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap"
+    ],
+    "walk(n.orelse, bound) | bound": [
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap"
+    ],
+    "walk(n.orelse, bound) | set()": [
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap"
+    ],
+    "walk(n.orelse, set()) & bound": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.orelse, set()) & set()": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.orelse, set()) - bound": [
+      "else-only",
+      "preserve",
+      "overlap"
+    ],
+    "walk(n.orelse, set()) - set()": [
+      "else-only",
+      "preserve",
+      "overlap"
+    ],
+    "walk(n.orelse, set()) ^ bound": [
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap"
+    ],
+    "walk(n.orelse, set()) ^ set()": [
+      "else-only",
+      "preserve",
+      "overlap"
+    ],
+    "walk(n.orelse, set()) | bound": [
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap"
+    ],
+    "walk(n.orelse, set()) | set()": [
+      "else-only",
+      "preserve",
+      "overlap"
+    ],
+    "walk(n.body, bound) & walk(n.body, bound)": [
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, bound) & walk(n.body, set())": [
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, bound) - walk(n.body, bound)": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.body, bound) - walk(n.body, set())": [
+      "both",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.body, bound) ^ walk(n.body, bound)": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.body, bound) ^ walk(n.body, set())": [
+      "both",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.body, bound) | walk(n.body, bound)": [
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, bound) | walk(n.body, set())": [
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, set()) & walk(n.body, bound)": [
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, set()) & walk(n.body, set())": [
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, set()) - walk(n.body, bound)": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.body, set()) - walk(n.body, set())": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.body, set()) ^ walk(n.body, bound)": [
+      "both",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.body, set()) ^ walk(n.body, set())": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.body, set()) | walk(n.body, bound)": [
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, set()) | walk(n.body, set())": [
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, bound) & walk(n.orelse, bound)": [],
+    "walk(n.body, bound) & walk(n.orelse, set())": [
+      "preserve"
+    ],
+    "walk(n.body, bound) - walk(n.orelse, bound)": [
+      "both",
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, bound) - walk(n.orelse, set())": [
+      "both",
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, bound) ^ walk(n.orelse, bound)": [
+      "both",
+      "partial",
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, bound) ^ walk(n.orelse, set())": [
+      "both",
+      "partial",
+      "else-only",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, bound) | walk(n.orelse, bound)": [
+      "partial",
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, bound) | walk(n.orelse, set())": [
+      "partial",
+      "else-only",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, set()) & walk(n.orelse, bound)": [
+      "preserve"
+    ],
+    "walk(n.body, set()) & walk(n.orelse, set())": [
+      "preserve"
+    ],
+    "walk(n.body, set()) - walk(n.orelse, bound)": [
+      "both",
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, set()) - walk(n.orelse, set())": [
+      "both",
+      "partial",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, set()) ^ walk(n.orelse, bound)": [
+      "both",
+      "partial",
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, set()) ^ walk(n.orelse, set())": [
+      "both",
+      "partial",
+      "else-only",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, set()) | walk(n.orelse, bound)": [
+      "partial",
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.body, set()) | walk(n.orelse, set())": [
+      "partial",
+      "else-only",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.orelse, bound) & walk(n.body, bound)": [],
+    "walk(n.orelse, bound) & walk(n.body, set())": [
+      "preserve"
+    ],
+    "walk(n.orelse, bound) - walk(n.body, bound)": [
+      "both",
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.orelse, bound) - walk(n.body, set())": [
+      "both",
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.orelse, bound) ^ walk(n.body, bound)": [
+      "both",
+      "partial",
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.orelse, bound) ^ walk(n.body, set())": [
+      "both",
+      "partial",
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.orelse, bound) | walk(n.body, bound)": [
+      "partial",
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.orelse, bound) | walk(n.body, set())": [
+      "partial",
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.orelse, set()) & walk(n.body, bound)": [
+      "preserve"
+    ],
+    "walk(n.orelse, set()) & walk(n.body, set())": [
+      "preserve"
+    ],
+    "walk(n.orelse, set()) - walk(n.body, bound)": [
+      "both",
+      "else-only",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.orelse, set()) - walk(n.body, set())": [
+      "both",
+      "else-only",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.orelse, set()) ^ walk(n.body, bound)": [
+      "both",
+      "partial",
+      "else-only",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.orelse, set()) ^ walk(n.body, set())": [
+      "both",
+      "partial",
+      "else-only",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.orelse, set()) | walk(n.body, bound)": [
+      "partial",
+      "else-only",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.orelse, set()) | walk(n.body, set())": [
+      "partial",
+      "else-only",
+      "preserve",
+      "overlap",
+      "later"
+    ],
+    "walk(n.orelse, bound) & walk(n.orelse, bound)": [
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap"
+    ],
+    "walk(n.orelse, bound) & walk(n.orelse, set())": [
+      "else-only",
+      "preserve",
+      "overlap"
+    ],
+    "walk(n.orelse, bound) - walk(n.orelse, bound)": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.orelse, bound) - walk(n.orelse, set())": [
+      "both",
+      "delete",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.orelse, bound) ^ walk(n.orelse, bound)": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.orelse, bound) ^ walk(n.orelse, set())": [
+      "both",
+      "delete",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.orelse, bound) | walk(n.orelse, bound)": [
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap"
+    ],
+    "walk(n.orelse, bound) | walk(n.orelse, set())": [
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap"
+    ],
+    "walk(n.orelse, set()) & walk(n.orelse, bound)": [
+      "else-only",
+      "preserve",
+      "overlap"
+    ],
+    "walk(n.orelse, set()) & walk(n.orelse, set())": [
+      "else-only",
+      "preserve",
+      "overlap"
+    ],
+    "walk(n.orelse, set()) - walk(n.orelse, bound)": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.orelse, set()) - walk(n.orelse, set())": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.orelse, set()) ^ walk(n.orelse, bound)": [
+      "both",
+      "delete",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.orelse, set()) ^ walk(n.orelse, set())": [
+      "both",
+      "preserve",
+      "overlap",
+      "nested"
+    ],
+    "walk(n.orelse, set()) | walk(n.orelse, bound)": [
+      "else-only",
+      "delete",
+      "preserve",
+      "overlap"
+    ],
+    "walk(n.orelse, set()) | walk(n.orelse, set())": [
+      "else-only",
+      "preserve",
+      "overlap"
+    ]
+  },
+  "costs": {
+    "check_seconds": 0.0010686538477714818,
+    "wave_seconds": 0.9008900999906473
+  },
+  "expected": {
+    "enumeration": [
+      "walk(n.body, bound) & walk(n.orelse, bound)",
+      102,
+      40
+    ],
+    "deterministic_first": [
+      "walk(n.body, bound) & walk(n.orelse, bound)",
+      114,
+      40
+    ],
+    "constrained": [
+      "bound",
+      1,
+      36
+    ],
+    "hybrid": [
+      "walk(n.body, bound) & walk(n.orelse, bound)",
+      114,
+      40
+    ]
+  }
+}

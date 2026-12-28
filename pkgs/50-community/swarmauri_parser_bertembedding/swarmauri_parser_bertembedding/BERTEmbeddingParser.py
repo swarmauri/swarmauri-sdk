@@ -7,7 +7,7 @@ from swarmauri_base.parsers.ParserBase import ParserBase
 from swarmauri_core.documents.IDocument import IDocument
 from transformers import BertModel, BertTokenizer
 
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 
 
 @ComponentBase.register_type(ParserBase, "BERTEmbeddingParser")

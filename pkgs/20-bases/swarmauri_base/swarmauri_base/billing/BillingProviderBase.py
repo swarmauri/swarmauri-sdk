@@ -8,7 +8,6 @@ from pydantic import ConfigDict, Field
 from swarmauri_core.billing import (
     ALL_API_STRATEGIES,
     ALL_CAPABILITIES,
-    Capability,
     IBillingProvider,
 )
 
@@ -20,7 +19,7 @@ class BillingProviderBase(IBillingProvider, ComponentBase):
     Base class for billing providers shared across concrete implementations.
     """
 
-    CAPABILITIES: ClassVar[frozenset[Capability]] = ALL_CAPABILITIES
+    CAPABILITIES: ClassVar[frozenset[str]] = ALL_CAPABILITIES
 
     model_config = ConfigDict(arbitrary_types_allowed=True, extra="allow")
 
@@ -40,7 +39,7 @@ class BillingProviderBase(IBillingProvider, ComponentBase):
     resource: str = Field(default=ResourceTypes.BILLING_PROVIDER.value)
 
     @property
-    def capabilities(self) -> frozenset[Capability]:
+    def capabilities(self) -> frozenset[str]:
         return self.CAPABILITIES
 
     @property

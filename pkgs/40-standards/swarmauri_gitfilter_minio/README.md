@@ -3,11 +3,11 @@
 <!-- readme-standards:begin branding -->
 <p align="center"><a href="https://github.com/swarmauri/swarmauri-sdk"><img src="https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri.brand.theme.svg" alt="Swarmauri SDK" width="300"></a></p>
 <p align="center"><strong>swarmauri_gitfilter_minio</strong></p>
-<p align="center">MinIO git filter for Peagen</p>
+<p align="center">MinIO git filter</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_gitfilter_minio/"><img alt="pypi: swarmauri_gitfilter_minio" src="https://img.shields.io/pypi/v/swarmauri_gitfilter_minio?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_minio/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_minio/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_minio/pyproject.toml"><img alt="Source version: 0.11.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.1&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_minio/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_minio/pyproject.toml"><img alt="Layer: standards" src="https://img.shields.io/static/v1?label=Layer&amp;message=standards&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_minio/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_minio/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -34,7 +34,7 @@
 ### Summary
 
 `swarmauri_gitfilter_minio` packages the `MinioFilter` plugin used by
-[`peagen`](https://pypi.org/project/peagen/) and other Swarmauri tooling to keep
+Swarmauri tooling to keep
 large Git objects in MinIO (or any S3-compatible) storage instead of the local
 repository. The filter implements both `StorageAdapterBase` and
 `GitFilterBase`, so you can call it directly from Python code or register it as
@@ -42,11 +42,11 @@ a Git clean/smudge filter.
 
 ### Why This Package
 
-`swarmauri_gitfilter_minio` isolates this responsibility: MinIO git filter for Peagen. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_minio/swarmauri_gitfilter_minio/__init__.py) exposes `MinioFilter`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
+`swarmauri_gitfilter_minio` isolates this responsibility: MinIO git filter. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_minio/swarmauri_gitfilter_minio/__init__.py) exposes `MinioFilter`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
 
 ### When to Use
 
-Choose `swarmauri_gitfilter_minio` when your integration needs minIO git filter for Peagen. Match the imports below to your application boundary and install its declared dependencies before using the example.
+Choose `swarmauri_gitfilter_minio` when your integration needs minIO git filter. Match the imports below to your application boundary and install its declared dependencies before using the example.
 
 ### Features
 
@@ -63,7 +63,7 @@ Choose `swarmauri_gitfilter_minio` when your integration needs minIO git filter 
 
 ### Non-Goals
 
-`swarmauri_gitfilter_minio` owns minIO git filter for Peagen. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
+`swarmauri_gitfilter_minio` owns minIO git filter. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
 
 ---
 
@@ -71,7 +71,7 @@ Choose `swarmauri_gitfilter_minio` when your integration needs minIO git filter 
 
 ### Prerequisites
 
-Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_minio/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `minio`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_minio/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `minio`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -160,7 +160,7 @@ data = buffer.read()
 
 ### Configuration
 
-`MinioFilter.from_uri()` consults `peagen.toml` for credentials under
+`MinioFilter.from_uri()` consults `swarmauri.toml` for credentials under
 `[storage.filters.minio]` and falls back to the `MINIO_ACCESS_KEY` and
 `MINIO_SECRET_KEY` environment variables when the configuration is absent. When
 instantiated, the filter lazily creates the bucket identified by the URI and
@@ -180,7 +180,7 @@ Use the explicit `swarmauri_gitfilter_minio` imports documented below and keep c
 
 ### What It Owns
 
-`swarmauri_gitfilter_minio` is located in `standards` and owns minIO git filter for Peagen. Source-declared APIs include `MinioFilter`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_minio/pyproject.toml) records its direct dependency boundary.
+`swarmauri_gitfilter_minio` is located in `standards` and owns minIO git filter. Source-declared APIs include `MinioFilter`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_minio/pyproject.toml) records its direct dependency boundary.
 
 ### Public API and Import Surfaces
 
@@ -227,7 +227,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 ### Compatibility
 
-This source version of `swarmauri_gitfilter_minio` declares Python `>=3.10,<3.15`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+This source version of `swarmauri_gitfilter_minio` declares Python `>=3.11,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
 
 ---
 
@@ -257,7 +257,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 ### Why
 
-**Why select this package?** `swarmauri_gitfilter_minio` provides minIO git filter for Peagen; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
+**Why select this package?** `swarmauri_gitfilter_minio` provides minIO git filter; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
 
 ### How
 

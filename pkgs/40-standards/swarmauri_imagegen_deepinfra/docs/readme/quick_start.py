@@ -1,0 +1,3 @@
+from swarmauri_imagegen_deepinfra import DeepInfraImgGenModel
+
+print(DeepInfraImgGenModel.__name__)

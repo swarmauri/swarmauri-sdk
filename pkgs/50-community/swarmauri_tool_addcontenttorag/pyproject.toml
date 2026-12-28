@@ -1,12 +1,12 @@
 [project]
 name = "swarmauri_tool_addcontenttorag"
-version = "0.1.0"
+version = "0.1.1"
 description = "Swarmauri tool for adding text content, with optional metadata tags, to a RAG knowledge base."
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 readme = "README.md"
 repository = "http://github.com/swarmauri/swarmauri-sdk"
-requires-python = ">=3.10,<3.15"
+requires-python = ">=3.11,<3.16"
 classifiers = [
     "Natural Language :: English",
     "Development Status :: 1 - Planning",
@@ -18,14 +18,16 @@ classifiers = [
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
+    "swarmauri_document_default>=0.1.0,<0.2",
+
     "swarmauri_core",
     "swarmauri_base",
     "swarmauri_standard",
@@ -45,6 +47,7 @@ keywords = [
 ]
 
 [tool.uv.sources]
+swarmauri_document_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_standard = { workspace = true }

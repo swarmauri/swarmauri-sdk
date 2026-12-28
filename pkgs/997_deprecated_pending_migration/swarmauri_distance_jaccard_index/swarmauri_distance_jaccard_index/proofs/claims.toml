@@ -1,0 +1,85 @@
+project = "swarmauri-distance-jaccard-index"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "nonnegative"
+Domain = "finite sets"
+ProposedTheorem = "swarmauri_distance_jaccard_index.distance_M_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "zero_diagonal"
+Domain = "finite sets"
+ProposedTheorem = "swarmauri_distance_jaccard_index.distance_M_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "separation"
+Domain = "finite sets"
+ProposedTheorem = "swarmauri_distance_jaccard_index.distance_M_separation"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "symmetry"
+Domain = "finite sets"
+ProposedTheorem = "swarmauri_distance_jaccard_index.distance_M_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "triangle"
+Domain = "finite sets"
+ProposedTheorem = "swarmauri_distance_jaccard_index.distance_M_triangle"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "nonnegative"
+Domain = "vectors converted to sets"
+ProposedTheorem = "swarmauri_distance_jaccard_index.distance_P_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "zero_diagonal"
+Domain = "vectors converted to sets"
+ProposedTheorem = "swarmauri_distance_jaccard_index.distance_P_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "symmetry"
+Domain = "vectors converted to sets"
+ProposedTheorem = "swarmauri_distance_jaccard_index.distance_P_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "triangle"
+Domain = "vectors converted to sets"
+ProposedTheorem = "swarmauri_distance_jaccard_index.distance_P_triangle"
+
+[[claim]]
+Operation = "similarity"
+Contract = "B"
+Property = "unit_range"
+Domain = "vectors converted to sets"
+ProposedTheorem = "swarmauri_distance_jaccard_index.similarity_B_unit_range"
+
+[[claim]]
+Operation = "similarity"
+Contract = "B"
+Property = "unit_diagonal"
+Domain = "vectors converted to sets"
+ProposedTheorem = "swarmauri_distance_jaccard_index.similarity_B_unit_diagonal"
+
+[[claim]]
+Operation = "similarity"
+Contract = "B"
+Property = "symmetry"
+Domain = "vectors converted to sets"
+ProposedTheorem = "swarmauri_distance_jaccard_index.similarity_B_symmetry"

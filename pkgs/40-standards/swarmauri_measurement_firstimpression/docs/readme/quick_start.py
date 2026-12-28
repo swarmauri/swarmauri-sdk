@@ -1,0 +1,3 @@
+from swarmauri_measurement_firstimpression import FirstImpressionMeasurement
+
+print(FirstImpressionMeasurement.__name__)

@@ -18,6 +18,7 @@ def test_readme_python_example_executes(capsys):
     assert match, "Python example not found in README.md"
 
     namespace: dict[str, object] = {}
+    pytest.importorskip("starlette")
     exec(compile(match.group("code"), str(README_PATH), "exec"), namespace)  # noqa: S102
 
     captured_lines = capsys.readouterr().out.strip().splitlines()

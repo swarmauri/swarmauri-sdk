@@ -1,0 +1,3 @@
+from swarmauri_pseudometric_zero import ZeroPseudometric
+
+print(ZeroPseudometric.__name__)

@@ -62,6 +62,7 @@ class JWAAlg(str, Enum):
     RSA_OAEP = "RSA-OAEP"
     RSA_OAEP_256 = "RSA-OAEP-256"
     ECDH_ES = "ECDH-ES"
+    ECDH_ES_X25519_MLKEM768 = "ECDH-ES+X25519MLKEM768"
     DIR = "dir"
     A128GCM = "A128GCM"
     A192GCM = "A192GCM"
@@ -74,6 +75,8 @@ class KeyType(str, Enum):
     EC = "ec"
     ED25519 = "ed25519"
     X25519 = "x25519"
+    MLKEM = "mlkem"
+    X25519_MLKEM768 = "x25519-mlkem768"
     OPAQUE = "opaque"  # e.g., HSM handle only / non-extractable materials
 
 

@@ -1,0 +1,57 @@
+project = "swarmauri-similarity-gaussianrbf"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "unit_range"
+Domain = "Real vectors and fixed positive gamma"
+ProposedTheorem = "swarmauri_similarity_gaussianrbf.similarity_S_unit_range"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "unit_diagonal"
+Domain = "Real vectors and fixed positive gamma"
+ProposedTheorem = "swarmauri_similarity_gaussianrbf.similarity_S_unit_diagonal"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "unit_separation"
+Domain = "Real vectors and fixed positive gamma"
+ProposedTheorem = "swarmauri_similarity_gaussianrbf.similarity_S_unit_separation"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "symmetry"
+Domain = "Real vectors and fixed positive gamma"
+ProposedTheorem = "swarmauri_similarity_gaussianrbf.similarity_S_symmetry"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "D"
+Property = "nonnegative"
+Domain = "Real vectors and fixed positive gamma"
+ProposedTheorem = "swarmauri_similarity_gaussianrbf.dissimilarity_D_nonnegative"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "D"
+Property = "zero_diagonal"
+Domain = "Real vectors and fixed positive gamma"
+ProposedTheorem = "swarmauri_similarity_gaussianrbf.dissimilarity_D_zero_diagonal"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "D"
+Property = "separation"
+Domain = "Real vectors and fixed positive gamma"
+ProposedTheorem = "swarmauri_similarity_gaussianrbf.dissimilarity_D_separation"
+
+[[claim]]
+Operation = "dissimilarity"
+Contract = "D"
+Property = "symmetry"
+Domain = "Real vectors and fixed positive gamma"
+ProposedTheorem = "swarmauri_similarity_gaussianrbf.dissimilarity_D_symmetry"

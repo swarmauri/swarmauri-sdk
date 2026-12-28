@@ -2,6 +2,7 @@
 
 from swarmauri_base.DynamicBase import (
     FullUnion,
+    SubclassIntersection,
     SubclassUnion,
     register_model,
     register_type,
@@ -9,6 +10,7 @@ from swarmauri_base.DynamicBase import (
 
 __all__ = [
     "FullUnion",
+    "SubclassIntersection",
     "SubclassUnion",
     "register_model",
     "register_type",

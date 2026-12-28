@@ -19,6 +19,7 @@ def test_readme_python_example_runs(capsys):
     code = code_block.group(1)
 
     exec_globals: dict[str, object] = {"__name__": "__main__"}
+    pytest.importorskip("starlette")
     exec(compile(code, str(readme_path), "exec"), exec_globals)
 
     captured = capsys.readouterr()

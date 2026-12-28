@@ -1,0 +1,3 @@
+from swarmauri_vectorstorecomparator_cosine import CosineSimilarityComparator
+
+print(CosineSimilarityComparator.__name__)

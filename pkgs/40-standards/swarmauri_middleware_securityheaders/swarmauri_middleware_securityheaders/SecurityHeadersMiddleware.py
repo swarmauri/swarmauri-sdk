@@ -1,14 +1,15 @@
 import logging
-from typing import Callable
-
-from starlette.requests import Request
-from starlette.responses import Response
-from starlette.middleware import Middleware
+from swarmauri_base.middlewares.MiddlewareBase import MiddlewareBase
+from swarmauri_base.middlewares.http import (
+    CallNext,
+    RequestProtocol,
+    StreamingResponseProtocol,
+)
 
 logger = logging.getLogger(__name__)
 
 
-class SecurityHeadersMiddleware(Middleware):
+class SecurityHeadersMiddleware(MiddlewareBase):
     """Middleware that adds secure HTTP headers to responses.
 
     This middleware adds various security headers to responses to help
@@ -21,15 +22,9 @@ class SecurityHeadersMiddleware(Middleware):
         app: The ASGI application instance
     """
 
-    def __init__(
-        self, app: Callable[[Request, Callable[[Request], Response]], Response]
-    ):
-        super().__init__(app)
-        self.app = app
-
     async def dispatch(
-        self, request: Request, call_next: Callable[[Request], Response]
-    ) -> Response:
+        self, request: RequestProtocol, call_next: CallNext
+    ) -> StreamingResponseProtocol:
         """Dispatches the request and adds security headers to the response.
 
         This method is responsible for adding security headers to the response
@@ -45,15 +40,13 @@ class SecurityHeadersMiddleware(Middleware):
         Returns:
             The response object with added security headers
         """
-        response = await call_next(request)
-
-        if isinstance(response, Response):
-            # Add security headers
-            self._add_security_headers(response)
-
+        response = await call_next(request, stream=True)
+        self._add_security_headers(response)
         return response
 
-    def _add_security_headers(self, response: Response) -> None:
+    def _add_security_headers(
+        self, response: StreamingResponseProtocol
+    ) -> None:
         """Adds security headers to the response.
 
         This method adds various security headers to the response to

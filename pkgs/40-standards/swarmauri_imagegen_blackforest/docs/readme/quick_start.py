@@ -1,0 +1,3 @@
+from swarmauri_imagegen_blackforest import BlackForestImgGenModel
+
+print(BlackForestImgGenModel.__name__)

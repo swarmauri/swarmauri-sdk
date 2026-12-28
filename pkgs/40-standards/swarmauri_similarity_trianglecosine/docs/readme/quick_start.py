@@ -1,0 +1,3 @@
+from swarmauri_similarity_trianglecosine import TriangleCosineSimilarity
+
+print(TriangleCosineSimilarity.__name__)

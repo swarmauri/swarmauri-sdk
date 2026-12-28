@@ -5,15 +5,17 @@ from pydantic import ConfigDict, Field
 from swarmauri_core.pipelines.IPipeline import IPipeline, PipelineStatus
 
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
+from swarmauri_base.guardrails import GuardrailMixin
 
 
 @ComponentBase.register_model()
-class PipelineBase(IPipeline, ComponentBase):
+class PipelineBase(GuardrailMixin, IPipeline, ComponentBase):
     """
     Base class providing default behavior for task orchestration,
     error handling, and result aggregation.
     """
 
+    _guard_operations = {"execute": "pipeline.execute"}
     resource: str | None = Field(
         default=ResourceTypes.PIPELINE.value, frozen=True
     )

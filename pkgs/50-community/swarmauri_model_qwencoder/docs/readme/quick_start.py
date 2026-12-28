@@ -1,0 +1,12 @@
+from pathlib import Path
+import sys
+from swarmauri_model_qwencoder import QwenCoderModel
+from swarmauri_core.models.ITextGenerationModel import GenerationRequest
+
+request = GenerationRequest("Write a Python identity function.", max_tokens=64)
+if len(sys.argv) == 2:
+    model = QwenCoderModel(checkpoint=Path(sys.argv[1]))
+    result = model.generate(request)
+    print(result.text)
+else:
+    print("Pass a local checkpoint directory")

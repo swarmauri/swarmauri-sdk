@@ -1,0 +1,3 @@
+from swarmauri_semimetric_squared_euclidean import SquaredEuclideanSemimetric
+
+print(SquaredEuclideanSemimetric.__name__)

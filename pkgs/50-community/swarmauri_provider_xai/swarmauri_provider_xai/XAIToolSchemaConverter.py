@@ -15,12 +15,15 @@ class XAIToolSchemaConverter:
             properties[parameter.name] = schema
             if parameter.required:
                 required.append(parameter.name)
+        schema = getattr(tool, "input_schema", None)
         return {
             "type": "function",
             "function": {
                 "name": tool.name,
                 "description": getattr(tool, "description", None),
-                "parameters": {
+                "parameters": schema
+                if isinstance(schema, dict)
+                else {
                     "type": "object",
                     "properties": properties,
                     "required": required,

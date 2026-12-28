@@ -1,5 +1,6 @@
 import os
 import asyncio
+from collections.abc import AsyncIterator, Iterator
 from typing import List, Literal, Union
 from swarmauri_base.ComponentBase import ComponentBase
 from pydantic import Field, ConfigDict
@@ -24,7 +25,7 @@ class PytesseractOCR(OCRBase):
             (
                 "/usr/bin/tesseract"
                 if os.path.exists("/usr/bin/tesseract")
-                else None
+                else "tesseract"
             ),
         )
     )
@@ -91,10 +92,29 @@ class PytesseractOCR(OCRBase):
         """
         Asynchronously extracts text from an image.
         """
-        loop = asyncio.get_event_loop()
-        return await loop.run_in_executor(
-            None, self.extract_text, image, **kwargs
-        )
+        return await asyncio.to_thread(self.extract_text, image, **kwargs)
+
+    def predict(self, image: Union[str, bytes, Image.Image], **kwargs) -> str:
+        """Extract the full text of one image."""
+        return self.extract_text(image, **kwargs)
+
+    async def apredict(
+        self, image: Union[str, bytes, Image.Image], **kwargs
+    ) -> str:
+        """Extract one image without blocking the event loop."""
+        return await self.aextract_text(image, **kwargs)
+
+    def stream(
+        self, image: Union[str, bytes, Image.Image], **kwargs
+    ) -> Iterator[str]:
+        """Tesseract returns one complete result per image."""
+        yield self.predict(image, **kwargs)
+
+    async def astream(
+        self, image: Union[str, bytes, Image.Image], **kwargs
+    ) -> AsyncIterator[str]:
+        """Yield one complete result when recognition finishes."""
+        yield await self.apredict(image, **kwargs)
 
     def batch(
         self, images: List[Union[str, bytes, Image.Image]], **kwargs

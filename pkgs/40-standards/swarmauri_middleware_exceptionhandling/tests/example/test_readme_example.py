@@ -30,6 +30,7 @@ def test_readme_usage_example() -> None:
     """Execute the README usage snippet and validate the response payload."""
 
     namespace: dict[str, object] = {}
+    pytest.importorskip("starlette")
     exec(_extract_usage_snippet(), namespace)
 
     response = namespace.get("response")

@@ -30,7 +30,13 @@ class MemoryTokenService:
         return {"sub": sub, "alg": alg, "service": svc}
 
     async def jwks(self) -> Dict[str, Any]:
-        return {"keys": [{"kid": f"{self.type}-kid"}]}
+        public_key = {
+            "kid": f"{self.type}-kid",
+            "kty": "OKP",
+            "crv": "Ed25519",
+            "x": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo",
+        }
+        return {"keys": [public_key]}
 
 
 def build_composite() -> CompositeTokenService:

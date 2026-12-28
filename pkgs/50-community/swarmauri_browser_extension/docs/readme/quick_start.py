@@ -1,0 +1,3 @@
+from swarmauri_browser_extension import ExtensionBrowser
+
+print(ExtensionBrowser.__name__)

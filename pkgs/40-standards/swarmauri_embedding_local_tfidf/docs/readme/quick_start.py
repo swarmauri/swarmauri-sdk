@@ -1,0 +1,3 @@
+from swarmauri_embedding_local_tfidf import TfidfEmbedding
+
+print(TfidfEmbedding.__name__)

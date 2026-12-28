@@ -1,0 +1,3 @@
+from swarmauri_prompttemplate_default import PromptTemplate
+
+print(PromptTemplate.__name__)

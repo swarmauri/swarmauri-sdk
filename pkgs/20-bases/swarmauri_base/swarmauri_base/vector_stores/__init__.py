@@ -1,13 +1,6 @@
 from swarmauri_base.vector_stores.VectorStoreBase import VectorStoreBase
-from swarmauri_base.vector_stores.VectorStoreComparator import (
-    MetricVectorStoreComparator,
-    SimilarityVectorStoreComparator,
-    VectorStoreComparator,
+from swarmauri_base.vector_stores.VectorStoreRetrieveMixin import (
+    VectorStoreRetrieveMixin,
 )
 
-__all__ = [
-    "MetricVectorStoreComparator",
-    "SimilarityVectorStoreComparator",
-    "VectorStoreBase",
-    "VectorStoreComparator",
-]
+__all__ = ["VectorStoreBase", "VectorStoreRetrieveMixin"]

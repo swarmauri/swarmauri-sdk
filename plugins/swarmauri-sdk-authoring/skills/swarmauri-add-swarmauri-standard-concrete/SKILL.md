@@ -19,11 +19,13 @@ description: Add or update a concrete component inside pkgs/swarmauri_standard. 
 Read these before changing files:
 
 - `../../references/repo-patterns.md`
+- `../../references/package-readme.md`
 - `../../references/inheritance-entrypoints.md`
 - `../../references/registry-rules.md`
 
 ## Completion Checks
 
+- Verify the package-local `readme-standards` dev dependency and `[tool.readme_standards]` configuration. Follow the README reference to render, review and pass `readme-standards check` for each changed package.
 - Do not add a standalone `pyproject.toml`; this skill is for the existing `swarmauri_standard` package.
 - Add or update registry tests when first-class citizenship changes.
 - Run validation for `pkgs/30-standard-kernel/swarmauri_standard`; also run `pkgs/80-facades/swarmauri` tests if citizenship changed.

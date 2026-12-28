@@ -6,8 +6,8 @@
 <p align="center">Provider-specific Swarmauri import package for fal.ai queue-backed vision-language inference, OCR, image captioning, and visual question answering.</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_llm_falai/"><img alt="pypi: swarmauri_llm_falai" src="https://img.shields.io/pypi/v/swarmauri_llm_falai?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_llm_falai/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_llm_falai/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_llm_falai/pyproject.toml"><img alt="Source version: 0.11.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.1&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_llm_falai/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_llm_falai/pyproject.toml"><img alt="Layer: community" src="https://img.shields.io/static/v1?label=Layer&amp;message=community&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_llm_falai/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_llm_falai/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -41,7 +41,7 @@ output string.
 
 This package preserves the legacy LLM-package import path for fal.ai vision
 workloads while keeping implementation parity with
-`swarmauri_standard.llms.FalAIVisionModel`. New VLM-oriented code should also
+`swarmauri_llm_falai.FalAIVisionModel`. New VLM-oriented code should also
 review the newer Swarmauri VLM imports mentioned by the runtime deprecation
 warning.
 
@@ -74,7 +74,7 @@ Choose `swarmauri_llm_falai` when your integration needs provider-specific Swarm
 - Configurable queue polling with `max_retries` and `retry_delay`.
 - Built-in model allow list covering OCR, LLaVA, Florence, Moondream, MiniCPM,
   SA2VA, and related fal.ai vision endpoints.
-- Compatibility with Python 3.10, 3.11, 3.12, 3.13, and 3.14.
+- Compatibility with Python 3.11, 3.12, 3.13, 3.14, and 3.15.
 
 ### Non-Goals
 
@@ -233,6 +233,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 <!-- readme-standards:begin entry-points -->
 - `swarmauri.llms` → `FalAIVisionModel` → `swarmauri_llm_falai.FalAIVisionModel:FalAIVisionModel`
+- `swarmauri.vlms` → `FalVLM` → `swarmauri_llm_falai.FalVLM:FalVLM`
 <!-- readme-standards:end entry-points -->
 
 ### Injected Dependencies
@@ -265,7 +266,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 ### Compatibility
 
-This source version of `swarmauri_llm_falai` declares Python `>=3.10,<3.15`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+This source version of `swarmauri_llm_falai` declares Python `>=3.11,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
 
 ---
 
@@ -296,7 +297,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 **What does swarmauri_llm_falai install?**
 
 It installs a provider package that exports `FalAIVisionModel` from
-`swarmauri_standard.llms.FalAIVisionModel` and registers it under the Swarmauri
+`swarmauri_llm_falai.FalAIVisionModel` and registers it under the Swarmauri
 LLM entry point group.
 
 **Is this a text-only LLM package?**

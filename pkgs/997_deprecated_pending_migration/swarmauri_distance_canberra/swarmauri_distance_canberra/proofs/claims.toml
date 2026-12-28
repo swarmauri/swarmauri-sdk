@@ -1,0 +1,64 @@
+project = "swarmauri-distance-canberra"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "nonnegative"
+Domain = "Equal length real vectors"
+ProposedTheorem = "swarmauri_distance_canberra.distance_M_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "zero_diagonal"
+Domain = "Equal length real vectors"
+ProposedTheorem = "swarmauri_distance_canberra.distance_M_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "separation"
+Domain = "Equal length real vectors"
+ProposedTheorem = "swarmauri_distance_canberra.distance_M_separation"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "symmetry"
+Domain = "Equal length real vectors"
+ProposedTheorem = "swarmauri_distance_canberra.distance_M_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "triangle"
+Domain = "Equal length real vectors"
+ProposedTheorem = "swarmauri_distance_canberra.distance_M_triangle"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "unit_range"
+Domain = "Equal length real vectors"
+ProposedTheorem = "swarmauri_distance_canberra.similarity_S_unit_range"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "unit_diagonal"
+Domain = "Equal length real vectors"
+ProposedTheorem = "swarmauri_distance_canberra.similarity_S_unit_diagonal"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "unit_separation"
+Domain = "Equal length real vectors"
+ProposedTheorem = "swarmauri_distance_canberra.similarity_S_unit_separation"
+
+[[claim]]
+Operation = "similarity"
+Contract = "S"
+Property = "symmetry"
+Domain = "Equal length real vectors"
+ProposedTheorem = "swarmauri_distance_canberra.similarity_S_symmetry"

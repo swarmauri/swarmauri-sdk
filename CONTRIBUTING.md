@@ -34,8 +34,7 @@ To suggest improvements to existing features:
    - The proposed improvements and how they enhance the project.
 
 ### Style Guide
-Please follow the [SDK Style Guide](STYLE_GUIDE.md) and the
-[Contribution & Extension Guidelines](pkgs/40-standards/peagen/docs/feature_evolve/15\ \ Contribution\ \&\ Extension\ Guidelines.md).
+Please follow the [SDK Style Guide](STYLE_GUIDE.md).
 
 Code must satisfy the automated checks used in CI:
 
@@ -90,6 +89,42 @@ Pull requests that fail any of the above will not be merged.
 ### Developing Swarmauri Packages and Plugins
 
 Swarmauri follows a plugin-based architecture where components can be added via Python's entry point system. Understanding this system is essential for developing new packages.
+
+#### Python support
+
+Set `requires-python = ">=3.11,<3.16"` in `[project]`. Include a classifier for
+each Python release from 3.11 through 3.15 and document the same range in the README.
+
+#### Package README requirements
+
+Every active Python package, including standalone plugins outside the workspace,
+must follow the [README policy](tools/readme/POLICY.md). For each new or changed
+package, verify both parts in its own `pyproject.toml`.
+
+1. Add `"readme-standards==0.1.6; python_version >= '3.11'"` to the existing
+   `dev` list under `[dependency-groups]`. Match the pin in [pkgs/pyproject.toml](pkgs/pyproject.toml).
+   The Python marker applies only to the documentation tool.
+2. Set `policy = "package-guide-v1"` in `[tool.readme_standards]`. Use the
+   [S3 adapter manifest](pkgs/50-community/swarmauri_storage_s3/pyproject.toml)
+   as a complete example. Adapt the package path, layer, brand catalog, license,
+   notices, distribution and publication status, example sources, tests and
+   evidence links. Use checkout instructions for unpublished packages.
+
+Use the manifest name as the README title. Keep the full heading tree and
+generated regions from the [example README](pkgs/50-community/swarmauri_storage_s3/README.md).
+Write package-specific features, setup and workflow explanations. Maintain
+quick start and usage examples in `docs/readme/` with matching tests.
+
+From the repository root, replace `PACKAGE` with the package directory and run
+
+```bash
+uv run --no-project --python 3.12 --with readme-standards==0.1.6 readme-standards render --root PACKAGE --write
+uv run --no-project --python 3.12 --with readme-standards==0.1.6 readme-standards check --root PACKAGE
+```
+
+Review the rendered diff and run the example tests. The check must pass before
+submission. Rendering updates managed regions only. Add missing headings and
+authored explanations yourself. See the policy for the full repository check.
 
 #### Package Development Setup
 
@@ -166,6 +201,30 @@ Swarmauri has a concept of "citizenship" for plugins, which determines their pri
     - Registered under swarmauri.plugins namespace
     - Not required to implement specific interfaces
 
+### Retiring a package
+
+Check registry history and previous releases before choosing a layer. A missing
+registry page alone cannot establish that a package was never published.
+Keep every package in `index.toml` with its original distribution name and
+`maturity = "deprecated"`. Move its directory and update its catalog path,
+layer, dependencies, workspace membership and migration links together.
+
+| Layer under `pkgs/` | When to use it | Release policy |
+| --- | --- | --- |
+| `990_deprecated_unpublished` | Retired before first publication | Archive the source outside the workspace. Never publish it. |
+| `997_deprecated_pending_migration` | Published and awaiting a final migration release | Keep it in the workspace for compatibility tests. Use the single-package workflow for the final release. |
+| `999_deprecated_dead` | The final release with migration or retirement guidance is on the registry | Keep the source and release evidence outside the workspace. Block further releases. |
+
+For a published package, migrate active callers first. Document the replacement
+or service shutdown, warn existing users, mark the distribution inactive and
+test the compatibility path. After verifying the final release on the registry,
+record its version and move the package from `997` to `999`. Remove its member
+and source entries from `pkgs/pyproject.toml`. Unpublished packages stay in
+`990` and never need a release to complete retirement.
+
+Run `python -m pytest -q scripts/tests/test_index_toml.py scripts/tests/test_pypi_environment.py`
+and the affected package tests before submitting the move.
+
 ### Creating a New Plugin
 1. **Subclass the Appropriate Base Class:**
 ```python
@@ -231,12 +290,7 @@ my_store = MyVectorStore()
 
 Plugins must declare their licence (Apache-2.0 or MIT preferred) and register
 entry points under `[project.entry-points]`. Entry-point names should remain
-stable to preserve backwards compatibility. See the
-[Contribution & Extension Guidelines](pkgs/40-standards/peagen/docs/feature_evolve/15\ \ Contribution\ \&\ Extension\ Guidelines.md)
-for the complete checklist including tests, metrics and documentation.
-Refer to the
-[Dependency Matrix & Licences](pkgs/40-standards/peagen/docs/feature_evolve/16\ \ Dependency\ Matrix\ \&\ Licences.md)
-document for a list of approved dependencies and licences.
+stable to preserve backwards compatibility.
 
 ### Development Setup
 

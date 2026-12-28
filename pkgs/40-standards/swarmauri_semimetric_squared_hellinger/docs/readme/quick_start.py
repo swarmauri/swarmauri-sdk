@@ -1,0 +1,3 @@
+from swarmauri_semimetric_squared_hellinger import SquaredHellingerSemimetric
+
+print(SquaredHellingerSemimetric.__name__)

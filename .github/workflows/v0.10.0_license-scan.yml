@@ -2,8 +2,15 @@
 name: v0.10.0-License-Scan
 
 on:
-  pull_request:
-    branches: [master, mono/dev]
+  workflow_call:
+    inputs:
+      verify_runner:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  pull-requests: read
+
 jobs:
   license-scan:
     runs-on: ubuntu-latest

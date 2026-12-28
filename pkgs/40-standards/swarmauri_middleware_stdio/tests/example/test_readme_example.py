@@ -4,7 +4,9 @@ import textwrap
 from pathlib import Path
 
 import pytest
-from starlette.testclient import TestClient
+
+
+TestClient = pytest.importorskip("starlette.testclient").TestClient
 
 
 def _load_usage_example() -> str:

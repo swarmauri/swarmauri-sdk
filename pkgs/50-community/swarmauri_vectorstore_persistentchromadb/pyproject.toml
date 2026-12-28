@@ -1,11 +1,11 @@
 [project]
 name = "swarmauri_vectorstore_persistentchromadb"
-version = "0.11.0"
+version = "0.11.1"
 description = "A Persistent ChromaDB based Vector Store"
 license = "Apache-2.0"
 readme = "README.md"
 repository = "http://github.com/swarmauri/swarmauri-sdk"
-requires-python = ">=3.10,<3.15"
+requires-python = ">=3.11,<3.16"
 classifiers = [
     "Natural Language :: English",
     "Development Status :: 3 - Alpha",
@@ -14,18 +14,21 @@ classifiers = [
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
-    "chromadb>=0.5.17",
+    "swarmauri_document_default>=0.1.0,<0.2",
+
+    "chromadb>=0.5.17; python_version < '3.15'",
+    # Embedded Chroma requires ONNX Runtime, which has no CPython 3.15 wheel.
+    "chromadb-client>=1.5.9; python_version >= '3.15'",
     "swarmauri_core",
     "swarmauri_base",
-    "swarmauri_standard",
     "swarmauri_embedding_doc2vec",
 ]
 keywords = [
@@ -41,9 +44,9 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_document_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 swarmauri_embedding_doc2vec = { workspace = true }
 
 [tool.pytest.ini_options]

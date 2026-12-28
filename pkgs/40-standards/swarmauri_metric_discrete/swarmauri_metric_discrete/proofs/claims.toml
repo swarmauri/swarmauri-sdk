@@ -1,0 +1,36 @@
+project = "swarmauri-metric-discrete"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "nonnegative"
+Domain = "Values with lawful equality"
+ProposedTheorem = "swarmauri_metric_discrete.distance_M_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "zero_diagonal"
+Domain = "Values with lawful equality"
+ProposedTheorem = "swarmauri_metric_discrete.distance_M_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "separation"
+Domain = "Values with lawful equality"
+ProposedTheorem = "swarmauri_metric_discrete.distance_M_separation"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "symmetry"
+Domain = "Values with lawful equality"
+ProposedTheorem = "swarmauri_metric_discrete.distance_M_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "triangle"
+Domain = "Values with lawful equality"
+ProposedTheorem = "swarmauri_metric_discrete.distance_M_triangle"

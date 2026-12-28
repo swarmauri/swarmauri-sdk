@@ -6,8 +6,8 @@
 <p align="center">Core interface contracts and shared types for Swarmauri composable intelligence infrastructure components.</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_core/"><img alt="pypi: swarmauri_core" src="https://img.shields.io/pypi/v/swarmauri_core?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/pyproject.toml"><img alt="Source version: 0.11.2" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.2&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/pyproject.toml"><img alt="Source version: 0.11.9" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.9&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/pyproject.toml"><img alt="Layer: core" src="https://img.shields.io/static/v1?label=Layer&amp;message=core&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -45,6 +45,11 @@ Use `swarmauri_core` when you are designing or implementing a Swarmauri-compatib
 
 ### Features
 
+The credential_use module defines opaque references and request outcomes for credential_providers, credential_brokers, authenticators and vaults. Never put secret material into request fields.
+
+- IGuard separates advisory evaluation from admission. Agent, tool, model and provider contexts carry typed operation details.
+- IGuardrail evaluates a GuardrailContext and reports a GuardrailResult.
+- IPromptSampler defines single and batch selection from stored or per-call candidates.
 The package is intentionally implementation-light. It defines contracts, protocol shapes, enums, and shared types so implementation packages can interoperate without depending on each other directly.
 
 Major interface families include:
@@ -52,7 +57,7 @@ Major interface families include:
 - Agents and agent APIs: `IAgent`, conversation, parser, retrieval, toolkit, and vector-store agent mixins.
 - LLM and multimodal prediction: text LLMs, tool LLMs, OCR, STT, TTS, and VLM interfaces.
 - Documents and parsing: document contracts, parser contracts, chunkers, conversations, prompts, and prompt templates.
-- Retrieval and vectors: vector, matrix, tensor, metric, similarity, vector-store comparator, deprecated distance compatibility contracts, vector store, and document store contracts.
+- Retrieval and vectors: vector, matrix, tensor, metric, similarity, deprecated distance compatibility contracts, vector store, and document store contracts.
 - Security and trust: crypto, MRE crypto, cipher suites, signing, proof-of-possession, token services, key providers, certificates, and XMP embedding.
 - Runtime infrastructure: middleware, transports, storage adapters, publishers, rate limits, tracing, state, service registries, and pipelines.
 - Business systems: billing provider interfaces for customers, payments, invoices, subscriptions, refunds, payouts, risk, reporting, webhooks, and marketplace flows.
@@ -61,7 +66,7 @@ Major interface families include:
 - Shared types for crypto, signing, key management, transports, billing, and proof-of-possession workflows.
 - Zero runtime dependencies.
 - Interface-first design for packages that later inherit reusable behavior from `swarmauri_base`.
-- Python 3.10, 3.11, 3.12, 3.13, and 3.14 support.
+- Python 3.11, 3.12, 3.13, 3.14, and 3.15 support.
 
 ### Non-Goals
 
@@ -73,7 +78,7 @@ Major interface families include:
 
 ### Prerequisites
 
-Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/pyproject.toml) declares no direct runtime dependencies. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/pyproject.toml) declares no direct runtime dependencies. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -158,6 +163,8 @@ The example demonstrates the documented `swarmauri_core` source boundary or work
 ## Usage
 
 ### Common Workflows
+
+Use `swarmauri_core.measurements.IPairwiseMeasurement[X, float]` for generic comparisons. Its structural contract requires `evaluate(x, y)` and `evaluate_many(xs, ys)`. The matrix entry at row i and column j compares xs[i] with ys[j]. Use `IDivergence` when zero must imply equality and `IMetric` when symmetry and the triangle inequality are also required.
 
 <!-- readme-standards:begin example.usage -->
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/10-interfaces/swarmauri_core/docs/readme/usage.py).
@@ -286,7 +293,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 ### Compatibility
 
-This source version of `swarmauri_core` declares Python `>=3.10,<3.15`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+This source version of `swarmauri_core` declares Python `>=3.11,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
 
 ---
 
@@ -418,7 +425,7 @@ Changes to `swarmauri_core` follow the maintainer review process of [swarmauri/s
 
 ### Lifecycle and Migration
 
-The `swarmauri_core` source version is `0.11.1`.
+The `swarmauri_core` source version is `0.11.7`.
 
 ---
 

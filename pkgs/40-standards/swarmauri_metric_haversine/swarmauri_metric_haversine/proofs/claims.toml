@@ -1,0 +1,36 @@
+project = "swarmauri-metric-haversine"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "nonnegative"
+Domain = "Canonical points on sphere, fixed positive radius"
+ProposedTheorem = "swarmauri_metric_haversine.distance_M_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "zero_diagonal"
+Domain = "Canonical points on sphere, fixed positive radius"
+ProposedTheorem = "swarmauri_metric_haversine.distance_M_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "separation"
+Domain = "Canonical points on sphere, fixed positive radius"
+ProposedTheorem = "swarmauri_metric_haversine.distance_M_separation"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "symmetry"
+Domain = "Canonical points on sphere, fixed positive radius"
+ProposedTheorem = "swarmauri_metric_haversine.distance_M_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "triangle"
+Domain = "Canonical points on sphere, fixed positive radius"
+ProposedTheorem = "swarmauri_metric_haversine.distance_M_triangle"

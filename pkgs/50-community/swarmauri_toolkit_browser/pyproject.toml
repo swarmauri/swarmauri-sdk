@@ -1,0 +1,128 @@
+[project]
+name = "swarmauri_toolkit_browser"
+version = "0.1.0"
+description = "Expose browser navigation, observation and interaction as agent tools."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11,<3.16"
+authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
+keywords = ["swarmauri", "toolkit-browser", "BrowserToolkit", "automation", "agents", "sdk"]
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
+dependencies = ["swarmauri_base>=0.11.6", "swarmauri_core>=0.11.7", "swarmauri_toolkit_client"]
+
+[project.urls]
+Repository = "https://github.com/swarmauri/swarmauri-sdk"
+
+
+[project.entry-points."swarmauri.toolkits"]
+BrowserToolkit = "swarmauri_toolkit_browser:BrowserToolkit"
+
+[project.entry-points."swarmauri.tools"]
+BrowserNavigateTool = "swarmauri_toolkit_browser:BrowserNavigateTool"
+BrowserBackTool = "swarmauri_toolkit_browser:BrowserBackTool"
+BrowserForwardTool = "swarmauri_toolkit_browser:BrowserForwardTool"
+BrowserReloadTool = "swarmauri_toolkit_browser:BrowserReloadTool"
+BrowserSnapshotTool = "swarmauri_toolkit_browser:BrowserSnapshotTool"
+BrowserScreenshotTool = "swarmauri_toolkit_browser:BrowserScreenshotTool"
+BrowserGetTextTool = "swarmauri_toolkit_browser:BrowserGetTextTool"
+BrowserGetTitleTool = "swarmauri_toolkit_browser:BrowserGetTitleTool"
+BrowserClickTool = "swarmauri_toolkit_browser:BrowserClickTool"
+BrowserFillTool = "swarmauri_toolkit_browser:BrowserFillTool"
+BrowserSelectTool = "swarmauri_toolkit_browser:BrowserSelectTool"
+BrowserCheckTool = "swarmauri_toolkit_browser:BrowserCheckTool"
+BrowserHoverTool = "swarmauri_toolkit_browser:BrowserHoverTool"
+BrowserPressTool = "swarmauri_toolkit_browser:BrowserPressTool"
+BrowserTypeTool = "swarmauri_toolkit_browser:BrowserTypeTool"
+BrowserScrollTool = "swarmauri_toolkit_browser:BrowserScrollTool"
+BrowserDragTool = "swarmauri_toolkit_browser:BrowserDragTool"
+BrowserWaitForTool = "swarmauri_toolkit_browser:BrowserWaitForTool"
+BrowserListTabsTool = "swarmauri_toolkit_browser:BrowserListTabsTool"
+BrowserOpenTabTool = "swarmauri_toolkit_browser:BrowserOpenTabTool"
+BrowserSwitchTabTool = "swarmauri_toolkit_browser:BrowserSwitchTabTool"
+BrowserCloseTabTool = "swarmauri_toolkit_browser:BrowserCloseTabTool"
+BrowserUploadTool = "swarmauri_toolkit_browser:BrowserUploadTool"
+BrowserDownloadTool = "swarmauri_toolkit_browser:BrowserDownloadTool"
+BrowserHandleDialogTool = "swarmauri_toolkit_browser:BrowserHandleDialogTool"
+
+[tool.uv.sources]
+swarmauri_client_webmcp = { workspace = true }
+swarmauri_browser_extension = { workspace = true }
+swarmauri_browser_playwright = { workspace = true }
+swarmauri_base = { workspace = true }
+swarmauri_core = { workspace = true }
+swarmauri_toolkit_client = { workspace = true }
+
+[tool.pytest.ini_options]
+markers = ["unit: Unit tests", "i9n: Integration tests"]
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "swarmauri_client_webmcp",
+    "swarmauri_browser_extension",
+    "swarmauri_browser_playwright",
+    "pytest>=8.0",
+    "ruff>=0.9.9",
+    "readme-standards==0.1.6; python_version >= '3.11'",
+]
+
+[tool.readme_standards]
+policy = "package-guide-v1"
+readme = "README.md"
+brand = "swarmauri"
+brand_catalog = "../../../tools/readme/brands.toml"
+repository = "https://github.com/swarmauri/swarmauri-sdk"
+ref = "master"
+package_path = "pkgs/50-community/swarmauri_toolkit_browser"
+layer = "community"
+lifecycle = "active"
+license_file = "LICENSE"
+notice_file = "NOTICE"
+
+[tool.readme_standards.distributions.pypi]
+name = "swarmauri_toolkit_browser"
+published = false
+
+[tool.readme_standards.examples.quick_start]
+source = "docs/readme/quick_start.py"
+test = "tests/unit/test_toolkit_browser.py"
+language = "python"
+expected_exit_code = 0
+
+[tool.readme_standards.examples.usage]
+source = "docs/readme/usage.py"
+test = "tests/unit/test_toolkit_browser.py"
+language = "python"
+expected_exit_code = 0
+
+[tool.readme_standards.statuses.readme]
+label = "CI gate"
+url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
+
+[tool.readme_standards.statuses.tests]
+label = "package tests"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_browser/tests/unit/test_toolkit_browser.py"
+
+[tool.readme_standards.statuses.certification]
+label = "not certified"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_browser/README.md#certification-status"
+
+[tool.readme_standards.statuses.governance]
+label = "repository policy"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLICY.md"
+
+[tool.readme_standards.statuses.evidence]
+label = "source and tests"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_toolkit_browser/tests/unit/test_toolkit_browser.py"

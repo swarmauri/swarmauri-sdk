@@ -1,0 +1,3 @@
+from swarmauri_loggerformatter_color import ColorFormatter
+
+print(ColorFormatter.__name__)

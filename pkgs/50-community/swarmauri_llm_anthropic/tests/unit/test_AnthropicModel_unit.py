@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 from swarmauri_standard.messages.AgentMessage import UsageData
 
 
-from swarmauri_standard.utils.retry_decorator import retry_on_status_codes
+from swarmauri_retry_http import retry_on_status_codes
 
 load_dotenv()
 API_KEY = os.getenv("ANTHROPIC_API_KEY")

@@ -3,11 +3,11 @@
 <!-- readme-standards:begin branding -->
 <p align="center"><a href="https://github.com/swarmauri/swarmauri-sdk"><img src="https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri.brand.theme.svg" alt="Swarmauri SDK" width="300"></a></p>
 <p align="center"><strong>swarmauri_gitfilter_gh_release</strong></p>
-<p align="center">GitHub release backed git filter for Peagen</p>
+<p align="center">GitHub release backed git filter</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_gitfilter_gh_release/"><img alt="pypi: swarmauri_gitfilter_gh_release" src="https://img.shields.io/pypi/v/swarmauri_gitfilter_gh_release?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_gh_release/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_gh_release/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_gh_release/pyproject.toml"><img alt="Source version: 0.11.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.1&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_gh_release/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_gh_release/pyproject.toml"><img alt="Layer: standards" src="https://img.shields.io/static/v1?label=Layer&amp;message=standards&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_gh_release/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_gh_release/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -35,7 +35,7 @@
 
 Store artifacts in GitHub Releases.
 
-`swarmauri_gitfilter_gh_release` provides the `GithubReleaseFilter`, a `StorageAdapter` and `GitFilter` hybrid that manages Peagen artifacts as assets attached to a GitHub Release. It:
+`swarmauri_gitfilter_gh_release` provides the `GithubReleaseFilter`, a `StorageAdapter` and `GitFilter` hybrid that manages artifacts as assets attached to a GitHub Release. It:
 
 - Connects to the configured organization, repository, and release tag using [PyGithub](https://pygithub.readthedocs.io/).
 - Creates the release on-demand if it does not already exist.
@@ -45,11 +45,11 @@ Store artifacts in GitHub Releases.
 
 ### Why This Package
 
-`swarmauri_gitfilter_gh_release` isolates this responsibility: GitHub release backed git filter for Peagen. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_gh_release/swarmauri_gitfilter_gh_release/__init__.py) exposes `GithubReleaseFilter`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
+`swarmauri_gitfilter_gh_release` isolates this responsibility: GitHub release backed git filter. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_gh_release/swarmauri_gitfilter_gh_release/__init__.py) exposes `GithubReleaseFilter`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
 
 ### When to Use
 
-Choose `swarmauri_gitfilter_gh_release` when your integration needs gitHub release backed git filter for Peagen. Match the imports below to your application boundary and install its declared dependencies before using the example.
+Choose `swarmauri_gitfilter_gh_release` when your integration needs gitHub release backed git filter. Match the imports below to your application boundary and install its declared dependencies before using the example.
 
 ### Features
 
@@ -57,7 +57,7 @@ Choose `swarmauri_gitfilter_gh_release` when your integration needs gitHub relea
 
 ### Non-Goals
 
-`swarmauri_gitfilter_gh_release` owns gitHub release backed git filter for Peagen. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
+`swarmauri_gitfilter_gh_release` owns gitHub release backed git filter. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
 
 ---
 
@@ -65,7 +65,7 @@ Choose `swarmauri_gitfilter_gh_release` when your integration needs gitHub relea
 
 ### Prerequisites
 
-Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_gh_release/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `pygithub`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_gh_release/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `pygithub`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -166,7 +166,7 @@ Use the explicit `swarmauri_gitfilter_gh_release` imports documented below and k
 
 ### What It Owns
 
-`swarmauri_gitfilter_gh_release` is located in `standards` and owns gitHub release backed git filter for Peagen. Source-declared APIs include `GithubReleaseFilter`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_gh_release/pyproject.toml) records its direct dependency boundary.
+`swarmauri_gitfilter_gh_release` is located in `standards` and owns gitHub release backed git filter. Source-declared APIs include `GithubReleaseFilter`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_gitfilter_gh_release/pyproject.toml) records its direct dependency boundary.
 
 ### Public API and Import Surfaces
 
@@ -213,7 +213,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 ### Compatibility
 
-This source version of `swarmauri_gitfilter_gh_release` declares Python `>=3.10,<3.15`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+This source version of `swarmauri_gitfilter_gh_release` declares Python `>=3.11,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
 
 ---
 
@@ -243,7 +243,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 ### Why
 
-**Why select this package?** `swarmauri_gitfilter_gh_release` provides gitHub release backed git filter for Peagen; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
+**Why select this package?** `swarmauri_gitfilter_gh_release` provides gitHub release backed git filter; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
 
 ### How
 
@@ -291,20 +291,12 @@ Work from the `pkgs/40-standards/swarmauri_gitfilter_gh_release` checkout. Synch
 
 **Authentication & configuration**
 
-The filter authenticates using a GitHub token sourced from your `.peagen.toml` or the `GITHUB_TOKEN` environment variable. The token needs permissions to read and write releases in the target repository.
+The filter authenticates using a GitHub token sourced from your `swarmauri.toml` or the `GITHUB_TOKEN` environment variable. The token needs permissions to read and write releases in the target repository.
 
-Example `.peagen.toml` snippet:
-
-```toml
-[storage.filters.gh_release]
-token = "$GITHUB_TOKEN"
-```
-
-You can also set the environment variable directly:
-
-```bash
-export GITHUB_TOKEN="ghp_..."
-```
+Set `GITHUB_TOKEN` in the process environment and omit the `token` key under
+`[storage.filters.gh_release]`. A nonempty TOML token takes precedence and
+is read literally. To select a configuration file outside the repository,
+set `SWARMAURI_CONFIG` to its path.
 
 ---
 

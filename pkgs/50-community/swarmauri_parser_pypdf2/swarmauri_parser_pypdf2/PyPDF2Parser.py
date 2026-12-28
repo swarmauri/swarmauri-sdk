@@ -2,7 +2,7 @@ from typing import List, Literal, Union
 
 import PyPDF2
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_standard.documents.Document import Document
+from swarmauri_document_default import Document
 from swarmauri_base.parsers.ParserBase import ParserBase
 
 

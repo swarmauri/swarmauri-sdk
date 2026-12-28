@@ -1,0 +1,5 @@
+from inspect import signature
+
+from swarmauri_loggerhandler_rotatingfile import RotatingFileLoggingHandler
+
+print(signature(RotatingFileLoggingHandler.compile_handler))

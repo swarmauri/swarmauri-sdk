@@ -1,0 +1,29 @@
+project = "swarmauri-pseudometric-functiondifference"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "nonnegative"
+Domain = "Functions sampled on same fixed grid"
+ProposedTheorem = "swarmauri_pseudometric_functiondifference.distance_P_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "zero_diagonal"
+Domain = "Functions sampled on same fixed grid"
+ProposedTheorem = "swarmauri_pseudometric_functiondifference.distance_P_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "symmetry"
+Domain = "Functions sampled on same fixed grid"
+ProposedTheorem = "swarmauri_pseudometric_functiondifference.distance_P_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "P"
+Property = "triangle"
+Domain = "Functions sampled on same fixed grid"
+ProposedTheorem = "swarmauri_pseudometric_functiondifference.distance_P_triangle"

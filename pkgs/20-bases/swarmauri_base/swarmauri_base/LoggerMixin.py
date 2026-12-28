@@ -9,7 +9,7 @@ from swarmauri_base.DynamicBase import DynamicBase
 from swarmauri_base.loggers.LoggerBase import LoggerBase
 
 
-@DynamicBase.register_model()
+@DynamicBase.register_model(mixin=True)
 class LoggerMixin(BaseModel):
     """Provide logger configuration fields to derived models."""
 

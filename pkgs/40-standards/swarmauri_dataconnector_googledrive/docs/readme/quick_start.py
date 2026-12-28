@@ -1,0 +1,3 @@
+from swarmauri_dataconnector_googledrive import GoogleDriveDataConnector
+
+print(GoogleDriveDataConnector.__name__)

@@ -1,0 +1,36 @@
+project = "swarmauri-metric-angular"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "nonnegative"
+Domain = "Exact unit vectors of equal dimension"
+ProposedTheorem = "swarmauri_metric_angular.distance_M_nonnegative"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "zero_diagonal"
+Domain = "Exact unit vectors of equal dimension"
+ProposedTheorem = "swarmauri_metric_angular.distance_M_zero_diagonal"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "separation"
+Domain = "Exact unit vectors of equal dimension"
+ProposedTheorem = "swarmauri_metric_angular.distance_M_separation"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "symmetry"
+Domain = "Exact unit vectors of equal dimension"
+ProposedTheorem = "swarmauri_metric_angular.distance_M_symmetry"
+
+[[claim]]
+Operation = "distance"
+Contract = "M"
+Property = "triangle"
+Domain = "Exact unit vectors of equal dimension"
+ProposedTheorem = "swarmauri_metric_angular.distance_M_triangle"

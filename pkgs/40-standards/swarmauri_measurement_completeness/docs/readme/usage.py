@@ -1,0 +1,5 @@
+from inspect import signature
+
+from swarmauri_measurement_completeness import CompletenessMeasurement
+
+print(signature(CompletenessMeasurement.calculate_completeness))

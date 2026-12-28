@@ -1,0 +1,3 @@
+from swarmauri_similarity_tanimoto import TanimotoSimilarity
+
+print(TanimotoSimilarity.__name__)

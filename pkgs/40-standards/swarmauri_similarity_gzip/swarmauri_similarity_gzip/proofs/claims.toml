@@ -1,0 +1,22 @@
+project = "swarmauri-similarity-gzip"
+
+[[claim]]
+Operation = "similarity"
+Contract = "B"
+Property = "unit_range"
+Domain = "Canonical bytes, fixed compressor and level"
+ProposedTheorem = "swarmauri_similarity_gzip.similarity_B_unit_range"
+
+[[claim]]
+Operation = "similarity"
+Contract = "B"
+Property = "unit_diagonal"
+Domain = "Canonical bytes, fixed compressor and level"
+ProposedTheorem = "swarmauri_similarity_gzip.similarity_B_unit_diagonal"
+
+[[claim]]
+Operation = "similarity"
+Contract = "B"
+Property = "symmetry"
+Domain = "Canonical bytes, fixed compressor and level in symmetric mode only"
+ProposedTheorem = "swarmauri_similarity_gzip.similarity_B_symmetry"

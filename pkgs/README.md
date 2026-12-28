@@ -7,7 +7,7 @@
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_monorepo/"><img alt="pypi: swarmauri_monorepo" src="https://img.shields.io/pypi/v/swarmauri_monorepo?labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/pyproject.toml"><img alt="Source version: 0.6.2.dev3" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.6.2.dev3&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/pyproject.toml"><img alt="Python: &gt;=3.10,&lt;3.15" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.10%2C%3C3.15&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/pyproject.toml"><img alt="Layer: workspace" src="https://img.shields.io/static/v1?label=Layer&amp;message=workspace&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -47,7 +47,7 @@ Choose `swarmauri_monorepo` when your integration needs monorepo for multiple in
 
 - Centralizes the `pkgs/` workspace manifest for the Swarmauri SDK package fleet.
 - Provides one install surface for local workspace development across standards, community, experimental, and plugin packages.
-- Keeps shared dependency and tooling constraints aligned for Python 3.10 through 3.14.
+- Keeps shared dependency and tooling constraints aligned for Python 3.11 through 3.15.
 - Uses the layered package catalog in [`index.toml`](../index.toml).
 
 ### Non-Goals
@@ -60,7 +60,7 @@ Choose `swarmauri_monorepo` when your integration needs monorepo for multiple in
 
 ### Prerequisites
 
-Python `>=3.10,<3.15` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/pyproject.toml) declares no direct runtime dependencies. Use the source-checkout workflow for this workspace or test harness.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/pyproject.toml) declares no direct runtime dependencies. Use the source-checkout workflow for this workspace or test harness.
 
 ### Installation
 
@@ -193,7 +193,7 @@ Apply the input, credential, and resource constraints implemented in [package so
 
 ### Compatibility
 
-This source version of `swarmauri_monorepo` declares Python `>=3.10,<3.15`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
+This source version of `swarmauri_monorepo` declares Python `>=3.11,<3.16`. Consult its dependency constraints before upgrading. Source-version and registry-version badges have separate meanings; this migration makes no additional platform or interoperability certification claim.
 
 ---
 
