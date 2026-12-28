@@ -33,7 +33,7 @@ Direct evaluation gave 1.0. Registering that evaluator as `abstract` in an initi
 | `evaluator_pools/IEvaluatorPool.py` and `evaluator_pools/EvaluatorPoolBase.py` | Dispatch accepts IEvalResult or assumes a mapping. It aggregates twice and collects in completion order. Check custom aggregation order and error behavior. |
 | `40-standards/swarmauri_evaluatorpool_accessibility` | Single-program and sequence calls take different paths. Preserve both and the readability scale conversions. |
 | `programs/IProgram.py` and `40-standards/swarmauri_program_default` | The default Program exposes get_source_files. IProgram does not promise that method. Declare the narrower source capability only where needed. |
-| `40-standards/swarmauri_agent_missingness/swarmauri_agent_missingness/MissingnessAgent.py` | Three input models, observation, scoring and reporting live together. Work observations are caller claims. File presence and declared targets do not prove correct behavior. |
+| `50-community/swarmauri_agent_missingness/swarmauri_agent_missingness/MissingnessAgent.py` | Three input models, observation, scoring and reporting live together. Work observations are caller claims. File presence and declared targets do not prove correct behavior. |
 
 ## Contract decisions
 

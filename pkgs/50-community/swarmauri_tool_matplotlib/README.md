@@ -6,21 +6,21 @@
 <p align="center">Matplotlib tool for Swarmauri.</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_tool_matplotlib/"><img alt="pypi: swarmauri_tool_matplotlib" src="https://img.shields.io/pypi/v/swarmauri_tool_matplotlib?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/pyproject.toml"><img alt="Source version: 0.11.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.1&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/pyproject.toml"><img alt="Layer: standards" src="https://img.shields.io/static/v1?label=Layer&amp;message=standards&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/pyproject.toml"><img alt="Source version: 0.11.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.1&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/pyproject.toml"><img alt="Layer: community" src="https://img.shields.io/static/v1?label=Layer&amp;message=community&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=292421&amp;color=994525"></a>
 </p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_tool_matplotlib/"><img alt="Monthly PyPI downloads: swarmauri_tool_matplotlib" src="https://img.shields.io/pypi/dm/swarmauri_tool_matplotlib?labelColor=292421&amp;color=08704E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/README.md"><img alt="README hits: swarmauri_tool_matplotlib" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/pkgs/40-standards/swarmauri_tool_matplotlib/README.md.svg?label=README%20hits&amp;labelColor=292421&amp;color=08704E"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/README.md"><img alt="README hits: swarmauri_tool_matplotlib" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/pkgs/50-community/swarmauri_tool_matplotlib/README.md.svg?label=README%20hits&amp;labelColor=292421&amp;color=08704E"></a>
 </p>
 <p align="center">
 <a href="https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"><img alt="README standards: CI gate" src="https://img.shields.io/static/v1?label=README%20standards&amp;message=CI%20gate&amp;labelColor=292421&amp;color=67437E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/tests/unit/test_readme_sources.py"><img alt="Tests: example source" src="https://img.shields.io/static/v1?label=Tests&amp;message=example%20source&amp;labelColor=292421&amp;color=67437E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/README.md#certification-status"><img alt="Certification: not certified" src="https://img.shields.io/static/v1?label=Certification&amp;message=not%20certified&amp;labelColor=292421&amp;color=805500"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/tests/unit/test_readme_sources.py"><img alt="Tests: example source" src="https://img.shields.io/static/v1?label=Tests&amp;message=example%20source&amp;labelColor=292421&amp;color=67437E"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/README.md#certification-status"><img alt="Certification: not certified" src="https://img.shields.io/static/v1?label=Certification&amp;message=not%20certified&amp;labelColor=292421&amp;color=805500"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLICY.md"><img alt="Governance: repository policy" src="https://img.shields.io/static/v1?label=Governance&amp;message=repository%20policy&amp;labelColor=292421&amp;color=67437E"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"><img alt="Evidence: source and CI" src="https://img.shields.io/static/v1?label=Evidence&amp;message=source%20and%20CI&amp;labelColor=292421&amp;color=67437E"></a>
 </p>
@@ -37,7 +37,7 @@ A Swarmauri package that provides tools for generating plots using Matplotlib. I
 
 ### Why This Package
 
-`swarmauri_tool_matplotlib` isolates this responsibility: Matplotlib tool for Swarmauri. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/swarmauri_tool_matplotlib/__init__.py) exposes `MatplotlibCsvTool`, `MatplotlibTool`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
+`swarmauri_tool_matplotlib` isolates this responsibility: Matplotlib tool for Swarmauri. Its [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/swarmauri_tool_matplotlib/__init__.py) exposes `MatplotlibCsvTool`, `MatplotlibTool`, allowing consumers to select this package without treating adjacent packages as part of its public contract.
 
 ### When to Use
 
@@ -58,7 +58,7 @@ Choose `swarmauri_tool_matplotlib` when your integration needs matplotlib tool f
 
 ### Prerequisites
 
-Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/pyproject.toml) declares runtime dependencies including `matplotlib`, `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/pyproject.toml) declares runtime dependencies including `matplotlib`, `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -91,7 +91,7 @@ poetry add swarmauri_tool_matplotlib
 #### Example
 
 <!-- readme-standards:begin example.quick-start -->
-Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/docs/readme/quick_start.py).
+Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/docs/readme/quick_start.py).
 
 ```python
 from swarmauri.tools.MatplotlibTool import MatplotlibTool
@@ -123,7 +123,7 @@ The example demonstrates the documented `swarmauri_tool_matplotlib` source bound
 ### Common Workflows
 
 <!-- readme-standards:begin example.usage -->
-Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/docs/readme/usage.py).
+Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/docs/readme/usage.py).
 
 ```python
 from swarmauri.tools.MatplotlibTool import MatplotlibTool
@@ -166,7 +166,7 @@ result = csv_tool(
 
 ### Configuration
 
-Configure `swarmauri_tool_matplotlib` through the APIs in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/swarmauri_tool_matplotlib/__init__.py); its [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/pyproject.toml) describes installation requirements, not an implicit service configuration. No additional package-global configuration contract is inferred from dependencies.
+Configure `swarmauri_tool_matplotlib` through the APIs in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/swarmauri_tool_matplotlib/__init__.py); its [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/pyproject.toml) describes installation requirements, not an implicit service configuration. No additional package-global configuration contract is inferred from dependencies.
 
 ### Error Handling
 
@@ -182,7 +182,7 @@ Use the explicit `swarmauri_tool_matplotlib` imports documented below and keep c
 
 ### What It Owns
 
-`swarmauri_tool_matplotlib` is located in `standards` and owns matplotlib tool for Swarmauri. Source-declared APIs include `MatplotlibCsvTool`, `MatplotlibTool`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/pyproject.toml) records its direct dependency boundary.
+`swarmauri_tool_matplotlib` is located in `standards` and owns matplotlib tool for Swarmauri. Source-declared APIs include `MatplotlibCsvTool`, `MatplotlibTool`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/pyproject.toml) records its direct dependency boundary.
 
 ### Public API and Import Surfaces
 
@@ -190,7 +190,7 @@ Import namespace: `swarmauri_tool_matplotlib`.
 
 Source-declared exports or types: `MatplotlibCsvTool`, `MatplotlibTool`.
 
-Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/swarmauri_tool_matplotlib/__init__.py) for exact signatures; this inventory does not designate every internal module as stable.
+Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/swarmauri_tool_matplotlib/__init__.py) for exact signatures; this inventory does not designate every internal module as stable.
 
 ### Entry Points
 
@@ -201,7 +201,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_tool_matplotlib` are `matplotlib`, `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/swarmauri_tool_matplotlib/__init__.py).
+The direct installation dependencies of `swarmauri_tool_matplotlib` are `matplotlib`, `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/swarmauri_tool_matplotlib/__init__.py).
 
 ### Protocol Consumers
 
@@ -217,7 +217,7 @@ For `swarmauri_tool_matplotlib`, use the source-declared public interfaces (`Mat
 
 ### Operational Requirements
 
-Operate `swarmauri_tool_matplotlib` according to its actual entry points and collaborators. The dependency and Python requirements in the [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/pyproject.toml) are prerequisites; deployment topology, credentials, and readiness remain the responsibility of the consuming application unless explicitly documented above.
+Operate `swarmauri_tool_matplotlib` according to its actual entry points and collaborators. The dependency and Python requirements in the [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/pyproject.toml) are prerequisites; deployment topology, credentials, and readiness remain the responsibility of the consuming application unless explicitly documented above.
 
 ### Health and Observability
 
@@ -225,7 +225,7 @@ This README does not establish a standalone health endpoint for `swarmauri_tool_
 
 ### Security and Resource Limits
 
-Apply the input, credential, and resource constraints implemented in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/swarmauri_tool_matplotlib/__init__.py). The `swarmauri_tool_matplotlib` README gate is a documentation check, not a security review or a substitute for the implementation’s limits and caller authorization.
+Apply the input, credential, and resource constraints implemented in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/swarmauri_tool_matplotlib/__init__.py). The `swarmauri_tool_matplotlib` README gate is a documentation check, not a security review or a substitute for the implementation’s limits and caller authorization.
 
 ### Compatibility
 
@@ -247,7 +247,7 @@ No external certification is asserted for `swarmauri_tool_matplotlib` by this do
 
 ### Evidence
 
-The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml) records mechanical documentation results for its tested commit. The [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/swarmauri_tool_matplotlib/__init__.py) and example sources support the package-boundary description; external runtime behavior requires its own test evidence.
+The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml) records mechanical documentation results for its tested commit. The [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/swarmauri_tool_matplotlib/__init__.py) and example sources support the package-boundary description; external runtime behavior requires its own test evidence.
 
 ---
 
@@ -259,7 +259,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 ### How
 
-**How do I start?** Install or synchronize the environment under Getting Started, follow the maintained example for `swarmauri_tool_matplotlib`, and consult [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/swarmauri_tool_matplotlib/__init__.py) for the exact types and signatures involved.
+**How do I start?** Install or synchronize the environment under Getting Started, follow the maintained example for `swarmauri_tool_matplotlib`, and consult [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/swarmauri_tool_matplotlib/__init__.py) for the exact types and signatures involved.
 
 ### When
 
@@ -271,7 +271,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 ### More Documentation
 
-The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/master/CONTRIBUTING.md), [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/swarmauri_tool_matplotlib/__init__.py), and [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/pyproject.toml) provide the supporting context for `swarmauri_tool_matplotlib`. The [README policy](https://github.com/groupsum/readme-standards/blob/master/docs/outline.md) defines the common document structure.
+The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/master/CONTRIBUTING.md), [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/swarmauri_tool_matplotlib/__init__.py), and [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/pyproject.toml) provide the supporting context for `swarmauri_tool_matplotlib`. The [README policy](https://github.com/groupsum/readme-standards/blob/master/docs/outline.md) defines the common document structure.
 
 ### Related Packages
 
@@ -295,7 +295,7 @@ If you want to contribute to swarmauri-sdk, read up on our [guidelines for contr
 
 ### Development Setup
 
-Work from the `pkgs/40-standards/swarmauri_tool_matplotlib` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.6` without resolving unrelated runtime packages.
+Work from the `pkgs/50-community/swarmauri_tool_matplotlib` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.6` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 
@@ -307,7 +307,7 @@ Edit authored prose directly in this `swarmauri_tool_matplotlib` README. Update 
 
 ### Ownership and Decision Making
 
-Changes to `swarmauri_tool_matplotlib` follow the maintainer review process of [swarmauri/swarmauri-sdk](https://github.com/swarmauri/swarmauri-sdk) and its contribution guide. Author attribution remains in the [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/pyproject.toml); this README does not assign new publishing or administrative authority.
+Changes to `swarmauri_tool_matplotlib` follow the maintainer review process of [swarmauri/swarmauri-sdk](https://github.com/swarmauri/swarmauri-sdk) and its contribution guide. Author attribution remains in the [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/pyproject.toml); this README does not assign new publishing or administrative authority.
 
 ### Standards and Policies
 
@@ -324,11 +324,11 @@ The `swarmauri_tool_matplotlib` source version is `0.11.0`.
 ### License
 
 <!-- readme-standards:begin license -->
-Licensed under `Apache-2.0`. See [LICENSE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/LICENSE).
+Licensed under `Apache-2.0`. See [LICENSE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/LICENSE).
 <!-- readme-standards:end license -->
 
 ### Notices
 
 <!-- readme-standards:begin notices -->
-See [NOTICE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_matplotlib/NOTICE) for attribution.
+See [NOTICE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_tool_matplotlib/NOTICE) for attribution.
 <!-- readme-standards:end notices -->

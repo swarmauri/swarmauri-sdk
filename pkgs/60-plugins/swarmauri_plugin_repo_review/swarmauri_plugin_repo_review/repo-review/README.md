@@ -49,7 +49,7 @@ Use `$compare-revisions` with `evaluate_quality` to compare evidence across nine
 
 ## Specialized Python and SDK checks
 
-For the SDK package policy send `{"package":"pkgs/40-standards/swarmauri_agent_missingness"}` to `review_package`. Keep saved reports outside the reviewed package.
+For the SDK package policy send `{"package":"pkgs/50-community/swarmauri_agent_missingness"}` to `review_package`. Keep saved reports outside the reviewed package.
 
 For rollout discovery, keep one MCP connection open. Call `review_scope` with `{"request":{"discover":".","limit":100}}`. Narrow the relative directory for large trees. Each scan rereads Python files and project manifests. Inspect the paths, line numbers, omitted leads and unparsed files. Recheck after edits on the same connection. The scanner compares direct SDK entry points with static exports, consumer imports, existing first-class mappings and simple positive test assertions. It cannot infer every required registration, dynamic binding, helper assertion or behavioral requirement. Run the tests before claiming completion.
 

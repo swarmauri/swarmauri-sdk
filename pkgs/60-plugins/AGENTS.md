@@ -15,6 +15,8 @@ A tool, agent or toolkit belongs in layer 40 or 50 even if a plugin calls it.
 2. Compare required third-party packages with the runtime dependencies of
    `swarmauri_core` and `swarmauri_base`. Exclude development dependencies,
    test fixtures, optional integrations and providers supplied only by callers.
+   Allow `jsonschema` for JSON Schema validation in standards, including when
+   required through another workspace member.
 3. Use `pkgs/50-community/` (second class) if any required third-party plugin
    or library falls outside that baseline. Otherwise use `pkgs/40-standards/`
    for first-class SDK components.
