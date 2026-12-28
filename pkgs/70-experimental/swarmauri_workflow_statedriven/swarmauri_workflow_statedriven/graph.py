@@ -1,30 +1,24 @@
-# File: swarmauri/workflows/graph.py
+"""Workflow execution and offline Graphviz export."""
 
-import asyncio
+import json
+import shutil
+import struct
+import subprocess
+import tempfile
+import warnings
 from pathlib import Path
 from typing import Any, Dict, Optional
-from pyppeteer import launch
 
 from swarmauri_workflow_statedriven.base import WorkflowBase
 
 
+def _quote(value: str) -> str:
+    """Keep names inside a quoted DOT string, including quotes and slashes."""
+    return json.dumps(value, ensure_ascii=False)
+
+
 class WorkflowGraph(WorkflowBase):
-    """
-    File: workflows/graph.py
-    Class: WorkflowGraph
-
-    An executable workflow graph with DOT→text and headless PNG export.
-    """
-
-    def __init__(self):
-        """
-        File: workflows/graph.py
-        Class: WorkflowGraph
-        Method: __init__
-
-        Initialize using the WorkflowBase constructor.
-        """
-        super().__init__()
+    """An executable workflow with DOT and native Graphviz PNG export."""
 
     def execute(self, start: str, initial_input: Any) -> Dict[str, Any]:
         """
@@ -44,14 +38,14 @@ class WorkflowGraph(WorkflowBase):
 
         Emit the workflow as a GraphViz DOT string.
         """
-        lines = ["flowchart TD {"]
-        # node declarations
+        lines = ["digraph workflow {"]
         for name in self.nodes:
-            lines.append(f'  "{name}";')
-        # edges with condition labels
+            lines.append(f"  {_quote(name)};")
         for t in self.transitions:
-            label = type(t.condition).__name__
-            lines.append(f'  "{t.source}" -> "{t.target}" [label="{label}"];')
+            label = _quote(type(t.condition).__name__)
+            lines.append(
+                f"  {_quote(t.source)} -> {_quote(t.target)} [label={label}];"
+            )
         lines.append("}")
         return "\n".join(lines)
 
@@ -83,74 +77,73 @@ class WorkflowGraph(WorkflowBase):
         output_path: str,
         width: int = 800,
         height: int = 600,
-        vizjs_cdn: str = "https://cdn.jsdelivr.net/npm/viz.js@2.1.2/viz.js",
-        wasm_cdn: str = "https://cdn.jsdelivr.net/npm/viz.js@2.1.2/full.render.js",
+        vizjs_cdn: str | None = None,
+        wasm_cdn: str | None = None,
     ) -> str:
-        """
-        File: workflows/graph.py
-        Class: WorkflowGraph
-        Method: visualize_png_headless
+        """Render locally using Graphviz dot and return the output path.
 
-        Render the DOT via Viz.js in a headless browser and capture PNG.
-
-        Args:
-            output_path: Path to write the PNG file.
-            width, height: viewport dimensions.
-            vizjs_cdn: URL to Viz.js core script.
-            wasm_cdn: URL to Viz.js WASM renderer.
-
-        Returns:
-            The path to the generated PNG.
+        Width and height bound the PNG in pixels (1 through 4096 each).
+        The two legacy CDN arguments are ignored. No URLs are fetched.
+        Rendering errors leave an existing destination unchanged.
         """
-        dot_source = self.to_dot()
-        escaped_dot = dot_source.replace("`", "\\`")
-        # Build minimal HTML page
-        html = f"""
-        <html>
-          <head>
-            <script src="{vizjs_cdn}"></script>
-            <script src="{wasm_cdn}"></script>
-            <style>body{{margin:0}}#container{{width:{width}px;height:{height}px}}</style>
-          </head>
-          <body>
-            <div id="container"></div>
-            <script>
-              const {{ Viz }} = window;
-              const viz = new Viz();
-              viz.renderSVGElement(`{escaped_dot}`)
-                 .then(el =>
-                   document.getElementById("container").appendChild(el))
-                 .catch(err => console.error(err));
-            </script>
-          </body>
-        </html>
-        """
-        # Ensure output directory exists
-        out_path = Path(output_path)
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        # Render & screenshot
-        asyncio.get_event_loop().run_until_complete(
-            self._render_html_to_png(html, str(out_path), width, height)
-        )
-        return str(out_path)
+        if vizjs_cdn is not None or wasm_cdn is not None:
+            warnings.warn(
+                "CDN arguments are deprecated and ignored by Graphviz.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+        for dimension in (width, height):
+            if type(dimension) is not int or not 1 <= dimension <= 4096:
+                raise ValueError("PNG dimensions must be integers in 1..4096")
 
-    async def _render_html_to_png(
-        self, html: str, output_png: str, width: int, height: int
-    ):
-        """
-        File: workflows/graph.py
-        Class: WorkflowGraph
-        Method: _render_html_to_png
+        dot = shutil.which("dot")
+        if dot is None:
+            raise RuntimeError(
+                "Install Graphviz and put dot on PATH for PNG export."
+            )
 
-        Internal helper: launches a headless browser, loads HTML, and captures
-        a PNG.
-        """
-        browser = await launch(headless=True, args=["--no-sandbox"])
-        page = await browser.newPage()
-        await page.setViewport({"width": width, "height": height})
-        await page.setContent(html, waitUntil="networkidle0")
-        # Allow Viz.js to finish rendering
-        await asyncio.sleep(0.5)
-        element = await page.querySelector("#container")
-        await element.screenshot({"path": output_png})
-        await browser.close()
+        # Graphviz measures size in inches. At 72 dpi one point is one pixel.
+        command = [
+            dot,
+            "-Tpng",
+            "-Gdpi=72",
+            f"-Gsize={width / 72},{height / 72}",
+        ]
+        path = Path(output_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=path.parent) as directory:
+            png = Path(directory) / "graph.png"
+            with png.open("w+b") as output:
+                try:
+                    subprocess.run(
+                        command,
+                        input=self.to_dot().encode("utf-8"),
+                        stdout=output,
+                        stderr=subprocess.DEVNULL,
+                        check=True,
+                        timeout=15,
+                    )
+                except subprocess.TimeoutExpired:
+                    raise RuntimeError(
+                        "Graphviz timed out after 15 seconds."
+                    ) from None
+                except (OSError, subprocess.CalledProcessError):
+                    raise RuntimeError(
+                        "Graphviz failed to render PNG."
+                    ) from None
+                output.seek(0)
+                header = output.read(24)
+                if len(header) != 24 or not header.startswith(
+                    b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
+                ):
+                    raise RuntimeError("Graphviz returned invalid PNG output.")
+                w, h = struct.unpack(">II", header[16:])
+                output.seek(-12, 2)
+                if not (
+                    0 < w <= width
+                    and 0 < h <= height
+                    and output.read() == b"\x00\x00\x00\x00IEND\xaeB\x60\x82"
+                ):
+                    raise RuntimeError("Graphviz returned invalid PNG output.")
+            png.replace(path)
+        return str(path)

@@ -45,6 +45,8 @@ Choose `swarmauri_workflow_statedriven` when your integration needs swarmauri's 
 
 ### Features
 
+- Export directed workflows as DOT or render PNGs offline with native Graphviz.
+
 - `WorkflowBase`: File: workflows/base.py
 - `Condition`: Base class for all transition and join conditions.
 - `AndCondition`: File: swarmauri/workflows/conditions/composite_condition.py
@@ -64,7 +66,7 @@ Choose `swarmauri_workflow_statedriven` when your integration needs swarmauri's 
 
 ### Prerequisites
 
-Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_statedriven/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `pyppeteer`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_statedriven/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -154,7 +156,42 @@ except TimeoutError:
 ```
 <!-- readme-standards:end example.usage -->
 
-For more details, see the `docs` directory.
+**Export a workflow graph**
+
+`WorkflowGraph.to_dot()` returns Graphviz DOT. `visualize("out/workflow")`
+also writes `out/workflow.dot`. Both work without a renderer.
+
+For PNG export, install the Graphviz system package (for example,
+`apt install graphviz` or `brew install graphviz`). On Windows install
+Graphviz and add its `bin` directory to `PATH`. Verify with `dot -V`.
+No Python rendering package, browser or network connection is needed.
+
+```python
+from swarmauri_workflow_statedriven.graph import WorkflowGraph
+from swarmauri_workflow_statedriven.conditions.function_condition import (
+    FunctionCondition,
+)
+
+class Echo:
+    def exec(self, value):
+        return value
+
+
+graph = WorkflowGraph()
+graph.add_state("Draft", agent=Echo())
+graph.add_state("Review", agent=Echo())
+graph.add_transition("Draft", "Review", FunctionCondition(lambda _: True))
+graph.visualize("out/workflow")
+graph.visualize_png_headless("out/workflow.png", width=800, height=600)
+```
+
+Export does not execute nodes. Width and height are maximum pixel dimensions
+from 1 to 4096 each. Graphviz preserves the aspect ratio. Legacy `vizjs_cdn`
+and `wasm_cdn` arguments are ignored and emit a deprecation warning.
+Invalid dimensions raise `ValueError`. Missing `dot`, renderer failure or a
+15-second timeout raises `RuntimeError`. Existing output is replaced only
+after rendering succeeds. Use a trusted Graphviz installation and output
+directory. Exported files contain state names and condition class names.
 
 ### Configuration
 
@@ -204,7 +241,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_workflow_statedriven` are `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `pyppeteer`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_statedriven/swarmauri_workflow_statedriven/__init__.py).
+The direct installation dependencies of `swarmauri_workflow_statedriven` are `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/70-experimental/swarmauri_workflow_statedriven/swarmauri_workflow_statedriven/__init__.py).
 
 ### Protocol Consumers
 
