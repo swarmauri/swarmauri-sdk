@@ -7,14 +7,14 @@ from swarmauri_base.evaluators.CompositeEvaluatorBase import (
     CompositeEvaluatorBase,
 )
 from swarmauri_core.evaluators.IRepositoryEvaluator import IRepositoryEvaluator
-from swarmauri_core.evaluators.subjects import (
+from swarmauri_evaluationrecords_default.subjects import (
     RepositorySnapshot,
     EvaluationReport,
 )
-from swarmauri_core.evaluator_results import (
+from swarmauri_evaluationrecords_default import (
     CheckResult,
     Expectation,
-    Observation,
+    EvaluationObservation as Observation,
     Evidence,
 )
 

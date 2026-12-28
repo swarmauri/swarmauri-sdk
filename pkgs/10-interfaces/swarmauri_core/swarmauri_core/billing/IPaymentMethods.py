@@ -5,11 +5,9 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Any, Mapping, Sequence
 
-from .protos import (
-    CustomerRefProto,
-    PaymentMethodRefProto,
-    PaymentMethodSpecProto,
-)
+from .ICustomerRef import ICustomerRef
+from .IPaymentMethodRef import IPaymentMethodRef
+from .IPaymentMethodSpec import IPaymentMethodSpec
 
 
 class IPaymentMethods(ABC):
@@ -17,8 +15,8 @@ class IPaymentMethods(ABC):
 
     @abstractmethod
     def create_payment_method(
-        self, spec: PaymentMethodSpecProto, *, idempotency_key: str
-    ) -> PaymentMethodRefProto:
+        self, spec: IPaymentMethodSpec, *, idempotency_key: str
+    ) -> IPaymentMethodRef:
         """Create a payment method."""
 
     @abstractmethod
@@ -30,9 +28,9 @@ class IPaymentMethods(ABC):
     @abstractmethod
     def list_payment_methods(
         self,
-        customer: CustomerRefProto,
+        customer: ICustomerRef,
         *,
         type: str | None = None,
         limit: int = 10,
-    ) -> Sequence[PaymentMethodRefProto]:
+    ) -> Sequence[IPaymentMethodRef]:
         """List payment methods for a customer."""

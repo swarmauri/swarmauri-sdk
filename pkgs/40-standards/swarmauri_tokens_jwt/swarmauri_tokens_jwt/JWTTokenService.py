@@ -12,8 +12,10 @@ import time
 from typing import Any, Dict, Iterable, Literal, Mapping, Optional
 
 from swarmauri_base.tokens import TokenServiceBase
-from swarmauri_core.crypto.types import JWAAlg, KeyRef
-from swarmauri_core.key_providers import IKeyProvider, KeyAlg
+from swarmauri_base.crypto.enums import JWAAlg
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_core.key_providers import IKeyProvider
+from swarmauri_base.key_providers.enums import KeyAlg
 from swarmauri_signing_jws import JwsSignerVerifier
 
 from .JWTClaimsValidator import JWTClaimsValidator
@@ -43,10 +45,10 @@ def _is_public_discovery_jwk(jwk: Mapping[str, Any]) -> bool:
     )
 
 
-def _ref_to_signing_key(ref: KeyRef, alg: JWAAlg) -> Mapping[str, Any]:
+def _ref_to_signing_key(ref: ICryptoKeyRef, alg: JWAAlg) -> Mapping[str, Any]:
     """Convert a key reference into a signer/verifier mapping.
 
-    ref (KeyRef): Reference containing the signing material.
+    ref (CryptoKeyRef): Reference containing the signing material.
     alg (JWAAlg): Algorithm used to sign the token.
 
     RETURNS (Mapping[str, Any]): Key specification understood by

@@ -100,13 +100,8 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 import asyncio
 
 from swarmauri_core.crypto.ICrypto import ICrypto
-from swarmauri_core.crypto.types import (
-    AEADCiphertext,
-    ExportPolicy,
-    KeyRef,
-    KeyType,
-    KeyUse,
-)
+from swarmauri_cryptorecords_default import AEADCiphertext, CryptoKeyRef
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_crypto_composite import CompositeCrypto
 
 
@@ -168,10 +163,10 @@ async def main() -> None:
     aes = DummyCrypto("aes", "A256GCM")
     composite = CompositeCrypto([chacha, aes])
 
-    key = KeyRef(
+    key = CryptoKeyRef(
         kid="k",
         version=1,
-        type=KeyType.SYMMETRIC,
+        key_type=KeyType.SYMMETRIC,
         uses=(KeyUse.ENCRYPT, KeyUse.DECRYPT),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=b"\x00" * 32,
@@ -205,13 +200,8 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 import asyncio
 
 from swarmauri_core.crypto.ICrypto import ICrypto
-from swarmauri_core.crypto.types import (
-    AEADCiphertext,
-    ExportPolicy,
-    KeyRef,
-    KeyType,
-    KeyUse,
-)
+from swarmauri_cryptorecords_default import AEADCiphertext, CryptoKeyRef
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_crypto_composite import CompositeCrypto
 
 
@@ -273,10 +263,10 @@ async def main() -> None:
     aes = DummyCrypto("aes", "A256GCM")
     composite = CompositeCrypto([chacha, aes])
 
-    key = KeyRef(
+    key = CryptoKeyRef(
         kid="k",
         version=1,
-        type=KeyType.SYMMETRIC,
+        key_type=KeyType.SYMMETRIC,
         uses=(KeyUse.ENCRYPT, KeyUse.DECRYPT),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=b"\x00" * 32,

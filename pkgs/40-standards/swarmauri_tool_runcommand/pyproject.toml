@@ -15,7 +15,10 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["swarmauri_base>=0.11.0.dev6,<0.12","swarmauri_core>=0.11.0.dev6,<0.12"]
+dependencies = [
+    "swarmauri_standard",
+    "swarmauri_processrecords_default>=0.1.0,<0.2",
+"swarmauri_base>=0.11.0.dev6,<0.12","swarmauri_core>=0.11.0.dev6,<0.12"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
@@ -25,6 +28,8 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 RunCommandTool = "swarmauri_tool_runcommand:RunCommandTool"
 
 [tool.uv.sources]
+swarmauri_processrecords_default = { workspace = true }
+swarmauri_standard = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_core = { workspace = true }
 

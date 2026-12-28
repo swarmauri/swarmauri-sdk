@@ -5,14 +5,12 @@ import secrets
 from typing import ClassVar, Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.crypto.CryptoBase import CryptoBase
-from swarmauri_core.crypto.types import (
-    AEADCiphertext,
-    KeyType,
-    KeyUse,
+from swarmauri_cryptorecords_default import AEADCiphertext, WrappedKey
+from swarmauri_base.crypto.enums import KeyType, KeyUse
+from swarmauri_base.crypto.errors import (
     PermissionDenied,
     UnsupportedAlgorithm,
     IntegrityError,
-    WrappedKey,
 )
 from .native import aead, available_kems, kem, kem_der
 

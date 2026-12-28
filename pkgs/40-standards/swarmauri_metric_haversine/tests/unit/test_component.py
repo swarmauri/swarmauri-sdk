@@ -1,7 +1,7 @@
 from math import pi
 
 import pytest
-from swarmauri_core.geo_stores import GeoPoint
+from swarmauri_georecords_default import GeoPoint
 from swarmauri_metric_haversine import HaversineMetric
 
 

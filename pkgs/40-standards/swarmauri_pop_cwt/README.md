@@ -105,30 +105,20 @@ poetry add swarmauri_pop_cwt
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_pop_cwt/docs/readme/quick_start.py).
 
 ```python
-import base64
-from cose.algorithms import SignatureAlg
-from cose.keys import CoseKey
+from cose.algorithms import EdDSA
+from cose.keys import OKPKey
+from cose.keys.curves import Ed25519
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from swarmauri_pop_cwt import CwtPoPSigner
 
-private_key = CoseKey.from_dict(
-    {
-        1: 1,  # OKP
-        -1: 6,  # Ed25519
-        -2: base64.urlsafe_b64decode("11qYAYafhZMrrZ8Zgo5u1g=="),
-    }
-)
-public_key = CoseKey.from_dict(
-    {
-        1: 1,
-        -1: 6,
-        -2: base64.urlsafe_b64decode("11qYAYafhZMrrZ8Zgo5u1g=="),
-    }
-)
+key = Ed25519PrivateKey.generate()
+public_key = OKPKey(crv=Ed25519, x=key.public_key().public_bytes_raw())
+private_key = OKPKey(crv=Ed25519, x=public_key.x, d=key.private_bytes_raw())
 
 signer = CwtPoPSigner(
     private_key=private_key,
     public_key=public_key,
-    algorithm=SignatureAlg.EdDSA,
+    algorithm=EdDSA,
 )
 
 cwp_header = signer.sign_request("GET", "https://api.example.com/resource")
@@ -151,35 +141,38 @@ The example demonstrates the documented `swarmauri_pop_cwt` source boundary or w
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_pop_cwt/docs/readme/usage.py).
 
 ```python
-import base64
-from cose.algorithms import SignatureAlg
-from cose.keys import CoseKey
-from swarmauri_pop_cwt import CwtPoPSigner
+import asyncio
 
-private_key = CoseKey.from_dict(
-    {
-        1: 1,  # OKP
-        -1: 6,  # Ed25519
-        -2: base64.urlsafe_b64decode("11qYAYafhZMrrZ8Zgo5u1g=="),
-    }
-)
-public_key = CoseKey.from_dict(
-    {
-        1: 1,
-        -1: 6,
-        -2: base64.urlsafe_b64decode("11qYAYafhZMrrZ8Zgo5u1g=="),
-    }
-)
+from cose.algorithms import EdDSA
+from cose.keys import OKPKey
+from cose.keys.curves import Ed25519
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from swarmauri_pop_cwt import CwtPoPSigner, CwtPoPVerifier
+from swarmauri_poprecords_default import HttpParts, PoPVerifyPolicy
+
+key = Ed25519PrivateKey.generate()
+public_key = OKPKey(crv=Ed25519, x=key.public_key().public_bytes_raw())
+private_key = OKPKey(crv=Ed25519, x=public_key.x, d=key.private_bytes_raw())
 
 signer = CwtPoPSigner(
     private_key=private_key,
     public_key=public_key,
-    algorithm=SignatureAlg.EdDSA,
+    algorithm=EdDSA,
 )
 
 cwp_header = signer.sign_request("GET", "https://api.example.com/resource")
-print("CWP header:", cwp_header)
-print("cnf:", signer.cnf_binding())
+request = HttpParts(
+    "GET", "https://api.example.com/resource", {"CWP": cwp_header}
+)
+verifier = CwtPoPVerifier()
+asyncio.run(
+    verifier.verify_http(
+        request,
+        signer.cnf_binding(),
+        policy=PoPVerifyPolicy(alg_allow=("EdDSA",)),
+        extras={"public_cose_key": public_key},
+    )
+)
 ```
 <!-- readme-standards:end example.usage -->
 
@@ -191,7 +184,7 @@ print("cnf:", signer.cnf_binding())
 ```python
 import asyncio
 from cose.keys import CoseKey
-from swarmauri_core.pop import CnfBinding, HttpParts, VerifyPolicy
+from swarmauri_poprecords_default import CnfBinding, HttpParts, PoPVerifyPolicy
 from swarmauri_pop_cwt import CwtPoPVerifier
 
 
@@ -213,7 +206,7 @@ async def verify_request(header: str, cnf: CnfBinding, access_token: str) -> Non
     await verifier.verify_http(
         req,
         cnf,
-        policy=VerifyPolicy(require_ath=True),
+        policy=PoPVerifyPolicy(require_ath=True),
         keys=ThumbResolver(),
         extras={"access_token": access_token},
     )

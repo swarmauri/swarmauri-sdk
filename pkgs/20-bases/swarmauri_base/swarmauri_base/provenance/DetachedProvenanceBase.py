@@ -1,5 +1,6 @@
 """Common verification policy for detached, externally keyed evidence."""
 
+from swarmauri_base.ComponentBase import ComponentBase
 from abc import abstractmethod
 from swarmauri_core.provenance import (
     Artifact,
@@ -11,6 +12,7 @@ from swarmauri_core.provenance import (
 from .ProvenanceBase import ProvenanceBase
 
 
+@ComponentBase.register_model()
 class DetachedProvenanceBase(ProvenanceBase):
     @abstractmethod
     def unpack(self, evidence: bytes) -> tuple[dict, bytes]:

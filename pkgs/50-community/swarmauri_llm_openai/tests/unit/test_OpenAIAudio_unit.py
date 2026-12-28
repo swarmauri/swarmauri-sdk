@@ -1,5 +1,5 @@
-from swarmauri_llm_openai import OpenAIAudio
+from swarmauri_llm_openai import OpenaiSTT
 
 
 def test_openaiaudio_import() -> None:
-    assert OpenAIAudio.__name__ == "OpenAIAudio"
+    assert OpenaiSTT.__name__ == "OpenaiSTT"

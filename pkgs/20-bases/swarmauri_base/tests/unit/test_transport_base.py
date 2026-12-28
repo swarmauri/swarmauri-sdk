@@ -1,15 +1,16 @@
 import asyncio
 
 import pytest
-from swarmauri_core.transports import (
+from swarmauri_base.transports.enums import (
     AddressScheme,
     Cast,
     Feature,
     IOModel,
     Protocol,
     SecurityMode,
-    TransportCapabilities,
 )
+from swarmauri_core.transports import ITransportCapabilities
+from swarmauri_base.transports import TransportCapabilitiesBase
 from swarmauri_core.transports.ITransport import ITransport
 
 from swarmauri_base.ComponentBase import ComponentBase
@@ -32,8 +33,8 @@ class DummyTransport(TransportBase):
         self.opened: list[dict[str, object]] = []
         self.closed = 0
 
-    def supports(self) -> TransportCapabilities:
-        return TransportCapabilities(
+    def supports(self) -> ITransportCapabilities:
+        return TransportCapabilitiesBase(
             protocols=frozenset({Protocol.UDP}),
             io=IOModel.DATAGRAM,
             casts=frozenset({Cast.UNICAST}),

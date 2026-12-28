@@ -1,6 +1,7 @@
-"""Shared permissions contracts and immutable records."""
+"""Shared permissions contracts."""
 
-from .models import Permission, AuthorizationDecision
+from .IPermission import IPermission
+from .IAuthorizationDecision import IAuthorizationDecision
 from .IPermissionPolicy import IPermissionPolicy
 
-__all__ = ["IPermissionPolicy", "Permission", "AuthorizationDecision"]
+__all__ = ["IPermissionPolicy", "IPermission", "IAuthorizationDecision"]

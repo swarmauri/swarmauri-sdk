@@ -1,20 +1,21 @@
 """Evaluate a bounded series of caller-supplied evidence snapshots."""
 
-from dataclasses import asdict
+from swarmauri_evaluationrecords_default import (
+    EvaluationContext,
+    Expectation,
+    Evidence,
+)
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field
-from swarmauri_base.evaluators.dimensions import Assessment
-from swarmauri_evaluator_convergence import ConvergenceEvaluator
-from swarmauri_knowledgearchive_capability import CapabilityKnowledgeArchive
-from swarmauri_measurement_normalizeddeficiency import (
-    NormalizedDeficiencyMeasurement,
-)
+from swarmauri_base.evaluators.dimensions import Assessment, Criterion
 
 
 class QualityRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    snapshots: list[Assessment] = Field(
+    snapshots: list[
+        Assessment[EvaluationContext, Criterion[Expectation, Evidence]]
+    ] = Field(
         min_length=1,
         max_length=32,
         description="Aligned assessments in order, target last",
@@ -63,49 +64,14 @@ def evaluate_quality(root: Path, request: QualityRequest):
             )
         )
     best, worst = archive.bounds()
-    history = CapabilityKnowledgeArchive()
-    for i, p in enumerate(profiles):
-        if p.cells():
-            history.record(
-                str(i),
-                {
-                    k: None if v is None else bool(v)
-                    for k, v in p.cells().items()
-                },
-            )
-    convergence = None
-    if history.snapshot():
-        result = ConvergenceEvaluator().evaluate(history.snapshot().values())
-        convergence = {
-            k: sorted(v) if isinstance(v, set) else v
-            for k, v in result.items()
-        }
-        if result["reconciliation"] & plan["unresolved"]:
-            convergence["route"] = "inspect"
-
-    def deficiency(profile):
-        vector = profile.vector()
-        if (
-            not vector
-            or None in vector.values()
-            or request.weights.keys() - vector.keys()
-        ):
-            return None
-        weights = request.weights or dict.fromkeys(vector, 1)
-        return NormalizedDeficiencyMeasurement().evaluate(
-            [vector[k] for k in weights], weights.values()
-        )
-
     return dict(
         source="Caller-supplied observations and evidence levels",
-        target=asdict(target.report),
-        convergence=convergence,
-        actions=[asdict(f) for f in target.actions()],
+        target=target.report.to_payload(),
+        actions=[f.to_payload() for f in target.actions()],
         population=[
             dict(
                 subject=p.identity,
                 quality=p.vector(),
-                deficiency=deficiency(p),
                 cells=p.cells(),
                 verdict=p.report.verdict,
             )
@@ -116,7 +82,10 @@ def evaluate_quality(root: Path, request: QualityRequest):
         worst=worst,
         comparisons=comparisons,
         references=[
-            dict(subject=i, evidence={k: asdict(v) for k, v in rows.items()})
+            dict(
+                subject=i,
+                evidence={k: v.to_payload() for k, v in rows.items()},
+            )
             for i, rows in plan["references"]
         ],
         unresolved=sorted(plan["unresolved"]),

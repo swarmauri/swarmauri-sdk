@@ -156,7 +156,7 @@ pt = await crypto.open_for({"kind": "cryptography_obj", "obj": sk1}, env)
 assert pt == b"secret"
 ```
 
-The helper accepts multiple `KeyRef` formats, including dictionaries with
+The helper accepts multiple `CryptoKeyRef` formats, including dictionaries with
 `kind="cryptography_obj"` (for `X25519PublicKey` / `X25519PrivateKey` objects)
 and raw byte references such as `kind="raw_x25519_pk"` or `kind="age_x25519_pk"`.
 When rewrapping an existing envelope to add recipients, pass the plaintext via

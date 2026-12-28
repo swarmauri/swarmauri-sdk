@@ -9,15 +9,13 @@ from jwt import InvalidTokenError, MissingRequiredClaimError
 from jwt.algorithms import get_default_algorithms
 from jwt.utils import base64url_decode
 
-from swarmauri_core.pop import (
-    BindType,
-    CnfBinding,
-    Feature,
+from swarmauri_base.pop.enums import BindType, Feature, PoPKind
+from swarmauri_base.pop.errors import (
     PoPBindingError,
     PoPParseError,
     PoPVerificationError,
-    PoPKind,
 )
+from swarmauri_poprecords_default import CnfBinding, PoPVerifyPolicy
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.pop import (
     PopSigningBase,
@@ -79,6 +77,9 @@ def _parse_unverified_header(proof: str) -> Mapping[str, object]:
 @ComponentBase.register_type(PopVerifierBase, "DPoPVerifier")
 class DPoPVerifier(PopVerifierBase):
     """Verifier for RFC 9449 DPoP proofs."""
+
+    binding_factory = CnfBinding
+    policy_factory = PoPVerifyPolicy
 
     def __init__(self) -> None:
         super().__init__(

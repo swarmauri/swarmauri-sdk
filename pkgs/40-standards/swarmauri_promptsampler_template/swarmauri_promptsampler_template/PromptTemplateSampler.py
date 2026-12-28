@@ -1,12 +1,10 @@
+from swarmauri_prompttemplate_default import PromptTemplate
 from collections.abc import Sequence
 from typing import Literal
 
 from pydantic import AliasChoices, Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.prompt_samplers import PromptSamplerBase
-from swarmauri_base.prompt_templates.PromptTemplateBase import (
-    PromptTemplateBase,
-)
 from swarmauri_promptsampler_random import RandomPromptSampler
 
 
@@ -31,7 +29,7 @@ class PromptTemplateSampler(RandomPromptSampler):
         """Format each selection without modifying the template pool."""
         selected = super().sample_many(count, prompts, replace=replace)
         return [
-            PromptTemplateBase(template=item).fill(variables or {})
+            PromptTemplate(template=item).fill(variables or {})
             for item in selected
         ]
 

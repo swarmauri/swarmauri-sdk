@@ -26,6 +26,6 @@ class LoggerMixin(BaseModel):
     ) -> None:
         """Assign a logger instance after model initialization."""
 
-        # Directly assign the provided FullUnion[LoggerBase] or fallback to the
-        # class-level default.
-        self.logger = self.logger or logger or self.default_logger
+        # Frozen components can only initialize this inherited field here.
+        if self.logger is None and (logger or self.default_logger) is not None:
+            object.__setattr__(self, "logger", logger or self.default_logger)

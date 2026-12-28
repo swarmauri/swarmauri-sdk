@@ -7,8 +7,7 @@ from collections.abc import Mapping
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict
-from swarmauri_core.billing import IRefunds
-from swarmauri_core.billing.protos import PaymentRefProto, RefundReqProto
+from swarmauri_core.billing import IPaymentRef, IRefundRequest, IRefunds
 
 from .utils import require_idempotency
 
@@ -20,8 +19,8 @@ class RefundsMixin(IRefunds, BaseModel):
 
     def create_refund(
         self,
-        payment: PaymentRefProto,
-        req: RefundReqProto,
+        payment: IPaymentRef,
+        req: IRefundRequest,
         *,
         idempotency_key: str,
     ) -> Mapping[str, Any]:
@@ -36,8 +35,8 @@ class RefundsMixin(IRefunds, BaseModel):
     @abstractmethod
     def _create_refund(
         self,
-        payment: PaymentRefProto,
-        req: RefundReqProto,
+        payment: IPaymentRef,
+        req: IRefundRequest,
         *,
         idempotency_key: str,
     ) -> Mapping[str, Any]:

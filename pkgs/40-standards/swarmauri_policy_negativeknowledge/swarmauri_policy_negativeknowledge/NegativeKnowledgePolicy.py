@@ -1,7 +1,10 @@
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails.GuardrailBase import GuardrailBase
-from swarmauri_core.guardrails import GuardrailContext, GuardrailResult
+from swarmauri_guardrailrecords_default import (
+    GuardrailContext,
+    GuardrailResult,
+)
 from pydantic import Field, model_validator
 
 

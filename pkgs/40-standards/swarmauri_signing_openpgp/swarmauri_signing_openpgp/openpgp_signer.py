@@ -16,10 +16,12 @@ from typing import (
 
 from swarmauri_base import register_type
 from swarmauri_base.signing.SigningBase import SigningBase
-from swarmauri_core.crypto.types import Alg, KeyRef
+from swarmauri_core.crypto.types import Alg
+from swarmauri_core.crypto import ICryptoKeyRef
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
 from swarmauri_core.signing.ISigning import Canon, Envelope, StreamLike
-from swarmauri_core.signing.types import Signature
+from swarmauri_core.signing import ISignature
+from swarmauri_signingrecords_default import Signature
 
 try:  # pragma: no cover - runtime import guard
     import pgpy
@@ -57,7 +59,7 @@ def _canon_json(obj: Any) -> bytes:
     ).encode("utf-8")
 
 
-def _load_private_key(key_ref: KeyRef) -> pgpy.PGPKey:
+def _load_private_key(key_ref: ICryptoKeyRef) -> pgpy.PGPKey:
     _ensure_pgpy()
     if isinstance(key_ref, pgpy.PGPKey):
         return key_ref
@@ -141,7 +143,7 @@ def _serialize_signature(
     payload_kind: str,
     keyid: Optional[str],
     hash_alg: HashAlgorithm,
-) -> Signature:
+) -> ISignature:
     artifact = str(signature).encode("utf-8")
     meta: MutableMapping[str, Any] = {
         "payload_kind": payload_kind,
@@ -159,10 +161,10 @@ def _serialize_signature(
 
 
 def _load_signature(
-    artifact: Signature | Mapping[str, Any],
+    artifact: ISignature | Mapping[str, Any],
 ) -> pgpy.PGPSignature:
     raw: Any
-    if isinstance(artifact, Signature):
+    if isinstance(artifact, ISignature):
         raw = artifact.artifact
     else:
         raw = artifact.get("artifact") or artifact.get("sig")
@@ -222,12 +224,12 @@ class OpenPGPSigner(SigningBase):
     # ------------------------------------------------------------------
     async def sign_bytes(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         return await self._sign_payload(
             key,
             payload,
@@ -238,12 +240,12 @@ class OpenPGPSigner(SigningBase):
 
     async def sign_digest(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         digest: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         return await self._sign_payload(
             key,
             digest,
@@ -254,12 +256,12 @@ class OpenPGPSigner(SigningBase):
 
     async def sign_stream(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: StreamLike,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         data = await _stream_to_bytes(payload)
         return await self._sign_payload(
             key,
@@ -271,13 +273,13 @@ class OpenPGPSigner(SigningBase):
 
     async def sign_envelope(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         env: Envelope,
         *,
         alg: Optional[Alg] = None,
         canon: Optional[Canon] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         canonical = await self.canonicalize_envelope(
             env, canon=canon, opts=opts
         )
@@ -293,7 +295,7 @@ class OpenPGPSigner(SigningBase):
     async def verify_bytes(
         self,
         payload: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -309,7 +311,7 @@ class OpenPGPSigner(SigningBase):
     async def verify_digest(
         self,
         digest: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -325,7 +327,7 @@ class OpenPGPSigner(SigningBase):
     async def verify_stream(
         self,
         payload: StreamLike,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -342,7 +344,7 @@ class OpenPGPSigner(SigningBase):
     async def verify_envelope(
         self,
         env: Envelope,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         canon: Optional[Canon] = None,
         require: Optional[Mapping[str, object]] = None,
@@ -378,13 +380,13 @@ class OpenPGPSigner(SigningBase):
     # ------------------------------------------------------------------
     async def _sign_payload(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: Optional[Alg],
         opts: Optional[Mapping[str, object]],
         payload_kind: str,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         pgp_key = _load_private_key(key)
         hash_alg = _hash_from_alg(alg or (opts or {}).get("hash_alg"))
         data = bytes(payload)
@@ -409,7 +411,7 @@ class OpenPGPSigner(SigningBase):
     async def _verify_payload(
         self,
         payload: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]],
         opts: Optional[Mapping[str, object]],
@@ -426,7 +428,7 @@ class OpenPGPSigner(SigningBase):
         min_ok = _min_signers(require)
         accepted = 0
         for sig in signatures:
-            meta = sig.meta if isinstance(sig, Signature) else sig.get("meta")
+            meta = sig.meta if isinstance(sig, ISignature) else sig.get("meta")
             kind = (
                 meta.get("payload_kind") if isinstance(meta, Mapping) else None
             )

@@ -100,9 +100,9 @@ poetry add /path/to/swarmauri_guard_workflow
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guard_workflow/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_core.guardrails import (
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_guardrailrecords_default import (
     GuardrailResult,
-    IGuardrail,
     WorkflowGuardrailContext,
 )
 from swarmauri_guard_workflow import WorkflowGuard
@@ -138,9 +138,9 @@ Use drivers to restrict the guard by driver. Omit the filter to accept every Wor
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guard_workflow/docs/readme/usage.py).
 
 ```python
-from swarmauri_core.guardrails import (
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_guardrailrecords_default import (
     GuardrailResult,
-    IGuardrail,
     WorkflowGuardrailContext,
 )
 from swarmauri_guard_workflow import WorkflowGuard

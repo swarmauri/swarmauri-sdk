@@ -235,6 +235,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 <!-- readme-standards:begin entry-points -->
 - `swarmauri.llms` → `GeminiProModel` → `swarmauri_llm_gemini.GeminiProModel:GeminiProModel`
+- `swarmauri.schema_converters` → `GeminiSchemaConverter` → `swarmauri_llm_gemini.GeminiSchemaConverter:GeminiSchemaConverter`
 - `swarmauri.tool_llms` → `GeminiToolModel` → `swarmauri_llm_gemini.GeminiToolModel:GeminiToolModel`
 - `swarmauri.vlms` → `GeminiVLM` → `swarmauri_llm_gemini.GeminiVLM:GeminiVLM`
 <!-- readme-standards:end entry-points -->

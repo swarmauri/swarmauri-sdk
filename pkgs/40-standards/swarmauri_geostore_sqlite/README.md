@@ -103,7 +103,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from swarmauri_core.geo_stores import GeoPoint, GeoRecord
+from swarmauri_georecords_default import GeoPoint, GeoRecord
 from swarmauri_geostore_sqlite import SqliteGeoStore
 
 with TemporaryDirectory() as root:
@@ -131,7 +131,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from swarmauri_core.geo_stores import GeoPoint, GeoRecord
+from swarmauri_georecords_default import GeoPoint, GeoRecord
 from swarmauri_geostore_sqlite import SqliteGeoStore
 
 with TemporaryDirectory() as root:

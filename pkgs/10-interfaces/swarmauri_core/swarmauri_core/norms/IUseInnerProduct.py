@@ -1,11 +1,8 @@
-import logging
 from abc import ABC, abstractmethod
 from typing import Literal, TypeVar
 
 from swarmauri_core.inner_products.IInnerProduct import IInnerProduct
 
-# Configure logging
-logger = logging.getLogger(__name__)
 
 Vector = TypeVar("Vector")
 

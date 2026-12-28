@@ -4,11 +4,12 @@ import json
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 from swarmauri_core.provenance import IProvenance, ProvenanceManifest
-from swarmauri_core.crypto.types import KeyRef, KeyUse
+from swarmauri_core.crypto import ICryptoKeyRef as KeyRef
+from swarmauri_base.crypto.enums import KeyUse
 
 
 @ComponentBase.register_model()
-class ProvenanceBase(ComponentBase, IProvenance):
+class ProvenanceBase(IProvenance, ComponentBase):
     resource: str = ResourceTypes.PROVENANCE.value
     type: Literal["ProvenanceBase"] = "ProvenanceBase"
 

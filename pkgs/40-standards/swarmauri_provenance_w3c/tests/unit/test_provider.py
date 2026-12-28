@@ -2,7 +2,8 @@ from pathlib import Path
 from runpy import run_path
 import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-from swarmauri_core.crypto.types import KeyRef, KeyType, KeyUse, ExportPolicy
+from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 from swarmauri_core.provenance import Artifact, VerificationPolicy, Status
 from swarmauri_provenance_w3c import W3cProvenance
 

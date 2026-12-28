@@ -1,4 +1,4 @@
-from swarmauri_core.guardrails import GuardrailContext
+from swarmauri_guardrailrecords_default import GuardrailContext
 from swarmauri_guardrail_iteration import IterationGuardrail
 
 policy = IterationGuardrail(max_iterations=2)

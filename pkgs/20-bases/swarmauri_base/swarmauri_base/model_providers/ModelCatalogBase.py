@@ -7,10 +7,14 @@ from typing import Any, Literal
 from pydantic import Field, PrivateAttr
 from swarmauri_core.model_providers.IModelCatalog import IModelCatalog
 
-from swarmauri_base.ComponentBase import ComponentBase
+from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
+@ComponentBase.register_model()
 class ModelCatalogBase(IModelCatalog, ComponentBase):
+    resource: str = Field(
+        default=ResourceTypes.MODEL_CATALOG.value, frozen=True
+    )
     models: dict[str, Any] = Field(default_factory=dict)
     type: Literal["ModelCatalogBase"] = "ModelCatalogBase"
     _refreshed_at: datetime | None = PrivateAttr(default=None)

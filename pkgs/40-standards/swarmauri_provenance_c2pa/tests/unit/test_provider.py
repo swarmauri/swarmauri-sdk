@@ -15,9 +15,11 @@ from cryptography import x509
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives import serialization as ser
 from cryptography.hazmat.primitives.asymmetric import ec
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
 from swarmauri_core.provenance import Artifact, Status, VerificationPolicy
-from swarmauri_core.signing import ISigning, Signature
+from swarmauri_core.signing import ISigning
+from swarmauri_signingrecords_default import Signature
 from swarmauri_provenance_c2pa import (
     C2paProvenance,
     C2paTrustPins,

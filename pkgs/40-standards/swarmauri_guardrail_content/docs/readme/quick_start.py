@@ -1,4 +1,4 @@
-from swarmauri_core.guardrails import GuardrailContext
+from swarmauri_guardrailrecords_default import GuardrailContext
 from swarmauri_guardrail_content import ContentGuardrail
 
 policy = ContentGuardrail(blocked_terms=["private"])

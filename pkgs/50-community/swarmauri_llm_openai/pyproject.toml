@@ -27,6 +27,8 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
+    "swarmauri_toolstep_default",
+    "swarmauri_modelcapabilities_default",
     "aiofiles",
     "httpx>=0.27,<0.29",
     "pydantic>=2.9.2",
@@ -63,6 +65,8 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
+swarmauri_modelcapabilities_default = { workspace = true }
+swarmauri_toolstep_default = { workspace = true }
 swarmauri_agent_tool = { workspace = true }
 swarmauri_retry_http = { workspace = true }
 swarmauri_schemaconverter_openai = { workspace = true }

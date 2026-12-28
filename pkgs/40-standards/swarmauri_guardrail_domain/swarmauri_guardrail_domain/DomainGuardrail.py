@@ -6,10 +6,8 @@ from urllib.parse import urlsplit
 from pydantic import Field, StrictStr, field_validator
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails import GuardrailBase
-from swarmauri_core.guardrails import (
-    GuardrailContext,
-    GuardrailResult,
-)
+from swarmauri_core.guardrails import IGuardrailContext, IGuardrailResult
+from swarmauri_guardrailrecords_default import GuardrailResult
 
 
 def _host(value):
@@ -41,7 +39,7 @@ class DomainGuardrail(GuardrailBase):
     def normalize(cls, values):
         return frozenset(_host(v) for v in values)
 
-    def evaluate(self, context: GuardrailContext) -> GuardrailResult:
+    def evaluate(self, context: IGuardrailContext) -> IGuardrailResult:
         data = context.input
         raw = data.get(self.argument) if isinstance(data, Mapping) else data
         denied = GuardrailResult(False, "Invalid or unapproved domain")

@@ -102,7 +102,9 @@ import tempfile
 from typing import Iterable, Mapping
 
 from swarmauri_tokens_sshcert import SshCertTokenService
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 from swarmauri_core.key_providers import IKeyProvider
 
 
@@ -132,12 +134,12 @@ class DummyKeyProvider(IKeyProvider):
         version: int | None = None,
         *,
         include_secret: bool = False,
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         material = self.priv if include_secret else None
-        return KeyRef(
+        return CryptoKeyRef(
             kid=self.kid,
             version=self.version,
-            type=KeyType.ED25519,
+            key_type=KeyType.ED25519,
             uses=(KeyUse.SIGN, KeyUse.VERIFY),
             export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
             material=material,
@@ -188,7 +190,9 @@ import tempfile
 from typing import Iterable, Mapping
 
 from swarmauri_tokens_sshcert import SshCertTokenService
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 from swarmauri_core.key_providers import IKeyProvider
 
 
@@ -218,12 +222,12 @@ class DummyKeyProvider(IKeyProvider):
         version: int | None = None,
         *,
         include_secret: bool = False,
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         material = self.priv if include_secret else None
-        return KeyRef(
+        return CryptoKeyRef(
             kid=self.kid,
             version=self.version,
-            type=KeyType.ED25519,
+            key_type=KeyType.ED25519,
             uses=(KeyUse.SIGN, KeyUse.VERIFY),
             export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
             material=material,

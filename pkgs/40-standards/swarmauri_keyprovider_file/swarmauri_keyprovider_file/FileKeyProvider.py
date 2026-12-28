@@ -18,20 +18,14 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
 from swarmauri_base.key_providers.KeyProviderBase import KeyProviderBase
-from swarmauri_core.key_providers.types import (
-    KeySpec,
-    KeyAlg,
-    KeyClass,
-    ExportPolicy,
-    KeyUse,
-)
-from swarmauri_core.crypto.types import KeyRef
-from swarmauri_crypto_mlkem.parameters import (
-    KEY_ALGS,
-    available,
-    key_pair,
-    key_type,
-)
+from swarmauri_core.key_providers import IKeySpec
+from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto.enums import KeyType
+from swarmauri_crypto_mlkem.hybrid import generate_hybrid, import_hybrid
 
 
 def _b64u(b: bytes) -> str:
@@ -53,7 +47,7 @@ def _serialization_option(container, name: Optional[str], default):
         raise ValueError(f"Unsupported serialization option: {name}") from exc
 
 
-def _serialize_keypair(priv, spec: KeySpec) -> tuple[bytes, Optional[bytes]]:
+def _serialize_keypair(priv, spec: IKeySpec) -> tuple[bytes, Optional[bytes]]:
     """Serialize private and public key material according to ``spec``."""
 
     encoding = _serialization_option(
@@ -291,7 +285,7 @@ class FileKeyProvider(KeyProviderBase):
             raise KeyError(f"no versions for kid: {kid}")
         return max_v
 
-    async def create_key(self, spec: KeySpec) -> KeyRef:
+    async def create_key(self, spec: IKeySpec) -> ICryptoKeyRef:
         with self._lock:
             kid = _hash_hex(os.urandom(16))
             version = 1
@@ -362,7 +356,7 @@ class FileKeyProvider(KeyProviderBase):
                 tags=spec.tags,
             )
 
-            return KeyRef(
+            return CryptoKeyRef(
                 kid=kid,
                 version=version,
                 type=key_type(spec.alg) if spec.alg in KEY_ALGS else "OPAQUE",
@@ -460,7 +454,7 @@ class FileKeyProvider(KeyProviderBase):
                 tags=spec.tags,
             )
 
-            return KeyRef(
+            return CryptoKeyRef(
                 kid=kid,
                 version=version,
                 type=key_type(spec.alg) if spec.alg in KEY_ALGS else "OPAQUE",
@@ -481,7 +475,7 @@ class FileKeyProvider(KeyProviderBase):
 
     async def rotate_key(
         self, kid: str, *, spec_overrides: Optional[dict] = None
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         with self._lock:
             meta = self._read_meta(kid)
             latest = self._latest_version(kid)
@@ -562,7 +556,7 @@ class FileKeyProvider(KeyProviderBase):
                     new_meta["tags"] = tags
                 self._meta_path(kid).write_text(json.dumps(new_meta, indent=2))
 
-            return KeyRef(
+            return CryptoKeyRef(
                 kid=kid,
                 version=next_v,
                 type=key_type(alg) if alg in KEY_ALGS else "OPAQUE",
@@ -607,7 +601,7 @@ class FileKeyProvider(KeyProviderBase):
         version: Optional[int] = None,
         *,
         include_secret: bool = False,
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         with self._lock:
             meta = self._read_meta(kid)
             v = version or self._latest_version(kid)
@@ -647,7 +641,7 @@ class FileKeyProvider(KeyProviderBase):
                     except json.JSONDecodeError:
                         material = pem_priv.read_bytes()
 
-            return KeyRef(
+            return CryptoKeyRef(
                 kid=kid,
                 version=v,
                 type=key_type(alg) if alg in KEY_ALGS else "OPAQUE",

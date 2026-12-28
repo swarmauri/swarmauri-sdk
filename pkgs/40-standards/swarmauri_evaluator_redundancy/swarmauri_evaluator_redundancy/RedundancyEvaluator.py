@@ -1,3 +1,4 @@
+import swarmauri_evaluationrecords_default as default_records
 from typing import Literal, ClassVar
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.evaluators.StructuredEvaluatorBase import (
@@ -10,6 +11,8 @@ from swarmauri_measurement_redundancy import RedundancyMeasurement
 @ComponentBase.register_type(StructuredEvaluatorBase, "RedundancyEvaluator")
 class RedundancyEvaluator(DimensionEvaluatorBase):
     """Compute redundancy across supplied observations."""
+
+    records = default_records
 
     type: Literal["RedundancyEvaluator"] = "RedundancyEvaluator"
     dimension: ClassVar[str] = "redundancy"

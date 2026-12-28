@@ -2,7 +2,8 @@ import pytest
 from enum import Enum
 
 from swarmauri_crypto_pgp import PGPCrypto
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 @pytest.fixture
@@ -30,10 +31,10 @@ def test_serialization(pgp_crypto):
 
 @pytest.mark.asyncio
 async def test_aead_encrypt_decrypt_roundtrip(pgp_crypto):
-    sym = KeyRef(
+    sym = CryptoKeyRef(
         kid="sym1",
         version=1,
-        type=KeyType.SYMMETRIC,
+        key_type=KeyType.SYMMETRIC,
         uses=(KeyUse.ENCRYPT, KeyUse.DECRYPT),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=b"\x11" * 32,
@@ -51,10 +52,10 @@ class DummyAlg(str, Enum):
 
 @pytest.mark.asyncio
 async def test_enum_algorithm_normalized(pgp_crypto):
-    sym = KeyRef(
+    sym = CryptoKeyRef(
         kid="sym2",
         version=1,
-        type=KeyType.SYMMETRIC,
+        key_type=KeyType.SYMMETRIC,
         uses=(KeyUse.ENCRYPT, KeyUse.DECRYPT),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=b"\x22" * 32,
@@ -108,10 +109,10 @@ async def test_encrypt_for_many_and_unwrap(pgp_crypto, tmp_path):
     pub_asc = gpg.export_keys(key.fingerprint)
     priv_asc = gpg.export_keys(key.fingerprint, secret=True, passphrase="")
 
-    recipient = KeyRef(
+    recipient = CryptoKeyRef(
         kid="pgp1",
         version=1,
-        type=KeyType.RSA,
+        key_type=KeyType.RSA,
         uses=(KeyUse.WRAP, KeyUse.UNWRAP),
         export_policy=ExportPolicy.PUBLIC_ONLY,
         public=pub_asc.encode(),

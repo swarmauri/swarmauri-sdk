@@ -8,14 +8,13 @@ import pytest
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.ec import SECP256R1
 
-from swarmauri_core.pop import (
-    BindType,
-    CnfBinding,
+from swarmauri_base.pop.enums import BindType
+from swarmauri_base.pop.errors import (
     PoPBindingError,
     PoPParseError,
     PoPVerificationError,
-    VerifyPolicy,
 )
+from swarmauri_poprecords_default import CnfBinding, PoPVerifyPolicy
 from swarmauri_base.pop import RequestContext
 
 from swarmauri_pop_dpop.dpop import (
@@ -273,7 +272,7 @@ async def test_verifier_accepts_valid_proof_with_embedded_jwk(
     context = RequestContext(
         method="GET",
         htu="https://example.com/resource",
-        policy=VerifyPolicy(),
+        policy=PoPVerifyPolicy(),
     )
     replay = DummyReplay()
     extras = {"nonce": "server-nonce", "access_token": b"access-token"}
@@ -311,7 +310,7 @@ async def test_verifier_detects_replay(monkeypatch, ec_keypair) -> None:
     token = signer.sign_request("GET", "https://example.com", jti="dup")
     verifier = DPoPVerifier()
     context = RequestContext(
-        method="GET", htu="https://example.com", policy=VerifyPolicy()
+        method="GET", htu="https://example.com", policy=PoPVerifyPolicy()
     )
 
     with pytest.raises(PoPVerificationError, match="Replay detected"):
@@ -339,7 +338,7 @@ async def test_verifier_rejects_thumbprint_mismatch(
     token = signer.sign_request("GET", "https://example.com")
     verifier = DPoPVerifier()
     context = RequestContext(
-        method="GET", htu="https://example.com", policy=VerifyPolicy()
+        method="GET", htu="https://example.com", policy=PoPVerifyPolicy()
     )
 
     with pytest.raises(PoPBindingError, match="thumbprint"):
@@ -375,7 +374,7 @@ async def test_verifier_requires_key_resolver_when_header_omits_jwk(
     )
     verifier = DPoPVerifier()
     context = RequestContext(
-        method="GET", htu="https://example.com", policy=VerifyPolicy()
+        method="GET", htu="https://example.com", policy=PoPVerifyPolicy()
     )
 
     with pytest.raises(PoPVerificationError, match="Key resolver required"):
@@ -415,7 +414,7 @@ async def test_verifier_uses_kid_to_resolve_key(
     )
     verifier = DPoPVerifier()
     context = RequestContext(
-        method="GET", htu="https://example.com", policy=VerifyPolicy()
+        method="GET", htu="https://example.com", policy=PoPVerifyPolicy()
     )
 
     await verifier._verify_core(
@@ -457,7 +456,7 @@ async def test_verifier_falls_back_to_thumbprint_resolution(
     )
     verifier = DPoPVerifier()
     context = RequestContext(
-        method="GET", htu="https://example.com", policy=VerifyPolicy()
+        method="GET", htu="https://example.com", policy=PoPVerifyPolicy()
     )
 
     await verifier._verify_core(
@@ -496,7 +495,7 @@ async def test_verifier_rejects_when_key_unavailable(
 
     verifier = DPoPVerifier()
     context = RequestContext(
-        method="GET", htu="https://example.com", policy=VerifyPolicy()
+        method="GET", htu="https://example.com", policy=PoPVerifyPolicy()
     )
 
     with pytest.raises(PoPVerificationError, match="No verification key"):
@@ -525,7 +524,7 @@ async def test_verifier_rejects_on_signature_failure(
     tampered = token[:-2] + ("A" if token[-1] != "A" else "B")
     verifier = DPoPVerifier()
     context = RequestContext(
-        method="GET", htu="https://example.com", policy=VerifyPolicy()
+        method="GET", htu="https://example.com", policy=PoPVerifyPolicy()
     )
 
     with pytest.raises(
@@ -555,7 +554,7 @@ async def test_verifier_rejects_on_htm_htu_mismatch(
     token = signer.sign_request("POST", "https://example.com", jti="htm")
     verifier = DPoPVerifier()
     context = RequestContext(
-        method="GET", htu="https://example.com", policy=VerifyPolicy()
+        method="GET", htu="https://example.com", policy=PoPVerifyPolicy()
     )
 
     with pytest.raises(PoPVerificationError, match="htm/htu mismatch"):
@@ -591,7 +590,7 @@ async def test_verifier_rejects_on_invalid_iat(
     )
     verifier = DPoPVerifier()
     context = RequestContext(
-        method="GET", htu="https://example.com", policy=VerifyPolicy()
+        method="GET", htu="https://example.com", policy=PoPVerifyPolicy()
     )
 
     with pytest.raises(PoPParseError, match="Invalid or missing iat"):
@@ -626,7 +625,7 @@ async def test_verifier_rejects_when_jti_missing(
     )
     verifier = DPoPVerifier()
     context = RequestContext(
-        method="GET", htu="https://example.com", policy=VerifyPolicy()
+        method="GET", htu="https://example.com", policy=PoPVerifyPolicy()
     )
 
     with pytest.raises(PoPParseError, match="Missing jti"):
@@ -659,7 +658,7 @@ async def test_verifier_rejects_on_nonce_mismatch(
     )
     verifier = DPoPVerifier()
     context = RequestContext(
-        method="GET", htu="https://example.com", policy=VerifyPolicy()
+        method="GET", htu="https://example.com", policy=PoPVerifyPolicy()
     )
 
     with pytest.raises(PoPVerificationError, match="Nonce mismatch"):
@@ -686,7 +685,7 @@ async def test_verifier_requires_ath_claim_when_policy_demands(
     monkeypatch.setattr(DPoPVerifier, "_now", lambda self: fixed_time)
     token = signer.sign_request("GET", "https://example.com", jti="ath")
     verifier = DPoPVerifier()
-    policy = VerifyPolicy(require_ath=True)
+    policy = PoPVerifyPolicy(require_ath=True)
     context = RequestContext(
         method="GET", htu="https://example.com", policy=policy
     )
@@ -723,7 +722,7 @@ async def test_verifier_rejects_when_optional_ath_mismatches(
     )
     verifier = DPoPVerifier()
     context = RequestContext(
-        method="GET", htu="https://example.com", policy=VerifyPolicy()
+        method="GET", htu="https://example.com", policy=PoPVerifyPolicy()
     )
 
     with pytest.raises(PoPVerificationError, match="ath claim does not match"):
@@ -743,7 +742,7 @@ async def test_verifier_rejects_unparsable_header(ec_keypair) -> None:
     token = "not-a-jwt"
     verifier = DPoPVerifier()
     context = RequestContext(
-        method="GET", htu="https://example.com", policy=VerifyPolicy()
+        method="GET", htu="https://example.com", policy=PoPVerifyPolicy()
     )
 
     with pytest.raises(PoPParseError, match="could not be parsed"):
@@ -774,7 +773,7 @@ async def test_verifier_rejects_when_alg_missing(
     token = _make_header(payload, header)
     verifier = DPoPVerifier()
     context = RequestContext(
-        method="GET", htu="https://example.com", policy=VerifyPolicy()
+        method="GET", htu="https://example.com", policy=PoPVerifyPolicy()
     )
 
     with pytest.raises(PoPParseError, match="missing alg"):
@@ -805,7 +804,7 @@ async def test_verifier_rejects_when_algorithm_unsupported(
     token = _make_header(payload, header)
     verifier = DPoPVerifier()
     context = RequestContext(
-        method="GET", htu="https://example.com", policy=VerifyPolicy()
+        method="GET", htu="https://example.com", policy=PoPVerifyPolicy()
     )
 
     with pytest.raises(PoPVerificationError, match="Unsupported algorithm"):

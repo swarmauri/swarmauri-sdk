@@ -3,15 +3,10 @@
 from typing import Literal, ClassVar
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.signing.SigningBase import SigningBase
-from swarmauri_core.signing.types import Signature
-from swarmauri_core.crypto.types import (
-    KeyUse,
-    KeyRef,
-    KeyType,
-    ExportPolicy,
-    PermissionDenied,
-    UnsupportedAlgorithm,
-)
+from swarmauri_signingrecords_default import Signature
+from swarmauri_base.crypto.enums import KeyUse, KeyType, ExportPolicy
+from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_base.crypto.errors import PermissionDenied, UnsupportedAlgorithm
 from swarmauri_crypto_openssl.native import generate, signature
 
 

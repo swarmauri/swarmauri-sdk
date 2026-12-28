@@ -1,21 +1,8 @@
 """Declarative obligations. Membership never implies verification."""
 
 from abc import ABC, abstractmethod
-from enum import Enum
+from types import MappingProxyType
 from typing import Protocol, TypeVar
-
-
-class Property(str, Enum):
-    NONNEGATIVE = "nonnegative"
-    ZERO_DIAGONAL = "zero_diagonal"
-    SEPARATION = "separation"
-    SYMMETRY = "symmetry"
-    TRIANGLE = "triangle"
-    UNIT_DIAGONAL = "unit_diagonal"
-    UNIT_SEPARATION = "unit_separation"
-    UNIT_RANGE = "unit_range"
-    SIGNED_RANGE = "signed_range"
-    POSITIVE_SEMIDEFINITE = "positive_semidefinite"
 
 
 X = TypeVar("X", contravariant=True)
@@ -55,20 +42,47 @@ class IBounded(Protocol[X]):
     ) -> bool: ...
 
 
-def supported_contracts(properties: frozenset[Property]) -> frozenset[str]:
-    """Use only properties proved for this operation and domain."""
-    return frozenset(
-        code for code, required in CONTRACTS.items() if required <= properties
-    )
-
-
-P = Property
+CONTRACTS = MappingProxyType(
+    {
+        "divergence": frozenset(
+            {"nonnegative", "separation", "zero_diagonal"}
+        ),
+        "quasipseudometric": frozenset(
+            {"nonnegative", "triangle", "zero_diagonal"}
+        ),
+        "dissimilarity": frozenset({"nonnegative", "zero_diagonal"}),
+        "M": frozenset(
+            {
+                "nonnegative",
+                "separation",
+                "symmetry",
+                "triangle",
+                "zero_diagonal",
+            }
+        ),
+        "P": frozenset(
+            {"nonnegative", "symmetry", "triangle", "zero_diagonal"}
+        ),
+        "Q": frozenset(
+            {"nonnegative", "separation", "triangle", "zero_diagonal"}
+        ),
+        "U": frozenset({"nonnegative", "symmetry", "zero_diagonal"}),
+        "D": frozenset(
+            {"nonnegative", "separation", "symmetry", "zero_diagonal"}
+        ),
+        "B": frozenset({"symmetry", "unit_diagonal", "unit_range"}),
+        "S": frozenset(
+            {"symmetry", "unit_diagonal", "unit_range", "unit_separation"}
+        ),
+        "C": frozenset({"signed_range", "symmetry", "unit_diagonal"}),
+    }
+)
 
 
 class IDissimilarity(ABC):
     """Nonnegative pairwise measurements with a zero diagonal."""
 
-    required = frozenset({P.NONNEGATIVE, P.ZERO_DIAGONAL})
+    required = CONTRACTS["dissimilarity"]
 
     @abstractmethod
     def evaluate(self, x, y) -> float:
@@ -82,34 +96,16 @@ class IDissimilarity(ABC):
 class IDivergence(IDissimilarity):
     """A dissimilarity where zero implies equality."""
 
-    required = IDissimilarity.required | {P.SEPARATION}
+    required = CONTRACTS["divergence"]
 
 
 class IPseudosemimetric(IDissimilarity):
-    required = IDissimilarity.required | {P.SYMMETRY}
+    required = CONTRACTS["U"]
 
 
 class ISemimetric(IDivergence, IPseudosemimetric):
-    required = IDivergence.required | {P.SYMMETRY}
-
-
-bounded = frozenset({P.UNIT_RANGE, P.UNIT_DIAGONAL, P.SYMMETRY})
+    required = CONTRACTS["D"]
 
 
 class IQuasipseudometric(IDissimilarity):
-    required = IDissimilarity.required | {P.TRIANGLE}
-
-
-CONTRACTS = {
-    "divergence": IDivergence.required,
-    "quasipseudometric": IQuasipseudometric.required,
-    "dissimilarity": IDissimilarity.required,
-    "M": ISemimetric.required | {P.TRIANGLE},
-    "P": IPseudosemimetric.required | {P.TRIANGLE},
-    "Q": IDivergence.required | {P.TRIANGLE},
-    "U": IPseudosemimetric.required,
-    "D": ISemimetric.required,
-    "B": bounded,
-    "S": bounded | {P.UNIT_SEPARATION},
-    "C": frozenset({P.SIGNED_RANGE, P.UNIT_DIAGONAL, P.SYMMETRY}),
-}
+    required = CONTRACTS["quasipseudometric"]

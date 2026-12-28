@@ -11,16 +11,14 @@ from cryptography.hazmat.primitives.keywrap import aes_key_unwrap, aes_key_wrap
 
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.mre_crypto.MreCryptoBase import MreCryptoBase
-from swarmauri_core.crypto.types import (
-    Alg,
-    KeyRef,
-    RecipientInfo,
-    MultiRecipientEnvelope,
-)
-from swarmauri_core.mre_crypto.types import MreMode, RecipientId
+from swarmauri_core.crypto.types import Alg
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_mrerecords_default import RecipientInfo, MultiRecipientEnvelope
+from swarmauri_base.mre_crypto.enums import MreMode
+from swarmauri_core.mre_crypto.types import RecipientId
 
 
-def _pub_from_keyref(ref: KeyRef) -> ec.EllipticCurvePublicKey:
+def _pub_from_keyref(ref: ICryptoKeyRef) -> ec.EllipticCurvePublicKey:
     if isinstance(ref, dict):
         obj = ref.get("obj")
         if ref.get("kind") == "cryptography_obj" and isinstance(
@@ -34,7 +32,7 @@ def _pub_from_keyref(ref: KeyRef) -> ec.EllipticCurvePublicKey:
     raise TypeError("Unsupported KeyRef for EC public key")
 
 
-def _priv_from_keyref(ref: KeyRef) -> ec.EllipticCurvePrivateKey:
+def _priv_from_keyref(ref: ICryptoKeyRef) -> ec.EllipticCurvePrivateKey:
     if isinstance(ref, dict):
         obj = ref.get("obj")
         if ref.get("kind") == "cryptography_obj" and isinstance(
@@ -46,13 +44,13 @@ def _priv_from_keyref(ref: KeyRef) -> ec.EllipticCurvePrivateKey:
     raise TypeError("Unsupported KeyRef for EC private key")
 
 
-def _kid(ref: KeyRef) -> str:
+def _kid(ref: ICryptoKeyRef) -> str:
     if isinstance(ref, dict):
         return str(ref.get("kid", ""))
     return ref.kid
 
 
-def _version(ref: KeyRef) -> int:
+def _version(ref: ICryptoKeyRef) -> int:
     if isinstance(ref, dict):
         return int(ref.get("version", 1))
     return ref.version
@@ -79,7 +77,7 @@ class EcdhEsA128KwMreCrypto(MreCryptoBase):
 
     async def encrypt_for_many(
         self,
-        recipients: Sequence[KeyRef],
+        recipients: Sequence[ICryptoKeyRef],
         pt: bytes,
         *,
         payload_alg: Optional[Alg] = None,
@@ -133,7 +131,7 @@ class EcdhEsA128KwMreCrypto(MreCryptoBase):
 
     async def open_for(
         self,
-        my_identity: KeyRef,
+        my_identity: ICryptoKeyRef,
         env: MultiRecipientEnvelope,
         *,
         aad: Optional[bytes] = None,
@@ -163,7 +161,7 @@ class EcdhEsA128KwMreCrypto(MreCryptoBase):
 
     async def open_for_many(
         self,
-        my_identities: Sequence[KeyRef],
+        my_identities: Sequence[ICryptoKeyRef],
         env: MultiRecipientEnvelope,
         *,
         aad: Optional[bytes] = None,
@@ -183,7 +181,7 @@ class EcdhEsA128KwMreCrypto(MreCryptoBase):
         self,
         env: MultiRecipientEnvelope,
         *,
-        add: Optional[Sequence[KeyRef]] = None,
+        add: Optional[Sequence[ICryptoKeyRef]] = None,
         remove: Optional[Sequence[RecipientId]] = None,
         recipient_alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,

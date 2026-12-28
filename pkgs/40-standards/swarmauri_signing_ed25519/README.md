@@ -56,7 +56,7 @@ Choose `swarmauri_signing_ed25519` when your integration needs ed25519-based sig
 - Verification accepts multiple public keys via `opts["pubkeys"]` and honours
   `require={"min_signers": N}` for quorum checks.
 - Ed25519 private keys can be supplied either as cryptography objects or raw
-  seed bytes using the `KeyRef` helper structure from `swarmauri_core`.
+  seed bytes using the `CryptoKeyRef` helper structure from `swarmauri_core`.
 
 ### Non-Goals
 
@@ -193,7 +193,7 @@ expects the relevant public keys to be supplied using `opts["pubkeys"]`.
 
 **Key references**
 
-`Ed25519EnvelopeSigner` accepts Ed25519 private keys using `KeyRef` values. The
+`Ed25519EnvelopeSigner` accepts Ed25519 private keys using `CryptoKeyRef` values. The
 two supported forms are:
 
 - `{"kind": "cryptography_obj", "obj": Ed25519PrivateKey}` for in-memory

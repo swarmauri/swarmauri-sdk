@@ -9,6 +9,7 @@ from swarmauri_core.auth_idp.IOAuth21Login import IOAuth21Login
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
+@ComponentBase.register_model()
 class OAuth21LoginBase(IOAuth21Login, ComponentBase):
     """Base class for OAuth 2.1 user login flows."""
 

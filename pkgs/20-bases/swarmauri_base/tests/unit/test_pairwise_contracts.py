@@ -9,7 +9,8 @@ from swarmauri_base.measurements.pairwise import (
     squared_euclidean,
     supremum,
 )
-from swarmauri_core.axioms import supported_contracts, CONTRACTS
+from swarmauri_base.axioms import supported_contracts
+from swarmauri_core.axioms import CONTRACTS, IDivergence
 
 
 @pytest.mark.unit
@@ -85,3 +86,11 @@ def test_scaled_terms_avoid_intermediate_overflow():
         chi_squared([-1], [0])
     with pytest.raises(ValueError):
         canberra([float("inf")], [1])
+
+
+@pytest.mark.unit
+def test_directed_contract():
+    assert supported_contracts(IDivergence.required) == {
+        "dissimilarity",
+        "divergence",
+    }

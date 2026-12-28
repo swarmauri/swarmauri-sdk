@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Any, Mapping, Optional, Sequence, cast
+from typing import Any, ClassVar, Mapping, Optional, Sequence, Type, cast
 from uuid import uuid4
 
 from pydantic import Field, PrivateAttr, SecretStr
-
 from swarmauri_base.billing import (
     BillingProviderBase,
     CustomersMixin,
@@ -19,6 +18,25 @@ from swarmauri_base.billing import (
     RiskMixin,
     SubscriptionsMixin,
     WebhooksMixin,
+)
+from swarmauri_billingrecords_default import (
+    CheckoutIntentRef,
+    CustomerRef,
+    PaymentMethodRef,
+    PaymentRef,
+    PriceRef,
+    ProductRef,
+    WebhookEventRef,
+)
+from swarmauri_core.billing import (
+    IBillingRecord,
+    ICheckoutIntentRef,
+    ICustomerRef,
+    IPaymentMethodRef,
+    IPaymentRef,
+    IPriceRef,
+    IProductRef,
+    IWebhookEventRef,
 )
 
 
@@ -37,6 +55,20 @@ class BraintreeBillingProvider(
 ):
     """Braintree SDK backed provider featuring the primary Swarmauri
     capabilities."""
+
+    checkout_intent_ref_factory: ClassVar[Type[ICheckoutIntentRef]] = (
+        CheckoutIntentRef
+    )
+    customer_ref_factory: ClassVar[Type[ICustomerRef]] = CustomerRef
+    payment_method_ref_factory: ClassVar[Type[IPaymentMethodRef]] = (
+        PaymentMethodRef
+    )
+    payment_ref_factory: ClassVar[Type[IPaymentRef]] = PaymentRef
+    price_ref_factory: ClassVar[Type[IPriceRef]] = PriceRef
+    product_ref_factory: ClassVar[Type[IProductRef]] = ProductRef
+    webhook_event_ref_factory: ClassVar[Type[IWebhookEventRef]] = (
+        WebhookEventRef
+    )
 
     CAPABILITIES = frozenset(
         {
@@ -113,6 +145,12 @@ class BraintreeBillingProvider(
     # utils
     @staticmethod
     def _dump(obj: Any) -> Mapping[str, Any]:
+        if isinstance(obj, IBillingRecord):
+            return {
+                key: value
+                for key, value in obj.to_payload().items()
+                if value is not None
+            }
         if hasattr(obj, "model_dump"):
             return cast(Mapping[str, Any], obj.model_dump(exclude_none=True))
         if hasattr(obj, "dict"):

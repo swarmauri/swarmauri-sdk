@@ -22,8 +22,9 @@ from cryptography.x509.oid import NameOID, ExtendedKeyUsageOID
 
 from swarmauri_base.signing.SigningBase import SigningBase
 from swarmauri_core.signing.ISigning import Canon, Envelope
-from swarmauri_core.signing.types import Signature
-from swarmauri_core.crypto.types import Alg, KeyRef
+from swarmauri_core.signing import ISignature
+from swarmauri_core.crypto.types import Alg
+from swarmauri_core.crypto import ICryptoKeyRef
 
 
 # ──────────────────────────────────────────────────────────────────────────
@@ -72,12 +73,12 @@ def _canon_json_like(obj: Any) -> bytes:
     ).encode("utf-8")
 
 
-def _load_private_from_keyref(key: KeyRef):
+def _load_private_from_keyref(key: ICryptoKeyRef):
     """
-    Accepts KeyRef.material as PEM (PKCS#8 private) or an already-instantiated
-    cryptography private key via KeyRef.tags['crypto_obj'].
+    Accepts key.material as PEM (PKCS#8 private) or an already-instantiated
+    cryptography private key via CryptoKeyRef.tags['crypto_obj'].
 
-    Optional: KeyRef.tags['password'] for encrypted PEM (bytes or str).
+    Optional: CryptoKeyRef.tags['password'] for encrypted PEM (bytes or str).
     """
     if isinstance(key, dict):
         kind = key.get("kind")
@@ -283,12 +284,12 @@ class CASigner(SigningBase):
 
     async def sign_bytes(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         payload: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         priv = _load_private_from_keyref(key)
         sig = _sign_bytes_with(
             priv, payload, str(alg) if alg is not None else None
@@ -308,7 +309,7 @@ class CASigner(SigningBase):
     async def verify_bytes(
         self,
         payload: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -369,18 +370,18 @@ class CASigner(SigningBase):
 
     async def sign_digest(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         digest: bytes,
         *,
         alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         return await self.sign_bytes(key, digest, alg=alg, opts=opts)
 
     async def verify_digest(
         self,
         digest: bytes,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         require: Optional[Mapping[str, object]] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -402,20 +403,20 @@ class CASigner(SigningBase):
 
     async def sign_envelope(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         env: Envelope,
         *,
         alg: Optional[Alg] = None,
         canon: Optional[Canon] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> Sequence[Signature]:
+    ) -> Sequence[ISignature]:
         payload = await self.canonicalize_envelope(env, canon=canon, opts=opts)
         return await self.sign_bytes(key, payload, alg=alg, opts=opts)
 
     async def verify_envelope(
         self,
         env: Envelope,
-        signatures: Sequence[Signature],
+        signatures: Sequence[ISignature],
         *,
         canon: Optional[Canon] = None,
         require: Optional[Mapping[str, object]] = None,
@@ -428,7 +429,7 @@ class CASigner(SigningBase):
 
     def issue_self_signed(
         self,
-        ca_key: KeyRef,
+        ca_key: ICryptoKeyRef,
         subject: Mapping[str, str],
         *,
         days: int = 3650,
@@ -510,7 +511,7 @@ class CASigner(SigningBase):
     def create_csr(
         self,
         subject: Mapping[str, str],
-        key: KeyRef,
+        key: ICryptoKeyRef,
         *,
         san_dns: Optional[Sequence[str]] = None,
         is_ca: bool = False,
@@ -561,7 +562,7 @@ class CASigner(SigningBase):
     def sign_csr(
         self,
         csr_pem: bytes,
-        ca_key: KeyRef,
+        ca_key: ICryptoKeyRef,
         ca_cert_pem: bytes,
         *,
         days: int = 825,

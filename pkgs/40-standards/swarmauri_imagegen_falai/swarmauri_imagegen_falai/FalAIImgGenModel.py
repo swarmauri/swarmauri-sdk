@@ -1,3 +1,4 @@
+from swarmauri_modelcapabilities_default import ModelCapabilities
 import asyncio
 import time
 from typing import Any, Dict, List, Literal, Optional
@@ -29,6 +30,8 @@ class FalAIImgGenModel(ImageGenBase):
         status.
         retry_delay (float): Delay in seconds between status check retries.
     """
+
+    capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
 
     _BASE_URL: str = PrivateAttr("https://queue.fal.run")
     _client: httpx.Client = PrivateAttr()

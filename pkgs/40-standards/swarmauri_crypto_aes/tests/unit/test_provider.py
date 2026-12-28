@@ -1,7 +1,8 @@
 import pytest
 from swarmauri_crypto_aes import AesCrypto
 
-from swarmauri_core.crypto.types import KeyRef, KeyType, KeyUse, ExportPolicy
+from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 import secrets
 
 
@@ -19,7 +20,7 @@ async def test_provider():
     )
     envelope = await provider.encrypt(key, b"example", aad=b"record-1")
     assert await provider.decrypt(key, envelope, aad=b"record-1") == b"example"
-    from swarmauri_core.crypto.types import IntegrityError, PermissionDenied
+    from swarmauri_base.crypto.errors import IntegrityError, PermissionDenied
     from dataclasses import replace
 
     with pytest.raises(IntegrityError):
@@ -44,7 +45,7 @@ async def test_provider():
 @pytest.mark.unit
 @pytest.mark.asyncio
 async def test_symmetric_operations_only():
-    from swarmauri_core.crypto.types import UnsupportedAlgorithm
+    from swarmauri_base.crypto.errors import UnsupportedAlgorithm
 
     provider = AesCrypto()
     assert set(provider.supports()) == {"encrypt", "decrypt", "wrap", "unwrap"}

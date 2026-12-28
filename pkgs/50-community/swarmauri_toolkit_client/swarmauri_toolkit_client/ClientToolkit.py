@@ -1,3 +1,4 @@
+from swarmauri_standard.tools.Parameter import Parameter
 import asyncio
 import re
 from hashlib import sha256
@@ -8,9 +9,8 @@ from referencing import Registry
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.toolkits.ToolkitBase import ToolkitBase
 from swarmauri_base.tools.ToolBase import ToolBase
-from swarmauri_base.tools.ParameterBase import ParameterBase
 from swarmauri_core.tools.IToolSchema import IToolSchema
-from swarmauri_core.tools.discovery import ToolDefinition
+from swarmauri_core.tools import IToolDefinition
 
 
 def _agent_name(remote_name: str) -> str:
@@ -21,7 +21,7 @@ def _agent_name(remote_name: str) -> str:
     return f"{prefix}_{digest}"
 
 
-def _parameters(tool: ToolDefinition) -> list[ParameterBase]:
+def _parameters(tool: IToolDefinition) -> list[Parameter]:
     """Project simple fields for converters that use Swarmauri parameters."""
     schema = tool.input_schema
     required = set(schema.get("required", []))
@@ -32,7 +32,7 @@ def _parameters(tool: ToolDefinition) -> list[ParameterBase]:
         enum = prop.get("enum")
         items = prop.get("items")
         parameters.append(
-            ParameterBase(
+            Parameter(
                 name=name,
                 description=prop.get("description", ""),
                 required=name in required,

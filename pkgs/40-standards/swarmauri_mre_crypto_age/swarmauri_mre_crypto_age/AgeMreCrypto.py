@@ -23,8 +23,10 @@ from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from cryptography.hazmat.primitives import serialization
 
 from swarmauri_base.mre_crypto.MreCryptoBase import MreCryptoBase
-from swarmauri_core.crypto.types import Alg, KeyRef
-from swarmauri_core.mre_crypto.types import MultiRecipientEnvelope, RecipientId
+from swarmauri_core.crypto.types import Alg
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_core.mre_crypto import IMultiRecipientEnvelope
+from swarmauri_core.mre_crypto.types import RecipientId
 
 from cryptography.hazmat.primitives.asymmetric.mlkem import (
     MLKEM768PrivateKey,
@@ -51,8 +53,8 @@ def _mode_token(value: Optional[Union[str, Any]] = None) -> str:
     return str(value)
 
 
-def _pub_from_keyref(ref: KeyRef) -> X25519PublicKey:
-    """Extract an X25519 public key from a KeyRef."""
+def _pub_from_keyref(ref: ICryptoKeyRef) -> X25519PublicKey:
+    """Extract an X25519 public key from a CryptoKeyRef."""
     if isinstance(ref, dict):
         kind = ref.get("kind")
         if kind == "cryptography_obj" and isinstance(
@@ -66,8 +68,8 @@ def _pub_from_keyref(ref: KeyRef) -> X25519PublicKey:
     raise TypeError("Unsupported KeyRef for X25519 public key.")
 
 
-def _priv_from_keyref(ref: KeyRef) -> X25519PrivateKey:
-    """Extract an X25519 private key from a KeyRef."""
+def _priv_from_keyref(ref: ICryptoKeyRef) -> X25519PrivateKey:
+    """Extract an X25519 private key from a CryptoKeyRef."""
     if isinstance(ref, dict):
         kind = ref.get("kind")
         if kind == "cryptography_obj" and isinstance(
@@ -164,7 +166,9 @@ def _coerce_bytes(value: object, label: str) -> bytes:
     raise TypeError(f"{label} must be raw bytes for hybrid mode.")
 
 
-def _hybrid_pub_from_keyref(ref: KeyRef) -> tuple[X25519PublicKey, bytes]:
+def _hybrid_pub_from_keyref(
+    ref: ICryptoKeyRef,
+) -> tuple[X25519PublicKey, bytes]:
     if isinstance(ref, dict):
         kind = ref.get("kind")
         if kind == "hybrid_x25519_mlkem768":
@@ -179,7 +183,7 @@ def _hybrid_pub_from_keyref(ref: KeyRef) -> tuple[X25519PublicKey, bytes]:
 
 
 def _hybrid_priv_from_keyref(
-    ref: KeyRef,
+    ref: ICryptoKeyRef,
 ) -> tuple[X25519PrivateKey, bytes, bytes]:
     if isinstance(ref, dict):
         kind = ref.get("kind")
@@ -286,7 +290,7 @@ class AgeMreCrypto(MreCryptoBase):
 
     async def encrypt_for_many(
         self,
-        recipients: Sequence[KeyRef],
+        recipients: Sequence[ICryptoKeyRef],
         pt: bytes,
         *,
         payload_alg: Optional[Alg] = None,
@@ -295,7 +299,7 @@ class AgeMreCrypto(MreCryptoBase):
         aad: Optional[bytes] = None,
         shared: Optional[Mapping[str, bytes]] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> MultiRecipientEnvelope:
+    ) -> IMultiRecipientEnvelope:
         m = _mode_token(mode)
         if m != "sealed_per_recipient":
             raise ValueError(
@@ -316,7 +320,7 @@ class AgeMreCrypto(MreCryptoBase):
                 sealed = _seal_x25519(pt, pk)
                 rid = _fingerprint(pk)
             recs.append({"id": rid, "header": sealed})
-        env: MultiRecipientEnvelope = {
+        env: IMultiRecipientEnvelope = {
             "mode": m,
             "payload": {"kind": "sealed_per_recipient"},
             "recipient_alg": recipient_alg,
@@ -328,8 +332,8 @@ class AgeMreCrypto(MreCryptoBase):
 
     async def open_for(
         self,
-        my_identity: KeyRef,
-        env: MultiRecipientEnvelope,
+        my_identity: ICryptoKeyRef,
+        env: IMultiRecipientEnvelope,
         *,
         aad: Optional[bytes] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -377,8 +381,8 @@ class AgeMreCrypto(MreCryptoBase):
 
     async def open_for_many(
         self,
-        my_identities: Sequence[KeyRef],
-        env: MultiRecipientEnvelope,
+        my_identities: Sequence[ICryptoKeyRef],
+        env: IMultiRecipientEnvelope,
         *,
         aad: Optional[bytes] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -394,13 +398,13 @@ class AgeMreCrypto(MreCryptoBase):
 
     async def rewrap(
         self,
-        env: MultiRecipientEnvelope,
+        env: IMultiRecipientEnvelope,
         *,
-        add: Optional[Sequence[KeyRef]] = None,
+        add: Optional[Sequence[ICryptoKeyRef]] = None,
         remove: Optional[Sequence[RecipientId]] = None,
         recipient_alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> MultiRecipientEnvelope:
+    ) -> IMultiRecipientEnvelope:
         mode = str(env.get("mode", ""))
         if mode != "sealed_per_recipient":
             raise ValueError(
@@ -441,7 +445,7 @@ class AgeMreCrypto(MreCryptoBase):
                 add, plaintext, recipient_alg=recipient_alg, aad=aad
             )
             recipients_list.extend(extra["recipients"])
-        updated: MultiRecipientEnvelope = {
+        updated: IMultiRecipientEnvelope = {
             "mode": "sealed_per_recipient",
             "payload": {"kind": "sealed_per_recipient"},
             "recipient_alg": recipient_alg,

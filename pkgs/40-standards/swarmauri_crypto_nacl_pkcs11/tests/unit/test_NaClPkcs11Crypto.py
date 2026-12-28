@@ -2,7 +2,8 @@ import pytest
 from nacl.public import PrivateKey
 
 from swarmauri_crypto_nacl_pkcs11 import NaClPkcs11Crypto
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 @pytest.fixture
@@ -18,10 +19,10 @@ def test_resource_and_type(crypto):
 
 @pytest.mark.asyncio
 async def test_aead_encrypt_decrypt_roundtrip(crypto):
-    key = KeyRef(
+    key = CryptoKeyRef(
         kid="sym1",
         version=1,
-        type=KeyType.SYMMETRIC,
+        key_type=KeyType.SYMMETRIC,
         uses=(KeyUse.ENCRYPT, KeyUse.DECRYPT),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=b"\x11" * 32,
@@ -35,18 +36,18 @@ async def test_aead_encrypt_decrypt_roundtrip(crypto):
 @pytest.mark.asyncio
 async def test_seal_unseal(crypto):
     priv = PrivateKey.generate()
-    pub_ref = KeyRef(
+    pub_ref = CryptoKeyRef(
         kid="x1",
         version=1,
-        type=KeyType.X25519,
+        key_type=KeyType.X25519,
         uses=(KeyUse.ENCRYPT,),
         export_policy=ExportPolicy.PUBLIC_ONLY,
         public=priv.public_key.encode(),
     )
-    priv_ref = KeyRef(
+    priv_ref = CryptoKeyRef(
         kid="x1",
         version=1,
-        type=KeyType.X25519,
+        key_type=KeyType.X25519,
         uses=(KeyUse.DECRYPT,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=priv.encode(),
@@ -61,10 +62,10 @@ async def test_seal_unseal(crypto):
 @pytest.mark.asyncio
 async def test_encrypt_for_many(crypto):
     priv = PrivateKey.generate()
-    pub_ref = KeyRef(
+    pub_ref = CryptoKeyRef(
         kid="x1",
         version=1,
-        type=KeyType.X25519,
+        key_type=KeyType.X25519,
         uses=(KeyUse.ENCRYPT,),
         export_policy=ExportPolicy.PUBLIC_ONLY,
         public=priv.public_key.encode(),

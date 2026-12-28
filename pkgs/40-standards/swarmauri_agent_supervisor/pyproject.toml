@@ -15,7 +15,9 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["swarmauri_core>=0.11.7,<0.12", "swarmauri_base>=0.11.6,<0.12", "pydantic>=2.10,<3", "swarmauri_agent_execution>=0.1.0,<0.2"]
+dependencies = [
+    "swarmauri_executionrecords_default>=0.1.0,<0.2",
+"swarmauri_core>=0.11.7,<0.12", "swarmauri_base>=0.11.6,<0.12", "pydantic>=2.10,<3", "swarmauri_agent_execution>=0.1.0,<0.2"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
@@ -25,6 +27,9 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 SupervisorAgent = "swarmauri_agent_supervisor:SupervisorAgent"
 
 [tool.uv.sources]
+swarmauri_decisionrecords_default = { workspace = true }
+swarmauri_executionrecords_default = { workspace = true }
+swarmauri_permission_default = { workspace = true }
 swarmauri_agent_execution = { workspace = true }
 swarmauri_taskmanager_default = { workspace = true }
 swarmauri_execution_default = { workspace = true }
@@ -84,7 +89,10 @@ url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLIC
 label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
-dev = ["swarmauri_taskmanager_default", "swarmauri_execution_default", "swarmauri_runstore_sqlite", "swarmauri_taskstore_sqlite", "swarmauri_decisionprovider_rule", "swarmauri_skill_human_interaction", "pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= \"3.11\""]
+dev = [
+    "swarmauri_decisionrecords_default>=0.1.0,<0.2",
+    "swarmauri_permission_default>=0.1.0,<0.2",
+"swarmauri_taskmanager_default", "swarmauri_execution_default", "swarmauri_runstore_sqlite", "swarmauri_taskstore_sqlite", "swarmauri_decisionprovider_rule", "swarmauri_skill_human_interaction", "pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= \"3.11\""]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

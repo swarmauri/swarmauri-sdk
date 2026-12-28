@@ -3,7 +3,8 @@ import asyncio
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ed25519
 
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef
 from swarmauri_signing_ca import CASigner
 
 
@@ -11,10 +12,10 @@ async def main() -> None:
     signer = CASigner()
 
     private_key = ed25519.Ed25519PrivateKey.generate()
-    key_ref = KeyRef(
+    key_ref = CryptoKeyRef(
         kid="demo-ed25519",
         version=1,
-        type=KeyType.ED25519,
+        key_type=KeyType.ED25519,
         uses=(KeyUse.SIGN,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=private_key.private_bytes(

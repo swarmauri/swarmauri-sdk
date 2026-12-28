@@ -2,7 +2,7 @@
 
 from abc import ABC, abstractmethod
 from typing import Any, Mapping
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_core.crypto import ICryptoKeyRef
 from .types import (
     Artifact,
     ProvenanceManifest,
@@ -26,7 +26,7 @@ class IProvenance(ABC):
 
     @abstractmethod
     async def sign(
-        self, artifact: Artifact, manifest: ProvenanceManifest, key: KeyRef
+        self, artifact: Artifact, manifest: ProvenanceManifest, key: ICryptoKeyRef
     ) -> SignedArtifact:
         pass
 

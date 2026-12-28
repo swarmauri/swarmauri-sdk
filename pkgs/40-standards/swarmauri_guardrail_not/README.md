@@ -100,10 +100,10 @@ poetry add /path/to/swarmauri_guardrail_not
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_not/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_core.guardrails import (
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_guardrailrecords_default import (
     GuardrailContext,
     GuardrailResult,
-    IGuardrail,
 )
 from swarmauri_guardrail_not import NotGuardrail
 
@@ -139,10 +139,10 @@ Use a predicate whose denial can safely be inverted. A child exception propagate
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guardrail_not/docs/readme/usage.py).
 
 ```python
-from swarmauri_core.guardrails import (
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_guardrailrecords_default import (
     GuardrailContext,
     GuardrailResult,
-    IGuardrail,
 )
 from swarmauri_guardrail_not import NotGuardrail
 

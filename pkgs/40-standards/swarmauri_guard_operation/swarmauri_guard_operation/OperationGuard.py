@@ -3,13 +3,15 @@ from typing import Literal
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guards import GuardBase
-from swarmauri_core.guardrails import GuardrailContext, IGuardrail
+from swarmauri_guardrailrecords_default import GuardrailResult
+from swarmauri_core.guardrails import IGuardrail, IGuardrailContext
 
 
 @ComponentBase.register_type(GuardBase, "OperationGuard")
 class OperationGuard(GuardBase):
     """Select guardrails by exact operation name."""
 
+    result_factory = GuardrailResult
     type: Literal["OperationGuard"] = "OperationGuard"
 
     bindings: dict[str, tuple[IGuardrail, ...]] = Field(
@@ -17,7 +19,7 @@ class OperationGuard(GuardBase):
     )
 
     def policies_for(
-        self, context: GuardrailContext
+        self, context: IGuardrailContext
     ) -> tuple[IGuardrail, ...]:
         """An unbound name or empty policy set denies admission."""
         return self.bindings.get(context.operation, ())

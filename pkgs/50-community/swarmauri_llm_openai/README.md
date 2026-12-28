@@ -285,10 +285,10 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 ### Entry Points
 
 <!-- readme-standards:begin entry-points -->
-- `swarmauri.llms` → `OpenAIAudio` → `swarmauri_llm_openai.OpenAIAudio:OpenAIAudio`
 - `swarmauri.llms` → `OpenAIAudioTTS` → `swarmauri_llm_openai.OpenAIAudioTTS:OpenAIAudioTTS`
 - `swarmauri.llms` → `OpenAIModel` → `swarmauri_llm_openai.OpenAIModel:OpenAIModel`
 - `swarmauri.llms` → `OpenAIReasonModel` → `swarmauri_llm_openai.OpenAIReasonModel:OpenAIReasonModel`
+- `swarmauri.stt` → `OpenaiSTT` → `swarmauri_llm_openai.OpenaiSTT:OpenaiSTT`
 - `swarmauri.tool_llms` → `OpenAIToolModel` → `swarmauri_llm_openai.OpenAIToolModel:OpenAIToolModel`
 - `swarmauri.vlms` → `OpenAIVLM` → `swarmauri_llm_openai.OpenAIVLM:OpenAIVLM`
 <!-- readme-standards:end entry-points -->

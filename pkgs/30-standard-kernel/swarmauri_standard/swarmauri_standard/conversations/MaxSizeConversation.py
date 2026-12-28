@@ -1,15 +1,15 @@
 from typing import Literal
 
-from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.conversations.ConversationBase import ConversationBase
-from swarmauri_core.conversations.IMaxSize import IMaxSize
+from swarmauri_base.conversations.ConversationMaxSizeMixin import (
+    ConversationMaxSizeMixin,
+)
 from swarmauri_core.messages.IMessage import IMessage
 
 
 @ComponentBase.register_type(ConversationBase, "MaxSizeConversation")
-class MaxSizeConversation(IMaxSize, ConversationBase):
-    max_size: int = Field(default=2, gt=1)
+class MaxSizeConversation(ConversationMaxSizeMixin, ConversationBase):
     type: Literal["MaxSizeConversation"] = "MaxSizeConversation"
 
     def add_message(self, message: IMessage):

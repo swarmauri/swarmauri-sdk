@@ -8,20 +8,15 @@ import secrets
 from typing import ClassVar, Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.mre_crypto.MreCryptoBase import MreCryptoBase
-from swarmauri_core.crypto.types import (
-    KeyUse,
-    KeyRef,
-    KeyType,
-    ExportPolicy,
+from swarmauri_base.crypto.enums import KeyUse, KeyType, ExportPolicy
+from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_base.crypto.errors import (
     IntegrityError,
     PermissionDenied,
     UnsupportedAlgorithm,
 )
-from swarmauri_core.mre_crypto.types import (
-    MultiRecipientEnvelope,
-    RecipientInfo,
-    MreMode,
-)
+from swarmauri_mrerecords_default import MultiRecipientEnvelope, RecipientInfo
+from swarmauri_base.mre_crypto.enums import MreMode
 from swarmauri_crypto_openssl.native import (
     aead,
     generate,

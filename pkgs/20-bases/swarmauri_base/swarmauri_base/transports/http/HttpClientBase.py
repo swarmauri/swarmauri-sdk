@@ -8,6 +8,7 @@ from swarmauri_core.transports.i_http_client import IHttpClient
 from swarmauri_base.ComponentBase import ComponentBase
 
 
+@ComponentBase.register_model()
 class HttpClientBase(IHttpClient, ComponentBase, ABC):
     base_url: str | None = None
     default_headers: dict[str, str] = Field(default_factory=dict)

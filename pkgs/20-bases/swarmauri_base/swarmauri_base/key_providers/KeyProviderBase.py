@@ -10,17 +10,14 @@ from typing import Literal
 from urllib.parse import parse_qs
 
 from pydantic import Field
-from swarmauri_core.crypto.types import (
-    ExportPolicy,
-    KeyRef,
-    KeyType,
-    KeyUse,
-)
+from swarmauri_core.crypto.ICryptoKeyRef import ICryptoKeyRef
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
 
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
+@ComponentBase.register_model()
 class KeyProviderBase(IKeyProvider, ComponentBase):
     """Base class for key providers within the Swarmauri ecosystem."""
 
@@ -38,22 +35,6 @@ class KeyProviderBase(IKeyProvider, ComponentBase):
     ) -> str:
         data = public or material or (kid.encode("utf-8") if kid else b"")
         return hashlib.sha256(data).hexdigest()
-
-    async def get_key_by_ref(
-        self,
-        key_ref: str,
-        *,
-        include_secret: bool = False,
-    ) -> KeyRef:
-        """
-        Resolve simple URI-style key references into :class:`KeyRef` objects.
-
-        Subclasses must implement provider-specific resolution logic.
-        """
-
-        raise NotImplementedError(
-            "get_key_by_ref must be implemented by subclasses"
-        )
 
     # ------------------------------------------------------------------
     def _split_path_params(self, spec: str) -> tuple[Path, dict[str, str]]:
@@ -88,13 +69,14 @@ class KeyProviderBase(IKeyProvider, ComponentBase):
         chain: Iterable[object] | None,
         *,
         include_secret: bool,
+        key_ref_factory: Callable[..., ICryptoKeyRef],
         tags: dict[str, str] | None = None,
         key_type: KeyType | None = None,
         export_public: Callable[[object], bytes | None] | None = None,
         export_private: Callable[[object], bytes | None] | None = None,
         export_chain: Callable[[object], bytes | None] | None = None,
-    ) -> KeyRef:
-        """Construct a :class:`KeyRef` from provider-specific key material.
+    ) -> ICryptoKeyRef:
+        """Construct a :class:`ICryptoKeyRef` from provider-specific key material.
 
         Parameters
         ----------
@@ -107,14 +89,16 @@ class KeyProviderBase(IKeyProvider, ComponentBase):
             Optional iterable describing the certificate chain or related
             metadata. Items are expected to already be ``bytes`` objects unless
             ``export_chain`` is provided.
+        key_ref_factory:
+            Concrete key reference constructor supplied by the provider.
         include_secret:
-            When ``True`` the resulting :class:`KeyRef` will contain private
+            When ``True`` the resulting :class:`ICryptoKeyRef` will contain private
             key
             material. Providers MUST supply ``export_private`` if the private
             material is not directly representable without additional
             dependencies.
         tags:
-            Additional tags to merge into the returned :class:`KeyRef`.
+            Additional tags to merge into the returned :class:`ICryptoKeyRef`.
         key_type:
             Explicit key type override. When omitted ``_infer_key_type`` is
             used
@@ -150,10 +134,10 @@ class KeyProviderBase(IKeyProvider, ComponentBase):
         if tags:
             merged_tags.update(tags)
 
-        return KeyRef(
+        return key_ref_factory(
             kid=kid,
             version=1,
-            type=resolved_key_type,
+            key_type=resolved_key_type,
             uses=(KeyUse.SIGN, KeyUse.VERIFY),
             export_policy=export_policy,
             material=material,
@@ -166,7 +150,8 @@ class KeyProviderBase(IKeyProvider, ComponentBase):
         jwk: dict[str, object],
         *,
         include_secret: bool,
-    ) -> KeyRef:
+        key_ref_factory: Callable[..., ICryptoKeyRef],
+    ) -> ICryptoKeyRef:
         kid_hint = jwk.get("kid") if isinstance(jwk.get("kid"), str) else None
         key_type = self._infer_key_type_from_jwk(jwk)
         public_jwk = {
@@ -181,10 +166,10 @@ class KeyProviderBase(IKeyProvider, ComponentBase):
             material = json.dumps(jwk, sort_keys=True).encode("utf-8")
             export_policy = ExportPolicy.SECRET_WHEN_ALLOWED
         kid = kid_hint or self._fingerprint(public=public_bytes)
-        return KeyRef(
+        return key_ref_factory(
             kid=kid,
             version=1,
-            type=key_type,
+            key_type=key_type,
             uses=(KeyUse.SIGN, KeyUse.VERIFY),
             export_policy=export_policy,
             material=material,

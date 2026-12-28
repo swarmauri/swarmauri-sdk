@@ -1,7 +1,7 @@
 import asyncio
 
 
-from swarmauri_core.crypto.types import JWAAlg
+from swarmauri_base.crypto.enums import JWAAlg
 from swarmauri_tokens_tlsboundjwt import (
     TlsBoundJWTTokenService,
     x5tS256_from_der,

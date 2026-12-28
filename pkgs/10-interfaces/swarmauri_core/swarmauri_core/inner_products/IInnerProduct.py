@@ -1,11 +1,8 @@
-import logging
 from abc import ABC, abstractmethod
 from typing import Callable, TypeVar, Union
 
 from swarmauri_core.vectors.IVector import IVector
 
-# Configure logging
-logger = logging.getLogger(__name__)
 
 T = TypeVar("T")
 Vector = TypeVar("Vector", bound="IVector")

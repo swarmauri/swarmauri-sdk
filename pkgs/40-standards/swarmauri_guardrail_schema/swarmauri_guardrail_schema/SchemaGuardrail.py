@@ -7,7 +7,8 @@ from referencing import Registry
 from referencing.exceptions import Unresolvable
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails import GuardrailBase
-from swarmauri_core.guardrails import GuardrailContext, GuardrailResult
+from swarmauri_core.guardrails import IGuardrailContext, IGuardrailResult
+from swarmauri_guardrailrecords_default import GuardrailResult
 
 
 @ComponentBase.register_type(GuardrailBase, "SchemaGuardrail")
@@ -30,7 +31,7 @@ class SchemaGuardrail(GuardrailBase):
             self.json_schema, registry=Registry()
         )
 
-    def evaluate(self, context: GuardrailContext) -> GuardrailResult:
+    def evaluate(self, context: IGuardrailContext) -> IGuardrailResult:
         value = context.input if self.target == "input" else context.output
         try:
             valid = self._validator.is_valid(value)

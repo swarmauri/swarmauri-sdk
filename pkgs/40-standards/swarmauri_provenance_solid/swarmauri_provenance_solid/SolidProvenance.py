@@ -13,7 +13,7 @@ from hashlib import sha256
 import re
 import httpx
 from pydantic import Field, InstanceOf
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
 from swarmauri_core.provenance import (
     IProvenance,
     SignedArtifact,

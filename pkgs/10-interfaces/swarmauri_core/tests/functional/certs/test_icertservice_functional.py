@@ -1,18 +1,19 @@
+from unittest.mock import Mock
 import pytest
 
 from swarmauri_core.certs.ICertService import ICertService, SubjectSpec
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_core.crypto import ICryptoKeyRef
 
 
 class DummyCertService(ICertService):
     def supports(self):  # pragma: no cover - trivial
         return {"features": ("csr",)}
 
-    async def create_csr(self, key: KeyRef, subject: SubjectSpec, **kw):
+    async def create_csr(self, key: ICryptoKeyRef, subject: SubjectSpec, **kw):
         return b"csr"
 
     async def create_self_signed(
-        self, key: KeyRef, subject: SubjectSpec, **kw
+        self, key: ICryptoKeyRef, subject: SubjectSpec, **kw
     ):
         return b"cert"
 
@@ -30,13 +31,7 @@ class DummyCertService(ICertService):
 @pytest.mark.asyncio
 async def test_dummy_create_csr() -> None:
     svc = DummyCertService()
-    key = KeyRef(
-        kid="k1",
-        version=1,
-        type=KeyType.ED25519,
-        uses=(KeyUse.SIGN,),
-        export_policy=ExportPolicy.PUBLIC_ONLY,
-    )
+    key = Mock(spec=ICryptoKeyRef)
     subject: SubjectSpec = {"CN": "test"}
     csr = await svc.create_csr(key, subject)
     assert csr == b"csr"

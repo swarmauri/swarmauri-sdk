@@ -3,7 +3,8 @@ from swarmauri_pop_wimse import WimseVerifier
 
 from swarmauri_pop_wimse import WimseSigner
 from swarmauri_crypto_openssl.native import generate, signature
-from swarmauri_core.pop import HttpParts, CnfBinding, BindType
+from swarmauri_poprecords_default import HttpParts, CnfBinding
+from swarmauri_base.pop.enums import BindType
 import base64
 import hashlib
 import json
@@ -56,7 +57,7 @@ async def test_provider():
     )
     replay = DemoReplay()
     await provider.verify_http(req, cnf, replay=replay, extras=extras)
-    from swarmauri_core.pop import PoPVerificationError
+    from swarmauri_base.pop.errors import PoPVerificationError
     from dataclasses import replace
 
     with pytest.raises(PoPVerificationError):

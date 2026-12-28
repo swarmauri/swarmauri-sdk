@@ -2,13 +2,12 @@
 
 import json
 from collections.abc import Awaitable, Callable
-from dataclasses import asdict
 from typing import Literal
 
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.decisions import DecisionProviderBase
-from swarmauri_core.decisions import Decision
+from swarmauri_decisionrecords_default import Decision
 
 
 @ComponentBase.register_type(DecisionProviderBase, "LLMDecisionProvider")
@@ -27,7 +26,7 @@ class LLMDecisionProvider(DecisionProviderBase):
                     "clarify or confirm, provide a nonempty "
                     "question. Return null to abstain."
                 ),
-                "observation": asdict(observation),
+                "observation": observation.to_payload(),
             }
         )
         data = json.loads(await self.complete(prompt))

@@ -18,7 +18,8 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
     Ed25519PublicKey,
 )
 from pydantic import AnyUrl, TypeAdapter, field_validator, Field
-from swarmauri_core.crypto.types import KeyRef, KeyType
+from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_base.crypto.enums import KeyType
 from swarmauri_core.provenance import SignedArtifact
 from swarmauri_base.provenance.DetachedProvenanceBase import (
     DetachedProvenanceBase,

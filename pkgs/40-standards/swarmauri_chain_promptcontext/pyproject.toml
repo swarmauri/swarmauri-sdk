@@ -15,7 +15,10 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["swarmauri_base>=0.11.1,<0.12"]
+dependencies = [
+    "swarmauri_chain_chainstep",
+    "swarmauri_prompt_promptmatrix",
+"swarmauri_base>=0.11.1,<0.12"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
@@ -25,6 +28,8 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 PromptContextChain = "swarmauri_chain_promptcontext:PromptContextChain"
 
 [tool.uv.sources]
+swarmauri_chain_chainstep = { workspace = true }
+swarmauri_prompt_promptmatrix = { workspace = true }
 swarmauri_base = { workspace = true }
 
 [tool.readme_standards]

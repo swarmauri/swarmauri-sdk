@@ -2,13 +2,21 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from swarmauri_core.skills.ISkill import ISkill
 from swarmauri_core.skills.ISkillLoader import ISkillLoader
 
 from swarmauri_base.ComponentBase import ComponentBase
 
 
+@ComponentBase.register_model()
 class SkillLoaderBase(ISkillLoader, ComponentBase):
     """Shared provider-neutral loader helpers."""
+
+    def activate(
+        self, source: str | Path, skill_name: str | None = None
+    ) -> ISkill:
+        """Load the selected bundle through this loader."""
+        return self.load(source, skill_name=skill_name)
 
     @staticmethod
     def resolve_root(path: str | Path) -> Path:

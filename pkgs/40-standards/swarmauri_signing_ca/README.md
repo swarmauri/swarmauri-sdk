@@ -50,7 +50,7 @@ Choose `swarmauri_signing_ca` when your integration needs certificate authority 
 
 - Deterministic JSON canonicalization for envelopes (JSON is the supported canon).
 - Detached signature support for Ed25519, ECDSA (P-256 and compatible curves), and RSA-PSS/RS256.
-- Accepts PEM-encoded private keys or pre-instantiated cryptography objects via `KeyRef`.
+- Accepts PEM-encoded private keys or pre-instantiated cryptography objects via `CryptoKeyRef`.
 - X.509 helpers for issuing self-signed certificates, signing CSRs, and verifying simple chains.
 - Advertises the `multi`, `detached_only`, and `x509` features under the `swarmauri.signings` entry point as `CASigner`.
 
@@ -113,7 +113,7 @@ number of signatures validates against the supplied key material.
 Beyond detached signatures, `CASigner` assists with certificate authority tasks:
 
 - `issue_self_signed` ? build a CA or leaf certificate directly from a
-  `KeyRef` and subject mapping.
+  `CryptoKeyRef` and subject mapping.
 - `create_csr` ? generate a certificate signing request complete with SAN and
   key-usage extensions.
 - `sign_csr` ? issue certificates from CSRs using an existing CA key and
@@ -122,7 +122,7 @@ Beyond detached signatures, `CASigner` assists with certificate authority tasks:
   trust anchors with basic time and CA checks.
 
 These helpers rely on the same key-loading logic demonstrated in the quickstart,
-so PEM-encoded keys or `KeyRef.tags["crypto_obj"]` objects both work seamlessly.
+so PEM-encoded keys or `CryptoKeyRef.tags["crypto_obj"]` objects both work seamlessly.
 
 #### Example
 
@@ -135,7 +135,8 @@ import asyncio
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ed25519
 
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef
 from swarmauri_signing_ca import CASigner
 
 
@@ -143,10 +144,10 @@ async def main() -> None:
     signer = CASigner()
 
     private_key = ed25519.Ed25519PrivateKey.generate()
-    key_ref = KeyRef(
+    key_ref = CryptoKeyRef(
         kid="demo-ed25519",
         version=1,
-        type=KeyType.ED25519,
+        key_type=KeyType.ED25519,
         uses=(KeyUse.SIGN,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=private_key.private_bytes(
@@ -197,7 +198,8 @@ import asyncio
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ed25519
 
-from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef
 from swarmauri_signing_ca import CASigner
 
 
@@ -205,10 +207,10 @@ async def main() -> None:
     signer = CASigner()
 
     private_key = ed25519.Ed25519PrivateKey.generate()
-    key_ref = KeyRef(
+    key_ref = CryptoKeyRef(
         kid="demo-ed25519",
         version=1,
-        type=KeyType.ED25519,
+        key_type=KeyType.ED25519,
         uses=(KeyUse.SIGN,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=private_key.private_bytes(

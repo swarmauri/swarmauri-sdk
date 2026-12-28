@@ -9,10 +9,10 @@ Implements the ICrypto contract using:
 
 Notes
 -----
-- For wrap/encrypt_for_many/seal, ``KeyRef.public`` must contain an
+- For wrap/encrypt_for_many/seal, ``CryptoKeyRef.public`` must contain an
   ASCII-armored
   OpenPGP public key (as produced by ``gpg --armor --export``)
-- For unwrap/unseal, ``KeyRef.material`` must contain an ASCII-armored OpenPGP
+- For unwrap/unseal, ``key.material`` must contain an ASCII-armored OpenPGP
   private key (as produced by ``gpg --armor --export-secret-keys``)
 - Sealed mode ("OpenPGP-SEAL") does not bind AAD and produces per-recipient
   ciphertexts (shared nonce/ct/tag are empty in MultiRecipientEnvelope).
@@ -28,15 +28,11 @@ from enum import Enum
 import gnupg
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-from swarmauri_core.crypto.types import (
-    AEADCiphertext,
-    Alg,
-    MultiRecipientEnvelope,
-    RecipientInfo,
-    UnsupportedAlgorithm,
-    WrappedKey,
-    KeyRef,  # re-exported name used in ICrypto
-)
+from swarmauri_core.crypto import IAEADCiphertext, IWrappedKey, ICryptoKeyRef
+from swarmauri_cryptorecords_default import AEADCiphertext, WrappedKey
+from swarmauri_core.crypto.types import Alg
+from swarmauri_base.crypto.errors import UnsupportedAlgorithm
+from swarmauri_mrerecords_default import MultiRecipientEnvelope, RecipientInfo
 
 from swarmauri_base.crypto.CryptoBase import CryptoBase
 from swarmauri_base.ComponentBase import ComponentBase
@@ -79,13 +75,13 @@ class PGPCrypto(CryptoBase):
 
     async def encrypt(
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         pt: bytes,
         *,
         alg: Optional[Alg] = None,
         aad: Optional[bytes] = None,
         nonce: Optional[bytes] = None,
-    ) -> AEADCiphertext:
+    ) -> IAEADCiphertext:
         alg = self._normalize_aead_alg(alg)
         if alg != _AEAD_DEFAULT:
             raise UnsupportedAlgorithm(f"Unsupported AEAD algorithm: {alg}")
@@ -116,8 +112,8 @@ class PGPCrypto(CryptoBase):
 
     async def decrypt(
         self,
-        key: KeyRef,
-        ct: AEADCiphertext,
+        key: ICryptoKeyRef,
+        ct: IAEADCiphertext,
         *,
         aad: Optional[bytes] = None,
     ) -> bytes:
@@ -138,7 +134,7 @@ class PGPCrypto(CryptoBase):
 
     async def seal(
         self,
-        recipient: KeyRef,
+        recipient: ICryptoKeyRef,
         pt: bytes,
         *,
         alg: Optional[Alg] = _SEAL_ALG,
@@ -170,7 +166,7 @@ class PGPCrypto(CryptoBase):
 
     async def unseal(
         self,
-        recipient_priv: KeyRef,
+        recipient_priv: ICryptoKeyRef,
         sealed: bytes,
         *,
         alg: Optional[Alg] = _SEAL_ALG,
@@ -211,7 +207,7 @@ class PGPCrypto(CryptoBase):
 
     async def encrypt_for_many(
         self,
-        recipients: Iterable[KeyRef],
+        recipients: Iterable[ICryptoKeyRef],
         pt: bytes,
         *,
         enc_alg: Optional[Alg] = None,
@@ -335,12 +331,12 @@ class PGPCrypto(CryptoBase):
 
     async def wrap(
         self,
-        kek: KeyRef,
+        kek: ICryptoKeyRef,
         *,
         dek: Optional[bytes] = None,
         wrap_alg: Optional[Alg] = None,
         nonce: Optional[bytes] = None,
-    ) -> WrappedKey:
+    ) -> IWrappedKey:
         wrap_alg = wrap_alg or _WRAP_ALG
         if wrap_alg != _WRAP_ALG:
             raise UnsupportedAlgorithm(f"Unsupported wrap_alg: {wrap_alg}")
@@ -377,7 +373,7 @@ class PGPCrypto(CryptoBase):
             wrapped=bytes(enc.data),
         )
 
-    async def unwrap(self, kek: KeyRef, wrapped: WrappedKey) -> bytes:
+    async def unwrap(self, kek: ICryptoKeyRef, wrapped: IWrappedKey) -> bytes:
         if wrapped.wrap_alg != _WRAP_ALG:
             raise UnsupportedAlgorithm(
                 f"Unsupported wrap_alg: {wrapped.wrap_alg}"

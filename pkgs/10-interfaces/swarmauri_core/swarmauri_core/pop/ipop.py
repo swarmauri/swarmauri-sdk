@@ -1,10 +1,14 @@
 from __future__ import annotations
 
+from swarmauri_core.pop.vocabulary import IPoPKindValue
+import enum
 from abc import ABC, abstractmethod
-from dataclasses import dataclass
+from .IPoPVerifyPolicy import IPoPVerifyPolicy as IPoPVerifyPolicy
+
 from typing import Iterable, Mapping, Protocol
 
-from .types import BindType, CnfBinding, Feature, HttpParts, PoPKind
+from .types import IHttpParts
+from .ICnfBinding import ICnfBinding
 
 
 class ReplayHooks(Protocol):
@@ -20,34 +24,7 @@ class KeyResolver(Protocol):
 
     def by_kid(self, kid: bytes) -> object | None: ...
 
-    def by_thumb(self, bind: CnfBinding) -> object | None: ...
-
-
-@dataclass(frozen=True)
-class VerifyPolicy:
-    """Runtime policy controls applied during PoP verification."""
-
-    alg_allow: Iterable[str] = ()
-    max_skew_s: int = 300
-    require_ath: bool = False
-    require_bind: BindType | None = None
-    htu_exact: bool = False
-
-
-class PoPError(Exception):
-    """Base class for PoP verification errors."""
-
-
-class PoPParseError(PoPError):
-    """Raised when a proof artefact cannot be parsed."""
-
-
-class PoPBindingError(PoPError):
-    """Raised when proof confirmation data does not match the access token."""
-
-
-class PoPVerificationError(PoPError):
-    """Raised when a proof fails semantic or cryptographic checks."""
+    def by_thumb(self, bind: ICnfBinding) -> object | None: ...
 
 
 class IPoPVerifier(ABC):
@@ -56,10 +33,10 @@ class IPoPVerifier(ABC):
 
     @property
     @abstractmethod
-    def kind(self) -> PoPKind: ...
+    def kind(self) -> IPoPKindValue: ...
 
     @abstractmethod
-    def features(self) -> Feature: ...
+    def features(self) -> enum.Flag: ...
 
     @abstractmethod
     def algs(self) -> Iterable[str]: ...
@@ -67,10 +44,10 @@ class IPoPVerifier(ABC):
     @abstractmethod
     async def verify_http(
         self,
-        req: HttpParts,
-        cnf: CnfBinding,
+        req: IHttpParts,
+        cnf: ICnfBinding,
         *,
-        policy: VerifyPolicy = VerifyPolicy(),
+        policy: IPoPVerifyPolicy | None = None,
         replay: ReplayHooks | None = None,
         keys: KeyResolver | None = None,
         extras: Mapping[str, object] | None = None,

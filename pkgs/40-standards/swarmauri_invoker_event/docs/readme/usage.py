@@ -1,14 +1,13 @@
 """Run the event invocation example locally."""
 
 import asyncio
-from dataclasses import replace
 
-from swarmauri_core.invocations import (
+from swarmauri_invocationrecords_default import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 from swarmauri_invoker_event import EventInvoker
 
 
@@ -39,7 +38,7 @@ async def main():
     event = await queue.get()
     print(event.topic, event.request.arguments["resource"])
 
-    await invoker.invoke(replace(request, invocation_id="call-2"), context)
+    await invoker.invoke(request.revised(invocation_id="call-2"), context)
     print((await queue.get()).request.invocation_id)
 
 

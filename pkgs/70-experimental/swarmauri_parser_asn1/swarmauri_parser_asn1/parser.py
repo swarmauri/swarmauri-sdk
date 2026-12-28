@@ -1,34 +1,16 @@
 from __future__ import annotations
 from importlib import resources
 from pathlib import Path
+from typing import Literal
 import json
 from lark import Lark
 from .transformer import Asn1ToIR
 from .der_codec import decode_value
 from .ir import Schema
 
-# If swarmauri SDK is present, these imports work; otherwise they are only
-# needed when used via SDK.
-try:
-    from swarmauri_core.parsers import ParserBase
-    from swarmauri.documents import Document
-    from swarmauri_base import ComponentBase
-except Exception:
-    # Minimal fallbacks for standalone demo
-    class ParserBase: ...
-
-    class Document:
-        def __init__(self, content: str, metadata: dict | None = None):
-            self.content = content
-            self.metadata = metadata or {}
-
-    class ComponentBase:
-        @staticmethod
-        def register_type(base, name):
-            def deco(cls):
-                return cls
-
-            return deco
+from swarmauri_base.ComponentBase import ComponentBase
+from swarmauri_base.parsers.ParserBase import ParserBase
+from swarmauri_document_default import Document
 
 
 GRAMMAR_PACKAGE = "swarmauri_parser_asn1.grammar"
@@ -50,6 +32,8 @@ class ASN1Parser(ParserBase):
     - Parses .asn modules into an IR
     - Decodes DER bytes into a JSON content Document
     """
+
+    type: Literal["ASN1Parser"] = "ASN1Parser"
 
     def __init__(self, asn1_files: list[str]):
         super().__init__()

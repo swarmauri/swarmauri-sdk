@@ -48,7 +48,7 @@ Choose `swarmauri_certs_self_signed` when your integration needs self-signed cer
 - Issue PEM (default) or DER encoded self-signed certificates from existing private keys.
 - Populate subjects, subject alternative names, name constraints, and key usage extensions via simple dictionaries.
 - Convenience constructors for common TLS server and mTLS client certificates.
-- Automatically reuse a passphrase stored in `KeyRef.tags["passphrase"]` when loading encrypted keys.
+- Automatically reuse a passphrase stored in `CryptoKeyRef.tags["passphrase"]` when loading encrypted keys.
 
 ### Non-Goals
 
@@ -90,7 +90,7 @@ poetry add swarmauri_certs_self_signed
 
 ### Quick Start
 
-`SelfSignedCertificate` operates on a `KeyRef` whose `material` holds the PEM encoded private key. The example below generates an Ed25519 key, issues a TLS server certificate with DNS subject alternative names, and prints the PEM header of the resulting certificate.
+`SelfSignedCertificate` operates on a `CryptoKeyRef` whose `material` holds the PEM encoded private key. The example below generates an Ed25519 key, issues a TLS server certificate with DNS subject alternative names, and prints the PEM header of the resulting certificate.
 
 
 The builder automatically mirrors the TLS server defaults: the subject common name is set from `common_name`, all DNS names are added to the SAN extension, and the certificate is valid for 397 days unless overridden. Set `output_der=True` on the builder to receive DER encoded bytes instead of PEM.
@@ -104,12 +104,8 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ed25519
 
-from swarmauri_core.crypto.types import (
-    ExportPolicy,
-    KeyRef,
-    KeyType,
-    KeyUse,
-)
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef
 from swarmauri_certs_self_signed import SelfSignedCertificate
 
 private_key = ed25519.Ed25519PrivateKey.generate()
@@ -119,10 +115,10 @@ private_bytes = private_key.private_bytes(
     encryption_algorithm=serialization.NoEncryption(),
 )
 
-key_ref = KeyRef(
+key_ref = CryptoKeyRef(
     kid="example-ed25519",
     version=1,
-    type=KeyType.ED25519,
+    key_type=KeyType.ED25519,
     uses=(KeyUse.SIGN,),
     export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
     material=private_bytes,
@@ -155,12 +151,8 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ed25519
 
-from swarmauri_core.crypto.types import (
-    ExportPolicy,
-    KeyRef,
-    KeyType,
-    KeyUse,
-)
+from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
+from swarmauri_cryptorecords_default import CryptoKeyRef
 from swarmauri_certs_self_signed import SelfSignedCertificate
 
 private_key = ed25519.Ed25519PrivateKey.generate()
@@ -170,10 +162,10 @@ private_bytes = private_key.private_bytes(
     encryption_algorithm=serialization.NoEncryption(),
 )
 
-key_ref = KeyRef(
+key_ref = CryptoKeyRef(
     kid="example-ed25519",
     version=1,
-    type=KeyType.ED25519,
+    key_type=KeyType.ED25519,
     uses=(KeyUse.SIGN,),
     export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
     material=private_bytes,

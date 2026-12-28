@@ -16,9 +16,10 @@ from cryptography.hazmat.primitives.serialization import (
 )
 
 from swarmauri_tokens_paseto_v4 import PasetoV4TokenService
-from swarmauri_core.crypto.types import KeyRef, KeyType, KeyUse, ExportPolicy
+from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 from swarmauri_core.key_providers.IKeyProvider import IKeyProvider
-from swarmauri_core.key_providers.types import KeyAlg
+from swarmauri_base.key_providers.enums import KeyAlg
 
 
 class DummyKeyProvider(IKeyProvider):
@@ -26,10 +27,10 @@ class DummyKeyProvider(IKeyProvider):
         self.sk = Ed25519PrivateKey.generate()
         self.sym = os.urandom(32)
         self._refs = {
-            "ed1": KeyRef(
+            "ed1": CryptoKeyRef(
                 kid="ed1",
                 version=1,
-                type=KeyType.ED25519,
+                key_type=KeyType.ED25519,
                 uses=(KeyUse.SIGN, KeyUse.VERIFY),
                 export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
                 material=self.sk.private_bytes(
@@ -40,10 +41,10 @@ class DummyKeyProvider(IKeyProvider):
                 ),
                 tags={"alg": KeyAlg.ED25519.value},
             ),
-            "sym1": KeyRef(
+            "sym1": CryptoKeyRef(
                 kid="sym1",
                 version=1,
-                type=KeyType.SYMMETRIC,
+                key_type=KeyType.SYMMETRIC,
                 uses=(KeyUse.ENCRYPT, KeyUse.DECRYPT),
                 export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
                 material=self.sym,

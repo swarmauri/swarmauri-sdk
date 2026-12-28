@@ -1,5 +1,5 @@
 import re
-from typing import Any, Literal
+from typing import Any, ClassVar, Literal
 
 import numpy as np
 from pydantic import Field
@@ -22,6 +22,8 @@ from swarmauri_base.prompts.PromptMatrixBase import PromptMatrixBase
 class PromptContextChainBase(
     IChainDependencyResolver, ChainContextBase, ComponentBase
 ):
+    matrix_factory: ClassVar[type[PromptMatrixBase]]
+    step_factory: ClassVar[type[ChainStepBase]]
     prompt_matrix: PromptMatrixBase
     agents: list[SubclassUnion[AgentBase]] = Field(default_factory=list)
     context: dict[str, Any] = Field(default_factory=dict)
@@ -36,7 +38,7 @@ class PromptContextChainBase(
         super().__init__(**data)
         # Now that the instance is created, we can safely access
         # `prompt_matrix.shape`
-        self.response_matrix = PromptMatrixBase(
+        self.response_matrix = self.matrix_factory(
             matrix=[
                 [None for _ in range(self.prompt_matrix.shape[1])]
                 for _ in range(self.prompt_matrix.shape[0])
@@ -150,7 +152,7 @@ class PromptContextChainBase(
                     if prompt:
                         # Using a unique reference string
                         ref = f"Agent_{j}_Step_{i}_response"
-                        step = ChainStepBase(
+                        step = self.step_factory(
                             key=f"Agent_{j}_Step_{i}",
                             method=self._execute_prompt,
                             args=[j, prompt, ref],

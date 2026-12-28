@@ -5,12 +5,11 @@ from __future__ import annotations
 import base64
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence
 
-from swarmauri_core.mre_crypto.types import (
-    MultiRecipientEnvelope,
-    RecipientId,
-    MreMode,
-)
-from swarmauri_core.crypto.types import Alg, KeyRef
+from swarmauri_core.mre_crypto import IMultiRecipientEnvelope
+from swarmauri_core.mre_crypto.types import RecipientId
+from swarmauri_base.mre_crypto.enums import MreMode
+from swarmauri_core.crypto.types import Alg
+from swarmauri_core.crypto import ICryptoKeyRef
 from swarmauri_base.mre_crypto.MreCryptoBase import MreCryptoBase
 from swarmauri_base.ComponentBase import ComponentBase
 
@@ -29,7 +28,7 @@ def _ensure_pgpy() -> None:
         )
 
 
-def _load_pubkey(ref: KeyRef) -> "pgpy.PGPKey":
+def _load_pubkey(ref: ICryptoKeyRef) -> "pgpy.PGPKey":
     _ensure_pgpy()
     if isinstance(ref, dict):
         kind = ref.get("kind")
@@ -42,7 +41,7 @@ def _load_pubkey(ref: KeyRef) -> "pgpy.PGPKey":
 
 
 def _load_privkey(
-    ref: KeyRef, passphrase: Optional[bytes | str]
+    ref: ICryptoKeyRef, passphrase: Optional[bytes | str]
 ) -> "pgpy.PGPKey":
     _ensure_pgpy()
     if isinstance(ref, dict):
@@ -103,7 +102,7 @@ class PGPSealMreCrypto(MreCryptoBase):
 
     async def encrypt_for_many(
         self,
-        recipients: Sequence[KeyRef],
+        recipients: Sequence[ICryptoKeyRef],
         pt: bytes,
         *,
         payload_alg: Optional[Alg] = None,
@@ -112,7 +111,7 @@ class PGPSealMreCrypto(MreCryptoBase):
         aad: Optional[bytes] = None,
         shared: Optional[Mapping[str, bytes]] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> MultiRecipientEnvelope:
+    ) -> IMultiRecipientEnvelope:
         _ensure_pgpy()
         m = (
             MreMode(mode)
@@ -137,7 +136,7 @@ class PGPSealMreCrypto(MreCryptoBase):
             _make_sealed_recipient(rid, _pgp_encrypt_bytes_for(pk, pt))
             for rid, pk in zip(rids, pubs)
         ]
-        env: MultiRecipientEnvelope = {
+        env: IMultiRecipientEnvelope = {
             "mode": MreMode.SEALED_PER_RECIPIENT.value,
             "recipient_alg": "OpenPGP-SEAL",
             "payload": {"kind": "sealed_per_recipient"},
@@ -149,8 +148,8 @@ class PGPSealMreCrypto(MreCryptoBase):
 
     async def open_for(
         self,
-        my_identity: KeyRef,
-        env: MultiRecipientEnvelope,
+        my_identity: ICryptoKeyRef,
+        env: IMultiRecipientEnvelope,
         *,
         aad: Optional[bytes] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -180,8 +179,8 @@ class PGPSealMreCrypto(MreCryptoBase):
 
     async def open_for_many(
         self,
-        my_identities: Sequence[KeyRef],
-        env: MultiRecipientEnvelope,
+        my_identities: Sequence[ICryptoKeyRef],
+        env: IMultiRecipientEnvelope,
         *,
         aad: Optional[bytes] = None,
         opts: Optional[Mapping[str, object]] = None,
@@ -199,13 +198,13 @@ class PGPSealMreCrypto(MreCryptoBase):
 
     async def rewrap(
         self,
-        env: MultiRecipientEnvelope,
+        env: IMultiRecipientEnvelope,
         *,
-        add: Optional[Sequence[KeyRef]] = None,
+        add: Optional[Sequence[ICryptoKeyRef]] = None,
         remove: Optional[Sequence[RecipientId]] = None,
         recipient_alg: Optional[Alg] = None,
         opts: Optional[Mapping[str, object]] = None,
-    ) -> MultiRecipientEnvelope:
+    ) -> IMultiRecipientEnvelope:
         _ensure_pgpy()
         if env.get("mode") != MreMode.SEALED_PER_RECIPIENT.value:
             raise ValueError(
@@ -214,7 +213,7 @@ class PGPSealMreCrypto(MreCryptoBase):
 
         add = add or ()
         remove_ids = set(remove or ())
-        new_env: MultiRecipientEnvelope = {k: v for k, v in env.items()}
+        new_env: IMultiRecipientEnvelope = {k: v for k, v in env.items()}
         current_entries: List[Dict[str, Any]] = list(
             new_env.get("recipients", [])
         )

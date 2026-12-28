@@ -100,9 +100,9 @@ poetry add /path/to/swarmauri_guard_modelprovider
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guard_modelprovider/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_core.guardrails import (
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_guardrailrecords_default import (
     GuardrailResult,
-    IGuardrail,
     ModelProviderGuardrailContext,
 )
 from swarmauri_guard_modelprovider import ModelProviderGuard
@@ -140,9 +140,9 @@ Use provider_names to restrict the guard by provider_name. Omit the filter to ac
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_guard_modelprovider/docs/readme/usage.py).
 
 ```python
-from swarmauri_core.guardrails import (
+from swarmauri_core.guardrails import IGuardrail
+from swarmauri_guardrailrecords_default import (
     GuardrailResult,
-    IGuardrail,
     ModelProviderGuardrailContext,
 )
 from swarmauri_guard_modelprovider import ModelProviderGuard

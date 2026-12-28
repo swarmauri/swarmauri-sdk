@@ -3,15 +3,15 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Iterable, Mapping
 
-from ..crypto.types import KeyRef
-from .types import KeySpec
+from swarmauri_core.crypto.ICryptoKeyRef import ICryptoKeyRef
+from .IKeySpec import IKeySpec
 
 
 class IKeyProvider(ABC):
     """Stable, minimal surface for key lifecycle and randomness/KDF utilities.
 
     Implementations MUST populate the ``fingerprint`` attribute on returned
-    :class:`~swarmauri_core.crypto.types.KeyRef` instances. The fingerprint is
+    :class:`~swarmauri_core.crypto.types.ICryptoKeyRef` instances. The fingerprint is
         a
     provider-defined stable identifier derived from the key's material or
     public
@@ -23,23 +23,23 @@ class IKeyProvider(ABC):
         """Return capability map for this provider."""
 
     @abstractmethod
-    async def create_key(self, spec: KeySpec) -> KeyRef:
-        """Generate a new key and return a :class:`KeyRef`."""
+    async def create_key(self, spec: IKeySpec) -> ICryptoKeyRef:
+        """Generate a new key and return a :class:`ICryptoKeyRef`."""
 
     @abstractmethod
     async def import_key(
         self,
-        spec: KeySpec,
+        spec: IKeySpec,
         material: bytes,
         *,
         public: bytes | None = None,
-    ) -> KeyRef:
-        """Import an existing key and return its :class:`KeyRef`."""
+    ) -> ICryptoKeyRef:
+        """Import an existing key and return its :class:`ICryptoKeyRef`."""
 
     @abstractmethod
     async def rotate_key(
         self, kid: str, *, spec_overrides: dict | None = None
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         """Create a new version for an existing key."""
 
     @abstractmethod
@@ -53,20 +53,8 @@ class IKeyProvider(ABC):
         version: int | None = None,
         *,
         include_secret: bool = False,
-    ) -> KeyRef:
-        """Fetch a :class:`KeyRef` for the given key id/version."""
-
-    async def get_key_by_ref(
-        self,
-        key_ref: str,
-        *,
-        include_secret: bool = False,
-    ) -> KeyRef:
-        """Resolve an opaque key reference into a :class:`KeyRef` instance."""
-
-        raise NotImplementedError(
-            "get_key_by_ref() is not implemented for this provider"
-        )
+    ) -> ICryptoKeyRef:
+        """Fetch a :class:`ICryptoKeyRef` for the given key id/version."""
 
     @abstractmethod
     async def list_versions(self, kid: str) -> tuple[int, ...]:

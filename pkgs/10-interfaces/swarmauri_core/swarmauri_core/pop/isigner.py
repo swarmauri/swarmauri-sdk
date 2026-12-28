@@ -1,9 +1,8 @@
 from __future__ import annotations
 
+from swarmauri_core.pop.vocabulary import IPoPKindValue
 from abc import ABC, abstractmethod
 from typing import Mapping
-
-from .types import PoPKind
 
 
 class IPoPSigner(ABC):
@@ -11,7 +10,7 @@ class IPoPSigner(ABC):
 
     @property
     @abstractmethod
-    def kind(self) -> PoPKind: ...
+    def kind(self) -> IPoPKindValue: ...
 
     @abstractmethod
     def header_name(self) -> str: ...

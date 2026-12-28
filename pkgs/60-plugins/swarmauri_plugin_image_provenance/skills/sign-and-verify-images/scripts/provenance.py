@@ -42,17 +42,11 @@ def sign(args):
     from cryptography.hazmat.primitives.serialization import (
         load_pem_private_key,
     )
-    from swarmauri_core.image_gens.types import (
-        ImageArtifact,
-        image_artifact_key,
-    )
-    from swarmauri_core.key_providers.types import (
-        ExportPolicy,
-        KeyAlg,
-        KeyClass,
-        KeySpec,
-        KeyUse,
-    )
+    from swarmauri_imageartifact_default import ImageArtifact
+    from swarmauri_base.image_gens.keys import image_artifact_key
+    from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
+    from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
+    from swarmauri_keyspec_default import KeySpec
     from swarmauri_keyprovider_inmemory import InMemoryKeyProvider
     from swarmauri_skill_image_signing import ImageSigningSkill
     from swarmauri_storage_memory import MemoryStorageAdapter

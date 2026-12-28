@@ -1,14 +1,14 @@
 """Coordinate business task lifecycle with existing execution controllers."""
 
 import time
-from dataclasses import replace
 from typing import Literal
 from uuid import uuid4
 
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.tasks import TaskManagerBase
-from swarmauri_core.tasks import ITaskStore, TaskRecord
+from swarmauri_core.tasks import ITaskStore
+from swarmauri_taskrecord_default import TaskRecord
 from swarmauri_core.executions import IExecutionController
 
 
@@ -39,8 +39,7 @@ class DefaultTaskManager(TaskManagerBase):
         if task.status != "active" or execution.task_id != task_id:
             raise ValueError("Execution cannot be attached to this task")
         return self.store.save(
-            replace(
-                task,
+            task.revised(
                 execution_ids=tuple(
                     dict.fromkeys((*task.execution_ids, execution_id))
                 ),
@@ -63,7 +62,7 @@ class DefaultTaskManager(TaskManagerBase):
                     raise ValueError("Wait for executions to quiesce")
         # Persist intent first. Repeating pause/stop reconciles children
         # after an interrupted coordinator command.
-        task = self.store.save(replace(task, status=status))
+        task = self.store.save(task.revised(status=status))
         for execution_id in task.execution_ids:
             execution = self.executions.get(execution_id)
             if execution.status not in {"completed", "failed", "stopped"}:

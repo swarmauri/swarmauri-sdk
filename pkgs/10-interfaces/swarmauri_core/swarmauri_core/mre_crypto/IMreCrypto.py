@@ -19,8 +19,8 @@ Key concepts
 - payload_alg: AEAD used for the content (if the chosen mode uses a shared
   AEAD).
 - recipient_alg: algorithm used for each recipient’s header (wrap/seal).
-- mode: a value from MreMode (see swarmauri_core.mre_crypto.types.MreMode).
-- envelope: a structured MultiRecipientEnvelope (see .types) holding the
+- mode: a multi-recipient encryption mode.
+- envelope: a structured IMultiRecipientEnvelope (see .types) holding the
   payload
   (or per‑recipient sealed payloads) and recipient headers.
 
@@ -38,20 +38,17 @@ Typical sealed flow:
 
 from __future__ import annotations
 
+from swarmauri_core.mre_crypto.vocabulary import IMreModeValue
 from abc import ABC, abstractmethod
 from typing import Iterable, Mapping, Sequence
 
-from ..crypto.types import Alg, KeyRef
-from .types import (
-    MreMode,
-    MultiRecipientEnvelope,
-    RecipientId,
-)
+from swarmauri_core.crypto.ICryptoKeyRef import ICryptoKeyRef
+from .types import Alg, IMultiRecipientEnvelope, RecipientId
 
 
 class IMreCrypto(ABC):
     @abstractmethod
-    def supports(self) -> dict[str, Iterable[str | MreMode]]:
+    def supports(self) -> dict[str, Iterable[str | IMreModeValue]]:
         """
         Return a capability map describing supported algorithms, modes, and
         features.
@@ -83,19 +80,19 @@ class IMreCrypto(ABC):
     @abstractmethod
     async def encrypt_for_many(
         self,
-        recipients: Sequence[KeyRef],
+        recipients: Sequence[ICryptoKeyRef],
         pt: bytes,
         *,
         payload_alg: Alg | None = None,
         recipient_alg: Alg | None = None,
-        mode: MreMode | str | None = None,
+        mode: IMreModeValue | str | None = None,
         aad: bytes | None = None,
         shared: Mapping[str, bytes] | None = None,
         opts: Mapping[str, object] | None = None,
-    ) -> MultiRecipientEnvelope:
+    ) -> IMultiRecipientEnvelope:
         """
         Encrypt 'pt' for all 'recipients' and return a single
-        MultiRecipientEnvelope.
+        IMultiRecipientEnvelope.
 
         Parameters:
           recipients     : public-key KeyRefs (or handles) for each recipient.
@@ -111,7 +108,7 @@ class IMreCrypto(ABC):
           opts           : provider hints (e.g., {"threshold_k": 2}).
 
         Returns:
-          MultiRecipientEnvelope with:
+          IMultiRecipientEnvelope with:
             - top-level metadata (mode, payload_alg, recipient_alg, etc.),
             - either a shared AEAD payload or per‑recipient sealed payloads,
             - recipient header list with the material needed to open.
@@ -123,8 +120,8 @@ class IMreCrypto(ABC):
     @abstractmethod
     async def open_for(
         self,
-        my_identity: KeyRef,
-        env: MultiRecipientEnvelope,
+        my_identity: ICryptoKeyRef,
+        env: IMultiRecipientEnvelope,
         *,
         aad: bytes | None = None,
         opts: Mapping[str, object] | None = None,
@@ -133,7 +130,7 @@ class IMreCrypto(ABC):
         Open 'env' using a single private identity.
 
         Parameters:
-          my_identity : private-key KeyRef (or HSM handle) corresponding to one
+          my_identity : private-key ICryptoKeyRef (or HSM handle) corresponding to one
           recipient.
           env         : envelope produced by encrypt_for_many.
           aad         : AAD value (must match for AEAD modes).
@@ -150,8 +147,8 @@ class IMreCrypto(ABC):
     @abstractmethod
     async def open_for_many(
         self,
-        my_identities: Sequence[KeyRef],
-        env: MultiRecipientEnvelope,
+        my_identities: Sequence[ICryptoKeyRef],
+        env: IMultiRecipientEnvelope,
         *,
         aad: bytes | None = None,
         opts: Mapping[str, object] | None = None,
@@ -180,13 +177,13 @@ class IMreCrypto(ABC):
     @abstractmethod
     async def rewrap(
         self,
-        env: MultiRecipientEnvelope,
+        env: IMultiRecipientEnvelope,
         *,
-        add: Sequence[KeyRef] | None = None,
+        add: Sequence[ICryptoKeyRef] | None = None,
         remove: Sequence[RecipientId] | None = None,
         recipient_alg: Alg | None = None,
         opts: Mapping[str, object] | None = None,
-    ) -> MultiRecipientEnvelope:
+    ) -> IMultiRecipientEnvelope:
         """
         Modify the recipient set, re‑wrapping headers without re‑encrypting the
         payload
@@ -201,7 +198,7 @@ class IMreCrypto(ABC):
           opts           : hints (e.g., {"rotate_payload_on_revoke": True}).
 
         Returns:
-          Updated MultiRecipientEnvelope.
+          Updated IMultiRecipientEnvelope.
 
         Notes:
           - If safe header removal is not possible for the mode (e.g.,

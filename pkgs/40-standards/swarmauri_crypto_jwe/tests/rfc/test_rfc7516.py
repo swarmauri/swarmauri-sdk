@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from swarmauri_core.crypto.types import JWAAlg
+from swarmauri_base.crypto.enums import JWAAlg
 from swarmauri_crypto_jwe import JweCrypto
 
 

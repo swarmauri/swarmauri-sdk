@@ -29,12 +29,15 @@ def test_examples(script, expected, capsys):
 
 @pytest.mark.unit
 def test_contract():
-    from swarmauri_core.evaluator_results import EvaluationContext, SubjectRef
+    from swarmauri_evaluationrecords_default import (
+        EvaluationContext,
+        SubjectRef,
+    )
 
     ctx = EvaluationContext(
         SubjectRef("repo", "demo", "r1"), "files", "v1", "run"
     )
-    from swarmauri_core.evaluators.subjects import RepositorySnapshot
+    from swarmauri_evaluationrecords_default.subjects import RepositorySnapshot
 
     def check(files, complete=True):
         return RepositoryEvaluator().evaluate(

@@ -1,7 +1,6 @@
 """Discover static contracts without executing code from the target."""
 
 import ast
-from dataclasses import asdict
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -9,7 +8,7 @@ import re
 
 from pydantic import BaseModel, ConfigDict, Field
 from swarmauri_base.evaluators.dimensions import Assessment, Criterion
-from swarmauri_core.evaluator_results import (
+from swarmauri_evaluationrecords_default import (
     EvaluationContext,
     Evidence,
     Expectation,
@@ -348,10 +347,10 @@ class Collector:
         assessment = Assessment(context, tuple(criteria))
         profile = Profile(CompositeEvaluator().evaluate(assessment))
         details.update(
-            snapshot=None if self.unknown else asdict(assessment),
+            snapshot=None if self.unknown else assessment.to_payload(),
             quality=profile.vector(),
             measurements=profile.report.measurements,
-            actions=[asdict(f) for f in profile.actions()],
+            actions=[f.to_payload() for f in profile.actions()],
             status="inspect" if self.unknown else profile.report.verdict,
         )
         return details

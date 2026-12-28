@@ -33,7 +33,7 @@
 
 ### Summary
 
-Require a delegated grant before routing a request to a service.
+Compatibility adapter for applications that only dispatch delegated requests. New callers can invoke DefaultInvoker with require_delegation=True. All authority checks run in DefaultInvoker.
 
 ### Why This Package
 
@@ -105,8 +105,11 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 import asyncio
 
-from swarmauri_core.invocations import InvocationContext, InvocationRequest
-from swarmauri_core.permissions import Permission
+from swarmauri_invocationrecords_default import (
+    InvocationContext,
+    InvocationRequest,
+)
+from swarmauri_permission_default import Permission
 from swarmauri_invoker_delegated import DelegatedInvoker
 
 
@@ -143,7 +146,7 @@ async def main():
             run.task_id,
             "read",
             permission,
-            {"resource": permission.resource},
+            {"resource": permission.target},
         )
         invoker = DelegatedInvoker(backend=app.runtime.invoker)
         result = await invoker.invoke(request, context)
@@ -175,8 +178,11 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 import asyncio
 
-from swarmauri_core.invocations import InvocationContext, InvocationRequest
-from swarmauri_core.permissions import Permission
+from swarmauri_invocationrecords_default import (
+    InvocationContext,
+    InvocationRequest,
+)
+from swarmauri_permission_default import Permission
 from swarmauri_invoker_delegated import DelegatedInvoker
 
 
@@ -213,7 +219,7 @@ async def main():
             run.task_id,
             "read",
             permission,
-            {"resource": permission.resource},
+            {"resource": permission.target},
         )
         invoker = DelegatedInvoker(backend=app.runtime.invoker)
         result = await invoker.invoke(request, context)
@@ -334,7 +340,7 @@ Read the [implementation](swarmauri_invoker_delegated/DelegatedInvoker.py) for d
 
 ### Related Packages
 
-See `swarmauri_core.invocations` for envelopes and `swarmauri_base.invocations` for component bases.
+See `swarmauri_invocationrecords_default` for envelopes and `swarmauri_base.invocations` for component bases.
 
 ### Project Links
 

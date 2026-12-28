@@ -1,10 +1,10 @@
 """Live tool-call interface."""
 
-from abc import ABC
-from typing import Any, Mapping
+from typing import Any, Mapping, Protocol, runtime_checkable
 
 
-class ILiveToolCall(ABC):
+@runtime_checkable
+class ILiveToolCall(Protocol):
     call_id: str
     tool_name: str
     arguments: Mapping[str, Any]

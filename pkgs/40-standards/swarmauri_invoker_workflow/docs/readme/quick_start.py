@@ -1,14 +1,13 @@
 """Run the workflow invocation example locally."""
 
 import asyncio
-from dataclasses import replace
 
-from swarmauri_core.invocations import (
+from swarmauri_invocationrecords_default import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_core.permissions import Permission
+from swarmauri_permission_default import Permission
 from swarmauri_invoker_direct import DirectInvoker
 from swarmauri_invoker_workflow import WorkflowInvoker, WorkflowStep
 
@@ -45,8 +44,8 @@ async def main():
             WorkflowStep(read, lambda req, prev: req),
             WorkflowStep(
                 format_title,
-                lambda req, prev: replace(
-                    req, arguments={**req.arguments, "title": prev}
+                lambda req, prev: req.revised(
+                    arguments={**req.arguments, "title": prev}
                 ),
             ),
         ),

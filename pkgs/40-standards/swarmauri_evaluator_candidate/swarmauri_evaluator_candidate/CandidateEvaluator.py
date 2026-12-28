@@ -7,7 +7,10 @@ from swarmauri_base.evaluators.CompositeEvaluatorBase import (
     CompositeEvaluatorBase,
 )
 from swarmauri_core.evaluators.ICandidateEvaluator import ICandidateEvaluator
-from swarmauri_core.evaluators.subjects import Candidate, EvaluationReport
+from swarmauri_evaluationrecords_default.subjects import (
+    Candidate,
+    EvaluationReport,
+)
 
 
 @ComponentBase.register_type(StructuredEvaluatorBase, "CandidateEvaluator")

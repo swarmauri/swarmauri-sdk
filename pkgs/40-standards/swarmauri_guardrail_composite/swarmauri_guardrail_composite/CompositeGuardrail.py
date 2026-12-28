@@ -5,10 +5,11 @@ from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails import GuardrailBase
 from swarmauri_base.guardrails.enforcement import prepare_policy
 from swarmauri_core.guardrails import (
-    GuardrailContext,
-    GuardrailResult,
     IGuardrail,
+    IGuardrailContext,
+    IGuardrailResult,
 )
+from swarmauri_guardrailrecords_default import GuardrailResult
 
 
 @ComponentBase.register_type(GuardrailBase, "CompositeGuardrail")
@@ -37,10 +38,10 @@ class CompositeGuardrail(GuardrailBase):
             children.append(value)
         return children
 
-    def evaluate(self, context: GuardrailContext) -> GuardrailResult:
+    def evaluate(self, context: IGuardrailContext) -> IGuardrailResult:
         return self.prepare(context)[0]
 
-    def prepare(self, context: GuardrailContext):
+    def prepare(self, context: IGuardrailContext):
         """Keep a single decision per child, including nested alternatives."""
         claims = []
         for index, child in enumerate(self.guardrails):
@@ -58,7 +59,7 @@ class CompositeGuardrail(GuardrailBase):
             claims.extend(selected)
         return GuardrailResult(True), tuple(claims)
 
-    def claim(self, context: GuardrailContext) -> None:
+    def claim(self, context: IGuardrailContext) -> None:
         """Admit an explicit standalone claim through the same checks."""
         from swarmauri_base.guardrails.enforcement import enforce_all
 

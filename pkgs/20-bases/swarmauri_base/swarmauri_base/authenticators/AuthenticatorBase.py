@@ -7,7 +7,7 @@ from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
 
 @ComponentBase.register_model()
-class AuthenticatorBase(ComponentBase, IAuthenticator):
+class AuthenticatorBase(IAuthenticator, ComponentBase):
     model_config = ConfigDict(extra="forbid")
     resource: Literal["Authenticator"] = ResourceTypes.AUTHENTICATOR.value
     type: Literal["AuthenticatorBase"] = "AuthenticatorBase"

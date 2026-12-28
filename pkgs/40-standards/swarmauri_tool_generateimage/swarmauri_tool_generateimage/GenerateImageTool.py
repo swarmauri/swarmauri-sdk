@@ -1,9 +1,9 @@
 """Generate and store images through an injected SDK image model."""
 
+from swarmauri_standard.tools.Parameter import Parameter
 import base64
 import json
 from collections.abc import Callable, Sequence
-from dataclasses import asdict
 from io import BytesIO
 from typing import Any, Literal
 from urllib.parse import urlsplit
@@ -13,14 +13,10 @@ import httpx
 from PIL import Image
 from pydantic import Field
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.tools.ParameterBase import ParameterBase
 from swarmauri_base.tools.ToolBase import ToolBase
 from swarmauri_core.image_gens.IGenImage import IGenImage
-from swarmauri_core.image_gens.types import (
-    ImageArtifact,
-    image_artifact_key,
-    image_batch_key,
-)
+from swarmauri_imageartifact_default import ImageArtifact
+from swarmauri_base.image_gens.keys import image_artifact_key, image_batch_key
 from swarmauri_core.storage.IStorageAdapter import IStorageAdapter
 
 _MEDIA_TYPES = {"PNG": "image/png", "JPEG": "image/jpeg", "WEBP": "image/webp"}
@@ -48,9 +44,9 @@ class GenerateImageTool(ToolBase):
     max_pixels: int = Field(default=25_000_000, gt=0)
     max_images: int = Field(default=8, gt=0)
     timeout: float = Field(default=30, gt=0)
-    parameters: list[ParameterBase] = Field(
+    parameters: list[Parameter] = Field(
         default_factory=lambda: [
-            ParameterBase(
+            Parameter(
                 name="prompt",
                 description="Describe the image to generate.",
                 input_type="string",
@@ -108,7 +104,10 @@ class GenerateImageTool(ToolBase):
                 key = image_artifact_key(self.scope, artifact.artifact_id)
                 for suffix, data in (
                     ("image", payload),
-                    ("artifact.json", json.dumps(asdict(artifact)).encode()),
+                    (
+                        "artifact.json",
+                        json.dumps(artifact.to_payload()).encode(),
+                    ),
                 ):
                     object_key = f"{key}/{suffix}"
                     self.storage.put_blob(object_key, data)
@@ -118,7 +117,7 @@ class GenerateImageTool(ToolBase):
             self.storage.put_blob(
                 f"{batch_key}/batch.json",
                 json.dumps(
-                    [asdict(artifact) for artifact in artifacts]
+                    [artifact.to_payload() for artifact in artifacts]
                 ).encode(),
             )
         except Exception:
@@ -158,7 +157,7 @@ class GenerateImageTool(ToolBase):
         """Build the model-facing result without including image bytes."""
         return {
             "status": "generated",
-            "artifacts": [asdict(item) for item in artifacts],
+            "artifacts": [item.to_payload() for item in artifacts],
         }
 
     def _image_bytes(self, item: Any) -> bytes:

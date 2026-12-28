@@ -1,5 +1,6 @@
 """Typed measurements with provenance and undefined status."""
 
+from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_core.measurements.types import (
     BinaryVector,
     RealVector,
@@ -27,6 +28,7 @@ from swarmauri_core.measurements.types import (
 )
 
 
+@ComponentBase.register_model()
 class DatasetMeasurementBase(MeasurementBase, contracts.IDatasetMeasurement):
     def measure(self, value: Dataset) -> MeasurementResult[float]:
         return MeasurementResult(
@@ -34,6 +36,7 @@ class DatasetMeasurementBase(MeasurementBase, contracts.IDatasetMeasurement):
         )
 
 
+@ComponentBase.register_model()
 class JointDistributionMeasurementBase(
     MeasurementBase, contracts.IJointDistributionMeasurement
 ):
@@ -43,6 +46,7 @@ class JointDistributionMeasurementBase(
         )
 
 
+@ComponentBase.register_model()
 class LabelSetMeasurementBase(MeasurementBase, contracts.ILabelSetMeasurement):
     def measure(
         self,
@@ -57,6 +61,7 @@ class LabelSetMeasurementBase(MeasurementBase, contracts.ILabelSetMeasurement):
         )
 
 
+@ComponentBase.register_model()
 class CostMeasurementBase(MeasurementBase, contracts.ICostMeasurement):
     def measure(
         self, cost: float, outcomes: int
@@ -66,6 +71,7 @@ class CostMeasurementBase(MeasurementBase, contracts.ICostMeasurement):
         )
 
 
+@ComponentBase.register_model()
 class IdealMeasurementBase(MeasurementBase, contracts.IIdealMeasurement):
     def measure(
         self, observed: Distribution, metric: VectorDistance | None = None
@@ -75,6 +81,7 @@ class IdealMeasurementBase(MeasurementBase, contracts.IIdealMeasurement):
         )
 
 
+@ComponentBase.register_model()
 class ConfusionMatrixMeasurementBase(
     MeasurementBase, contracts.IConfusionMatrixMeasurement
 ):
@@ -86,6 +93,7 @@ class ConfusionMatrixMeasurementBase(
         )
 
 
+@ComponentBase.register_model()
 class ValueMeasurementBase(MeasurementBase, contracts.IValueMeasurement):
     def measure(self) -> MeasurementResult[object]:
         return MeasurementResult(
@@ -93,6 +101,7 @@ class ValueMeasurementBase(MeasurementBase, contracts.IValueMeasurement):
         )
 
 
+@ComponentBase.register_model()
 class RankingMeasurementBase(MeasurementBase, contracts.IRankingMeasurement):
     def measure(self, cases: Rankings) -> MeasurementResult[float | None]:
         return MeasurementResult(
@@ -100,6 +109,7 @@ class RankingMeasurementBase(MeasurementBase, contracts.IRankingMeasurement):
         )
 
 
+@ComponentBase.register_model()
 class RevisionRateMeasurementBase(
     MeasurementBase, contracts.IRevisionRateMeasurement
 ):
@@ -109,6 +119,7 @@ class RevisionRateMeasurementBase(
         )
 
 
+@ComponentBase.register_model()
 class RevisionCountMeasurementBase(
     MeasurementBase, contracts.IRevisionCountMeasurement
 ):
@@ -118,6 +129,7 @@ class RevisionCountMeasurementBase(
         )
 
 
+@ComponentBase.register_model()
 class HistoryCoverageMeasurementBase(
     MeasurementBase, contracts.IHistoryCoverageMeasurement
 ):
@@ -127,6 +139,7 @@ class HistoryCoverageMeasurementBase(
         )
 
 
+@ComponentBase.register_model()
 class NumericMeasurementBase(MeasurementBase, contracts.INumericMeasurement):
     def measure(self, value: Numbers) -> MeasurementResult[int | float]:
         return MeasurementResult(
@@ -134,6 +147,7 @@ class NumericMeasurementBase(MeasurementBase, contracts.INumericMeasurement):
         )
 
 
+@ComponentBase.register_model()
 class LengthMeasurementBase(MeasurementBase, contracts.ILengthMeasurement):
     def measure(self, value: Texts) -> MeasurementResult[int | float]:
         return MeasurementResult(
@@ -141,6 +155,7 @@ class LengthMeasurementBase(MeasurementBase, contracts.ILengthMeasurement):
         )
 
 
+@ComponentBase.register_model()
 class AverageMeasurementBase(MeasurementBase, contracts.IAverageMeasurement):
     def measure(self, value: Distribution) -> MeasurementResult[float | None]:
         return MeasurementResult(
@@ -148,6 +163,7 @@ class AverageMeasurementBase(MeasurementBase, contracts.IAverageMeasurement):
         )
 
 
+@ComponentBase.register_model()
 class DeficiencyMeasurementBase(
     MeasurementBase, contracts.IDeficiencyMeasurement
 ):
@@ -159,6 +175,7 @@ class DeficiencyMeasurementBase(
         )
 
 
+@ComponentBase.register_model()
 class PatternMeasurementBase(MeasurementBase, contracts.IPatternMeasurement):
     def measure(
         self, value: DataFrame, *, column: str, pattern: str
@@ -170,6 +187,7 @@ class PatternMeasurementBase(MeasurementBase, contracts.IPatternMeasurement):
         )
 
 
+@ComponentBase.register_model()
 class RatioMeasurementBase(MeasurementBase, contracts.IRatioMeasurement):
     def measure(
         self, numerator: Distribution, denominator: Distribution
@@ -181,6 +199,7 @@ class RatioMeasurementBase(MeasurementBase, contracts.IRatioMeasurement):
         )
 
 
+@ComponentBase.register_model()
 class QuantityComparisonMeasurementBase(
     MeasurementBase, contracts.IQuantityComparisonMeasurement
 ):
@@ -192,6 +211,7 @@ class QuantityComparisonMeasurementBase(
         )
 
 
+@ComponentBase.register_model()
 class ProbabilityDistributionMeasurementBase(
     MeasurementBase, contracts.IProbabilityDistributionMeasurement
 ):
@@ -201,6 +221,7 @@ class ProbabilityDistributionMeasurementBase(
         )
 
 
+@ComponentBase.register_model()
 class ThroughputMeasurementBase(
     MeasurementBase, contracts.IThroughputMeasurement
 ):
@@ -212,6 +233,7 @@ class ThroughputMeasurementBase(
         )
 
 
+@ComponentBase.register_model()
 class IntegerMeasurementBase(MeasurementBase, contracts.IIntegerMeasurement):
     def measure(self) -> MeasurementResult[int]:
         return MeasurementResult(
@@ -219,6 +241,7 @@ class IntegerMeasurementBase(MeasurementBase, contracts.IIntegerMeasurement):
         )
 
 
+@ComponentBase.register_model()
 class FeaturesMeasurementBase(MeasurementBase, contracts.IFeaturesMeasurement):
     def measure(
         self, features: JointDistribution | DataFrame, target: Labels
@@ -228,6 +251,7 @@ class FeaturesMeasurementBase(MeasurementBase, contracts.IFeaturesMeasurement):
         )
 
 
+@ComponentBase.register_model()
 class TokenCountMeasurementBase(
     MeasurementBase, contracts.ITokenCountMeasurement
 ):
@@ -237,6 +261,7 @@ class TokenCountMeasurementBase(
         )
 
 
+@ComponentBase.register_model()
 class FlagsMeasurementBase(
     FractionMeasurementBase, contracts.IFlagsMeasurement
 ):
@@ -249,6 +274,7 @@ class FlagsMeasurementBase(
         )
 
 
+@ComponentBase.register_model()
 class ComparisonMeasurementBase(
     FractionMeasurementBase, contracts.IComparisonMeasurement
 ):
@@ -263,6 +289,7 @@ class ComparisonMeasurementBase(
         )
 
 
+@ComponentBase.register_model()
 class AgeMeasurementBase(FractionMeasurementBase, contracts.IAgeMeasurement):
     def evaluate(self, data: Iterable[tuple[float, float]]) -> float:
         return self.calculate(data)
@@ -275,6 +302,7 @@ class AgeMeasurementBase(FractionMeasurementBase, contracts.IAgeMeasurement):
         )
 
 
+@ComponentBase.register_model()
 class FlagPairMeasurementBase(
     FractionMeasurementBase, contracts.IFlagPairMeasurement
 ):
@@ -289,6 +317,7 @@ class FlagPairMeasurementBase(
         )
 
 
+@ComponentBase.register_model()
 class BinaryVectorMeasurementBase(
     MeasurementBase, contracts.IBinaryVectorMeasurement
 ):
@@ -298,6 +327,7 @@ class BinaryVectorMeasurementBase(
         )
 
 
+@ComponentBase.register_model()
 class ObservationMeasurementBase(
     MeasurementBase, contracts.IObservationMeasurement
 ):
@@ -307,6 +337,7 @@ class ObservationMeasurementBase(
         )
 
 
+@ComponentBase.register_model()
 class EvaluationProfileMeasurementBase(
     MeasurementBase, contracts.IEvaluationProfileMeasurement
 ):
@@ -318,6 +349,7 @@ class EvaluationProfileMeasurementBase(
         )
 
 
+@ComponentBase.register_model()
 class BinaryVectorComparisonMeasurementBase(
     MeasurementBase, contracts.IBinaryVectorComparisonMeasurement
 ):
@@ -329,6 +361,7 @@ class BinaryVectorComparisonMeasurementBase(
         )
 
 
+@ComponentBase.register_model()
 class SetComparisonMeasurementBase(
     MeasurementBase, contracts.ISetComparisonMeasurement
 ):
@@ -340,6 +373,7 @@ class SetComparisonMeasurementBase(
         )
 
 
+@ComponentBase.register_model()
 class DistributionComparisonMeasurementBase(
     MeasurementBase, contracts.IDistributionComparisonMeasurement
 ):
@@ -351,6 +385,7 @@ class DistributionComparisonMeasurementBase(
         )
 
 
+@ComponentBase.register_model()
 class VectorPairwiseMeasurementBase(
     MeasurementBase, contracts.IVectorPairwiseMeasurement
 ):
@@ -368,6 +403,7 @@ class VectorPairwiseMeasurementBase(
         return [[self.evaluate(x, y) for y in columns] for x in xs]
 
 
+@ComponentBase.register_model()
 class DistributionPairwiseMeasurementBase(
     MeasurementBase, contracts.IDistributionPairwiseMeasurement
 ):

@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_core.crypto import ICryptoKeyRef
 from .types import Artifact, ProvenanceManifest, SignedArtifact
 
 
@@ -12,7 +12,7 @@ class IProvenanceHistory(ABC):
         parent: Artifact,
         artifact: Artifact,
         manifest: ProvenanceManifest,
-        key: KeyRef,
+        key: ICryptoKeyRef,
     ) -> SignedArtifact:
         pass
 

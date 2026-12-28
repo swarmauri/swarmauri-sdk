@@ -5,13 +5,14 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping, Sequence
 
 from pydantic import Field
-from swarmauri_core.crypto.types import Alg, KeyRef
+from swarmauri_core.crypto.ICryptoKeyRef import ICryptoKeyRef
+from swarmauri_core.crypto.types import Alg
 from swarmauri_core.mre_crypto.IMreCrypto import (
     IMreCrypto,
-    MreMode,
-    MultiRecipientEnvelope,
+    IMultiRecipientEnvelope,
     RecipientId,
 )
+from swarmauri_base.mre_crypto.enums import MreMode
 
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 
@@ -32,7 +33,7 @@ class MreCryptoBase(IMreCrypto, ComponentBase):
     # ------------------------------------------------------------------
     async def encrypt_for_many(
         self,
-        recipients: Sequence[KeyRef],
+        recipients: Sequence[ICryptoKeyRef],
         pt: bytes,
         *,
         payload_alg: Alg | None = None,
@@ -41,7 +42,7 @@ class MreCryptoBase(IMreCrypto, ComponentBase):
         aad: bytes | None = None,
         shared: Mapping[str, bytes] | None = None,
         opts: Mapping[str, object] | None = None,
-    ) -> MultiRecipientEnvelope:
+    ) -> IMultiRecipientEnvelope:
         raise NotImplementedError(
             "encrypt_for_many() must be implemented by subclass"
         )
@@ -49,8 +50,8 @@ class MreCryptoBase(IMreCrypto, ComponentBase):
     # ------------------------------------------------------------------
     async def open_for(
         self,
-        my_identity: KeyRef,
-        env: MultiRecipientEnvelope,
+        my_identity: ICryptoKeyRef,
+        env: IMultiRecipientEnvelope,
         *,
         aad: bytes | None = None,
         opts: Mapping[str, object] | None = None,
@@ -60,8 +61,8 @@ class MreCryptoBase(IMreCrypto, ComponentBase):
     # ------------------------------------------------------------------
     async def open_for_many(
         self,
-        my_identities: Sequence[KeyRef],
-        env: MultiRecipientEnvelope,
+        my_identities: Sequence[ICryptoKeyRef],
+        env: IMultiRecipientEnvelope,
         *,
         aad: bytes | None = None,
         opts: Mapping[str, object] | None = None,
@@ -73,11 +74,11 @@ class MreCryptoBase(IMreCrypto, ComponentBase):
     # ------------------------------------------------------------------
     async def rewrap(
         self,
-        env: MultiRecipientEnvelope,
+        env: IMultiRecipientEnvelope,
         *,
-        add: Sequence[KeyRef] | None = None,
+        add: Sequence[ICryptoKeyRef] | None = None,
         remove: Sequence[RecipientId] | None = None,
         recipient_alg: Alg | None = None,
         opts: Mapping[str, object] | None = None,
-    ) -> MultiRecipientEnvelope:
+    ) -> IMultiRecipientEnvelope:
         raise NotImplementedError("rewrap() must be implemented by subclass")

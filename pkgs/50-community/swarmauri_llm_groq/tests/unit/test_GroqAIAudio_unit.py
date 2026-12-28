@@ -1,7 +1,7 @@
 import logging
 import pytest
 import os
-from swarmauri_llm_groq import GroqAIAudio as LLM
+from swarmauri_llm_groq import GroqSTT as LLM
 
 from pathlib import Path
 
@@ -40,7 +40,7 @@ def test_groqai_resource(groqai_model):
 @pytest.mark.timeout(5)
 @pytest.mark.unit
 def test_groqai_type(groqai_model):
-    assert groqai_model.type == "GroqAIAudio"
+    assert groqai_model.type == "GroqSTT"
 
 
 @pytest.mark.timeout(5)

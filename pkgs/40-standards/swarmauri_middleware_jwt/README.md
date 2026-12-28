@@ -109,7 +109,7 @@ from starlette.applications import Starlette
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 from starlette.routing import Route
-from swarmauri_core.crypto.types import JWAAlg
+from swarmauri_base.crypto.enums import JWAAlg
 from swarmauri_middleware_jwt import JWTMiddleware
 from swarmauri_signing_jws import JwsSignerVerifier
 
@@ -173,7 +173,7 @@ from starlette.applications import Starlette
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 from starlette.routing import Route
-from swarmauri_core.crypto.types import JWAAlg
+from swarmauri_base.crypto.enums import JWAAlg
 from swarmauri_middleware_jwt import JWTMiddleware
 from swarmauri_signing_jws import JwsSignerVerifier
 

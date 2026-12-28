@@ -15,7 +15,10 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["swarmauri_core>=0.11.2,<0.12", "swarmauri_base>=0.11.3,<0.12", "swarmauri_embedding_workspace>=0.1.0,<0.2"]
+dependencies = [
+    "swarmauri_vector_default",
+    "swarmauri_document_default",
+"swarmauri_core>=0.11.2,<0.12", "swarmauri_base>=0.11.3,<0.12", "swarmauri_embedding_workspace>=0.1.0,<0.2"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
@@ -25,6 +28,8 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 WorkspaceVectorStore = "swarmauri_vectorstore_workspace:WorkspaceVectorStore"
 
 [tool.uv.sources]
+swarmauri_document_default = { workspace = true }
+swarmauri_vector_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_embedding_workspace = { workspace = true }

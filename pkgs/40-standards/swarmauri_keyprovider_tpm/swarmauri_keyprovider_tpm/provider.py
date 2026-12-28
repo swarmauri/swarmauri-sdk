@@ -10,13 +10,9 @@ from contextlib import contextmanager
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.key_providers.KeyProviderBase import KeyProviderBase
-from swarmauri_core.crypto.types import (
-    KeyRef,
-    KeyType,
-    KeyUse,
-    ExportPolicy,
-    PermissionDenied,
-)
+from swarmauri_cryptorecords_default import CryptoKeyRef as KeyRef
+from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
+from swarmauri_base.crypto.errors import PermissionDenied
 
 P, D, W = c.c_void_p, c.c_uint32, c.c_wchar_p
 SILENT = 64

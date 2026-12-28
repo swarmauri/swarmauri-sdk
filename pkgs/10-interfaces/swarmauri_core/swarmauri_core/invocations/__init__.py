@@ -1,19 +1,17 @@
-"""Shared invocations contracts and immutable records."""
+"""Shared invocations contracts."""
 
-from .models import (
-    InvocationContext,
-    EdgeAuthorizationBinding,
-    InvocationRequest,
-    InvocationResult,
-)
+from .IInvocationContext import IInvocationContext
+from .IEdgeAuthorizationBinding import IEdgeAuthorizationBinding
+from .IInvocationRequest import IInvocationRequest
+from .IInvocationResult import IInvocationResult
 from .IInvoker import IInvoker
 from .IAuthorityStrategy import IAuthorityStrategy
 
 __all__ = [
     "IInvoker",
     "IAuthorityStrategy",
-    "InvocationContext",
-    "EdgeAuthorizationBinding",
-    "InvocationRequest",
-    "InvocationResult",
+    "IInvocationContext",
+    "IEdgeAuthorizationBinding",
+    "IInvocationRequest",
+    "IInvocationResult",
 ]

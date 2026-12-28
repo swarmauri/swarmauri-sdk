@@ -5,7 +5,7 @@ from typing import Any
 import httpx
 from pydantic import PrivateAttr
 from swarmauri_base.transports.http.HttpResponseBase import HttpResponseBase
-from swarmauri_core.transports.http_errors import HttpStatusError
+from swarmauri_base.transports.http_errors import HttpStatusError
 
 
 class HttpxResponse(HttpResponseBase):

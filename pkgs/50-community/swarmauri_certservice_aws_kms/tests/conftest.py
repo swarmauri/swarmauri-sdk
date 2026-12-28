@@ -8,7 +8,9 @@ from cryptography.hazmat.primitives.serialization import (
     PublicFormat,
 )
 
-from swarmauri_core.crypto.types import KeyRef, KeyType, KeyUse, ExportPolicy
+from swarmauri_core.crypto import ICryptoKeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
+from swarmauri_base.crypto.enums import KeyType, KeyUse, ExportPolicy
 from swarmauri_certservice_aws_kms import AwsKmsCertService
 
 
@@ -56,11 +58,11 @@ def service(ca_key: rsa.RSAPrivateKey) -> AwsKmsCertService:
 
 
 @pytest.fixture()
-def ca_key_ref() -> KeyRef:
-    return KeyRef(
+def ca_key_ref() -> ICryptoKeyRef:
+    return CryptoKeyRef(
         kid="test",
         version=1,
-        type=KeyType.RSA,
+        key_type=KeyType.RSA,
         uses=(KeyUse.SIGN,),
         export_policy=ExportPolicy.NONE,
         tags={"aws_kms_key_id": "test"},
@@ -68,15 +70,15 @@ def ca_key_ref() -> KeyRef:
 
 
 @pytest.fixture()
-def subject_key_ref() -> KeyRef:
+def subject_key_ref() -> ICryptoKeyRef:
     priv = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     pem = priv.private_bytes(
         Encoding.PEM, PrivateFormat.TraditionalOpenSSL, NoEncryption()
     )
-    return KeyRef(
+    return CryptoKeyRef(
         kid="subj",
         version=1,
-        type=KeyType.RSA,
+        key_type=KeyType.RSA,
         uses=(KeyUse.SIGN,),
         export_policy=ExportPolicy.SECRET_WHEN_ALLOWED,
         material=pem,

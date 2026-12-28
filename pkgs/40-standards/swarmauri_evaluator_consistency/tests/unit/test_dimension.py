@@ -2,7 +2,7 @@ import pytest
 from swarmauri_evaluator_consistency import ConsistencyEvaluator
 from dataclasses import replace
 from swarmauri_base.evaluators.dimensions import Assessment, Criterion
-from swarmauri_core.evaluator_results import (
+from swarmauri_evaluationrecords_default import (
     EvaluationContext,
     SubjectRef,
     Expectation,
@@ -32,7 +32,7 @@ subject = Assessment(context, (item,))
 )
 def test_evidence(level, revision, expected):
     c = replace(
-        item, evidence=replace(item.evidence, level=level, revision=revision)
+        item, evidence=item.evidence.revised(level=level, revision=revision)
     )
     report = ConsistencyEvaluator().evaluate(Assessment(context, (c,)))
     assert report.children[0].outcome == expected

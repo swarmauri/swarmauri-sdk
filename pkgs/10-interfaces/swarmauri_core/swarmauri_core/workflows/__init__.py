@@ -1,17 +1,15 @@
-"""Shared workflows contracts and immutable records."""
+"""Shared workflows contracts."""
 
-from .models import (
-    NodeDefinition,
-    EdgeDefinition,
-    GraphDefinition,
-    ServiceBinding,
-)
+from .INodeDefinition import INodeDefinition
+from .IEdgeDefinition import IEdgeDefinition
+from .IGraphDefinition import IGraphDefinition
+from .IServiceBinding import IServiceBinding
 from .IWorkflowDefinition import IWorkflowDefinition
 
 __all__ = [
     "IWorkflowDefinition",
-    "NodeDefinition",
-    "EdgeDefinition",
-    "GraphDefinition",
-    "ServiceBinding",
+    "INodeDefinition",
+    "IEdgeDefinition",
+    "IGraphDefinition",
+    "IServiceBinding",
 ]

@@ -6,12 +6,12 @@ from uuid import uuid4
 
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.workflows import WorkflowDefinitionBase
-from swarmauri_core.invocations import (
+from swarmauri_invocationrecords_default import (
     EdgeAuthorizationBinding,
     InvocationContext,
     InvocationRequest,
 )
-from swarmauri_core.workflows import (
+from swarmauri_workflowrecords_default import (
     GraphDefinition,
     NodeDefinition,
     EdgeDefinition,

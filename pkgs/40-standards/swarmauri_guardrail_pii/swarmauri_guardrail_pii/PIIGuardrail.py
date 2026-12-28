@@ -4,10 +4,8 @@ from typing import Literal
 from pydantic import BaseModel
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.guardrails import GuardrailBase
-from swarmauri_core.guardrails import (
-    GuardrailContext,
-    GuardrailResult,
-)
+from swarmauri_core.guardrails import IGuardrailContext, IGuardrailResult
+from swarmauri_guardrailrecords_default import GuardrailResult
 
 _PATTERNS = (
     re.compile(r"[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}"),
@@ -38,7 +36,7 @@ class PIIGuardrail(GuardrailBase):
 
     type: Literal["PIIGuardrail"] = "PIIGuardrail"
 
-    def evaluate(self, context: GuardrailContext) -> GuardrailResult:
+    def evaluate(self, context: IGuardrailContext) -> IGuardrailResult:
         if context.input is None and context.output is None:
             return GuardrailResult(False, "Missing content")
         if _blocked(context.input) or _blocked(context.output):

@@ -285,7 +285,8 @@ def test_documented_restore_retains_explicit_policy(
     recipient, monkeypatch, policy_field, expected_wire
 ):
     from swarmauri_core.guards import IGuard
-    from swarmauri_core.guardrails import IGuardrail, GuardrailResult
+    from swarmauri_core.guardrails import IGuardrail
+    from swarmauri_guardrailrecords_default import GuardrailResult
     import swarmauri_tool_contextdevsearch
 
     class DenyGuard(IGuard):

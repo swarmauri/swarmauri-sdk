@@ -22,7 +22,7 @@ class ITemplate(ABC):
 
     @abstractmethod
     def set_variables(
-        self, variables: Union[list[dict[str, Any]], dict[str, Any]] = {}
+        self, variables: Union[list[dict[str, Any]], dict[str, Any]]
     ) -> None:
         """
         Sets or updates the variables to be substituted into the template.

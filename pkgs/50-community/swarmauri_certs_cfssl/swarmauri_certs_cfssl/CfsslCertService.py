@@ -36,7 +36,7 @@ from swarmauri_core.certs.ICertService import (
     CsrBytes,
     SubjectSpec,
 )
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_core.crypto import ICryptoKeyRef
 from pydantic import Field
 
 
@@ -212,7 +212,7 @@ class CfsslCertService(CertServiceBase):
 
     async def create_csr(  # type: ignore[override]
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         subject: SubjectSpec,
         *,
         san: Optional[AltNameSpec] = None,
@@ -231,7 +231,7 @@ class CfsslCertService(CertServiceBase):
 
     async def create_self_signed(  # type: ignore[override]
         self,
-        key: KeyRef,
+        key: ICryptoKeyRef,
         subject: SubjectSpec,
         *,
         serial: Optional[int] = None,
@@ -252,7 +252,7 @@ class CfsslCertService(CertServiceBase):
     async def sign_cert(  # type: ignore[override]
         self,
         csr: CsrBytes,
-        ca_key: KeyRef,
+        ca_key: ICryptoKeyRef,
         *,
         issuer: Optional[SubjectSpec] = None,
         ca_cert: Optional[CertBytes] = None,

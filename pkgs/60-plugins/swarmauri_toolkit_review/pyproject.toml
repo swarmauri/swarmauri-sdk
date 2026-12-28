@@ -15,7 +15,10 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["swarmauri_knowledgearchive_capability>=0.1.0,<0.2", "swarmauri_measurement_normalizeddeficiency>=0.1.0,<0.2", "swarmauri_evaluator_convergence>=0.1.0,<0.2", "swarmauri_core>=0.11.7,<0.12", "swarmauri_base>=0.11.6,<0.12", "pydantic>=2.10,<3", "swarmauri_evaluator_composite>=0.1.0,<0.2", "swarmauri_evaluatorpool_default>=0.1.0,<0.2", "swarmauri_evaluator_missingness>=0.1.0,<0.2", "swarmauri_evaluator_package_readiness>=0.1.0,<0.2"]
+dependencies = [
+    "swarmauri_standard",
+    "swarmauri_evaluationrecords_default>=0.1.0,<0.2",
+"swarmauri_knowledgearchive_capability>=0.1.0,<0.2", "swarmauri_measurement_normalizeddeficiency>=0.1.0,<0.2", "swarmauri_evaluator_convergence>=0.1.0,<0.2", "swarmauri_core>=0.11.7,<0.12", "swarmauri_base>=0.11.6,<0.12", "pydantic>=2.10,<3", "swarmauri_evaluator_composite>=0.1.0,<0.2", "swarmauri_evaluatorpool_default>=0.1.0,<0.2", "swarmauri_evaluator_missingness>=0.1.0,<0.2", "swarmauri_evaluator_package_readiness>=0.1.0,<0.2"]
 
 license-files = ["LICENSE", "NOTICE"]
 
@@ -33,6 +36,8 @@ swarmauri-review = "swarmauri_toolkit_review.cli:main"
 swarmauri-review-mcp = "swarmauri_toolkit_review.mcp_server:main"
 
 [tool.uv.sources]
+swarmauri_evaluationrecords_default = { workspace = true }
+swarmauri_standard = { workspace = true }
 swarmauri_knowledgearchive_capability = { workspace = true }
 swarmauri_measurement_normalizeddeficiency = { workspace = true }
 swarmauri_evaluator_convergence = { workspace = true }

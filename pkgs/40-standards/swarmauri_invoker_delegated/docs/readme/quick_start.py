@@ -2,8 +2,11 @@
 
 import asyncio
 
-from swarmauri_core.invocations import InvocationContext, InvocationRequest
-from swarmauri_core.permissions import Permission
+from swarmauri_invocationrecords_default import (
+    InvocationContext,
+    InvocationRequest,
+)
+from swarmauri_permission_default import Permission
 from swarmauri_invoker_delegated import DelegatedInvoker
 
 
@@ -40,7 +43,7 @@ async def main():
             run.task_id,
             "read",
             permission,
-            {"resource": permission.resource},
+            {"resource": permission.target},
         )
         invoker = DelegatedInvoker(backend=app.runtime.invoker)
         result = await invoker.invoke(request, context)

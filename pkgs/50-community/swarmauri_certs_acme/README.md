@@ -47,7 +47,7 @@ Choose `swarmauri_certs_acme` when your integration needs aCME v2 certificate se
 
 - `AcmeCertService` class registered under the `swarmauri.certs` entry point.
 - ACME v2 directory discovery and `ClientV2` order finalization.
-- PEM account-key loading from Swarmauri `KeyRef` objects.
+- PEM account-key loading from Swarmauri `CryptoKeyRef` objects.
 - PKCS#10 CSR creation with common-name and DNS subject alternative name support.
 - PEM full-chain retrieval by default, with DER chain output available.
 - X.509 certificate parsing and basic validity-window inspection.
@@ -107,9 +107,16 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 from pathlib import Path
 
 from swarmauri_certs_acme import AcmeCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
-account_key = KeyRef(material=Path("account-key.pem").read_bytes())
+account_key = CryptoKeyRef(
+    kid="example",
+    version=1,
+    key_type="opaque",
+    uses=("sign",),
+    export_policy="public_only",
+    material=Path("account-key.pem").read_bytes(),
+)
 service = AcmeCertService(
     account_key=account_key,
     contact_emails=["admin@example.com"],
@@ -136,9 +143,16 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 from pathlib import Path
 
 from swarmauri_certs_acme import AcmeCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
-account_key = KeyRef(material=Path("account-key.pem").read_bytes())
+account_key = CryptoKeyRef(
+    kid="example",
+    version=1,
+    key_type="opaque",
+    uses=("sign",),
+    export_policy="public_only",
+    material=Path("account-key.pem").read_bytes(),
+)
 service = AcmeCertService(
     account_key=account_key,
     contact_emails=["admin@example.com"],
@@ -158,12 +172,12 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certs_acme import AcmeCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
-    account_key = KeyRef(material=Path("account-key.pem").read_bytes())
-    host_key = KeyRef(material=Path("server-key.pem").read_bytes())
+    account_key = CryptoKeyRef(kid="example", version=1, key_type="opaque", uses=("sign",), export_policy="public_only", material=Path("account-key.pem").read_bytes())
+    host_key = CryptoKeyRef(kid="example", version=1, key_type="opaque", uses=("sign",), export_policy="public_only", material=Path("server-key.pem").read_bytes())
     service = AcmeCertService(account_key=account_key)
 
     csr = await service.create_csr(
@@ -184,11 +198,11 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certs_acme import AcmeCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
-    account_key = KeyRef(material=Path("account-key.pem").read_bytes())
+    account_key = CryptoKeyRef(kid="example", version=1, key_type="opaque", uses=("sign",), export_policy="public_only", material=Path("account-key.pem").read_bytes())
     service = AcmeCertService(account_key=account_key)
 
     certificate_chain = await service.sign_cert(
@@ -208,11 +222,11 @@ import asyncio
 from pathlib import Path
 
 from swarmauri_certs_acme import AcmeCertService
-from swarmauri_core.crypto.types import KeyRef
+from swarmauri_cryptorecords_default import CryptoKeyRef
 
 
 async def main() -> None:
-    account_key = KeyRef(material=Path("account-key.pem").read_bytes())
+    account_key = CryptoKeyRef(kid="example", version=1, key_type="opaque", uses=("sign",), export_policy="public_only", material=Path("account-key.pem").read_bytes())
     service = AcmeCertService(account_key=account_key)
     pem_chain = Path("server-fullchain.pem").read_bytes()
 
@@ -237,7 +251,7 @@ The inspected `swarmauri_certs_acme` source raises `NotImplementedError`, `Runti
 ### Best Practices
 
 - Use ACME staging endpoints during development and load tests.
-- Store account and host private keys in a secure KMS or vault-backed `KeyRef` workflow.
+- Store account and host private keys in a secure KMS or vault-backed `CryptoKeyRef` workflow.
 - Automate challenge presentation outside this package before finalizing orders.
 - Cache issued certificate chains and renew before `not_after` to avoid service interruptions.
 
@@ -368,7 +382,7 @@ Certificate service packages:
 
 Foundational packages:
 
-- [swarmauri_core](https://pypi.org/project/swarmauri_core/) defines the certificate-service interfaces and `KeyRef` types.
+- [swarmauri_core](https://pypi.org/project/swarmauri_core/) defines the certificate-service interfaces and `ICryptoKeyRef` types.
 - [swarmauri_base](https://pypi.org/project/swarmauri_base/) provides `CertServiceBase`.
 - [swarmauri_standard](https://pypi.org/project/swarmauri_standard/) provides standard Swarmauri components used alongside certificate workflows.
 - [swarmauri](https://pypi.org/project/swarmauri/) provides namespace imports and plugin discovery.
