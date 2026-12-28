@@ -1,10 +1,8 @@
 """Check ownership, registration and domain-only reconstruction."""
 
-import inspect
 from importlib.metadata import distribution
 import pytest
 from swarmauri_core import signing as contracts
-from swarmauri_base import signing as bases
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.signing import (
     Signature,
@@ -37,20 +35,12 @@ pytestmark = pytest.mark.unit
     ],
 )
 def test_record(name, group, item):
+    assert not distribution("swarmauri-base").entry_points.select(group=group)
     contract = getattr(contracts, "I" + name)
-    base = getattr(bases, name + "Base")
     leaf = type(item)
-    assert inspect.isabstract(contract)
-    assert base.__bases__ == (contract, ComponentBase)
-    assert leaf.__bases__ == (base,)
-    (entry,) = distribution("swarmauri_base").entry_points.select(
-        group=group, name=name
-    )
-    assert entry.load() is leaf
-    registration = ComponentBase._registry[base.__name__]
-    assert registration["model_cls"] is base
-    assert registration["subtypes"][name] is leaf
-    assert item.resource == item.type == name
+    assert leaf.__name__ == name
+    assert isinstance(item, contract)
+    assert not issubclass(leaf, ComponentBase)
     payload = item.to_payload()
     assert set(payload) == {
         ("type" if key == "key_type" else key)

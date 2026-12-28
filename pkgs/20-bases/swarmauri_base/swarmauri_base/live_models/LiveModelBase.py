@@ -11,14 +11,14 @@ from swarmauri_core.live_models.ILiveSession import ILiveSession
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
 from swarmauri_base.models.ModelBase import ModelBase
 
-from .LiveCapabilitiesBase import LiveCapabilitiesBase
+from .LiveCapabilities import LiveCapabilities
 from .LiveSessionBase import LiveSessionBase
 from .SyncLiveSessionBase import SyncLiveSessionBase
 
 
 @ComponentBase.register_model()
 class LiveModelBase(ILiveModel, ModelBase):
-    capabilities: LiveCapabilitiesBase
+    capabilities: LiveCapabilities
     resource: str = Field(default=ResourceTypes.LIVE_MODEL.value, frozen=True)
     type: Literal["LiveModelBase"] = "LiveModelBase"
 

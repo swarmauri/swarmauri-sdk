@@ -10,9 +10,6 @@ from contextvars import copy_context
 from typing import Any
 
 from pydantic import ConfigDict, Field, PrivateAttr
-from swarmauri_base.guardrails.ToolGuardrailContextBase import (
-    ToolGuardrailContextBase,
-)
 from swarmauri_core.tools.IToolExecutor import IToolExecutor
 
 from swarmauri_base.ComponentBase import ComponentBase, ResourceTypes
@@ -166,9 +163,7 @@ class ToolExecutorBase(IToolExecutor, ComponentBase):
             self.policy.require_approval
             and self.policy.approval_callback is not None
         )
-        return self.policy.guardrail_factory(
-            ToolGuardrailContextBase, "swarmauri.tool_guardrail_contexts"
-        )(
+        return self.policy.tool_context_type(
             "tool.execute",
             input=request.arguments,
             tool_name=request.tool_name,

@@ -1,15 +1,13 @@
-"""Describe realtime model modalities and session features."""
+"""Provider-neutral live capabilities."""
 
-from typing import Literal
+from pydantic import Field
+from swarmauri_core.live_models.ILiveCapabilities import ILiveCapabilities
 
-from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.live_models.LiveCapabilitiesBase import (
-    LiveCapabilitiesBase,
-)
+from swarmauri_base.models.ModelCapabilities import ModelCapabilities
 
 
-@ComponentBase.register_type(LiveCapabilitiesBase, "LiveCapabilities")
-class LiveCapabilities(LiveCapabilitiesBase):
-    """Describe realtime model modalities and session features."""
+class LiveCapabilities(ILiveCapabilities, ModelCapabilities):
+    session_features: frozenset[str] = Field(default_factory=frozenset)
 
-    type: Literal["LiveCapabilities"] = "LiveCapabilities"
+    def supports(self, feature: str) -> bool:
+        return feature in self.features or feature in self.session_features

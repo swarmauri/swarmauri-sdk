@@ -9,9 +9,9 @@ from importlib.util import find_spec
 import swarmauri_base
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.DynamicBase import DynamicBase
-from swarmauri_base.guardrails.GuardrailResultBase import GuardrailResultBase
-from swarmauri_base.guardrails.ToolGuardrailContextBase import ToolGuardrailContextBase
 from swarmauri_base.guardrails.enforcement import evaluate_all
+from swarmauri_base.guardrails.GuardrailResult import GuardrailResult
+from swarmauri_base.guardrails.ToolGuardrailContext import ToolGuardrailContext
 from swarmauri_base.key_providers.KeyProviderBase import KeyProviderBase
 from swarmauri_base.pop import CnfBindingBase, normalize_cnf
 from swarmauri_base.tools.ToolExecutionPolicy import ToolExecutionPolicy
@@ -24,11 +24,11 @@ class Binding(CnfBindingBase):
     """Application-supplied binding."""
 
 
-class Result(GuardrailResultBase):
+class Result(GuardrailResult):
     """Application-supplied decision."""
 
 
-class Context(ToolGuardrailContextBase):
+class Context(ToolGuardrailContext):
     """Application-supplied tool context."""
 
 
@@ -39,11 +39,7 @@ class Deny(IGuardrail):
 
 
 class Policy(ToolExecutionPolicy):
-    @staticmethod
-    def guardrail_factory(base, group):
-        assert group == "swarmauri.tool_guardrail_contexts"
-        assert base is ToolGuardrailContextBase
-        return Context
+    tool_context_type = Context
 
 
 def verify_component_bases():
@@ -74,8 +70,8 @@ def verify_component_bases():
     assert "swarmauri_base.storage._windows_upload" in modules
     assert {
         "ToolExecutorBase",
-        "ModelCapabilitiesBase",
-        "LiveCapabilitiesBase",
+        "TextGenerationModelBase",
+        "LiveModelBase",
         "StorageAdapterBase",
     } <= seen
 

@@ -1,12 +1,24 @@
 """Policy inputs for tool operations."""
 
-from typing import Literal
-from swarmauri_base.ComponentBase import ComponentBase
-from .ToolGuardrailContextBase import ToolGuardrailContextBase
+from swarmauri_core.guardrails import IToolGuardrailContext
+from .GuardrailContext import GuardrailContext
 
 
-@ComponentBase.register_type(ToolGuardrailContextBase, "ToolGuardrailContext")
-class ToolGuardrailContext(ToolGuardrailContextBase):
+class ToolGuardrailContext(IToolGuardrailContext, GuardrailContext):
     """Policy inputs for tool operations."""
 
-    type: Literal["ToolGuardrailContext"] = "ToolGuardrailContext"
+    tool_name: str
+    call_id: str | None = None
+
+    _context_fields = ("tool_name", "call_id")
+
+    def _project_metadata(self) -> None:
+        object.__setattr__(
+            self,
+            "metadata",
+            {
+                **self.metadata,
+                "tool_name": self.tool_name,
+                "call_id": self.call_id,
+            },
+        )

@@ -1,6 +1,6 @@
 import pytest
 from swarmauri_core.guardrails import IGuardrail
-from swarmauri_base.guardrails.GuardrailResultBase import GuardrailResultBase
+from swarmauri_base.guardrails.GuardrailResult import GuardrailResult
 
 from swarmauri_base.tools.ToolExecutionPolicy import ToolExecutionPolicy
 from swarmauri_base.tools.ToolExecutorBase import ToolExecutorBase
@@ -10,7 +10,7 @@ pytestmark = pytest.mark.unit
 
 class Policy(IGuardrail):
     def evaluate(self, context):
-        return GuardrailResultBase(
+        return GuardrailResult(
             context.input != "deny"
             and context.output != "blocked"
             and context.metadata.get("tool_name") != "forbidden"

@@ -1,37 +1,35 @@
 """Opt-in checks for concrete resource methods, including overrides."""
 
 import inspect
-from collections.abc import Callable
 from contextlib import nullcontext
 from functools import wraps
 from typing import ClassVar
 
 from pydantic import BaseModel, Field, model_validator
 from pydantic.json_schema import SkipJsonSchema
-from swarmauri_base._record_factory import record_factory
 from swarmauri_core.guardrails import (
     IGuardrail,
     IGuardrailContext,
     IGuardrailResult,
 )
-from swarmauri_base.guardrails.AgentGuardrailContextBase import (
-    AgentGuardrailContextBase,
+from swarmauri_base.guardrails.AgentGuardrailContext import (
+    AgentGuardrailContext,
 )
-from swarmauri_base.guardrails.GuardrailResultBase import GuardrailResultBase
-from swarmauri_base.guardrails.ModelGuardrailContextBase import (
-    ModelGuardrailContextBase,
+from swarmauri_base.guardrails.GuardrailResult import GuardrailResult
+from swarmauri_base.guardrails.ModelGuardrailContext import (
+    ModelGuardrailContext,
 )
-from swarmauri_base.guardrails.ModelProviderGuardrailContextBase import (
-    ModelProviderGuardrailContextBase,
+from swarmauri_base.guardrails.ModelProviderGuardrailContext import (
+    ModelProviderGuardrailContext,
 )
-from swarmauri_base.guardrails.PipelineGuardrailContextBase import (
-    PipelineGuardrailContextBase,
+from swarmauri_base.guardrails.PipelineGuardrailContext import (
+    PipelineGuardrailContext,
 )
-from swarmauri_base.guardrails.ToolGuardrailContextBase import (
-    ToolGuardrailContextBase,
+from swarmauri_base.guardrails.ToolGuardrailContext import (
+    ToolGuardrailContext,
 )
-from swarmauri_base.guardrails.WorkflowGuardrailContextBase import (
-    WorkflowGuardrailContextBase,
+from swarmauri_base.guardrails.WorkflowGuardrailContext import (
+    WorkflowGuardrailContext,
 )
 from swarmauri_core.guards import IGuard
 
@@ -50,10 +48,8 @@ class GuardrailMixin:
     output_guardrails: SkipJsonSchema[tuple[IGuardrail, ...]] = Field(
         default=(), exclude=True, repr=False
     )
-    # A concrete resource can supply its own constructor resolver. The
-    # default is consulted only when a guardrail record is actually needed.
-    guardrail_factory: ClassVar[Callable[[type, str], type]] = staticmethod(
-        record_factory
+    tool_context_type: ClassVar[type[ToolGuardrailContext]] = (
+        ToolGuardrailContext
     )
     _guard_operations: ClassVar[dict[str, str]] = {}
 
@@ -68,12 +64,11 @@ class GuardrailMixin:
     ) -> IGuardrailResult:
         if self.guard is not None:
             return self.guard.evaluate(context)
-        factory = self.guardrail_factory(
-            GuardrailResultBase, "swarmauri.guardrail_results"
-        )
         if not self.guardrails:
-            return factory(True)
-        return evaluate_all(self.guardrails, context, result_factory=factory)
+            return GuardrailResult(True)
+        return evaluate_all(
+            self.guardrails, context, result_factory=GuardrailResult
+        )
 
     def enforce_guardrails(self, context: IGuardrailContext) -> None:
         if self.guard is not None:
@@ -117,10 +112,7 @@ class GuardrailMixin:
 
 def _context(resource, operation, method, args, kwargs):
     if operation == "pipeline.execute":
-        return resource.guardrail_factory(
-            PipelineGuardrailContextBase,
-            "swarmauri.pipeline_guardrail_contexts",
-        )(
+        return PipelineGuardrailContext(
             operation,
             pipeline_id=str(resource.id),
             task_count=len(resource.tasks),
@@ -132,10 +124,7 @@ def _context(resource, operation, method, args, kwargs):
         )
     if operation == "workflow.step":
         snapshot = args[0] if args else kwargs["snapshot"]
-        return resource.guardrail_factory(
-            WorkflowGuardrailContextBase,
-            "swarmauri.workflow_guardrail_contexts",
-        )(
+        return WorkflowGuardrailContext(
             operation,
             execution_id=snapshot.execution_id,
             driver=snapshot.driver,
@@ -149,17 +138,14 @@ def _context(resource, operation, method, args, kwargs):
         for key, param in inspect.signature(method).parameters.items():
             if param.kind is inspect.Parameter.VAR_KEYWORD:
                 arguments.update(arguments.pop(key, {}))
-        return resource.guardrail_factory(
-            ToolGuardrailContextBase, "swarmauri.tool_guardrail_contexts"
-        )(operation, input=arguments, tool_name=resource.name)
+        return resource.tool_context_type(
+            operation, input=arguments, tool_name=resource.name
+        )
 
     if operation == "provider.prepare_connection":
         capability = args[0] if args else kwargs.get("capability")
         model = args[1] if len(args) > 1 else kwargs.get("model")
-        return resource.guardrail_factory(
-            ModelProviderGuardrailContextBase,
-            "swarmauri.model_provider_guardrail_contexts",
-        )(
+        return ModelProviderGuardrailContext(
             operation,
             provider_name=resource.provider_name,
             capability=capability,
@@ -174,12 +160,12 @@ def _context(resource, operation, method, args, kwargs):
         else ({"args": args, "kwargs": kwargs} if args else kwargs)
     )
     if operation.startswith("agent."):
-        return resource.guardrail_factory(
-            AgentGuardrailContextBase, "swarmauri.agent_guardrail_contexts"
-        )(operation, agent_id=resource.id, input=payload, metadata=metadata)
-    return resource.guardrail_factory(
-        ModelGuardrailContextBase, "swarmauri.model_guardrail_contexts"
-    )(operation, model_name=resource.name, input=payload, metadata=metadata)
+        return AgentGuardrailContext(
+            operation, agent_id=resource.id, input=payload, metadata=metadata
+        )
+    return ModelGuardrailContext(
+        operation, model_name=resource.name, input=payload, metadata=metadata
+    )
 
 
 def _guard_method(name, operation, method):

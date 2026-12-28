@@ -1,6 +1,6 @@
 import json
 
-from swarmauri_base.live_models.LiveConfigBase import LiveConfigBase
+from swarmauri_base.live_models.LiveConfig import LiveConfig
 from swarmauri_base.live_models.inputs.AudioInput import AudioInput
 from swarmauri_base.live_models.inputs.TextInput import TextInput
 from swarmauri_live_model_openai import (
@@ -27,7 +27,7 @@ def test_helper_public_method_inventory_is_exhaustive():
 
 def test_config_mapper_maps_modalities_and_provider_overrides():
     mapped = OpenAIRealtimeConfigMapper().map(
-        LiveConfigBase(
+        LiveConfig(
             requested_modalities=["text"],
             provider_options={"session": {"voice": "alloy"}},
         )

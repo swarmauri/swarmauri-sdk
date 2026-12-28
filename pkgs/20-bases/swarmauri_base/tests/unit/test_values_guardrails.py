@@ -1,11 +1,9 @@
 """Guardrail contract, value compatibility and registration tests."""
 
-from importlib.metadata import distribution
-import inspect
 import json
+from importlib.metadata import distribution
 import pytest
 from swarmauri_core import guardrails as contracts
-from swarmauri_base import guardrails as bases
 from swarmauri_base.ComponentBase import ComponentBase
 import swarmauri_base.guardrails as records
 
@@ -53,29 +51,16 @@ pytestmark = pytest.mark.unit
     ],
 )
 def test_record(name, group, sample):
+    assert not distribution("swarmauri-base").entry_points.select(group=group)
     interface = getattr(contracts, "I" + name)
-    base = getattr(bases, name + "Base")
     leaf = getattr(records, name)
     specialized = (
         issubclass(interface, contracts.IGuardrailContext)
         and interface is not contracts.IGuardrailContext
     )
-    assert inspect.isabstract(interface)
-    assert base.__bases__ == (
-        interface,
-        bases.GuardrailContextBase if specialized else ComponentBase,
-    )
-    assert leaf.__bases__ == (base,)
-    assert leaf.__mro__.count(ComponentBase) == 1
-    registration = ComponentBase._registry[base.__name__]
-    assert registration["model_cls"] is base
-    assert registration["subtypes"][name] is leaf
-    (entry,) = distribution("swarmauri_base").entry_points.select(
-        group=group, name=name
-    )
-    assert entry.load() is leaf
+    assert issubclass(leaf, interface)
     item = leaf(sample[0], **sample[1]) if specialized else leaf(*sample)
-    assert item.type == item.resource == name
+    assert not issubclass(leaf, ComponentBase)
     payload = item.to_payload()
     expected = set(interface.__annotations__)
     if specialized:

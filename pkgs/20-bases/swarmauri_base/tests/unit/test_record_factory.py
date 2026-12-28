@@ -15,10 +15,6 @@ pytestmark = pytest.mark.unit
     "module,group",
     [
         (
-            "swarmauri_base.crypto.CryptoKeyRefBase",
-            "swarmauri.crypto_key_refs",
-        ),
-        (
             "swarmauri_base.conversations.CompactionPlanBase",
             "swarmauri.compaction_plans",
         ),
@@ -31,34 +27,6 @@ pytestmark = pytest.mark.unit
             "swarmauri_base.pop.PoPVerifyPolicyBase",
             "swarmauri.pop_verify_policies",
         ),
-        (
-            "swarmauri_base.guardrails.GuardrailResultBase",
-            "swarmauri.guardrail_results",
-        ),
-        (
-            "swarmauri_base.guardrails.AgentGuardrailContextBase",
-            "swarmauri.agent_guardrail_contexts",
-        ),
-        (
-            "swarmauri_base.guardrails.ToolGuardrailContextBase",
-            "swarmauri.tool_guardrail_contexts",
-        ),
-        (
-            "swarmauri_base.guardrails.ModelGuardrailContextBase",
-            "swarmauri.model_guardrail_contexts",
-        ),
-        (
-            "swarmauri_base.guardrails.ModelProviderGuardrailContextBase",
-            "swarmauri.model_provider_guardrail_contexts",
-        ),
-        (
-            "swarmauri_base.guardrails.PipelineGuardrailContextBase",
-            "swarmauri.pipeline_guardrail_contexts",
-        ),
-        (
-            "swarmauri_base.guardrails.WorkflowGuardrailContextBase",
-            "swarmauri.workflow_guardrail_contexts",
-        ),
     ],
 )
 def test_installed_record_factory(module, group):
@@ -66,13 +34,7 @@ def test_installed_record_factory(module, group):
     factory = record_factory(base, group)
     assert factory.__bases__ == (base,)
     assert factory.__name__ == base.__name__.removesuffix("Base")
-    family = module.rsplit(".", 1)[0]
-    if family in {"swarmauri_base.crypto", "swarmauri_base.guardrails"}:
-        assert factory is getattr(
-            importlib.import_module(family), factory.__name__
-        )
-    else:
-        assert not factory.__module__.startswith("swarmauri_base.")
+    assert not factory.__module__.startswith("swarmauri_base.")
 
 
 def test_record_results_have_concrete_identity():

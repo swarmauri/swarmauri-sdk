@@ -6,7 +6,6 @@ from importlib.util import find_spec
 
 from swarmauri.interface_registry import InterfaceRegistry
 from swarmauri.plugin_citizenship_registry import PluginCitizenshipRegistry
-from swarmauri_base._record_factory import record_factory
 from swarmauri_base.models import GenerationRequest, GenerationResult
 from swarmauri_base.models.TextGenerationModelBase import TextGenerationModelBase
 from swarmauri_model_replay import ReplayModel
@@ -16,42 +15,84 @@ from swarmauri_model_simulated import SimulatedModel
 def verify() -> None:
     if find_spec("swarmauri_standard") is not None:
         raise RuntimeError("Use a clean environment without swarmauri_standard")
-    domains = {
-        "models",
-        "live_models",
-        "tool_llms",
-        "experiments",
-        "crypto",
-        "signing",
-        "provenance",
-        "guardrails",
+    from pydantic import BaseModel
+    from swarmauri_base.ComponentBase import ComponentBase
+
+    expected = {
+        "swarmauri.aead_ciphertexts": ("crypto", "AEADCiphertext"),
+        "swarmauri.agent_guardrail_contexts": ("guardrails", "AgentGuardrailContext"),
+        "swarmauri.artifacts": ("provenance", "Artifact"),
+        "swarmauri.crypto_key_refs": ("crypto", "CryptoKeyRef"),
+        "swarmauri.embedding_requests": ("models", "EmbeddingRequest"),
+        "swarmauri.embedding_results": ("models", "EmbeddingResult"),
+        "swarmauri.experiment_plans": ("experiments", "ExperimentPlan"),
+        "swarmauri.experiment_results": ("experiments", "ExperimentResult"),
+        "swarmauri.generation_requests": ("models", "GenerationRequest"),
+        "swarmauri.generation_results": ("models", "GenerationResult"),
+        "swarmauri.guardrail_contexts": ("guardrails", "GuardrailContext"),
+        "swarmauri.guardrail_results": ("guardrails", "GuardrailResult"),
+        "swarmauri.holdout_results": ("experiments", "HoldoutResult"),
+        "swarmauri.key_descriptors": ("crypto", "KeyDescriptor"),
+        "swarmauri.key_summaries": ("crypto", "KeySummary"),
+        "swarmauri.key_summary_pages": ("crypto", "KeySummaryPage"),
+        "swarmauri.key_version_info": ("crypto", "KeyVersionInfo"),
+        "swarmauri.live_capabilities": ("live_models", "LiveCapabilities"),
+        "swarmauri.live_configs": ("live_models", "LiveConfig"),
+        "swarmauri.model_capabilities": ("models", "ModelCapabilities"),
+        "swarmauri.model_guardrail_contexts": ("guardrails", "ModelGuardrailContext"),
+        "swarmauri.model_provider_guardrail_contexts": (
+            "guardrails",
+            "ModelProviderGuardrailContext",
+        ),
+        "swarmauri.pipeline_guardrail_contexts": (
+            "guardrails",
+            "PipelineGuardrailContext",
+        ),
+        "swarmauri.proposed_tool_calls": ("tool_llms", "ProposedToolCall"),
+        "swarmauri.provenance_capabilities": ("provenance", "ProvenanceCapabilities"),
+        "swarmauri.provenance_manifests": ("provenance", "ProvenanceManifest"),
+        "swarmauri.sign_intents": ("signing", "SignIntent"),
+        "swarmauri.signatures": ("signing", "Signature"),
+        "swarmauri.signed_artifacts": ("provenance", "SignedArtifact"),
+        "swarmauri.tool_guardrail_contexts": ("guardrails", "ToolGuardrailContext"),
+        "swarmauri.tool_step_results": ("tool_llms", "ToolStepResult"),
+        "swarmauri.tool_steps": ("tool_llms", "ToolStep"),
+        "swarmauri.verification_policies": ("provenance", "VerificationPolicy"),
+        "swarmauri.verification_results": ("provenance", "VerificationResult"),
+        "swarmauri.verify_intents": ("signing", "VerifyIntent"),
+        "swarmauri.workflow_guardrail_contexts": (
+            "guardrails",
+            "WorkflowGuardrailContext",
+        ),
+        "swarmauri.wrapped_keys": ("crypto", "WrappedKey"),
     }
-    entries = [
-        e
-        for e in distribution("swarmauri-base").entry_points
-        if e.module in {f"swarmauri_base.{d}" for d in domains}
-    ]
-    assert len(entries) == 37
-    for entry in entries:
-        (unique,) = entry_points(group=entry.group, name=entry.name)
-        base = InterfaceRegistry.get_interface_for_resource(entry.group)
-        path = PluginCitizenshipRegistry.FIRST_CLASS_REGISTRY[
-            f"{entry.group}.{entry.name}"
-        ]
-        module, name = path.rsplit(".", 1)
-        value = getattr(import_module(module), name)
-        assert unique.load() is value is record_factory(base, entry.group)
+    assert len(expected) == 37
+    for group, (domain, name) in expected.items():
+        cls = getattr(import_module(f"swarmauri_base.{domain}"), name)
+        assert issubclass(cls, BaseModel) and not issubclass(cls, ComponentBase)
+        assert not entry_points(group=group)
+        assert f"{group}.{name}" not in PluginCitizenshipRegistry.FIRST_CLASS_REGISTRY
+        assert group not in InterfaceRegistry.INTERFACE_REGISTRY
 
     request = GenerationRequest("check", max_tokens=16)
     variants: tuple[TextGenerationModelBase, ...] = (
         SimulatedModel(),
         ReplayModel(records={"check": "fixture"}),
     )
-    for model, expected in zip(variants, ("simulated", "fixture"), strict=True):
+    for model, output, package in zip(
+        variants,
+        ("simulated", "fixture"),
+        ("swarmauri-model-simulated", "swarmauri-model-replay"),
+        strict=True,
+    ):
+        (point,) = distribution(package).entry_points.select(
+            group="swarmauri.models", name=type(model).__name__
+        )
+        assert point.load() is type(model)
         assert isinstance(model, TextGenerationModelBase)
         result = model.generate(request)
         assert isinstance(result, GenerationResult)
-        assert result.text == expected
+        assert result.text == output
         assert GenerationResult(**result.to_payload()) == result
     print("37 shared values and two interchangeable model variants verified.")
 

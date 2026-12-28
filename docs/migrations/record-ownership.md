@@ -4,7 +4,7 @@ Publication is on hold. The [dependency inventory](record-dependencies.csv) cove
 
 ## Signing path
 
-Install swarmauri_base 0.12 in a clean environment. Remove previous record distributions when migrating so each discovery key has one owner. The value classes retain their names, bases, serialized fields and entry point groups. The base wheel provides all 24 constructors.
+Install swarmauri_base 0.12 in a clean environment. Remove previous record distributions when migrating. The base wheel provides all 24 signing-path constructors directly. The values retain their public names, core contracts and domain payloads.
 
 | Constructor module | Shared values | Variant behavior |
 | --- | --- | --- |
@@ -36,19 +36,25 @@ This phase retires six distributions and resolves another 66 declarations. The r
 | Family module under swarmauri_base | Shared constructors | Implementations and responsibility |
 | --- | --- | --- |
 | models | ModelCapabilities, GenerationRequest, GenerationResult, EmbeddingRequest, EmbeddingResult | SimulatedModel and ReplayModel derive from TextGenerationModelBase. Each chooses how to encode and complete the same request. |
-| live_models | LiveCapabilities, LiveConfig | The OpenAI, Gemini and other live providers own session negotiation and transport behavior. LiveCapabilitiesBase retains model capability behavior. |
+| live_models | LiveCapabilities, LiveConfig | The OpenAI, Gemini and other live providers own session negotiation and transport behavior. `LiveCapabilities` extends `ModelCapabilities` with session features. |
 | tool_llms | ProposedToolCall, ToolStep, ToolStepResult | OpenAI and Gemini produce correlated calls. The agent runner consumes them. The existing ToolLLM implements prediction. A step cannot replace a predictor. |
 | experiments | ExperimentPlan, ExperimentResult, HoldoutResult | ExperimentBase resolves results for existing experiment implementations. Selection and evaluation stay with the corresponding variants. |
 
-The existing `swarmauri_core` interfaces and the matching base classes stay in place. Replace old constructor imports with imports from the modules above. Recreate the environment to avoid duplicate entry points from obsolete wheels. The default facade resolves these names without installing standard. The optional `swarmauri[standard]` extra restores the previous legacy components. Existing provider packages with separate message, conversation and toolkit dependencies can still require standard.
+### Migrating callers
+
+All 37 shared values use Pydantic validation and satisfy their existing core contracts. Import them directly, for example `from swarmauri_base.models import GenerationRequest`, then call `GenerationRequest("check")`. The redundant value-specific `*Base` imports, registry keys and entry points are removed. Behavioral bases such as `SigningBase` and `TextGenerationModelBase` retain their component lifecycle. Other families still using the record factory are outside this change.
+
+Use the domain payload for interchange. Old component dumps may include identity and resource fields that the value constructors reject. Convert those dumps with the previous version’s `to_payload()` before upgrading. Preserve domain fields such as the crypto key’s `type`. Applications that customized tool contexts through `guardrail_factory` can set `tool_context_type` on their executor subclass to a compatible `ToolGuardrailContext` subclass.
+
+Replace old constructor imports with imports from the modules above. Recreate the environment to avoid duplicate entry points from obsolete wheels. Direct imports work without installing standard. The optional `swarmauri[standard]` extra restores the previous legacy components. Existing provider packages with separate message, conversation and toolkit dependencies can still require standard.
 
 ### Interchangeability check
 
-Install local wheels for typing, core, base, the facade, swarmauri_model_simulated and swarmauri_model_replay together in a clean environment. Run `python -I tools/verification/verify_shared_values.py` from the repository root. This exercises all 37 migrated discovery keys and shares one GenerationRequest across the two model implementations. Base tests cover the serialized values and examples in `pkgs/20-bases/swarmauri_base/docs/values`.
+Install local wheels for typing, core, base, the facade, swarmauri_model_simulated and swarmauri_model_replay together in a clean environment. Run `python -I tools/verification/verify_shared_values.py` from the repository root. This checks the absence of all 37 retired discovery keys and shares one GenerationRequest across the two model implementations. Base tests cover the serialized values and examples in `pkgs/20-bases/swarmauri_base/docs/values`.
 
 
 ## Verification and release hold
 
-Run the base factory and value tests, the facade registry tests and the nine affected demo checks. The private service stages eight local wheels and reuses locked typing. Its candidate tests reject swarmauri_standard and all four interim dependencies.
+Run the base shared value tests, the facade registry tests and the nine affected demo checks. The private service stages eight local wheels and reuses locked typing. Its candidate tests reject swarmauri_standard and all four interim dependencies.
 
 Keep all four previous record distribution names out of release workflows. No publisher or environment change is part of this migration. Reconcile names, registration, ownership and version availability separately before any release.

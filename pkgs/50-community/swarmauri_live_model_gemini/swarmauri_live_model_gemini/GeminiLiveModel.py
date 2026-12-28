@@ -2,7 +2,7 @@ from swarmauri_base.live_models import LiveCapabilities
 from typing import Any, Literal
 from pydantic import ConfigDict, Field
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.live_models.LiveConfigBase import LiveConfigBase
+from swarmauri_base.live_models.LiveConfig import LiveConfig
 from swarmauri_base.live_models.LiveModelBase import LiveModelBase
 from swarmauri_provider_gemini import GeminiProvider
 from swarmauri_transport_websocket import WebSocketClient
@@ -29,7 +29,7 @@ class GeminiLiveModel(LiveModelBase):
     type: Literal["GeminiLiveModel"] = "GeminiLiveModel"
     model_config = ConfigDict(arbitrary_types_allowed=True, extra="allow")
 
-    async def aconnect(self, config: LiveConfigBase) -> GeminiLiveSession:
+    async def aconnect(self, config: LiveConfig) -> GeminiLiveSession:
         connection_config = self.provider.prepare_connection(
             "live.connect", model=self.name
         )

@@ -3,7 +3,7 @@ from typing import Literal
 
 from pydantic import ConfigDict, Field
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.live_models.LiveConfigBase import LiveConfigBase
+from swarmauri_base.live_models.LiveConfig import LiveConfig
 from swarmauri_base.live_models.LiveModelBase import LiveModelBase
 from swarmauri_core.transports.i_bidirectional_stream import (
     IBidirectionalStreamClient,
@@ -33,7 +33,7 @@ class NovaSonicLiveModel(LiveModelBase):
     type: Literal["NovaSonicLiveModel"] = "NovaSonicLiveModel"
     model_config = ConfigDict(arbitrary_types_allowed=True, extra="allow")
 
-    async def aconnect(self, config: LiveConfigBase):
+    async def aconnect(self, config: LiveConfig):
         connection_config = self.provider.prepare_connection(
             "live.connect", model=self.name
         )

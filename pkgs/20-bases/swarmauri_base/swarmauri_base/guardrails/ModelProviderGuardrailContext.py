@@ -1,18 +1,16 @@
 """Policy inputs for model provider operations."""
 
-from typing import Literal
-from swarmauri_base.ComponentBase import ComponentBase
-from .ModelProviderGuardrailContextBase import (
-    ModelProviderGuardrailContextBase,
-)
+from swarmauri_core.guardrails import IModelProviderGuardrailContext
+from .GuardrailContext import GuardrailContext
 
 
-@ComponentBase.register_type(
-    ModelProviderGuardrailContextBase, "ModelProviderGuardrailContext"
-)
-class ModelProviderGuardrailContext(ModelProviderGuardrailContextBase):
+class ModelProviderGuardrailContext(
+    IModelProviderGuardrailContext, GuardrailContext
+):
     """Policy inputs for model provider operations."""
 
-    type: Literal["ModelProviderGuardrailContext"] = (
-        "ModelProviderGuardrailContext"
-    )
+    provider_name: str
+    capability: str
+    model_name: str | None = None
+
+    _context_fields = ("provider_name", "capability", "model_name")

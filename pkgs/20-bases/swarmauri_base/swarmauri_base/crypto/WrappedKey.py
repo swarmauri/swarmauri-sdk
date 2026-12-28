@@ -1,12 +1,47 @@
 """Carry a wrapped key and its wrapping metadata."""
 
-from typing import Literal
-from swarmauri_base.ComponentBase import ComponentBase
-from .WrappedKeyBase import WrappedKeyBase
+from typing import Self
+from pydantic import ConfigDict
+from swarmauri_core.crypto import IWrappedKey
+from pydantic import BaseModel
+from swarmauri_base._record_fields import bind_fields, identity
 
 
-@ComponentBase.register_type(WrappedKeyBase, "WrappedKey")
-class WrappedKey(WrappedKeyBase):
+class WrappedKey(IWrappedKey, BaseModel):
     """Carry a wrapped key and its wrapping metadata."""
 
-    type: Literal["WrappedKey"] = "WrappedKey"
+    model_config = ConfigDict(
+        frozen=True, extra="forbid", arbitrary_types_allowed=True
+    )
+    kek_kid: str
+    kek_version: int
+    wrap_alg: str
+    wrapped: bytes
+    nonce: bytes | None = None
+    tag: bytes | None = None
+
+    def __init__(self, *args, **data):
+        bind_fields(IWrappedKey, args, data)
+        super().__init__(**data)
+
+    def to_payload(self) -> dict[str, object]:
+        return {
+            "kek_kid": self.kek_kid,
+            "kek_version": self.kek_version,
+            "wrap_alg": self.wrap_alg,
+            "wrapped": self.wrapped,
+            "nonce": self.nonce,
+            "tag": self.tag,
+        }
+
+    def revised(self, **changes: object) -> Self:
+        fields = {key: getattr(self, key) for key in type(self).model_fields}
+        return type(self)(**(fields | changes))
+
+    def __eq__(self, other):
+        return type(self) is type(other) and identity(
+            IWrappedKey, self
+        ) == identity(IWrappedKey, other)
+
+    def __hash__(self):
+        return hash(identity(IWrappedKey, self))

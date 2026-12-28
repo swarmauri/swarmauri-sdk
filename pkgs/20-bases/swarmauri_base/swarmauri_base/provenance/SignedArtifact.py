@@ -1,10 +1,35 @@
-from typing import Literal
-from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.provenance.SignedArtifactBase import SignedArtifactBase
+from pydantic import ConfigDict
+from pydantic import BaseModel
+from swarmauri_base._record_fields import bind_fields, identity, domain_fields
+from swarmauri_core.provenance.types import ISignedArtifact
+from .Artifact import Artifact
 
 
-@ComponentBase.register_type(SignedArtifactBase, "SignedArtifact")
-class SignedArtifact(SignedArtifactBase):
-    """Default SignedArtifact implementation."""
+class SignedArtifact(ISignedArtifact, BaseModel):
+    """Validated immutable SignedArtifact value."""
 
-    type: Literal["SignedArtifact"] = "SignedArtifact"
+    model_config = ConfigDict(
+        frozen=True, strict=True, extra="forbid", arbitrary_types_allowed=True
+    )
+    artifact: Artifact
+    evidence: bytes | None = None
+
+    def __init__(self, *args, **data):
+        bind_fields(ISignedArtifact, args, data)
+        super().__init__(**data)
+
+    def to_payload(self) -> dict[str, object]:
+        return {
+            key: getattr(self, key) for key in domain_fields(ISignedArtifact)
+        }
+
+    def revised(self, **changes):
+        return type(self)(**(self.to_payload() | changes))
+
+    def __eq__(self, other):
+        return type(self) is type(other) and identity(
+            ISignedArtifact, self
+        ) == identity(ISignedArtifact, other)
+
+    def __hash__(self):
+        return hash(identity(ISignedArtifact, self))

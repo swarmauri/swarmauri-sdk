@@ -95,7 +95,7 @@ def test_no_direct_base_construction():
         for node in ast.parse(path.read_bytes()).body
         if isinstance(node, ast.ClassDef) and node.name.endswith("Base")
     }
-    assert {"ParameterBase", "ModelCapabilitiesBase", "PermissionBase"} <= bases
+    assert {"ParameterBase", "TextGenerationModelBase", "PermissionBase"} <= bases
     errors = []
     for path in sources():
         if "tests" in path.parts:
@@ -165,3 +165,16 @@ def test_sdk_runtime_dependencies():
         if missing:
             errors.append((package.name, "missing dependency", sorted(missing)))
     assert not errors
+
+
+def test_base_has_no_variant_entry_points():
+    base = PACKAGES / "20-bases" / "swarmauri_base"
+    project = tomllib.loads((base / "pyproject.toml").read_text("utf-8"))["project"]
+    assert not any(group.startswith("swarmauri.") for group in project.get("entry-points", {}))
+    for module in (base / "swarmauri_base").rglob("*.py"):
+        tree = ast.parse(module.read_text("utf-8"))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ClassDef):
+                for decorator in node.decorator_list:
+                    target = decorator.func if isinstance(decorator, ast.Call) else decorator
+                    assert getattr(target, "attr", None) != "register_type", module

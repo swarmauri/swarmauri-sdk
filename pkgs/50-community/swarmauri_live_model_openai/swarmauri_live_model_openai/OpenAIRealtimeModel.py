@@ -2,7 +2,7 @@ from swarmauri_base.live_models import LiveCapabilities
 from typing import Any, Literal
 from pydantic import ConfigDict, Field
 from swarmauri_base.ComponentBase import ComponentBase
-from swarmauri_base.live_models.LiveConfigBase import LiveConfigBase
+from swarmauri_base.live_models.LiveConfig import LiveConfig
 from swarmauri_base.live_models.LiveModelBase import LiveModelBase
 from swarmauri_provider_openai import OpenAIProvider
 from swarmauri_transport_websocket import WebSocketClient
@@ -27,7 +27,7 @@ class OpenAIRealtimeModel(LiveModelBase):
     type: Literal["OpenAIRealtimeModel"] = "OpenAIRealtimeModel"
     model_config = ConfigDict(arbitrary_types_allowed=True, extra="allow")
 
-    async def aconnect(self, config: LiveConfigBase) -> OpenAIRealtimeSession:
+    async def aconnect(self, config: LiveConfig) -> OpenAIRealtimeSession:
         connection_config = self.provider.prepare_connection(
             "realtime.connect", model=self.name
         )

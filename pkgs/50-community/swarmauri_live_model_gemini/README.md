@@ -124,7 +124,7 @@ assert package.__name__ == "swarmauri_live_model_gemini"
 ```
 <!-- readme-standards:end example.usage -->
 
-Create `GeminiLiveModel(provider=GeminiProvider(api_key=...))`, connect with `LiveConfigBase`, send typed inputs, and consume typed events.
+Create `GeminiLiveModel(provider=GeminiProvider(api_key=...))`, connect with `LiveConfig`, send typed inputs, and consume typed events.
 
 ### Configuration
 

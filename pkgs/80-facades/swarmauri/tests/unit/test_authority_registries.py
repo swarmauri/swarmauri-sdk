@@ -45,21 +45,6 @@ from swarmauri.plugin_citizenship_registry import PluginCitizenshipRegistry
             "swarmauri_benchmarkrecords_default",
         ),
         (
-            "swarmauri.experiment_plans",
-            "ExperimentPlan",
-            "swarmauri_base.experiments",
-        ),
-        (
-            "swarmauri.experiment_results",
-            "ExperimentResult",
-            "swarmauri_base.experiments",
-        ),
-        (
-            "swarmauri.holdout_results",
-            "HoldoutResult",
-            "swarmauri_base.experiments",
-        ),
-        (
             "swarmauri.measurement_results",
             "MeasurementResult",
             "swarmauri_measurementrecords_default",
@@ -73,71 +58,6 @@ from swarmauri.plugin_citizenship_registry import PluginCitizenshipRegistry
             "swarmauri.observations",
             "Observation",
             "swarmauri_measurementrecords_default",
-        ),
-        (
-            "swarmauri.embedding_requests",
-            "EmbeddingRequest",
-            "swarmauri_base.models",
-        ),
-        (
-            "swarmauri.embedding_results",
-            "EmbeddingResult",
-            "swarmauri_base.models",
-        ),
-        (
-            "swarmauri.generation_requests",
-            "GenerationRequest",
-            "swarmauri_base.models",
-        ),
-        (
-            "swarmauri.generation_results",
-            "GenerationResult",
-            "swarmauri_base.models",
-        ),
-        (
-            "swarmauri.artifacts",
-            "Artifact",
-            "swarmauri_base.provenance",
-        ),
-        (
-            "swarmauri.provenance_manifests",
-            "ProvenanceManifest",
-            "swarmauri_base.provenance",
-        ),
-        (
-            "swarmauri.signed_artifacts",
-            "SignedArtifact",
-            "swarmauri_base.provenance",
-        ),
-        (
-            "swarmauri.provenance_capabilities",
-            "ProvenanceCapabilities",
-            "swarmauri_base.provenance",
-        ),
-        (
-            "swarmauri.verification_policies",
-            "VerificationPolicy",
-            "swarmauri_base.provenance",
-        ),
-        (
-            "swarmauri.verification_results",
-            "VerificationResult",
-            "swarmauri_base.provenance",
-        ),
-        (
-            "swarmauri.live_configs",
-            "LiveConfig",
-            "swarmauri_base.live_models",
-        ),
-        (
-            "swarmauri.live_capabilities",
-            "LiveCapabilities",
-            "swarmauri_base.live_models",
-        ),
-        (
-            "swarmauri.model_capabilities",
-            "ModelCapabilities",
-            "swarmauri_base.models",
         ),
         (
             "swarmauri.billing_product_refs",
@@ -269,57 +189,7 @@ from swarmauri.plugin_citizenship_registry import PluginCitizenshipRegistry
             "PromotionSpec",
             "swarmauri_billingrecords_default",
         ),
-        (
-            "swarmauri.key_summaries",
-            "KeySummary",
-            "swarmauri_base.crypto",
-        ),
-        (
-            "swarmauri.key_version_info",
-            "KeyVersionInfo",
-            "swarmauri_base.crypto",
-        ),
-        (
-            "swarmauri.key_descriptors",
-            "KeyDescriptor",
-            "swarmauri_base.crypto",
-        ),
-        (
-            "swarmauri.key_summary_pages",
-            "KeySummaryPage",
-            "swarmauri_base.crypto",
-        ),
-        (
-            "swarmauri.crypto_key_refs",
-            "CryptoKeyRef",
-            "swarmauri_base.crypto",
-        ),
-        (
-            "swarmauri.aead_ciphertexts",
-            "AEADCiphertext",
-            "swarmauri_base.crypto",
-        ),
-        (
-            "swarmauri.wrapped_keys",
-            "WrappedKey",
-            "swarmauri_base.crypto",
-        ),
         ("swarmauri.key_specs", "KeySpec", "swarmauri_keyspec_default"),
-        (
-            "swarmauri.signatures",
-            "Signature",
-            "swarmauri_base.signing",
-        ),
-        (
-            "swarmauri.sign_intents",
-            "SignIntent",
-            "swarmauri_base.signing",
-        ),
-        (
-            "swarmauri.verify_intents",
-            "VerifyIntent",
-            "swarmauri_base.signing",
-        ),
         (
             "swarmauri.transport_capabilities",
             "TransportCapabilities",
@@ -365,17 +235,6 @@ from swarmauri.plugin_citizenship_registry import PluginCitizenshipRegistry
             "swarmauri_processrecords_default",
         ),
         (
-            "swarmauri.proposed_tool_calls",
-            "ProposedToolCall",
-            "swarmauri_base.tool_llms",
-        ),
-        ("swarmauri.tool_steps", "ToolStep", "swarmauri_base.tool_llms"),
-        (
-            "swarmauri.tool_step_results",
-            "ToolStepResult",
-            "swarmauri_base.tool_llms",
-        ),
-        (
             "swarmauri.tool_definitions",
             "ToolDefinition",
             "swarmauri_tooldefinition_default",
@@ -400,46 +259,6 @@ from swarmauri.plugin_citizenship_registry import PluginCitizenshipRegistry
             "swarmauri.pop_verify_policies",
             "PoPVerifyPolicy",
             "swarmauri_poprecords_default",
-        ),
-        (
-            "swarmauri.guardrail_contexts",
-            "GuardrailContext",
-            "swarmauri_base.guardrails",
-        ),
-        (
-            "swarmauri.guardrail_results",
-            "GuardrailResult",
-            "swarmauri_base.guardrails",
-        ),
-        (
-            "swarmauri.agent_guardrail_contexts",
-            "AgentGuardrailContext",
-            "swarmauri_base.guardrails",
-        ),
-        (
-            "swarmauri.tool_guardrail_contexts",
-            "ToolGuardrailContext",
-            "swarmauri_base.guardrails",
-        ),
-        (
-            "swarmauri.model_guardrail_contexts",
-            "ModelGuardrailContext",
-            "swarmauri_base.guardrails",
-        ),
-        (
-            "swarmauri.model_provider_guardrail_contexts",
-            "ModelProviderGuardrailContext",
-            "swarmauri_base.guardrails",
-        ),
-        (
-            "swarmauri.pipeline_guardrail_contexts",
-            "PipelineGuardrailContext",
-            "swarmauri_base.guardrails",
-        ),
-        (
-            "swarmauri.workflow_guardrail_contexts",
-            "WorkflowGuardrailContext",
-            "swarmauri_base.guardrails",
         ),
         (
             "swarmauri.decisions",

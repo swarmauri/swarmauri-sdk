@@ -1,14 +1,17 @@
 """Policy inputs for model operations."""
 
-from typing import Literal
-from swarmauri_base.ComponentBase import ComponentBase
-from .ModelGuardrailContextBase import ModelGuardrailContextBase
+from swarmauri_core.guardrails import IModelGuardrailContext
+from .GuardrailContext import GuardrailContext
 
 
-@ComponentBase.register_type(
-    ModelGuardrailContextBase, "ModelGuardrailContext"
-)
-class ModelGuardrailContext(ModelGuardrailContextBase):
+class ModelGuardrailContext(IModelGuardrailContext, GuardrailContext):
     """Policy inputs for model operations."""
 
-    type: Literal["ModelGuardrailContext"] = "ModelGuardrailContext"
+    model_name: str | None = None
+
+    _context_fields = ("model_name",)
+
+    def _project_metadata(self) -> None:
+        object.__setattr__(
+            self, "metadata", {**self.metadata, "model": self.model_name}
+        )

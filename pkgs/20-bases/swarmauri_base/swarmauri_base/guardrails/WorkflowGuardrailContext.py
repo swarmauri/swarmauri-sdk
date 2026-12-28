@@ -1,14 +1,14 @@
 """A driver step for a checkpointed execution."""
 
-from typing import Literal
-from swarmauri_base.ComponentBase import ComponentBase
-from .WorkflowGuardrailContextBase import WorkflowGuardrailContextBase
+from swarmauri_core.guardrails import IWorkflowGuardrailContext
+from .GuardrailContext import GuardrailContext
 
 
-@ComponentBase.register_type(
-    WorkflowGuardrailContextBase, "WorkflowGuardrailContext"
-)
-class WorkflowGuardrailContext(WorkflowGuardrailContextBase):
+class WorkflowGuardrailContext(IWorkflowGuardrailContext, GuardrailContext):
     """A driver step for a checkpointed execution."""
 
-    type: Literal["WorkflowGuardrailContext"] = "WorkflowGuardrailContext"
+    execution_id: str
+    driver: str
+    revision: int
+
+    _context_fields = ("execution_id", "driver", "revision")

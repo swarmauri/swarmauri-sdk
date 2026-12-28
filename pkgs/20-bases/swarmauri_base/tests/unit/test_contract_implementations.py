@@ -35,7 +35,6 @@ pytestmark = pytest.mark.unit
             "conversations.ConversationSystemContextMixin",
         ),
         ("documents.IDocument", "documents.DocumentBase"),
-        ("live_models.ILiveConfig", "live_models.LiveConfigBase"),
         ("live_models.ILiveEvent", "live_models.LiveEventBase"),
         ("live_models.ILiveInput", "live_models.LiveInputBase"),
         ("measurements.IThreshold", "measurements.MeasurementThresholdMixin"),

@@ -1,14 +1,14 @@
 """A pipeline dispatch with its configured execution mode."""
 
-from typing import Literal
-from swarmauri_base.ComponentBase import ComponentBase
-from .PipelineGuardrailContextBase import PipelineGuardrailContextBase
+from swarmauri_core.guardrails import IPipelineGuardrailContext
+from .GuardrailContext import GuardrailContext
 
 
-@ComponentBase.register_type(
-    PipelineGuardrailContextBase, "PipelineGuardrailContext"
-)
-class PipelineGuardrailContext(PipelineGuardrailContextBase):
+class PipelineGuardrailContext(IPipelineGuardrailContext, GuardrailContext):
     """A pipeline dispatch with its configured execution mode."""
 
-    type: Literal["PipelineGuardrailContext"] = "PipelineGuardrailContext"
+    pipeline_id: str
+    task_count: int
+    parallel: bool = False
+
+    _context_fields = ("pipeline_id", "task_count", "parallel")
