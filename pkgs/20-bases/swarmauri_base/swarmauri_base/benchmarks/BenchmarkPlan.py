@@ -1,5 +1,5 @@
 from swarmauri_values.benchmarks import BenchmarkPlan as PlanData
-from pydantic import BaseModel, PrivateAttr, model_serializer, ConfigDict
+from pydantic import BaseModel, model_serializer, ConfigDict
 from swarmauri_core.benchmarks.types import IBenchmarkPlan
 from swarmauri_core.experiments import IExperiment
 from swarmauri_core.experiments.types import (
@@ -18,14 +18,10 @@ class BenchmarkBinding(IBenchmarkPlan, BaseModel):
     experiment: IExperiment
     tasks: tuple[IExperimentPlan, ...]
 
-    _plan: PlanData = PrivateAttr()
-
     def __init__(self, *args, **data):
         bind_fields(IBenchmarkPlan, args, data)
         super().__init__(**data)
-        self._plan = PlanData(
-            tasks=tuple({"candidates": task.candidates} for task in self.tasks)
-        )
+        self.portable()  # Validate the initial data without caching it.
 
     def to_payload(self) -> dict[str, object]:
         """Local arguments for revised(), including callbacks."""
@@ -46,7 +42,9 @@ class BenchmarkBinding(IBenchmarkPlan, BaseModel):
 
     def portable(self) -> PlanData:
         """Project only data suitable for a separate runner."""
-        return self._plan
+        return PlanData(
+            tasks=tuple({"candidates": task.candidates} for task in self.tasks)
+        )
 
     @model_serializer
     def _serialize_plan(self) -> PlanData:

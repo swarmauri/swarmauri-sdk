@@ -38,6 +38,14 @@ def test_runtime_plans_serialize_only_portable_data():
             binding.model_dump_json() == binding.portable().model_dump_json()
         )
         assert binding.model_dump() == binding.portable().model_dump()
+    updated = task.model_copy(update={"candidates": ("two",)})
+    copied = plan.model_copy(update={"tasks": (updated,)})
+    assert updated.portable().candidates == ("two",)
+    assert copied.portable().tasks[0].candidates == ("two",)
+    assert copied.model_dump(mode="json") == {
+        "tasks": [{"candidates": ["two"]}]
+    }
+    assert plan.portable().tasks[0].candidates == ("one",)
     assert task.revised(candidates=("two",)).portable().candidates == ("two",)
 
 
