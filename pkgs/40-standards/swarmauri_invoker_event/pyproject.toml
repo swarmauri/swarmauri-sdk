@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_invoker_event"
-version = "0.1.0"
+version = "0.1.1"
 description = "Publish a scoped invocation event and await publisher acknowledgement."
 readme = "README.md"
 license = "Apache-2.0"

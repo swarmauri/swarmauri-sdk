@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_taskstore_sqlite"
-version = "0.1.1"
+version = "0.1.2"
 description = "Persist versioned task records in SQLite."
 readme = "README.md"
 license = "Apache-2.0"

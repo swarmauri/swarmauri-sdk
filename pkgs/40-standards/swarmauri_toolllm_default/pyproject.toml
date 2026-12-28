@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_toolllm_default"
-version = "0.1.0"
+version = "0.1.1"
 description = "Run tool calls with the configurable ToolLLM client."
 license = "Apache-2.0"
 readme = "README.md"
@@ -27,8 +27,8 @@ dependencies = [
     "httpx>=0.27,<0.29",
     "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_core>=0.12.0,<0.13",
-    "swarmauri_retry_http",
-    "swarmauri_schemaconverter_openai>=0.1.0,<0.2",
+    "swarmauri_retry_http>=0.1.1,<0.2",
+    "swarmauri_schemaconverter_openai>=0.1.1,<0.2",
 ]
 keywords = ["swarmauri", "tool_llms", "toolllm", "default", "python sdk", "ai components"]
 license-files = ["LICENSE", "NOTICE"]
@@ -111,7 +111,7 @@ dev = [
     "swarmauri_message_human>=0.1.0,<0.2",
     "swarmauri_test_support>=0.1.0,<0.2",
     "swarmauri_tool_addition>=0.1.0,<0.2",
-    "swarmauri_agent_tool>=0.1.0,<0.2",
+    "swarmauri_agent_tool>=0.1.1,<0.2",
     "swarmauri_llm_gemini",
 
     "pytest>=8.0",

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_llm_openrouter"
-version = "0.1.0"
+version = "0.1.1"
 description = "OpenRouter models for Swarmauri chat, tool-calling, vision-language, and image-generation workflows."
 license = "Apache-2.0"
 readme = "README.md"
@@ -29,9 +29,9 @@ dependencies = [
     "swarmauri_message_function>=0.1.0,<0.2",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_provider_openrouter>=0.1.0",
-    "swarmauri_transport_httpx>=0.1.0",
-    "swarmauri_transport_retry>=0.1.0",
+    "swarmauri_provider_openrouter>=0.1.2,<0.2",
+    "swarmauri_transport_httpx>=0.1.1,<0.2",
+    "swarmauri_transport_retry>=0.1.2,<0.2",
 ]
 keywords = [
     "swarmauri",

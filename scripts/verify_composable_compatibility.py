@@ -1,14 +1,10 @@
 """Build candidate wheels and test each package in a separate environment."""
 
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
-
-try:
-    import tomllib
-except ModuleNotFoundError:
-    import tomli as tomllib
 
 MEMBERS = (
     "transport_httpx",
@@ -33,45 +29,27 @@ def main():
     output = (
         root / ".venv-compat" / f"{sys.version_info.major}.{sys.version_info.minor}"
     )
-    wheels = output / "dist"
-    wheels.mkdir(parents=True, exist_ok=True)
-    constraints = output / "constraints.txt"
-    constraints.write_text(
-        "swarmauri_core==0.11.0.dev8\n"
-        "swarmauri_base==0.11.0.dev13\n"
-        "swarmauri_standard==0.11.0.dev13\n"
-        "swarmauri_agent_runner==0.1.2\n"
-        "swarmauri_workflow_statedriven==0.11.0.dev3\n"
-        "swarmauri_tokens_jwt==0.11.0.dev3\n",
-        encoding="utf-8",
-    )
-    for member in MEMBERS:
-        path = root / "pkgs" / "40-standards" / f"swarmauri_{member}"
-        run("uv", "build", "--directory", path, "--wheel", "--out-dir", wheels)
+    output.mkdir(parents=True, exist_ok=True)
     for member in MEMBERS:
         name = f"swarmauri_{member}"
-        path = root / "pkgs" / "40-standards" / name
-        with (path / "pyproject.toml").open("rb") as stream:
-            metadata = tomllib.load(stream)
+        (path,) = (root / "pkgs").glob(f"[0-9][0-9]-*/{name}")
         environment = output / name
-        run("uv", "venv", environment, "--python", sys.executable)
-        binaries = environment / ("Scripts" if sys.platform == "win32" else "bin")
-        python = binaries / ("python.exe" if sys.platform == "win32" else "python")
+        # Resolve each candidate and its SDK dependencies from the same checkout.
+        # Non-editable installs exercise built wheels, including the test plugins.
         run(
             "uv",
-            "pip",
-            "install",
+            "sync",
+            "--directory",
+            root / "pkgs",
+            "--package",
+            name,
+            "--no-editable",
             "--python",
-            python,
-            "--prerelease",
-            "allow",
-            "--find-links",
-            wheels,
-            "--constraint",
-            constraints,
-            f"{name}=={metadata['project']['version']}",
-            *metadata.get("dependency-groups", {}).get("dev", []),
+            sys.executable,
+            env={**os.environ, "UV_PROJECT_ENVIRONMENT": str(environment)},
         )
+        binaries = environment / ("Scripts" if sys.platform == "win32" else "bin")
+        python = binaries / ("python.exe" if sys.platform == "win32" else "python")
         run("uv", "pip", "check", "--python", python)
         run(
             python,
@@ -92,19 +70,29 @@ def main():
             path / "tests",
             cwd=output,
         )
-        if member.startswith("workflow_"):
-            command = "swarmauri-" + member.replace("_", "-")
-            if sys.platform == "win32":
-                command += ".exe"
-            result = subprocess.check_output([str(binaries / command)], text=True)
-            result = json.loads(result)
-            assert result["execution"]["status"] == "completed"
-            if member == "workflow_delegatedresearch":
-                assert [entry["remaining_depth"] for entry in result["trace"]] == [
-                    2,
-                    1,
-                    0,
-                ]
+    for demo in ("document_assistant", "delegated_research"):
+        project = root / "pkgs" / "90-demos" / f"swarmauri_demo_{demo}"
+        command = "demo-" + demo.replace("_", "-")
+        result = json.loads(
+            subprocess.check_output(
+                [
+                    "uv",
+                    "run",
+                    "--directory",
+                    project,
+                    "--locked",
+                    "--no-editable",
+                    "--python",
+                    sys.executable,
+                    command,
+                ],
+                env={**os.environ, "UV_PROJECT_ENVIRONMENT": str(output / command)},
+                text=True,
+            )
+        )
+        assert result["execution"]["status"] == "completed"
+        if demo == "delegated_research":
+            assert [entry["remaining_depth"] for entry in result["trace"]] == [2, 1, 0]
 
 
 if __name__ == "__main__":

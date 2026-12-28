@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_searchstrategy_exhaustive"
-version = "0.1.0"
+version = "0.1.1"
 description = "Visit each distinct hashable candidate once in input order."
 readme = "README.md"
 license = "Apache-2.0"

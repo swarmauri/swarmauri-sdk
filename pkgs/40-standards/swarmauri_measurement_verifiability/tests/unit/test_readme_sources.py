@@ -12,7 +12,7 @@ from swarmauri_measurement_verifiability import VerifiabilityMeasurement
 @pytest.mark.unit
 def test_entry_point():
     assert (
-        distribution("swarmauri_measurement_verifiability").version == "0.1.0"
+        distribution("swarmauri_measurement_verifiability").version == "0.1.1"
     )
     (entry,) = distribution(
         "swarmauri_measurement_verifiability"

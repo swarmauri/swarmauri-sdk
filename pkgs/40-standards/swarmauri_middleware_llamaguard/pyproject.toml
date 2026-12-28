@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_middleware_llamaguard"
-version = "0.11.1"
+version = "0.12.0"
 description = "Middleware for inspecting and filtering unsafe content using LlamaGuard"
 license = "Apache-2.0"
 readme = "README.md"
@@ -120,7 +120,7 @@ build-backend = "poetry.core.masonry.api"
 [dependency-groups]
 dev = [
     "swarmauri_message_agent>=0.1.0,<0.2",
-    "swarmauri_llm_groq",
+    "swarmauri_llm_groq>=0.12.0,<0.13",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "pytest-xdist>=3.6.1",
@@ -137,4 +137,4 @@ dev = [
 [project.entry-points.'swarmauri.middlewares']
 LlamaGuardMiddleware = "swarmauri_middleware_llamaguard:LlamaGuardMiddleware"
 [project.optional-dependencies]
-groq = ["swarmauri_llm_groq"]
+groq = ["swarmauri_llm_groq>=0.12.0,<0.13"]

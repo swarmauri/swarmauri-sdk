@@ -2,5 +2,5 @@
 
 from .SupervisorAgent import AgentWorkerDriver, Assignment, SupervisorAgent
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = ["SupervisorAgent", "AgentWorkerDriver", "Assignment"]

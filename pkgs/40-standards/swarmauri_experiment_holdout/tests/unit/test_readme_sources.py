@@ -8,7 +8,7 @@ from swarmauri_experiment_holdout import HoldoutExperiment
 @pytest.mark.unit
 def test_registration():
     dist = distribution("swarmauri_experiment_holdout")
-    assert dist.version == "0.1.0"
+    assert dist.version == "0.1.1"
     (entry,) = dist.entry_points.select(
         group="swarmauri.experiments", name="HoldoutExperiment"
     )

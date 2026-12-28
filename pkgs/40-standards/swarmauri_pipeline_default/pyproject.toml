@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_pipeline_default"
-version = "0.1.0"
+version = "0.1.1"
 description = "Concrete implementation of a pipeline with additional customization options."
 readme = "README.md"
 license = "Apache-2.0"

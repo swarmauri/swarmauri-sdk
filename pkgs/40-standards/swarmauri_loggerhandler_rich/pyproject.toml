@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_loggerhandler_rich"
-version = "0.1.0"
+version = "0.1.1"
 description = "A handler that uses RichHandler from the rich library to output colorized, formatted log records to the console or file."
 readme = "README.md"
 license = "Apache-2.0"

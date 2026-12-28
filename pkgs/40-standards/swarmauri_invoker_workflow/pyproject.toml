@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_invoker_workflow"
-version = "0.1.0"
+version = "0.1.1"
 description = "Compose ordered invokers with explicit request mapping between steps."
 readme = "README.md"
 license = "Apache-2.0"

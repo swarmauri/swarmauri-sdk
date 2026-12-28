@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_tts_deepinfra_qwen3_voicedesign"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "Alpha Swarmauri Deepinfra Qwen3 Voicedesign text-to-speech provider with native JSON audio, async synthesis and bounded batches; live API verification pending."
 license = "Apache-2.0"
 readme = "README.md"

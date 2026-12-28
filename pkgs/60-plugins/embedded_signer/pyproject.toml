@@ -1,6 +1,6 @@
 [project]
 name = "EmbeddedSigner"
-version = "0.11.0"
+version = "0.12.0"
 description = "Embed XMP metadata and sign media assets using Swarmauri plugins."
 license = "Apache-2.0"
 readme = "README.md"
@@ -25,8 +25,8 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
-    "EmbedXMP",
-    "MediaSigner",
+    "EmbedXMP>=0.12.0,<0.13",
+    "MediaSigner>=0.12.0,<0.13",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
 ]
@@ -80,54 +80,54 @@ Discussions = "https://github.com/orgs/swarmauri/discussions"
 embedded-signer = "EmbeddedSigner.cli:main"
 
 [project.optional-dependencies]
-local = ["swarmauri_keyprovider_local"]
-memory = ["swarmauri_keyprovider_inmemory"]
-xmp_gif = ["swarmauri_xmp_gif"]
-xmp_jpeg = ["swarmauri_xmp_jpeg"]
-xmp_mp4 = ["swarmauri_xmp_mp4"]
-xmp_pdf = ["swarmauri_xmp_pdf"]
-xmp_png = ["swarmauri_xmp_png"]
-xmp_svg = ["swarmauri_xmp_svg"]
-xmp_tiff = ["swarmauri_xmp_tiff"]
-xmp_webp = ["swarmauri_xmp_webp"]
+local = ["swarmauri_keyprovider_local>=0.12.0,<0.13"]
+memory = ["swarmauri_keyprovider_inmemory>=0.12.0,<0.13"]
+xmp_gif = ["swarmauri_xmp_gif>=0.12.0,<0.13"]
+xmp_jpeg = ["swarmauri_xmp_jpeg>=0.12.0,<0.13"]
+xmp_mp4 = ["swarmauri_xmp_mp4>=0.12.0,<0.13"]
+xmp_pdf = ["swarmauri_xmp_pdf>=0.12.0,<0.13"]
+xmp_png = ["swarmauri_xmp_png>=0.12.0,<0.13"]
+xmp_svg = ["swarmauri_xmp_svg>=0.12.0,<0.13"]
+xmp_tiff = ["swarmauri_xmp_tiff>=0.12.0,<0.13"]
+xmp_webp = ["swarmauri_xmp_webp>=0.12.0,<0.13"]
 xmp_all = [
-    "swarmauri_xmp_gif",
-    "swarmauri_xmp_jpeg",
-    "swarmauri_xmp_mp4",
-    "swarmauri_xmp_pdf",
-    "swarmauri_xmp_png",
-    "swarmauri_xmp_svg",
-    "swarmauri_xmp_tiff",
-    "swarmauri_xmp_webp",
+    "swarmauri_xmp_gif>=0.12.0,<0.13",
+    "swarmauri_xmp_jpeg>=0.12.0,<0.13",
+    "swarmauri_xmp_mp4>=0.12.0,<0.13",
+    "swarmauri_xmp_pdf>=0.12.0,<0.13",
+    "swarmauri_xmp_png>=0.12.0,<0.13",
+    "swarmauri_xmp_svg>=0.12.0,<0.13",
+    "swarmauri_xmp_tiff>=0.12.0,<0.13",
+    "swarmauri_xmp_webp>=0.12.0,<0.13",
 ]
-signing_cms = ["swarmauri_signing_cms"]
+signing_cms = ["swarmauri_signing_cms>=0.12.0,<0.13"]
 signing_jws = ["swarmauri_signing_jws>=0.12.0,<0.13"]
-signing_openpgp = ["swarmauri_signing_openpgp"]
-signing_pdf = ["swarmauri_signing_pdf"]
-signing_xmld = ["swarmauri_signing_xmld"]
+signing_openpgp = ["swarmauri_signing_openpgp>=0.12.0,<0.13"]
+signing_pdf = ["swarmauri_signing_pdf>=0.12.0,<0.13"]
+signing_xmld = ["swarmauri_signing_xmld>=0.12.0,<0.13"]
 signing_all = [
-    "swarmauri_signing_cms",
+    "swarmauri_signing_cms>=0.12.0,<0.13",
     "swarmauri_signing_jws>=0.12.0,<0.13",
-    "swarmauri_signing_openpgp",
-    "swarmauri_signing_pdf",
-    "swarmauri_signing_xmld",
+    "swarmauri_signing_openpgp>=0.12.0,<0.13",
+    "swarmauri_signing_pdf>=0.12.0,<0.13",
+    "swarmauri_signing_xmld>=0.12.0,<0.13",
 ]
 full = [
-    "swarmauri_keyprovider_local",
-    "swarmauri_keyprovider_inmemory",
-    "swarmauri_xmp_gif",
-    "swarmauri_xmp_jpeg",
-    "swarmauri_xmp_mp4",
-    "swarmauri_xmp_pdf",
-    "swarmauri_xmp_png",
-    "swarmauri_xmp_svg",
-    "swarmauri_xmp_tiff",
-    "swarmauri_xmp_webp",
-    "swarmauri_signing_cms",
+    "swarmauri_keyprovider_local>=0.12.0,<0.13",
+    "swarmauri_keyprovider_inmemory>=0.12.0,<0.13",
+    "swarmauri_xmp_gif>=0.12.0,<0.13",
+    "swarmauri_xmp_jpeg>=0.12.0,<0.13",
+    "swarmauri_xmp_mp4>=0.12.0,<0.13",
+    "swarmauri_xmp_pdf>=0.12.0,<0.13",
+    "swarmauri_xmp_png>=0.12.0,<0.13",
+    "swarmauri_xmp_svg>=0.12.0,<0.13",
+    "swarmauri_xmp_tiff>=0.12.0,<0.13",
+    "swarmauri_xmp_webp>=0.12.0,<0.13",
+    "swarmauri_signing_cms>=0.12.0,<0.13",
     "swarmauri_signing_jws>=0.12.0,<0.13",
-    "swarmauri_signing_openpgp",
-    "swarmauri_signing_pdf",
-    "swarmauri_signing_xmld",
+    "swarmauri_signing_openpgp>=0.12.0,<0.13",
+    "swarmauri_signing_pdf>=0.12.0,<0.13",
+    "swarmauri_signing_xmld>=0.12.0,<0.13",
 ]
 
 [tool.uv.sources]
@@ -210,14 +210,14 @@ dev = [
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "swarmauri_tests_griffe",
-    "swarmauri_xmp_gif",
-    "swarmauri_xmp_jpeg",
-    "swarmauri_xmp_mp4",
-    "swarmauri_xmp_pdf",
-    "swarmauri_xmp_png",
-    "swarmauri_xmp_svg",
-    "swarmauri_xmp_tiff",
-    "swarmauri_xmp_webp",
+    "swarmauri_xmp_gif>=0.12.0,<0.13",
+    "swarmauri_xmp_jpeg>=0.12.0,<0.13",
+    "swarmauri_xmp_mp4>=0.12.0,<0.13",
+    "swarmauri_xmp_pdf>=0.12.0,<0.13",
+    "swarmauri_xmp_png>=0.12.0,<0.13",
+    "swarmauri_xmp_svg>=0.12.0,<0.13",
+    "swarmauri_xmp_tiff>=0.12.0,<0.13",
+    "swarmauri_xmp_webp>=0.12.0,<0.13",
     "ruff>=0.9",
     "swarmauri_tests_pylicense",
     "readme-standards==0.1.6; python_version >= \"3.11\"",

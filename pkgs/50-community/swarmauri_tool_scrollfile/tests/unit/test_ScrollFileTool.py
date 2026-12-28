@@ -40,7 +40,7 @@ def test_component_contract_and_serialization() -> None:
         "page_size",
         "direction",
     ]
-    assert __version__ == "0.1.0"
+    assert __version__ == "0.1.1"
 
 
 @pytest.mark.unit

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_pseudometric_weighted_lp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Select features with finite nonnegative weights and a finite exponent of at least one."
 readme = "README.md"
 license = "Apache-2.0"

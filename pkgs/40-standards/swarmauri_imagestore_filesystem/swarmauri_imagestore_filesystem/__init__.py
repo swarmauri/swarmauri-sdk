@@ -5,6 +5,6 @@ from .FilesystemImageStore import FilesystemImageStore
 try:
     __version__ = version("swarmauri_imagestore_filesystem")
 except PackageNotFoundError:
-    __version__ = "0.1.0"
+    __version__ = "0.1.1"
 
 __all__ = ["FilesystemImageStore"]

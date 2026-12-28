@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_tool_jupyterexportmarkdown"
-version = "1.4.1.dev4"
+version = "1.4.1.dev5"
 description = "Swarmauri Markdown publishing tool for converting Jupyter notebooks into documentation-ready Markdown."
 license = "Apache-2.0"
 readme = "README.md"

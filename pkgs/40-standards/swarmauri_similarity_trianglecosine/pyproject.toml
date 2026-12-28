@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_similarity_trianglecosine"
-version = "0.1.0"
+version = "0.1.1"
 description = "Triangle Cosine Similarity implementation that compares direction between vectors."
 readme = "README.md"
 license = "Apache-2.0"

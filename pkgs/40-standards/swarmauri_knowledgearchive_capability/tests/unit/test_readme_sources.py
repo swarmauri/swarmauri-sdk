@@ -8,7 +8,7 @@ from swarmauri_knowledgearchive_capability import CapabilityKnowledgeArchive
 @pytest.mark.unit
 def test_registration():
     dist = distribution("swarmauri_knowledgearchive_capability")
-    assert dist.version == "0.1.0"
+    assert dist.version == "0.1.1"
     (entry,) = dist.entry_points.select(
         group="swarmauri.knowledge_archives", name="CapabilityKnowledgeArchive"
     )

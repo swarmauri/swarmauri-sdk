@@ -8,7 +8,7 @@ from swarmauri_plugin_repo_review import RepoReviewPlugin
 @pytest.mark.unit
 def test_registration():
     dist = distribution("swarmauri_plugin_repo_review")
-    assert dist.version == "0.1.0"
+    assert dist.version == "0.1.1"
     (entry,) = dist.entry_points.select(
         group="swarmauri.plugins", name="RepoReviewPlugin"
     )

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_client_webmcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Discover document tools and invoke retained WebMCP handles."
 readme = "README.md"
 license = "Apache-2.0"

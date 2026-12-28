@@ -1,0 +1,833 @@
+wave,distribution,member,target,status,previous_manifest,pypi_latest,dependencies
+1,swarmauri_specs,05-specs/swarmauri_specs,0.1.0,first,0.1.0,,
+1,swarmauri_test_support,60-plugins/swarmauri_test_support,0.1.0,first,0.1.0,,
+2,swarmauri_core,10-interfaces/swarmauri_core,0.12.0,prepared,0.12.0,0.11.10,swarmauri-specs
+3,swarmauri_chain_callable,40-standards/swarmauri_chain_callable,0.1.1,bumped,0.1.0,0.1.0,swarmauri-core
+3,swarmauri_inference_chatcompletions,40-standards/swarmauri_inference_chatcompletions,0.1.0,first,0.1.0,,swarmauri-core
+3,swarmauri_tracing,40-standards/swarmauri_tracing,0.1.1,bumped,0.1.0,0.1.0,swarmauri-core
+3,swarmauri_values,15-values/swarmauri_values,0.1.0,first,0.1.0,,swarmauri-core swarmauri-specs
+4,swarmauri_base,20-bases/swarmauri_base,0.12.0,prepared,0.12.0,0.11.10,swarmauri-core swarmauri-values
+5,swarmauri_agent_execution,40-standards/swarmauri_agent_execution,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_agent_texttospeech,40-standards/swarmauri_agent_texttospeech,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_authenticator_tba,40-standards/swarmauri_authenticator_tba,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_authoritystrategy_delegated,40-standards/swarmauri_authoritystrategy_delegated,0.1.0,first,0.1.0,,swarmauri-base swarmauri-core
+5,swarmauri_authoritystrategy_workload,40-standards/swarmauri_authoritystrategy_workload,0.1.0,first,0.1.0,,swarmauri-base swarmauri-core
+5,swarmauri_billing_adyen,50-community/swarmauri_billing_adyen,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_billing_authorize_net,50-community/swarmauri_billing_authorize_net,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_billing_braintree,50-community/swarmauri_billing_braintree,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_billing_mock,40-standards/swarmauri_billing_mock,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_billing_paypal,50-community/swarmauri_billing_paypal,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_billing_paystack,50-community/swarmauri_billing_paystack,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_billing_razorpay,50-community/swarmauri_billing_razorpay,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_billing_square,50-community/swarmauri_billing_square,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_billing_stripe,40-standards/swarmauri_billing_stripe,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_browser_extension,50-community/swarmauri_browser_extension,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_browser_playwright,50-community/swarmauri_browser_playwright,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_browser_selenium,50-community/swarmauri_browser_selenium,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_certs_acme,50-community/swarmauri_certs_acme,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_certs_azure,50-community/swarmauri_certs_azure,0.12.0,prepared,0.12.0,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_certs_cfssl,50-community/swarmauri_certs_cfssl,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_certs_composite,40-standards/swarmauri_certs_composite,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_certs_crlverifyservice,50-community/swarmauri_certs_crlverifyservice,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base
+5,swarmauri_certs_csronly,50-community/swarmauri_certs_csronly,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_certs_local_ca,40-standards/swarmauri_certs_local_ca,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_certs_ocspverify,50-community/swarmauri_certs_ocspverify,0.12.0,prepared,0.12.0,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_certs_pkcs11,70-experimental/swarmauri_certs_pkcs11,0.12.0.dev1,bumped,0.11.0.dev3,0.3.2,swarmauri-base swarmauri-core
+5,swarmauri_certs_remote_ca,40-standards/swarmauri_certs_remote_ca,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_certs_self_signed,40-standards/swarmauri_certs_self_signed,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_certs_x509verify,40-standards/swarmauri_certs_x509verify,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_certservice_aws_kms,50-community/swarmauri_certservice_aws_kms,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_certservice_est,50-community/swarmauri_certservice_est,0.2.0,prepared,0.2.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_certservice_gcpkms,50-community/swarmauri_certservice_gcpkms,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_certservice_ms_adcs,50-community/swarmauri_certservice_ms_adcs,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_certservice_openbao,50-community/swarmauri_certservice_openbao,0.2.0,prepared,0.2.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_certservice_scep,50-community/swarmauri_certservice_scep,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_certservice_stepca,50-community/swarmauri_certservice_stepca,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_chain_chainstep,40-standards/swarmauri_chain_chainstep,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_chunker_delimiterbased,40-standards/swarmauri_chunker_delimiterbased,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base
+5,swarmauri_chunker_fixedlength,40-standards/swarmauri_chunker_fixedlength,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_chunker_mdsnippet,40-standards/swarmauri_chunker_mdsnippet,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base
+5,swarmauri_chunker_sentence,40-standards/swarmauri_chunker_sentence,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_chunker_slidingwindow,40-standards/swarmauri_chunker_slidingwindow,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_cipher_suite_cades,40-standards/swarmauri_cipher_suite_cades,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_cipher_suite_cnsa20,40-standards/swarmauri_cipher_suite_cnsa20,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_cipher_suite_cose,40-standards/swarmauri_cipher_suite_cose,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_cipher_suite_fips1403,40-standards/swarmauri_cipher_suite_fips1403,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_cipher_suite_fips203,40-standards/swarmauri_cipher_suite_fips203,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_cipher_suite_fips204,40-standards/swarmauri_cipher_suite_fips204,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_cipher_suite_fips205,40-standards/swarmauri_cipher_suite_fips205,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_cipher_suite_ipsec,40-standards/swarmauri_cipher_suite_ipsec,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_cipher_suite_jwa,40-standards/swarmauri_cipher_suite_jwa,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_cipher_suite_pades,40-standards/swarmauri_cipher_suite_pades,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_cipher_suite_pep458,40-standards/swarmauri_cipher_suite_pep458,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_cipher_suite_sigstore,40-standards/swarmauri_cipher_suite_sigstore,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_cipher_suite_ssh,40-standards/swarmauri_cipher_suite_ssh,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_cipher_suite_tls13,40-standards/swarmauri_cipher_suite_tls13,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_cipher_suite_webauthn,40-standards/swarmauri_cipher_suite_webauthn,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_cipher_suite_xades,40-standards/swarmauri_cipher_suite_xades,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_cipher_suite_yubikey,40-standards/swarmauri_cipher_suite_yubikey,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_cipher_suite_yubikey_fips,40-standards/swarmauri_cipher_suite_yubikey_fips,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_client_a2a,50-community/swarmauri_client_a2a,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_client_cdp,50-community/swarmauri_client_cdp,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_client_graphql,50-community/swarmauri_client_graphql,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_client_grpc,50-community/swarmauri_client_grpc,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_client_mcp,50-community/swarmauri_client_mcp,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_client_openapi,50-community/swarmauri_client_openapi,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_client_webdriver,50-community/swarmauri_client_webdriver,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_client_webdriver_bidi,50-community/swarmauri_client_webdriver_bidi,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_client_webmcp,50-community/swarmauri_client_webmcp,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_conversation_default,40-standards/swarmauri_conversation_default,0.1.0,first,0.1.0,,swarmauri-base
+5,swarmauri_conversation_maxsize,40-standards/swarmauri_conversation_maxsize,0.1.0,first,0.1.0,,swarmauri-base swarmauri-core
+5,swarmauri_credentialbroker_gsvault,40-standards/swarmauri_credentialbroker_gsvault,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_credentialprovider_gsvault,40-standards/swarmauri_credentialprovider_gsvault,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_crypto_composite,40-standards/swarmauri_crypto_composite,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_crypto_cryptwalk,40-standards/swarmauri_crypto_cryptwalk,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_crypto_ecdh_es_a128kw,40-standards/swarmauri_crypto_ecdh_es_a128kw,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_crypto_jwe,40-standards/swarmauri_crypto_jwe,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_crypto_nacl_pkcs11,40-standards/swarmauri_crypto_nacl_pkcs11,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_crypto_openssl,40-standards/swarmauri_crypto_openssl,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_crypto_paramiko,40-standards/swarmauri_crypto_paramiko,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_crypto_pgp,40-standards/swarmauri_crypto_pgp,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_crypto_rust,50-community/swarmauri_crypto_rust,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_crypto_sodium,70-experimental/swarmauri_crypto_sodium,0.12.0.dev1,bumped,0.11.0.dev1,0.11.0.dev1,swarmauri-base swarmauri-core
+5,swarmauri_decisionprovider_composite,40-standards/swarmauri_decisionprovider_composite,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_decisionprovider_llm,40-standards/swarmauri_decisionprovider_llm,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_decisionprovider_rule,40-standards/swarmauri_decisionprovider_rule,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_delegation_attenuating,40-standards/swarmauri_delegation_attenuating,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_distribution_bernoulli,40-standards/swarmauri_distribution_bernoulli,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_distribution_categorical,40-standards/swarmauri_distribution_categorical,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_distribution_empirical,40-standards/swarmauri_distribution_empirical,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_divergence_bregman,40-standards/swarmauri_divergence_bregman,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_divergence_itakura_saito,40-standards/swarmauri_divergence_itakura_saito,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_divergence_jensen_shannon,40-standards/swarmauri_divergence_jensen_shannon,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_divergence_kl,40-standards/swarmauri_divergence_kl,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_divergence_pearson_chi_squared,40-standards/swarmauri_divergence_pearson_chi_squared,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_divergence_renyi,40-standards/swarmauri_divergence_renyi,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_divergence_reverse,40-standards/swarmauri_divergence_reverse,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_document_default,40-standards/swarmauri_document_default,0.1.1,prepared,0.1.1,0.1.0,swarmauri-base
+5,swarmauri_evaluator_abstractmethods,40-standards/swarmauri_evaluator_abstractmethods,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_evaluator_anyusage,40-standards/swarmauri_evaluator_anyusage,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_evaluator_candidate,40-standards/swarmauri_evaluator_candidate,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_evaluator_constanttime,40-standards/swarmauri_evaluator_constanttime,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_evaluator_convergence,40-standards/swarmauri_evaluator_convergence,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_evaluator_discovery,40-standards/swarmauri_evaluator_discovery,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_evaluator_externalimports,40-standards/swarmauri_evaluator_externalimports,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_evaluator_package_readiness,40-standards/swarmauri_evaluator_package_readiness,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_evaluator_preservation,40-standards/swarmauri_evaluator_preservation,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_evaluator_repository,40-standards/swarmauri_evaluator_repository,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_evaluator_subprocess,40-standards/swarmauri_evaluator_subprocess,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_evaluatorresult_evalresult,40-standards/swarmauri_evaluatorresult_evalresult,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_execution_default,40-standards/swarmauri_execution_default,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_experiment_controlled,40-standards/swarmauri_experiment_controlled,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_experiment_convergence,40-standards/swarmauri_experiment_convergence,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_experiment_holdout,40-standards/swarmauri_experiment_holdout,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_experiment_paired,40-standards/swarmauri_experiment_paired,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_experiment_parallel,40-standards/swarmauri_experiment_parallel,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_experiment_replay,40-standards/swarmauri_experiment_replay,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_factory_agent,40-standards/swarmauri_factory_agent,0.1.0,first,0.1.0,,swarmauri-base
+5,swarmauri_geostore_postgis,40-standards/swarmauri_geostore_postgis,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_gitfilter_gh_release,40-standards/swarmauri_gitfilter_gh_release,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_gitfilter_minio,40-standards/swarmauri_gitfilter_minio,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_gitfilter_s3fs,40-standards/swarmauri_gitfilter_s3fs,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_grantstore_sqlite,40-standards/swarmauri_grantstore_sqlite,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_guard_agent,40-standards/swarmauri_guard_agent,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guard_default,40-standards/swarmauri_guard_default,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guard_model,40-standards/swarmauri_guard_model,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guard_modelprovider,40-standards/swarmauri_guard_modelprovider,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guard_operation,40-standards/swarmauri_guard_operation,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guard_pipeline,40-standards/swarmauri_guard_pipeline,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guard_tool,40-standards/swarmauri_guard_tool,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guard_workflow,40-standards/swarmauri_guard_workflow,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_any,40-standards/swarmauri_guardrail_any,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_composite,40-standards/swarmauri_guardrail_composite,0.1.3,bumped,0.1.2,0.1.2,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_conditional,40-standards/swarmauri_guardrail_conditional,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_content,40-standards/swarmauri_guardrail_content,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_conversationsize,40-standards/swarmauri_guardrail_conversationsize,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_cost,40-standards/swarmauri_guardrail_cost,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_dataclassification,40-standards/swarmauri_guardrail_dataclassification,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_default,40-standards/swarmauri_guardrail_default,0.1.1,prepared,0.1.1,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_delegation,40-standards/swarmauri_guardrail_delegation,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_domain,40-standards/swarmauri_guardrail_domain,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_goaladherence,40-standards/swarmauri_guardrail_goaladherence,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_humanapproval,40-standards/swarmauri_guardrail_humanapproval,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_iteration,40-standards/swarmauri_guardrail_iteration,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_loopdetection,40-standards/swarmauri_guardrail_loopdetection,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_not,40-standards/swarmauri_guardrail_not,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_outputsize,40-standards/swarmauri_guardrail_outputsize,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_path,40-standards/swarmauri_guardrail_path,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_pii,40-standards/swarmauri_guardrail_pii,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_progress,40-standards/swarmauri_guardrail_progress,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_recursion,40-standards/swarmauri_guardrail_recursion,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_schema,40-standards/swarmauri_guardrail_schema,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_semanticcontent,40-standards/swarmauri_guardrail_semanticcontent,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_sideeffect,40-standards/swarmauri_guardrail_sideeffect,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_time,40-standards/swarmauri_guardrail_time,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_token,40-standards/swarmauri_guardrail_token,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_toolargument,40-standards/swarmauri_guardrail_toolargument,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_toolcallcount,40-standards/swarmauri_guardrail_toolcallcount,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_toolconcurrency,40-standards/swarmauri_guardrail_toolconcurrency,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_tooldependency,40-standards/swarmauri_guardrail_tooldependency,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_toolpermission,40-standards/swarmauri_guardrail_toolpermission,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_guardrail_toolsequence,40-standards/swarmauri_guardrail_toolsequence,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_imagestore_memory,40-standards/swarmauri_imagestore_memory,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_innerproduct_euclidean,40-standards/swarmauri_innerproduct_euclidean,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_innerproduct_frobeniuscomplex,40-standards/swarmauri_innerproduct_frobeniuscomplex,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_innerproduct_frobeniusreal,40-standards/swarmauri_innerproduct_frobeniusreal,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_innerproduct_hermitian,40-standards/swarmauri_innerproduct_hermitian,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_innerproduct_rkhs,40-standards/swarmauri_innerproduct_rkhs,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_innerproduct_weightedl2,40-standards/swarmauri_innerproduct_weightedl2,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_intentresolver_llm,40-standards/swarmauri_intentresolver_llm,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_intentresolver_rule,40-standards/swarmauri_intentresolver_rule,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_invocationendpoint_default,40-standards/swarmauri_invocationendpoint_default,0.1.0,first,0.1.0,,swarmauri-base swarmauri-core
+5,swarmauri_invoker_direct,40-standards/swarmauri_invoker_direct,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_invoker_event,40-standards/swarmauri_invoker_event,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_invoker_intent,40-standards/swarmauri_invoker_intent,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_invoker_session,40-standards/swarmauri_invoker_session,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_invoker_task,40-standards/swarmauri_invoker_task,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_invoker_workflow,40-standards/swarmauri_invoker_workflow,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_keyprovider_aws_kms,50-community/swarmauri_keyprovider_aws_kms,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_keyprovider_cryptwalk,40-standards/swarmauri_keyprovider_cryptwalk,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_keyprovider_gcpkms,50-community/swarmauri_keyprovider_gcpkms,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_keyprovider_inmemory,40-standards/swarmauri_keyprovider_inmemory,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_keyprovider_pkcs11,70-experimental/swarmauri_keyprovider_pkcs11,0.12.0.dev1,bumped,0.11.0.dev3,0.3.2,swarmauri-base swarmauri-core
+5,swarmauri_keyprovider_ssh,40-standards/swarmauri_keyprovider_ssh,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_keyprovider_tpm,40-standards/swarmauri_keyprovider_tpm,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_keyprovider_vaulttransit,50-community/swarmauri_keyprovider_vaulttransit,0.12.0,prepared,0.12.0,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_knowledgearchive_capability,40-standards/swarmauri_knowledgearchive_capability,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_knowledgearchive_negative,40-standards/swarmauri_knowledgearchive_negative,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_knowledgearchive_pareto,40-standards/swarmauri_knowledgearchive_pareto,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_logger_default,40-standards/swarmauri_logger_default,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_loggerformatter_border,40-standards/swarmauri_loggerformatter_border,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_loggerformatter_color,40-standards/swarmauri_loggerformatter_color,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_loggerformatter_contextual,40-standards/swarmauri_loggerformatter_contextual,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_loggerformatter_html,40-standards/swarmauri_loggerformatter_html,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_loggerformatter_indented,40-standards/swarmauri_loggerformatter_indented,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_loggerformatter_json,40-standards/swarmauri_loggerformatter_json,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_loggerformatter_keyvalue,40-standards/swarmauri_loggerformatter_keyvalue,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_loggerformatter_logger,40-standards/swarmauri_loggerformatter_logger,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_loggerformatter_multiline,40-standards/swarmauri_loggerformatter_multiline,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_loggerhandler_email,40-standards/swarmauri_loggerhandler_email,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_loggerhandler_file,40-standards/swarmauri_loggerhandler_file,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_loggerhandler_http,40-standards/swarmauri_loggerhandler_http,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_loggerhandler_https,40-standards/swarmauri_loggerhandler_https,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_loggerhandler_memory,40-standards/swarmauri_loggerhandler_memory,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_loggerhandler_null,40-standards/swarmauri_loggerhandler_null,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_loggerhandler_queue,40-standards/swarmauri_loggerhandler_queue,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_loggerhandler_rich,40-standards/swarmauri_loggerhandler_rich,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_loggerhandler_rotatingfile,40-standards/swarmauri_loggerhandler_rotatingfile,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_loggerhandler_stream,40-standards/swarmauri_loggerhandler_stream,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_loggerhandler_syslog,40-standards/swarmauri_loggerhandler_syslog,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_loggerhandler_timedrotatingfile,40-standards/swarmauri_loggerhandler_timedrotatingfile,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_measurement_completeness,40-standards/swarmauri_measurement_completeness,0.1.3,bumped,0.1.2,0.1.2,swarmauri-base swarmauri-core
+5,swarmauri_measurement_conditionalentropy,40-standards/swarmauri_measurement_conditionalentropy,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_conformance,40-standards/swarmauri_measurement_conformance,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_measurement_confusionmatrix,40-standards/swarmauri_measurement_confusionmatrix,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_consistency,40-standards/swarmauri_measurement_consistency,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_measurement_correctness,40-standards/swarmauri_measurement_correctness,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_measurement_costperoutcome,40-standards/swarmauri_measurement_costperoutcome,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_measurement_coverage,40-standards/swarmauri_measurement_coverage,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_measurement_disagreement,40-standards/swarmauri_measurement_disagreement,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_distancetoideal,40-standards/swarmauri_measurement_distancetoideal,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_distinctiveness,40-standards/swarmauri_measurement_distinctiveness,0.1.3,bumped,0.1.2,0.1.2,swarmauri-base swarmauri-core
+5,swarmauri_measurement_drift,40-standards/swarmauri_measurement_drift,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_measurement_f1,40-standards/swarmauri_measurement_f1,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_firstimpression,40-standards/swarmauri_measurement_firstimpression,0.1.3,bumped,0.1.2,0.1.2,swarmauri-base
+5,swarmauri_measurement_freshness,40-standards/swarmauri_measurement_freshness,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_measurement_hitrateatk,40-standards/swarmauri_measurement_hitrateatk,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_improvement,40-standards/swarmauri_measurement_improvement,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_informationgain,40-standards/swarmauri_measurement_informationgain,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_knowledgecompleteness,40-standards/swarmauri_measurement_knowledgecompleteness,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_knowledgegap,40-standards/swarmauri_measurement_knowledgegap,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_knowledgegrowth,40-standards/swarmauri_measurement_knowledgegrowth,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_maxdeviation,40-standards/swarmauri_measurement_maxdeviation,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_maximum,40-standards/swarmauri_measurement_maximum,0.1.3,bumped,0.1.2,0.1.2,swarmauri-base swarmauri-core
+5,swarmauri_measurement_maximumlength,40-standards/swarmauri_measurement_maximumlength,0.1.3,bumped,0.1.2,0.1.2,swarmauri-base swarmauri-core
+5,swarmauri_measurement_mean,40-standards/swarmauri_measurement_mean,0.1.3,bumped,0.1.2,0.1.2,swarmauri-base swarmauri-core
+5,swarmauri_measurement_minimum,40-standards/swarmauri_measurement_minimum,0.1.3,bumped,0.1.2,0.1.2,swarmauri-base swarmauri-core
+5,swarmauri_measurement_minimumlength,40-standards/swarmauri_measurement_minimumlength,0.1.3,bumped,0.1.2,0.1.2,swarmauri-base swarmauri-core
+5,swarmauri_measurement_missingness,40-standards/swarmauri_measurement_missingness,0.1.3,bumped,0.1.2,0.1.2,swarmauri-base swarmauri-core
+5,swarmauri_measurement_mutualinformation,50-community/swarmauri_measurement_mutualinformation,0.12.0,bumped,0.11.2,0.11.2,swarmauri-base swarmauri-core
+5,swarmauri_measurement_normalizeddeficiency,40-standards/swarmauri_measurement_normalizeddeficiency,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_observationagreement,40-standards/swarmauri_measurement_observationagreement,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_patternmatching,40-standards/swarmauri_measurement_patternmatching,0.1.3,bumped,0.1.2,0.1.2,swarmauri-base swarmauri-core
+5,swarmauri_measurement_precision,40-standards/swarmauri_measurement_precision,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_preservation,40-standards/swarmauri_measurement_preservation,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_prevalence,40-standards/swarmauri_measurement_prevalence,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_probabilityoverlap,40-standards/swarmauri_measurement_probabilityoverlap,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_profilemean,40-standards/swarmauri_measurement_profilemean,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_ratioofsums,40-standards/swarmauri_measurement_ratioofsums,0.1.3,bumped,0.1.2,0.1.2,swarmauri-base swarmauri-core
+5,swarmauri_measurement_recall,40-standards/swarmauri_measurement_recall,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_reconciliationgap,40-standards/swarmauri_measurement_reconciliationgap,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_redundancy,40-standards/swarmauri_measurement_redundancy,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_measurement_regression,40-standards/swarmauri_measurement_regression,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_relativereduction,40-standards/swarmauri_measurement_relativereduction,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_measurement_setoverlap,40-standards/swarmauri_measurement_setoverlap,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_measurement_shannonentropy,40-standards/swarmauri_measurement_shannonentropy,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_speedup,40-standards/swarmauri_measurement_speedup,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_measurement_static,40-standards/swarmauri_measurement_static,0.1.3,bumped,0.1.2,0.1.2,swarmauri-base
+5,swarmauri_measurement_sum,40-standards/swarmauri_measurement_sum,0.1.3,bumped,0.1.2,0.1.2,swarmauri-base swarmauri-core
+5,swarmauri_measurement_throughput,40-standards/swarmauri_measurement_throughput,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_measurement_tokencountestimator,50-community/swarmauri_measurement_tokencountestimator,0.12.0,bumped,0.11.2,0.11.2,swarmauri-base swarmauri-core
+5,swarmauri_measurement_uniqueness,40-standards/swarmauri_measurement_uniqueness,0.1.3,bumped,0.1.2,0.1.2,swarmauri-base swarmauri-core
+5,swarmauri_measurement_variation,40-standards/swarmauri_measurement_variation,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_measurement_verifiability,40-standards/swarmauri_measurement_verifiability,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_measurement_zero,40-standards/swarmauri_measurement_zero,0.1.3,bumped,0.1.2,0.1.2,swarmauri-base
+5,swarmauri_message_agent,40-standards/swarmauri_message_agent,0.1.0,first,0.1.0,,swarmauri-base swarmauri-core swarmauri-values
+5,swarmauri_message_answer,40-standards/swarmauri_message_answer,0.1.0,first,0.1.0,,swarmauri-base swarmauri-core swarmauri-values
+5,swarmauri_message_function,40-standards/swarmauri_message_function,0.1.0,first,0.1.0,,swarmauri-base swarmauri-values
+5,swarmauri_message_human,40-standards/swarmauri_message_human,0.1.0,first,0.1.0,,swarmauri-base swarmauri-values
+5,swarmauri_message_question,40-standards/swarmauri_message_question,0.1.0,first,0.1.0,,swarmauri-base swarmauri-core swarmauri-values
+5,swarmauri_message_system,40-standards/swarmauri_message_system,0.1.0,first,0.1.0,,swarmauri-base swarmauri-values
+5,swarmauri_metric_absolutevalue,40-standards/swarmauri_metric_absolutevalue,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_metric_canberra,40-standards/swarmauri_metric_canberra,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_metric_discrete,40-standards/swarmauri_metric_discrete,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_metric_discrete_frechet,40-standards/swarmauri_metric_discrete_frechet,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_metric_euclidean,40-standards/swarmauri_metric_euclidean,0.1.3,bumped,0.1.2,0.1.2,swarmauri-base swarmauri-core
+5,swarmauri_metric_frobenius,40-standards/swarmauri_metric_frobenius,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_metric_hamming,40-standards/swarmauri_metric_hamming,0.12.0,prepared,0.12.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_metric_hausdorff,40-standards/swarmauri_metric_hausdorff,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_metric_haversine,40-standards/swarmauri_metric_haversine,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_metric_jaccard,40-standards/swarmauri_metric_jaccard,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_metric_levenshtein,40-standards/swarmauri_metric_levenshtein,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_metric_normalizedhamming,40-standards/swarmauri_metric_normalizedhamming,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_metric_supremum,40-standards/swarmauri_metric_supremum,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_metric_wasserstein,40-standards/swarmauri_metric_wasserstein,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_metric_wgs84,40-standards/swarmauri_metric_wgs84,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_middleware_bulkhead,40-standards/swarmauri_middleware_bulkhead,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_middleware_cachecontrol,40-standards/swarmauri_middleware_cachecontrol,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_middleware_circuitbreaker,50-community/swarmauri_middleware_circuitbreaker,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_middleware_cors,40-standards/swarmauri_middleware_cors,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_middleware_exceptionhandling,40-standards/swarmauri_middleware_exceptionhandling,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_middleware_gzipcompression,40-standards/swarmauri_middleware_gzipcompression,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_middleware_httpsig,40-standards/swarmauri_middleware_httpsig,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_middleware_jsonrpc,40-standards/swarmauri_middleware_jsonrpc,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_middleware_jwksverifier,40-standards/swarmauri_middleware_jwksverifier,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_middleware_logging,40-standards/swarmauri_middleware_logging,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_middleware_ratelimit,40-standards/swarmauri_middleware_ratelimit,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_middleware_ratepolicy,50-community/swarmauri_middleware_ratepolicy,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_middleware_securityheaders,40-standards/swarmauri_middleware_securityheaders,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_middleware_session,40-standards/swarmauri_middleware_session,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_middleware_stdio,40-standards/swarmauri_middleware_stdio,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_middleware_time,40-standards/swarmauri_middleware_time,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_model_boundedllama,50-community/swarmauri_model_boundedllama,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base
+5,swarmauri_model_qwencoder,50-community/swarmauri_model_qwencoder,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base
+5,swarmauri_model_replay,40-standards/swarmauri_model_replay,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_model_simulated,40-standards/swarmauri_model_simulated,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_model_transformers,50-community/swarmauri_model_transformers,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base
+5,swarmauri_model_vocabulary,40-standards/swarmauri_model_vocabulary,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_mre_crypto_age,40-standards/swarmauri_mre_crypto_age,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_mre_crypto_ecdh_es_kw,40-standards/swarmauri_mre_crypto_ecdh_es_kw,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_mre_crypto_keyring,40-standards/swarmauri_mre_crypto_keyring,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_mre_crypto_pgp,40-standards/swarmauri_mre_crypto_pgp,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_mre_crypto_shamir,40-standards/swarmauri_mre_crypto_shamir,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_norm_generallp,40-standards/swarmauri_norm_generallp,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_norm_l1manhattan,40-standards/swarmauri_norm_l1manhattan,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_norm_l2euclidean,40-standards/swarmauri_norm_l2euclidean,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_norm_linf,40-standards/swarmauri_norm_linf,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_norm_sobolev,40-standards/swarmauri_norm_sobolev,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_norm_supremumcomplex,40-standards/swarmauri_norm_supremumcomplex,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_ocr_pytesseract,50-community/swarmauri_ocr_pytesseract,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_optimizer_experimentwave,40-standards/swarmauri_optimizer_experimentwave,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_optimizer_pareto,40-standards/swarmauri_optimizer_pareto,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_optimizer_utility,40-standards/swarmauri_optimizer_utility,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_optimizer_weightedsetcover,40-standards/swarmauri_optimizer_weightedsetcover,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_parameter_default,40-standards/swarmauri_parameter_default,0.1.0,first,0.1.0,,swarmauri-base swarmauri-core
+5,swarmauri_permission_explicit,40-standards/swarmauri_permission_explicit,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_pipeline_default,40-standards/swarmauri_pipeline_default,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-values
+5,swarmauri_policy_negativeknowledge,40-standards/swarmauri_policy_negativeknowledge,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_policy_tokenbudget,40-standards/swarmauri_policy_tokenbudget,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_pop_cwt,40-standards/swarmauri_pop_cwt,0.12.0.dev1,bumped,0.11.0.dev6,0.11.0.dev6,swarmauri-base swarmauri-core
+5,swarmauri_pop_dpop,40-standards/swarmauri_pop_dpop,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_pop_x509,40-standards/swarmauri_pop_x509,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_process_subprocess,40-standards/swarmauri_process_subprocess,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_program_default,40-standards/swarmauri_program_default,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_prompt_default,40-standards/swarmauri_prompt_default,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_prompt_j2prompttemplate,40-standards/swarmauri_prompt_j2prompttemplate,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_prompt_promptgenerator,40-standards/swarmauri_prompt_promptgenerator,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_prompt_promptmatrix,40-standards/swarmauri_prompt_promptmatrix,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_promptsampler_default,40-standards/swarmauri_promptsampler_default,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_promptsampler_random,40-standards/swarmauri_promptsampler_random,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_prompttemplate_default,40-standards/swarmauri_prompttemplate_default,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_provenance_c2pa,40-standards/swarmauri_provenance_c2pa,0.3.0,prepared,0.3.0,0.2.0,swarmauri-base swarmauri-core swarmauri-values
+5,swarmauri_provenance_intoto,40-standards/swarmauri_provenance_intoto,0.2.0,prepared,0.2.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_provenance_vc,40-standards/swarmauri_provenance_vc,0.2.0,prepared,0.2.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_provider_amazon_nova,50-community/swarmauri_provider_amazon_nova,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_provider_gemini,50-community/swarmauri_provider_gemini,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_provider_openai,50-community/swarmauri_provider_openai,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_provider_openrouter,50-community/swarmauri_provider_openrouter,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_provider_qwen,50-community/swarmauri_provider_qwen,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_provider_xai,50-community/swarmauri_provider_xai,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_pseudometric_equivalencerelation,40-standards/swarmauri_pseudometric_equivalencerelation,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_pseudometric_functiondifference,40-standards/swarmauri_pseudometric_functiondifference,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_pseudometric_kernel,40-standards/swarmauri_pseudometric_kernel,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_pseudometric_lp,40-standards/swarmauri_pseudometric_lp,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_pseudometric_mahalanobis,40-standards/swarmauri_pseudometric_mahalanobis,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_pseudometric_projection,40-standards/swarmauri_pseudometric_projection,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_pseudometric_projectionpseudometricr2,40-standards/swarmauri_pseudometric_projectionpseudometricr2,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_pseudometric_pullback,40-standards/swarmauri_pseudometric_pullback,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_pseudometric_weighted_lp,40-standards/swarmauri_pseudometric_weighted_lp,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_pseudometric_zero,40-standards/swarmauri_pseudometric_zero,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_publisher_rabbitmq,40-standards/swarmauri_publisher_rabbitmq,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_publisher_redis,40-standards/swarmauri_publisher_redis,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_publisher_webhook,40-standards/swarmauri_publisher_webhook,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_quasimetric_asymmetric_edit,40-standards/swarmauri_quasimetric_asymmetric_edit,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_quasimetric_asymmetric_hamming,40-standards/swarmauri_quasimetric_asymmetric_hamming,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_quasimetric_asymmetric_l1,40-standards/swarmauri_quasimetric_asymmetric_l1,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_quasimetric_directed_graph,40-standards/swarmauri_quasimetric_directed_graph,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_quasimetric_weighted_set_difference,40-standards/swarmauri_quasimetric_weighted_set_difference,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_ratelimit_tokenbucket,40-standards/swarmauri_ratelimit_tokenbucket,0.1.1,prepared,0.1.1,0.1.0,swarmauri-base
+5,swarmauri_retry_http,40-standards/swarmauri_retry_http,0.1.1,prepared,0.1.1,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_runstore_sqlite,40-standards/swarmauri_runstore_sqlite,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_schemaconverter_anthropic,40-standards/swarmauri_schemaconverter_anthropic,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_schemaconverter_cohere,40-standards/swarmauri_schemaconverter_cohere,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_schemaconverter_gemini,40-standards/swarmauri_schemaconverter_gemini,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_schemaconverter_groq,40-standards/swarmauri_schemaconverter_groq,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_schemaconverter_mistral,40-standards/swarmauri_schemaconverter_mistral,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_schemaconverter_openai,40-standards/swarmauri_schemaconverter_openai,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_schemaconverter_shuttleai,40-standards/swarmauri_schemaconverter_shuttleai,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_schemaconverter_tool,40-standards/swarmauri_schemaconverter_tool,0.1.0,first,0.1.0,,swarmauri-base swarmauri-core
+5,swarmauri_searchstrategy_bounded,40-standards/swarmauri_searchstrategy_bounded,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_searchstrategy_exhaustive,40-standards/swarmauri_searchstrategy_exhaustive,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_searchstrategy_grammar,40-standards/swarmauri_searchstrategy_grammar,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_searchstrategy_modelguided,40-standards/swarmauri_searchstrategy_modelguided,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_searchstrategy_neighborhood,40-standards/swarmauri_searchstrategy_neighborhood,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_semimetric_bray_curtis,40-standards/swarmauri_semimetric_bray_curtis,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_semimetric_chi_squared,40-standards/swarmauri_semimetric_chi_squared,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_semimetric_fractional_lp,40-standards/swarmauri_semimetric_fractional_lp,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_semimetric_jensen_shannon,40-standards/swarmauri_semimetric_jensen_shannon,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_semimetric_power,40-standards/swarmauri_semimetric_power,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_semimetric_sorensen_dice,40-standards/swarmauri_semimetric_sorensen_dice,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_semimetric_squared_euclidean,40-standards/swarmauri_semimetric_squared_euclidean,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_semimetric_squared_hellinger,40-standards/swarmauri_semimetric_squared_hellinger,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_semimetric_symmetrized,40-standards/swarmauri_semimetric_symmetrized,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_seminorm_coordinateprojection,40-standards/swarmauri_seminorm_coordinateprojection,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_seminorm_lp,40-standards/swarmauri_seminorm_lp,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_seminorm_partialsum,40-standards/swarmauri_seminorm_partialsum,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_seminorm_pointevaluation,40-standards/swarmauri_seminorm_pointevaluation,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_seminorm_trace,40-standards/swarmauri_seminorm_trace,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_seminorm_zero,40-standards/swarmauri_seminorm_zero,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_serviceregistry_default,40-standards/swarmauri_serviceregistry_default,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_signing_ca,40-standards/swarmauri_signing_ca,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_signing_cms,40-standards/swarmauri_signing_cms,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_signing_cryptwalk,40-standards/swarmauri_signing_cryptwalk,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_signing_dsse,50-community/swarmauri_signing_dsse,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_signing_ecdsa,40-standards/swarmauri_signing_ecdsa,0.12.0,prepared,0.12.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_signing_ed25519,40-standards/swarmauri_signing_ed25519,0.12.0,prepared,0.12.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_signing_hmac,40-standards/swarmauri_signing_hmac,0.12.0,prepared,0.12.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_signing_openbao,50-community/swarmauri_signing_openbao,0.2.0,prepared,0.2.0,0.1.0,swarmauri-base swarmauri-core swarmauri-values
+5,swarmauri_signing_openpgp,40-standards/swarmauri_signing_openpgp,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_signing_pep458,40-standards/swarmauri_signing_pep458,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_signing_pgp,40-standards/swarmauri_signing_pgp,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_signing_rsa,40-standards/swarmauri_signing_rsa,0.12.0,prepared,0.12.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_signing_secp256k1,40-standards/swarmauri_signing_secp256k1,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_signing_sigv4,40-standards/swarmauri_signing_sigv4,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_signing_ssh,40-standards/swarmauri_signing_ssh,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_signing_xmld,40-standards/swarmauri_signing_xmld,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_similarity_bhattacharyyacoefficient,40-standards/swarmauri_similarity_bhattacharyyacoefficient,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_similarity_braycurtis,40-standards/swarmauri_similarity_braycurtis,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_similarity_cosine,40-standards/swarmauri_similarity_cosine,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_similarity_dice,40-standards/swarmauri_similarity_dice,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_similarity_gaussianrbf,40-standards/swarmauri_similarity_gaussianrbf,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_similarity_gzip,40-standards/swarmauri_similarity_gzip,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_similarity_hellingeraffinity,40-standards/swarmauri_similarity_hellingeraffinity,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_similarity_jaccardindex,40-standards/swarmauri_similarity_jaccardindex,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_similarity_overlapcoefficient,40-standards/swarmauri_similarity_overlapcoefficient,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_similarity_simplematching,40-standards/swarmauri_similarity_simplematching,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_similarity_tanimoto,40-standards/swarmauri_similarity_tanimoto,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_similarity_trianglecosine,40-standards/swarmauri_similarity_trianglecosine,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_skill_agent_coordination,40-standards/swarmauri_skill_agent_coordination,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_skill_delegation,40-standards/swarmauri_skill_delegation,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_skill_dummy_filesystem,40-standards/swarmauri_skill_dummy_filesystem,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_skill_dummy_local,40-standards/swarmauri_skill_dummy_local,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_skill_execution_monitoring,40-standards/swarmauri_skill_execution_monitoring,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_skill_filesystem,40-standards/swarmauri_skill_filesystem,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_skill_human_interaction,40-standards/swarmauri_skill_human_interaction,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_skill_image_generation,40-standards/swarmauri_skill_image_generation,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_skill_image_signing,40-standards/swarmauri_skill_image_signing,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_skill_image_verification,40-standards/swarmauri_skill_image_verification,0.1.0,first,0.1.0,,swarmauri-base
+5,swarmauri_skill_local,40-standards/swarmauri_skill_local,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_skill_replanning,40-standards/swarmauri_skill_replanning,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_skill_task_decomposition,40-standards/swarmauri_skill_task_decomposition,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_skill_task_management,40-standards/swarmauri_skill_task_management,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_state_clipboard,50-community/swarmauri_state_clipboard,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_state_dict,40-standards/swarmauri_state_dict,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_storage_file,40-standards/swarmauri_storage_file,0.12.0,bumped,0.11.2,0.11.2,swarmauri-base swarmauri-core
+5,swarmauri_storage_github_release,50-community/swarmauri_storage_github_release,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base
+5,swarmauri_storage_imgbb,50-community/swarmauri_storage_imgbb,0.1.0,first,0.1.0,,swarmauri-base swarmauri-core
+5,swarmauri_storage_memory,40-standards/swarmauri_storage_memory,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core
+5,swarmauri_storage_minio,50-community/swarmauri_storage_minio,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base
+5,swarmauri_storage_s3,50-community/swarmauri_storage_s3,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base
+5,swarmauri_storage_s3_over_sftp,40-standards/swarmauri_storage_s3_over_sftp,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_storage_s3fs,50-community/swarmauri_storage_s3fs,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base
+5,swarmauri_storage_webdav,40-standards/swarmauri_storage_webdav,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_swarm_default,40-standards/swarmauri_swarm_default,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_taskmanager_default,40-standards/swarmauri_taskmanager_default,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_taskstore_sqlite,40-standards/swarmauri_taskstore_sqlite,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_taskstrategy_roundrobin,40-standards/swarmauri_taskstrategy_roundrobin,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_tests_component,70-experimental/swarmauri_tests_component,0.1.0.dev3,bumped,0.1.0.dev2,0.1.0.dev2,swarmauri-base
+5,swarmauri_tokens_composite,40-standards/swarmauri_tokens_composite,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_tokens_dpopboundjwt,40-standards/swarmauri_tokens_dpopboundjwt,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_tokens_introspection,40-standards/swarmauri_tokens_introspection,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_tokens_paseto_v4,40-standards/swarmauri_tokens_paseto_v4,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_tokens_remoteoidc,40-standards/swarmauri_tokens_remoteoidc,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_tokens_sshcert,40-standards/swarmauri_tokens_sshcert,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_tokens_sshsig,40-standards/swarmauri_tokens_sshsig,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_tokens_tlsboundjwt,40-standards/swarmauri_tokens_tlsboundjwt,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_tool_inspectcontent,40-standards/swarmauri_tool_inspectcontent,0.2.0,prepared,0.2.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_tool_listruntimetools,40-standards/swarmauri_tool_listruntimetools,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_tool_listskills,40-standards/swarmauri_tool_listskills,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_tool_searchword,50-community/swarmauri_tool_searchword,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_tool_signcontent,40-standards/swarmauri_tool_signcontent,0.2.0,prepared,0.2.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_tool_verifycontent,40-standards/swarmauri_tool_verifycontent,0.2.0,prepared,0.2.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_toolexecutor_default,40-standards/swarmauri_toolexecutor_default,0.1.0,first,0.1.0,,swarmauri-base swarmauri-core
+5,swarmauri_toolkit_default,40-standards/swarmauri_toolkit_default,0.1.0,first,0.1.0,,swarmauri-base
+5,swarmauri_toolkit_gsvault,40-standards/swarmauri_toolkit_gsvault,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_transport_asgi,40-standards/swarmauri_transport_asgi,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_transport_aws_eventstream,40-standards/swarmauri_transport_aws_eventstream,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_transport_h2mux,40-standards/swarmauri_transport_h2mux,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_transport_httpx,40-standards/swarmauri_transport_httpx,0.1.1,prepared,0.1.1,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_transport_meshsidecarhttp2,40-standards/swarmauri_transport_meshsidecarhttp2,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_transport_mtlsunicast,40-standards/swarmauri_transport_mtlsunicast,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_transport_pubsub,40-standards/swarmauri_transport_pubsub,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_transport_quic,40-standards/swarmauri_transport_quic,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_transport_retry,40-standards/swarmauri_transport_retry,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core
+5,swarmauri_transport_sseoutbound,40-standards/swarmauri_transport_sseoutbound,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_transport_sshtunnel,40-standards/swarmauri_transport_sshtunnel,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_transport_stdio,40-standards/swarmauri_transport_stdio,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_transport_tcpunicast,40-standards/swarmauri_transport_tcpunicast,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_transport_tls_unicast,40-standards/swarmauri_transport_tls_unicast,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_transport_udp,40-standards/swarmauri_transport_udp,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_transport_uds_unicast,40-standards/swarmauri_transport_uds_unicast,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_transport_websocket,40-standards/swarmauri_transport_websocket,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_transport_wsjsonrpcmux,40-standards/swarmauri_transport_wsjsonrpcmux,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_tts_azure,40-standards/swarmauri_tts_azure,0.1.0a2,bumped,0.1.0a1,0.1.0a1,swarmauri-base
+5,swarmauri_tts_cartesia,40-standards/swarmauri_tts_cartesia,0.1.0a2,bumped,0.1.0a1,0.1.0a1,swarmauri-base
+5,swarmauri_tts_deepgram,40-standards/swarmauri_tts_deepgram,0.1.0a2,bumped,0.1.0a1,0.1.0a1,swarmauri-base
+5,swarmauri_tts_deepinfra,40-standards/swarmauri_tts_deepinfra,0.1.0a3,bumped,0.1.0a2,0.1.0a2,swarmauri-base
+5,swarmauri_tts_deepinfra_kokoro,40-standards/swarmauri_tts_deepinfra_kokoro,0.1.0a2,bumped,0.1.0a1,0.1.0a1,swarmauri-base
+5,swarmauri_tts_deepinfra_qwen3,40-standards/swarmauri_tts_deepinfra_qwen3,0.1.0a2,bumped,0.1.0a1,0.1.0a1,swarmauri-base
+5,swarmauri_tts_deepinfra_qwen3_voicedesign,40-standards/swarmauri_tts_deepinfra_qwen3_voicedesign,0.1.0a2,bumped,0.1.0a1,0.1.0a1,swarmauri-base
+5,swarmauri_tts_elevenlabs,40-standards/swarmauri_tts_elevenlabs,0.1.0a2,bumped,0.1.0a1,0.1.0a1,swarmauri-base
+5,swarmauri_tts_elevenlabs_dialogue,40-standards/swarmauri_tts_elevenlabs_dialogue,0.1.0a2,bumped,0.1.0a1,0.1.0a1,swarmauri-base
+5,swarmauri_tts_gemini,40-standards/swarmauri_tts_gemini,0.1.0a3,bumped,0.1.0a2,0.1.0a2,swarmauri-base
+5,swarmauri_tts_hyperbolic,40-standards/swarmauri_tts_hyperbolic,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base
+5,swarmauri_tts_openai,40-standards/swarmauri_tts_openai,0.1.0a4,bumped,0.1.0a3,0.1.0a3,swarmauri-base
+5,swarmauri_tts_polly,40-standards/swarmauri_tts_polly,0.1.0a2,bumped,0.1.0a1,0.1.0a1,swarmauri-base
+5,swarmauri_tts_together,40-standards/swarmauri_tts_together,0.1.0a3,bumped,0.1.0a2,0.1.0a2,swarmauri-base
+5,swarmauri_vault_gsvault,40-standards/swarmauri_vault_gsvault,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_vector_default,40-standards/swarmauri_vector_default,0.1.1,prepared,0.1.1,0.1.0,swarmauri-base
+5,swarmauri_video_lipsync_synclabs,50-community/swarmauri_video_lipsync_synclabs,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core
+5,swarmauri_workflow_statedriven,70-experimental/swarmauri_workflow_statedriven,0.12.0.dev1,bumped,0.11.0.dev3,0.2.2,swarmauri-base swarmauri-core
+5,swarmauri_xmp_gif,40-standards/swarmauri_xmp_gif,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_xmp_jpeg,40-standards/swarmauri_xmp_jpeg,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_xmp_mp4,40-standards/swarmauri_xmp_mp4,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_xmp_pdf,40-standards/swarmauri_xmp_pdf,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_xmp_png,40-standards/swarmauri_xmp_png,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_xmp_svg,40-standards/swarmauri_xmp_svg,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_xmp_tiff,40-standards/swarmauri_xmp_tiff,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swarmauri_xmp_webp,40-standards/swarmauri_xmp_webp,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swm_example_community_package,50-community/swm_example_community_package,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+5,swm_example_package,40-standards/swm_example_package,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core
+6,EmbedXMP,60-plugins/EmbedXMP,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-xmp-gif swarmauri-xmp-jpeg swarmauri-xmp-mp4 swarmauri-xmp-pdf swarmauri-xmp-png swarmauri-xmp-svg swarmauri-xmp-tiff swarmauri-xmp-webp
+6,swarmauri_agent_realtime,40-standards/swarmauri_agent_realtime,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-message-agent swarmauri-toolexecutor-default
+6,swarmauri_agent_simpleconversation,40-standards/swarmauri_agent_simpleconversation,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-message-human
+6,swarmauri_agent_supervisor,40-standards/swarmauri_agent_supervisor,0.1.1,bumped,0.1.0,0.1.0,swarmauri-agent-execution swarmauri-base swarmauri-core
+6,swarmauri_agent_tool,40-standards/swarmauri_agent_tool,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-message-human
+6,swarmauri_auth_idp_apple,40-standards/swarmauri_auth_idp_apple,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-retry-http
+6,swarmauri_auth_idp_aws,40-standards/swarmauri_auth_idp_aws,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-retry-http
+6,swarmauri_auth_idp_azure,40-standards/swarmauri_auth_idp_azure,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-retry-http
+6,swarmauri_auth_idp_cognito,40-standards/swarmauri_auth_idp_cognito,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-retry-http
+6,swarmauri_auth_idp_facebook,40-standards/swarmauri_auth_idp_facebook,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-retry-http
+6,swarmauri_auth_idp_gitea,40-standards/swarmauri_auth_idp_gitea,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-retry-http
+6,swarmauri_auth_idp_github,40-standards/swarmauri_auth_idp_github,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-retry-http
+6,swarmauri_auth_idp_gitlab,40-standards/swarmauri_auth_idp_gitlab,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-retry-http
+6,swarmauri_auth_idp_google,40-standards/swarmauri_auth_idp_google,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-retry-http
+6,swarmauri_auth_idp_keycloak,40-standards/swarmauri_auth_idp_keycloak,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-retry-http
+6,swarmauri_auth_idp_okta,40-standards/swarmauri_auth_idp_okta,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-retry-http
+6,swarmauri_auth_idp_salesforce,40-standards/swarmauri_auth_idp_salesforce,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-retry-http
+6,swarmauri_authoritystrategy_broker,40-standards/swarmauri_authoritystrategy_broker,0.1.0,first,0.1.0,,swarmauri-authoritystrategy-delegated swarmauri-base swarmauri-core swarmauri-invocationendpoint-default
+6,swarmauri_benchmark_evolution,40-standards/swarmauri_benchmark_evolution,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-experiment-paired
+6,swarmauri_browser_cdp,50-community/swarmauri_browser_cdp,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-client-cdp swarmauri-core
+6,swarmauri_browser_remote,50-community/swarmauri_browser_remote,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-browser-playwright swarmauri-core
+6,swarmauri_browser_webdriver,50-community/swarmauri_browser_webdriver,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-client-webdriver swarmauri-core
+6,swarmauri_browser_webdriver_bidi,50-community/swarmauri_browser_webdriver_bidi,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-client-webdriver-bidi swarmauri-core
+6,swarmauri_certs_c2pa,50-community/swarmauri_certs_c2pa,0.2.0,prepared,0.2.0,0.1.0,swarmauri-base swarmauri-certs-ocspverify swarmauri-core
+6,swarmauri_certservice_digicert,50-community/swarmauri_certservice_digicert,0.2.0,prepared,0.2.0,0.1.0,swarmauri-base swarmauri-certservice-est swarmauri-core
+6,swarmauri_certservice_sslcom,50-community/swarmauri_certservice_sslcom,0.2.0,prepared,0.2.0,0.1.0,swarmauri-base swarmauri-certservice-est swarmauri-core
+6,swarmauri_certservice_trufo,50-community/swarmauri_certservice_trufo,0.2.0,prepared,0.2.0,0.1.0,swarmauri-base swarmauri-certservice-est swarmauri-core
+6,swarmauri_certservice_trustasia,50-community/swarmauri_certservice_trustasia,0.2.0,prepared,0.2.0,0.1.0,swarmauri-base swarmauri-certservice-est swarmauri-core
+6,swarmauri_chain_context,40-standards/swarmauri_chain_context,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-chain-chainstep swarmauri-core
+6,swarmauri_chain_promptcontext,40-standards/swarmauri_chain_promptcontext,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-chain-chainstep swarmauri-prompt-promptmatrix
+6,swarmauri_chat_support,40-standards/swarmauri_chat_support,0.1.0,first,0.1.0,,swarmauri-base swarmauri-message-agent swarmauri-message-function swarmauri-retry-http
+6,swarmauri_conversation_compacting,40-standards/swarmauri_conversation_compacting,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-message-agent
+6,swarmauri_conversation_maxsystemcontext,40-standards/swarmauri_conversation_maxsystemcontext,0.1.0,first,0.1.0,,swarmauri-base swarmauri-core swarmauri-message-agent swarmauri-message-function swarmauri-message-human swarmauri-message-system
+6,swarmauri_conversation_sessioncache,40-standards/swarmauri_conversation_sessioncache,0.1.0,first,0.1.0,,swarmauri-base swarmauri-core swarmauri-message-agent swarmauri-message-function swarmauri-message-human swarmauri-message-system
+6,swarmauri_crypto_aes,40-standards/swarmauri_crypto_aes,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-crypto-openssl
+6,swarmauri_crypto_chacha,40-standards/swarmauri_crypto_chacha,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-crypto-openssl
+6,swarmauri_crypto_mlkem,40-standards/swarmauri_crypto_mlkem,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core swarmauri-crypto-openssl
+6,swarmauri_dataconnector_googledrive,40-standards/swarmauri_dataconnector_googledrive,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-document-default
+6,swarmauri_distribution_mixture,40-standards/swarmauri_distribution_mixture,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-distribution-bernoulli
+6,swarmauri_embedding_cohere,40-standards/swarmauri_embedding_cohere,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-vector-default
+6,swarmauri_embedding_doc2vec,40-standards/swarmauri_embedding_doc2vec,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-vector-default
+6,swarmauri_embedding_gemini,40-standards/swarmauri_embedding_gemini,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-vector-default
+6,swarmauri_embedding_local_tfidf,40-standards/swarmauri_embedding_local_tfidf,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-vector-default
+6,swarmauri_embedding_mistral,40-standards/swarmauri_embedding_mistral,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-vector-default
+6,swarmauri_embedding_mlm,50-community/swarmauri_embedding_mlm,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-vector-default
+6,swarmauri_embedding_nmf,40-standards/swarmauri_embedding_nmf,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-vector-default
+6,swarmauri_embedding_openai,40-standards/swarmauri_embedding_openai,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-vector-default
+6,swarmauri_embedding_voyage,40-standards/swarmauri_embedding_voyage,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-vector-default
+6,swarmauri_embedding_workspace,40-standards/swarmauri_embedding_workspace,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-vector-default
+6,swarmauri_evaluator_conformance,40-standards/swarmauri_evaluator_conformance,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-measurement-conformance
+6,swarmauri_evaluator_consistency,40-standards/swarmauri_evaluator_consistency,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-measurement-consistency
+6,swarmauri_evaluator_correctness,40-standards/swarmauri_evaluator_correctness,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-measurement-correctness
+6,swarmauri_evaluator_coverage,40-standards/swarmauri_evaluator_coverage,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-measurement-coverage
+6,swarmauri_evaluator_drift,40-standards/swarmauri_evaluator_drift,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-measurement-drift
+6,swarmauri_evaluator_freshness,40-standards/swarmauri_evaluator_freshness,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-measurement-freshness
+6,swarmauri_evaluator_missingness,40-standards/swarmauri_evaluator_missingness,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-divergence-jensen-shannon swarmauri-divergence-kl swarmauri-measurement-missingness swarmauri-metric-euclidean
+6,swarmauri_evaluator_redundancy,40-standards/swarmauri_evaluator_redundancy,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-measurement-redundancy
+6,swarmauri_evaluator_verifiability,40-standards/swarmauri_evaluator_verifiability,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-measurement-verifiability
+6,swarmauri_evaluatorpool_accessibility,40-standards/swarmauri_evaluatorpool_accessibility,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-evaluatorresult-evalresult swarmauri-program-default
+6,swarmauri_evaluatorpool_default,40-standards/swarmauri_evaluatorpool_default,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-evaluatorresult-evalresult
+6,swarmauri_evolutionstrategy_deterministicfirst,40-standards/swarmauri_evolutionstrategy_deterministicfirst,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-evaluator-preservation
+6,swarmauri_evolutionstrategy_monotonic,40-standards/swarmauri_evolutionstrategy_monotonic,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-evaluator-preservation
+6,swarmauri_geostore_memory,40-standards/swarmauri_geostore_memory,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-metric-haversine
+6,swarmauri_geostore_sqlite,40-standards/swarmauri_geostore_sqlite,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-metric-wgs84
+6,swarmauri_gitfilter_file,40-standards/swarmauri_gitfilter_file,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-storage-file
+6,swarmauri_guardrail_ratelimit,40-standards/swarmauri_guardrail_ratelimit,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-ratelimit-tokenbucket
+6,swarmauri_imagegen_blackforest,40-standards/swarmauri_imagegen_blackforest,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-retry-http
+6,swarmauri_imagegen_deepinfra,40-standards/swarmauri_imagegen_deepinfra,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-retry-http
+6,swarmauri_imagegen_falai,40-standards/swarmauri_imagegen_falai,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-retry-http
+6,swarmauri_imagegen_hyperbolic,40-standards/swarmauri_imagegen_hyperbolic,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-retry-http
+6,swarmauri_imagegen_openai,40-standards/swarmauri_imagegen_openai,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-retry-http
+6,swarmauri_imagestore_filesystem,40-standards/swarmauri_imagestore_filesystem,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-storage-file
+6,swarmauri_innerproduct_sobolevh1,40-standards/swarmauri_innerproduct_sobolevh1,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-vector-default
+6,swarmauri_innerproduct_traceformweighted,40-standards/swarmauri_innerproduct_traceformweighted,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-vector-default
+6,swarmauri_invoker_default,40-standards/swarmauri_invoker_default,0.1.2,bumped,0.1.1,0.1.1,swarmauri-authoritystrategy-delegated swarmauri-authoritystrategy-workload swarmauri-base swarmauri-core swarmauri-invocationendpoint-default
+6,swarmauri_invoker_tool,40-standards/swarmauri_invoker_tool,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-toolexecutor-default
+6,swarmauri_live_model_amazon_nova,50-community/swarmauri_live_model_amazon_nova,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-provider-amazon-nova swarmauri-transport-aws-eventstream
+6,swarmauri_live_model_gemini,50-community/swarmauri_live_model_gemini,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-provider-gemini swarmauri-transport-websocket
+6,swarmauri_live_model_openai,50-community/swarmauri_live_model_openai,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-provider-openai swarmauri-transport-websocket
+6,swarmauri_live_model_qwen,50-community/swarmauri_live_model_qwen,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-provider-qwen swarmauri-transport-websocket
+6,swarmauri_live_model_xai,50-community/swarmauri_live_model_xai,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-provider-xai swarmauri-transport-websocket
+6,swarmauri_llm_cerebras,50-community/swarmauri_llm_cerebras,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-conversation-default swarmauri-core swarmauri-message-agent swarmauri-retry-http
+6,swarmauri_llm_deepinfra,50-community/swarmauri_llm_deepinfra,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-conversation-default swarmauri-core swarmauri-message-agent swarmauri-message-function swarmauri-retry-http swarmauri-schemaconverter-openai swarmauri-toolkit-default
+6,swarmauri_llm_deepseek,50-community/swarmauri_llm_deepseek,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-conversation-default swarmauri-core swarmauri-message-agent swarmauri-retry-http
+6,swarmauri_llm_falai,50-community/swarmauri_llm_falai,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-retry-http
+6,swarmauri_llm_groq,50-community/swarmauri_llm_groq,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-conversation-default swarmauri-core swarmauri-message-agent swarmauri-message-function swarmauri-retry-http swarmauri-schemaconverter-groq swarmauri-toolkit-default
+6,swarmauri_llm_llamacpp,50-community/swarmauri_llm_llamacpp,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-conversation-default swarmauri-core swarmauri-message-agent swarmauri-retry-http
+6,swarmauri_llm_openrouter,50-community/swarmauri_llm_openrouter,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-message-agent swarmauri-message-function swarmauri-provider-openrouter swarmauri-transport-httpx swarmauri-transport-retry
+6,swarmauri_llm_whisper,50-community/swarmauri_llm_whisper,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-retry-http
+6,swarmauri_matrix_hamming74,50-community/swarmauri_matrix_hamming74,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-metric-hamming
+6,swarmauri_metric_angular,40-standards/swarmauri_metric_angular,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-vector-default
+6,swarmauri_metric_jensenshannon,40-standards/swarmauri_metric_jensenshannon,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-divergence-jensen-shannon
+6,swarmauri_metric_lp,40-standards/swarmauri_metric_lp,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core swarmauri-norm-generallp
+6,swarmauri_metric_sobolev,40-standards/swarmauri_metric_sobolev,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core swarmauri-norm-sobolev swarmauri-vector-default
+6,swarmauri_mre_crypto_mlkem,40-standards/swarmauri_mre_crypto_mlkem,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-crypto-openssl
+6,swarmauri_optimizer_reconciliation,40-standards/swarmauri_optimizer_reconciliation,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-optimizer-weightedsetcover
+6,swarmauri_parser_asn1,70-experimental/swarmauri_parser_asn1,0.12.0.dev1,bumped,0.11.0.dev3,0.1.1,swarmauri-base swarmauri-document-default
+6,swarmauri_parser_beautifulsoupelement,40-standards/swarmauri_parser_beautifulsoupelement,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-document-default
+6,swarmauri_parser_bertembedding,50-community/swarmauri_parser_bertembedding,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-document-default
+6,swarmauri_parser_camelot,50-community/swarmauri_parser_camelot,0.1.0,first,0.1.0,,swarmauri-base swarmauri-document-default
+6,swarmauri_parser_csv,40-standards/swarmauri_parser_csv,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-document-default
+6,swarmauri_parser_entityrecognition,50-community/swarmauri_parser_entityrecognition,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-document-default
+6,swarmauri_parser_fitzpdf,50-community/swarmauri_parser_fitzpdf,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-document-default
+6,swarmauri_parser_htmltagstrip,40-standards/swarmauri_parser_htmltagstrip,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-document-default
+6,swarmauri_parser_keywordextractor,40-standards/swarmauri_parser_keywordextractor,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-document-default
+6,swarmauri_parser_md2html,40-standards/swarmauri_parser_md2html,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-document-default
+6,swarmauri_parser_openapispec,40-standards/swarmauri_parser_openapispec,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-document-default
+6,swarmauri_parser_phonenumberextractor,40-standards/swarmauri_parser_phonenumberextractor,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-document-default
+6,swarmauri_parser_pypdf2,50-community/swarmauri_parser_pypdf2,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-document-default
+6,swarmauri_parser_pypdftk,50-community/swarmauri_parser_pypdftk,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-document-default
+6,swarmauri_parser_python,40-standards/swarmauri_parser_python,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-document-default
+6,swarmauri_parser_regex,40-standards/swarmauri_parser_regex,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-document-default
+6,swarmauri_parser_slate,50-community/swarmauri_parser_slate,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-document-default
+6,swarmauri_parser_textblob,50-community/swarmauri_parser_textblob,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-document-default
+6,swarmauri_parser_urlextractor,40-standards/swarmauri_parser_urlextractor,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-document-default
+6,swarmauri_parser_xml,40-standards/swarmauri_parser_xml,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-document-default
+6,swarmauri_pop_wimse,40-standards/swarmauri_pop_wimse,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-crypto-openssl
+6,swarmauri_process_docker,40-standards/swarmauri_process_docker,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-process-subprocess
+6,swarmauri_process_kubernetes,40-standards/swarmauri_process_kubernetes,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-process-subprocess
+6,swarmauri_promptsampler_template,40-standards/swarmauri_promptsampler_template,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-promptsampler-random swarmauri-prompttemplate-default
+6,swarmauri_provenance_slsa,40-standards/swarmauri_provenance_slsa,0.2.0,prepared,0.2.0,0.1.0,swarmauri-base swarmauri-core swarmauri-provenance-intoto
+6,swarmauri_pseudometric_wasserstein,40-standards/swarmauri_pseudometric_wasserstein,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-metric-wasserstein
+6,swarmauri_reflection,40-standards/swarmauri_reflection,0.1.0,first,0.1.0,,swarmauri-parameter-default
+6,swarmauri_schemaconverter_chatcompletions,40-standards/swarmauri_schemaconverter_chatcompletions,0.1.0,first,0.1.0,,swarmauri-base swarmauri-core swarmauri-schemaconverter-tool
+6,swarmauri_searchstrategy_negativeknowledge,40-standards/swarmauri_searchstrategy_negativeknowledge,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-knowledgearchive-negative swarmauri-policy-negativeknowledge
+6,swarmauri_signing_jws,40-standards/swarmauri_signing_jws,0.12.0,prepared,0.12.0,0.11.0,swarmauri-base swarmauri-core swarmauri-signing-ecdsa swarmauri-signing-ed25519 swarmauri-signing-hmac swarmauri-signing-rsa swarmauri-signing-secp256k1
+6,swarmauri_signing_mldsa,40-standards/swarmauri_signing_mldsa,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core swarmauri-crypto-openssl
+6,swarmauri_signing_pdf,40-standards/swarmauri_signing_pdf,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-signing-cms
+6,swarmauri_signing_slhdsa,40-standards/swarmauri_signing_slhdsa,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-crypto-openssl
+6,swarmauri_similarity_jensenshannon,40-standards/swarmauri_similarity_jensenshannon,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-divergence-jensen-shannon
+6,swarmauri_storage_floo,50-community/swarmauri_storage_floo,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-storage-s3
+6,swarmauri_stt_groq,40-standards/swarmauri_stt_groq,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-retry-http
+6,swarmauri_stt_openai,40-standards/swarmauri_stt_openai,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-retry-http
+6,swarmauri_stt_whisperlarge,40-standards/swarmauri_stt_whisperlarge,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-retry-http
+6,swarmauri_tokens_rotatingjwt,40-standards/swarmauri_tokens_rotatingjwt,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-signing-ecdsa swarmauri-signing-ed25519 swarmauri-signing-hmac swarmauri-signing-rsa
+6,swarmauri_tool_activateskill,40-standards/swarmauri_tool_activateskill,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_addcontenttorag,50-community/swarmauri_tool_addcontenttorag,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core swarmauri-document-default swarmauri-parameter-default
+6,swarmauri_tool_addition,40-standards/swarmauri_tool_addition,0.1.0,first,0.1.0,,swarmauri-base swarmauri-parameter-default
+6,swarmauri_tool_askuser,40-standards/swarmauri_tool_askuser,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-message-answer swarmauri-message-question swarmauri-parameter-default
+6,swarmauri_tool_automatedreadabilityindex,40-standards/swarmauri_tool_automatedreadabilityindex,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-parameter-default
+6,swarmauri_tool_calculator,40-standards/swarmauri_tool_calculator,0.1.0,first,0.1.0,,swarmauri-base swarmauri-parameter-default
+6,swarmauri_tool_cancelprocess,40-standards/swarmauri_tool_cancelprocess,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_captchagenerator,50-community/swarmauri_tool_captchagenerator,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_codeextractor,40-standards/swarmauri_tool_codeextractor,0.1.0,first,0.1.0,,swarmauri-base swarmauri-parameter-default
+6,swarmauri_tool_codeinterpreter,50-community/swarmauri_tool_codeinterpreter,0.1.0,first,0.1.0,,swarmauri-base swarmauri-parameter-default
+6,swarmauri_tool_colemanliauindex,40-standards/swarmauri_tool_colemanliauindex,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-parameter-default
+6,swarmauri_tool_containerfeedchars,40-standards/swarmauri_tool_containerfeedchars,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_containermakepr,40-standards/swarmauri_tool_containermakepr,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_containernewsession,40-standards/swarmauri_tool_containernewsession,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_contextdevsearch,50-community/swarmauri_tool_contextdevsearch,0.1.0,first,0.1.0,,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_createfile,50-community/swarmauri_tool_createfile,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_createimagevectorstore,50-community/swarmauri_tool_createimagevectorstore,0.1.0,first,0.1.0,,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_createindex,50-community/swarmauri_tool_createindex,0.1.0,first,0.1.0,,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_dalechallreadability,50-community/swarmauri_tool_dalechallreadability,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_downloadpdf,50-community/swarmauri_tool_downloadpdf,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_dynamic,40-standards/swarmauri_tool_dynamic,0.1.0,first,0.1.0,,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_entityrecognition,50-community/swarmauri_tool_entityrecognition,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_findfile,50-community/swarmauri_tool_findfile,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_fleschkincaid,40-standards/swarmauri_tool_fleschkincaid,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-parameter-default
+6,swarmauri_tool_fleschreadingease,40-standards/swarmauri_tool_fleschreadingease,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-parameter-default
+6,swarmauri_tool_folium,50-community/swarmauri_tool_folium,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_generateimage,50-community/swarmauri_tool_generateimage,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_getclassinfo,50-community/swarmauri_tool_getclassinfo,0.1.0,first,0.1.0,,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_getmethodsignature,50-community/swarmauri_tool_getmethodsignature,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_githubloader,40-standards/swarmauri_tool_githubloader,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_gmail,50-community/swarmauri_tool_gmail,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_gunningfog,40-standards/swarmauri_tool_gunningfog,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-parameter-default
+6,swarmauri_tool_httploaded,40-standards/swarmauri_tool_httploaded,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_importmemorymodule,50-community/swarmauri_tool_importmemorymodule,0.1.0,first,0.1.0,,swarmauri-base swarmauri-parameter-default
+6,swarmauri_tool_inspectruntimetool,40-standards/swarmauri_tool_inspectruntimetool,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_inspectskill,40-standards/swarmauri_tool_inspectskill,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_jsonrequests,50-community/swarmauri_tool_jsonrequests,0.1.0,first,0.1.0,,swarmauri-base swarmauri-parameter-default
+6,swarmauri_tool_jupyterclearoutput,50-community/swarmauri_tool_jupyterclearoutput,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_jupyterdisplay,50-community/swarmauri_tool_jupyterdisplay,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_jupyterdisplayhtml,50-community/swarmauri_tool_jupyterdisplayhtml,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_jupyterexecuteandconvert,50-community/swarmauri_tool_jupyterexecuteandconvert,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_jupyterexecutecell,50-community/swarmauri_tool_jupyterexecutecell,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_jupyterexecutenotebook,50-community/swarmauri_tool_jupyterexecutenotebook,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_jupyterexecutenotebookwithparameters,50-community/swarmauri_tool_jupyterexecutenotebookwithparameters,1.4.1.dev5,bumped,1.4.1.dev4,1.4.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_jupyterexporthtml,50-community/swarmauri_tool_jupyterexporthtml,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_jupyterexportlatex,50-community/swarmauri_tool_jupyterexportlatex,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_jupyterexportmarkdown,50-community/swarmauri_tool_jupyterexportmarkdown,1.4.1.dev5,bumped,1.4.1.dev4,1.4.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_jupyterexportpython,50-community/swarmauri_tool_jupyterexportpython,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_jupyterfromdict,50-community/swarmauri_tool_jupyterfromdict,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_jupytergetiopubmessage,50-community/swarmauri_tool_jupytergetiopubmessage,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_jupytergetshellmessage,50-community/swarmauri_tool_jupytergetshellmessage,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_jupyterreadnotebook,50-community/swarmauri_tool_jupyterreadnotebook,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_jupyterruncell,50-community/swarmauri_tool_jupyterruncell,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_jupytershutdownkernel,50-community/swarmauri_tool_jupytershutdownkernel,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_jupyterstartkernel,50-community/swarmauri_tool_jupyterstartkernel,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_jupytervalidatenotebook,50-community/swarmauri_tool_jupytervalidatenotebook,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_jupyterwritenotebook,50-community/swarmauri_tool_jupyterwritenotebook,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_lexicaldensity,50-community/swarmauri_tool_lexicaldensity,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_listfiles,50-community/swarmauri_tool_listfiles,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_matplotlib,50-community/swarmauri_tool_matplotlib,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_psutil,50-community/swarmauri_tool_psutil,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_qrcodegenerator,50-community/swarmauri_tool_qrcodegenerator,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_queryimagevectorstore,50-community/swarmauri_tool_queryimagevectorstore,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-parameter-default
+6,swarmauri_tool_queryknowledgebase,50-community/swarmauri_tool_queryknowledgebase,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-parameter-default
+6,swarmauri_tool_readprocessoutput,40-standards/swarmauri_tool_readprocessoutput,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_readskillresource,40-standards/swarmauri_tool_readskillresource,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_runbashscript,40-standards/swarmauri_tool_runbashscript,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_runcommand,40-standards/swarmauri_tool_runcommand,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_runpackagechecks,40-standards/swarmauri_tool_runpackagechecks,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_scrollfile,50-community/swarmauri_tool_scrollfile,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_sentencecomplexity,50-community/swarmauri_tool_sentencecomplexity,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_sentimentanalysis,50-community/swarmauri_tool_sentimentanalysis,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_skill_execution,40-standards/swarmauri_tool_skill_execution,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_smogindex,50-community/swarmauri_tool_smogindex,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_subprocess,40-standards/swarmauri_tool_subprocess,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default swarmauri-process-subprocess
+6,swarmauri_tool_temperatureconverter,40-standards/swarmauri_tool_temperatureconverter,0.1.0,first,0.1.0,,swarmauri-base swarmauri-parameter-default
+6,swarmauri_tool_textlength,50-community/swarmauri_tool_textlength,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_unregisterruntimetool,40-standards/swarmauri_tool_unregisterruntimetool,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_webscraping,50-community/swarmauri_tool_webscraping,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_writestdin,40-standards/swarmauri_tool_writestdin,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_tool_zapierhook,50-community/swarmauri_tool_zapierhook,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_toolkit_client,50-community/swarmauri_toolkit_client,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_toolkit_github,50-community/swarmauri_toolkit_github,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-parameter-default
+6,swarmauri_toolllm_default,40-standards/swarmauri_toolllm_default,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-conversation-default swarmauri-core swarmauri-message-agent swarmauri-message-function swarmauri-retry-http swarmauri-schemaconverter-openai swarmauri-toolkit-default
+6,swarmauri_transport_h2,40-standards/swarmauri_transport_h2,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-transport-h2mux
+6,swarmauri_tts_gemini_dialogue,40-standards/swarmauri_tts_gemini_dialogue,0.1.0a2,bumped,0.1.0a1,0.1.0a1,swarmauri-base swarmauri-tts-gemini
+6,swarmauri_tts_playht_retired,40-standards/swarmauri_tts_playht_retired,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-retry-http
+6,swarmauri_vectorstore_fs,50-community/swarmauri_vectorstore_fs,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-document-default
+6,swarmauri_vectorstore_neo4j,50-community/swarmauri_vectorstore_neo4j,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-document-default
+7,MediaSigner,40-standards/media_signer,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-keyprovider-inmemory swarmauri-signing-cms swarmauri-signing-jws swarmauri-signing-openpgp swarmauri-signing-pdf swarmauri-signing-xmld
+7,swarmauri_agent_compacting,40-standards/swarmauri_agent_compacting,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-conversation-compacting swarmauri-conversation-default swarmauri-core swarmauri-message-agent swarmauri-message-human swarmauri-message-system
+7,swarmauri_agent_missingness,50-community/swarmauri_agent_missingness,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-evaluator-missingness
+7,swarmauri_agent_qa,40-standards/swarmauri_agent_qa,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-conversation-maxsystemcontext swarmauri-message-human
+7,swarmauri_agent_rag,40-standards/swarmauri_agent_rag,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-conversation-maxsystemcontext swarmauri-conversation-sessioncache swarmauri-core swarmauri-message-human swarmauri-message-system
+7,swarmauri_agent_runner,40-standards/swarmauri_agent_runner,0.1.5,bumped,0.1.4,0.1.4,swarmauri-base swarmauri-core swarmauri-message-answer swarmauri-message-question swarmauri-runstore-sqlite swarmauri-tool-askuser swarmauri-toolexecutor-default
+7,swarmauri_agent_skill,40-standards/swarmauri_agent_skill,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-conversation-maxsystemcontext swarmauri-core swarmauri-message-human swarmauri-message-system swarmauri-tool-skill-execution swarmauri-toolkit-default
+7,swarmauri_agent_wimse,50-community/swarmauri_agent_wimse,0.1.2,bumped,0.1.1,0.1.1,swarmauri-agent-tool swarmauri-base swarmauri-conversation-default swarmauri-parameter-default swarmauri-toolkit-default
+7,swarmauri_benchmark_repositorydevelopment,50-community/swarmauri_benchmark_repositorydevelopment,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-benchmark-evolution swarmauri-core swarmauri-experiment-paired swarmauri-measurement-confusionmatrix swarmauri-measurement-hitrateatk swarmauri-measurement-precision swarmauri-measurement-recall swarmauri-measurement-relativereduction swarmauri-model-boundedllama swarmauri-model-qwencoder
+7,swarmauri_evaluator_composite,40-standards/swarmauri_evaluator_composite,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-evaluator-conformance swarmauri-evaluator-consistency swarmauri-evaluator-correctness swarmauri-evaluator-coverage swarmauri-evaluator-drift swarmauri-evaluator-freshness swarmauri-evaluator-missingness swarmauri-evaluator-redundancy swarmauri-evaluator-verifiability swarmauri-evaluatorpool-default swarmauri-metric-jaccard swarmauri-optimizer-experimentwave swarmauri-optimizer-pareto swarmauri-optimizer-reconciliation
+7,swarmauri_evolutionstrategy_convergencefirst,40-standards/swarmauri_evolutionstrategy_convergencefirst,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-evaluator-convergence swarmauri-evolutionstrategy-deterministicfirst
+7,swarmauri_evolutionstrategy_costaware,40-standards/swarmauri_evolutionstrategy_costaware,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-evolutionstrategy-deterministicfirst
+7,swarmauri_factory_resource,40-standards/swarmauri_factory_resource,0.1.0,first,0.1.0,,swarmauri-base swarmauri-reflection
+7,swarmauri_invoker_delegated,40-standards/swarmauri_invoker_delegated,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-invoker-default
+7,swarmauri_keyprovider_file,40-standards/swarmauri_keyprovider_file,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-crypto-mlkem
+7,swarmauri_keyprovider_local,40-standards/swarmauri_keyprovider_local,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-crypto-mlkem
+7,swarmauri_llm_ai21,50-community/swarmauri_llm_ai21,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-chat-support swarmauri-conversation-default swarmauri-core swarmauri-message-agent swarmauri-retry-http
+7,swarmauri_llm_anthropic,50-community/swarmauri_llm_anthropic,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-chat-support swarmauri-conversation-default swarmauri-core swarmauri-message-agent swarmauri-message-function swarmauri-retry-http swarmauri-schemaconverter-anthropic swarmauri-toolkit-default
+7,swarmauri_llm_azureopenai,50-community/swarmauri_llm_azureopenai,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-chat-support swarmauri-core swarmauri-schemaconverter-openai swarmauri-transport-httpx swarmauri-transport-retry
+7,swarmauri_llm_cloudflare,50-community/swarmauri_llm_cloudflare,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-chat-support swarmauri-core swarmauri-schemaconverter-openai swarmauri-transport-httpx swarmauri-transport-retry
+7,swarmauri_llm_cohere,50-community/swarmauri_llm_cohere,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-chat-support swarmauri-conversation-default swarmauri-core swarmauri-message-agent swarmauri-message-function swarmauri-message-human swarmauri-retry-http swarmauri-schemaconverter-cohere swarmauri-toolkit-default
+7,swarmauri_llm_default,40-standards/swarmauri_llm_default,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-chat-support swarmauri-conversation-default swarmauri-message-agent swarmauri-retry-http
+7,swarmauri_llm_gemini,50-community/swarmauri_llm_gemini,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-chat-support swarmauri-conversation-default swarmauri-core swarmauri-message-agent swarmauri-message-function swarmauri-retry-http swarmauri-schemaconverter-gemini swarmauri-toolkit-default
+7,swarmauri_llm_hyperbolic,50-community/swarmauri_llm_hyperbolic,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-chat-support swarmauri-conversation-default swarmauri-core swarmauri-message-agent swarmauri-retry-http swarmauri-tts-hyperbolic
+7,swarmauri_llm_leptonai,50-community/swarmauri_llm_leptonai,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-chat-support swarmauri-core swarmauri-message-agent
+7,swarmauri_llm_mistral,50-community/swarmauri_llm_mistral,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-chat-support swarmauri-conversation-default swarmauri-core swarmauri-message-agent swarmauri-message-function swarmauri-retry-http swarmauri-schemaconverter-mistral swarmauri-toolkit-default
+7,swarmauri_llm_nvidia_nim,50-community/swarmauri_llm_nvidia_nim,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-chat-support swarmauri-core swarmauri-schemaconverter-openai swarmauri-transport-httpx swarmauri-transport-retry
+7,swarmauri_llm_openai,50-community/swarmauri_llm_openai,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-chat-support swarmauri-conversation-default swarmauri-core swarmauri-message-agent swarmauri-message-function swarmauri-retry-http swarmauri-schemaconverter-openai swarmauri-toolkit-default swarmauri-tts-openai
+7,swarmauri_llm_perplexity,50-community/swarmauri_llm_perplexity,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-chat-support swarmauri-conversation-default swarmauri-core swarmauri-message-agent swarmauri-retry-http
+7,swarmauri_llm_xai,50-community/swarmauri_llm_xai,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-chat-support swarmauri-core swarmauri-provider-xai swarmauri-transport-httpx swarmauri-transport-retry
+7,swarmauri_middleware_llamaguard,40-standards/swarmauri_middleware_llamaguard,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-conversation-default swarmauri-core swarmauri-llm-groq swarmauri-message-human swarmauri-message-system
+7,swarmauri_mre_crypto_hybrid,40-standards/swarmauri_mre_crypto_hybrid,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-mre-crypto-mlkem
+7,swarmauri_provenance_jws,40-standards/swarmauri_provenance_jws,0.2.0,prepared,0.2.0,0.1.0,swarmauri-base swarmauri-core swarmauri-signing-jws
+7,swarmauri_signing_dpop,40-standards/swarmauri_signing_dpop,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-signing-jws
+7,swarmauri_tokens_jwt,40-standards/swarmauri_tokens_jwt,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-signing-jws
+7,swarmauri_tool_registerruntimetool,40-standards/swarmauri_tool_registerruntimetool,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-parameter-default swarmauri-tool-dynamic
+7,swarmauri_tool_replaceruntimetool,40-standards/swarmauri_tool_replaceruntimetool,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-parameter-default swarmauri-tool-dynamic
+7,swarmauri_toolkit_accessibility,40-standards/swarmauri_toolkit_accessibility,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-tool-automatedreadabilityindex swarmauri-tool-colemanliauindex swarmauri-tool-fleschkincaid swarmauri-tool-fleschreadingease swarmauri-tool-gunningfog
+7,swarmauri_toolkit_browser,50-community/swarmauri_toolkit_browser,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-toolkit-client
+7,swarmauri_toolkit_containertoolkit,40-standards/swarmauri_toolkit_containertoolkit,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-process-docker swarmauri-process-kubernetes swarmauri-tool-cancelprocess swarmauri-tool-containerfeedchars swarmauri-tool-containermakepr swarmauri-tool-containernewsession swarmauri-tool-readprocessoutput swarmauri-tool-runbashscript swarmauri-tool-runcommand swarmauri-tool-writestdin
+7,swarmauri_toolkit_jupytertoolkit,50-community/swarmauri_toolkit_jupytertoolkit,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-tool-jupyterclearoutput swarmauri-tool-jupyterdisplay swarmauri-tool-jupyterdisplayhtml swarmauri-tool-jupyterexecuteandconvert swarmauri-tool-jupyterexecutecell swarmauri-tool-jupyterexecutenotebook swarmauri-tool-jupyterexecutenotebookwithparameters swarmauri-tool-jupyterexporthtml swarmauri-tool-jupyterexportlatex swarmauri-tool-jupyterexportmarkdown swarmauri-tool-jupyterexportpython swarmauri-tool-jupyterfromdict swarmauri-tool-jupytergetiopubmessage swarmauri-tool-jupytergetshellmessage swarmauri-tool-jupyterreadnotebook swarmauri-tool-jupyterruncell swarmauri-tool-jupytershutdownkernel swarmauri-tool-jupyterstartkernel swarmauri-tool-jupytervalidatenotebook swarmauri-tool-jupyterwritenotebook
+7,swarmauri_toolkit_mcpclient,50-community/swarmauri_toolkit_mcpclient,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-client-mcp swarmauri-toolkit-client
+7,swarmauri_toolkit_skillset,40-standards/swarmauri_toolkit_skillset,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-tool-activateskill swarmauri-tool-inspectskill swarmauri-tool-listskills swarmauri-tool-readskillresource
+7,swarmauri_transport_https_unicast,40-standards/swarmauri_transport_https_unicast,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-certs-x509verify swarmauri-cipher-suite-tls13 swarmauri-core swarmauri-middleware-httpsig swarmauri-signing-jws
+7,swarmauri_vectorstore_annoy,50-community/swarmauri_vectorstore_annoy,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-document-default swarmauri-embedding-doc2vec
+7,swarmauri_vectorstore_cloudweaviate,50-community/swarmauri_vectorstore_cloudweaviate,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-document-default swarmauri-embedding-doc2vec swarmauri-vector-default
+7,swarmauri_vectorstore_doc2vec,40-standards/swarmauri_vectorstore_doc2vec,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-document-default swarmauri-embedding-doc2vec swarmauri-similarity-cosine
+7,swarmauri_vectorstore_duckdb,50-community/swarmauri_vectorstore_duckdb,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-document-default swarmauri-embedding-doc2vec swarmauri-similarity-cosine swarmauri-vector-default
+7,swarmauri_vectorstore_git,50-community/swarmauri_vectorstore_git,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-document-default swarmauri-embedding-local-tfidf swarmauri-similarity-cosine
+7,swarmauri_vectorstore_local_tfidf,40-standards/swarmauri_vectorstore_local_tfidf,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-document-default swarmauri-embedding-local-tfidf swarmauri-similarity-cosine
+7,swarmauri_vectorstore_mlm,50-community/swarmauri_vectorstore_mlm,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-document-default swarmauri-embedding-mlm swarmauri-similarity-cosine
+7,swarmauri_vectorstore_persistentchromadb,50-community/swarmauri_vectorstore_persistentchromadb,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-document-default swarmauri-embedding-doc2vec
+7,swarmauri_vectorstore_pinecone,50-community/swarmauri_vectorstore_pinecone,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-document-default swarmauri-embedding-doc2vec
+7,swarmauri_vectorstore_qdrant,50-community/swarmauri_vectorstore_qdrant,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-document-default swarmauri-embedding-doc2vec
+7,swarmauri_vectorstore_redis,50-community/swarmauri_vectorstore_redis,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-document-default swarmauri-embedding-doc2vec swarmauri-similarity-cosine swarmauri-vector-default
+7,swarmauri_vectorstore_workspace,40-standards/swarmauri_vectorstore_workspace,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core swarmauri-document-default swarmauri-embedding-workspace swarmauri-vector-default
+8,EmbeddedSigner,60-plugins/embedded_signer,0.12.0,bumped,0.11.0,0.11.0,embedxmp mediasigner swarmauri-base swarmauri-core swarmauri-keyprovider-inmemory swarmauri-keyprovider-local swarmauri-signing-cms swarmauri-signing-jws swarmauri-signing-openpgp swarmauri-signing-pdf swarmauri-signing-xmld swarmauri-xmp-gif swarmauri-xmp-jpeg swarmauri-xmp-mp4 swarmauri-xmp-pdf swarmauri-xmp-png swarmauri-xmp-svg swarmauri-xmp-tiff swarmauri-xmp-webp
+8,swarmauri,80-facades/swarmauri,0.12.0,prepared,0.12.0,0.11.3,swarmauri-agent-qa swarmauri-agent-rag swarmauri-agent-simpleconversation swarmauri-agent-tool swarmauri-base swarmauri-conversation-default swarmauri-conversation-maxsize swarmauri-conversation-maxsystemcontext swarmauri-conversation-sessioncache swarmauri-core swarmauri-document-default swarmauri-embedding-doc2vec swarmauri-embedding-nmf swarmauri-factory-agent swarmauri-factory-resource swarmauri-keyprovider-inmemory swarmauri-llm-ai21 swarmauri-llm-anthropic swarmauri-llm-azureopenai swarmauri-llm-cerebras swarmauri-llm-cloudflare swarmauri-llm-cohere swarmauri-llm-deepinfra swarmauri-llm-deepseek swarmauri-llm-default swarmauri-llm-falai swarmauri-llm-gemini swarmauri-llm-groq swarmauri-llm-hyperbolic swarmauri-llm-leptonai swarmauri-llm-llamacpp swarmauri-llm-mistral swarmauri-llm-nvidia-nim swarmauri-llm-openai swarmauri-llm-perplexity swarmauri-llm-whisper swarmauri-llm-xai swarmauri-message-agent swarmauri-message-function swarmauri-message-human swarmauri-message-system swarmauri-metric-hamming swarmauri-parameter-default swarmauri-parser-beautifulsoupelement swarmauri-parser-keywordextractor swarmauri-reflection swarmauri-retry-http swarmauri-schemaconverter-anthropic swarmauri-schemaconverter-cohere swarmauri-schemaconverter-gemini swarmauri-schemaconverter-groq swarmauri-schemaconverter-mistral swarmauri-schemaconverter-openai swarmauri-schemaconverter-shuttleai swarmauri-signing-ed25519 swarmauri-stt-groq swarmauri-stt-openai swarmauri-stt-whisperlarge swarmauri-tool-addition swarmauri-tool-automatedreadabilityindex swarmauri-tool-calculator swarmauri-tool-codeextractor swarmauri-tool-codeinterpreter swarmauri-tool-colemanliauindex swarmauri-tool-dynamic swarmauri-tool-fleschkincaid swarmauri-tool-fleschreadingease swarmauri-tool-gunningfog swarmauri-tool-importmemorymodule swarmauri-tool-jsonrequests swarmauri-tool-matplotlib swarmauri-tool-temperatureconverter swarmauri-toolexecutor-default swarmauri-toolkit-accessibility swarmauri-toolkit-default swarmauri-toolllm-default swarmauri-tracing swarmauri-tts-azure swarmauri-tts-cartesia swarmauri-tts-deepgram swarmauri-tts-deepinfra swarmauri-tts-deepinfra-kokoro swarmauri-tts-deepinfra-qwen3 swarmauri-tts-deepinfra-qwen3-voicedesign swarmauri-tts-elevenlabs swarmauri-tts-elevenlabs-dialogue swarmauri-tts-gemini swarmauri-tts-gemini-dialogue swarmauri-tts-hyperbolic swarmauri-tts-openai swarmauri-tts-playht-retired swarmauri-tts-polly swarmauri-tts-together swarmauri-vector-default swarmauri-vectorstore-doc2vec
+8,swarmauri_benchmark_pythonbindings,50-community/swarmauri_benchmark_pythonbindings,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-benchmark-evolution swarmauri-core swarmauri-evolutionstrategy-costaware swarmauri-evolutionstrategy-deterministicfirst swarmauri-experiment-paired
+8,swarmauri_certs_x509,40-standards/swarmauri_certs_x509,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-keyprovider-inmemory swarmauri-keyprovider-local
+8,swarmauri_keyprovider_hierarchical,40-standards/swarmauri_keyprovider_hierarchical,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-keyprovider-local
+8,swarmauri_keyprovider_remote_jwks,40-standards/swarmauri_keyprovider_remote_jwks,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-keyprovider-local
+8,swarmauri_keyproviders_mirrored,40-standards/swarmauri_keyproviders_mirrored,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-keyprovider-local
+8,swarmauri_middleware_jwt,40-standards/swarmauri_middleware_jwt,0.12.0,bumped,0.11.1,0.11.1,swarmauri-base swarmauri-core swarmauri-signing-jws swarmauri-tokens-jwt
+8,swarmauri_provenance_solid,40-standards/swarmauri_provenance_solid,0.2.0,prepared,0.2.0,0.1.0,swarmauri-base swarmauri-core swarmauri-provenance-jws
+8,swarmauri_provenance_w3c,40-standards/swarmauri_provenance_w3c,0.2.0,prepared,0.2.0,0.1.0,swarmauri-base swarmauri-core swarmauri-provenance-jws
+8,swarmauri_tests_workflow,95-tests/swarmauri_tests_workflow,0.1.0,first,0.1.0,,swarmauri-base swarmauri-keyprovider-local swarmauri-tokens-jwt
+8,swarmauri_tool_signimage,50-community/swarmauri_tool_signimage,0.1.1,bumped,0.1.0,0.1.0,mediasigner swarmauri-base swarmauri-core swarmauri-parameter-default
+8,swarmauri_toolkit_review,50-community/swarmauri_toolkit_review,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-evaluator-composite swarmauri-evaluator-convergence swarmauri-evaluator-missingness swarmauri-evaluator-package-readiness swarmauri-evaluatorpool-default swarmauri-knowledgearchive-capability swarmauri-measurement-normalizeddeficiency swarmauri-parameter-default
+8,swarmauri_toolkit_runtime,40-standards/swarmauri_toolkit_runtime,0.12.0,bumped,0.11.0,0.11.0,swarmauri-base swarmauri-core swarmauri-tool-dynamic swarmauri-tool-inspectruntimetool swarmauri-tool-listruntimetools swarmauri-tool-registerruntimetool swarmauri-tool-replaceruntimetool swarmauri-tool-unregisterruntimetool
+8,swarmauri_workflow_documentassistant,40-standards/swarmauri_workflow_documentassistant,0.1.3,bumped,0.1.2,0.1.2,swarmauri-agent-runner swarmauri-base swarmauri-core swarmauri-delegation-attenuating swarmauri-execution-default swarmauri-grantstore-sqlite swarmauri-invoker-default swarmauri-parameter-default swarmauri-permission-explicit swarmauri-runstore-sqlite swarmauri-serviceregistry-default swarmauri-taskmanager-default swarmauri-taskstore-sqlite swarmauri-transport-httpx
+9,swarmauri_agent_package_maintenance,40-standards/swarmauri_agent_package_maintenance,0.1.2,bumped,0.1.1,0.1.1,swarmauri-agent-runner swarmauri-base swarmauri-core swarmauri-message-answer swarmauri-tool-runpackagechecks swarmauri-toolkit-containertoolkit swarmauri-toolkit-runtime swarmauri-toolkit-skillset
+9,swarmauri_plugin_repo_review,60-plugins/swarmauri_plugin_repo_review,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-toolkit-review
+9,swarmauri_plugin_review_bench,60-plugins/swarmauri_plugin_review_bench,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-benchmark-pythonbindings swarmauri-benchmark-repositorydevelopment
+9,swarmauri_tool_verifyimage,50-community/swarmauri_tool_verifyimage,0.1.0,first,0.1.0,,swarmauri-base swarmauri-tool-signimage
+9,swarmauri_toolkit_image,50-community/swarmauri_toolkit_image,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-tool-generateimage swarmauri-tool-signimage
+9,swarmauri_workflow_delegatedresearch,70-experimental/swarmauri_workflow_delegatedresearch,0.1.2,bumped,0.1.1,0.1.1,swarmauri-base swarmauri-core swarmauri-workflow-documentassistant swarmauri-workflow-statedriven
+10,swarmauri_agent_image_tool,50-community/swarmauri_agent_image_tool,0.1.1,bumped,0.1.0,0.1.0,swarmauri-base swarmauri-core swarmauri-toolexecutor-default swarmauri-toolkit-image
+11,swarmauri_agent_image_skill,50-community/swarmauri_agent_image_skill,0.1.1,bumped,0.1.0,0.1.0,swarmauri-agent-image-tool swarmauri-base swarmauri-core swarmauri-skill-image-generation swarmauri-skill-image-signing swarmauri-toolkit-skillset

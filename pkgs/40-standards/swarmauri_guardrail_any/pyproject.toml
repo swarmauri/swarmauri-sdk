@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_guardrail_any"
-version = "0.1.0"
+version = "0.1.1"
 description = "Allow the first approving alternative."
 readme = "README.md"
 license = "Apache-2.0"

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_firstimpression"
-version = "0.1.2"
+version = "0.1.3"
 description = "Measurement for capturing the first impression score from a set of scores."
 readme = "README.md"
 license = "Apache-2.0"

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_knowledgegap"
-version = "0.1.0"
+version = "0.1.1"
 description = "Count criteria disproved in every observed revision."
 readme = "README.md"
 license = "Apache-2.0"

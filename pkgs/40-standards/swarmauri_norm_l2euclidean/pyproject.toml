@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_norm_l2euclidean"
-version = "0.1.1"
+version = "0.1.2"
 description = "Implementation of the Euclidean (L2) norm."
 readme = "README.md"
 license = "Apache-2.0"
@@ -90,7 +90,7 @@ dev = [
     "pytest-benchmark>=4.0",
     "ruff>=0.9.9",
     "readme-standards==0.1.6; python_version >= '3.11'",
-    "swarmauri_vector_default>=0.1.0,<0.2",
+    "swarmauri_vector_default>=0.1.1,<0.2",
 ]
 
 [tool.pytest.ini_options]

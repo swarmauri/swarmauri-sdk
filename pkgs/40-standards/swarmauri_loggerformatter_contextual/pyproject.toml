@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_loggerformatter_contextual"
-version = "0.1.0"
+version = "0.1.1"
 description = "A formatter that adds contextual information to log messages."
 readme = "README.md"
 license = "Apache-2.0"

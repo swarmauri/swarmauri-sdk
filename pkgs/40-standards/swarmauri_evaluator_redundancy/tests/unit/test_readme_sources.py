@@ -11,7 +11,7 @@ from swarmauri_evaluator_redundancy import RedundancyEvaluator
 
 @pytest.mark.unit
 def test_entry_point():
-    assert distribution("swarmauri_evaluator_redundancy").version == "0.1.0"
+    assert distribution("swarmauri_evaluator_redundancy").version == "0.1.1"
     (entry,) = distribution(
         "swarmauri_evaluator_redundancy"
     ).entry_points.select(

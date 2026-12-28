@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_toolkit_accessibility"
-version = "0.1.0"
+version = "0.1.1"
 description = "Combine five readability metrics in AccessibilityToolkit."
 license = "Apache-2.0"
 readme = "README.md"
@@ -20,11 +20,11 @@ classifiers = [
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_tool_automatedreadabilityindex>=0.1.0,<0.2",
-    "swarmauri_tool_colemanliauindex>=0.1.0,<0.2",
-    "swarmauri_tool_fleschkincaid>=0.1.0,<0.2",
-    "swarmauri_tool_fleschreadingease>=0.1.0,<0.2",
-    "swarmauri_tool_gunningfog>=0.1.0,<0.2",
+    "swarmauri_tool_automatedreadabilityindex>=0.1.1,<0.2",
+    "swarmauri_tool_colemanliauindex>=0.1.1,<0.2",
+    "swarmauri_tool_fleschkincaid>=0.1.1,<0.2",
+    "swarmauri_tool_fleschreadingease>=0.1.1,<0.2",
+    "swarmauri_tool_gunningfog>=0.1.1,<0.2",
 ]
 keywords = ["swarmauri", "toolkits", "accessibilitytoolkit", "accessibility", "python sdk", "ai components"]
 license-files = ["LICENSE", "NOTICE"]

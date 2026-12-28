@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_invoker_default"
-version = "0.1.1"
+version = "0.1.2"
 description = "Invoke services over existing Swarmauri transports."
 readme = "README.md"
 license = "Apache-2.0"

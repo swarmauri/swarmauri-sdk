@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_searchstrategy_neighborhood"
-version = "0.1.0"
+version = "0.1.1"
 description = "Order finite edits by minimum Hamming distance to aligned seeds."
 readme = "README.md"
 license = "Apache-2.0"

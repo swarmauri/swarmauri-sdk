@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_vectorstore_fs"
-version = "0.11.1"
+version = "0.12.0"
 description = "Swarmauri filesystem-aware BM25F vector store"
 license = "Apache-2.0"
 readme = "README.md"
@@ -22,7 +22,7 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
-    "swarmauri_document_default>=0.1.0,<0.2",
+    "swarmauri_document_default>=0.1.1,<0.2",
 
     "rich>=13.9.4",
     "swarmauri_core>=0.12.0,<0.13",

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_guardrail_toolargument"
-version = "0.1.0"
+version = "0.1.1"
 description = "Validate tool arguments against exact allowed values."
 readme = "README.md"
 license = "Apache-2.0"

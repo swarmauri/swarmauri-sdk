@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_loggerhandler_https"
-version = "0.1.0"
+version = "0.1.1"
 description = "A logging handler that sends log records over HTTPS to a specified endpoint."
 readme = "README.md"
 license = "Apache-2.0"

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_conformance"
-version = "0.1.0"
+version = "0.1.1"
 description = "Measure the fraction of satisfied policy rules from explicit compliance decisions."
 readme = "README.md"
 license = "Apache-2.0"

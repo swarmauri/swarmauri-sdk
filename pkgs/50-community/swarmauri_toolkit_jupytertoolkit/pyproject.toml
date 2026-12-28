@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_toolkit_jupytertoolkit"
-version = "0.11.0"
+version = "0.12.0"
 description = "A unified toolkit for aggregating standalone jupyter notebook tools."
 license = "Apache-2.0"
 readme = "README.md"
@@ -25,26 +25,26 @@ dependencies = [
     "pydantic",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_tool_jupyterclearoutput",
-    "swarmauri_tool_jupyterdisplay",
-    "swarmauri_tool_jupyterdisplayhtml",
-    "swarmauri_tool_jupyterexecuteandconvert",
-    "swarmauri_tool_jupyterexecutecell",
-    "swarmauri_tool_jupyterexecutenotebook",
-    "swarmauri_tool_jupyterexecutenotebookwithparameters",
-    "swarmauri_tool_jupyterexporthtml",
-    "swarmauri_tool_jupyterexportlatex",
-    "swarmauri_tool_jupyterexportmarkdown",
-    "swarmauri_tool_jupyterexportpython",
-    "swarmauri_tool_jupyterfromdict",
-    "swarmauri_tool_jupytergetiopubmessage",
-    "swarmauri_tool_jupytergetshellmessage",
-    "swarmauri_tool_jupyterreadnotebook",
-    "swarmauri_tool_jupyterruncell",
-    "swarmauri_tool_jupytershutdownkernel",
-    "swarmauri_tool_jupyterstartkernel",
-    "swarmauri_tool_jupytervalidatenotebook",
-    "swarmauri_tool_jupyterwritenotebook",
+    "swarmauri_tool_jupyterclearoutput>=0.12.0,<0.13",
+    "swarmauri_tool_jupyterdisplay>=0.12.0,<0.13",
+    "swarmauri_tool_jupyterdisplayhtml>=0.12.0,<0.13",
+    "swarmauri_tool_jupyterexecuteandconvert>=0.12.0,<0.13",
+    "swarmauri_tool_jupyterexecutecell>=0.12.0,<0.13",
+    "swarmauri_tool_jupyterexecutenotebook>=0.12.0,<0.13",
+    "swarmauri_tool_jupyterexecutenotebookwithparameters>=1.4.1.dev5,<2",
+    "swarmauri_tool_jupyterexporthtml>=0.12.0,<0.13",
+    "swarmauri_tool_jupyterexportlatex>=0.12.0,<0.13",
+    "swarmauri_tool_jupyterexportmarkdown>=1.4.1.dev5,<2",
+    "swarmauri_tool_jupyterexportpython>=0.12.0,<0.13",
+    "swarmauri_tool_jupyterfromdict>=0.12.0,<0.13",
+    "swarmauri_tool_jupytergetiopubmessage>=0.12.0,<0.13",
+    "swarmauri_tool_jupytergetshellmessage>=0.12.0,<0.13",
+    "swarmauri_tool_jupyterreadnotebook>=0.12.0,<0.13",
+    "swarmauri_tool_jupyterruncell>=0.12.0,<0.13",
+    "swarmauri_tool_jupytershutdownkernel>=0.12.0,<0.13",
+    "swarmauri_tool_jupyterstartkernel>=0.12.0,<0.13",
+    "swarmauri_tool_jupytervalidatenotebook>=0.12.0,<0.13",
+    "swarmauri_tool_jupyterwritenotebook>=0.12.0,<0.13",
 ]
 keywords = [
     "swarmauri",

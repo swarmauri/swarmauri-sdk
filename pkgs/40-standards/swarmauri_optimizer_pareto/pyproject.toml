@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_optimizer_pareto"
-version = "0.1.0"
+version = "0.1.1"
 description = "Select all nondominated alternatives from aligned finite benefit vectors."
 readme = "README.md"
 license = "Apache-2.0"

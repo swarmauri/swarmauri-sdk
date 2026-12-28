@@ -11,7 +11,7 @@ from swarmauri_measurement_drift import DriftMeasurement
 
 @pytest.mark.unit
 def test_entry_point():
-    assert distribution("swarmauri_measurement_drift").version == "0.1.0"
+    assert distribution("swarmauri_measurement_drift").version == "0.1.1"
     (entry,) = distribution("swarmauri_measurement_drift").entry_points.select(
         group="swarmauri.measurements", name="DriftMeasurement"
     )

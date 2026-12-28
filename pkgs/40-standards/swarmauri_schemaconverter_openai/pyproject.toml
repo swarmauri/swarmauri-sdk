@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_schemaconverter_openai"
-version = "0.1.0"
+version = "0.1.1"
 description = "Convert Swarmauri tool definitions with OpenAISchemaConverter."
 license = "Apache-2.0"
 readme = "README.md"

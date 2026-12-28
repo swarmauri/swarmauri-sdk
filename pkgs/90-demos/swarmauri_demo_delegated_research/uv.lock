@@ -1078,7 +1078,7 @@ wheels = [
 
 [[package]]
 name = "swarmauri-agent-runner"
-version = "0.1.4"
+version = "0.1.5"
 source = { editable = "../../40-standards/swarmauri_agent_runner" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1208,6 +1208,7 @@ dev = [
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
     { name = "ruff", specifier = ">=0.9.9" },
     { name = "swarmauri-evaluatorresult-evalresult", editable = "../../40-standards/swarmauri_evaluatorresult_evalresult" },
+    { name = "swarmauri-test-support", editable = "../../60-plugins/swarmauri_test_support" },
     { name = "swarmauri-tests-pylicense", editable = "../../70-experimental/swarmauri_tests_pylicense" },
     { name = "toml", specifier = ">=0.10.2" },
 ]
@@ -1235,11 +1236,12 @@ dev = [
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
     { name = "ruff", specifier = ">=0.9.9" },
     { name = "swarmauri-base", editable = "../../20-bases/swarmauri_base" },
+    { name = "swarmauri-test-support", editable = "../../60-plugins/swarmauri_test_support" },
 ]
 
 [[package]]
 name = "swarmauri-crypto-mlkem"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "../../40-standards/swarmauri_crypto_mlkem" }
 dependencies = [
     { name = "cryptography" },
@@ -1272,7 +1274,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-delegation-attenuating"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "../../40-standards/swarmauri_delegation_attenuating" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1332,7 +1334,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-execution-default"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "../../40-standards/swarmauri_execution_default" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1357,7 +1359,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-grantstore-sqlite"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "../../40-standards/swarmauri_grantstore_sqlite" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1403,7 +1405,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-invoker-default"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "../../40-standards/swarmauri_invoker_default" }
 dependencies = [
     { name = "swarmauri-authoritystrategy-delegated" },
@@ -1435,7 +1437,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-keyprovider-local"
-version = "0.11.1"
+version = "0.12.0"
 source = { editable = "../../40-standards/swarmauri_keyprovider_local" }
 dependencies = [
     { name = "cryptography" },
@@ -1541,7 +1543,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-permission-explicit"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "../../40-standards/swarmauri_permission_explicit" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1564,7 +1566,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-runstore-sqlite"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_runstore_sqlite" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1586,14 +1588,18 @@ dev = [
 
 [[package]]
 name = "swarmauri-serviceregistry-default"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_serviceregistry_default" }
 dependencies = [
+    { name = "pydantic" },
     { name = "swarmauri-base" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "swarmauri-base", editable = "../../20-bases/swarmauri_base" }]
+requires-dist = [
+    { name = "pydantic", specifier = ">=2.0" },
+    { name = "swarmauri-base", editable = "../../20-bases/swarmauri_base" },
+]
 
 [package.metadata.requires-dev]
 dev = [
@@ -1786,7 +1792,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-taskmanager-default"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "../../40-standards/swarmauri_taskmanager_default" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1814,7 +1820,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-taskstore-sqlite"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "../../40-standards/swarmauri_taskstore_sqlite" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1837,7 +1843,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-tokens-jwt"
-version = "0.11.0"
+version = "0.12.0"
 source = { editable = "../../40-standards/swarmauri_tokens_jwt" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1871,7 +1877,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-tool-askuser"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_tool_askuser" }
 dependencies = [
     { name = "jsonschema" },
@@ -1975,12 +1981,16 @@ source = { editable = "../../15-values/swarmauri_values" }
 dependencies = [
     { name = "pydantic" },
     { name = "swarmauri-core" },
+    { name = "swarmauri-specs" },
+    { name = "typing-extensions", marker = "python_full_version < '3.12'" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "pydantic", specifier = ">=2.0" },
     { name = "swarmauri-core", editable = "../../10-interfaces/swarmauri_core" },
+    { name = "swarmauri-specs", editable = "../../05-specs/swarmauri_specs" },
+    { name = "typing-extensions", marker = "python_full_version < '3.12'", specifier = ">=4.8" },
 ]
 
 [package.metadata.requires-dev]
@@ -1988,11 +1998,12 @@ dev = [
     { name = "pytest", specifier = ">=8" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
     { name = "ruff", specifier = ">=0.9.9" },
+    { name = "swarmauri-test-support", editable = "../../60-plugins/swarmauri_test_support" },
 ]
 
 [[package]]
 name = "swarmauri-workflow-delegatedresearch"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "../../70-experimental/swarmauri_workflow_delegatedresearch" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -2020,7 +2031,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-workflow-documentassistant"
-version = "0.1.2"
+version = "0.1.3"
 source = { editable = "../../40-standards/swarmauri_workflow_documentassistant" }
 dependencies = [
     { name = "swarmauri-agent-runner" },
@@ -2068,7 +2079,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-workflow-statedriven"
-version = "0.11.0.dev3"
+version = "0.12.0.dev1"
 source = { editable = "../../70-experimental/swarmauri_workflow_statedriven" }
 dependencies = [
     { name = "swarmauri-base" },

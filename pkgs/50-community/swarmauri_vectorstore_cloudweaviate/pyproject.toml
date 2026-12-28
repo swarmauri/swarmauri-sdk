@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_vectorstore_cloudweaviate"
-version = "0.11.1"
+version = "0.12.0"
 description = "Swarmauri Weaviate Vector Store"
 license = "Apache-2.0"
 readme = "README.md"
@@ -22,14 +22,14 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
-    "swarmauri_document_default>=0.1.0,<0.2",
-    "swarmauri_vector_default>=0.1.0,<0.2",
+    "swarmauri_document_default>=0.1.1,<0.2",
+    "swarmauri_vector_default>=0.1.1,<0.2",
 
     "weaviate-client>=4.9.2",
     "grpcio>=1.72.0",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_embedding_doc2vec",
+    "swarmauri_embedding_doc2vec>=0.12.0,<0.13",
 ]
 keywords = [
     "swarmauri",

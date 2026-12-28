@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_guardrail_schema"
-version = "0.1.0"
+version = "0.1.1"
 description = "Check structured payloads against a JSON Schema Draft 2020-12 document."
 readme = "README.md"
 license = "Apache-2.0"

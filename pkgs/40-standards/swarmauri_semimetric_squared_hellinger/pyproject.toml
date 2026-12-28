@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_semimetric_squared_hellinger"
-version = "0.1.0"
+version = "0.1.1"
 description = "Compare aligned probability vectors with squared Hellinger values from zero to one."
 readme = "README.md"
 license = "Apache-2.0"

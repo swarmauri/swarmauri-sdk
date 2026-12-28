@@ -96,7 +96,7 @@ def pytest_swarmauri_component_specs():
         ComponentSpec(
             QwenAuthConfig,
             {"api_key": "test-key"},
-            "ModelProvider",
+            "ProviderAuth",
             None,
             ProviderAuthBase,
             round_trip_overrides={"api_key": "test-key"},
@@ -109,7 +109,7 @@ def pytest_swarmauri_component_specs():
         ComponentSpec(
             QwenEndpoints,
             {},
-            "ModelProvider",
+            "ProviderEndpoint",
             None,
             ProviderEndpointBase,
             method_specs=(MethodSpec("resolve", _endpoint_resolve),),

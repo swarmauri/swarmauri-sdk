@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_innerproduct_traceformweighted"
-version = "0.1.0"
+version = "0.1.1"
 description = "Matrix-based inner product where trace is modulated by an external weight matrix."
 readme = "README.md"
 license = "Apache-2.0"
@@ -15,7 +15,7 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["numpy", "pydantic>=2.9.2", "swarmauri_base>=0.12.0,<0.13", "swarmauri_vector_default>=0.1.0,<0.2"]
+dependencies = ["numpy", "pydantic>=2.9.2", "swarmauri_base>=0.12.0,<0.13", "swarmauri_vector_default>=0.1.1,<0.2"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]

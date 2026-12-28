@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_llm_anthropic"
-version = "0.11.1"
+version = "0.12.0"
 description = "Provider-specific Swarmauri imports for Anthropic Claude Messages API chat, streaming, async, batch, and tool-use workflows."
 license = "Apache-2.0"
 readme = "README.md"
@@ -33,8 +33,8 @@ dependencies = [
     "swarmauri_toolkit_default>=0.1.0,<0.2",
     "httpx>=0.27,<0.29",
     "pydantic>=2.9.2",
-    "swarmauri_retry_http",
-    "swarmauri_schemaconverter_anthropic>=0.1.0,<0.2",
+    "swarmauri_retry_http>=0.1.1,<0.2",
+    "swarmauri_schemaconverter_anthropic>=0.1.1,<0.2",
 
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
@@ -160,9 +160,9 @@ dev = [
     "swarmauri_message_system>=0.1.0,<0.2",
     "swarmauri_test_support>=0.1.0,<0.2",
     "swarmauri_tool_addition>=0.1.0,<0.2",
-    "swarmauri_agent_tool>=0.1.0,<0.2",
+    "swarmauri_agent_tool>=0.1.1,<0.2",
 
-    "swarmauri_retry_http>=0.1.0,<0.2",
+    "swarmauri_retry_http>=0.1.1,<0.2",
 
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_crypto_aes"
-version = "0.1.0"
+version = "0.1.1"
 description = "AES-256-GCM encryption and key wrapping"
 license = "Apache-2.0"
 readme = "README.md"
@@ -24,7 +24,7 @@ dependencies = [
 
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_crypto_openssl",
+    "swarmauri_crypto_openssl>=0.1.1,<0.2",
 ]
 keywords = [
     'swarmauri',

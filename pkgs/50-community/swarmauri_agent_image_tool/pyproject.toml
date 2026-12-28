@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_agent_image_tool"
-version = "0.1.0"
+version = "0.1.1"
 description = "Generate and sign images through an SDK tool-step model."
 readme = "README.md"
 license = "Apache-2.0"
@@ -20,7 +20,7 @@ dependencies = [
     "swarmauri_toolexecutor_default>=0.1.0,<0.2",
     "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_core>=0.12.0,<0.13",
-    "swarmauri_toolkit_image>=0.1,<0.2",
+    "swarmauri_toolkit_image>=0.1.1,<0.2",
 ]
 
 [project.urls]

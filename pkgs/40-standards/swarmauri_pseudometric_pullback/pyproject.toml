@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_pseudometric_pullback"
-version = "0.1.0"
+version = "0.1.1"
 description = "Compare deterministic representations using an injected metric or a distance callable."
 readme = "README.md"
 license = "Apache-2.0"

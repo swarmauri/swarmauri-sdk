@@ -8,7 +8,7 @@ from swarmauri_policy_negativeknowledge import NegativeKnowledgePolicy
 @pytest.mark.unit
 def test_registration():
     dist = distribution("swarmauri_policy_negativeknowledge")
-    assert dist.version == "0.1.0"
+    assert dist.version == "0.1.1"
     (entry,) = dist.entry_points.select(
         group="swarmauri.guardrails", name="NegativeKnowledgePolicy"
     )

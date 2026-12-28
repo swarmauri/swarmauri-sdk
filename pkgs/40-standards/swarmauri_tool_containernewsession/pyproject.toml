@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_tool_containernewsession"
-version = "0.11.0"
+version = "0.12.0"
 description = "Create a new Docker or Kubernetes session."
 license = "Apache-2.0"
 readme = "README.md"

@@ -1,6 +1,6 @@
 from .ExampleAgent import ExampleAgent as ExampleAgent
 
-__version__ = "0.6.0.dev26"
+__version__ = "0.12.0"
 __long_desc__ = """
 
 # Swarmauri Example Plugin

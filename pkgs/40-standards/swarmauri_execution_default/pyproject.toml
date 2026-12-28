@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_execution_default"
-version = "0.1.1"
+version = "0.1.2"
 description = "Control checkpointed executions with interchangeable drivers."
 readme = "README.md"
 license = "Apache-2.0"

@@ -4,7 +4,7 @@ build-backend = "poetry.core.masonry.api"
 
 [project]
 name = "swarmauri_evaluator_anyusage"
-version = "0.11.0"
+version = "0.12.0"
 description = "An evaluator component that detects and penalizes usage of the `Any` type in Python code"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 readme = "README.md"
@@ -125,7 +125,7 @@ asyncio_default_fixture_loop_scope = "function"
 
 [dependency-groups]
 dev = [
-    "swarmauri_program_default>=0.1.0,<0.2",
+    "swarmauri_program_default>=0.1.1,<0.2",
 
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",

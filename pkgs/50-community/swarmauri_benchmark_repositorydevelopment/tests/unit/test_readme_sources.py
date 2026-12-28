@@ -10,7 +10,7 @@ from swarmauri_benchmark_repositorydevelopment import (
 @pytest.mark.unit
 def test_registration():
     dist = distribution("swarmauri_benchmark_repositorydevelopment")
-    assert dist.version == "0.1.0"
+    assert dist.version == "0.1.1"
     (entry,) = dist.entry_points.select(
         group="swarmauri.benchmarks", name="RepositoryDevelopmentBenchmark"
     )

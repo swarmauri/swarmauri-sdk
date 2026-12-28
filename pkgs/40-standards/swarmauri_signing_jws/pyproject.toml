@@ -52,7 +52,7 @@ Documentation = "https://github.com/swarmauri/swarmauri-sdk/tree/main/pkgs/40-st
 
 [project.optional-dependencies]
 cbor = ["cbor2"]
-secp256k1 = ["swarmauri_signing_secp256k1"]
+secp256k1 = ["swarmauri_signing_secp256k1>=0.12.0,<0.13"]
 
 [tool.uv.sources]
 swarmauri_core = { workspace = true }

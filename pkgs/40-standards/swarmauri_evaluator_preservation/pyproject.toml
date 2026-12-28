@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_evaluator_preservation"
-version = "0.1.0"
+version = "0.1.1"
 description = "Accept strict gains only when all prior successes and required evidence survive."
 readme = "README.md"
 license = "Apache-2.0"

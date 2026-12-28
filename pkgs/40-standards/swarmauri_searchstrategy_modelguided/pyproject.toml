@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_searchstrategy_modelguided"
-version = "0.1.0"
+version = "0.1.1"
 description = "Request one bounded proposal batch and retain only legal distinct candidates."
 readme = "README.md"
 license = "Apache-2.0"

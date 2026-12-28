@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_chunker_slidingwindow"
-version = "0.1.0"
+version = "0.1.1"
 description = "A concrete implementation of ChunkerBase that uses sliding window technique to break the text into chunks."
 readme = "README.md"
 license = "Apache-2.0"

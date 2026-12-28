@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_searchstrategy_bounded"
-version = "0.1.0"
+version = "0.1.1"
 description = "Limit candidate consumption even for an infinite input stream."
 readme = "README.md"
 license = "Apache-2.0"

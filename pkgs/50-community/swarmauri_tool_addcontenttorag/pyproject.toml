@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_tool_addcontenttorag"
-version = "0.1.1"
+version = "0.1.2"
 description = "Swarmauri tool for adding text content, with optional metadata tags, to a RAG knowledge base."
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
@@ -27,7 +27,7 @@ classifiers = [
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
     "swarmauri_parameter_default>=0.1.0,<0.2",
-    "swarmauri_document_default>=0.1.0,<0.2",
+    "swarmauri_document_default>=0.1.1,<0.2",
 
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",

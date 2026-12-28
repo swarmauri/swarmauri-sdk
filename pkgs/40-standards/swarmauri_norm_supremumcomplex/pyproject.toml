@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_norm_supremumcomplex"
-version = "0.1.0"
+version = "0.1.1"
 description = "Supremum norm implementation for complex-valued functions."
 readme = "README.md"
 license = "Apache-2.0"

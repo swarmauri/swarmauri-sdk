@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_tool_subprocess"
-version = "0.11.0"
+version = "0.12.0"
 description = "Run subprocesses with argument lists, timeouts, and structured results."
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
@@ -23,7 +23,7 @@ dependencies = [
     "swarmauri_parameter_default>=0.1.0,<0.2",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_process_subprocess>=0.1.0,<0.2",
+    "swarmauri_process_subprocess>=0.1.1,<0.2",
 ]
 keywords = [
     'swarmauri',

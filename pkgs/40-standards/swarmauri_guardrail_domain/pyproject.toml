@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_guardrail_domain"
-version = "0.1.0"
+version = "0.1.1"
 description = "Check HTTP destinations against a domain allowlist."
 readme = "README.md"
 license = "Apache-2.0"

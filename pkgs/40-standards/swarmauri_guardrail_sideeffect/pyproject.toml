@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_guardrail_sideeffect"
-version = "0.1.0"
+version = "0.1.1"
 description = "Restrict declared operation side effects."
 readme = "README.md"
 license = "Apache-2.0"

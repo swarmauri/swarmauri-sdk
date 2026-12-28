@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_quasimetric_asymmetric_edit"
-version = "0.1.0"
+version = "0.1.1"
 description = "Find minimum directed edit cost between strings with unit substitution cost."
 readme = "README.md"
 license = "Apache-2.0"

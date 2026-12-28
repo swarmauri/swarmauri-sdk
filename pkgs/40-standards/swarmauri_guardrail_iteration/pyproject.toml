@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_guardrail_iteration"
-version = "0.1.0"
+version = "0.1.1"
 description = "Limit one-based model iterations across a checkpointed run."
 readme = "README.md"
 license = "Apache-2.0"

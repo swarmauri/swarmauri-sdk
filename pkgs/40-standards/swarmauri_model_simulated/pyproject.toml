@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_model_simulated"
-version = "0.1.0"
+version = "0.1.1"
 description = "Simulate generation with a start token and one synthetic token per byte."
 readme = "README.md"
 license = "Apache-2.0"

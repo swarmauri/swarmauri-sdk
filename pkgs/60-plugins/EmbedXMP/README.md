@@ -6,7 +6,7 @@
 <p align="center">Dynamic XMP embed/read/remove orchestration for Swarmauri handlers.</p>
 <p align="center">
 <a href="https://pypi.org/project/EmbedXMP/"><img alt="pypi: EmbedXMP" src="https://img.shields.io/pypi/v/EmbedXMP?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/EmbedXMP/pyproject.toml"><img alt="Source version: 0.11.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/EmbedXMP/pyproject.toml"><img alt="Source version: 0.12.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.12.0&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/EmbedXMP/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/EmbedXMP/pyproject.toml"><img alt="Layer: plugins" src="https://img.shields.io/static/v1?label=Layer&amp;message=plugins&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/EmbedXMP/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
@@ -346,7 +346,7 @@ Changes to `EmbedXMP` follow the maintainer review process of [swarmauri/swarmau
 
 ### Lifecycle and Migration
 
-The `EmbedXMP` source version is `0.11.0`.
+The `EmbedXMP` source version is `0.12.0`.
 
 ---
 

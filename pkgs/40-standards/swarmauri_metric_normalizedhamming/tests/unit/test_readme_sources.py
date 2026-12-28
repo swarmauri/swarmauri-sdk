@@ -8,7 +8,7 @@ from swarmauri_metric_normalizedhamming import NormalizedHammingMetric
 @pytest.mark.unit
 def test_registration():
     dist = distribution("swarmauri_metric_normalizedhamming")
-    assert dist.version == "0.1.0"
+    assert dist.version == "0.1.1"
     (entry,) = dist.entry_points.select(
         group="swarmauri.metrics", name="NormalizedHammingMetric"
     )

@@ -11,7 +11,7 @@ from swarmauri_toolkit_review import ReviewToolkit
 
 @pytest.mark.unit
 def test_entry_point():
-    assert distribution("swarmauri_toolkit_review").version == "0.1.0"
+    assert distribution("swarmauri_toolkit_review").version == "0.1.1"
     (entry,) = distribution("swarmauri_toolkit_review").entry_points.select(
         group="swarmauri.toolkits", name="ReviewToolkit"
     )

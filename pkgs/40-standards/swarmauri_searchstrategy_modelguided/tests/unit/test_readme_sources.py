@@ -8,7 +8,7 @@ from swarmauri_searchstrategy_modelguided import ModelGuidedSearchStrategy
 @pytest.mark.unit
 def test_registration():
     dist = distribution("swarmauri_searchstrategy_modelguided")
-    assert dist.version == "0.1.0"
+    assert dist.version == "0.1.1"
     (entry,) = dist.entry_points.select(
         group="swarmauri.search_strategies", name="ModelGuidedSearchStrategy"
     )

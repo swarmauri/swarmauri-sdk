@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_guardrail_toolsequence"
-version = "0.1.0"
+version = "0.1.1"
 description = "Require the next tool in a prescribed order."
 readme = "README.md"
 license = "Apache-2.0"

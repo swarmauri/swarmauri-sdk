@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_pseudometric_projectionpseudometricr2"
-version = "0.1.0"
+version = "0.1.1"
 description = "A pseudometric that measures distance via projection in ℝ²."
 readme = "README.md"
 license = "Apache-2.0"

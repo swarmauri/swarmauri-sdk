@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_keyprovider_tpm"
-version = "0.1.0"
+version = "0.1.1"
 description = "Windows TPM public key lookup and PS256 signing"
 license = "Apache-2.0"
 readme = "README.md"

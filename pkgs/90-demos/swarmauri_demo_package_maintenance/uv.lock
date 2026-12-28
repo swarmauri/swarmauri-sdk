@@ -902,7 +902,7 @@ wheels = [
 
 [[package]]
 name = "swarmauri-agent-package-maintenance"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "../../40-standards/swarmauri_agent_package_maintenance" }
 dependencies = [
     { name = "swarmauri-agent-runner" },
@@ -938,7 +938,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-agent-runner"
-version = "0.1.4"
+version = "0.1.5"
 source = { editable = "../../40-standards/swarmauri_agent_runner" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1018,6 +1018,7 @@ dev = [
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
     { name = "ruff", specifier = ">=0.9.9" },
     { name = "swarmauri-evaluatorresult-evalresult", editable = "../../40-standards/swarmauri_evaluatorresult_evalresult" },
+    { name = "swarmauri-test-support", editable = "../../60-plugins/swarmauri_test_support" },
     { name = "swarmauri-tests-pylicense", editable = "../../70-experimental/swarmauri_tests_pylicense" },
     { name = "toml", specifier = ">=0.10.2" },
 ]
@@ -1097,6 +1098,7 @@ dev = [
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
     { name = "ruff", specifier = ">=0.9.9" },
     { name = "swarmauri-base", editable = "../../20-bases/swarmauri_base" },
+    { name = "swarmauri-test-support", editable = "../../60-plugins/swarmauri_test_support" },
 ]
 
 [[package]]
@@ -1140,7 +1142,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-llm-openai"
-version = "0.11.1"
+version = "0.12.0"
 source = { editable = "../../50-community/swarmauri_llm_openai" }
 dependencies = [
     { name = "aiofiles" },
@@ -1320,7 +1322,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-process-docker"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_process_docker" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1344,7 +1346,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-process-kubernetes"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_process_kubernetes" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1368,7 +1370,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-process-subprocess"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_process_subprocess" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1417,7 +1419,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-runstore-sqlite"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_runstore_sqlite" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1439,7 +1441,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-schemaconverter-openai"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_schemaconverter_openai" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1481,7 +1483,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-tool-activateskill"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_tool_activateskill" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1505,7 +1507,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-tool-askuser"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_tool_askuser" }
 dependencies = [
     { name = "jsonschema" },
@@ -1533,7 +1535,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-tool-cancelprocess"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_tool_cancelprocess" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1557,7 +1559,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-tool-containerfeedchars"
-version = "0.11.0"
+version = "0.12.0"
 source = { editable = "../../40-standards/swarmauri_tool_containerfeedchars" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1589,7 +1591,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-tool-containermakepr"
-version = "0.11.0"
+version = "0.12.0"
 source = { editable = "../../40-standards/swarmauri_tool_containermakepr" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1621,7 +1623,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-tool-containernewsession"
-version = "0.11.0"
+version = "0.12.0"
 source = { editable = "../../40-standards/swarmauri_tool_containernewsession" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1678,7 +1680,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-tool-inspectruntimetool"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_tool_inspectruntimetool" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1702,7 +1704,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-tool-inspectskill"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_tool_inspectskill" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1726,7 +1728,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-tool-listruntimetools"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_tool_listruntimetools" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1748,7 +1750,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-tool-listskills"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_tool_listskills" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1770,7 +1772,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-tool-readprocessoutput"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_tool_readprocessoutput" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1794,7 +1796,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-tool-readskillresource"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_tool_readskillresource" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1818,7 +1820,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-tool-registerruntimetool"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_tool_registerruntimetool" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1844,7 +1846,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-tool-replaceruntimetool"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_tool_replaceruntimetool" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1870,7 +1872,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-tool-runbashscript"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_tool_runbashscript" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1894,7 +1896,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-tool-runcommand"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_tool_runcommand" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1918,7 +1920,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-tool-runpackagechecks"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_tool_runpackagechecks" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1942,7 +1944,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-tool-unregisterruntimetool"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_tool_unregisterruntimetool" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -1966,7 +1968,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-tool-writestdin"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_tool_writestdin" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -2013,7 +2015,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-toolkit-containertoolkit"
-version = "0.11.0"
+version = "0.12.0"
 source = { editable = "../../40-standards/swarmauri_toolkit_containertoolkit" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -2083,7 +2085,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-toolkit-runtime"
-version = "0.11.0"
+version = "0.12.0"
 source = { editable = "../../40-standards/swarmauri_toolkit_runtime" }
 dependencies = [
     { name = "pydantic" },
@@ -2127,7 +2129,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-toolkit-skillset"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../40-standards/swarmauri_toolkit_skillset" }
 dependencies = [
     { name = "swarmauri-base" },
@@ -2157,7 +2159,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-tts-openai"
-version = "0.1.0a3"
+version = "0.1.0a4"
 source = { editable = "../../40-standards/swarmauri_tts_openai" }
 dependencies = [
     { name = "httpx" },
@@ -2210,12 +2212,16 @@ source = { editable = "../../15-values/swarmauri_values" }
 dependencies = [
     { name = "pydantic" },
     { name = "swarmauri-core" },
+    { name = "swarmauri-specs" },
+    { name = "typing-extensions", marker = "python_full_version < '3.12'" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "pydantic", specifier = ">=2.0" },
     { name = "swarmauri-core", editable = "../../10-interfaces/swarmauri_core" },
+    { name = "swarmauri-specs", editable = "../../05-specs/swarmauri_specs" },
+    { name = "typing-extensions", marker = "python_full_version < '3.12'", specifier = ">=4.8" },
 ]
 
 [package.metadata.requires-dev]
@@ -2223,6 +2229,7 @@ dev = [
     { name = "pytest", specifier = ">=8" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
     { name = "ruff", specifier = ">=0.9.9" },
+    { name = "swarmauri-test-support", editable = "../../60-plugins/swarmauri_test_support" },
 ]
 
 [[package]]

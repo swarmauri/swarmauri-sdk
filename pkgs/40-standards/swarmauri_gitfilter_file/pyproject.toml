@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_gitfilter_file"
-version = "0.11.0"
+version = "0.12.0"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 description = "Filesystem git filter"
 readme = "README.md"
@@ -21,7 +21,7 @@ classifiers = [
 dependencies = [
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_storage_file",
+    "swarmauri_storage_file>=0.12.0,<0.13",
 ]
 keywords = [
     'swarmauri',

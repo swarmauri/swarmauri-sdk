@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_agent_package_maintenance"
-version = "0.1.1"
+version = "0.1.2"
 description = "Compose human input, skills, and container checks for SDK maintenance."
 readme = "README.md"
 license = "Apache-2.0"
@@ -16,7 +16,7 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "swarmauri_message_answer>=0.1.0,<0.2","swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13","swarmauri_agent_runner>=0.1.1,<0.2","swarmauri_toolkit_skillset>=0.1.0,<0.2","swarmauri_toolkit_runtime>=0.11.0.dev4,<0.12","swarmauri_toolkit_containertoolkit>=0.11.0.dev4,<0.12","swarmauri_tool_runpackagechecks>=0.1.0,<0.2"]
+    "swarmauri_message_answer>=0.1.0,<0.2","swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13","swarmauri_agent_runner>=0.1.5,<0.2","swarmauri_toolkit_skillset>=0.1.1,<0.2","swarmauri_toolkit_runtime>=0.12.0,<0.13","swarmauri_toolkit_containertoolkit>=0.12.0,<0.13","swarmauri_tool_runpackagechecks>=0.1.1,<0.2"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]

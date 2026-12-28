@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_guardrail_conditional"
-version = "0.1.0"
+version = "0.1.1"
 description = "Select one policy according to a predicate."
 readme = "README.md"
 license = "Apache-2.0"

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_f1"
-version = "0.1.0"
+version = "0.1.1"
 description = "Calculate the harmonic mean of precision and recall from counts."
 readme = "README.md"
 license = "Apache-2.0"

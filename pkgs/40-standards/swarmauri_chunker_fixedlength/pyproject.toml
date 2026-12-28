@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_chunker_fixedlength"
-version = "0.1.0"
+version = "0.1.1"
 description = "Concrete implementation of ChunkerBase that divides text into fixed-length chunks."
 readme = "README.md"
 license = "Apache-2.0"

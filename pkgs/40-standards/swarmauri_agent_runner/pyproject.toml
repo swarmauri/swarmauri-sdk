@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_agent_runner"
-version = "0.1.4"
+version = "0.1.5"
 description = "Run model tool calls and resume checkpointed human interactions."
 readme = "README.md"
 license = "Apache-2.0"
@@ -19,11 +19,11 @@ dependencies = [
     "swarmauri_toolexecutor_default>=0.1.0,<0.2",
     "swarmauri_message_answer>=0.1.0,<0.2",
     "swarmauri_message_question>=0.1.0,<0.2",
-"swarmauri_core>=0.12.0,<0.13","swarmauri_base>=0.12.0,<0.13","swarmauri_tool_askuser>=0.1.0,<0.2"]
+"swarmauri_core>=0.12.0,<0.13","swarmauri_base>=0.12.0,<0.13","swarmauri_tool_askuser>=0.1.1,<0.2"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.optional-dependencies]
-sqlite = ["swarmauri_runstore_sqlite>=0.1.0,<0.2"]
+sqlite = ["swarmauri_runstore_sqlite>=0.1.1,<0.2"]
 
 [project.urls]
 Repository = "https://github.com/swarmauri/swarmauri-sdk"

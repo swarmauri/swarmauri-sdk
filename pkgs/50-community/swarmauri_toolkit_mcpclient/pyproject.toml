@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_toolkit_mcpclient"
-version = "0.1.1"
+version = "0.1.2"
 description = "Discover and call Model Context Protocol server tools from Swarmauri agents."
 readme = "README.md"
 license = "Apache-2.0"
@@ -21,8 +21,8 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "swarmauri_toolkit_client>=0.1.0",
-    "swarmauri_client_mcp>=0.1.0",
+    "swarmauri_toolkit_client>=0.1.1,<0.2",
+    "swarmauri_client_mcp>=0.1.1,<0.2",
     "anyio>=4.7,<5",
     "httpx>=0.28.1,<1",
     "mcp>=1.30,<2",
@@ -54,7 +54,7 @@ build-backend = "poetry.core.masonry.api"
 [dependency-groups]
 dev = [
     "swarmauri_conversation_default>=0.1.0,<0.2",
-    "swarmauri_agent_tool>=0.1.0,<0.2",
+    "swarmauri_agent_tool>=0.1.1,<0.2",
     "swarmauri_llm_openai",
 
     "pytest>=8.0",

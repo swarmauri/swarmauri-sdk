@@ -10,7 +10,7 @@ from swarmauri_searchstrategy_negativeknowledge import (
 @pytest.mark.unit
 def test_registration():
     dist = distribution("swarmauri_searchstrategy_negativeknowledge")
-    assert dist.version == "0.1.0"
+    assert dist.version == "0.1.1"
     (entry,) = dist.entry_points.select(
         group="swarmauri.search_strategies",
         name="NegativeKnowledgeSearchStrategy",

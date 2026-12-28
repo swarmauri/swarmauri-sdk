@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_observationagreement"
-version = "0.1.0"
+version = "0.1.1"
 description = "Compare one expectation with boolean evidence and preserve unknowns."
 readme = "README.md"
 license = "Apache-2.0"

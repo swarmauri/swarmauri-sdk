@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_evaluator_subprocess"
-version = "0.11.0"
+version = "0.12.0"
 description = "Evaluate trusted programs in resource-limited host subprocesses"
 license = "Apache-2.0"
 readme = "README.md"

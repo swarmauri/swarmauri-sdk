@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_transport_h2mux"
-version = "0.11.0"
+version = "0.12.0"
 description = "Core HTTP/2 multiplexer transport for Swarmauri agents." 
 readme = "README.md"
 requires-python = ">=3.11,<3.16"

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_agent_missingness"
-version = "0.1.0"
+version = "0.1.1"
 description = "Evaluate missing data, work evidence, steps and SDK package declarations."
 readme = "README.md"
 license = "Apache-2.0"
@@ -15,7 +15,7 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["swarmauri_base>=0.12.0,<0.13", "swarmauri_evaluator_missingness>=0.1.0,<0.2", "pydantic>=2.10,<3"]
+dependencies = ["swarmauri_base>=0.12.0,<0.13", "swarmauri_evaluator_missingness>=0.1.1,<0.2", "pydantic>=2.10,<3"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_experiment_paired"
-version = "0.1.0"
+version = "0.1.1"
 description = "Compare exactly two candidates on aligned checks."
 readme = "README.md"
 license = "Apache-2.0"

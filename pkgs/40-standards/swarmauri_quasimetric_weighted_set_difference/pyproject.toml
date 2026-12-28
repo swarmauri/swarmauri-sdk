@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_quasimetric_weighted_set_difference"
-version = "0.1.0"
+version = "0.1.1"
 description = "Price additions and removals on finite sets of capabilities."
 readme = "README.md"
 license = "Apache-2.0"

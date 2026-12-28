@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_benchmark_repositorydevelopment"
-version = "0.1.0"
+version = "0.1.1"
 description = "Score repository changes against paired task expectations and timing observations."
 readme = "README.md"
 license = "Apache-2.0"
@@ -18,7 +18,7 @@ classifiers = [
 dependencies = [
 
     "swarmauri_core>=0.12.0,<0.13",
-"swarmauri_model_boundedllama>=0.1.0", "swarmauri_model_qwencoder>=0.1.0", "swarmauri_measurement_relativereduction>=0.1.0", "swarmauri_measurement_hitrateatk>=0.1.0", "swarmauri_measurement_recall>=0.1.0", "swarmauri_measurement_precision>=0.1.0", "swarmauri_measurement_confusionmatrix>=0.1.0", "swarmauri_experiment_paired>=0.1.0", "swarmauri_benchmark_evolution>=0.1.0", "swarmauri_base>=0.12.0,<0.13"]
+"swarmauri_model_boundedllama>=0.1.2,<0.2", "swarmauri_model_qwencoder>=0.1.2,<0.2", "swarmauri_measurement_relativereduction>=0.1.1,<0.2", "swarmauri_measurement_hitrateatk>=0.1.1,<0.2", "swarmauri_measurement_recall>=0.1.1,<0.2", "swarmauri_measurement_precision>=0.1.1,<0.2", "swarmauri_measurement_confusionmatrix>=0.1.1,<0.2", "swarmauri_experiment_paired>=0.1.1,<0.2", "swarmauri_benchmark_evolution>=0.1.1,<0.2", "swarmauri_base>=0.12.0,<0.13"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]

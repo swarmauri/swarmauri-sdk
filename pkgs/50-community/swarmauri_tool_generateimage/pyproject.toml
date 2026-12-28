@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_tool_generateimage"
-version = "0.1.0"
+version = "0.1.1"
 description = "Generate and store images from an injected SDK image model."
 readme = "README.md"
 license = "Apache-2.0"
@@ -46,7 +46,7 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
-    "swarmauri_imagegen_deepinfra>=0.1.0,<0.2",
+    "swarmauri_imagegen_deepinfra>=0.1.1,<0.2",
 "pytest>=8", "ruff>=0.9.9", "readme-standards==0.1.6; python_version >= '3.11'", "swarmauri_storage_memory", ]
 
 [tool.readme_standards]

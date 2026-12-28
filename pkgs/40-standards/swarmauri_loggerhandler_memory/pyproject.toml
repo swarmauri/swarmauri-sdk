@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_loggerhandler_memory"
-version = "0.1.0"
+version = "0.1.1"
 description = "A handler that stores logging records in memory until a capacity is reached, then flushes to a target handler."
 readme = "README.md"
 license = "Apache-2.0"

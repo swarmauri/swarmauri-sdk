@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_correctness"
-version = "0.1.0"
+version = "0.1.1"
 description = "Measure the fraction of matches between observed results and expected outputs."
 readme = "README.md"
 license = "Apache-2.0"

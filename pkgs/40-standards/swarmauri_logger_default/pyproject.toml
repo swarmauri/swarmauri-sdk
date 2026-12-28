@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_logger_default"
-version = "0.1.0"
+version = "0.1.1"
 description = "Logger implementation for Swarmauri loggers."
 readme = "README.md"
 license = "Apache-2.0"
@@ -84,14 +84,14 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
-    "swarmauri_loggerhandler_stream>=0.1.0,<0.2",
+    "swarmauri_loggerhandler_stream>=0.1.1,<0.2",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "pytest-timeout>=2.3.1",
     "pytest-benchmark>=4.0",
     "ruff>=0.9.9",
     "readme-standards==0.1.6; python_version >= '3.11'",
-    "swarmauri_loggerformatter_logger>=0.1.0,<0.2",
+    "swarmauri_loggerformatter_logger>=0.1.1,<0.2",
 ]
 
 [tool.pytest.ini_options]

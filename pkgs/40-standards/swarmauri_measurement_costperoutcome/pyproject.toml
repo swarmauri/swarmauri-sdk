@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_costperoutcome"
-version = "0.1.0"
+version = "0.1.1"
 description = "Divide incurred cost by the number of successful outcomes."
 readme = "README.md"
 license = "Apache-2.0"

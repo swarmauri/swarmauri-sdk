@@ -5,6 +5,6 @@ from .MemoryGeoStore import MemoryGeoStore
 try:
     __version__ = version("swarmauri_geostore_memory")
 except PackageNotFoundError:
-    __version__ = "0.1.0"
+    __version__ = "0.1.1"
 
 __all__ = ["MemoryGeoStore"]

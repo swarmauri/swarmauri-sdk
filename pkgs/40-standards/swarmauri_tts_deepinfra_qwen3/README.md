@@ -6,7 +6,7 @@
 <p align="center">Alpha Swarmauri Deepinfra Qwen3 text-to-speech provider with native JSON audio, async synthesis and bounded batches; live API verification pending.</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_tts_deepinfra_qwen3/"><img alt="pypi: swarmauri_tts_deepinfra_qwen3" src="https://img.shields.io/pypi/v/swarmauri_tts_deepinfra_qwen3?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tts_deepinfra_qwen3/pyproject.toml"><img alt="Source version: 0.1.0a1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.0a1&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tts_deepinfra_qwen3/pyproject.toml"><img alt="Source version: 0.1.0a2" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.0a2&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tts_deepinfra_qwen3/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tts_deepinfra_qwen3/pyproject.toml"><img alt="Layer: standards" src="https://img.shields.io/static/v1?label=Layer&amp;message=standards&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tts_deepinfra_qwen3/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
@@ -309,7 +309,7 @@ Primary reference: [provider API](https://deepinfra.com/Qwen/Qwen3-TTS/api).
 **Verification and alpha status**
 
 Live API behavior is **unverified**; tracked in [#6306](https://github.com/swarmauri/swarmauri-sdk/issues/6306). No paid synthesis was run. Retain version
-0.1.0a1 and Development Status :: 3 - Alpha until maintainers review sufficient
+0.1.0a2 and Development Status :: 3 - Alpha until maintainers review sufficient
 live evidence. Mocked schemas do not prove playable audio, model availability,
 voice controls, quality, latency or cost.
 
@@ -334,7 +334,7 @@ Changes to `swarmauri_tts_deepinfra_qwen3` follow the maintainer review process 
 
 ### Lifecycle and Migration
 
-The `swarmauri_tts_deepinfra_qwen3` source version is `0.1.0a1`. This change standardizes documentation and adds a development-only gate; it does not publish a new runtime version or declare a previously unpublished package released. Preserve explicit deprecation and replacement instructions where present.
+The `swarmauri_tts_deepinfra_qwen3` source version is `0.1.0a2`. This change standardizes documentation and adds a development-only gate; it does not publish a new runtime version or declare a previously unpublished package released. Preserve explicit deprecation and replacement instructions where present.
 
 ---
 

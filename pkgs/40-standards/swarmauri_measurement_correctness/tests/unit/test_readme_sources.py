@@ -11,7 +11,7 @@ from swarmauri_measurement_correctness import CorrectnessMeasurement
 
 @pytest.mark.unit
 def test_entry_point():
-    assert distribution("swarmauri_measurement_correctness").version == "0.1.0"
+    assert distribution("swarmauri_measurement_correctness").version == "0.1.1"
     (entry,) = distribution(
         "swarmauri_measurement_correctness"
     ).entry_points.select(

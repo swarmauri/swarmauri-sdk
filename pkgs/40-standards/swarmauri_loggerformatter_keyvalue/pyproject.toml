@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_loggerformatter_keyvalue"
-version = "0.1.0"
+version = "0.1.1"
 description = "A formatter that renders log record attributes as key=value pairs."
 readme = "README.md"
 license = "Apache-2.0"

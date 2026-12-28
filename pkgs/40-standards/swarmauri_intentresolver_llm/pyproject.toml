@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_intentresolver_llm"
-version = "0.1.0"
+version = "0.1.1"
 description = "Interpret user prompts as allowed operations or clarification questions."
 readme = "README.md"
 license = "Apache-2.0"

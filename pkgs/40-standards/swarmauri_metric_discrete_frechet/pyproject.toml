@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_metric_discrete_frechet"
-version = "0.1.0"
+version = "0.1.1"
 description = "Order-sensitive discrete Fr\u00e9chet distance on finite traces."
 readme = "README.md"
 license = "Apache-2.0"

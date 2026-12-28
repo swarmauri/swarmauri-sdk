@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_loggerhandler_queue"
-version = "0.1.0"
+version = "0.1.1"
 description = "A logging handler that puts log records onto a queue for asynchronous processing."
 readme = "README.md"
 license = "Apache-2.0"

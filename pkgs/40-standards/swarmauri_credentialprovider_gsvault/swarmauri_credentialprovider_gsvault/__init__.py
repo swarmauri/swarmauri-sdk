@@ -7,4 +7,4 @@ from .GSvaultCredentialProvider import (
 try:
     __version__ = version("swarmauri_credentialprovider_gsvault")
 except PackageNotFoundError:
-    __version__ = "0.11.0"
+    __version__ = "0.12.0"

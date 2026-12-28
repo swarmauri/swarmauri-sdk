@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_guardrail_composite"
-version = "0.1.2"
+version = "0.1.3"
 description = "Require every child guardrail to allow an operation. Evaluation stops at the first denial."
 readme = "README.md"
 license = "Apache-2.0"

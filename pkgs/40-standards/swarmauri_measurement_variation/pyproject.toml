@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_measurement_variation"
-version = "0.1.0"
+version = "0.1.1"
 description = "Measure total variation between aligned probability vectors."
 readme = "README.md"
 license = "Apache-2.0"

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_promptsampler_template"
-version = "0.1.0"
+version = "0.1.1"
 description = "Choose templates at random and fill their named placeholders. Supply trusted templates and provide every required variable."
 readme = "README.md"
 license = "Apache-2.0"
@@ -16,8 +16,8 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "swarmauri_prompttemplate_default",
-"swarmauri_base>=0.12.0,<0.13", "swarmauri_promptsampler_random>=0.1.0,<0.2", "pydantic>=2,<3"]
+    "swarmauri_prompttemplate_default>=0.1.1,<0.2",
+"swarmauri_base>=0.12.0,<0.13", "swarmauri_promptsampler_random>=0.1.1,<0.2", "pydantic>=2,<3"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]

@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_pseudometric_mahalanobis"
-version = "0.1.0"
+version = "0.1.1"
 description = "Compare vectors using a symmetric positive semidefinite precision matrix."
 readme = "README.md"
 license = "Apache-2.0"

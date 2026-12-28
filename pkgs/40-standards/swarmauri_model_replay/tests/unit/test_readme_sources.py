@@ -8,7 +8,7 @@ from swarmauri_model_replay import ReplayModel
 @pytest.mark.unit
 def test_registration():
     dist = distribution("swarmauri_model_replay")
-    assert dist.version == "0.1.0"
+    assert dist.version == "0.1.1"
     (entry,) = dist.entry_points.select(
         group="swarmauri.models", name="ReplayModel"
     )

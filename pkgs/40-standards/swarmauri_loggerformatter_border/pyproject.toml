@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_loggerformatter_border"
-version = "0.1.0"
+version = "0.1.1"
 description = "A formatter that surrounds log messages with borders for visual emphasis."
 readme = "README.md"
 license = "Apache-2.0"

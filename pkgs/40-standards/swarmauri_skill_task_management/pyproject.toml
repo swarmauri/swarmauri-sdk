@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_skill_task_management"
-version = "0.1.0"
+version = "0.1.1"
 description = "Manage task admission, execution boundaries and lifecycle changes."
 readme = "README.md"
 license = "Apache-2.0"

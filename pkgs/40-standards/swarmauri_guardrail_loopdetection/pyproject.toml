@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_guardrail_loopdetection"
-version = "0.1.0"
+version = "0.1.1"
 description = "Detect repeated trailing cycles in execution history."
 readme = "README.md"
 license = "Apache-2.0"

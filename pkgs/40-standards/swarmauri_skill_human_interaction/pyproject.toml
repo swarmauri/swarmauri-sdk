@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_skill_human_interaction"
-version = "0.1.0"
+version = "0.1.1"
 description = "Ask focused questions and separate user intent from permission to act."
 readme = "README.md"
 license = "Apache-2.0"

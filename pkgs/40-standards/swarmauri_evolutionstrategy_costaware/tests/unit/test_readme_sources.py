@@ -8,7 +8,7 @@ from swarmauri_evolutionstrategy_costaware import CostAwareEvolutionStrategy
 @pytest.mark.unit
 def test_registration():
     dist = distribution("swarmauri_evolutionstrategy_costaware")
-    assert dist.version == "0.1.0"
+    assert dist.version == "0.1.1"
     (entry,) = dist.entry_points.select(
         group="swarmauri.evolution_strategies",
         name="CostAwareEvolutionStrategy",

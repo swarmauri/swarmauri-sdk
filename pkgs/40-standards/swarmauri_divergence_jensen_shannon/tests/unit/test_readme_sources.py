@@ -8,7 +8,7 @@ from swarmauri_divergence_jensen_shannon import JensenShannonDivergence
 @pytest.mark.unit
 def test_registration():
     dist = distribution("swarmauri_divergence_jensen_shannon")
-    assert dist.version == "0.1.0"
+    assert dist.version == "0.1.1"
     (entry,) = dist.entry_points.select(
         group="swarmauri.divergences", name="JensenShannonDivergence"
     )

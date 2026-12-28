@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_divergence_pearson_chi_squared"
-version = "0.1.0"
+version = "0.1.1"
 description = "Compare probability vectors relative to the second operand with infinity for missing support."
 readme = "README.md"
 license = "Apache-2.0"

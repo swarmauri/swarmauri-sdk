@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_model_transformers"
-version = "0.1.1"
+version = "0.1.2"
 description = "Generate text using an injected local Transformers engine without retries."
 readme = "README.md"
 license = "Apache-2.0"
