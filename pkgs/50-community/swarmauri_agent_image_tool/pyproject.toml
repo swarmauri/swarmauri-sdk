@@ -18,7 +18,6 @@ classifiers = [
 ]
 dependencies = [
     "swarmauri_standard>=0.12.0,<0.13",
-    "swarmauri_toolstep_default",
     "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_toolkit_image>=0.1,<0.2",
@@ -32,7 +31,6 @@ ImageToolAgent = "swarmauri_agent_image_tool:ImageToolAgent"
 
 [tool.uv.sources]
 swarmauri_standard = { workspace = true }
-swarmauri_toolstep_default = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_keyprovider_inmemory = { workspace = true }

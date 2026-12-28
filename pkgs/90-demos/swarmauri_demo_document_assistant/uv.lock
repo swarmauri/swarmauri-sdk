@@ -1187,7 +1187,6 @@ dependencies = [
     { name = "swarmauri-runcheckpoint-default" },
     { name = "swarmauri-standard" },
     { name = "swarmauri-tool-askuser" },
-    { name = "swarmauri-toolstep-default" },
 ]
 
 [package.metadata]
@@ -1200,7 +1199,6 @@ requires-dist = [
     { name = "swarmauri-runstore-sqlite", marker = "extra == 'sqlite'", editable = "../../40-standards/swarmauri_runstore_sqlite" },
     { name = "swarmauri-standard", editable = "../../30-standard-kernel/swarmauri_standard" },
     { name = "swarmauri-tool-askuser", editable = "../../40-standards/swarmauri_tool_askuser" },
-    { name = "swarmauri-toolstep-default", editable = "../../30-standard-kernel/swarmauri_toolstep_default" },
 ]
 provides-extras = ["sqlite"]
 
@@ -1314,13 +1312,8 @@ dev = [
     { name = "swarmauri-compactionplan-default", editable = "../../30-standard-kernel/swarmauri_compactionplan_default" },
     { name = "swarmauri-credentialrecords-default", editable = "../../30-standard-kernel/swarmauri_credentialrecords_default" },
     { name = "swarmauri-crypto-default", editable = "../../30-standard-kernel/swarmauri_crypto_default" },
-    { name = "swarmauri-experimentrecords-default", editable = "../../30-standard-kernel/swarmauri_experimentrecords_default" },
     { name = "swarmauri-guardrail-default", editable = "../../30-standard-kernel/swarmauri_guardrail_default" },
-    { name = "swarmauri-livecapabilities-default", editable = "../../30-standard-kernel/swarmauri_livecapabilities_default" },
-    { name = "swarmauri-liveconfig-default", editable = "../../30-standard-kernel/swarmauri_liveconfig_default" },
     { name = "swarmauri-measurementrecords-default", editable = "../../30-standard-kernel/swarmauri_measurementrecords_default" },
-    { name = "swarmauri-modelcapabilities-default", editable = "../../30-standard-kernel/swarmauri_modelcapabilities_default" },
-    { name = "swarmauri-modelrecords-default", editable = "../../30-standard-kernel/swarmauri_modelrecords_default" },
     { name = "swarmauri-poprecords-default", editable = "../../30-standard-kernel/swarmauri_poprecords_default" },
     { name = "swarmauri-processrecords-default", editable = "../../30-standard-kernel/swarmauri_processrecords_default" },
     { name = "swarmauri-provenance-default", editable = "../../30-standard-kernel/swarmauri_provenance_default" },
@@ -1820,29 +1813,6 @@ dev = [
 ]
 
 [[package]]
-name = "swarmauri-modelcapabilities-default"
-version = "0.1.0"
-source = { editable = "../../30-standard-kernel/swarmauri_modelcapabilities_default" }
-dependencies = [
-    { name = "swarmauri-base" },
-    { name = "swarmauri-core" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "swarmauri-base", editable = "../../20-bases/swarmauri_base" },
-    { name = "swarmauri-core", editable = "../../10-interfaces/swarmauri_core" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=8" },
-    { name = "pytest-asyncio" },
-    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
-    { name = "ruff", specifier = "==0.15.21" },
-]
-
-[[package]]
 name = "swarmauri-permission-default"
 version = "0.1.0"
 source = { editable = "../../30-standard-kernel/swarmauri_permission_default" }
@@ -2192,9 +2162,7 @@ dependencies = [
     { name = "swarmauri-document-default" },
     { name = "swarmauri-guardrail-default" },
     { name = "swarmauri-metric-hamming" },
-    { name = "swarmauri-modelcapabilities-default" },
     { name = "swarmauri-retry-http" },
-    { name = "swarmauri-toolstep-default" },
     { name = "swarmauri-utils-image" },
     { name = "swarmauri-vector-default" },
     { name = "toml" },
@@ -2214,9 +2182,7 @@ requires-dist = [
     { name = "swarmauri-document-default", editable = "../../30-standard-kernel/swarmauri_document_default" },
     { name = "swarmauri-guardrail-default", editable = "../../30-standard-kernel/swarmauri_guardrail_default" },
     { name = "swarmauri-metric-hamming", editable = "../../30-standard-kernel/swarmauri_metric_hamming" },
-    { name = "swarmauri-modelcapabilities-default", editable = "../../30-standard-kernel/swarmauri_modelcapabilities_default" },
     { name = "swarmauri-retry-http", editable = "../../30-standard-kernel/swarmauri_retry_http" },
-    { name = "swarmauri-toolstep-default", editable = "../../30-standard-kernel/swarmauri_toolstep_default" },
     { name = "swarmauri-utils-image", editable = "../../30-standard-kernel/swarmauri_utils_image" },
     { name = "swarmauri-vector-default", editable = "../../30-standard-kernel/swarmauri_vector_default" },
     { name = "toml", specifier = ">=0.10.2" },
@@ -2384,29 +2350,6 @@ dev = [
     { name = "pytest", specifier = ">=8.0" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
     { name = "ruff", specifier = ">=0.9.9" },
-]
-
-[[package]]
-name = "swarmauri-toolstep-default"
-version = "0.1.0"
-source = { editable = "../../30-standard-kernel/swarmauri_toolstep_default" }
-dependencies = [
-    { name = "swarmauri-base" },
-    { name = "swarmauri-core" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "swarmauri-base", editable = "../../20-bases/swarmauri_base" },
-    { name = "swarmauri-core", editable = "../../10-interfaces/swarmauri_core" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=8" },
-    { name = "pytest-asyncio" },
-    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
-    { name = "ruff", specifier = "==0.15.21" },
 ]
 
 [[package]]

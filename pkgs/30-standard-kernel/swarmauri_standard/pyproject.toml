@@ -44,10 +44,8 @@ classifiers = [
 ]
 requires-python = ">=3.11,<3.16"
 dependencies = [
-    "swarmauri_modelcapabilities_default>=0.1.0,<0.2",
     "swarmauri_guardrail_default>=0.1.1,<0.2",
     "swarmauri_crypto_default>=0.1.0,<0.2",
-    "swarmauri_toolstep_default>=0.1.0,<0.2",
     "swarmauri_document_default>=0.1.1,<0.2",
     "swarmauri_retry_http>=0.1.1,<0.2",
     "swarmauri_vector_default>=0.1.1,<0.2",
@@ -71,8 +69,6 @@ license-files = ["LICENSE", "NOTICE"]
 swarmauri_crypto_default = { workspace = true }
 swarmauri_guardrail_default = { workspace = true }
 swarmauri_keyspec_default = { workspace = true }
-swarmauri_modelcapabilities_default = { workspace = true }
-swarmauri_toolstep_default = { workspace = true }
 swarmauri_utils_image = { workspace = true }
 swarmauri_metric_hamming = { workspace = true }
 swarmauri_document_default = { workspace = true }

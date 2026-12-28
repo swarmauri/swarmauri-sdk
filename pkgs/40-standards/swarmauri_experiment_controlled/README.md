@@ -101,7 +101,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from swarmauri_experiment_controlled import ControlledExperiment
-from swarmauri_experimentrecords_default import ExperimentPlan
+from swarmauri_base.experiments import ExperimentPlan
 
 
 def evaluate(key):
@@ -135,7 +135,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from swarmauri_experiment_controlled import ControlledExperiment
-from swarmauri_experimentrecords_default import ExperimentPlan
+from swarmauri_base.experiments import ExperimentPlan
 
 
 def evaluate(key):

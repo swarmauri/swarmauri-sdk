@@ -2,7 +2,7 @@
 
 Publication is on hold. The [dependency inventory](record-dependencies.csv) covers the 388 runtime declarations referencing the 34 distributions from #6537 at d60383d355. Changes to the impact reporting tooling through c968f320aa do not change those contracts.
 
-## Family ownership
+## Phase 2 snapshot before the variant rule
 
 Reuse the core contracts and matching bases under `pkgs/10-interfaces/swarmauri_core/swarmauri_core` and `pkgs/20-bases/swarmauri_base/swarmauri_base`. The paths below name submodules of those roots. Default distributions live in `pkgs/30-standard-kernel`. They register constructors under the existing record entry points, never as alternative signing or encryption engines.
 
@@ -33,7 +33,25 @@ Classify the source by the strongest observed use of an imported name in Python 
 
 The four migrated distributions account for 115 declarations. Annotation-only users depend on core and keep concrete fixtures in development dependencies. Guarded tools require guardrail factories at runtime. The standard package remains a consumer for its own components. The service does not install it. No other users were identified in the local sibling repository scan. Private installations elsewhere remain unknown.
 
-The remaining 273 declarations are deferred. Review model capabilities, model records, live configuration, tool steps and experiments next. Recompute the [candidate closure](sdk-0.12-packages.csv) after each change.
+## Phase 3 · Shared values and interchangeable variants
+
+A `swarmauri-<family>-<variant>` distribution implements the family contract through the family base. Another variant can replace it at the same call site. A request, result or configuration used by multiple implementations belongs in the existing base family module. The shared value keeps its own typed contract, validation and serialized identity. It does not constitute a variant of the component consuming it.
+
+This phase retires six distributions and resolves another 66 declarations. The remaining 207 declarations are deferred. Revisit the phase 2 value packages under this rule separately. The [candidate closure](sdk-0.12-packages.csv) is an inventory and carries no publishing authorization.
+
+| Family module under swarmauri_base | Shared constructors | Implementations and responsibility |
+| --- | --- | --- |
+| models | ModelCapabilities, GenerationRequest, GenerationResult, EmbeddingRequest, EmbeddingResult | SimulatedModel and ReplayModel derive from TextGenerationModelBase. Each chooses how to encode and complete the same request. |
+| live_models | LiveCapabilities, LiveConfig | The OpenAI, Gemini and other live providers own session negotiation and transport behavior. LiveCapabilitiesBase retains model capability behavior. |
+| tool_llms | ProposedToolCall, ToolStep, ToolStepResult | OpenAI and Gemini produce correlated calls. The agent runner consumes them. The existing ToolLLM implements prediction. A step cannot replace a predictor. |
+| experiments | ExperimentPlan, ExperimentResult, HoldoutResult | ExperimentBase resolves results for existing experiment implementations. Selection and evaluation stay with the corresponding variants. |
+
+The existing `swarmauri_core` interfaces and the matching base classes stay in place. Replace old constructor imports with imports from the modules above. Recreate the environment to avoid duplicate entry points from obsolete wheels. The default facade resolves these names without installing standard. The optional `swarmauri[standard]` extra restores the previous legacy components. Existing provider packages with separate message, conversation and toolkit dependencies can still require standard.
+
+### Interchangeability check
+
+Install local wheels for typing, core, base, the facade, swarmauri_model_simulated and swarmauri_model_replay together in a clean environment. Run `python -I tools/verification/verify_shared_values.py` from the repository root. This exercises all 13 original discovery keys and shares one GenerationRequest across the two model implementations. Base tests cover the serialized values and examples in `pkgs/20-bases/swarmauri_base/docs/values`.
+
 
 ## Verification and release hold
 

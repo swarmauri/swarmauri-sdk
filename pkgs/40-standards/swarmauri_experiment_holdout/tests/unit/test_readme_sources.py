@@ -29,7 +29,7 @@ def test_examples(script, expected, capsys):
 
 @pytest.mark.unit
 def test_contract():
-    from swarmauri_experimentrecords_default import ExperimentPlan
+    from swarmauri_base.experiments import ExperimentPlan
 
     def evaluate(key):
         return {"api": True, "test": key == "b"}

@@ -69,16 +69,16 @@ class PluginCitizenshipRegistry:
             "swarmauri_provenance_default.Artifact"
         ),
         "swarmauri.generation_results.GenerationResult": (
-            "swarmauri_modelrecords_default.GenerationResult"
+            "swarmauri_base.models.GenerationResult"
         ),
         "swarmauri.generation_requests.GenerationRequest": (
-            "swarmauri_modelrecords_default.GenerationRequest"
+            "swarmauri_base.models.GenerationRequest"
         ),
         "swarmauri.embedding_results.EmbeddingResult": (
-            "swarmauri_modelrecords_default.EmbeddingResult"
+            "swarmauri_base.models.EmbeddingResult"
         ),
         "swarmauri.embedding_requests.EmbeddingRequest": (
-            "swarmauri_modelrecords_default.EmbeddingRequest"
+            "swarmauri_base.models.EmbeddingRequest"
         ),
         "swarmauri.observations.Observation": (
             "swarmauri_measurementrecords_default.Observation"
@@ -90,13 +90,13 @@ class PluginCitizenshipRegistry:
             "swarmauri_measurementrecords_default.MeasurementResult"
         ),
         "swarmauri.holdout_results.HoldoutResult": (
-            "swarmauri_experimentrecords_default.HoldoutResult"
+            "swarmauri_base.experiments.HoldoutResult"
         ),
         "swarmauri.experiment_results.ExperimentResult": (
-            "swarmauri_experimentrecords_default.ExperimentResult"
+            "swarmauri_base.experiments.ExperimentResult"
         ),
         "swarmauri.experiment_plans.ExperimentPlan": (
-            "swarmauri_experimentrecords_default.ExperimentPlan"
+            "swarmauri_base.experiments.ExperimentPlan"
         ),
         "swarmauri.benchmark_reports.BenchmarkReport": (
             "swarmauri_benchmarkrecords_default.BenchmarkReport"
@@ -310,13 +310,13 @@ class PluginCitizenshipRegistry:
             "swarmauri_crypto_default.KeyVersionInfo"
         ),
         "swarmauri.live_capabilities.LiveCapabilities": (
-            "swarmauri_livecapabilities_default.LiveCapabilities"
+            "swarmauri_base.live_models.LiveCapabilities"
         ),
         "swarmauri.live_configs.LiveConfig": (
-            "swarmauri_liveconfig_default.LiveConfig"
+            "swarmauri_base.live_models.LiveConfig"
         ),
         "swarmauri.model_capabilities.ModelCapabilities": (
-            "swarmauri_modelcapabilities_default.ModelCapabilities"
+            "swarmauri_base.models.ModelCapabilities"
         ),
         "swarmauri.model_guardrail_contexts.ModelGuardrailContext": (
             "swarmauri_guardrail_default.ModelGuardrailContext"
@@ -356,7 +356,7 @@ class PluginCitizenshipRegistry:
             "swarmauri_processrecords_default.ProcessRequest"
         ),
         "swarmauri.proposed_tool_calls.ProposedToolCall": (
-            "swarmauri_toolstep_default.ProposedToolCall"
+            "swarmauri_base.tool_llms.ProposedToolCall"
         ),
         "swarmauri.recipient_infos.RecipientInfo": (
             "swarmauri_mrerecords_default.RecipientInfo"
@@ -389,9 +389,9 @@ class PluginCitizenshipRegistry:
             "swarmauri_guardrail_default.ToolGuardrailContext"
         ),
         "swarmauri.tool_step_results.ToolStepResult": (
-            "swarmauri_toolstep_default.ToolStepResult"
+            "swarmauri_base.tool_llms.ToolStepResult"
         ),
-        "swarmauri.tool_steps.ToolStep": "swarmauri_toolstep_default.ToolStep",
+        "swarmauri.tool_steps.ToolStep": "swarmauri_base.tool_llms.ToolStep",
         "swarmauri.transport_capabilities.TransportCapabilities": (
             "swarmauri_transportcapabilities_default.TransportCapabilities"
         ),

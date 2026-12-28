@@ -17,7 +17,6 @@ classifiers = [
 ]
 dependencies = [
     "swarmauri_benchmarkrecords_default",
-    "swarmauri_experimentrecords_default>=0.1.0,<0.2",
     "swarmauri_measurementrecords_default",
 
     "swarmauri_core>=0.12.0,<0.13",
@@ -32,7 +31,6 @@ RepositoryDevelopmentBenchmark = "swarmauri_benchmark_repositorydevelopment:Repo
 
 [tool.uv.sources]
 swarmauri_benchmarkrecords_default = { workspace = true }
-swarmauri_experimentrecords_default = { workspace = true }
 swarmauri_measurementrecords_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_model_boundedllama = { workspace = true }

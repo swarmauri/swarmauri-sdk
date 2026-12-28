@@ -179,7 +179,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 """Run the session invocation example locally."""
 
 from pydantic import Field
-from swarmauri_livecapabilities_default import LiveCapabilities
+from swarmauri_base.live_models import LiveCapabilities
 import asyncio
 
 from swarmauri_agent_realtime import RealtimeAgent

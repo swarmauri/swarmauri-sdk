@@ -16,7 +16,7 @@ from swarmauri_guardrail_default import (
 from swarmauri_core.guards import IGuard
 from swarmauri_core.run_stores import IRunStore
 from swarmauri_core.tool_llms import IToolStepModel
-from swarmauri_toolstep_default import ProposedToolCall, ToolStepResult
+from swarmauri_base.tool_llms import ProposedToolCall, ToolStepResult
 from swarmauri_core.tools.IToolExecutor import IToolExecutor
 from swarmauri_standard.messages.AnswerMessage import AnswerMessage
 from swarmauri_standard.messages.QuestionMessage import QuestionMessage

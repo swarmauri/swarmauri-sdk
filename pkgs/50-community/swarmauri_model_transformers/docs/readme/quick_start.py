@@ -1,5 +1,5 @@
 from swarmauri_model_transformers import TransformersModel
-from swarmauri_modelrecords_default import GenerationRequest
+from swarmauri_base.models import GenerationRequest
 
 
 # A lightweight test double avoids model downloads.

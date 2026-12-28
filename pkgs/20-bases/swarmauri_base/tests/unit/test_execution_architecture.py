@@ -25,7 +25,6 @@ def test_no_concrete_execution_imports():
         "swarmauri_imageartifact_default",
         "swarmauri_storedimage_default",
         "swarmauri_processrecords_default",
-        "swarmauri_toolstep_default",
         "swarmauri_tooldefinition_default",
         "swarmauri_mrerecords_default",
         "swarmauri_poprecords_default",

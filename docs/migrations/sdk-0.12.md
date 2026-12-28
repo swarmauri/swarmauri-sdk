@@ -19,7 +19,7 @@ The distance aliases scheduled for removal at 0.12 are archived under `pkgs/999_
 
 ## Package audit and release hold
 
-The [dependency table](sdk-0.12-packages.csv) lists 45 packages in dependency order, with 43 candidate builds and two existing versions. This is an inventory only. See [record ownership](record-ownership.md) before considering release. The private pilot uses the 13 marked rows. It builds 12 local wheels without swarmauri_standard and retains the locked typing wheel. The facade still requires experiment records. Standard still requires model capabilities and tool steps. Document and vector defaults need 0.1.1 for base 0.12 compatibility.
+The [dependency table](sdk-0.12-packages.csv) lists 42 packages in dependency order, with 40 candidate builds and two existing versions. This is an inventory only. See [record ownership](record-ownership.md) before considering release. The private pilot uses the 13 marked rows. It builds 12 local wheels without swarmauri_standard and retains the locked typing wheel. The default facade uses core and base. Install `swarmauri[standard]` for components still in the legacy package. Vault Transit still brings standard into the wider certificate candidate list. Document and vector defaults need 0.1.1 for base 0.12 compatibility.
 
 Recompute the full dependency closure after each ownership change. Assign fresh versions to additional changed consumers before any release. Never replace an existing PyPI artifact.
 

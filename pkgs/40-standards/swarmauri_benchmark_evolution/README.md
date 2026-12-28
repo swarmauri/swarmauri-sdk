@@ -101,7 +101,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from swarmauri_benchmark_evolution import EvolutionBenchmark
-from swarmauri_experimentrecords_default import ExperimentPlan
+from swarmauri_base.experiments import ExperimentPlan
 from swarmauri_experiment_paired import PairedExperiment
 from swarmauri_benchmarkrecords_default import BenchmarkPlan
 
@@ -131,7 +131,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from swarmauri_benchmark_evolution import EvolutionBenchmark
-from swarmauri_experimentrecords_default import ExperimentPlan
+from swarmauri_base.experiments import ExperimentPlan
 from swarmauri_experiment_paired import PairedExperiment
 from swarmauri_benchmarkrecords_default import BenchmarkPlan
 

@@ -44,20 +44,17 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
-    "swarmauri_experimentrecords_default>=0.1.0,<0.2",
-
-
     "toml>=0.10.2",
     "httpx>=0.27,<0.29",
     "pydantic>=2.9.2",
     "typing_extensions",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_standard>=0.12.0,<0.13",
 ]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.optional-dependencies]
+standard = ["swarmauri_standard>=0.12.0,<0.13"]
 default = [
     "swarmauri_vectorstore_doc2vec",
     "swarmauri_embedding_doc2vec",
@@ -151,7 +148,6 @@ llms = [
 ]
 
 [tool.uv.sources]
-swarmauri_experimentrecords_default = { workspace = true }
 swarmauri_agent_qa = { workspace = true }
 swarmauri_agent_rag = { workspace = true }
 swarmauri_agent_simpleconversation = { workspace = true }

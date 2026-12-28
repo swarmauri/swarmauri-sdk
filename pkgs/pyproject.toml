@@ -62,15 +62,10 @@ members = [
     "30-standard-kernel/swarmauri_intent_default",
     "30-standard-kernel/swarmauri_invocationrecords_default",
     "30-standard-kernel/swarmauri_keyspec_default",
-    "30-standard-kernel/swarmauri_livecapabilities_default",
     "30-standard-kernel/swarmauri_credentialrecords_default",
     "30-standard-kernel/swarmauri_benchmarkrecords_default",
-    "30-standard-kernel/swarmauri_experimentrecords_default",
     "30-standard-kernel/swarmauri_measurementrecords_default",
-    "30-standard-kernel/swarmauri_modelrecords_default",
     "30-standard-kernel/swarmauri_provenance_default",
-    "30-standard-kernel/swarmauri_liveconfig_default",
-    "30-standard-kernel/swarmauri_modelcapabilities_default",
     "30-standard-kernel/swarmauri_mrerecords_default",
     "30-standard-kernel/swarmauri_permission_default",
     "30-standard-kernel/swarmauri_poprecords_default",
@@ -80,7 +75,6 @@ members = [
     "30-standard-kernel/swarmauri_storedimage_default",
     "30-standard-kernel/swarmauri_taskrecord_default",
     "30-standard-kernel/swarmauri_tooldefinition_default",
-    "30-standard-kernel/swarmauri_toolstep_default",
     "30-standard-kernel/swarmauri_transportcapabilities_default",
     "30-standard-kernel/swarmauri_workflowrecords_default",
     "40-standards/media_signer",
@@ -936,9 +930,7 @@ swarmauri_authoritystrategy_delegated = { workspace = true }
 swarmauri_authoritystrategy_workload = { workspace = true }
 swarmauri_authoritystrategy_broker = { workspace = true }
 swarmauri_provenance_default = { workspace = true }
-swarmauri_modelrecords_default = { workspace = true }
 swarmauri_measurementrecords_default = { workspace = true }
-swarmauri_experimentrecords_default = { workspace = true }
 swarmauri_benchmarkrecords_default = { workspace = true }
 swarmauri_credentialrecords_default = { workspace = true }
 swarmauri_billingrecords_default = { workspace = true }
@@ -954,9 +946,6 @@ swarmauri_imageartifact_default = { workspace = true }
 swarmauri_intent_default = { workspace = true }
 swarmauri_invocationrecords_default = { workspace = true }
 swarmauri_keyspec_default = { workspace = true }
-swarmauri_livecapabilities_default = { workspace = true }
-swarmauri_liveconfig_default = { workspace = true }
-swarmauri_modelcapabilities_default = { workspace = true }
 swarmauri_mrerecords_default = { workspace = true }
 swarmauri_permission_default = { workspace = true }
 swarmauri_poprecords_default = { workspace = true }
@@ -966,7 +955,6 @@ swarmauri_signing_default = { workspace = true }
 swarmauri_storedimage_default = { workspace = true }
 swarmauri_taskrecord_default = { workspace = true }
 swarmauri_tooldefinition_default = { workspace = true }
-swarmauri_toolstep_default = { workspace = true }
 swarmauri_transportcapabilities_default = { workspace = true }
 swarmauri_workflowrecords_default = { workspace = true }
 swarmauri_toolkit_gsvault = { workspace = true }

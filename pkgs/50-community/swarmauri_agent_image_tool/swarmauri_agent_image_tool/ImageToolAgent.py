@@ -15,7 +15,7 @@ from swarmauri_base.tools.ToolExecutorBase import ToolExecutorBase
 from swarmauri_core.messages.IMessage import IMessage
 from swarmauri_core.tool_llms import IToolStepModel
 from swarmauri_core.tool_llms import IProposedToolCall
-from swarmauri_toolstep_default import ToolStepResult
+from swarmauri_base.tool_llms import ToolStepResult
 from swarmauri_toolkit_image import ImageToolkit
 
 

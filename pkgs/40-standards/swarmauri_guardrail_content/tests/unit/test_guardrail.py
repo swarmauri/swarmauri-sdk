@@ -1,5 +1,5 @@
 from pydantic import Field
-from swarmauri_modelcapabilities_default import ModelCapabilities
+from swarmauri_base.models import ModelCapabilities
 import pytest
 from swarmauri_guardrail_default import GuardrailContext
 from swarmauri_guardrail_content import ContentGuardrail

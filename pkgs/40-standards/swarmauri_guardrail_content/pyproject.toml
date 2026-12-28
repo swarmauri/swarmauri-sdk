@@ -28,7 +28,6 @@ ContentGuardrail = "swarmauri_guardrail_content:ContentGuardrail"
 
 [tool.uv.sources]
 swarmauri_guardrail_default = { workspace = true }
-swarmauri_modelcapabilities_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 
@@ -87,7 +86,6 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
-    "swarmauri_modelcapabilities_default",
     "pytest>=8.0",
     "pytest-asyncio>=0.24.0",
     "pytest-timeout>=2.3.1",

@@ -1,10 +1,10 @@
-from swarmauri_modelcapabilities_default import ModelCapabilities
+from swarmauri_base.models import ModelCapabilities
 from pydantic import Field
 import pytest
 from swarmauri_base.models.TextGenerationModelBase import (
     TextGenerationModelBase,
 )
-from swarmauri_modelrecords_default import GenerationRequest
+from swarmauri_base.models import GenerationRequest
 from swarmauri_policy_tokenbudget import TokenBudgetPolicy
 
 

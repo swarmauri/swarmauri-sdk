@@ -1,7 +1,7 @@
 import httpx
 import pytest
 from swarmauri_core.tool_llms import IToolStepModel
-from swarmauri_toolstep_default import ToolStepResult
+from swarmauri_base.tool_llms import ToolStepResult
 
 from swarmauri_llm_openai.OpenAIToolModel import OpenAIToolModel
 

@@ -27,7 +27,6 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
-    "swarmauri_modelcapabilities_default",
     "httpx>=0.27,<0.29",
     "pydantic>=2.9.2",
 
@@ -60,7 +59,6 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
-swarmauri_modelcapabilities_default = { workspace = true }
 swarmauri_retry_http = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }

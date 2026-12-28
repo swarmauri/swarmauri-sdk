@@ -1,17 +1,17 @@
 # Migrating independent SDK records
 
-Use `swarmauri_core.<family>` for interfaces and `swarmauri_base.<family>` for registered bases. Add the concrete distribution to packages that construct a value. Code that only accepts a value can use its `I` contract, such as `IGeoPoint`.
+Use `swarmauri_core.<family>` for interfaces and `swarmauri_base.<family>` for registered bases. For shared model, live, tool and experiment values, use the [base modules](record-ownership.md). For other values, declare the distribution containing the constructor. Code that only accepts a value can use its `I` contract, such as `IGeoPoint`.
 
 ## Import map
 
-| Core family | Concrete package | Records |
+| Core family | Constructor module | Records |
 |---|---|---|
 | `conversations` | `swarmauri_compactionplan_default` | `CompactionPlan` |
 | `geo_stores` | `swarmauri_georecords_default` | `GeoPoint`, `GeoBounds`, `GeoRecord`, `GeoHit` |
 | `image_gens` | `swarmauri_imageartifact_default` | `ImageArtifact` |
 | `image_stores` | `swarmauri_storedimage_default` | `StoredImage` |
 | `processes` | `swarmauri_processrecords_default` | `ProcessRequest`, `ProcessHandle`, `ProcessEvent`, `ProcessOutput` |
-| `tool_llms` | `swarmauri_toolstep_default` | `ProposedToolCall`, `ToolStep`, `ToolStepResult` |
+| `tool_llms` | `swarmauri_base.tool_llms` | `ProposedToolCall`, `ToolStep`, `ToolStepResult` |
 | `tools` | `swarmauri_tooldefinition_default` | `ToolDefinition` |
 | `mre_crypto` | `swarmauri_mrerecords_default` | `RecipientInfo`, `MultiRecipientEnvelope` |
 | `pop` | `swarmauri_poprecords_default` | `HttpParts`, `CnfBinding`, `PoPVerifyPolicy` |
@@ -21,7 +21,7 @@ The old concrete imports are removed. `VerifyPolicy` is now `PoPVerifyPolicy`. A
 ## Transferring records
 
 ```python
-from swarmauri_toolstep_default import ProposedToolCall, ToolStep
+from swarmauri_base.tool_llms import ProposedToolCall, ToolStep
 
 call = ProposedToolCall("id", "lookup", {"query": "blue"})
 step = ToolStep([], [call])

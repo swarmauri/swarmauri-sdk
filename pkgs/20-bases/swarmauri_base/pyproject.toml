@@ -55,19 +55,53 @@ dependencies = [
 ]
 license-files = ["LICENSE", "NOTICE"]
 
+[project.entry-points."swarmauri.model_capabilities"]
+ModelCapabilities = "swarmauri_base.models:ModelCapabilities"
+
+[project.entry-points."swarmauri.embedding_requests"]
+EmbeddingRequest = "swarmauri_base.models:EmbeddingRequest"
+
+[project.entry-points."swarmauri.embedding_results"]
+EmbeddingResult = "swarmauri_base.models:EmbeddingResult"
+
+[project.entry-points."swarmauri.generation_requests"]
+GenerationRequest = "swarmauri_base.models:GenerationRequest"
+
+[project.entry-points."swarmauri.generation_results"]
+GenerationResult = "swarmauri_base.models:GenerationResult"
+
+[project.entry-points."swarmauri.live_capabilities"]
+LiveCapabilities = "swarmauri_base.live_models:LiveCapabilities"
+
+[project.entry-points."swarmauri.live_configs"]
+LiveConfig = "swarmauri_base.live_models:LiveConfig"
+
+[project.entry-points."swarmauri.proposed_tool_calls"]
+ProposedToolCall = "swarmauri_base.tool_llms:ProposedToolCall"
+
+[project.entry-points."swarmauri.tool_steps"]
+ToolStep = "swarmauri_base.tool_llms:ToolStep"
+
+[project.entry-points."swarmauri.tool_step_results"]
+ToolStepResult = "swarmauri_base.tool_llms:ToolStepResult"
+
+[project.entry-points."swarmauri.experiment_plans"]
+ExperimentPlan = "swarmauri_base.experiments:ExperimentPlan"
+
+[project.entry-points."swarmauri.experiment_results"]
+ExperimentResult = "swarmauri_base.experiments:ExperimentResult"
+
+[project.entry-points."swarmauri.holdout_results"]
+HoldoutResult = "swarmauri_base.experiments:HoldoutResult"
+
 [tool.uv.sources]
 swarmauri_benchmarkrecords_default = { workspace = true }
 swarmauri_credentialrecords_default = { workspace = true }
-swarmauri_experimentrecords_default = { workspace = true }
 swarmauri_measurementrecords_default = { workspace = true }
-swarmauri_modelrecords_default = { workspace = true }
 swarmauri_provenance_default = { workspace = true }
 swarmauri_compactionplan_default = { workspace = true }
 swarmauri_crypto_default = { workspace = true }
 swarmauri_guardrail_default = { workspace = true }
-swarmauri_livecapabilities_default = { workspace = true }
-swarmauri_liveconfig_default = { workspace = true }
-swarmauri_modelcapabilities_default = { workspace = true }
 swarmauri_poprecords_default = { workspace = true }
 swarmauri_processrecords_default = { workspace = true }
 swarmauri_core = { workspace = true }
@@ -126,14 +160,9 @@ url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-stand
 dev = [
     "swarmauri_benchmarkrecords_default",
     "swarmauri_credentialrecords_default",
-    "swarmauri_experimentrecords_default>=0.1.0,<0.2",
     "swarmauri_measurementrecords_default",
-    "swarmauri_modelrecords_default",
     "swarmauri_provenance_default>=0.1.0,<0.2",
 
-    "swarmauri_liveconfig_default",
-    "swarmauri_livecapabilities_default",
-    "swarmauri_modelcapabilities_default>=0.1.0,<0.2",
     "swarmauri_crypto_default>=0.1.0,<0.2",
     "swarmauri_compactionplan_default>=0.1.0,<0.2",
     "swarmauri_processrecords_default>=0.1.0,<0.2",

@@ -47,17 +47,17 @@ from swarmauri.plugin_citizenship_registry import PluginCitizenshipRegistry
         (
             "swarmauri.experiment_plans",
             "ExperimentPlan",
-            "swarmauri_experimentrecords_default",
+            "swarmauri_base.experiments",
         ),
         (
             "swarmauri.experiment_results",
             "ExperimentResult",
-            "swarmauri_experimentrecords_default",
+            "swarmauri_base.experiments",
         ),
         (
             "swarmauri.holdout_results",
             "HoldoutResult",
-            "swarmauri_experimentrecords_default",
+            "swarmauri_base.experiments",
         ),
         (
             "swarmauri.measurement_results",
@@ -77,22 +77,22 @@ from swarmauri.plugin_citizenship_registry import PluginCitizenshipRegistry
         (
             "swarmauri.embedding_requests",
             "EmbeddingRequest",
-            "swarmauri_modelrecords_default",
+            "swarmauri_base.models",
         ),
         (
             "swarmauri.embedding_results",
             "EmbeddingResult",
-            "swarmauri_modelrecords_default",
+            "swarmauri_base.models",
         ),
         (
             "swarmauri.generation_requests",
             "GenerationRequest",
-            "swarmauri_modelrecords_default",
+            "swarmauri_base.models",
         ),
         (
             "swarmauri.generation_results",
             "GenerationResult",
-            "swarmauri_modelrecords_default",
+            "swarmauri_base.models",
         ),
         (
             "swarmauri.artifacts",
@@ -127,17 +127,17 @@ from swarmauri.plugin_citizenship_registry import PluginCitizenshipRegistry
         (
             "swarmauri.live_configs",
             "LiveConfig",
-            "swarmauri_liveconfig_default",
+            "swarmauri_base.live_models",
         ),
         (
             "swarmauri.live_capabilities",
             "LiveCapabilities",
-            "swarmauri_livecapabilities_default",
+            "swarmauri_base.live_models",
         ),
         (
             "swarmauri.model_capabilities",
             "ModelCapabilities",
-            "swarmauri_modelcapabilities_default",
+            "swarmauri_base.models",
         ),
         (
             "swarmauri.billing_product_refs",
@@ -367,13 +367,13 @@ from swarmauri.plugin_citizenship_registry import PluginCitizenshipRegistry
         (
             "swarmauri.proposed_tool_calls",
             "ProposedToolCall",
-            "swarmauri_toolstep_default",
+            "swarmauri_base.tool_llms",
         ),
-        ("swarmauri.tool_steps", "ToolStep", "swarmauri_toolstep_default"),
+        ("swarmauri.tool_steps", "ToolStep", "swarmauri_base.tool_llms"),
         (
             "swarmauri.tool_step_results",
             "ToolStepResult",
-            "swarmauri_toolstep_default",
+            "swarmauri_base.tool_llms",
         ),
         (
             "swarmauri.tool_definitions",

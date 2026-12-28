@@ -1,5 +1,5 @@
 from swarmauri_benchmark_pythonbindings import PythonBindingsBenchmark
-from swarmauri_experimentrecords_default import ExperimentPlan
+from swarmauri_base.experiments import ExperimentPlan
 from swarmauri_benchmarkrecords_default import BenchmarkPlan
 from swarmauri_experiment_paired import PairedExperiment
 

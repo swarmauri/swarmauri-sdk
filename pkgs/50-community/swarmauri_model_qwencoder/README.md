@@ -103,7 +103,7 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 from pathlib import Path
 import sys
 from swarmauri_model_qwencoder import QwenCoderModel
-from swarmauri_modelrecords_default import GenerationRequest
+from swarmauri_base.models import GenerationRequest
 
 request = GenerationRequest("Write a Python identity function.", max_tokens=64)
 if len(sys.argv) == 2:
@@ -134,7 +134,7 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 from pathlib import Path
 import sys
 from swarmauri_model_qwencoder import QwenCoderModel
-from swarmauri_modelrecords_default import GenerationRequest
+from swarmauri_base.models import GenerationRequest
 
 request = GenerationRequest("Write a Python identity function.", max_tokens=64)
 if len(sys.argv) == 2:

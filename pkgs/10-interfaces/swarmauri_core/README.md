@@ -410,7 +410,7 @@ See the [composition guide](../../../docs/examples/composable-execution/README.m
 `RunConflictError`. Checkpoints have an opaque text payload and a revision
 guarded by an atomic save. `swarmauri_core.tool_llms.IToolStepModel` is the
 opt-in contract for proposing tool calls and formatting their results.
-Construct calls, steps and results with `swarmauri_toolstep_default`.
+Construct calls, steps and results with `swarmauri_base.tool_llms`.
 
 ---
 

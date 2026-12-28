@@ -1,4 +1,4 @@
-from swarmauri_livecapabilities_default import LiveCapabilities
+from swarmauri_base.live_models import LiveCapabilities
 from typing import Literal
 
 from pydantic import ConfigDict, Field
