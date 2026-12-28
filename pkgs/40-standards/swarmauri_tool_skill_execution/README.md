@@ -60,7 +60,7 @@ Choose `swarmauri_tool_skill_execution` when your integration needs skill-aware 
 
 ### Prerequisites
 
-Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_skill_execution/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_skill_execution/pyproject.toml) declares runtime dependencies including `swarmauri-parameter-default`, `swarmauri-core`, `swarmauri-base`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -166,7 +166,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_tool_skill_execution` are `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_tool_skill_execution/swarmauri_tool_skill_execution/__init__.py).
+Direct dependencies include `swarmauri-parameter-default`, `swarmauri-core`, `swarmauri-base`.
 
 ### Protocol Consumers
 

@@ -100,7 +100,7 @@ poetry add /path/to/swarmauri_metric_wgs84
 Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_metric_wgs84/docs/readme/quick_start.py).
 
 ```python
-from swarmauri_georecords_default import GeoPoint
+from swarmauri_base.geo_stores import GeoPoint
 from swarmauri_metric_wgs84 import WGS84GeodesicMetric
 
 print(round(WGS84GeodesicMetric().distance(GeoPoint(0, 0), GeoPoint(0, 1))))
@@ -121,7 +121,7 @@ The example demonstrates the documented `swarmauri_metric_wgs84` source boundary
 Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_metric_wgs84/docs/readme/usage.py).
 
 ```python
-from swarmauri_georecords_default import GeoPoint
+from swarmauri_base.geo_stores import GeoPoint
 from swarmauri_metric_wgs84 import WGS84GeodesicMetric
 
 print(round(WGS84GeodesicMetric().distance(GeoPoint(0, 0), GeoPoint(0, 1))))

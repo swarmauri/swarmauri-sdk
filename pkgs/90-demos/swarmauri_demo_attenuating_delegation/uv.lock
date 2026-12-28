@@ -1119,10 +1119,7 @@ dev = [
     { name = "python-dotenv", specifier = ">=1.0.0" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
     { name = "ruff", specifier = ">=0.9.9" },
-    { name = "swarmauri-benchmarkrecords-default", editable = "../../30-standard-kernel/swarmauri_benchmarkrecords_default" },
-    { name = "swarmauri-compactionplan-default", editable = "../../30-standard-kernel/swarmauri_compactionplan_default" },
-    { name = "swarmauri-measurementrecords-default", editable = "../../30-standard-kernel/swarmauri_measurementrecords_default" },
-    { name = "swarmauri-processrecords-default", editable = "../../30-standard-kernel/swarmauri_processrecords_default" },
+    { name = "swarmauri-evaluatorresult-evalresult", editable = "../../40-standards/swarmauri_evaluatorresult_evalresult" },
     { name = "swarmauri-tests-pylicense", editable = "../../70-experimental/swarmauri_tests_pylicense" },
     { name = "toml", specifier = ">=0.10.2" },
 ]
@@ -1146,7 +1143,6 @@ dev = [
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
     { name = "ruff", specifier = ">=0.9.9" },
     { name = "swarmauri-base", editable = "../../20-bases/swarmauri_base" },
-    { name = "swarmauri-measurementrecords-default", editable = "../../30-standard-kernel/swarmauri_measurementrecords_default" },
 ]
 
 [[package]]
@@ -1218,7 +1214,6 @@ dependencies = [
     { name = "swarmauri-delegation-attenuating" },
     { name = "swarmauri-grantstore-sqlite" },
     { name = "swarmauri-keyprovider-local" },
-    { name = "swarmauri-keyspec-default" },
     { name = "swarmauri-permission-explicit" },
     { name = "swarmauri-taskstore-sqlite" },
     { name = "swarmauri-tokens-jwt" },
@@ -1237,7 +1232,6 @@ requires-dist = [
     { name = "swarmauri-delegation-attenuating", editable = "../../40-standards/swarmauri_delegation_attenuating" },
     { name = "swarmauri-grantstore-sqlite", editable = "../../40-standards/swarmauri_grantstore_sqlite" },
     { name = "swarmauri-keyprovider-local", editable = "../../40-standards/swarmauri_keyprovider_local" },
-    { name = "swarmauri-keyspec-default", editable = "../../30-standard-kernel/swarmauri_keyspec_default" },
     { name = "swarmauri-permission-explicit", editable = "../../40-standards/swarmauri_permission_explicit" },
     { name = "swarmauri-taskstore-sqlite", editable = "../../40-standards/swarmauri_taskstore_sqlite" },
     { name = "swarmauri-tokens-jwt", editable = "../../40-standards/swarmauri_tokens_jwt" },
@@ -1282,7 +1276,6 @@ dependencies = [
     { name = "swarmauri-base" },
     { name = "swarmauri-core" },
     { name = "swarmauri-crypto-mlkem" },
-    { name = "swarmauri-keyspec-default" },
 ]
 
 [package.metadata]
@@ -1291,7 +1284,6 @@ requires-dist = [
     { name = "swarmauri-base", editable = "../../20-bases/swarmauri_base" },
     { name = "swarmauri-core", editable = "../../10-interfaces/swarmauri_core" },
     { name = "swarmauri-crypto-mlkem", editable = "../../40-standards/swarmauri_crypto_mlkem" },
-    { name = "swarmauri-keyspec-default", editable = "../../30-standard-kernel/swarmauri_keyspec_default" },
 ]
 
 [package.metadata.requires-dev]
@@ -1306,29 +1298,6 @@ dev = [
     { name = "ruff", specifier = ">=0.9.9" },
     { name = "swarmauri-crypto-jwe", editable = "../../40-standards/swarmauri_crypto_jwe" },
     { name = "swarmauri-mre-crypto-age", editable = "../../40-standards/swarmauri_mre_crypto_age" },
-]
-
-[[package]]
-name = "swarmauri-keyspec-default"
-version = "0.1.0"
-source = { editable = "../../30-standard-kernel/swarmauri_keyspec_default" }
-dependencies = [
-    { name = "swarmauri-base" },
-    { name = "swarmauri-core" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "swarmauri-base", editable = "../../20-bases/swarmauri_base" },
-    { name = "swarmauri-core", editable = "../../10-interfaces/swarmauri_core" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=8" },
-    { name = "pytest-asyncio" },
-    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
-    { name = "ruff", specifier = "==0.15.21" },
 ]
 
 [[package]]

@@ -131,7 +131,7 @@ import asyncio
 from swarmauri_keyprovider_local import LocalKeyProvider
 from swarmauri_base.crypto.enums import ExportPolicy
 from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
-from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers import KeySpec
 from swarmauri_base.crypto.enums import KeyUse
 
 
@@ -176,7 +176,7 @@ import asyncio
 from swarmauri_keyprovider_local import LocalKeyProvider
 from swarmauri_base.crypto.enums import ExportPolicy
 from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
-from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers import KeySpec
 from swarmauri_base.crypto.enums import KeyUse
 
 

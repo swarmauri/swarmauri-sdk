@@ -12,7 +12,7 @@ from swarmauri_grantstore_sqlite import SqliteGrantStore
 from swarmauri_permission_explicit import ExplicitPermissionPolicy
 from swarmauri_delegation_attenuating import AttenuatingDelegationService
 from swarmauri_keyprovider_local import LocalKeyProvider
-from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers import KeySpec
 from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
 from swarmauri_base.crypto.enums import KeyUse, ExportPolicy
 from swarmauri_tokens_jwt import JWTTokenService

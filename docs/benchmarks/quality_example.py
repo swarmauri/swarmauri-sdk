@@ -1,6 +1,6 @@
 """Compare two illustrative API revisions. No network or external data."""
 
-from swarmauri_evaluationrecords_default import (
+from swarmauri_base.evaluator_results import (
     EvaluationContext,
     Evidence,
     Expectation,

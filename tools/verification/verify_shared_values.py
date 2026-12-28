@@ -108,7 +108,81 @@ def verify() -> None:
             "swarmauri.service_bindings": ("workflows", "ServiceBinding"),
         }
     )
-    assert len(expected) == 66
+    expected.update(
+        {
+            "swarmauri.benchmark_plans": ("benchmarks", "BenchmarkPlan"),
+            "swarmauri.benchmark_reports": ("benchmarks", "BenchmarkReport"),
+            "swarmauri.billing_product_refs": ("billing", "ProductRef"),
+            "swarmauri.billing_price_refs": ("billing", "PriceRef"),
+            "swarmauri.billing_checkout_intent_refs": ("billing", "CheckoutIntentRef"),
+            "swarmauri.billing_payment_refs": ("billing", "PaymentRef"),
+            "swarmauri.billing_customer_refs": ("billing", "CustomerRef"),
+            "swarmauri.billing_payment_method_refs": ("billing", "PaymentMethodRef"),
+            "swarmauri.billing_balance_refs": ("billing", "BalanceRef"),
+            "swarmauri.billing_webhook_event_refs": ("billing", "WebhookEventRef"),
+            "swarmauri.billing_product_specs": ("billing", "ProductSpec"),
+            "swarmauri.billing_price_specs": ("billing", "PriceSpec"),
+            "swarmauri.billing_checkout_requests": ("billing", "CheckoutRequest"),
+            "swarmauri.billing_payment_intent_requests": (
+                "billing",
+                "PaymentIntentRequest",
+            ),
+            "swarmauri.billing_subscription_item_specs": (
+                "billing",
+                "SubscriptionItemSpec",
+            ),
+            "swarmauri.billing_subscription_specs": ("billing", "SubscriptionSpec"),
+            "swarmauri.billing_invoice_line_item_specs": (
+                "billing",
+                "InvoiceLineItemSpec",
+            ),
+            "swarmauri.billing_invoice_specs": ("billing", "InvoiceSpec"),
+            "swarmauri.billing_split_entry_specs": ("billing", "SplitEntrySpec"),
+            "swarmauri.billing_split_specs": ("billing", "SplitSpec"),
+            "swarmauri.billing_refund_requests": ("billing", "RefundRequest"),
+            "swarmauri.billing_customer_specs": ("billing", "CustomerSpec"),
+            "swarmauri.billing_payment_method_specs": ("billing", "PaymentMethodSpec"),
+            "swarmauri.billing_payout_requests": ("billing", "PayoutRequest"),
+            "swarmauri.billing_transfer_requests": ("billing", "TransferRequest"),
+            "swarmauri.billing_report_requests": ("billing", "ReportRequest"),
+            "swarmauri.billing_coupon_specs": ("billing", "CouponSpec"),
+            "swarmauri.billing_promotion_specs": ("billing", "PromotionSpec"),
+            "swarmauri.compaction_plans": ("conversations", "CompactionPlan"),
+            "swarmauri.subject_refs": ("evaluator_results", "SubjectRef"),
+            "swarmauri.evaluation_contexts": ("evaluator_results", "EvaluationContext"),
+            "swarmauri.expectations": ("evaluator_results", "Expectation"),
+            "swarmauri.evidence": ("evaluator_results", "Evidence"),
+            "swarmauri.evaluation_observations": (
+                "evaluator_results",
+                "EvaluationObservation",
+            ),
+            "swarmauri.findings": ("evaluator_results", "Finding"),
+            "swarmauri.check_results": ("evaluator_results", "CheckResult"),
+            "swarmauri.evaluation_results": ("evaluator_results", "EvaluationResult"),
+            "swarmauri.geo_points": ("geo_stores", "GeoPoint"),
+            "swarmauri.geo_bounds": ("geo_stores", "GeoBounds"),
+            "swarmauri.geo_records": ("geo_stores", "GeoRecord"),
+            "swarmauri.geo_hits": ("geo_stores", "GeoHit"),
+            "swarmauri.image_artifacts": ("image_gens", "ImageArtifact"),
+            "swarmauri.key_specs": ("key_providers", "KeySpec"),
+            "swarmauri.measurement_results": ("measurements", "MeasurementResult"),
+            "swarmauri.confusion_matrices": ("measurements", "ConfusionMatrix"),
+            "swarmauri.observations": ("measurements", "Observation"),
+            "swarmauri.recipient_infos": ("mre_crypto", "RecipientInfo"),
+            "swarmauri.multi_recipient_envelopes": (
+                "mre_crypto",
+                "MultiRecipientEnvelope",
+            ),
+            "swarmauri.process_requests": ("processes", "ProcessRequest"),
+            "swarmauri.process_handles": ("processes", "ProcessHandle"),
+            "swarmauri.process_events": ("processes", "ProcessEvent"),
+            "swarmauri.process_outputs": ("processes", "ProcessOutput"),
+            "swarmauri.stored_images": ("image_stores", "StoredImage"),
+            "swarmauri.tool_definitions": ("tools", "ToolDefinition"),
+            "swarmauri.transport_capabilities": ("transports", "TransportCapabilities"),
+        }
+    )
+    assert len(expected) == 121
     for group, (domain, name) in expected.items():
         cls = getattr(import_module(f"swarmauri_base.{domain}"), name)
         assert issubclass(cls, BaseModel) and not issubclass(cls, ComponentBase)
@@ -136,7 +210,7 @@ def verify() -> None:
         assert isinstance(result, GenerationResult)
         assert result.text == output
         assert GenerationResult(**result.to_payload()) == result
-    print("66 shared values and two interchangeable model variants verified.")
+    print("121 shared values and two interchangeable model variants verified.")
 
 
 if __name__ == "__main__":

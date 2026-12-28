@@ -2,7 +2,7 @@ from unittest.mock import Mock
 
 import pytest
 from swarmauri_core.processes import IProcessBackend
-from swarmauri_processrecords_default import (
+from swarmauri_base.processes import (
     ProcessEvent,
     ProcessHandle,
     ProcessOutput,

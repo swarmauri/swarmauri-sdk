@@ -16,8 +16,7 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "swarmauri_standard>=0.12.0,<0.13",
-    "swarmauri_evaluationrecords_default>=0.1.0,<0.2",
+    "swarmauri_parameter_default>=0.1.0,<0.2",
 "swarmauri_knowledgearchive_capability>=0.1.0,<0.2", "swarmauri_measurement_normalizeddeficiency>=0.1.0,<0.2", "swarmauri_evaluator_convergence>=0.1.0,<0.2", "swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13", "pydantic>=2.10,<3", "swarmauri_evaluator_composite>=0.1.0,<0.2", "swarmauri_evaluatorpool_default>=0.1.0,<0.2", "swarmauri_evaluator_missingness>=0.1.0,<0.2", "swarmauri_evaluator_package_readiness>=0.1.0,<0.2"]
 
 license-files = ["LICENSE", "NOTICE"]
@@ -36,7 +35,7 @@ swarmauri-review = "swarmauri_toolkit_review.cli:main"
 swarmauri-review-mcp = "swarmauri_toolkit_review.mcp_server:main"
 
 [tool.uv.sources]
-swarmauri_evaluationrecords_default = { workspace = true }
+swarmauri_parameter_default = { workspace = true }
 swarmauri_standard = { workspace = true }
 swarmauri_knowledgearchive_capability = { workspace = true }
 swarmauri_measurement_normalizeddeficiency = { workspace = true }
@@ -97,7 +96,8 @@ url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLIC
 label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
-dev = ["mcp>=1.30,<2", "pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= '3.11'"]
+dev = [
+    "swarmauri_standard>=0.12.0,<0.13","mcp>=1.30,<2", "pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= '3.11'"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

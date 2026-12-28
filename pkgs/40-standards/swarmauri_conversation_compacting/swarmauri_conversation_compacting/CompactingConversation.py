@@ -5,8 +5,8 @@ from swarmauri_base.conversations.ConversationBase import ConversationBase
 from swarmauri_base.conversations.ConversationCompactionMixin import (
     ConversationCompactionMixin,
 )
-from swarmauri_compactionplan_default import CompactionPlan
-from swarmauri_standard.messages.AgentMessage import AgentMessage
+from swarmauri_base.conversations import CompactionPlan
+from swarmauri_message_agent import AgentMessage
 
 
 @ComponentBase.register_type(ConversationBase, "CompactingConversation")

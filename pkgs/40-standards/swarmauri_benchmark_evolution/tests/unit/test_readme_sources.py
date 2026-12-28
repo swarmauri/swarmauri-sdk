@@ -35,7 +35,7 @@ def test_contract():
         ("A", "B"), lambda c: {"api": True, "test": c == "B"}, lambda rows: "C"
     )
     from swarmauri_experiment_paired import PairedExperiment
-    from swarmauri_benchmarkrecords_default import BenchmarkPlan
+    from swarmauri_base.benchmarks import BenchmarkPlan
 
     report = EvolutionBenchmark().run(
         BenchmarkPlan(PairedExperiment(), (plan,))

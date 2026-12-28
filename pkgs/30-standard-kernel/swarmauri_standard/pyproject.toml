@@ -44,6 +44,8 @@ classifiers = [
 ]
 requires-python = ">=3.11,<3.16"
 dependencies = [
+    "swarmauri_tool_dynamic>=0.1.0,<0.2",
+    "swarmauri_message_agent>=0.1.0,<0.2",
     "swarmauri_toolexecutor_default>=0.1.0,<0.2",
     "swarmauri_parameter_default>=0.1.0,<0.2",
     "swarmauri_message_answer>=0.1.0,<0.2",
@@ -68,11 +70,12 @@ license-files = ["LICENSE", "NOTICE"]
 
 
 [tool.uv.sources]
+swarmauri_tool_dynamic = { workspace = true }
+swarmauri_message_agent = { workspace = true }
 swarmauri_toolexecutor_default = { workspace = true }
 swarmauri_parameter_default = { workspace = true }
 swarmauri_message_answer = { workspace = true }
 swarmauri_message_question = { workspace = true }
-swarmauri_keyspec_default = { workspace = true }
 swarmauri_utils_image = { workspace = true }
 swarmauri_metric_hamming = { workspace = true }
 swarmauri_document_default = { workspace = true }
@@ -135,7 +138,6 @@ label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
 dev = [
-    "swarmauri_keyspec_default>=0.1.0,<0.2",
     "swarmauri_parser_htmltagstrip>=0.1.0,<0.2",
     "swarmauri_vectorstore_local_tfidf>=0.1.0,<0.2",
 

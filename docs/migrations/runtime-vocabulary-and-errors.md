@@ -27,7 +27,7 @@ The key provider and crypto vocabulary have distinct owners. In particular, `swa
 from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
 from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
 from swarmauri_core.key_providers import IKeySpec
-from swarmauri_keyspec_default import KeySpec
+from swarmauri_base.key_providers import KeySpec
 
 spec: IKeySpec = KeySpec(
     KeyClass.asymmetric, KeyAlg.ED25519, (KeyUse.SIGN,), ExportPolicy.PUBLIC_ONLY

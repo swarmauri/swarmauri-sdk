@@ -18,7 +18,6 @@ classifiers = [
 dependencies = [
     "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_core>=0.12.0,<0.13",
-    "swarmauri_measurementrecords_default",
 ]
 license-files = ["LICENSE", "NOTICE"]
 
@@ -30,7 +29,6 @@ F1Measurement = "swarmauri_measurement_f1:F1Measurement"
 
 [tool.uv.sources]
 swarmauri_core = { workspace = true }
-swarmauri_measurementrecords_default = { workspace = true }
 swarmauri_base = { workspace = true }
 
 [tool.readme_standards]

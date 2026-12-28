@@ -18,7 +18,6 @@ dependencies = [
     "swarmauri_workflow_delegatedresearch==0.1.1",
     "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_keyprovider_local==0.11.1",
-    "swarmauri_keyspec_default==0.1.0",
     "swarmauri_tokens_jwt==0.11.0",
 ]
 license = "Apache-2.0"
@@ -31,7 +30,6 @@ demo-delegated-research = "swarmauri_demo_delegated_research.demo:main"
 swarmauri_workflow_delegatedresearch = { path = "../../70-experimental/swarmauri_workflow_delegatedresearch", editable = true }
 swarmauri_base = { path = "../../20-bases/swarmauri_base", editable = true }
 swarmauri_keyprovider_local = { path = "../../40-standards/swarmauri_keyprovider_local", editable = true }
-swarmauri_keyspec_default = { path = "../../30-standard-kernel/swarmauri_keyspec_default", editable = true }
 swarmauri_tokens_jwt = { path = "../../40-standards/swarmauri_tokens_jwt", editable = true }
 
 [build-system]

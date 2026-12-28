@@ -1,6 +1,6 @@
 """Run the image toolkit with an SDK tool-step model and executor."""
 
-from swarmauri_standard.tools.ToolExecutor import ToolExecutor
+from swarmauri_toolexecutor_default import ToolExecutor
 import asyncio
 import json
 from collections.abc import Iterable, Mapping

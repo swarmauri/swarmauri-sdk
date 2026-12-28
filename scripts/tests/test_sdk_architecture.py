@@ -184,7 +184,7 @@ def test_base_has_no_variant_entry_points():
                     assert getattr(target, "attr", None) != "register_type", module
 
 
-def test_authorization_and_execution_dependency_closure():
+def test_standalone_runtime_dependency_closure():
     """Protect standalone runtime imports, including indirect SDK edges."""
     roots = {
         "swarmauri_invoker_workflow",
@@ -249,12 +249,46 @@ def test_authorization_and_execution_dependency_closure():
         "swarmauri_runcheckpoint_default",
         "swarmauri_workflowrecords_default",
     }
+    # Include the original record consumers even after those requirements disappear.
+    import csv
+
+    inventory = PACKAGES.parent / "docs/migrations/record-dependencies.csv"
+    with inventory.open(encoding="utf-8", newline="") as source:
+        for row in csv.DictReader(source):
+            forbidden.add(row["previous_dependency"])
+            if row["disposition"] == "deferred":
+                raise AssertionError(row)
     graph = {}
     for manifest in PACKAGES.glob("[0-9][0-9]-*/*/pyproject.toml"):
         project = tomllib.loads(manifest.read_text("utf-8-sig")).get("project")
         if project:
             name = project["name"].lower().replace("-", "_")
             graph[name] = _requirements(project.get("dependencies", []))
+    with inventory.open(encoding="utf-8", newline="") as source:
+        for row in csv.DictReader(source):
+            name = row["consumer"]
+            if (
+                row["owner_domain"]
+                in [
+                    "benchmarks",
+                    "billing",
+                    "conversations",
+                    "evaluator_results",
+                    "geo_stores",
+                    "image_gens",
+                    "image_stores",
+                    "key_providers",
+                    "measurements",
+                    "mre_crypto",
+                    "processes",
+                    "tools",
+                    "transports",
+                ]
+                and name in graph
+                and name not in forbidden
+                and not name.startswith("swarmauri_demo_")
+            ):
+                roots.add(name)
     assert roots <= graph.keys()
     seen = set()
     pending = [(name,) for name in sorted(roots)]

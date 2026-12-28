@@ -50,167 +50,6 @@ class PluginCitizenshipRegistry:
 
     # Class variables for registries
     FIRST_CLASS_REGISTRY: dict[str, str] = {
-        "swarmauri.observations.Observation": (
-            "swarmauri_measurementrecords_default.Observation"
-        ),
-        "swarmauri.confusion_matrices.ConfusionMatrix": (
-            "swarmauri_measurementrecords_default.ConfusionMatrix"
-        ),
-        "swarmauri.measurement_results.MeasurementResult": (
-            "swarmauri_measurementrecords_default.MeasurementResult"
-        ),
-        "swarmauri.benchmark_reports.BenchmarkReport": (
-            "swarmauri_benchmarkrecords_default.BenchmarkReport"
-        ),
-        "swarmauri.benchmark_plans.BenchmarkPlan": (
-            "swarmauri_benchmarkrecords_default.BenchmarkPlan"
-        ),
-        "swarmauri.billing_balance_refs.BalanceRef": (
-            "swarmauri_billingrecords_default.BalanceRef"
-        ),
-        "swarmauri.billing_checkout_intent_refs.CheckoutIntentRef": (
-            "swarmauri_billingrecords_default.CheckoutIntentRef"
-        ),
-        "swarmauri.billing_checkout_requests.CheckoutRequest": (
-            "swarmauri_billingrecords_default.CheckoutRequest"
-        ),
-        "swarmauri.billing_coupon_specs.CouponSpec": (
-            "swarmauri_billingrecords_default.CouponSpec"
-        ),
-        "swarmauri.billing_customer_refs.CustomerRef": (
-            "swarmauri_billingrecords_default.CustomerRef"
-        ),
-        "swarmauri.billing_customer_specs.CustomerSpec": (
-            "swarmauri_billingrecords_default.CustomerSpec"
-        ),
-        "swarmauri.billing_invoice_line_item_specs.InvoiceLineItemSpec": (
-            "swarmauri_billingrecords_default.InvoiceLineItemSpec"
-        ),
-        "swarmauri.billing_invoice_specs.InvoiceSpec": (
-            "swarmauri_billingrecords_default.InvoiceSpec"
-        ),
-        "swarmauri.billing_payment_intent_requests.PaymentIntentRequest": (
-            "swarmauri_billingrecords_default.PaymentIntentRequest"
-        ),
-        "swarmauri.billing_payment_method_refs.PaymentMethodRef": (
-            "swarmauri_billingrecords_default.PaymentMethodRef"
-        ),
-        "swarmauri.billing_payment_method_specs.PaymentMethodSpec": (
-            "swarmauri_billingrecords_default.PaymentMethodSpec"
-        ),
-        "swarmauri.billing_payment_refs.PaymentRef": (
-            "swarmauri_billingrecords_default.PaymentRef"
-        ),
-        "swarmauri.billing_payout_requests.PayoutRequest": (
-            "swarmauri_billingrecords_default.PayoutRequest"
-        ),
-        "swarmauri.billing_price_refs.PriceRef": (
-            "swarmauri_billingrecords_default.PriceRef"
-        ),
-        "swarmauri.billing_price_specs.PriceSpec": (
-            "swarmauri_billingrecords_default.PriceSpec"
-        ),
-        "swarmauri.billing_product_refs.ProductRef": (
-            "swarmauri_billingrecords_default.ProductRef"
-        ),
-        "swarmauri.billing_product_specs.ProductSpec": (
-            "swarmauri_billingrecords_default.ProductSpec"
-        ),
-        "swarmauri.billing_promotion_specs.PromotionSpec": (
-            "swarmauri_billingrecords_default.PromotionSpec"
-        ),
-        "swarmauri.billing_refund_requests.RefundRequest": (
-            "swarmauri_billingrecords_default.RefundRequest"
-        ),
-        "swarmauri.billing_report_requests.ReportRequest": (
-            "swarmauri_billingrecords_default.ReportRequest"
-        ),
-        "swarmauri.billing_split_entry_specs.SplitEntrySpec": (
-            "swarmauri_billingrecords_default.SplitEntrySpec"
-        ),
-        "swarmauri.billing_split_specs.SplitSpec": (
-            "swarmauri_billingrecords_default.SplitSpec"
-        ),
-        "swarmauri.billing_subscription_item_specs.SubscriptionItemSpec": (
-            "swarmauri_billingrecords_default.SubscriptionItemSpec"
-        ),
-        "swarmauri.billing_subscription_specs.SubscriptionSpec": (
-            "swarmauri_billingrecords_default.SubscriptionSpec"
-        ),
-        "swarmauri.billing_transfer_requests.TransferRequest": (
-            "swarmauri_billingrecords_default.TransferRequest"
-        ),
-        "swarmauri.billing_webhook_event_refs.WebhookEventRef": (
-            "swarmauri_billingrecords_default.WebhookEventRef"
-        ),
-        "swarmauri.check_results.CheckResult": (
-            "swarmauri_evaluationrecords_default.CheckResult"
-        ),
-        "swarmauri.compaction_plans.CompactionPlan": (
-            "swarmauri_compactionplan_default.CompactionPlan"
-        ),
-        "swarmauri.evaluation_contexts.EvaluationContext": (
-            "swarmauri_evaluationrecords_default.EvaluationContext"
-        ),
-        "swarmauri.evaluation_observations.EvaluationObservation": (
-            "swarmauri_evaluationrecords_default.EvaluationObservation"
-        ),
-        "swarmauri.evaluation_results.EvaluationResult": (
-            "swarmauri_evaluationrecords_default.EvaluationResult"
-        ),
-        "swarmauri.evidence.Evidence": (
-            "swarmauri_evaluationrecords_default.Evidence"
-        ),
-        "swarmauri.expectations.Expectation": (
-            "swarmauri_evaluationrecords_default.Expectation"
-        ),
-        "swarmauri.findings.Finding": (
-            "swarmauri_evaluationrecords_default.Finding"
-        ),
-        "swarmauri.geo_bounds.GeoBounds": (
-            "swarmauri_georecords_default.GeoBounds"
-        ),
-        "swarmauri.geo_hits.GeoHit": "swarmauri_georecords_default.GeoHit",
-        "swarmauri.geo_points.GeoPoint": (
-            "swarmauri_georecords_default.GeoPoint"
-        ),
-        "swarmauri.geo_records.GeoRecord": (
-            "swarmauri_georecords_default.GeoRecord"
-        ),
-        "swarmauri.image_artifacts.ImageArtifact": (
-            "swarmauri_imageartifact_default.ImageArtifact"
-        ),
-        "swarmauri.key_specs.KeySpec": "swarmauri_keyspec_default.KeySpec",
-        "swarmauri.multi_recipient_envelopes.MultiRecipientEnvelope": (
-            "swarmauri_mrerecords_default.MultiRecipientEnvelope"
-        ),
-        "swarmauri.process_events.ProcessEvent": (
-            "swarmauri_processrecords_default.ProcessEvent"
-        ),
-        "swarmauri.process_handles.ProcessHandle": (
-            "swarmauri_processrecords_default.ProcessHandle"
-        ),
-        "swarmauri.process_outputs.ProcessOutput": (
-            "swarmauri_processrecords_default.ProcessOutput"
-        ),
-        "swarmauri.process_requests.ProcessRequest": (
-            "swarmauri_processrecords_default.ProcessRequest"
-        ),
-        "swarmauri.recipient_infos.RecipientInfo": (
-            "swarmauri_mrerecords_default.RecipientInfo"
-        ),
-        "swarmauri.stored_images.StoredImage": (
-            "swarmauri_storedimage_default.StoredImage"
-        ),
-        "swarmauri.subject_refs.SubjectRef": (
-            "swarmauri_evaluationrecords_default.SubjectRef"
-        ),
-        "swarmauri.tool_definitions.ToolDefinition": (
-            "swarmauri_tooldefinition_default.ToolDefinition"
-        ),
-        "swarmauri.transport_capabilities.TransportCapabilities": (
-            "swarmauri_transportcapabilities_default.TransportCapabilities"
-        ),
         "swarmauri.tools.VerifyContentTool": (
             "swarmauri_tool_verifycontent.VerifyContentTool"
         ),
@@ -1160,7 +999,7 @@ class PluginCitizenshipRegistry:
             "swarmauri_measurement_zero.ZeroMeasurement"
         ),
         "swarmauri.messages.AgentMessage": (
-            "swarmauri_standard.messages.AgentMessage"
+            "swarmauri_message_agent.AgentMessage"
         ),
         "swarmauri.messages.FunctionMessage": (
             "swarmauri_standard.messages.FunctionMessage"
@@ -1286,6 +1125,7 @@ class PluginCitizenshipRegistry:
         ),
         "swarmauri.parameters.Parameter": "swarmauri_parameter_default.Parameter",
         "swarmauri.tool_executors.ToolExecutor": "swarmauri_toolexecutor_default.ToolExecutor",
+        "swarmauri.tools.ExpressionTool": "swarmauri_tool_dynamic.ExpressionTool",
         "swarmauri.tools.Parameter": "swarmauri_parameter_default.Parameter",
         "swarmauri.tools.RequestsTool": (
             "swarmauri_standard.tools.RequestsTool"

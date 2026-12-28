@@ -31,7 +31,6 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 ImageSkillAgent = "swarmauri_agent_image_skill:ImageSkillAgent"
 
 [tool.uv.sources]
-swarmauri_keyspec_default = { workspace = true }
 swarmauri_llm_openai = { workspace = true }
 swarmauri_agent_image_tool = { workspace = true }
 swarmauri_base = { workspace = true }
@@ -52,7 +51,6 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
-    "swarmauri_keyspec_default>=0.1.0,<0.2",
     "swarmauri_llm_openai",
 "pytest>=8", "ruff>=0.9.9", "readme-standards==0.1.6; python_version >= '3.11'", "swarmauri_keyprovider_inmemory", "swarmauri_storage_memory", "swarmauri_storage_file", "swarmauri_standard>=0.12.0,<0.13; python_version >= '3.11'"]
 

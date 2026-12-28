@@ -21,7 +21,6 @@ dependencies = [
     "swarmauri_taskstore_sqlite==0.1.1",
     "swarmauri_base>=0.12.0,<0.13",
     "swarmauri_keyprovider_local==0.11.1",
-    "swarmauri_keyspec_default==0.1.0",
     "swarmauri_tokens_jwt==0.11.0",
 ]
 license = "Apache-2.0"
@@ -37,7 +36,6 @@ swarmauri_permission_explicit = { path = "../../40-standards/swarmauri_permissio
 swarmauri_taskstore_sqlite = { path = "../../40-standards/swarmauri_taskstore_sqlite", editable = true }
 swarmauri_base = { path = "../../20-bases/swarmauri_base", editable = true }
 swarmauri_keyprovider_local = { path = "../../40-standards/swarmauri_keyprovider_local", editable = true }
-swarmauri_keyspec_default = { path = "../../30-standard-kernel/swarmauri_keyspec_default", editable = true }
 swarmauri_tokens_jwt = { path = "../../40-standards/swarmauri_tokens_jwt", editable = true }
 
 [build-system]

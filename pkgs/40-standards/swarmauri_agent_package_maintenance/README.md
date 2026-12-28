@@ -58,7 +58,7 @@ Choose `swarmauri_agent_package_maintenance` when your integration needs compose
 
 ### Prerequisites
 
-Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_package_maintenance/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `swarmauri-agent-runner`, `swarmauri-toolkit-skillset`, `swarmauri-toolkit-runtime`, `swarmauri-toolkit-containertoolkit`, `swarmauri-tool-runpackagechecks`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_package_maintenance/pyproject.toml) declares runtime dependencies including `swarmauri-message-answer`, `swarmauri-core`, `swarmauri-base`, `swarmauri-agent-runner`, `swarmauri-toolkit-skillset`, `swarmauri-toolkit-runtime`, `swarmauri-toolkit-containertoolkit`, `swarmauri-tool-runpackagechecks`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -189,7 +189,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_agent_package_maintenance` are `swarmauri-core`, `swarmauri-base`, `swarmauri-standard`, `swarmauri-agent-runner`, `swarmauri-toolkit-skillset`, `swarmauri-toolkit-runtime`, `swarmauri-toolkit-containertoolkit`, `swarmauri-tool-runpackagechecks`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_package_maintenance/swarmauri_agent_package_maintenance/__init__.py).
+Direct dependencies include `swarmauri-message-answer`, `swarmauri-core`, `swarmauri-base`, `swarmauri-agent-runner`, `swarmauri-toolkit-skillset`, `swarmauri-toolkit-runtime`, `swarmauri-toolkit-containertoolkit`, `swarmauri-tool-runpackagechecks`.
 
 ### Protocol Consumers
 

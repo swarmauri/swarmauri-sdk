@@ -5,7 +5,7 @@ from swarmauri_core.conversations.ICompactingConversation import (
     ICompactingConversation,
 )
 from swarmauri_standard.conversations.Conversation import Conversation
-from swarmauri_standard.messages.AgentMessage import AgentMessage
+from swarmauri_message_agent import AgentMessage
 from swarmauri_standard.messages.FunctionMessage import FunctionMessage
 from swarmauri_standard.messages.HumanMessage import HumanMessage
 from swarmauri_standard.messages.SystemMessage import SystemMessage

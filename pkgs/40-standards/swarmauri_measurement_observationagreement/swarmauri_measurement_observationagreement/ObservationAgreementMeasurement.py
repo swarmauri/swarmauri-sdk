@@ -3,7 +3,7 @@ from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.measurements.MeasurementBase import MeasurementBase
 from swarmauri_base.measurements.contracts import ObservationMeasurementBase
-from swarmauri_measurementrecords_default import Observation
+from swarmauri_base.measurements import Observation
 
 
 @ComponentBase.register_type(

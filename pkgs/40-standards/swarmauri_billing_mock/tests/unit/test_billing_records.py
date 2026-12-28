@@ -1,7 +1,7 @@
 """Exercise reference factories without contacting a billing service."""
 
 import pytest
-import swarmauri_billingrecords_default as records
+import swarmauri_base.billing as records
 from swarmauri_billing_mock import MockBillingProvider
 
 pytestmark = pytest.mark.unit
@@ -77,5 +77,5 @@ def test_payment_method_provider_type(monkeypatch):
     ref = provider.create_payment_method(
         records.PaymentMethodSpec(type="card"), idempotency_key="create"
     )
-    assert ref.type == "PaymentMethodRef"
+    assert not hasattr(ref, "type")
     assert ref.billing_type == ref.to_payload()["type"] == "card"

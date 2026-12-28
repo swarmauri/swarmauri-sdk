@@ -59,7 +59,7 @@ Choose `swarmauri_conversation_compacting` when your integration needs a Swarmau
 
 ### Prerequisites
 
-Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_conversation_compacting/pyproject.toml) declares runtime dependencies including `swarmauri-base`, `swarmauri-standard`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_conversation_compacting/pyproject.toml) declares runtime dependencies including `swarmauri-message-agent`, `swarmauri-base`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -101,15 +101,16 @@ Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/
 
 ```python
 from swarmauri_conversation_compacting import CompactingConversation
-from swarmauri_standard.messages.AgentMessage import AgentMessage
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_message_agent import AgentMessage
 
 conversation = CompactingConversation(keep_recent_turns=1)
 conversation.add_messages(
     [
-        HumanMessage(content="Use Python 3.12 for this project."),
+        AgentMessage(role="user", content="Use Python 3.12 for this project."),
         AgentMessage(content="I'll target Python 3.12."),
-        HumanMessage(content="What should the project metadata say?"),
+        AgentMessage(
+            role="user", content="What should the project metadata say?"
+        ),
     ]
 )
 
@@ -135,15 +136,16 @@ Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/m
 
 ```python
 from swarmauri_conversation_compacting import CompactingConversation
-from swarmauri_standard.messages.AgentMessage import AgentMessage
-from swarmauri_standard.messages.HumanMessage import HumanMessage
+from swarmauri_message_agent import AgentMessage
 
 conversation = CompactingConversation(keep_recent_turns=1)
 conversation.add_messages(
     [
-        HumanMessage(content="Use Python 3.12 for this project."),
+        AgentMessage(role="user", content="Use Python 3.12 for this project."),
         AgentMessage(content="I'll target Python 3.12."),
-        HumanMessage(content="What should the project metadata say?"),
+        AgentMessage(
+            role="user", content="What should the project metadata say?"
+        ),
     ]
 )
 
@@ -194,7 +196,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 ### Injected Dependencies
 
-The direct installation dependencies of `swarmauri_conversation_compacting` are `swarmauri-base`, `swarmauri-standard`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_conversation_compacting/swarmauri_conversation_compacting/__init__.py).
+Direct dependencies include `swarmauri-message-agent`, `swarmauri-base`.
 
 ### Protocol Consumers
 

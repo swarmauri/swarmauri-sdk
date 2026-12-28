@@ -27,7 +27,6 @@ dependencies = [
     "swarmauri_tool_cancelprocess>=0.1.0,<0.2",
     "swarmauri_core>=0.12.0,<0.13",
     "swarmauri_base>=0.12.0,<0.13",
-    "swarmauri_standard>=0.12.0,<0.13",
     "swarmauri_tool_containernewsession>=0.11.0,<0.12",
     "swarmauri_tool_containerfeedchars>=0.11.0,<0.12",
     "swarmauri_tool_containermakepr>=0.11.0,<0.12",
@@ -52,7 +51,6 @@ swarmauri_tool_writestdin = { workspace = true }
 swarmauri_tool_cancelprocess = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
 swarmauri_tool_containernewsession = { workspace = true }
 swarmauri_tool_containerfeedchars = { workspace = true }
 swarmauri_tool_containermakepr = { workspace = true }

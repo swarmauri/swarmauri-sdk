@@ -9,7 +9,7 @@ from swarmauri_base.crypto import (
 )
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_base.crypto.errors import IntegrityError, UnsupportedAlgorithm
-from swarmauri_mrerecords_default import MultiRecipientEnvelope
+from swarmauri_base.mre_crypto import MultiRecipientEnvelope
 
 from swarmauri_crypto_sodium import SodiumCrypto
 from swarmauri_crypto_sodium.SodiumCrypto import (

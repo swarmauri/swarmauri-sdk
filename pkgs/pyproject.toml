@@ -49,24 +49,13 @@ requires-dist = ["numpy>=1.18.5", "scipy>=1.7.0", "smart_open>=1.8.1"]
 
 [tool.uv.workspace]
 members = [
-    "30-standard-kernel/swarmauri_billingrecords_default",
-    "30-standard-kernel/swarmauri_compactionplan_default",
-    "30-standard-kernel/swarmauri_evaluationrecords_default",
-    "30-standard-kernel/swarmauri_georecords_default",
     "40-standards/swarmauri_guardrail_default",
-    "30-standard-kernel/swarmauri_imageartifact_default",
-    "30-standard-kernel/swarmauri_keyspec_default",
-    "30-standard-kernel/swarmauri_benchmarkrecords_default",
-    "30-standard-kernel/swarmauri_measurementrecords_default",
+    "30-standard-kernel/swarmauri_message_agent",
     "30-standard-kernel/swarmauri_message_answer",
     "30-standard-kernel/swarmauri_message_question",
-    "30-standard-kernel/swarmauri_mrerecords_default",
     "30-standard-kernel/swarmauri_parameter_default",
-    "30-standard-kernel/swarmauri_processrecords_default",
-    "30-standard-kernel/swarmauri_storedimage_default",
-    "30-standard-kernel/swarmauri_tooldefinition_default",
+    "30-standard-kernel/swarmauri_tool_dynamic",
     "30-standard-kernel/swarmauri_toolexecutor_default",
-    "30-standard-kernel/swarmauri_transportcapabilities_default",
     "40-standards/media_signer",
     "40-standards/swarmauri_toolkit_gsvault",
     "40-standards/swarmauri_authenticator_tba",
@@ -913,6 +902,7 @@ members = [
 
 [tool.uv.sources]
 swarmauri_inference_chatcompletions = { workspace = true }
+swarmauri_message_agent = { workspace = true }
 swarmauri_message_answer = { workspace = true }
 swarmauri_message_question = { workspace = true }
 swarmauri_parameter_default = { workspace = true }
@@ -922,21 +912,9 @@ swarmauri_invocationendpoint_default = { workspace = true }
 swarmauri_authoritystrategy_delegated = { workspace = true }
 swarmauri_authoritystrategy_workload = { workspace = true }
 swarmauri_authoritystrategy_broker = { workspace = true }
-swarmauri_measurementrecords_default = { workspace = true }
-swarmauri_benchmarkrecords_default = { workspace = true }
-swarmauri_billingrecords_default = { workspace = true }
-swarmauri_compactionplan_default = { workspace = true }
-swarmauri_evaluationrecords_default = { workspace = true }
-swarmauri_georecords_default = { workspace = true }
 swarmauri_guardrail_default = { workspace = true }
-swarmauri_imageartifact_default = { workspace = true }
-swarmauri_keyspec_default = { workspace = true }
-swarmauri_mrerecords_default = { workspace = true }
-swarmauri_processrecords_default = { workspace = true }
-swarmauri_storedimage_default = { workspace = true }
-swarmauri_tooldefinition_default = { workspace = true }
+swarmauri_tool_dynamic = { workspace = true }
 swarmauri_toolexecutor_default = { workspace = true }
-swarmauri_transportcapabilities_default = { workspace = true }
 swarmauri_toolkit_gsvault = { workspace = true }
 swarmauri_authenticator_tba = { workspace = true }
 swarmauri_vault_gsvault = { workspace = true }

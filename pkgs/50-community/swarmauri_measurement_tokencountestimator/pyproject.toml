@@ -26,7 +26,6 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
-    "swarmauri_measurementrecords_default",
 "tiktoken>=0.8.0", "swarmauri_core>=0.12.0,<0.13", "swarmauri_base>=0.12.0,<0.13"]
 keywords = [
     "swarmauri",
@@ -41,7 +40,6 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
-swarmauri_measurementrecords_default = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
 

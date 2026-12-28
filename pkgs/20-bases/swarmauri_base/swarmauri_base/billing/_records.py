@@ -11,7 +11,7 @@ def prepare_record(cls, data: Any) -> Any:
     if not isinstance(data, Mapping):
         return data
     data = dict(data)
-    if "type" in data and data["type"] != cls.__name__:
+    if "type" in data:
         if "billing_type" in data:
             raise ValueError("Specify only one billing type")
         data["billing_type"] = data.pop("type")

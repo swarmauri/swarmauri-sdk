@@ -1,5 +1,5 @@
 from swarmauri_base.processes import ContainerProcessBackendBase
-from swarmauri_processrecords_default import ProcessRequest
+from swarmauri_base.processes import ProcessRequest
 from swarmauri_process_subprocess import SubprocessBackend
 
 

@@ -12,7 +12,7 @@ from swarmauri_base.processes._subprocess import (
 )
 from swarmauri_core.processes import IProcessBackend
 from swarmauri_core.processes import IProcessRequest
-from swarmauri_processrecords_default import (
+from swarmauri_base.processes import (
     ProcessEvent,
     ProcessHandle,
     ProcessOutput,

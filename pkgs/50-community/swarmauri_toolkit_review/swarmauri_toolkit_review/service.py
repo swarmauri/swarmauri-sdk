@@ -12,7 +12,7 @@ from .collector import discover_quality
 from .repository import review_repository
 
 from pydantic import BaseModel, ConfigDict, Field
-from swarmauri_evaluationrecords_default import EvaluationResult, result_schema
+from swarmauri_base.evaluator_results import EvaluationResult, result_schema
 from swarmauri_base.evaluators.CompositeEvaluatorBase import leaves
 from swarmauri_evaluator_missingness import (
     DataCheck,

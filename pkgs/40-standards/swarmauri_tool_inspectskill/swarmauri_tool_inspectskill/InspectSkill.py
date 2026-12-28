@@ -1,4 +1,4 @@
-from swarmauri_standard.tools.Parameter import Parameter
+from swarmauri_parameter_default import Parameter
 from typing import Literal
 
 from pydantic import Field

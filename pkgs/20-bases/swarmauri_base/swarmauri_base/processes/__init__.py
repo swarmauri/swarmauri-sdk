@@ -1,14 +1,14 @@
 from .ContainerProcessBackendBase import ContainerProcessBackendBase
 
-from .ProcessRequestBase import ProcessRequestBase
-from .ProcessHandleBase import ProcessHandleBase
-from .ProcessEventBase import ProcessEventBase
-from .ProcessOutputBase import ProcessOutputBase
+from .ProcessRequest import ProcessRequest
+from .ProcessHandle import ProcessHandle
+from .ProcessEvent import ProcessEvent
+from .ProcessOutput import ProcessOutput
 
 __all__ = [
-    "ProcessRequestBase",
-    "ProcessHandleBase",
-    "ProcessEventBase",
-    "ProcessOutputBase",
+    "ProcessRequest",
+    "ProcessHandle",
+    "ProcessEvent",
+    "ProcessOutput",
     "ContainerProcessBackendBase",
 ]

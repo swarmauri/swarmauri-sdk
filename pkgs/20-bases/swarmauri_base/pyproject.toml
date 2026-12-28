@@ -56,10 +56,7 @@ dependencies = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
-swarmauri_benchmarkrecords_default = { workspace = true }
-swarmauri_measurementrecords_default = { workspace = true }
-swarmauri_compactionplan_default = { workspace = true }
-swarmauri_processrecords_default = { workspace = true }
+swarmauri_evaluatorresult_evalresult = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_typing = { workspace = true }
 swarmauri_tests_pylicense = { workspace = true }
@@ -114,11 +111,8 @@ label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
 dev = [
-    "swarmauri_benchmarkrecords_default",
-    "swarmauri_measurementrecords_default",
+    "swarmauri_evaluatorresult_evalresult",
 
-    "swarmauri_compactionplan_default>=0.1.0,<0.2",
-    "swarmauri_processrecords_default>=0.1.0,<0.2",
     "toml>=0.10.2",
     "httpx>=0.27,<0.29",
     "pytest>=8.0.0",

@@ -20,7 +20,7 @@ from swarmauri_base.billing import (
     RiskMixin,
     WebhooksMixin,
 )
-from swarmauri_billingrecords_default import (
+from swarmauri_base.billing import (
     CustomerRef,
     PaymentMethodRef,
     PaymentRef,

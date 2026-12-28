@@ -14,7 +14,7 @@ from swarmauri_base.crypto.errors import (
     PermissionDenied,
     UnsupportedAlgorithm,
 )
-from swarmauri_mrerecords_default import MultiRecipientEnvelope, RecipientInfo
+from swarmauri_base.mre_crypto import MultiRecipientEnvelope, RecipientInfo
 from swarmauri_base.mre_crypto.enums import MreMode
 from swarmauri_crypto_openssl.native import (
     aead,

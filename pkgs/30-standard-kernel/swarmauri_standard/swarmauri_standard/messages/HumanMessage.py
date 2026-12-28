@@ -1,25 +1,15 @@
-from typing import Dict, List, Literal, Optional, Union
+from typing import List, Literal, Optional
 
 from pydantic import Field, field_validator
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.messages.MessageBase import MessageBase
-from typing_extensions import TypedDict
+from swarmauri_base.messages.content import (
+    TextContent as TextContent,
+    ImageUrlContent as ImageUrlContent,
+    contentItem as contentItem,
+)
 
 from swarmauri_standard.utils.base64_encoder import encode_file, is_url
-
-
-# Define specific content types
-class TextContent(TypedDict):
-    type: str
-    text: str
-
-
-class ImageUrlContent(TypedDict):
-    type: str
-    image_url: str | Dict
-
-
-contentItem = Union[TextContent, ImageUrlContent]
 
 
 @ComponentBase.register_type(MessageBase, "HumanMessage")

@@ -42,7 +42,7 @@ This phase retires six distributions and resolves another 66 declarations. This 
 
 ### Migrating callers
 
-All 66 shared values use Pydantic validation and satisfy their existing core contracts. Import them directly, for example `from swarmauri_base.models import GenerationRequest`, then call `GenerationRequest("check")`. The redundant value-specific `*Base` imports, registry keys and entry points are removed. Behavioral bases such as `SigningBase` and `TextGenerationModelBase` retain their component lifecycle. Other families still using the record factory are outside this change.
+All 121 shared values use Pydantic validation and satisfy their existing core contracts. Import them directly, for example `from swarmauri_base.models import GenerationRequest`, then call `GenerationRequest("check")`. The redundant value-specific `*Base` imports, registry keys and entry points are removed. Behavioral bases such as `SigningBase` and `TextGenerationModelBase` retain their component lifecycle. The final migration removes the internal record factory.
 
 Use the domain payload for interchange. Old component dumps may include identity and resource fields that the value constructors reject. Convert those dumps with the previous version’s `to_payload()` before upgrading. Preserve domain fields such as the crypto key’s `type`. Applications that customized tool contexts through `guardrail_factory` can set `tool_context_type` on their executor subclass to a compatible `ToolGuardrailContext` subclass.
 
@@ -50,7 +50,7 @@ Replace old constructor imports with imports from the modules above. Recreate th
 
 ### Phase 4 · Authorization and execution
 
-The [authority](authority-records.md) and [execution](execution-records.md) tables cover another 29 direct constructors from 11 retired packages. This resolves 65 declarations from the original inventory and leaves 142 deferred. Use `Permission.target` for the protected object and `resource` on the wire. Save domain payloads before upgrading. Old component envelopes with extra metadata are rejected.
+The [authority](authority-records.md) and [execution](execution-records.md) tables cover another 29 direct constructors from 11 retired packages. This resolves 65 declarations from the original inventory and left 142 for phase 5. Use `Permission.target` for the protected object and `resource` on the wire. Save domain payloads before upgrading. Old component envelopes with extra metadata are rejected.
 
 Four existing interchangeable implementations now live in the kernel. The old standard imports re-export the same classes. Install only the variants used by your application.
 
@@ -63,9 +63,33 @@ Four existing interchangeable implementations now live in the kernel. The old st
 
 The runner, tool invoker, document assistant and state-driven workflow can run without the legacy bundle. The delegated HTTPS agents demo independently uses legacy conversation, toolkit and model components.
 
+### Phase 5 · Remaining shared values
+
+The final 55 constructors replace 13 value-only distributions. The historical inventory now accounts for all 388 declarations. For each row, import the constructor from its family module. Consumers that only need the contract can use the corresponding core interface.
+
+| Constructor module | Values |
+| --- | --- |
+| `swarmauri_base.benchmarks` | BenchmarkPlan, BenchmarkReport |
+| `swarmauri_base.billing` | ProductRef, PriceRef, CheckoutIntentRef, PaymentRef, CustomerRef, PaymentMethodRef, BalanceRef, WebhookEventRef, ProductSpec, PriceSpec, CheckoutRequest, PaymentIntentRequest, SubscriptionItemSpec, SubscriptionSpec, InvoiceLineItemSpec, InvoiceSpec, SplitEntrySpec, SplitSpec, RefundRequest, CustomerSpec, PaymentMethodSpec, PayoutRequest, TransferRequest, ReportRequest, CouponSpec, PromotionSpec |
+| `swarmauri_base.conversations` | CompactionPlan |
+| `swarmauri_base.evaluator_results` | SubjectRef, EvaluationContext, Expectation, Evidence, EvaluationObservation, Finding, CheckResult, EvaluationResult |
+| `swarmauri_base.geo_stores` | GeoPoint, GeoBounds, GeoRecord, GeoHit |
+| `swarmauri_base.image_gens` | ImageArtifact |
+| `swarmauri_base.key_providers` | KeySpec |
+| `swarmauri_base.measurements` | MeasurementResult, ConfusionMatrix, Observation |
+| `swarmauri_base.mre_crypto` | RecipientInfo, MultiRecipientEnvelope |
+| `swarmauri_base.processes` | ProcessRequest, ProcessHandle, ProcessEvent, ProcessOutput |
+| `swarmauri_base.image_stores` | StoredImage |
+| `swarmauri_base.tools` | ToolDefinition |
+| `swarmauri_base.transports` | TransportCapabilities |
+
+The evaluation schema is available as `swarmauri_base.evaluator_results.result_schema`. Candidate and repository snapshot inputs live in `swarmauri_base.evaluator_results.subjects`. Billing provider extensions and wire keys are preserved. Use `billing_type` for the provider type and `to_payload()` for interchange.
+
+Use `swarmauri_message_agent.AgentMessage` for assistant messages and `swarmauri_parameter_default.Parameter` for tool parameters. The runtime toolkit and tool registration adapters share `swarmauri_tool_dynamic.build_tool_from_spec`. The registered `ExpressionTool` has a stable type identifier. Caller-named tools retain their original identifiers. Only load trusted tool specifications.
+
 ### Interchangeability check
 
-Install local wheels for typing, core, base, the facade, swarmauri_model_simulated and swarmauri_model_replay together in a clean environment. Run `python -I tools/verification/verify_shared_values.py` from the repository root. This checks the absence of all 66 retired discovery keys and shares one GenerationRequest across the two model implementations. Base tests cover the serialized values and examples in `pkgs/20-bases/swarmauri_base/docs/values`.
+Install local wheels for typing, core, base, the facade, swarmauri_model_simulated and swarmauri_model_replay together in a clean environment. Run `python -I tools/verification/verify_shared_values.py` from the repository root. This checks the absence of all 121 retired discovery keys and shares one GenerationRequest across the two model implementations. Base tests cover the serialized values and examples in `pkgs/20-bases/swarmauri_base/docs/values`.
 
 
 ## Verification and release hold
