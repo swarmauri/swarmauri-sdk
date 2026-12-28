@@ -30,7 +30,9 @@ class TransferRequestBase(ITransferRequest, ComponentBase):
     )
     amount_minor: int | None = Field(
         default=None,
-        description="Amount to transfer in the currency's smallest denomination",
+        description=(
+            "Amount to transfer in the currency's smallest denomination"
+        ),
     )
     currency: str | None = Field(
         default=None, description="Currency of the transfer"

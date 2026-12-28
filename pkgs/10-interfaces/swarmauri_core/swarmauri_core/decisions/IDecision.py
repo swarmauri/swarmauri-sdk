@@ -1,7 +1,7 @@
 """Propose a task transition or a transition for one named binding."""
 
 from abc import ABC, abstractmethod
-from typing import Self, Any
+from typing import Self
 from swarmauri_core.decisions.models import Action
 
 

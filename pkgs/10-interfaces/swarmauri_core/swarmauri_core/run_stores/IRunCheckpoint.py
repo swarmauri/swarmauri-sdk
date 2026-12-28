@@ -1,7 +1,7 @@
 """An opaque serialized run and its optimistic concurrency revision."""
 
 from abc import ABC, abstractmethod
-from typing import Self, Any
+from typing import Self
 
 
 class IRunCheckpoint(ABC):

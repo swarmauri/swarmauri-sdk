@@ -113,7 +113,9 @@ class MlKemCrypto(CryptoBase):
         raw = _check(recipient_priv, KeyUse.DECAPS, alg, name)
         return decapsulate(name, raw, encapsulated_key)
 
-    async def seal(self, recipient: ICryptoKeyRef, pt: bytes, *, alg=None) -> bytes:
+    async def seal(
+        self, recipient: ICryptoKeyRef, pt: bytes, *, alg=None
+    ) -> bytes:
         name = _select(recipient, alg, True)
         return _seal(
             name,

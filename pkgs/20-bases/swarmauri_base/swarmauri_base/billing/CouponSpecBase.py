@@ -32,7 +32,9 @@ class CouponSpecBase(ICouponSpec, ComponentBase):
     )
     amount_off_minor: int | None = Field(
         default=None,
-        description="Fixed amount discount in the smallest currency denomination",
+        description=(
+            "Fixed amount discount in the smallest currency denomination"
+        ),
     )
     currency: str | None = Field(
         default=None, description="Currency for fixed-amount coupons"

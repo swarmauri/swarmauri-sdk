@@ -179,6 +179,8 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 ### Entry Points
 
 <!-- readme-standards:begin entry-points -->
+- `swarmauri.authority_strategies` → `DelegatedAuthorityStrategy` → `swarmauri_invoker_default:DelegatedAuthorityStrategy`
+- `swarmauri.authority_strategies` → `WorkloadAuthorityStrategy` → `swarmauri_invoker_default:WorkloadAuthorityStrategy`
 - `swarmauri.invocations` → `DefaultInvoker` → `swarmauri_invoker_default:DefaultInvoker`
 <!-- readme-standards:end entry-points -->
 

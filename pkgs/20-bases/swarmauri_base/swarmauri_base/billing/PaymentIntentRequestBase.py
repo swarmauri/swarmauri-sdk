@@ -33,7 +33,9 @@ class PaymentIntentRequestBase(IPaymentIntentRequest, ComponentBase):
     )
     amount_minor: int | None = Field(
         default=None,
-        description="Amount to collect in the currency's smallest denomination",
+        description=(
+            "Amount to collect in the currency's smallest denomination"
+        ),
     )
     currency: str | None = Field(
         default=None, description="ISO currency code for the payment"

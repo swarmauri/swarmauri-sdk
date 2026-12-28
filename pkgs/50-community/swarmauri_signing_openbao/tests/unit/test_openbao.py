@@ -1,5 +1,4 @@
 import asyncio
-from dataclasses import replace
 from importlib.metadata import distribution
 from unittest.mock import Mock
 
@@ -66,7 +65,7 @@ def test_sign_and_verify():
     assert not asyncio.run(signer.verify_bytes(b"raw", signatures))
     request.reset_mock()
     assert not asyncio.run(
-        signer.verify_bytes(b"raw", [replace(signatures[0], version=2)])
+        signer.verify_bytes(b"raw", [signatures[0].revised(version=2)])
     )
     request.assert_not_awaited()
 
@@ -105,6 +104,6 @@ def test_key_policy(kwargs):
     signer = make()
     with pytest.raises(ValueError):
         asyncio.run(
-            signer.sign_bytes(replace(KEY, **kwargs), b"raw", alg="ES256")
+            signer.sign_bytes(KEY.revised(**kwargs), b"raw", alg="ES256")
         )
     signer.client.arequest.assert_not_awaited()

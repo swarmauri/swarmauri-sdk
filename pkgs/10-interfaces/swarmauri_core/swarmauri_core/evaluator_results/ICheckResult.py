@@ -1,7 +1,7 @@
 """Record the outcome of a single criterion."""
 
 from abc import ABC, abstractmethod
-from typing import Self, Literal
+from typing import Self
 from .IExpectation import IExpectation
 from .IEvaluationObservation import IEvaluationObservation
 from .IFinding import IFinding

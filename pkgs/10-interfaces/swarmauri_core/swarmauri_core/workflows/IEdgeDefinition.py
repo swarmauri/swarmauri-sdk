@@ -1,7 +1,7 @@
 """Connect graph nodes without granting authority."""
 
 from abc import ABC, abstractmethod
-from typing import Self, Any
+from typing import Self
 
 
 class IEdgeDefinition(ABC):

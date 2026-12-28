@@ -1,7 +1,7 @@
 """Bind one evaluation to its policy, scope and run."""
 
 from abc import ABC, abstractmethod
-from typing import Self, Literal
+from typing import Self
 from .ISubjectRef import ISubjectRef
 
 

@@ -1,7 +1,7 @@
 """Carry host-established identity and task authority."""
 
 from abc import ABC, abstractmethod
-from typing import Self, Any
+from typing import Self
 
 
 class IInvocationContext(ABC):

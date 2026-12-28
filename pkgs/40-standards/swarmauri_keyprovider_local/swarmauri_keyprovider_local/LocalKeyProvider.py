@@ -18,6 +18,12 @@ from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from cryptography.hazmat.primitives.asymmetric import ed25519, rsa, ec, x25519
 
 from swarmauri_base.key_providers.KeyProviderBase import KeyProviderBase
+from swarmauri_crypto_mlkem.parameters import (
+    KEY_ALGS,
+    available,
+    key_pair,
+    key_type,
+)
 from swarmauri_core.key_providers import IKeySpec
 from swarmauri_keyspec_default import KeySpec
 from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
@@ -25,7 +31,6 @@ from swarmauri_base.crypto.enums import ExportPolicy
 from swarmauri_core.crypto import ICryptoKeyRef
 from swarmauri_cryptorecords_default import CryptoKeyRef
 from swarmauri_base.crypto.enums import KeyType
-from swarmauri_crypto_mlkem.hybrid import generate_hybrid, import_hybrid
 
 
 def _b64u(b: bytes) -> str:
@@ -189,7 +194,7 @@ class LocalKeyProvider(KeyProviderBase):
         material: bytes,
         *,
         public: Optional[bytes] = None,
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         if spec.alg in KEY_ALGS and not isinstance(material, bytes):
             raise ValueError("Private key material must be bytes")
         if spec.alg in KEY_ALGS:
@@ -282,10 +287,10 @@ class LocalKeyProvider(KeyProviderBase):
         v = version or max(bucket)
         ref = bucket[v]
         if (
-            ref.type in (KeyType.X25519_MLKEM768, KeyType.MLKEM)
+            ref.key_type in (KeyType.X25519_MLKEM768, KeyType.MLKEM)
             and not include_secret
         ):
-            return replace(ref, material=None)
+            return ref.revised(material=None)
         if include_secret or ref.material is None:
             return ref
         return ref

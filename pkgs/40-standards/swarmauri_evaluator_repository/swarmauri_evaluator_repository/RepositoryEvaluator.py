@@ -1,3 +1,4 @@
+import swarmauri_evaluationrecords_default as default_records
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.evaluators.StructuredEvaluatorBase import (
@@ -20,10 +21,11 @@ from swarmauri_evaluationrecords_default import (
 
 
 @ComponentBase.register_type(StructuredEvaluatorBase, "RepositoryEvaluator")
-class RepositoryEvaluator(StructuredEvaluatorBase, IRepositoryEvaluator):
+class RepositoryEvaluator(IRepositoryEvaluator, CompositeEvaluatorBase):
     """Check required files in a supplied repository snapshot and
     distinguish partial scans."""
 
+    records = default_records
     type: Literal["RepositoryEvaluator"] = "RepositoryEvaluator"
 
     def evaluate(
@@ -48,4 +50,4 @@ class RepositoryEvaluator(StructuredEvaluatorBase, IRepositoryEvaluator):
                     Observation(outcome, evidence),
                 )
             )
-        return CompositeEvaluatorBase.aggregate(subject.context, rows)
+        return self.aggregate(subject.context, rows)

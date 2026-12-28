@@ -19,7 +19,7 @@ Conventions
   "OpenPGP").
 - Canonicalization MUST be deterministic. Implementations should document which
   canonical form(s) they support (e.g., JSON‑canonical, CBOR‑canonical).
-- Key material is referenced via ICryptoKeyRef (HSM handle, KMS id, in‑memory key,
+- ICryptoKeyRef points to key material (HSM handle, KMS id, in‑memory key,
   etc.).
 
 Typical flows

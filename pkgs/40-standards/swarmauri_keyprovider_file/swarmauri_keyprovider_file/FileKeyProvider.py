@@ -18,14 +18,18 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
 from swarmauri_base.key_providers.KeyProviderBase import KeyProviderBase
+from swarmauri_crypto_mlkem.parameters import (
+    KEY_ALGS,
+    available,
+    key_pair,
+    key_type,
+)
 from swarmauri_core.key_providers import IKeySpec
 from swarmauri_keyspec_default import KeySpec
 from swarmauri_base.key_providers.enums import KeyAlg, KeyClass
 from swarmauri_base.crypto.enums import ExportPolicy, KeyUse
 from swarmauri_core.crypto import ICryptoKeyRef
 from swarmauri_cryptorecords_default import CryptoKeyRef
-from swarmauri_base.crypto.enums import KeyType
-from swarmauri_crypto_mlkem.hybrid import generate_hybrid, import_hybrid
 
 
 def _b64u(b: bytes) -> str:
@@ -376,7 +380,7 @@ class FileKeyProvider(KeyProviderBase):
 
     async def import_key(
         self, spec: KeySpec, material: bytes, *, public: Optional[bytes] = None
-    ) -> KeyRef:
+    ) -> ICryptoKeyRef:
         if spec.alg in KEY_ALGS and not isinstance(material, bytes):
             raise ValueError("Private key material must be bytes")
         with self._lock:

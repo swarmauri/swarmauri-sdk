@@ -1,7 +1,7 @@
 """A missing operation means the caller must clarify before dispatch."""
 
 from abc import ABC, abstractmethod
-from typing import Self, Any
+from typing import Self
 
 
 class IIntent(ABC):

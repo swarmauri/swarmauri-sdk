@@ -130,7 +130,7 @@ class IMreCrypto(ABC):
         Open 'env' using a single private identity.
 
         Parameters:
-          my_identity : private-key ICryptoKeyRef (or HSM handle) corresponding to one
+          my_identity : private key or HSM reference for one
           recipient.
           env         : envelope produced by encrypt_for_many.
           aad         : AAD value (must match for AEAD modes).

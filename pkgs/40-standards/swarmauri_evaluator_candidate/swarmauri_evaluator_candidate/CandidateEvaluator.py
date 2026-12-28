@@ -1,3 +1,4 @@
+import swarmauri_evaluationrecords_default as default_records
 from typing import Literal
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.evaluators.StructuredEvaluatorBase import (
@@ -14,13 +15,12 @@ from swarmauri_evaluationrecords_default.subjects import (
 
 
 @ComponentBase.register_type(StructuredEvaluatorBase, "CandidateEvaluator")
-class CandidateEvaluator(StructuredEvaluatorBase, ICandidateEvaluator):
+class CandidateEvaluator(ICandidateEvaluator, CompositeEvaluatorBase):
     """Evaluate candidate checks with revision-aware evidence and
     mandatory conditions."""
 
+    records = default_records
     type: Literal["CandidateEvaluator"] = "CandidateEvaluator"
 
     def evaluate(self, subject: Candidate, **kwargs) -> EvaluationReport:
-        return CompositeEvaluatorBase.aggregate(
-            subject.context, subject.checks
-        )
+        return self.aggregate(subject.context, subject.checks)

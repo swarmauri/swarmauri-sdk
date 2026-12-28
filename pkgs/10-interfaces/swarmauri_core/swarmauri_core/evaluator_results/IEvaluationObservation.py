@@ -1,7 +1,7 @@
 """Pair an observed value with its evidence."""
 
 from abc import ABC, abstractmethod
-from typing import Self, Literal
+from typing import Self
 from .IEvidence import IEvidence
 
 

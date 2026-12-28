@@ -1,7 +1,7 @@
 """Describe cooperative control supported by an execution driver."""
 
 from abc import ABC, abstractmethod
-from typing import Self, Any
+from typing import Self
 
 
 class IExecutionCapabilities(ABC):

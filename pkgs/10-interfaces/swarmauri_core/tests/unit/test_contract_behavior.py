@@ -37,7 +37,8 @@ def test_core_contains_no_operation_implementations_or_constructed_defaults():
             location = f"{module}:{getattr(node, 'lineno', 0)}"
             if isinstance(node, ast.Call):
                 # Type declarations, enum members, immutable vocabulary and
-                # existing import/exception plumbing are the only calls in core.
+                # existing import/exception plumbing are the only calls
+                # in core.
                 name = ast.unparse(node.func)
                 if name in {
                     "TypeVar",

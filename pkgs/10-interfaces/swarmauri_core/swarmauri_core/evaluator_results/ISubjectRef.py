@@ -1,7 +1,7 @@
 """Identify a subject at a specific revision."""
 
 from abc import ABC, abstractmethod
-from typing import Self, Literal
+from typing import Self
 
 
 class ISubjectRef(ABC):

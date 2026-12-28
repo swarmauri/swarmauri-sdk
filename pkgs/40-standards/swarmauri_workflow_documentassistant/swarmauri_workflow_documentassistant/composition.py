@@ -14,8 +14,8 @@ from swarmauri_grantstore_sqlite import SqliteGrantStore
 from swarmauri_permission_explicit import ExplicitPermissionPolicy
 from swarmauri_delegation_attenuating import AttenuatingDelegationService
 from swarmauri_invoker_default import DefaultInvoker
-from swarmauri_authoritystrategy_delegated import DelegatedAuthorityStrategy
-from swarmauri_invocationendpoint_default import InvocationEndpoint
+from swarmauri_invoker_default import DelegatedAuthorityStrategy
+from swarmauri_invoker_default import InvocationEndpoint
 
 
 @dataclass

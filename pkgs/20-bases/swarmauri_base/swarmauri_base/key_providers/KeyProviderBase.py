@@ -76,7 +76,7 @@ class KeyProviderBase(IKeyProvider, ComponentBase):
         export_private: Callable[[object], bytes | None] | None = None,
         export_chain: Callable[[object], bytes | None] | None = None,
     ) -> ICryptoKeyRef:
-        """Construct a :class:`ICryptoKeyRef` from provider-specific key material.
+        """Construct a ICryptoKeyRef from provider-specific key material.
 
         Parameters
         ----------
@@ -92,13 +92,13 @@ class KeyProviderBase(IKeyProvider, ComponentBase):
         key_ref_factory:
             Concrete key reference constructor supplied by the provider.
         include_secret:
-            When ``True`` the resulting :class:`ICryptoKeyRef` will contain private
+            If true, the reference contains private
             key
             material. Providers MUST supply ``export_private`` if the private
             material is not directly representable without additional
             dependencies.
         tags:
-            Additional tags to merge into the returned :class:`ICryptoKeyRef`.
+            Additional tags to merge into the returned ICryptoKeyRef.
         key_type:
             Explicit key type override. When omitted ``_infer_key_type`` is
             used

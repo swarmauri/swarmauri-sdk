@@ -168,10 +168,10 @@ Import Artifact from `swarmauri_provenancerecords_default`.
 
 <!-- readme-standards:begin entry-points -->
 - `swarmauri.artifacts` → `Artifact` → `swarmauri_provenancerecords_default:Artifact`
-- `swarmauri.provenance_capabilitieses` → `ProvenanceCapabilities` → `swarmauri_provenancerecords_default:ProvenanceCapabilities`
+- `swarmauri.provenance_capabilities` → `ProvenanceCapabilities` → `swarmauri_provenancerecords_default:ProvenanceCapabilities`
 - `swarmauri.provenance_manifests` → `ProvenanceManifest` → `swarmauri_provenancerecords_default:ProvenanceManifest`
 - `swarmauri.signed_artifacts` → `SignedArtifact` → `swarmauri_provenancerecords_default:SignedArtifact`
-- `swarmauri.verification_policys` → `VerificationPolicy` → `swarmauri_provenancerecords_default:VerificationPolicy`
+- `swarmauri.verification_policies` → `VerificationPolicy` → `swarmauri_provenancerecords_default:VerificationPolicy`
 - `swarmauri.verification_results` → `VerificationResult` → `swarmauri_provenancerecords_default:VerificationResult`
 <!-- readme-standards:end entry-points -->
 

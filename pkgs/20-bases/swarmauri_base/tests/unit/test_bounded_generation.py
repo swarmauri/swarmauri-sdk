@@ -15,6 +15,7 @@ from swarmauri_modelrecords_default import GenerationRequest
 
 class LocalModel(BoundedGenerationMixin, TextGenerationModelBase):
     capabilities: ModelCapabilities = Field(default_factory=ModelCapabilities)
+
     def _load_backend(self, root, config):
         runtime = Mock()
         runtime.inference_mode.return_value = nullcontext()

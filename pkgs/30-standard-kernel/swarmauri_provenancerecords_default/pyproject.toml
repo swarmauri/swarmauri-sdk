@@ -30,10 +30,10 @@ ProvenanceManifest = "swarmauri_provenancerecords_default:ProvenanceManifest"
 [project.entry-points."swarmauri.signed_artifacts"]
 SignedArtifact = "swarmauri_provenancerecords_default:SignedArtifact"
 
-[project.entry-points."swarmauri.provenance_capabilitieses"]
+[project.entry-points."swarmauri.provenance_capabilities"]
 ProvenanceCapabilities = "swarmauri_provenancerecords_default:ProvenanceCapabilities"
 
-[project.entry-points."swarmauri.verification_policys"]
+[project.entry-points."swarmauri.verification_policies"]
 VerificationPolicy = "swarmauri_provenancerecords_default:VerificationPolicy"
 
 [project.entry-points."swarmauri.verification_results"]

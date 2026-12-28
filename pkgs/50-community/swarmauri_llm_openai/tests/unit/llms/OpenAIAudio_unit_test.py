@@ -1,7 +1,7 @@
 import logging
 import pytest
 import os
-from swarmauri_llm_openai import OpenaiSTT as LLM
+from swarmauri_llm_openai import OpenAIAudio as LLM
 from dotenv import load_dotenv
 
 from pathlib import Path
@@ -44,7 +44,7 @@ def test_ubc_resource(openai_model):
 @pytest.mark.timeout(5)
 @pytest.mark.unit
 def test_ubc_type(openai_model):
-    assert openai_model.type == "OpenaiSTT"
+    assert openai_model.type == "OpenAIAudio"
 
 
 @pytest.mark.timeout(5)

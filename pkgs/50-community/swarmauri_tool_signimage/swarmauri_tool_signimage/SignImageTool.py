@@ -2,7 +2,6 @@
 
 import asyncio
 import json
-from dataclasses import asdict
 from hashlib import sha256
 from threading import Lock
 from typing import Any, Literal
@@ -192,7 +191,7 @@ class SignImageTool(ToolBase):
         metadata = ImageSigningConfig.validate_metadata(self.config.metadata)
         manifest = {
             "schema_version": 1,
-            **asdict(artifact),
+            **artifact.to_payload(),
             "sha256": sha256(image).hexdigest(),
             "metadata": metadata,
         }

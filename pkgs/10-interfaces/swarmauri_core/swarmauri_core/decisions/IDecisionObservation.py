@@ -1,7 +1,7 @@
 """A point-in-time view of the actions a host is willing to consider."""
 
 from abc import ABC, abstractmethod
-from typing import Self, Any
+from typing import Self
 from .IDecision import IDecision
 
 

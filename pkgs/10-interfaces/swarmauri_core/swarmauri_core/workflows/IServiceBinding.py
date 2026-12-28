@@ -1,7 +1,7 @@
 """Validate service details obtained through IServiceRegistry."""
 
 from abc import ABC, abstractmethod
-from typing import Self, Any
+from typing import Self
 
 
 class IServiceBinding(ABC):

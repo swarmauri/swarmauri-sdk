@@ -31,7 +31,9 @@ class PriceSpecBase(IPriceSpec, ComponentBase):
     )
     unit_amount_minor: int | None = Field(
         default=None,
-        description="Unit amount represented in the currency's smallest denomination",
+        description=(
+            "Unit amount represented in the currency's smallest denomination"
+        ),
     )
     nickname: str | None = Field(
         default=None, description="Optional nickname for the price"

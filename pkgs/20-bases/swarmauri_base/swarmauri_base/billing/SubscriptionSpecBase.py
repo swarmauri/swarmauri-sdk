@@ -43,7 +43,10 @@ class SubscriptionSpecBase(ISubscriptionSpec, ComponentBase):
     )
     collection_method: str | None = Field(
         default=None,
-        description="Collection method accepted by the provider (e.g. charge_automatically)",
+        description=(
+            "Collection method accepted by the provider (e.g. "
+            "charge_automatically)"
+        ),
     )
     metadata: Mapping[str, Any] | None = Field(
         default=None, description="Metadata associated with the subscription"

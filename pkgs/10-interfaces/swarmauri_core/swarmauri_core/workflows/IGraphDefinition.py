@@ -1,7 +1,7 @@
 """Describe a graph independently of scheduling or transport."""
 
 from abc import ABC, abstractmethod
-from typing import Self, Any
+from typing import Self
 from .INodeDefinition import INodeDefinition
 from .IEdgeDefinition import IEdgeDefinition
 

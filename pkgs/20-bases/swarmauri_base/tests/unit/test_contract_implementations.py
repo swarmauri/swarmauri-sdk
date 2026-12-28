@@ -57,7 +57,8 @@ def test_implemented_capability(interface, implementation):
     assert contract in base.__bases__
     assert not isabstract(base)
     # Each data contract exposes the same field through its abstract accessor.
-    # Bypass validation here so the sentinel tests identity for every field type.
+    # Bypass validation here so the sentinel tests identity
+    # for every field type.
     for method in contract.__abstractmethods__:
         if method.startswith("get_"):
             field = method.removeprefix("get_")

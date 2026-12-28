@@ -7,7 +7,7 @@ from swarmauri_core.billing import IBillingRecord
 
 
 def prepare_record(cls, data: Any) -> Any:
-    """Translate a provider type and validate nested payloads as typed fields."""
+    """Validate provider types and nested billing fields."""
     if not isinstance(data, Mapping):
         return data
     data = dict(data)

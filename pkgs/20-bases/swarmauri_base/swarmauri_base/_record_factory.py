@@ -1,4 +1,4 @@
-"""Resolve concrete record constructors without importing implementation packages."""
+"""Resolve record constructors by entry point."""
 
 from functools import cache
 from importlib.metadata import entry_points
@@ -14,7 +14,7 @@ def record_factory(base: type[T], group: str) -> type[T]:
     matches = tuple(entry_points(group=group, name=name))
     if len(matches) != 1:
         raise LookupError(
-            f"Expected one installed {group}:{name} record provider, found {len(matches)}"
+            f"Expected one {group}:{name} provider, got {len(matches)}"
         )
     factory = matches[0].load()
     if (

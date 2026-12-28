@@ -1,7 +1,7 @@
 """Bind a graph-local node to a service-registry name."""
 
 from abc import ABC, abstractmethod
-from typing import Self, Any
+from typing import Self
 
 
 class INodeDefinition(ABC):

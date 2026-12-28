@@ -65,7 +65,7 @@ from swarmauri.plugin_citizenship_registry import PluginCitizenshipRegistry
             "swarmauri_measurementrecords_default",
         ),
         (
-            "swarmauri.confusion_matrixs",
+            "swarmauri.confusion_matrices",
             "ConfusionMatrix",
             "swarmauri_measurementrecords_default",
         ),
@@ -110,12 +110,12 @@ from swarmauri.plugin_citizenship_registry import PluginCitizenshipRegistry
             "swarmauri_provenancerecords_default",
         ),
         (
-            "swarmauri.provenance_capabilitieses",
+            "swarmauri.provenance_capabilities",
             "ProvenanceCapabilities",
             "swarmauri_provenancerecords_default",
         ),
         (
-            "swarmauri.verification_policys",
+            "swarmauri.verification_policies",
             "VerificationPolicy",
             "swarmauri_provenancerecords_default",
         ),

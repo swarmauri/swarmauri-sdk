@@ -24,7 +24,7 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 [project.entry-points."swarmauri.measurement_results"]
 MeasurementResult = "swarmauri_measurementrecords_default:MeasurementResult"
 
-[project.entry-points."swarmauri.confusion_matrixs"]
+[project.entry-points."swarmauri.confusion_matrices"]
 ConfusionMatrix = "swarmauri_measurementrecords_default:ConfusionMatrix"
 
 [project.entry-points."swarmauri.observations"]

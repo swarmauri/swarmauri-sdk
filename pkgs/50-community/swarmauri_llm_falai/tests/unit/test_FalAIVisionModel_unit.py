@@ -42,9 +42,7 @@ def test_ubc_type(falai_vision_model):
 def test_serialization(falai_vision_model):
     assert (
         falai_vision_model.id
-        == FalVLM.model_validate_json(
-            falai_vision_model.model_dump_json()
-        ).id
+        == FalVLM.model_validate_json(falai_vision_model.model_dump_json()).id
     )
 
 

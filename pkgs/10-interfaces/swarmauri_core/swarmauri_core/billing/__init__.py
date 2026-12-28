@@ -7,7 +7,7 @@ from abc import ABC
 from .IBalanceRef import IBalanceRef
 from .IBalanceTransfers import IBalanceTransfers
 from .IBillingProvider import IBillingProvider
-from .IBillingRecord import IBillingRecord
+from .IBillingRecord import IBillingRecord as IBillingRecord
 from .IBillingRef import IBillingRef
 from .IBillingSpec import IBillingSpec
 from .ICheckoutIntentRef import ICheckoutIntentRef

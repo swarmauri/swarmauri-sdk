@@ -167,7 +167,7 @@ Import ConfusionMatrix from `swarmauri_measurementrecords_default`.
 ### Entry Points
 
 <!-- readme-standards:begin entry-points -->
-- `swarmauri.confusion_matrixs` → `ConfusionMatrix` → `swarmauri_measurementrecords_default:ConfusionMatrix`
+- `swarmauri.confusion_matrices` → `ConfusionMatrix` → `swarmauri_measurementrecords_default:ConfusionMatrix`
 - `swarmauri.measurement_results` → `MeasurementResult` → `swarmauri_measurementrecords_default:MeasurementResult`
 - `swarmauri.observations` → `Observation` → `swarmauri_measurementrecords_default:Observation`
 <!-- readme-standards:end entry-points -->

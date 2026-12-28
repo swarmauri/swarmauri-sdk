@@ -61,7 +61,7 @@ class DetachedProvenanceBase(ProvenanceBase):
         policy = (
             policy
             or record_factory(
-                VerificationPolicyBase, "swarmauri.verification_policys"
+                VerificationPolicyBase, "swarmauri.verification_policies"
             )()
         )
         try:

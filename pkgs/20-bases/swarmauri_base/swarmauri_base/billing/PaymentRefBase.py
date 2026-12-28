@@ -36,7 +36,10 @@ class PaymentRefBase(IPaymentRef, ComponentBase):
     )
     amount_minor: int | None = Field(
         default=None,
-        description="Amount associated with the payment in the smallest currency denomination",
+        description=(
+            "Amount associated with the payment in the "
+            "smallest currency denomination"
+        ),
     )
     currency: str | None = Field(
         default=None, description="Currency code for the payment"

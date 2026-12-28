@@ -13,4 +13,4 @@ class IKeyReferenceResolver(Protocol):
         *,
         include_secret: bool = False,
     ) -> ICryptoKeyRef:
-        """Resolve an opaque key reference into a :class:`ICryptoKeyRef` instance."""
+        """Resolve an opaque key reference into a ICryptoKeyRef instance."""

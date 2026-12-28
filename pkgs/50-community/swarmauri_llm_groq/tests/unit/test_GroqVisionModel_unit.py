@@ -1,6 +1,6 @@
 import pytest
 import os
-from swarmauri_llm_groq import GroqVLM as LLM
+from swarmauri_llm_groq import GroqVisionModel as LLM
 from swarmauri_standard.conversations.Conversation import Conversation
 
 from swarmauri_standard.messages.HumanMessage import HumanMessage
@@ -56,7 +56,7 @@ def test_ubc_resource(groq_model):
 @pytest.mark.timeout(5)
 @pytest.mark.unit
 def test_ubc_type(groq_model):
-    assert groq_model.type == "GroqVLM"
+    assert groq_model.type == "GroqVisionModel"
 
 
 @pytest.mark.timeout(5)

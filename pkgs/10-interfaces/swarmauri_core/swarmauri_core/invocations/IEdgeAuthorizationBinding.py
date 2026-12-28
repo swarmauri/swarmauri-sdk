@@ -1,7 +1,7 @@
 """Configure an edge's caller, target and permission ceiling."""
 
 from abc import ABC, abstractmethod
-from typing import Self, Any
+from typing import Self
 from swarmauri_core.permissions import IPermission
 
 

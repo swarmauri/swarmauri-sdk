@@ -11,7 +11,7 @@ class IKeyProvider(ABC):
     """Stable, minimal surface for key lifecycle and randomness/KDF utilities.
 
     Implementations MUST populate the ``fingerprint`` attribute on returned
-    :class:`~swarmauri_core.crypto.types.ICryptoKeyRef` instances. The fingerprint is
+    ICryptoKeyRef instances. The fingerprint is
         a
     provider-defined stable identifier derived from the key's material or
     public
@@ -24,7 +24,7 @@ class IKeyProvider(ABC):
 
     @abstractmethod
     async def create_key(self, spec: IKeySpec) -> ICryptoKeyRef:
-        """Generate a new key and return a :class:`ICryptoKeyRef`."""
+        """Generate a new key and return a ICryptoKeyRef."""
 
     @abstractmethod
     async def import_key(
@@ -34,7 +34,7 @@ class IKeyProvider(ABC):
         *,
         public: bytes | None = None,
     ) -> ICryptoKeyRef:
-        """Import an existing key and return its :class:`ICryptoKeyRef`."""
+        """Import an existing key and return its ICryptoKeyRef."""
 
     @abstractmethod
     async def rotate_key(
@@ -54,7 +54,7 @@ class IKeyProvider(ABC):
         *,
         include_secret: bool = False,
     ) -> ICryptoKeyRef:
-        """Fetch a :class:`ICryptoKeyRef` for the given key id/version."""
+        """Fetch a ICryptoKeyRef for the given key id/version."""
 
     @abstractmethod
     async def list_versions(self, kid: str) -> tuple[int, ...]:

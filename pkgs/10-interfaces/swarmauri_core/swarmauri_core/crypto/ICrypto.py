@@ -36,7 +36,7 @@ Notes
 -----
 - AEAD nonces must obey each algorithm's requirements (e.g., 12 bytes for
   AES-GCM).
-- Providers MAY enforce ExportPolicy/KeyUse constraints carried in ICryptoKeyRef.
+- Providers may enforce the export and usage policies on a key.
 """
 
 from __future__ import annotations
@@ -93,7 +93,7 @@ class ICrypto(ABC):
         AEAD-encrypt 'pt' with the provided DEK 'key'.
 
         Parameters:
-          key   : ICryptoKeyRef for a data-encryption key (DEK) usable with 'alg'.
+          key   : DEK reference for 'alg'.
           pt    : plaintext bytes.
           alg   : AEAD algorithm identifier; if None, provider chooses a
           default.

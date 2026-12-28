@@ -6,7 +6,7 @@ from functools import cache
 
 @cache
 def domain_fields(contract: type) -> tuple[str, ...]:
-    """The contract declares domain fields in their original constructor order."""
+    """Return domain fields in constructor order."""
     return tuple(get_annotations(contract))
 
 

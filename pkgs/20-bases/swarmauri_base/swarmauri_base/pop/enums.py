@@ -6,6 +6,7 @@ from enum import Enum, Flag, auto
 class PoPKind(str, Enum):
     """Supported proof-of-possession scheme identifiers."""
 
+    WIMSE = "wimse"
     JWT_DPoP = "jwtpop"
     CWT = "cwtpop"
     X509 = "x509pop"
