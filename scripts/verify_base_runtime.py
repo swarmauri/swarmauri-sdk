@@ -2,7 +2,6 @@
 
 import asyncio
 import inspect
-import os
 import pkgutil
 from importlib import import_module
 from importlib.util import find_spec
@@ -50,11 +49,10 @@ class Policy(ToolExecutionPolicy):
 def verify_component_bases():
     """Check registration and MRO in the isolated base-only installation."""
     seen = set()
+    modules = set()
     for info in pkgutil.walk_packages(swarmauri_base.__path__, "swarmauri_base."):
-        # Match StorageAdapterBase's platform guard for the Win32 helper.
-        if os.name != "nt" and info.name == "swarmauri_base.storage._windows_upload":
-            continue
         module = import_module(info.name)
+        modules.add(module.__name__)
         for name, cls in vars(module).items():
             if not (
                 name.endswith("Base")
@@ -72,6 +70,8 @@ def verify_component_bases():
                     assert cls.__mro__.index(parent) < cls.__mro__.index(
                         ComponentBase
                     ), name
+    # The Windows helper must remain discoverable even on non-Windows hosts.
+    assert "swarmauri_base.storage._windows_upload" in modules
     assert {
         "ToolExecutorBase",
         "ModelCapabilitiesBase",
