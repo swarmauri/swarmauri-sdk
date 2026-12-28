@@ -1,12 +1,12 @@
 [project]
-name = "swarmauri_agent_wimse"
-version = "0.1.1"
-description = "Run a WIMSE-authenticated research agent with a delegated file read tool."
+name = "swarmauri_agent_missingness"
+version = "0.1.0"
+description = "Evaluate missing data, work evidence, steps and SDK package declarations."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11,<3.16"
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
-keywords = ["swarmauri", "wimse", "agent", "proof-of-possession", "delegation"]
+keywords = ["swarmauri", "agents", "missingness", "data completeness", "evidence", "package validation", "entry points"]
 classifiers = [
     "Development Status :: 1 - Planning",
     "Programming Language :: Python :: 3.11",
@@ -14,45 +14,19 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
-    "License :: OSI Approved :: Apache Software License",
 ]
-dependencies = [
-    "swarmauri_agent_tool>=0.1.0,<0.2",
-
-    "swarmauri_base>=0.11.8,<0.12",
-    "swarmauri_standard>=0.11.2,<0.12",
-    "pydantic>=2",
-    "tba-profile-workload-credential-wimse-wit==0.4.0.dev3",
-    "tba-profile-workload-proof-wimse-http-signature==0.4.0.dev2",
-    "tba-provider-jose-cryptography==0.4.0.dev3",
-    "tba-concrete-jwt==0.4.0.dev2",
-]
+dependencies = ["swarmauri_base>=0.11.6,<0.12", "swarmauri_evaluator_missingness>=0.1.0,<0.2", "pydantic>=2.10,<3"]
+license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
 Repository = "https://github.com/swarmauri/swarmauri-sdk"
 
 [project.entry-points."swarmauri.agents"]
-WimseResearchAgent = "swarmauri_agent_wimse:WimseResearchAgent"
-
-[project.entry-points."swarmauri.tools"]
-WimseFileTool = "swarmauri_agent_wimse:WimseFileTool"
+MissingnessAgent = "swarmauri_agent_missingness:MissingnessAgent"
 
 [tool.uv.sources]
-swarmauri_agent_simpleconversation = { workspace = true }
-swarmauri_agent_tool = { workspace = true }
-swarmauri_llm_openai = { workspace = true }
 swarmauri_base = { workspace = true }
-swarmauri_standard = { workspace = true }
-
-[build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
-
-[dependency-groups]
-dev = [
-    "swarmauri_agent_simpleconversation>=0.1.0,<0.2",
-    "swarmauri_llm_openai",
-"pytest>=8.0", "ruff>=0.9.9"]
+swarmauri_evaluator_missingness = { workspace = true }
 
 [tool.readme_standards]
 policy = "package-guide-v1"
@@ -61,25 +35,25 @@ brand = "swarmauri"
 brand_catalog = "../../../tools/readme/brands.toml"
 repository = "https://github.com/swarmauri/swarmauri-sdk"
 ref = "master"
-package_path = "pkgs/40-standards/swarmauri_agent_wimse"
-layer = "standards"
+package_path = "pkgs/50-community/swarmauri_agent_missingness"
+layer = "community"
 lifecycle = "active"
 license_file = "LICENSE"
 notice_file = "NOTICE"
 
 [tool.readme_standards.distributions.pypi]
-name = "swarmauri_agent_wimse"
+name = "swarmauri_agent_missingness"
 published = false
 
 [tool.readme_standards.examples.quick_start]
 source = "docs/readme/quick_start.py"
-test = "tests/unit/test_nine_hop_native.py"
+test = "tests/unit/test_readme_sources.py"
 language = "python"
 expected_exit_code = 0
 
 [tool.readme_standards.examples.usage]
 source = "docs/readme/usage.py"
-test = "tests/unit/test_nine_hop_native.py"
+test = "tests/unit/test_readme_sources.py"
 language = "python"
 expected_exit_code = 0
 
@@ -88,12 +62,12 @@ label = "CI gate"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 
 [tool.readme_standards.statuses.tests]
-label = "package tests"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_wimse/tests/unit/test_nine_hop_native.py"
+label = "example source"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_agent_missingness/tests/unit/test_readme_sources.py"
 
 [tool.readme_standards.statuses.certification]
 label = "not certified"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_agent_wimse/README.md#certification-status"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_agent_missingness/README.md#certification-status"
 
 [tool.readme_standards.statuses.governance]
 label = "repository policy"
@@ -102,3 +76,17 @@ url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLIC
 [tool.readme_standards.statuses.evidence]
 label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= '3.11'"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["unit: Unit tests", "i9n: Integration tests"]
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+include = [{path = "docs/readme/*.py", format = "sdist"}, {path = "tests/unit/*.py", format = "sdist"}]

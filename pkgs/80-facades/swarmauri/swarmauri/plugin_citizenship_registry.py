@@ -466,10 +466,6 @@ class PluginCitizenshipRegistry:
         "swarmauri.tools.VaultStatusTool": (
             "swarmauri_toolkit_gsvault.tools.VaultStatusTool"
         ),
-        "swarmauri.agents.WimseResearchAgent": (
-            "swarmauri_agent_wimse.WimseResearchAgent"
-        ),
-        "swarmauri.tools.WimseFileTool": "swarmauri_agent_wimse.WimseFileTool",
         "swarmauri.executions.DefaultExecutionController": (
             "swarmauri_execution_default.DefaultExecutionController"
         ),
@@ -490,9 +486,6 @@ class PluginCitizenshipRegistry:
         ),
         "swarmauri.agents.ExecutionAgent": (
             "swarmauri_agent_execution.ExecutionAgent"
-        ),
-        "swarmauri.agents.MissingnessAgent": (
-            "swarmauri_agent_missingness.MissingnessAgent"
         ),
         "swarmauri.agents.SupervisorAgent": (
             "swarmauri_agent_supervisor.SupervisorAgent"
@@ -1611,12 +1604,6 @@ class PluginCitizenshipRegistry:
         "swarmauri.embeddings.Doc2VecEmbedding": (
             "swarmauri_embedding_doc2vec.Doc2VecEmbedding"
         ),
-        "swarmauri.tools.MatplotlibCsvTool": (
-            "swarmauri_tool_matplotlib.MatplotlibCsvTool"
-        ),
-        "swarmauri.tools.MatplotlibTool": (
-            "swarmauri_tool_matplotlib.MatplotlibTool"
-        ),
         "swarmauri.tools.SkillExecutionTool": (
             "swarmauri_tool_skill_execution.SkillExecutionTool"
         ),
@@ -1697,6 +1684,19 @@ class PluginCitizenshipRegistry:
     }
     _KNOWN_GROUPS_CACHE: set[str] | None = None
     SECOND_CLASS_REGISTRY: dict[str, str] = {
+        "swarmauri.agents.WimseResearchAgent": (
+            "swarmauri_agent_wimse.WimseResearchAgent"
+        ),
+        "swarmauri.tools.WimseFileTool": "swarmauri_agent_wimse.WimseFileTool",
+        "swarmauri.agents.MissingnessAgent": (
+            "swarmauri_agent_missingness.MissingnessAgent"
+        ),
+        "swarmauri.tools.MatplotlibCsvTool": (
+            "swarmauri_tool_matplotlib.MatplotlibCsvTool"
+        ),
+        "swarmauri.tools.MatplotlibTool": (
+            "swarmauri_tool_matplotlib.MatplotlibTool"
+        ),
         "swarmauri.storage_adapters.MinioStorageAdapter": (
             "swarmauri_storage_minio.MinioStorageAdapter"
         ),
