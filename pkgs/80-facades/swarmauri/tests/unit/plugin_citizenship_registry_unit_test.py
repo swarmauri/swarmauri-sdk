@@ -179,3 +179,29 @@ def test_bounded_models_are_community_providers(model):
     assert registry[f"swarmauri.models.{model}"] == (
         f"swarmauri_model_{package}.{model}"
     )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "namespace,name,package",
+    [
+        ("tools", "SignImageTool", "swarmauri_tool_signimage"),
+        ("tools", "VerifyImageTool", "swarmauri_tool_verifyimage"),
+        (
+            "skills",
+            "ImageVerificationSkill",
+            "swarmauri_skill_image_verification",
+        ),
+    ],
+)
+def test_image_component_citizenship(namespace, name, package):
+    key = f"swarmauri.{namespace}.{name}"
+    registry = PluginCitizenshipRegistry
+    first = registry.FIRST_CLASS_REGISTRY
+    second = registry.SECOND_CLASS_REGISTRY
+    expected, other = (
+        (second, first) if namespace == "tools" else (first, second)
+    )
+    assert expected[key] == f"{package}.{name}"
+    assert key not in other
+    assert key not in registry.THIRD_CLASS_REGISTRY

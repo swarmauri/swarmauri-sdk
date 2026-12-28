@@ -49,6 +49,7 @@ requires-dist = ["numpy>=1.18.5", "scipy>=1.7.0", "smart_open>=1.8.1"]
 
 [tool.uv.workspace]
 members = [
+    "40-standards/media_signer",
     "40-standards/swarmauri_toolkit_gsvault",
     "40-standards/swarmauri_authenticator_tba",
     "40-standards/swarmauri_vault_gsvault",
@@ -390,6 +391,7 @@ members = [
     "50-community/swarmauri_parser_slate",
     "50-community/swarmauri_parser_textblob",
     "50-community/swarmauri_signing_dsse",
+    "50-community/swarmauri_signing_openbao",
     "50-community/swarmauri_state_clipboard",
     "50-community/swarmauri_storage_floo",
     "50-community/swarmauri_tests_griffe",
@@ -403,6 +405,8 @@ members = [
     "50-community/swarmauri_tool_entityrecognition",
     "50-community/swarmauri_tool_findfile",
     "50-community/swarmauri_tool_folium",
+    "50-community/swarmauri_tool_signimage",
+    "50-community/swarmauri_tool_verifyimage",
     "50-community/swarmauri_tool_getclassinfo",
     "50-community/swarmauri_tool_getmethodsignature",
     "50-community/swarmauri_tool_queryimagevectorstore",
@@ -516,11 +520,9 @@ members = [
     "60-plugins/embedded_signer",
     "60-plugins/EmbedXMP",
     "60-plugins/example_plugin",
-    "60-plugins/media_signer",
     "60-plugins/swarmauri_tool_inspectcontent",
     "60-plugins/swarmauri_tool_signcontent",
     "60-plugins/swarmauri_tool_verifycontent",
-    "60-plugins/swarmauri_tool_signimage",
     "60-plugins/swarmauri_toolkit_image",
     "60-plugins/swarmauri_agent_image_tool",
     "60-plugins/swarmauri_agent_image_skill",
@@ -785,6 +787,7 @@ members = [
     "40-standards/swarmauri_skill_dummy_local",
     "40-standards/swarmauri_skill_image_generation",
     "40-standards/swarmauri_skill_image_signing",
+    "40-standards/swarmauri_skill_image_verification",
     "40-standards/swarmauri_skill_filesystem",
     "40-standards/swarmauri_skill_local",
     "40-standards/swarmauri_signing_ca",
@@ -1256,6 +1259,7 @@ swarmauri_tool_inspectcontent = { workspace = true }
 swarmauri_tool_signcontent = { workspace = true }
 swarmauri_tool_verifycontent = { workspace = true }
 swarmauri_tool_signimage = { workspace = true }
+swarmauri_tool_verifyimage = { workspace = true }
 swarmauri_toolkit_image = { workspace = true }
 swarmauri_agent_image_tool = { workspace = true }
 swarmauri_agent_image_skill = { workspace = true }
@@ -1548,12 +1552,14 @@ swarmauri_skill_dummy_filesystem = { workspace = true }
 swarmauri_skill_dummy_local = { workspace = true }
 swarmauri_skill_image_generation = { workspace = true }
 swarmauri_skill_image_signing = { workspace = true }
+swarmauri_skill_image_verification = { workspace = true }
 swarmauri_skill_filesystem = { workspace = true }
 swarmauri_skill_local = { workspace = true }
 swarmauri_signing_ca = { workspace = true }
 swarmauri_signing_cms = { workspace = true }
 swarmauri_signing_dpop = { workspace = true }
 swarmauri_signing_dsse = { workspace = true }
+swarmauri_signing_openbao = { workspace = true }
 swarmauri_signing_ecdsa = { workspace = true }
 swarmauri_provenance_c2pa = { workspace = true }
 swarmauri_provenance_intoto = { workspace = true }

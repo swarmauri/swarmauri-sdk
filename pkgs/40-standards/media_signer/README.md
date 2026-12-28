@@ -3,24 +3,24 @@
 <!-- readme-standards:begin branding -->
 <p align="center"><a href="https://github.com/swarmauri/swarmauri-sdk"><img src="https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri.brand.theme.svg" alt="Swarmauri SDK" width="300"></a></p>
 <p align="center"><strong>MediaSigner</strong></p>
-<p align="center">Swarmauri signing facade plugin that aggregates registered SigningBase providers.</p>
+<p align="center">Sign and verify media through registered SigningBase providers.</p>
 <p align="center">
 <a href="https://pypi.org/project/MediaSigner/"><img alt="pypi: MediaSigner" src="https://img.shields.io/pypi/v/MediaSigner?labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/pyproject.toml"><img alt="Source version: 0.11.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.1&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/pyproject.toml"><img alt="Layer: plugins" src="https://img.shields.io/static/v1?label=Layer&amp;message=plugins&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/pyproject.toml"><img alt="Source version: 0.11.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.11.1&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/pyproject.toml"><img alt="Layer: standards" src="https://img.shields.io/static/v1?label=Layer&amp;message=standards&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/static/v1?label=License&amp;message=Apache-2.0&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/NOTICE"><img alt="Notice: attribution" src="https://img.shields.io/static/v1?label=Notice&amp;message=attribution&amp;labelColor=292421&amp;color=994525"></a>
 </p>
 <p align="center">
 <a href="https://pypi.org/project/MediaSigner/"><img alt="Monthly PyPI downloads: MediaSigner" src="https://img.shields.io/pypi/dm/MediaSigner?labelColor=292421&amp;color=08704E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/README.md"><img alt="README hits: MediaSigner" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/pkgs/60-plugins/media_signer/README.md.svg?label=README%20hits&amp;labelColor=292421&amp;color=08704E"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/README.md"><img alt="README hits: MediaSigner" src="https://hits.sh/github.com/swarmauri/swarmauri-sdk/pkgs/40-standards/media_signer/README.md.svg?label=README%20hits&amp;labelColor=292421&amp;color=08704E"></a>
 </p>
 <p align="center">
 <a href="https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"><img alt="README standards: CI gate" src="https://img.shields.io/static/v1?label=README%20standards&amp;message=CI%20gate&amp;labelColor=292421&amp;color=67437E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/tests/unit/test_readme_sources.py"><img alt="Tests: example source" src="https://img.shields.io/static/v1?label=Tests&amp;message=example%20source&amp;labelColor=292421&amp;color=67437E"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/README.md#certification-status"><img alt="Certification: not certified" src="https://img.shields.io/static/v1?label=Certification&amp;message=not%20certified&amp;labelColor=292421&amp;color=805500"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/tests/unit/test_readme_sources.py"><img alt="Tests: example source" src="https://img.shields.io/static/v1?label=Tests&amp;message=example%20source&amp;labelColor=292421&amp;color=67437E"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/README.md#certification-status"><img alt="Certification: not certified" src="https://img.shields.io/static/v1?label=Certification&amp;message=not%20certified&amp;labelColor=292421&amp;color=805500"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLICY.md"><img alt="Governance: repository policy" src="https://img.shields.io/static/v1?label=Governance&amp;message=repository%20policy&amp;labelColor=292421&amp;color=67437E"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"><img alt="Evidence: source and CI" src="https://img.shields.io/static/v1?label=Evidence&amp;message=source%20and%20CI&amp;labelColor=292421&amp;color=67437E"></a>
 </p>
@@ -33,28 +33,20 @@
 
 ### Summary
 
-MediaSigner packages the asynchronous `Signer` facade that orchestrates registered
-`SigningBase` providers. Moving the facade into a standalone plugin keeps the
-core standards library lightweight while still enabling drop-in discovery of
-specialised signers such as CMS, JWS, OpenPGP, PDF, and XMLDSig providers.
+The standard `MediaSigner` package exports `MediaSigner` and `MediaVerifier`.
+They dispatch signing and verification to registered `SigningBase` providers.
 
 ### Why This Package
 
-* **Separation of concerns** ? standards remain focused on common abstractions
-  while the plugin encapsulates optional dependencies.
-* **Explicit opt-in** ? downstream projects can install only the signing stacks
-  they need via the curated extras.
-* **Consistent ergonomics** ? usage matches the historical
-  `swarmauri_standard.signing.Signer` import, preserving existing tutorials and
-  code samples.
+Use a common async API across CMS, JWS, OpenPGP, PDF and XMLDSig providers.
 
 ### When to Use
 
-Choose `MediaSigner` when your integration needs swarmauri signing facade plugin that aggregates registered SigningBase providers. Match the imports below to your application boundary and install its declared dependencies before using the example.
+Choose this package when the caller selects a signature format at runtime.
 
 ### Features
 
-- **Unified signing faÃ§ade** ? talk to every installed `SigningBase` through a
+- **Unified signing facade** ? talk to every installed `SigningBase` through a
   single async API that automatically discovers entry-point contributions.
 - **Format-aware routing** ? delegates signing and verification to the provider
   registered for a format token such as `jws`, `pdf`, or `xmld`.
@@ -67,7 +59,7 @@ Choose `MediaSigner` when your integration needs swarmauri signing facade plugin
 
 ### Non-Goals
 
-`MediaSigner` owns swarmauri signing facade plugin that aggregates registered SigningBase providers. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
+`MediaSigner` owns a common interface to registered signing providers. Its imports do not by themselves configure credentials, deploy a service, or certify the behavior of its consumers. Dependencies and neighboring packages retain their own documented responsibilities.
 
 ---
 
@@ -75,7 +67,7 @@ Choose `MediaSigner` when your integration needs swarmauri signing facade plugin
 
 ### Prerequisites
 
-Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-keyprovider-inmemory`, `cryptography`, `swarmauri-signing-cms`, `swarmauri-signing-jws`, `swarmauri-signing-openpgp`, `swarmauri-signing-pdf`, `swarmauri-signing-xmld`. Read the example’s inputs and service requirements before execution.
+Python `>=3.11,<3.16` is required. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/pyproject.toml) declares runtime dependencies including `swarmauri-core`, `swarmauri-base`, `swarmauri-keyprovider-inmemory`, `cryptography`, `swarmauri-signing-cms`, `swarmauri-signing-jws`, `swarmauri-signing-openpgp`, `swarmauri-signing-pdf`, `swarmauri-signing-xmld`. Read the example’s inputs and service requirements before execution.
 
 ### Installation
 
@@ -126,7 +118,7 @@ poetry add MediaSigner
 #### Example
 
 <!-- readme-standards:begin example.quick-start -->
-Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/docs/readme/quick_start.py).
+Source: [docs/readme/quick_start.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/docs/readme/quick_start.py).
 
 ```python
 import asyncio
@@ -172,7 +164,7 @@ and signature can be verified using the public key file.
 ### Common Workflows
 
 <!-- readme-standards:begin example.usage -->
-Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/docs/readme/usage.py).
+Source: [docs/readme/usage.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/docs/readme/usage.py).
 
 ```python
 import asyncio
@@ -236,7 +228,7 @@ for format_name in verifier.supported_formats():
 
 ### Configuration
 
-Configure `MediaSigner` through the APIs in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/MediaSigner/__init__.py); its [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/pyproject.toml) describes installation requirements, not an implicit service configuration. No additional package-global configuration contract is inferred from dependencies.
+Configure `MediaSigner` through the APIs in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/MediaSigner/__init__.py); its [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/pyproject.toml) describes installation requirements, not an implicit service configuration. No additional package-global configuration contract is inferred from dependencies.
 
 ### Error Handling
 
@@ -252,7 +244,7 @@ Use the explicit `MediaSigner` imports documented below and keep collaborator co
 
 ### What It Owns
 
-`MediaSigner` is located in `plugins` and owns swarmauri signing facade plugin that aggregates registered SigningBase providers. Source-declared APIs include `MediaSigner`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/pyproject.toml) records its direct dependency boundary.
+`MediaSigner` is located in `40-standards` and owns a common interface to registered signing providers. Source-declared APIs include `MediaSigner`. The [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/pyproject.toml) records its direct dependency boundary.
 
 ### Public API and Import Surfaces
 
@@ -260,7 +252,7 @@ Import namespace: `MediaSigner`.
 
 Import `MediaSigner` for signing and verification or `MediaVerifier` for verification.
 
-Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/MediaSigner/__init__.py) for exact signatures; this inventory does not designate every internal module as stable.
+Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/MediaSigner/__init__.py) for exact signatures; this inventory does not designate every internal module as stable.
 
 ### Entry Points
 
@@ -270,7 +262,7 @@ Inspect [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/
 
 ### Injected Dependencies
 
-The direct installation dependencies of `MediaSigner` are `swarmauri-core`, `swarmauri-base`, `swarmauri-keyprovider-inmemory`, `cryptography`, `swarmauri-signing-cms`, `swarmauri-signing-jws`, `swarmauri-signing-openpgp`, `swarmauri-signing-pdf`, `swarmauri-signing-xmld`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/MediaSigner/__init__.py).
+The direct installation dependencies of `MediaSigner` are `swarmauri-core`, `swarmauri-base`, `swarmauri-keyprovider-inmemory`, `cryptography`, `swarmauri-signing-cms`, `swarmauri-signing-jws`, `swarmauri-signing-openpgp`, `swarmauri-signing-pdf`, `swarmauri-signing-xmld`. These declarations do not imply automatic provider selection. Pass collaborators through the explicit constructors or call signatures in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/MediaSigner/__init__.py).
 
 ### Protocol Consumers
 
@@ -286,7 +278,7 @@ For `MediaSigner`, use the source-declared public interfaces (`MediaSigner`) whe
 
 ### Operational Requirements
 
-Operate `MediaSigner` according to its actual entry points and collaborators. The dependency and Python requirements in the [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/pyproject.toml) are prerequisites; deployment topology, credentials, and readiness remain the responsibility of the consuming application unless explicitly documented above.
+Operate `MediaSigner` according to its actual entry points and collaborators. The dependency and Python requirements in the [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/pyproject.toml) are prerequisites; deployment topology, credentials, and readiness remain the responsibility of the consuming application unless explicitly documented above.
 
 ### Health and Observability
 
@@ -294,7 +286,7 @@ This README does not establish a standalone health endpoint for `MediaSigner`. O
 
 ### Security and Resource Limits
 
-Apply the input, credential, and resource constraints implemented in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/MediaSigner/__init__.py). The `MediaSigner` README gate is a documentation check, not a security review or a substitute for the implementation’s limits and caller authorization.
+Apply the input, credential, and resource constraints implemented in [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/MediaSigner/__init__.py). The `MediaSigner` README gate is a documentation check, not a security review or a substitute for the implementation’s limits and caller authorization.
 
 ### Compatibility
 
@@ -308,11 +300,11 @@ This source version of `MediaSigner` declares Python `>=3.11,<3.16`. Consult its
 
 Run `python -m pytest tests/unit/test_readme_sources.py` from the `MediaSigner` package directory for the maintained example source checks (Python compilation and non-Python file presence). Existing package tests include:
 
-- [tests/test_media_signer_cli.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/tests/test_media_signer_cli.py)
-- [tests/test_media_signer_cms.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/tests/test_media_signer_cms.py)
-- [tests/test_media_signer_jws.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/tests/test_media_signer_jws.py)
-- [tests/test_media_signer_openpgp.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/tests/test_media_signer_openpgp.py)
-- [tests/test_media_signer_pdf.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/tests/test_media_signer_pdf.py)
+- [tests/test_media_signer_cli.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/tests/test_media_signer_cli.py)
+- [tests/test_media_signer_cms.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/tests/test_media_signer_cms.py)
+- [tests/test_media_signer_jws.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/tests/test_media_signer_jws.py)
+- [tests/test_media_signer_openpgp.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/tests/test_media_signer_openpgp.py)
+- [tests/test_media_signer_pdf.py](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/tests/test_media_signer_pdf.py)
 
 The repository README gate also checks the required heading tree, metadata, managed fragments, and referenced files.
 
@@ -322,7 +314,7 @@ No external certification is asserted for `MediaSigner` by this documentation mi
 
 ### Evidence
 
-The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml) records mechanical documentation results for its tested commit. The [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/MediaSigner/__init__.py) and example sources support the package-boundary description; external runtime behavior requires its own test evidence.
+The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml) records mechanical documentation results for its tested commit. The [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/MediaSigner/__init__.py) and example sources support the package-boundary description; external runtime behavior requires its own test evidence.
 
 ---
 
@@ -330,11 +322,11 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 ### Why
 
-**Why select this package?** `MediaSigner` provides swarmauri signing facade plugin that aggregates registered SigningBase providers; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
+**Why select this package?** `MediaSigner` provides a common interface to registered signing providers; use its own API boundary rather than assuming neighboring packages are bundled or configured automatically.
 
 ### How
 
-**How do I start?** Install or synchronize the environment under Getting Started, follow the maintained example for `MediaSigner`, and consult [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/MediaSigner/__init__.py) for the exact types and signatures involved.
+**How do I start?** Install or synchronize the environment under Getting Started, follow the maintained example for `MediaSigner`, and consult [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/MediaSigner/__init__.py) for the exact types and signatures involved.
 
 ### When
 
@@ -346,7 +338,7 @@ The [README standards CI](https://github.com/swarmauri/swarmauri-sdk/actions/wor
 
 ### More Documentation
 
-The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/master/CONTRIBUTING.md), [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/MediaSigner/__init__.py), and [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/pyproject.toml) provide the supporting context for `MediaSigner`. The [README policy](https://github.com/groupsum/readme-standards/blob/master/docs/outline.md) defines the common document structure.
+The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/master/CONTRIBUTING.md), [package source](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/MediaSigner/__init__.py), and [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/pyproject.toml) provide the supporting context for `MediaSigner`. The [README policy](https://github.com/groupsum/readme-standards/blob/master/docs/outline.md) defines the common document structure.
 
 ### Related Packages
 
@@ -364,15 +356,15 @@ The [repository contribution guide](https://github.com/swarmauri/swarmauri-sdk/b
 <!-- readme-standards:begin project-links -->
 - [Changelog](https://github.com/swarmauri/swarmauri-sdk/releases)
 - [Discussions](https://github.com/orgs/swarmauri/discussions)
-- [Documentation](https://github.com/swarmauri/swarmauri-sdk/tree/main/pkgs/60-plugins/media_signer#readme)
+- [Documentation](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/media_signer#readme)
 - [Homepage](https://github.com/swarmauri/swarmauri-sdk)
 - [Issues](https://github.com/swarmauri/swarmauri-sdk/issues)
-- [Source](https://github.com/swarmauri/swarmauri-sdk/tree/main/pkgs/60-plugins/media_signer)
+- [Source](https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/media_signer)
 - [pypi: MediaSigner](https://pypi.org/project/MediaSigner/)
 <!-- readme-standards:end project-links -->
 
-- Source: <https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/60-plugins/media_signer>
-- Documentation: <https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/60-plugins/media_signer#readme>
+- Source: <https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/media_signer>
+- Documentation: <https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/media_signer#readme>
 - Issues: <https://github.com/swarmauri/swarmauri-sdk/issues>
 - Releases: <https://github.com/swarmauri/swarmauri-sdk/releases>
 - Discussions: <https://github.com/orgs/swarmauri/discussions>
@@ -387,7 +379,7 @@ Follow the [contribution guide](https://github.com/swarmauri/swarmauri-sdk/blob/
 
 ### Development Setup
 
-Work from the `pkgs/60-plugins/media_signer` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.6` without resolving unrelated runtime packages.
+Work from the `pkgs/40-standards/media_signer` checkout. Synchronize its declared development environment with uv, then run the relevant package tests and `python -m pytest tests/unit/test_readme_sources.py`. The repository’s dedicated README job installs `readme-standards==0.1.6` without resolving unrelated runtime packages.
 
 ### Notes for Maintainers
 
@@ -419,7 +411,7 @@ materials matching the selected plugin.
 
 ### Ownership and Decision Making
 
-Changes to `MediaSigner` follow the maintainer review process of [swarmauri/swarmauri-sdk](https://github.com/swarmauri/swarmauri-sdk) and its contribution guide. Author attribution remains in the [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/pyproject.toml); this README does not assign new publishing or administrative authority.
+Changes to `MediaSigner` follow the maintainer review process of [swarmauri/swarmauri-sdk](https://github.com/swarmauri/swarmauri-sdk) and its contribution guide. Author attribution remains in the [manifest](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/pyproject.toml); this README does not assign new publishing or administrative authority.
 
 ### Standards and Policies
 
@@ -436,11 +428,11 @@ The `MediaSigner` source version is `0.11.1`.
 ### License
 
 <!-- readme-standards:begin license -->
-Licensed under `Apache-2.0`. See [LICENSE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/LICENSE).
+Licensed under `Apache-2.0`. See [LICENSE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/LICENSE).
 <!-- readme-standards:end license -->
 
 ### Notices
 
 <!-- readme-standards:begin notices -->
-See [NOTICE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/media_signer/NOTICE) for attribution.
+See [NOTICE](https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/media_signer/NOTICE) for attribution.
 <!-- readme-standards:end notices -->
