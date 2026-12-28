@@ -60,3 +60,15 @@ SubclassIntersection. Never import a class named by untrusted payload data.
 
 Provider secrets and live sessions remain local. Rebind credentials and
 start a new session after restoring public configuration.
+
+## Wire shapes and default implementations
+
+Import TextContent, ImageUrlContent and contentItem from
+swarmauri_specs.messages. Legacy values and base imports re-export the same
+objects. Python 3.11 uses a validation adapter in values because Pydantic
+requires the TypedDict backport there. Specs has no runtime dependencies.
+
+Use swarmauri_ratelimit_tokenbucket.TokenBucketRateLimit for token accounting
+and swarmauri_serviceregistry_default.ServiceRegistry for dictionary-backed
+service discovery. Implement the corresponding core operations in other
+backends. Base classes provide identity and configuration boundaries.

@@ -1,3 +1,4 @@
+from .content import ValidatedContent
 from typing import List, Literal, Optional
 
 from pydantic import Field
@@ -11,7 +12,7 @@ from .content import (
 
 
 class HumanMessage(Message):
-    content: Optional[str | List[contentItem]]
+    content: Optional[str | List[ValidatedContent]]
     role: str = Field(default="user")
     name: Optional[str] = None
     type: Literal["HumanMessage"] = "HumanMessage"

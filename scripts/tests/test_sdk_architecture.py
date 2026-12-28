@@ -176,7 +176,11 @@ def test_sdk_runtime_dependencies():
         "swarmauri_typing": set(),
         "swarmauri_specs": set(),
         "swarmauri_core": {"swarmauri_specs"},
-        "swarmauri_values": {"swarmauri_typing", "swarmauri_core"},
+        "swarmauri_values": {
+            "swarmauri_typing",
+            "swarmauri_specs",
+            "swarmauri_core",
+        },
         "swarmauri_base": {
             "swarmauri_typing",
             "swarmauri_core",

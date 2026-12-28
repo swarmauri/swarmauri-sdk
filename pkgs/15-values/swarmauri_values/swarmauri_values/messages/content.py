@@ -1,19 +1,19 @@
-"""Shared text and image content for message variants."""
+"""Legacy imports for message wire shapes owned by swarmauri_specs."""
 
-from typing import Dict, Union
+import sys
+from typing import TYPE_CHECKING
 
-from typing_extensions import TypedDict
+from swarmauri_specs.messages import ImageUrlContent, TextContent, contentItem
 
+__all__ = ["ImageUrlContent", "TextContent", "contentItem"]
 
-# Define specific content types
-class TextContent(TypedDict):
-    type: str
-    text: str
+if sys.version_info < (3, 12) and not TYPE_CHECKING:
+    # Pydantic needs the TypedDict backport on 3.11. Keep the public shapes
+    # identical and adapt only the validation annotation from their fields.
+    from typing_extensions import TypedDict
 
-
-class ImageUrlContent(TypedDict):
-    type: str
-    image_url: str | Dict
-
-
-contentItem = Union[TextContent, ImageUrlContent]
+    _text = TypedDict("TextContent", TextContent.__annotations__)
+    _image = TypedDict("ImageUrlContent", ImageUrlContent.__annotations__)
+    ValidatedContent = _text | _image
+else:
+    ValidatedContent = contentItem

@@ -36,3 +36,7 @@ class IServiceRegistry(ABC):
         """
         Update the details of the service with the given name.
         """
+
+    @abstractmethod
+    def get_services(self) -> list[str]:
+        """Return the registered service names."""

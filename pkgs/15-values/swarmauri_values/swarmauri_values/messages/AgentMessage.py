@@ -1,8 +1,8 @@
+from .content import ValidatedContent
 from typing import Any, List, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .content import contentItem
 from .Message import Message
 
 
@@ -17,7 +17,7 @@ class UsageData(BaseModel):
 
 
 class AgentMessage(Message):
-    content: Optional[str | List[contentItem]] = None
+    content: Optional[str | List[ValidatedContent]] = None
     role: str = Field(default="assistant")
     tool_calls: Optional[List[Any]] = None
     name: Optional[str] = None
