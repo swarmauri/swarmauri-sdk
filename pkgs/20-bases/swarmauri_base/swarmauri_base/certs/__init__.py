@@ -2,4 +2,8 @@
 
 from .CertServiceBase import CertServiceBase
 
-__all__ = ["CertServiceBase"]
+from .CertificateEnrollmentBase import CertificateEnrollmentBase
+
+from .EnrollmentStatus import EnrollmentStatus
+
+__all__ = ["EnrollmentStatus", "CertServiceBase", "CertificateEnrollmentBase"]

@@ -2,11 +2,14 @@ from __future__ import annotations
 
 from typing import Any, Dict, Iterable, Literal, Mapping, Optional, Sequence
 
+from datetime import UTC, datetime
 import httpx
+from cryptography.hazmat.primitives import hashes
+from .status import verify_status
 from cryptography import x509
 from cryptography.hazmat.backends import default_backend
 from cryptography.hazmat.primitives import serialization
-from cryptography.x509.ocsp import OCSPRequestBuilder, load_der_ocsp_response
+from cryptography.x509.ocsp import OCSPRequestBuilder
 
 from swarmauri_base.certs.CertServiceBase import CertServiceBase
 
@@ -73,42 +76,58 @@ class OcspVerifyService(CertServiceBase):
         except x509.ExtensionNotFound:
             ocsp_urls = []
 
-        if not ocsp_urls:
-            return {
-                "valid": False,
-                "reason": "no_ocsp_url",
-                "ocsp_checked": False,
-            }
-
-        builder = OCSPRequestBuilder().add_certificate(
-            cert_obj, issuer_obj, cert_obj.signature_hash_algorithm
-        )
-        req = builder.build()
-        der_req = req.public_bytes(serialization.Encoding.DER)
-        url = ocsp_urls[0]
-
-        async with httpx.AsyncClient(timeout=10.0) as client:
-            resp = await client.post(
-                url,
-                content=der_req,
-                headers={"Content-Type": "application/ocsp-request"},
+        options = opts or {}
+        if not check_revocation or options.keys() - {
+            "response_der",
+            "responder_url",
+        }:
+            raise ValueError("Expected OCSP verification options")
+        raw = options.get("response_der")
+        if raw is None:
+            if not ocsp_urls:
+                return {
+                    "valid": False,
+                    "reason": "no_ocsp_url",
+                    "ocsp_checked": False,
+                }
+            # A certificate is not authorization to access arbitrary URLs.
+            url = options.get("responder_url")
+            if not url or url not in ocsp_urls:
+                raise ValueError(
+                    "Explicit trusted OCSP responder URL required"
+                )
+            cert_obj.verify_directly_issued_by(issuer_obj)
+            req = (
+                OCSPRequestBuilder()
+                .add_certificate(cert_obj, issuer_obj, hashes.SHA256())
+                .build()
             )
-            resp.raise_for_status()
-            ocsp_resp = load_der_ocsp_response(resp.content)
-
-        status = ocsp_resp.certificate_status
-        result: Dict[str, Any] = {
-            "valid": status == x509.ocsp.OCSPCertStatus.GOOD,
-            "reason": None
-            if status == x509.ocsp.OCSPCertStatus.GOOD
-            else str(status),
-            "ocsp_checked": True,
-            "this_update": ocsp_resp.this_update.timestamp(),
-            "next_update": ocsp_resp.next_update.timestamp()
-            if ocsp_resp.next_update
-            else None,
-        }
-        return result
+            async with httpx.AsyncClient(
+                timeout=10, trust_env=False
+            ) as client:
+                async with client.stream(
+                    "POST",
+                    url,
+                    content=req.public_bytes(serialization.Encoding.DER),
+                    headers={
+                        "Content-Type": "application/ocsp-request",
+                        "Accept-Encoding": "identity",
+                    },
+                ) as resp:
+                    if resp.status_code != 200:
+                        raise ValueError("OCSP request failed")
+                    payload = bytearray()
+                    async for chunk in resp.aiter_raw():
+                        if len(payload) + len(chunk) > 1024 * 1024:
+                            raise ValueError("OCSP response too large")
+                        payload.extend(chunk)
+                    raw = bytes(payload)
+        now = (
+            datetime.now(UTC)
+            if check_time is None
+            else datetime.fromtimestamp(check_time, UTC)
+        )
+        return verify_status(cert_obj, issuer_obj, raw, now)
 
     async def parse_cert(
         self,

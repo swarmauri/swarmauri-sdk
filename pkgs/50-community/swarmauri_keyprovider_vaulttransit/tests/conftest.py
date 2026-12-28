@@ -27,7 +27,7 @@ class FakeTransit:
     def export_key(
         self, name: str, key_type: str, version: str | None, mount_point: str
     ) -> dict:
-        return {"data": {"keys": {"1": self._pem.decode()}}}
+        pytest.fail("Public lookup must not request a key export")
 
     def create_key(self, **kwargs: Any) -> None:  # pragma: no cover - not used
         pass
