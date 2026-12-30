@@ -1,0 +1,3579 @@
+{
+  "platform": "Windows",
+  "python": "3.12.13",
+  "images": 16,
+  "versions": {
+    "torch": "2.9.1+cpu",
+    "torchvision": "0.24.1+cpu",
+    "lpips": "0.1.4",
+    "pytorch-msssim": "1.0.0",
+    "rapidocr-onnxruntime": "1.4.4",
+    "pillow": "13.0.0",
+    "numpy": "2.5.5",
+    "scikit-image": "0.26.0"
+  },
+  "visible": {
+    "background": {
+      "scores": {
+        "contrast": 0.04704810251986085,
+        "regional_coverage": 1.0,
+        "tile_uniformity": 0.5907695070701573,
+        "readability": 0.6326388888888889,
+        "opacity_consistency": 0.9996078431372549
+      },
+      "calibration": {
+        "background": 0.9996078431372549
+      },
+      "rows": [
+        {
+          "file": "val2017/000000000139.jpg",
+          "scores": {
+            "contrast": 0.041897821608479935,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5884040930193171,
+            "readability": 0.8888888888888888
+          },
+          "transcript": "WARMAURI"
+        },
+        {
+          "file": "val2017/000000000285.jpg",
+          "scores": {
+            "contrast": 0.04697377440402142,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5887629295037224,
+            "readability": 0.0
+          },
+          "transcript": ""
+        },
+        {
+          "file": "val2017/000000000632.jpg",
+          "scores": {
+            "contrast": 0.046422320445335806,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5888314981820002,
+            "readability": 0.8888888888888888
+          },
+          "transcript": "SWARMAUR"
+        },
+        {
+          "file": "val2017/000000000724.jpg",
+          "scores": {
+            "contrast": 0.047401982125022404,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5912963390075927,
+            "readability": 0.8888888888888888
+          },
+          "transcript": "SWARMAUR"
+        },
+        {
+          "file": "val2017/000000000776.jpg",
+          "scores": {
+            "contrast": 0.04516221814396257,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5863422346239471,
+            "readability": 0.0
+          },
+          "transcript": "a"
+        },
+        {
+          "file": "val2017/000000000785.jpg",
+          "scores": {
+            "contrast": 0.05367784102888467,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5891419377407936,
+            "readability": 0.8888888888888888
+          },
+          "transcript": "SWARMAUR"
+        },
+        {
+          "file": "val2017/000000000802.jpg",
+          "scores": {
+            "contrast": 0.04387645210830514,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5918155091849535,
+            "readability": 0.9
+          },
+          "transcript": "SWWARMAURI"
+        },
+        {
+          "file": "val2017/000000000872.jpg",
+          "scores": {
+            "contrast": 0.047421741750984236,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5903043248371914,
+            "readability": 0.0
+          },
+          "transcript": ""
+        },
+        {
+          "file": "val2017/000000000885.jpg",
+          "scores": {
+            "contrast": 0.045689393601829865,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5952145574683371,
+            "readability": 0.8888888888888888
+          },
+          "transcript": "SWARMAUR"
+        },
+        {
+          "file": "val2017/000000001000.jpg",
+          "scores": {
+            "contrast": 0.04497543735044686,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5917358817374405,
+            "readability": 0.0
+          },
+          "transcript": ""
+        },
+        {
+          "file": "val2017/000000001268.jpg",
+          "scores": {
+            "contrast": 0.053411429755089265,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5909875470331021,
+            "readability": 0.0
+          },
+          "transcript": ""
+        },
+        {
+          "file": "val2017/000000001296.jpg",
+          "scores": {
+            "contrast": 0.046021231918376704,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.597289204733652,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001353.jpg",
+          "scores": {
+            "contrast": 0.04902854328349101,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5980569155962008,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001425.jpg",
+          "scores": {
+            "contrast": 0.05132715887425443,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5849132375152496,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001490.jpg",
+          "scores": {
+            "contrast": 0.04605066427442437,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.59137158259072,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001503.jpg",
+          "scores": {
+            "contrast": 0.04343162964486494,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5878443203482968,
+            "readability": 0.7777777777777778
+          },
+          "transcript": "SANRMAURI"
+        }
+      ],
+      "assessments": [
+        {
+          "dimension": "visibility",
+          "status": "fail",
+          "checks": {
+            "opacity_consistency": "pass",
+            "readability": "fail",
+            "regional_coverage": "pass"
+          },
+          "observed": {
+            "opacity_consistency": 0.9996078431372549,
+            "readability": 0.6326388888888889,
+            "regional_coverage": 1.0
+          },
+          "thresholds": {
+            "opacity_consistency": 0.99,
+            "readability": 0.9,
+            "regional_coverage": 0.9
+          }
+        },
+        {
+          "dimension": "composite",
+          "status": "fail",
+          "checks": {
+            "visibility": "fail"
+          },
+          "observed": {},
+          "thresholds": {}
+        }
+      ]
+    },
+    "corner_bottom_right": {
+      "scores": {
+        "contrast": 0.19978043223085434,
+        "regional_coverage": 0.125,
+        "tile_uniformity": 0.0,
+        "readability": 0.99375,
+        "opacity_consistency": 0.9990196078431373,
+        "placement": 1.0
+      },
+      "calibration": {
+        "corner": 0.9990196078431373,
+        "placement": 1.0
+      },
+      "rows": [
+        {
+          "file": "val2017/000000000139.jpg",
+          "scores": {
+            "contrast": 0.1840751509729367,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000285.jpg",
+          "scores": {
+            "contrast": 0.19317467444993267,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000632.jpg",
+          "scores": {
+            "contrast": 0.18631975867269987,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000724.jpg",
+          "scores": {
+            "contrast": 0.18836082448344252,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000776.jpg",
+          "scores": {
+            "contrast": 0.21074146882403347,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000785.jpg",
+          "scores": {
+            "contrast": 0.2105592236894758,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000802.jpg",
+          "scores": {
+            "contrast": 0.18319685473167555,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000872.jpg",
+          "scores": {
+            "contrast": 0.24096638655462185,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000885.jpg",
+          "scores": {
+            "contrast": 0.17736185383244207,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001000.jpg",
+          "scores": {
+            "contrast": 0.22050232464119668,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001268.jpg",
+          "scores": {
+            "contrast": 0.22166296947907901,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001296.jpg",
+          "scores": {
+            "contrast": 0.18680424794757852,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001353.jpg",
+          "scores": {
+            "contrast": 0.17819865319865322,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001425.jpg",
+          "scores": {
+            "contrast": 0.20389626818469322,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 0.9
+          },
+          "transcript": "SWWARMAURI"
+        },
+        {
+          "file": "val2017/000000001490.jpg",
+          "scores": {
+            "contrast": 0.18823529411764706,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001503.jpg",
+          "scores": {
+            "contrast": 0.22243096191356124,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        }
+      ],
+      "assessments": [
+        {
+          "dimension": "visibility",
+          "status": "pass",
+          "checks": {
+            "opacity_consistency": "pass",
+            "readability": "pass",
+            "placement": "pass"
+          },
+          "observed": {
+            "opacity_consistency": 0.9990196078431373,
+            "readability": 0.99375,
+            "placement": 1.0
+          },
+          "thresholds": {
+            "opacity_consistency": 0.99,
+            "readability": 0.9,
+            "placement": 0.99
+          }
+        },
+        {
+          "dimension": "composite",
+          "status": "pass",
+          "checks": {
+            "visibility": "pass"
+          },
+          "observed": {},
+          "thresholds": {}
+        }
+      ]
+    },
+    "corner_bottom_left": {
+      "scores": {
+        "contrast": 0.20927872713046297,
+        "regional_coverage": 0.125,
+        "tile_uniformity": 0.0,
+        "readability": 0.9875,
+        "opacity_consistency": 0.9990196078431373,
+        "placement": 1.0
+      },
+      "calibration": {
+        "corner": 0.9990196078431373,
+        "placement": 1.0
+      },
+      "rows": [
+        {
+          "file": "val2017/000000000139.jpg",
+          "scores": {
+            "contrast": 0.18743112434847356,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000285.jpg",
+          "scores": {
+            "contrast": 0.2205781799899447,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000632.jpg",
+          "scores": {
+            "contrast": 0.22634930260764097,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000724.jpg",
+          "scores": {
+            "contrast": 0.19024880118500664,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000776.jpg",
+          "scores": {
+            "contrast": 0.18836485038742307,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000785.jpg",
+          "scores": {
+            "contrast": 0.24567798950566141,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000802.jpg",
+          "scores": {
+            "contrast": 0.19233193277310923,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000872.jpg",
+          "scores": {
+            "contrast": 0.23792016806722688,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 0.9
+          },
+          "transcript": "S.WARMAURI"
+        },
+        {
+          "file": "val2017/000000000885.jpg",
+          "scores": {
+            "contrast": 0.19701261396278258,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001000.jpg",
+          "scores": {
+            "contrast": 0.1916356415984115,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001268.jpg",
+          "scores": {
+            "contrast": 0.22193548387096773,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001296.jpg",
+          "scores": {
+            "contrast": 0.1861894757903161,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001353.jpg",
+          "scores": {
+            "contrast": 0.18799267181620125,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 0.9
+          },
+          "transcript": "SWWARMAURI"
+        },
+        {
+          "file": "val2017/000000001425.jpg",
+          "scores": {
+            "contrast": 0.2924440762220381,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001490.jpg",
+          "scores": {
+            "contrast": 0.19011542920510105,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001503.jpg",
+          "scores": {
+            "contrast": 0.19223189275710284,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        }
+      ],
+      "assessments": [
+        {
+          "dimension": "visibility",
+          "status": "pass",
+          "checks": {
+            "opacity_consistency": "pass",
+            "readability": "pass",
+            "placement": "pass"
+          },
+          "observed": {
+            "opacity_consistency": 0.9990196078431373,
+            "readability": 0.9875,
+            "placement": 1.0
+          },
+          "thresholds": {
+            "opacity_consistency": 0.99,
+            "readability": 0.9,
+            "placement": 0.99
+          }
+        },
+        {
+          "dimension": "composite",
+          "status": "pass",
+          "checks": {
+            "visibility": "pass"
+          },
+          "observed": {},
+          "thresholds": {}
+        }
+      ]
+    },
+    "corner_top_right": {
+      "scores": {
+        "contrast": 0.2190858346571193,
+        "regional_coverage": 0.125,
+        "tile_uniformity": 0.0,
+        "readability": 0.9680555555555556,
+        "opacity_consistency": 0.9990196078431373,
+        "placement": 1.0
+      },
+      "calibration": {
+        "corner": 0.9990196078431373,
+        "placement": 1.0
+      },
+      "rows": [
+        {
+          "file": "val2017/000000000139.jpg",
+          "scores": {
+            "contrast": 0.18239255298078827,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000285.jpg",
+          "scores": {
+            "contrast": 0.1805722288915566,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 0.8
+          },
+          "transcript": "SIVARMAURI"
+        },
+        {
+          "file": "val2017/000000000632.jpg",
+          "scores": {
+            "contrast": 0.2194412900295253,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000724.jpg",
+          "scores": {
+            "contrast": 0.21357543017206884,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 0.9
+          },
+          "transcript": "SIWARMAURI"
+        },
+        {
+          "file": "val2017/000000000776.jpg",
+          "scores": {
+            "contrast": 0.19944335790582218,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 0.9
+          },
+          "transcript": "SIWARMAURI"
+        },
+        {
+          "file": "val2017/000000000785.jpg",
+          "scores": {
+            "contrast": 0.2707946336429309,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000802.jpg",
+          "scores": {
+            "contrast": 0.21900375040902112,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000872.jpg",
+          "scores": {
+            "contrast": 0.22472271093092633,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000885.jpg",
+          "scores": {
+            "contrast": 0.22213496438369956,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001000.jpg",
+          "scores": {
+            "contrast": 0.2214429361488185,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 0.8888888888888888
+          },
+          "transcript": "SIARMAURI"
+        },
+        {
+          "file": "val2017/000000001268.jpg",
+          "scores": {
+            "contrast": 0.25649886122673365,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001296.jpg",
+          "scores": {
+            "contrast": 0.22058571500579666,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001353.jpg",
+          "scores": {
+            "contrast": 0.21975383221324474,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001425.jpg",
+          "scores": {
+            "contrast": 0.19905099043458613,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001490.jpg",
+          "scores": {
+            "contrast": 0.2631999191429149,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001503.jpg",
+          "scores": {
+            "contrast": 0.19276018099547512,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        }
+      ],
+      "assessments": [
+        {
+          "dimension": "visibility",
+          "status": "pass",
+          "checks": {
+            "opacity_consistency": "pass",
+            "readability": "pass",
+            "placement": "pass"
+          },
+          "observed": {
+            "opacity_consistency": 0.9990196078431373,
+            "readability": 0.9680555555555556,
+            "placement": 1.0
+          },
+          "thresholds": {
+            "opacity_consistency": 0.99,
+            "readability": 0.9,
+            "placement": 0.99
+          }
+        },
+        {
+          "dimension": "composite",
+          "status": "pass",
+          "checks": {
+            "visibility": "pass"
+          },
+          "observed": {},
+          "thresholds": {}
+        }
+      ]
+    },
+    "corner_top_left": {
+      "scores": {
+        "contrast": 0.21923907425096145,
+        "regional_coverage": 0.125,
+        "tile_uniformity": 0.0,
+        "readability": 0.98125,
+        "opacity_consistency": 0.9990196078431373,
+        "placement": 1.0
+      },
+      "calibration": {
+        "corner": 0.9990196078431373,
+        "placement": 1.0
+      },
+      "rows": [
+        {
+          "file": "val2017/000000000139.jpg",
+          "scores": {
+            "contrast": 0.1826747870865518,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000285.jpg",
+          "scores": {
+            "contrast": 0.18342563488499725,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000632.jpg",
+          "scores": {
+            "contrast": 0.19520753102267865,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000724.jpg",
+          "scores": {
+            "contrast": 0.23287421048626436,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000776.jpg",
+          "scores": {
+            "contrast": 0.1854348855171039,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 0.9
+          },
+          "transcript": "SIWARMAURI"
+        },
+        {
+          "file": "val2017/000000000785.jpg",
+          "scores": {
+            "contrast": 0.23224789915966387,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000802.jpg",
+          "scores": {
+            "contrast": 0.22128707893413777,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000872.jpg",
+          "scores": {
+            "contrast": 0.1885595968667365,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000885.jpg",
+          "scores": {
+            "contrast": 0.22467509526333054,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001000.jpg",
+          "scores": {
+            "contrast": 0.20939573786091703,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 0.8
+          },
+          "transcript": "S!TARMAURI"
+        },
+        {
+          "file": "val2017/000000001268.jpg",
+          "scores": {
+            "contrast": 0.23384245842145113,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001296.jpg",
+          "scores": {
+            "contrast": 0.19518535149428728,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001353.jpg",
+          "scores": {
+            "contrast": 0.26917875903677124,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001425.jpg",
+          "scores": {
+            "contrast": 0.31007646301763947,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001490.jpg",
+          "scores": {
+            "contrast": 0.2576511016777845,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001503.jpg",
+          "scores": {
+            "contrast": 0.18610859728506787,
+            "regional_coverage": 0.125,
+            "tile_uniformity": 0.0,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        }
+      ],
+      "assessments": [
+        {
+          "dimension": "visibility",
+          "status": "pass",
+          "checks": {
+            "opacity_consistency": "pass",
+            "readability": "pass",
+            "placement": "pass"
+          },
+          "observed": {
+            "opacity_consistency": 0.9990196078431373,
+            "readability": 0.98125,
+            "placement": 1.0
+          },
+          "thresholds": {
+            "opacity_consistency": 0.99,
+            "readability": 0.9,
+            "placement": 0.99
+          }
+        },
+        {
+          "dimension": "composite",
+          "status": "pass",
+          "checks": {
+            "visibility": "pass"
+          },
+          "observed": {},
+          "thresholds": {}
+        }
+      ]
+    },
+    "both_bottom_right": {
+      "scores": {
+        "contrast": 0.059221388511039606,
+        "regional_coverage": 1.0,
+        "tile_uniformity": 0.5703181209592881,
+        "readability": 0.9875,
+        "opacity_consistency": 0.999313725490196,
+        "placement": 1.0
+      },
+      "calibration": {
+        "corner": 0.9990196078431373,
+        "placement": 1.0,
+        "background": 0.9996078431372549
+      },
+      "rows": [
+        {
+          "file": "val2017/000000000139.jpg",
+          "scores": {
+            "contrast": 0.05315738611749808,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5698304684774089,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000285.jpg",
+          "scores": {
+            "contrast": 0.05856193415273623,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5687808296788673,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000632.jpg",
+          "scores": {
+            "contrast": 0.05767655699295501,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5661880128312671,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000724.jpg",
+          "scores": {
+            "contrast": 0.058622769221002846,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.56964345560685,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000776.jpg",
+          "scores": {
+            "contrast": 0.05833193676330931,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5715723791755847,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000785.jpg",
+          "scores": {
+            "contrast": 0.06611568627450981,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5735320879597153,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000802.jpg",
+          "scores": {
+            "contrast": 0.0549181525581028,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5742594109187293,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000872.jpg",
+          "scores": {
+            "contrast": 0.06285749462839622,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5687844391175292,
+            "readability": 0.9
+          },
+          "transcript": "S.WARMAURI"
+        },
+        {
+          "file": "val2017/000000000885.jpg",
+          "scores": {
+            "contrast": 0.05625921458249565,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5731038870503262,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001000.jpg",
+          "scores": {
+            "contrast": 0.058648870321526145,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5747388759756387,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001268.jpg",
+          "scores": {
+            "contrast": 0.0669776100320149,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5688200916268835,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001296.jpg",
+          "scores": {
+            "contrast": 0.057381510424511915,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5720953904681593,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001353.jpg",
+          "scores": {
+            "contrast": 0.059690364191843266,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5693379626912861,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001425.jpg",
+          "scores": {
+            "contrast": 0.06363780294726586,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5668552985000869,
+            "readability": 0.9
+          },
+          "transcript": "SWWARMAURI"
+        },
+        {
+          "file": "val2017/000000001490.jpg",
+          "scores": {
+            "contrast": 0.05734360978089089,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5714824121753395,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001503.jpg",
+          "scores": {
+            "contrast": 0.057361317187574784,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5660649330949379,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        }
+      ],
+      "assessments": [
+        {
+          "dimension": "visibility",
+          "status": "pass",
+          "checks": {
+            "opacity_consistency": "pass",
+            "readability": "pass",
+            "placement": "pass",
+            "regional_coverage": "pass"
+          },
+          "observed": {
+            "opacity_consistency": 0.999313725490196,
+            "readability": 0.9875,
+            "placement": 1.0,
+            "regional_coverage": 1.0
+          },
+          "thresholds": {
+            "opacity_consistency": 0.99,
+            "readability": 0.9,
+            "placement": 0.99,
+            "regional_coverage": 0.9
+          }
+        },
+        {
+          "dimension": "composite",
+          "status": "pass",
+          "checks": {
+            "visibility": "pass"
+          },
+          "observed": {},
+          "thresholds": {}
+        }
+      ]
+    },
+    "both_bottom_left": {
+      "scores": {
+        "contrast": 0.059852859513685804,
+        "regional_coverage": 1.0,
+        "tile_uniformity": 0.5563678478731544,
+        "readability": 0.99375,
+        "opacity_consistency": 0.999313725490196,
+        "placement": 1.0
+      },
+      "calibration": {
+        "corner": 0.9990196078431373,
+        "placement": 1.0,
+        "background": 0.9996078431372549
+      },
+      "rows": [
+        {
+          "file": "val2017/000000000139.jpg",
+          "scores": {
+            "contrast": 0.0533627958955603,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.556631946658537,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000285.jpg",
+          "scores": {
+            "contrast": 0.060601673385712464,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5576136906274012,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000632.jpg",
+          "scores": {
+            "contrast": 0.06071017820576013,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5546880389413509,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000724.jpg",
+          "scores": {
+            "contrast": 0.058692625900703156,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5565700141671845,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000776.jpg",
+          "scores": {
+            "contrast": 0.05660942662605624,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5494750581834789,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000785.jpg",
+          "scores": {
+            "contrast": 0.06873694830943945,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.555916945579057,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000802.jpg",
+          "scores": {
+            "contrast": 0.05561604686042254,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5558417249636856,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000872.jpg",
+          "scores": {
+            "contrast": 0.06258000019795903,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5527965924900985,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000885.jpg",
+          "scores": {
+            "contrast": 0.05765645674694223,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5580096319147855,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001000.jpg",
+          "scores": {
+            "contrast": 0.05661737780101555,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5561328463276299,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001268.jpg",
+          "scores": {
+            "contrast": 0.06706457195623856,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5541457110612189,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001296.jpg",
+          "scores": {
+            "contrast": 0.057279796997386424,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5573154052591796,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001353.jpg",
+          "scores": {
+            "contrast": 0.06041495480690222,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5536835650286265,
+            "readability": 0.9
+          },
+          "transcript": "SWWARMAURI"
+        },
+        {
+          "file": "val2017/000000001425.jpg",
+          "scores": {
+            "contrast": 0.06896142626134581,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5719395080667711,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001490.jpg",
+          "scores": {
+            "contrast": 0.05744033127080834,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5566592369798162,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001503.jpg",
+          "scores": {
+            "contrast": 0.055301140996720455,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5544656497216502,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        }
+      ],
+      "assessments": [
+        {
+          "dimension": "visibility",
+          "status": "pass",
+          "checks": {
+            "opacity_consistency": "pass",
+            "readability": "pass",
+            "placement": "pass",
+            "regional_coverage": "pass"
+          },
+          "observed": {
+            "opacity_consistency": 0.999313725490196,
+            "readability": 0.99375,
+            "placement": 1.0,
+            "regional_coverage": 1.0
+          },
+          "thresholds": {
+            "opacity_consistency": 0.99,
+            "readability": 0.9,
+            "placement": 0.99,
+            "regional_coverage": 0.9
+          }
+        },
+        {
+          "dimension": "composite",
+          "status": "pass",
+          "checks": {
+            "visibility": "pass"
+          },
+          "observed": {},
+          "thresholds": {}
+        }
+      ]
+    },
+    "both_top_right": {
+      "scores": {
+        "contrast": 0.06055826927342659,
+        "regional_coverage": 1.0,
+        "tile_uniformity": 0.5013101627617841,
+        "readability": 0.9680555555555556,
+        "opacity_consistency": 0.999313725490196,
+        "placement": 1.0
+      },
+      "calibration": {
+        "corner": 0.9990196078431373,
+        "placement": 1.0,
+        "background": 0.9996078431372549
+      },
+      "rows": [
+        {
+          "file": "val2017/000000000139.jpg",
+          "scores": {
+            "contrast": 0.05295031992358407,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.4947091746087152,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000285.jpg",
+          "scores": {
+            "contrast": 0.057429245973860114,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.4970857608232311,
+            "readability": 0.8
+          },
+          "transcript": "SIVARMAURI"
+        },
+        {
+          "file": "val2017/000000000632.jpg",
+          "scores": {
+            "contrast": 0.06013138391993281,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5051730931154026,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000724.jpg",
+          "scores": {
+            "contrast": 0.060490983542011184,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.49575950212032716,
+            "readability": 0.9
+          },
+          "transcript": "SIWARMAURI"
+        },
+        {
+          "file": "val2017/000000000776.jpg",
+          "scores": {
+            "contrast": 0.05736511442856974,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.49253440870242005,
+            "readability": 0.9
+          },
+          "transcript": "SIWARMAURI"
+        },
+        {
+          "file": "val2017/000000000785.jpg",
+          "scores": {
+            "contrast": 0.07049902905435543,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.4994454007417424,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000802.jpg",
+          "scores": {
+            "contrast": 0.057544577987210487,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5001009228669522,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000872.jpg",
+          "scores": {
+            "contrast": 0.06118191940489446,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5117852645943161,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000885.jpg",
+          "scores": {
+            "contrast": 0.05944924078133601,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.504714871961071,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001000.jpg",
+          "scores": {
+            "contrast": 0.058708751793400286,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5070514782659159,
+            "readability": 0.8888888888888888
+          },
+          "transcript": "SIARMAURI"
+        },
+        {
+          "file": "val2017/000000001268.jpg",
+          "scores": {
+            "contrast": 0.06923072227749666,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5221908156925037,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001296.jpg",
+          "scores": {
+            "contrast": 0.0598516799173651,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5010672212914099,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001353.jpg",
+          "scores": {
+            "contrast": 0.06267963816350913,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.49712055484803763,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001425.jpg",
+          "scores": {
+            "contrast": 0.06321550906487684,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.49480008944844756,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001490.jpg",
+          "scores": {
+            "contrast": 0.06300656223873298,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.4987002742509946,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001503.jpg",
+          "scores": {
+            "contrast": 0.055197629903690135,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.49872377085705766,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        }
+      ],
+      "assessments": [
+        {
+          "dimension": "visibility",
+          "status": "pass",
+          "checks": {
+            "opacity_consistency": "pass",
+            "readability": "pass",
+            "placement": "pass",
+            "regional_coverage": "pass"
+          },
+          "observed": {
+            "opacity_consistency": 0.999313725490196,
+            "readability": 0.9680555555555556,
+            "placement": 1.0,
+            "regional_coverage": 1.0
+          },
+          "thresholds": {
+            "opacity_consistency": 0.99,
+            "readability": 0.9,
+            "placement": 0.99,
+            "regional_coverage": 0.9
+          }
+        },
+        {
+          "dimension": "composite",
+          "status": "pass",
+          "checks": {
+            "visibility": "pass"
+          },
+          "observed": {},
+          "thresholds": {}
+        }
+      ]
+    },
+    "both_top_left": {
+      "scores": {
+        "contrast": 0.0610005100134737,
+        "regional_coverage": 1.0,
+        "tile_uniformity": 0.5107921477779039,
+        "readability": 0.9673611111111111,
+        "opacity_consistency": 0.999313725490196,
+        "placement": 1.0
+      },
+      "calibration": {
+        "corner": 0.9990196078431373,
+        "placement": 1.0,
+        "background": 0.9996078431372549
+      },
+      "rows": [
+        {
+          "file": "val2017/000000000139.jpg",
+          "scores": {
+            "contrast": 0.053364845584018446,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5081044801043018,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000285.jpg",
+          "scores": {
+            "contrast": 0.05804487141190012,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5092020190144503,
+            "readability": 0.8888888888888888
+          },
+          "transcript": "SARMAURI"
+        },
+        {
+          "file": "val2017/000000000632.jpg",
+          "scores": {
+            "contrast": 0.05854725372199098,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5058029821357722,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000724.jpg",
+          "scores": {
+            "contrast": 0.062141223849015395,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5146113044301157,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000776.jpg",
+          "scores": {
+            "contrast": 0.056753936002487064,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5027786631529111,
+            "readability": 0.9
+          },
+          "transcript": "SIWARMAURI"
+        },
+        {
+          "file": "val2017/000000000785.jpg",
+          "scores": {
+            "contrast": 0.06830637875403327,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5101358689919606,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000802.jpg",
+          "scores": {
+            "contrast": 0.058016100586675626,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5133675877704018,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000872.jpg",
+          "scores": {
+            "contrast": 0.05903587565679538,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5086259011052866,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000000885.jpg",
+          "scores": {
+            "contrast": 0.059888291807200525,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5170681813252509,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001000.jpg",
+          "scores": {
+            "contrast": 0.05825107832189825,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5125271270066085,
+            "readability": 0.8
+          },
+          "transcript": "S!TARMAURI"
+        },
+        {
+          "file": "val2017/000000001268.jpg",
+          "scores": {
+            "contrast": 0.06790087433390242,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5086968987797786,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001296.jpg",
+          "scores": {
+            "contrast": 0.058476671464936035,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5099096628149119,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001353.jpg",
+          "scores": {
+            "contrast": 0.06646462535270144,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.53282714458683,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001425.jpg",
+          "scores": {
+            "contrast": 0.07265282462707276,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.4994042098168263,
+            "readability": 0.8888888888888888
+          },
+          "transcript": "SWARMAUR"
+        },
+        {
+          "file": "val2017/000000001490.jpg",
+          "scores": {
+            "contrast": 0.06310650144219655,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5119824930659603,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        },
+        {
+          "file": "val2017/000000001503.jpg",
+          "scores": {
+            "contrast": 0.05505680729875498,
+            "regional_coverage": 1.0,
+            "tile_uniformity": 0.5076298403450961,
+            "readability": 1.0
+          },
+          "transcript": "SWARMAURI"
+        }
+      ],
+      "assessments": [
+        {
+          "dimension": "visibility",
+          "status": "pass",
+          "checks": {
+            "opacity_consistency": "pass",
+            "readability": "pass",
+            "placement": "pass",
+            "regional_coverage": "pass"
+          },
+          "observed": {
+            "opacity_consistency": 0.999313725490196,
+            "readability": 0.9673611111111111,
+            "placement": 1.0,
+            "regional_coverage": 1.0
+          },
+          "thresholds": {
+            "opacity_consistency": 0.99,
+            "readability": 0.9,
+            "placement": 0.99,
+            "regional_coverage": 0.9
+          }
+        },
+        {
+          "dimension": "composite",
+          "status": "pass",
+          "checks": {
+            "visibility": "pass"
+          },
+          "observed": {},
+          "thresholds": {}
+        }
+      ]
+    }
+  },
+  "HybridWatermark": {
+    "scores": {
+      "psnr": 43.58530782037484,
+      "ssim": 0.9881782804793896,
+      "ms_ssim": 0.9939968250691891,
+      "lpips": 0.012596427419339307,
+      "delta_e": 0.40111404602686357,
+      "embedding_ms": 2.2655250000000002,
+      "extraction_ms": 0.5789875,
+      "latency_ms": 2.8445125,
+      "confidence": 0.9813658357015811,
+      "screenshot": 0.0,
+      "rotation": 0.0,
+      "noise": 1.0,
+      "perspective": 0.0,
+      "blur": 1.0,
+      "recovery": 1.0,
+      "failures": 0.0,
+      "bit_error_rate": 0.0,
+      "symbol_error_rate": 0.0,
+      "error_correction_rate": null,
+      "maximum_payload": 128.0,
+      "bits_per_pixel": 0.00125,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "signature_verification": 1.0,
+      "tamper_detection": 1.0,
+      "issuer_verification": 1.0,
+      "throughput": 351.55408879377393,
+      "peak_bytes": 4318548.0,
+      "repeatability": 1.0,
+      "cross_platform": null
+    },
+    "negative": {
+      "positive": 0,
+      "n": 16,
+      "ppm": 0.0,
+      "lower_ppm": 0.0,
+      "upper_ppm": 205907.21420782275,
+      "conclusion": "inconclusive"
+    },
+    "assessments": [
+      {
+        "dimension": "fidelity",
+        "status": "pass",
+        "checks": {
+          "psnr": "pass",
+          "ssim": "pass"
+        },
+        "observed": {
+          "psnr": 43.58530782037484,
+          "ssim": 0.9881782804793896
+        },
+        "thresholds": {
+          "psnr": 40,
+          "ssim": 0.98
+        }
+      },
+      {
+        "dimension": "robustness",
+        "status": "fail",
+        "checks": {
+          "recovery": "pass",
+          "repeatability": "pass",
+          "cross_platform": "unknown",
+          "screenshot": "fail",
+          "rotation": "fail",
+          "noise": "pass",
+          "perspective": "fail",
+          "blur": "pass"
+        },
+        "observed": {
+          "recovery": 1.0,
+          "repeatability": 1.0,
+          "cross_platform": null,
+          "screenshot": 0.0,
+          "rotation": 0.0,
+          "noise": 1.0,
+          "perspective": 0.0,
+          "blur": 1.0
+        },
+        "thresholds": {
+          "recovery": 0.95,
+          "repeatability": 1.0,
+          "cross_platform": 1.0,
+          "screenshot": 0.95,
+          "rotation": 0.95,
+          "noise": 0.95,
+          "perspective": 0.95,
+          "blur": 0.95
+        }
+      },
+      {
+        "dimension": "detection",
+        "status": "pass",
+        "checks": {
+          "precision": "pass",
+          "recall": "pass"
+        },
+        "observed": {
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "thresholds": {
+          "precision": 0.99,
+          "recall": 0.99
+        }
+      },
+      {
+        "dimension": "performance",
+        "status": "pass",
+        "checks": {
+          "latency_ms": "pass"
+        },
+        "observed": {
+          "latency_ms": 2.8445125
+        },
+        "thresholds": {
+          "latency_ms": 100.0
+        }
+      },
+      {
+        "dimension": "provenance",
+        "status": "pass",
+        "checks": {
+          "signature_verification": "pass",
+          "tamper_detection": "pass",
+          "issuer_verification": "pass"
+        },
+        "observed": {
+          "signature_verification": 1.0,
+          "tamper_detection": 1.0,
+          "issuer_verification": 1.0
+        },
+        "thresholds": {
+          "signature_verification": 1.0,
+          "tamper_detection": 1.0,
+          "issuer_verification": 1.0
+        }
+      },
+      {
+        "dimension": "composite",
+        "status": "fail",
+        "checks": {
+          "fidelity": "pass",
+          "robustness": "fail",
+          "detection": "pass",
+          "performance": "pass",
+          "provenance": "pass"
+        },
+        "observed": {},
+        "thresholds": {}
+      }
+    ],
+    "rows": [
+      {
+        "file": "val2017/000000000139.jpg",
+        "sha": "4b6405361e141d884d90414c04ff4012294347dbca1a0129f1c6a528875c4714",
+        "marked": "2969ea842b85e330f859834caab6c28feaa403d7dfaf3194c6beaea3fde6ac27",
+        "repeat": "2969ea842b85e330f859834caab6c28feaa403d7dfaf3194c6beaea3fde6ac27",
+        "payload": "28070b25c1f8",
+        "found": "28070b25c1f8",
+        "negative": false,
+        "clean_confidence": 0.19553994003500622,
+        "peak_bytes": 4318548,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 43.63605979373066,
+          "ssim": 0.9843948226845983,
+          "ms_ssim": 0.9922043681144714,
+          "lpips": 0.011794179677963257,
+          "delta_e": 0.412927078735942,
+          "embedding_ms": 3.0219,
+          "extraction_ms": 0.6837,
+          "latency_ms": 3.7056,
+          "confidence": 0.9751868823724281
+        },
+        "channel": [
+          "28070b25c1f8601d65c3c020c5c6",
+          "28070b25c1f8601d65c3c020c5c6",
+          "28070b25c1f8601d65c3c020c5c6"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "28070b25c1f8",
+          "perspective": null,
+          "blur": "28070b25c1f8"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000000285.jpg",
+        "sha": "50640e2a6b100e09daa54f7d622506e3add40e4b7eeaa7b7d72d88d030cc4af1",
+        "marked": "426d53a84e111fb0db016830ea7dac9fd473e551ad38e0a5b6165cdf5904bf4d",
+        "repeat": "426d53a84e111fb0db016830ea7dac9fd473e551ad38e0a5b6165cdf5904bf4d",
+        "payload": "40b580a98682",
+        "found": "40b580a98682",
+        "negative": false,
+        "clean_confidence": 0.25654959384317205,
+        "peak_bytes": 4318548,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 42.92080264432536,
+          "ssim": 0.9927351053584273,
+          "ms_ssim": 0.9960928559303284,
+          "lpips": 0.002255422528833151,
+          "delta_e": 0.41845426265552066,
+          "embedding_ms": 2.123,
+          "extraction_ms": 0.5706,
+          "latency_ms": 2.6936,
+          "confidence": 0.9947481536849713
+        },
+        "channel": [
+          "40b580a98682332221be2eff1493",
+          "40b580a98682332221be2eff1493",
+          "40b580a98682332221be2eff1493"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "40b580a98682",
+          "perspective": null,
+          "blur": "40b580a98682"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000000632.jpg",
+        "sha": "0a1075f5ccb09982a6c7eb38d4324c98c042118f6bbb65b6c079c87da80abd3b",
+        "marked": "e0f7b9967293d2d3bb724dafbc1bf38fc8405f7fb67758f1610a789b02fcd719",
+        "repeat": "e0f7b9967293d2d3bb724dafbc1bf38fc8405f7fb67758f1610a789b02fcd719",
+        "payload": "60857d86a465",
+        "found": "60857d86a465",
+        "negative": false,
+        "clean_confidence": 0.23661052999962826,
+        "peak_bytes": 4318548,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 42.97724039658311,
+          "ssim": 0.9917004856762119,
+          "ms_ssim": 0.9952988028526306,
+          "lpips": 0.0025817721616476774,
+          "delta_e": 0.4367781466500489,
+          "embedding_ms": 2.2396,
+          "extraction_ms": 0.5692,
+          "latency_ms": 2.8088,
+          "confidence": 0.9915226981975138
+        },
+        "channel": [
+          "60857d86a4654b6e6252e51bbb8f",
+          "60857d86a4654b6e6252e51bbb8f",
+          "60857d86a4654b6e6252e51bbb8f"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "60857d86a465",
+          "perspective": null,
+          "blur": "60857d86a465"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000000724.jpg",
+        "sha": "c0c8ae4711d541f0083bdb2a6bf309a47d1952627a0d524b3946599e39ce866b",
+        "marked": "96c19298452c34e8a81038900c5ca10a8cf17c7c63c99eefd33aa4500a02d45a",
+        "repeat": "96c19298452c34e8a81038900c5ca10a8cf17c7c63c99eefd33aa4500a02d45a",
+        "payload": "fbf7354627d6",
+        "found": "fbf7354627d6",
+        "negative": false,
+        "clean_confidence": 0.24044122805591744,
+        "peak_bytes": 4318502,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 43.16303367246878,
+          "ssim": 0.9890234993505232,
+          "ms_ssim": 0.9948174357414246,
+          "lpips": 0.005461027845740318,
+          "delta_e": 0.4411049806851661,
+          "embedding_ms": 2.2341,
+          "extraction_ms": 0.5763,
+          "latency_ms": 2.8104,
+          "confidence": 0.9869459850791221
+        },
+        "channel": [
+          "fbf7354627d63214f85121918534",
+          "fbf7354627d63214f85121918534",
+          "fbf7354627d63214f85121918534"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "fbf7354627d6",
+          "perspective": null,
+          "blur": "fbf7354627d6"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000000776.jpg",
+        "sha": "6c6a85a10e643d017dd15e2a1db09b186b60fb5bd215b099861f19021813a024",
+        "marked": "fa4da956dd07991ee6d6f85641c129db6c16d811610f4be9233c10c3de2b5c52",
+        "repeat": "fa4da956dd07991ee6d6f85641c129db6c16d811610f4be9233c10c3de2b5c52",
+        "payload": "26684d655a03",
+        "found": "26684d655a03",
+        "negative": false,
+        "clean_confidence": 0.21883786962118595,
+        "peak_bytes": 4318548,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 43.02394437955654,
+          "ssim": 0.992764942686097,
+          "ms_ssim": 0.9935190081596375,
+          "lpips": 0.00271877134218812,
+          "delta_e": 0.4558584335913462,
+          "embedding_ms": 2.1033,
+          "extraction_ms": 0.5653,
+          "latency_ms": 2.6686,
+          "confidence": 0.9967490462068882
+        },
+        "channel": [
+          "26684d655a03374a164bad436796",
+          "26684d655a03374a164bad436796",
+          "26684d655a03374a164bad436796"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "26684d655a03",
+          "perspective": null,
+          "blur": "26684d655a03"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000000785.jpg",
+        "sha": "e2f1080f2eee1d3eaec77ce0ca6b4fc7db80eb198eadb1d1568528291aa52e2b",
+        "marked": "4fd501bba257ef2840c144bc21c40c6139968e2bf7bb4b8b11518b16eb0d547a",
+        "repeat": "4fd501bba257ef2840c144bc21c40c6139968e2bf7bb4b8b11518b16eb0d547a",
+        "payload": "4aaebf4e97c4",
+        "found": "4aaebf4e97c4",
+        "negative": false,
+        "clean_confidence": 0.20617284104102712,
+        "peak_bytes": 4318548,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 43.86091768450102,
+          "ssim": 0.982430986847182,
+          "ms_ssim": 0.9896683096885681,
+          "lpips": 0.015784259885549545,
+          "delta_e": 0.30927951084794997,
+          "embedding_ms": 2.4291,
+          "extraction_ms": 0.5906,
+          "latency_ms": 3.0197,
+          "confidence": 0.9803937171301287
+        },
+        "channel": [
+          "4aaebf4e97c44d0a4d2cd88488b4",
+          "4aaebf4e97c44d0a4d2cd88488b4",
+          "4aaebf4e97c44d0a4d2cd88488b4"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "4aaebf4e97c4",
+          "perspective": null,
+          "blur": "4aaebf4e97c4"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000000802.jpg",
+        "sha": "3b3f7274d5f2a77541f3574e60148945bf37b6a5895dc4a1e7f58acd269a65db",
+        "marked": "1bf682bdff02933673803a8bffffabd964b3015da24e2170b83bcb8d4d8ee9ee",
+        "repeat": "1bf682bdff02933673803a8bffffabd964b3015da24e2170b83bcb8d4d8ee9ee",
+        "payload": "5f771373d1c3",
+        "found": "5f771373d1c3",
+        "negative": false,
+        "clean_confidence": 0.1717824047978335,
+        "peak_bytes": 4318548,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 44.65957528624793,
+          "ssim": 0.9852467820578886,
+          "ms_ssim": 0.992765486240387,
+          "lpips": 0.021551189944148064,
+          "delta_e": 0.38703457703907596,
+          "embedding_ms": 2.2664,
+          "extraction_ms": 0.5643,
+          "latency_ms": 2.8307,
+          "confidence": 0.9632610788491244
+        },
+        "channel": [
+          "5f771373d1c389bd6e72f91234ad",
+          "5f771373d1c389bd6e72f91234ad",
+          "5f771373d1c389bd6e72f91234ad"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "5f771373d1c3",
+          "perspective": null,
+          "blur": "5f771373d1c3"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000000872.jpg",
+        "sha": "713f7f433da41acc59fcdfe1df946a27004227795b8a4ed99a60bc2494c473d8",
+        "marked": "a8194fa16aad573ba51b54d594c977b465a0850e72f1d128f4474c1f5c675c36",
+        "repeat": "a8194fa16aad573ba51b54d594c977b465a0850e72f1d128f4474c1f5c675c36",
+        "payload": "e703fd8b00ec",
+        "found": "e703fd8b00ec",
+        "negative": false,
+        "clean_confidence": 0.255274701695675,
+        "peak_bytes": 4318496,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 42.91785604042463,
+          "ssim": 0.9921747466027763,
+          "ms_ssim": 0.9955134987831116,
+          "lpips": 0.0027292431332170963,
+          "delta_e": 0.410823550182329,
+          "embedding_ms": 2.1807,
+          "extraction_ms": 0.5716,
+          "latency_ms": 2.7523,
+          "confidence": 0.9926523559131764
+        },
+        "channel": [
+          "e703fd8b00eccdf364016752eefe",
+          "e703fd8b00eccdf364016752eefe",
+          "e703fd8b00eccdf364016752eefe"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "e703fd8b00ec",
+          "perspective": null,
+          "blur": "e703fd8b00ec"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000000885.jpg",
+        "sha": "bafa1a7a489c7aa58932a605526b5715c1486c0050ee54087ae01c4925b46887",
+        "marked": "e11d934af6d8ecc5cd975fb4bcb54e936a4dbe6d95caaafa6560d8bd377a7055",
+        "repeat": "e11d934af6d8ecc5cd975fb4bcb54e936a4dbe6d95caaafa6560d8bd377a7055",
+        "payload": "df103a3dfac7",
+        "found": "df103a3dfac7",
+        "negative": false,
+        "clean_confidence": 0.17359985976823586,
+        "peak_bytes": 4318450,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 44.18849344664296,
+          "ssim": 0.9827109915429197,
+          "ms_ssim": 0.9912790656089783,
+          "lpips": 0.03105444461107254,
+          "delta_e": 0.39531622376239767,
+          "embedding_ms": 2.2192,
+          "extraction_ms": 0.5602,
+          "latency_ms": 2.7794,
+          "confidence": 0.971757741826069
+        },
+        "channel": [
+          "df103a3dfac76a3ca8f9eb84a439",
+          "df103a3dfac76a3ca8f9eb84a439",
+          "df103a3dfac76a3ca8f9eb84a439"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "df103a3dfac7",
+          "perspective": null,
+          "blur": "df103a3dfac7"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000001000.jpg",
+        "sha": "c5c98fd6e971fa3dd05f2f95d8b23ac4d5dee97cde7de80985cab4b6f82a3326",
+        "marked": "7d9af4b6b4d98aa620231f72f2210911de64fccf23f2064dadad067394cd446e",
+        "repeat": "7d9af4b6b4d98aa620231f72f2210911de64fccf23f2064dadad067394cd446e",
+        "payload": "f32ccd768351",
+        "found": "f32ccd768351",
+        "negative": false,
+        "clean_confidence": 0.22856936973232045,
+        "peak_bytes": 4318450,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 43.003522006160544,
+          "ssim": 0.9925081002851867,
+          "ms_ssim": 0.9972410798072815,
+          "lpips": 0.002493386622518301,
+          "delta_e": 0.4321700595673083,
+          "embedding_ms": 2.177,
+          "extraction_ms": 0.5751,
+          "latency_ms": 2.7521,
+          "confidence": 0.9934540574904531
+        },
+        "channel": [
+          "f32ccd768351fe6c80c23f888c5d",
+          "f32ccd768351fe6c80c23f888c5d",
+          "f32ccd768351fe6c80c23f888c5d"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "f32ccd768351",
+          "perspective": null,
+          "blur": "f32ccd768351"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000001268.jpg",
+        "sha": "62dcbdffbe46afd2b6ec35d800dba41755ad6c36e2f6308c7d55297477ebc939",
+        "marked": "7e3a115302810c4e41f4d79bd09434f6aabd67ba157703e5b9f1bbb48cc03940",
+        "repeat": "7e3a115302810c4e41f4d79bd09434f6aabd67ba157703e5b9f1bbb48cc03940",
+        "payload": "46ba004ed689",
+        "found": "46ba004ed689",
+        "negative": false,
+        "clean_confidence": 0.222748582920777,
+        "peak_bytes": 4318496,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 43.48534442984813,
+          "ssim": 0.9883202816030452,
+          "ms_ssim": 0.9933761954307556,
+          "lpips": 0.009257526136934757,
+          "delta_e": 0.38469211263366637,
+          "embedding_ms": 2.29,
+          "extraction_ms": 0.5739,
+          "latency_ms": 2.8639,
+          "confidence": 0.9782126837979175
+        },
+        "channel": [
+          "46ba004ed6890bb6a1b00bb0d02a",
+          "46ba004ed6890bb6a1b00bb0d02a",
+          "46ba004ed6890bb6a1b00bb0d02a"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "46ba004ed689",
+          "perspective": null,
+          "blur": "46ba004ed689"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000001296.jpg",
+        "sha": "a41fc5b4d6d9e046172c93a519bd6a8af3b67fea19192f654c892eba6532ad30",
+        "marked": "a0ec2ead0cf311c5fe9ac90d16c70e1e68719225a096deb3b27b7c02867fd197",
+        "repeat": "a0ec2ead0cf311c5fe9ac90d16c70e1e68719225a096deb3b27b7c02867fd197",
+        "payload": "0468e331c617",
+        "found": "0468e331c617",
+        "negative": false,
+        "clean_confidence": 0.22955310756777988,
+        "peak_bytes": 4318450,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 43.797705546220236,
+          "ssim": 0.9887069010381487,
+          "ms_ssim": 0.9967214465141296,
+          "lpips": 0.0056070140562951565,
+          "delta_e": 0.37602781632978916,
+          "embedding_ms": 2.4156,
+          "extraction_ms": 0.6211,
+          "latency_ms": 3.0367,
+          "confidence": 0.973581370832916
+        },
+        "channel": [
+          "0468e331c6177c014b47c17ede7f",
+          "0468e331c6177c014b47c17ede7f",
+          "0468e331c6177c014b47c17ede7f"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "0468e331c617",
+          "perspective": null,
+          "blur": "0468e331c617"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000001353.jpg",
+        "sha": "a15e032bbc69093e522cd66609e71e17b558b8b8115ed91f7a81919f9b5cf238",
+        "marked": "357c10635857d7fea0756f46223067da4a17d8efaf2453529d73a9ae93463b76",
+        "repeat": "357c10635857d7fea0756f46223067da4a17d8efaf2453529d73a9ae93463b76",
+        "payload": "882c9e6ba16d",
+        "found": "882c9e6ba16d",
+        "negative": false,
+        "clean_confidence": 0.18695449158287325,
+        "peak_bytes": 4318450,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 44.44426124973176,
+          "ssim": 0.9814447771434246,
+          "ms_ssim": 0.9917826652526855,
+          "lpips": 0.016084987670183182,
+          "delta_e": 0.37333726756224983,
+          "embedding_ms": 2.1823,
+          "extraction_ms": 0.5709,
+          "latency_ms": 2.7532,
+          "confidence": 0.9742465033842664
+        },
+        "channel": [
+          "882c9e6ba16dda12d708adec4388",
+          "882c9e6ba16dda12d708adec4388",
+          "882c9e6ba16dda12d708adec4388"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "882c9e6ba16d",
+          "perspective": null,
+          "blur": "882c9e6ba16d"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000001425.jpg",
+        "sha": "39ffdc129dd9ed3d047263a0c2200d32088250fdfa1778c5142194bdd317a965",
+        "marked": "a8ca4037dca6efb3f652a7f26f1074db2d07a16aa0db0adf7a3a75fe062d5eaa",
+        "repeat": "a8ca4037dca6efb3f652a7f26f1074db2d07a16aa0db0adf7a3a75fe062d5eaa",
+        "payload": "df91f721e292",
+        "found": "df91f721e292",
+        "negative": false,
+        "clean_confidence": 0.19051889867029737,
+        "peak_bytes": 4318496,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 44.088832842084045,
+          "ssim": 0.9881139913272049,
+          "ms_ssim": 0.9955188632011414,
+          "lpips": 0.03468596562743187,
+          "delta_e": 0.3456217006283658,
+          "embedding_ms": 2.091,
+          "extraction_ms": 0.5591,
+          "latency_ms": 2.6501,
+          "confidence": 0.9674144106296202
+        },
+        "channel": [
+          "df91f721e292eebb603653e6bae4",
+          "df91f721e292eebb603653e6bae4",
+          "df91f721e292eebb603653e6bae4"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "df91f721e292",
+          "perspective": null,
+          "blur": "df91f721e292"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000001490.jpg",
+        "sha": "a53aaeac226cd6d05ebc2ff779f160437d5d67aa0828baa91d2974878c6fd558",
+        "marked": "a5d88c53bb95a600c14fcf4fd2d0b91014070d0131dcdcacd3eceafd1470ec4a",
+        "repeat": "a5d88c53bb95a600c14fcf4fd2d0b91014070d0131dcdcacd3eceafd1470ec4a",
+        "payload": "6648930c9af9",
+        "found": "6648930c9af9",
+        "negative": false,
+        "clean_confidence": 0.20841120427247814,
+        "peak_bytes": 4318496,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 43.22333385592253,
+          "ssim": 0.9926456075666183,
+          "ms_ssim": 0.9941015839576721,
+          "lpips": 0.019856702536344528,
+          "delta_e": 0.436447613336436,
+          "embedding_ms": 2.0857,
+          "extraction_ms": 0.5593,
+          "latency_ms": 2.645,
+          "confidence": 0.9886381384632033
+        },
+        "channel": [
+          "6648930c9af9eeccc16a4b98ac24",
+          "6648930c9af9eeccc16a4b98ac24",
+          "6648930c9af9eeccc16a4b98ac24"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "6648930c9af9",
+          "perspective": null,
+          "blur": "6648930c9af9"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000001503.jpg",
+        "sha": "93819bbffca1e3d13151479715ef73619fae402120ca245e5aeaddc3a2298660",
+        "marked": "7bfd2598f51f1cbee4b177c8f9b59f7a5336662253467ba1260bbb932e6d2a78",
+        "repeat": "7bfd2598f51f1cbee4b177c8f9b59f7a5336662253467ba1260bbb932e6d2a78",
+        "payload": "d700d0b7af84",
+        "found": "d700d0b7af84",
+        "negative": false,
+        "clean_confidence": 0.1930262845271184,
+        "peak_bytes": 4318548,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 43.97400185154916,
+          "ssim": 0.985930465899981,
+          "ms_ssim": 0.994048535823822,
+          "lpips": 0.017626944929361343,
+          "delta_e": 0.4019514022222249,
+          "embedding_ms": 2.1895,
+          "extraction_ms": 0.5526,
+          "latency_ms": 2.7421,
+          "confidence": 0.9730885473674991
+        },
+        "channel": [
+          "d700d0b7af849bf63b277abe527c",
+          "d700d0b7af849bf63b277abe527c",
+          "d700d0b7af849bf63b277abe527c"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "d700d0b7af84",
+          "perspective": null,
+          "blur": "d700d0b7af84"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      }
+    ]
+  },
+  "NeuralWatermark": {
+    "scores": {
+      "psnr": 42.734997132106514,
+      "ssim": 0.9865619974142117,
+      "ms_ssim": 0.9931611493229866,
+      "lpips": 0.013162440751329996,
+      "delta_e": 0.4403201248794704,
+      "embedding_ms": 2.55186875,
+      "extraction_ms": 0.80843125,
+      "latency_ms": 3.3603,
+      "confidence": 0.9488288129935202,
+      "screenshot": 0.0,
+      "rotation": 0.0,
+      "noise": 1.0,
+      "perspective": 0.0,
+      "blur": 0.5625,
+      "recovery": 1.0,
+      "failures": 0.0,
+      "bit_error_rate": 0.0011160714285714285,
+      "symbol_error_rate": 0.008928571428571428,
+      "error_correction_rate": 1.0,
+      "maximum_payload": 128.0,
+      "bits_per_pixel": 0.00125,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "signature_verification": 1.0,
+      "tamper_detection": 1.0,
+      "issuer_verification": 1.0,
+      "throughput": 297.5924768621849,
+      "peak_bytes": 4318622.0,
+      "repeatability": 1.0,
+      "cross_platform": null
+    },
+    "negative": {
+      "positive": 0,
+      "n": 16,
+      "ppm": 0.0,
+      "lower_ppm": 0.0,
+      "upper_ppm": 205907.21420782275,
+      "conclusion": "inconclusive"
+    },
+    "assessments": [
+      {
+        "dimension": "fidelity",
+        "status": "pass",
+        "checks": {
+          "psnr": "pass",
+          "ssim": "pass"
+        },
+        "observed": {
+          "psnr": 42.734997132106514,
+          "ssim": 0.9865619974142117
+        },
+        "thresholds": {
+          "psnr": 40,
+          "ssim": 0.98
+        }
+      },
+      {
+        "dimension": "robustness",
+        "status": "fail",
+        "checks": {
+          "recovery": "pass",
+          "repeatability": "pass",
+          "cross_platform": "unknown",
+          "screenshot": "fail",
+          "rotation": "fail",
+          "noise": "pass",
+          "perspective": "fail",
+          "blur": "fail"
+        },
+        "observed": {
+          "recovery": 1.0,
+          "repeatability": 1.0,
+          "cross_platform": null,
+          "screenshot": 0.0,
+          "rotation": 0.0,
+          "noise": 1.0,
+          "perspective": 0.0,
+          "blur": 0.5625
+        },
+        "thresholds": {
+          "recovery": 0.95,
+          "repeatability": 1.0,
+          "cross_platform": 1.0,
+          "screenshot": 0.95,
+          "rotation": 0.95,
+          "noise": 0.95,
+          "perspective": 0.95,
+          "blur": 0.95
+        }
+      },
+      {
+        "dimension": "detection",
+        "status": "pass",
+        "checks": {
+          "precision": "pass",
+          "recall": "pass"
+        },
+        "observed": {
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "thresholds": {
+          "precision": 0.99,
+          "recall": 0.99
+        }
+      },
+      {
+        "dimension": "performance",
+        "status": "pass",
+        "checks": {
+          "latency_ms": "pass"
+        },
+        "observed": {
+          "latency_ms": 3.3603
+        },
+        "thresholds": {
+          "latency_ms": 100.0
+        }
+      },
+      {
+        "dimension": "provenance",
+        "status": "pass",
+        "checks": {
+          "signature_verification": "pass",
+          "tamper_detection": "pass",
+          "issuer_verification": "pass"
+        },
+        "observed": {
+          "signature_verification": 1.0,
+          "tamper_detection": 1.0,
+          "issuer_verification": 1.0
+        },
+        "thresholds": {
+          "signature_verification": 1.0,
+          "tamper_detection": 1.0,
+          "issuer_verification": 1.0
+        }
+      },
+      {
+        "dimension": "composite",
+        "status": "fail",
+        "checks": {
+          "fidelity": "pass",
+          "robustness": "fail",
+          "detection": "pass",
+          "performance": "pass",
+          "provenance": "pass"
+        },
+        "observed": {},
+        "thresholds": {}
+      }
+    ],
+    "rows": [
+      {
+        "file": "val2017/000000000139.jpg",
+        "sha": "4b6405361e141d884d90414c04ff4012294347dbca1a0129f1c6a528875c4714",
+        "marked": "e2e34a5784fb5b69b3ac64061c324e80040b6f3c4f444cc619e836b96ae7908d",
+        "repeat": "e2e34a5784fb5b69b3ac64061c324e80040b6f3c4f444cc619e836b96ae7908d",
+        "payload": "28070b25c1f8",
+        "found": "28070b25c1f8",
+        "negative": false,
+        "clean_confidence": 0.2513003751942136,
+        "peak_bytes": 4318622,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 42.92934716838221,
+          "ssim": 0.9823966561482114,
+          "ms_ssim": 0.9912357330322266,
+          "lpips": 0.012497604824602604,
+          "delta_e": 0.44389825408096184,
+          "embedding_ms": 2.4424,
+          "extraction_ms": 0.7771,
+          "latency_ms": 3.2195,
+          "confidence": 0.957582622244241
+        },
+        "channel": [
+          "28070b25c1f8601d65c3c020c5c6",
+          "28070b25c1f8601d65c3c020c5c6",
+          "28070b25c1f8601d65c3c020c5c6"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "28070b25c1f8",
+          "perspective": null,
+          "blur": "28070b25c1f8"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000000285.jpg",
+        "sha": "50640e2a6b100e09daa54f7d622506e3add40e4b7eeaa7b7d72d88d030cc4af1",
+        "marked": "4d1792451cc6b26807e1fc298571cb56a55743120bf99df8ae6ef3d0b2746a26",
+        "repeat": "4d1792451cc6b26807e1fc298571cb56a55743120bf99df8ae6ef3d0b2746a26",
+        "payload": "40b580a98682",
+        "found": "40b580a98682",
+        "negative": false,
+        "clean_confidence": 0.33436597743927643,
+        "peak_bytes": 4318496,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 41.843958146963104,
+          "ssim": 0.9914295212298173,
+          "ms_ssim": 0.9953000545501709,
+          "lpips": 0.002348468638956547,
+          "delta_e": 0.4718903345798337,
+          "embedding_ms": 2.2653,
+          "extraction_ms": 0.7789,
+          "latency_ms": 3.0442,
+          "confidence": 0.9449687597535998
+        },
+        "channel": [
+          "40b580a98682332221be2eff1493",
+          "40b580a98682332221be2eff1493",
+          "40b580a98682332221be2eff1493"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "40b580a98682",
+          "perspective": null,
+          "blur": null
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000000632.jpg",
+        "sha": "0a1075f5ccb09982a6c7eb38d4324c98c042118f6bbb65b6c079c87da80abd3b",
+        "marked": "eb9af353632b9c2b690ef48f4fd62e9889334d8aee97866b0ff703682895f1fd",
+        "repeat": "eb9af353632b9c2b690ef48f4fd62e9889334d8aee97866b0ff703682895f1fd",
+        "payload": "60857d86a465",
+        "found": "60857d86a465",
+        "negative": false,
+        "clean_confidence": 0.31785875451948087,
+        "peak_bytes": 4318548,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 41.86355819048753,
+          "ssim": 0.9895788563694684,
+          "ms_ssim": 0.9939746856689453,
+          "lpips": 0.0031468099914491177,
+          "delta_e": 0.4953364939326474,
+          "embedding_ms": 2.285,
+          "extraction_ms": 0.7268,
+          "latency_ms": 3.0118,
+          "confidence": 0.9296287344565587
+        },
+        "channel": [
+          "60857d86a4654b6e6252e51bbb8f",
+          "60857d86a4654b6e6252e51bbb8b",
+          "60857d86a4654b6e6252e51bbb8f"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "60857d86a465",
+          "perspective": null,
+          "blur": null
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000000724.jpg",
+        "sha": "c0c8ae4711d541f0083bdb2a6bf309a47d1952627a0d524b3946599e39ce866b",
+        "marked": "519fde41fdf0220e72f0d60df736b4d4611ef666d2cea8fcdcb85031cae80ac0",
+        "repeat": "519fde41fdf0220e72f0d60df736b4d4611ef666d2cea8fcdcb85031cae80ac0",
+        "payload": "fbf7354627d6",
+        "found": "fbf7354627d6",
+        "negative": false,
+        "clean_confidence": 0.3146350868068949,
+        "peak_bytes": 4318548,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 42.04325963775781,
+          "ssim": 0.9865658866324726,
+          "ms_ssim": 0.9936728477478027,
+          "lpips": 0.0062599265947937965,
+          "delta_e": 0.49818292226688937,
+          "embedding_ms": 2.3124,
+          "extraction_ms": 0.7379,
+          "latency_ms": 3.0503,
+          "confidence": 0.9256198131037817
+        },
+        "channel": [
+          "fbf7354627d63214f85121918534",
+          "fbf7354627d63214f85121918534",
+          "fbf7354627d63214f85121918534"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "fbf7354627d6",
+          "perspective": null,
+          "blur": "fbf7354627d6"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000000776.jpg",
+        "sha": "6c6a85a10e643d017dd15e2a1db09b186b60fb5bd215b099861f19021813a024",
+        "marked": "2eab2aed27e48e164d61d2fb28a3ff4fa60075521622630bfaf1f0da12e55062",
+        "repeat": "2eab2aed27e48e164d61d2fb28a3ff4fa60075521622630bfaf1f0da12e55062",
+        "payload": "26684d655a03",
+        "found": "26684d655a03",
+        "negative": false,
+        "clean_confidence": 0.2896622466928861,
+        "peak_bytes": 4318548,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 42.023883209700976,
+          "ssim": 0.991169625614405,
+          "ms_ssim": 0.9919576644897461,
+          "lpips": 0.002639800775796175,
+          "delta_e": 0.5104116361943,
+          "embedding_ms": 3.1009,
+          "extraction_ms": 1.0294,
+          "latency_ms": 4.1303,
+          "confidence": 0.9448487804101648
+        },
+        "channel": [
+          "26684d655a03374a164bad436796",
+          "26684d655a03374a164bad436796",
+          "26684d655a03374a164bad436796"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "26684d655a03",
+          "perspective": null,
+          "blur": "26684d655a03"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000000785.jpg",
+        "sha": "e2f1080f2eee1d3eaec77ce0ca6b4fc7db80eb198eadb1d1568528291aa52e2b",
+        "marked": "8604a8e8d6a6aeb32e2bcdb457057fbdc91acd7c605b323b315ceda91c7e3877",
+        "repeat": "8604a8e8d6a6aeb32e2bcdb457057fbdc91acd7c605b323b315ceda91c7e3877",
+        "payload": "4aaebf4e97c4",
+        "found": "4aaebf4e97c4",
+        "negative": false,
+        "clean_confidence": 0.26598800033040554,
+        "peak_bytes": 4318502,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 43.24024579516671,
+          "ssim": 0.9806303193588445,
+          "ms_ssim": 0.9887970089912415,
+          "lpips": 0.016522319987416267,
+          "delta_e": 0.32979542782117227,
+          "embedding_ms": 2.4308,
+          "extraction_ms": 0.7736,
+          "latency_ms": 3.2044,
+          "confidence": 0.968879245315697
+        },
+        "channel": [
+          "4aaebf4e97c44d0a4d2cd88488b4",
+          "4aaebf4e97c44d0a4d2cd88488b4",
+          "4aaebf4e97c44d0a4d2cd88488b4"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "4aaebf4e97c4",
+          "perspective": null,
+          "blur": "4aaebf4e97c4"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000000802.jpg",
+        "sha": "3b3f7274d5f2a77541f3574e60148945bf37b6a5895dc4a1e7f58acd269a65db",
+        "marked": "e67ba91637f8fd5c2253f31d68fb6a472859da6f01fe3355fbadccec4ae061da",
+        "repeat": "e67ba91637f8fd5c2253f31d68fb6a472859da6f01fe3355fbadccec4ae061da",
+        "payload": "5f771373d1c3",
+        "found": "5f771373d1c3",
+        "negative": false,
+        "clean_confidence": 0.21754182200484656,
+        "peak_bytes": 4318450,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 44.163890457857065,
+          "ssim": 0.9841629078460051,
+          "ms_ssim": 0.9922836422920227,
+          "lpips": 0.021936412900686264,
+          "delta_e": 0.4065264518782705,
+          "embedding_ms": 2.401,
+          "extraction_ms": 0.7357,
+          "latency_ms": 3.1367,
+          "confidence": 0.9719433761732592
+        },
+        "channel": [
+          "5f771373d1c389bd6e72f91234ad",
+          "5f771373d1c389bd6e72f91234ad",
+          "5f771373d1c389bd6e72f91234ad"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "5f771373d1c3",
+          "perspective": null,
+          "blur": "5f771373d1c3"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000000872.jpg",
+        "sha": "713f7f433da41acc59fcdfe1df946a27004227795b8a4ed99a60bc2494c473d8",
+        "marked": "b09636c6da96ce4359aab808b3ef57b7593a48f8934356a7b4f0070f87984d84",
+        "repeat": "b09636c6da96ce4359aab808b3ef57b7593a48f8934356a7b4f0070f87984d84",
+        "payload": "e703fd8b00ec",
+        "found": "e703fd8b00ec",
+        "negative": false,
+        "clean_confidence": 0.3532538293821129,
+        "peak_bytes": 4318502,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 42.003168483861316,
+          "ssim": 0.990807634479622,
+          "ms_ssim": 0.9946843981742859,
+          "lpips": 0.003109514946117997,
+          "delta_e": 0.4549018070194801,
+          "embedding_ms": 4.8913,
+          "extraction_ms": 1.4005,
+          "latency_ms": 6.2918,
+          "confidence": 0.9463999875423151
+        },
+        "channel": [
+          "e703fd8b00eccdf364016752eefe",
+          "e703fd8b00eccdf364016752eefe",
+          "e703fd8b00eccdf364016752eefe"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "e703fd8b00ec",
+          "perspective": null,
+          "blur": null
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000000885.jpg",
+        "sha": "bafa1a7a489c7aa58932a605526b5715c1486c0050ee54087ae01c4925b46887",
+        "marked": "f8837d0a1d6869f4225f671a9c84912863a99672bb56110afdf310dc8831d7ee",
+        "repeat": "f8837d0a1d6869f4225f671a9c84912863a99672bb56110afdf310dc8831d7ee",
+        "payload": "df103a3dfac7",
+        "found": "df103a3dfac7",
+        "negative": false,
+        "clean_confidence": 0.23180901982244265,
+        "peak_bytes": 4318502,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 43.474622760682536,
+          "ssim": 0.9809401044293785,
+          "ms_ssim": 0.9906413555145264,
+          "lpips": 0.031988006085157394,
+          "delta_e": 0.42384670833908283,
+          "embedding_ms": 2.3683,
+          "extraction_ms": 0.7633,
+          "latency_ms": 3.1316,
+          "confidence": 0.9669447230718254
+        },
+        "channel": [
+          "df103a3dfac76a3ca8f9eb84a439",
+          "df103a3dfac76a3ca8f9eb84a439",
+          "df103a3dfac76a3ca8f9eb84a439"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "df103a3dfac7",
+          "perspective": null,
+          "blur": "df103a3dfac7"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000001000.jpg",
+        "sha": "c5c98fd6e971fa3dd05f2f95d8b23ac4d5dee97cde7de80985cab4b6f82a3326",
+        "marked": "e74209e50527751995f992f044e5518d2d5830951903ef22ce520ac0ed881d40",
+        "repeat": "e74209e50527751995f992f044e5518d2d5830951903ef22ce520ac0ed881d40",
+        "payload": "f32ccd768351",
+        "found": "f32ccd768351",
+        "negative": false,
+        "clean_confidence": 0.30224256817611705,
+        "peak_bytes": 4318548,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 41.85061816776118,
+          "ssim": 0.9908666008204453,
+          "ms_ssim": 0.996588408946991,
+          "lpips": 0.0027572978287935257,
+          "delta_e": 0.4913669155921964,
+          "embedding_ms": 2.2932,
+          "extraction_ms": 0.7309,
+          "latency_ms": 3.0241,
+          "confidence": 0.9293398803385815
+        },
+        "channel": [
+          "f32ccd768351fe6c80c23f888c5d",
+          "f32ccd768351fe6c80c23f888c5d",
+          "f32ccd768351fe6c80c23f888c5d"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "f32ccd768351",
+          "perspective": null,
+          "blur": null
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000001268.jpg",
+        "sha": "62dcbdffbe46afd2b6ec35d800dba41755ad6c36e2f6308c7d55297477ebc939",
+        "marked": "a46adf198c7bc015ade316a5868769212b8c7291500e9d1a9c1dbfbd7fcc7deb",
+        "repeat": "a46adf198c7bc015ade316a5868769212b8c7291500e9d1a9c1dbfbd7fcc7deb",
+        "payload": "46ba004ed689",
+        "found": "46ba004ed689",
+        "negative": false,
+        "clean_confidence": 0.28287733479204813,
+        "peak_bytes": 4318548,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 42.71640479975589,
+          "ssim": 0.9869596706116214,
+          "ms_ssim": 0.9926250576972961,
+          "lpips": 0.01062632817775011,
+          "delta_e": 0.4178246590564344,
+          "embedding_ms": 2.2575,
+          "extraction_ms": 0.7326,
+          "latency_ms": 2.9901,
+          "confidence": 0.9457519123555723
+        },
+        "channel": [
+          "46ba004ed6890bb6a1b00bb0d02a",
+          "46ba004ed6890bb6a1b00bb0d02a",
+          "46ba004ed6890bb6a1b00bb0d02a"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "46ba004ed689",
+          "perspective": null,
+          "blur": null
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000001296.jpg",
+        "sha": "a41fc5b4d6d9e046172c93a519bd6a8af3b67fea19192f654c892eba6532ad30",
+        "marked": "7c8c56fe04d069c7595ec05ab2cd569bd0ad67df49a8527a756d9095c2803a80",
+        "repeat": "7c8c56fe04d069c7595ec05ab2cd569bd0ad67df49a8527a756d9095c2803a80",
+        "payload": "0468e331c617",
+        "found": "0468e331c617",
+        "negative": false,
+        "clean_confidence": 0.3029532576601708,
+        "peak_bytes": 4318548,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 42.771680244173716,
+          "ssim": 0.9866436355288997,
+          "ms_ssim": 0.9960315823554993,
+          "lpips": 0.006115918979048729,
+          "delta_e": 0.4209950620378479,
+          "embedding_ms": 2.3348,
+          "extraction_ms": 0.7227,
+          "latency_ms": 3.0575,
+          "confidence": 0.9246460531825833
+        },
+        "channel": [
+          "0468e331c6177c014b47c17ede7f",
+          "0468e331c6177c014947c17ede7f",
+          "0468e331c6177c014b47c17ede7f"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "0468e331c617",
+          "perspective": null,
+          "blur": null
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000001353.jpg",
+        "sha": "a15e032bbc69093e522cd66609e71e17b558b8b8115ed91f7a81919f9b5cf238",
+        "marked": "7a59607b5bae49db5fd2a705e2a2a9162bed6cd4fa2d538185286e6178fbc939",
+        "repeat": "7a59607b5bae49db5fd2a705e2a2a9162bed6cd4fa2d538185286e6178fbc939",
+        "payload": "882c9e6ba16d",
+        "found": "882c9e6ba16d",
+        "negative": false,
+        "clean_confidence": 0.25579701907851227,
+        "peak_bytes": 4318548,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 43.82608678872816,
+          "ssim": 0.9796987929899329,
+          "ms_ssim": 0.9909783005714417,
+          "lpips": 0.016537724062800407,
+          "delta_e": 0.3982530990679329,
+          "embedding_ms": 2.375,
+          "extraction_ms": 0.747,
+          "latency_ms": 3.122,
+          "confidence": 0.9553710540645344
+        },
+        "channel": [
+          "882c9e6ba16dda12d708adec4388",
+          "882c9e6ba16dda12d708adec4388",
+          "882c9e6ba16dda12d708adec4388"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "882c9e6ba16d",
+          "perspective": null,
+          "blur": "882c9e6ba16d"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000001425.jpg",
+        "sha": "39ffdc129dd9ed3d047263a0c2200d32088250fdfa1778c5142194bdd317a965",
+        "marked": "fc9fbf57cdd59ee8bbed61f66b9f6b9f2281555782f9606c28f6e000d1e4f767",
+        "repeat": "fc9fbf57cdd59ee8bbed61f66b9f6b9f2281555782f9606c28f6e000d1e4f767",
+        "payload": "df91f721e292",
+        "found": "df91f721e292",
+        "negative": false,
+        "clean_confidence": 0.24935520344288375,
+        "peak_bytes": 4318450,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 43.39626180818356,
+          "ssim": 0.9871701035093153,
+          "ms_ssim": 0.9952009320259094,
+          "lpips": 0.03586407005786896,
+          "delta_e": 0.37081135686781713,
+          "embedding_ms": 2.3688,
+          "extraction_ms": 0.7958,
+          "latency_ms": 3.1646,
+          "confidence": 0.951569373594713
+        },
+        "channel": [
+          "df91f721e292eebb603653e6bae4",
+          "df91f721e292eebb603653e6bae4",
+          "df91f721e292eebb603653e6bae4"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "df91f721e292",
+          "perspective": null,
+          "blur": null
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000001490.jpg",
+        "sha": "a53aaeac226cd6d05ebc2ff779f160437d5d67aa0828baa91d2974878c6fd558",
+        "marked": "5694d362e2f2c870e7469551f9085f2f16fb221f8b1ee6aebb50ef59b3e15e3b",
+        "repeat": "5694d362e2f2c870e7469551f9085f2f16fb221f8b1ee6aebb50ef59b3e15e3b",
+        "payload": "6648930c9af9",
+        "found": "6648930c9af9",
+        "negative": false,
+        "clean_confidence": 0.2610342343030986,
+        "peak_bytes": 4318548,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 42.4630347857086,
+          "ssim": 0.9919978215269079,
+          "ms_ssim": 0.9933642745018005,
+          "lpips": 0.020140428096055984,
+          "delta_e": 0.47487502243693747,
+          "embedding_ms": 2.3228,
+          "extraction_ms": 0.743,
+          "latency_ms": 3.0658,
+          "confidence": 0.9721421066016642
+        },
+        "channel": [
+          "6648930c9af9eeccc16a4b98ac24",
+          "6648930c9af9eeccc16a4b98ac24",
+          "6648930c9af9eeccc16a4b98ac24"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "6648930c9af9",
+          "perspective": null,
+          "blur": "6648930c9af9"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      },
+      {
+        "file": "val2017/000000001503.jpg",
+        "sha": "93819bbffca1e3d13151479715ef73619fae402120ca245e5aeaddc3a2298660",
+        "marked": "a7b756aae699df61c7d5bc8b22894b71f87e40a23688c6c44d4f94a9cf89591f",
+        "repeat": "a7b756aae699df61c7d5bc8b22894b71f87e40a23688c6c44d4f94a9cf89591f",
+        "payload": "d700d0b7af84",
+        "found": "d700d0b7af84",
+        "negative": false,
+        "clean_confidence": 0.26399216345019166,
+        "peak_bytes": 4318548,
+        "capacity": {
+          "8": true,
+          "48": true,
+          "96": true,
+          "128": true
+        },
+        "scores": {
+          "psnr": 43.149933668533876,
+          "ssim": 0.9839738215320404,
+          "ms_ssim": 0.9932424426078796,
+          "lpips": 0.018108420073986053,
+          "delta_e": 0.4362058468997223,
+          "embedding_ms": 2.3804,
+          "extraction_ms": 0.7397,
+          "latency_ms": 3.1201,
+          "confidence": 0.9456245856872318
+        },
+        "channel": [
+          "d700d0b7af849bf63b277abe527c",
+          "d700d0b7af849bf63b277abe527c",
+          "d700d0b7af849bf63b277abe527c"
+        ],
+        "attacks": {
+          "screenshot": null,
+          "rotation": null,
+          "noise": "d700d0b7af84",
+          "perspective": null,
+          "blur": "d700d0b7af84"
+        },
+        "valid": true,
+        "wrong_issuer": false,
+        "tampered": false
+      }
+    ]
+  }
+}

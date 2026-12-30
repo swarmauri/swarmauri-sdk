@@ -142,6 +142,65 @@ members = [
     "40-standards/swarmauri_measurement_confusionmatrix",
     "40-standards/swarmauri_measurement_precision",
     "40-standards/swarmauri_measurement_recall",
+    "40-standards/swarmauri_evaluator_watermark_composite",
+    "40-standards/swarmauri_evaluator_watermark_detection",
+    "40-standards/swarmauri_evaluator_watermark_fidelity",
+    "40-standards/swarmauri_evaluator_watermark_performance",
+    "40-standards/swarmauri_evaluator_watermark_provenance",
+    "40-standards/swarmauri_evaluator_watermark_robustness",
+    "40-standards/swarmauri_evaluator_watermark_visibility",
+    "40-standards/swarmauri_measurement_acceptancerate",
+    "40-standards/swarmauri_measurement_biterrorrate",
+    "40-standards/swarmauri_measurement_bitsperpixel",
+    "40-standards/swarmauri_measurement_blursurvival",
+    "40-standards/swarmauri_measurement_crossplatformconsistency",
+    "40-standards/swarmauri_measurement_deltae",
+    "40-standards/swarmauri_measurement_detectionconfidence",
+    "40-standards/swarmauri_measurement_distinctimagecount",
+    "40-standards/swarmauri_measurement_embeddinglatency",
+    "40-standards/swarmauri_measurement_errorcorrectionrate",
+    "40-standards/swarmauri_measurement_exportstrongcoverage",
+    "40-standards/swarmauri_measurement_extractionlatency",
+    "40-standards/swarmauri_measurement_failurecount",
+    "40-standards/swarmauri_measurement_falsepositiveconfidence",
+    "40-standards/swarmauri_measurement_falsepositiverate",
+    "40-standards/swarmauri_measurement_incorrectpayloadrate",
+    "40-standards/swarmauri_measurement_issuerverificationrate",
+    "40-standards/swarmauri_measurement_lpips",
+    "40-standards/swarmauri_measurement_maximumrecoverablepayload",
+    "40-standards/swarmauri_measurement_meandelta",
+    "40-standards/swarmauri_measurement_missrate",
+    "40-standards/swarmauri_measurement_msssim",
+    "40-standards/swarmauri_measurement_noisesurvival",
+    "40-standards/swarmauri_measurement_ocrreadability",
+    "40-standards/swarmauri_measurement_opacityconsistency",
+    "40-standards/swarmauri_measurement_payloadrecovery",
+    "40-standards/swarmauri_measurement_peakmemory",
+    "40-standards/swarmauri_measurement_percentile",
+    "40-standards/swarmauri_measurement_perspectivesurvival",
+    "40-standards/swarmauri_measurement_placementaccuracy",
+    "40-standards/swarmauri_measurement_psnr",
+    "40-standards/swarmauri_measurement_regionalcoverage",
+    "40-standards/swarmauri_measurement_renderinglatency",
+    "40-standards/swarmauri_measurement_repeatability",
+    "40-standards/swarmauri_measurement_rocauc",
+    "40-standards/swarmauri_measurement_rotationsurvival",
+    "40-standards/swarmauri_measurement_screenshotsurvival",
+    "40-standards/swarmauri_measurement_signatureverificationrate",
+    "40-standards/swarmauri_measurement_ssim",
+    "40-standards/swarmauri_measurement_strongcoverage",
+    "40-standards/swarmauri_measurement_successcount",
+    "40-standards/swarmauri_measurement_symbolerrorrate",
+    "40-standards/swarmauri_measurement_tamperdetectionrate",
+    "40-standards/swarmauri_measurement_tileuniformity",
+    "40-standards/swarmauri_measurement_watermark",
+    "40-standards/swarmauri_measurement_watermarkcontrast",
+    "40-standards/swarmauri_measurement_watermarkcoverage",
+    "40-standards/swarmauri_measurement_watermarklatency",
+    "40-standards/swarmauri_measurement_watermarkretention",
+    "40-standards/swarmauri_watermark_hybrid",
+    "40-standards/swarmauri_watermark_neural",
+    "40-standards/swarmauri_watermark_visible",
     "40-standards/swarmauri_measurement_f1",
     "40-standards/swarmauri_measurement_hitrateatk",
     "40-standards/swarmauri_measurement_relativereduction",
@@ -1025,6 +1084,65 @@ swarmauri_measurement_normalizeddeficiency = { workspace = true }
 swarmauri_measurement_confusionmatrix = { workspace = true }
 swarmauri_measurement_precision = { workspace = true }
 swarmauri_measurement_recall = { workspace = true }
+swarmauri_evaluator_watermark_composite = { workspace = true }
+swarmauri_evaluator_watermark_detection = { workspace = true }
+swarmauri_evaluator_watermark_fidelity = { workspace = true }
+swarmauri_evaluator_watermark_performance = { workspace = true }
+swarmauri_evaluator_watermark_provenance = { workspace = true }
+swarmauri_evaluator_watermark_robustness = { workspace = true }
+swarmauri_evaluator_watermark_visibility = { workspace = true }
+swarmauri_measurement_acceptancerate = { workspace = true }
+swarmauri_measurement_biterrorrate = { workspace = true }
+swarmauri_measurement_bitsperpixel = { workspace = true }
+swarmauri_measurement_blursurvival = { workspace = true }
+swarmauri_measurement_crossplatformconsistency = { workspace = true }
+swarmauri_measurement_deltae = { workspace = true }
+swarmauri_measurement_detectionconfidence = { workspace = true }
+swarmauri_measurement_distinctimagecount = { workspace = true }
+swarmauri_measurement_embeddinglatency = { workspace = true }
+swarmauri_measurement_errorcorrectionrate = { workspace = true }
+swarmauri_measurement_exportstrongcoverage = { workspace = true }
+swarmauri_measurement_extractionlatency = { workspace = true }
+swarmauri_measurement_failurecount = { workspace = true }
+swarmauri_measurement_falsepositiveconfidence = { workspace = true }
+swarmauri_measurement_falsepositiverate = { workspace = true }
+swarmauri_measurement_incorrectpayloadrate = { workspace = true }
+swarmauri_measurement_issuerverificationrate = { workspace = true }
+swarmauri_measurement_lpips = { workspace = true }
+swarmauri_measurement_maximumrecoverablepayload = { workspace = true }
+swarmauri_measurement_meandelta = { workspace = true }
+swarmauri_measurement_missrate = { workspace = true }
+swarmauri_measurement_msssim = { workspace = true }
+swarmauri_measurement_noisesurvival = { workspace = true }
+swarmauri_measurement_ocrreadability = { workspace = true }
+swarmauri_measurement_opacityconsistency = { workspace = true }
+swarmauri_measurement_payloadrecovery = { workspace = true }
+swarmauri_measurement_peakmemory = { workspace = true }
+swarmauri_measurement_percentile = { workspace = true }
+swarmauri_measurement_perspectivesurvival = { workspace = true }
+swarmauri_measurement_placementaccuracy = { workspace = true }
+swarmauri_measurement_psnr = { workspace = true }
+swarmauri_measurement_regionalcoverage = { workspace = true }
+swarmauri_measurement_renderinglatency = { workspace = true }
+swarmauri_measurement_repeatability = { workspace = true }
+swarmauri_measurement_rocauc = { workspace = true }
+swarmauri_measurement_rotationsurvival = { workspace = true }
+swarmauri_measurement_screenshotsurvival = { workspace = true }
+swarmauri_measurement_signatureverificationrate = { workspace = true }
+swarmauri_measurement_ssim = { workspace = true }
+swarmauri_measurement_strongcoverage = { workspace = true }
+swarmauri_measurement_successcount = { workspace = true }
+swarmauri_measurement_symbolerrorrate = { workspace = true }
+swarmauri_measurement_tamperdetectionrate = { workspace = true }
+swarmauri_measurement_tileuniformity = { workspace = true }
+swarmauri_measurement_watermark = { workspace = true }
+swarmauri_measurement_watermarkcontrast = { workspace = true }
+swarmauri_measurement_watermarkcoverage = { workspace = true }
+swarmauri_measurement_watermarklatency = { workspace = true }
+swarmauri_measurement_watermarkretention = { workspace = true }
+swarmauri_watermark_hybrid = { workspace = true }
+swarmauri_watermark_neural = { workspace = true }
+swarmauri_watermark_visible = { workspace = true }
 swarmauri_measurement_f1 = { workspace = true }
 swarmauri_measurement_hitrateatk = { workspace = true }
 swarmauri_measurement_relativereduction = { workspace = true }

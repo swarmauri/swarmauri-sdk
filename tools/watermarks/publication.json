@@ -1,0 +1,654 @@
+[
+  {
+    "name": "swarmauri-typing",
+    "version": "0.11.3",
+    "path": "pkgs/00-typing/swarmauri_typing",
+    "deps": [],
+    "stage": 0
+  },
+  {
+    "name": "swarmauri-specs",
+    "version": "0.1.0",
+    "path": "pkgs/05-specs/swarmauri_specs",
+    "deps": [],
+    "stage": 1
+  },
+  {
+    "name": "swarmauri-core",
+    "version": "0.12.1",
+    "path": "pkgs/10-interfaces/swarmauri_core",
+    "deps": [
+      "swarmauri-specs"
+    ],
+    "stage": 2
+  },
+  {
+    "name": "swarmauri-values",
+    "version": "0.1.0",
+    "path": "pkgs/15-values/swarmauri_values",
+    "deps": [
+      "swarmauri-core",
+      "swarmauri-specs"
+    ],
+    "stage": 3
+  },
+  {
+    "name": "swarmauri-base",
+    "version": "0.12.1",
+    "path": "pkgs/20-bases/swarmauri_base",
+    "deps": [
+      "swarmauri-core",
+      "swarmauri-typing",
+      "swarmauri-values"
+    ],
+    "stage": 4
+  },
+  {
+    "name": "swarmauri-watermark-hybrid",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_watermark_hybrid",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 5
+  },
+  {
+    "name": "swarmauri-watermark-neural",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_watermark_neural",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 5
+  },
+  {
+    "name": "swarmauri-watermark-visible",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_watermark_visible",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 5
+  },
+  {
+    "name": "pixelmark",
+    "version": "0.1.0",
+    "path": "swarmauri/pixelmark",
+    "deps": [
+      "swarmauri-watermark-hybrid",
+      "swarmauri-watermark-neural",
+      "swarmauri-watermark-visible"
+    ],
+    "stage": 6
+  },
+  {
+    "name": "swarmauri-measurement-acceptancerate",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_acceptancerate",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-biterrorrate",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_biterrorrate",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-bitsperpixel",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_bitsperpixel",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-blursurvival",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_blursurvival",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-crossplatformconsistency",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_crossplatformconsistency",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-deltae",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_deltae",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-detectionconfidence",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_detectionconfidence",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-distinctimagecount",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_distinctimagecount",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-embeddinglatency",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_embeddinglatency",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-errorcorrectionrate",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_errorcorrectionrate",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-exportstrongcoverage",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_exportstrongcoverage",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-extractionlatency",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_extractionlatency",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-f1",
+    "version": "0.1.1",
+    "path": "pkgs/40-standards/swarmauri_measurement_f1",
+    "deps": [
+      "swarmauri-base",
+      "swarmauri-core"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-failurecount",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_failurecount",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-falsepositiveconfidence",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_falsepositiveconfidence",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-falsepositiverate",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_falsepositiverate",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-incorrectpayloadrate",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_incorrectpayloadrate",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-issuerverificationrate",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_issuerverificationrate",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-lpips",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_lpips",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-maximumrecoverablepayload",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_maximumrecoverablepayload",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-mean",
+    "version": "0.1.3",
+    "path": "pkgs/40-standards/swarmauri_measurement_mean",
+    "deps": [
+      "swarmauri-base",
+      "swarmauri-core"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-meandelta",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_meandelta",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-missrate",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_missrate",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-msssim",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_msssim",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-noisesurvival",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_noisesurvival",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-ocrreadability",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_ocrreadability",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-opacityconsistency",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_opacityconsistency",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-payloadrecovery",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_payloadrecovery",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-peakmemory",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_peakmemory",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-percentile",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_percentile",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-perspectivesurvival",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_perspectivesurvival",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-placementaccuracy",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_placementaccuracy",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-precision",
+    "version": "0.1.1",
+    "path": "pkgs/40-standards/swarmauri_measurement_precision",
+    "deps": [
+      "swarmauri-base",
+      "swarmauri-core"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-psnr",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_psnr",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-recall",
+    "version": "0.1.1",
+    "path": "pkgs/40-standards/swarmauri_measurement_recall",
+    "deps": [
+      "swarmauri-base",
+      "swarmauri-core"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-regionalcoverage",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_regionalcoverage",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-renderinglatency",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_renderinglatency",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-repeatability",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_repeatability",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-rocauc",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_rocauc",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-rotationsurvival",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_rotationsurvival",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-screenshotsurvival",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_screenshotsurvival",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-signatureverificationrate",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_signatureverificationrate",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-ssim",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_ssim",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-strongcoverage",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_strongcoverage",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-successcount",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_successcount",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-symbolerrorrate",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_symbolerrorrate",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-tamperdetectionrate",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_tamperdetectionrate",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-throughput",
+    "version": "0.1.1",
+    "path": "pkgs/40-standards/swarmauri_measurement_throughput",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-tileuniformity",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_tileuniformity",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-watermarkcontrast",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_watermarkcontrast",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-watermarkcoverage",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_watermarkcoverage",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-watermarklatency",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_watermarklatency",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-watermarkretention",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_watermarkretention",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 7
+  },
+  {
+    "name": "swarmauri-measurement-watermark",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_measurement_watermark",
+    "deps": [
+      "swarmauri-base",
+      "swarmauri-measurement-falsepositiverate",
+      "swarmauri-measurement-meandelta",
+      "swarmauri-measurement-payloadrecovery",
+      "swarmauri-measurement-psnr",
+      "swarmauri-measurement-ssim",
+      "swarmauri-measurement-strongcoverage",
+      "swarmauri-measurement-watermarkcoverage"
+    ],
+    "stage": 8
+  },
+  {
+    "name": "swarmauri-evaluator-watermark-composite",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_evaluator_watermark_composite",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 9
+  },
+  {
+    "name": "swarmauri-evaluator-watermark-detection",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_evaluator_watermark_detection",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 9
+  },
+  {
+    "name": "swarmauri-evaluator-watermark-fidelity",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_evaluator_watermark_fidelity",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 9
+  },
+  {
+    "name": "swarmauri-evaluator-watermark-performance",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_evaluator_watermark_performance",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 9
+  },
+  {
+    "name": "swarmauri-evaluator-watermark-provenance",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_evaluator_watermark_provenance",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 9
+  },
+  {
+    "name": "swarmauri-evaluator-watermark-robustness",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_evaluator_watermark_robustness",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 9
+  },
+  {
+    "name": "swarmauri-evaluator-watermark-visibility",
+    "version": "0.1.0",
+    "path": "pkgs/40-standards/swarmauri_evaluator_watermark_visibility",
+    "deps": [
+      "swarmauri-base"
+    ],
+    "stage": 9
+  },
+  {
+    "name": "swarmauri",
+    "version": "0.12.1",
+    "path": "pkgs/80-facades/swarmauri",
+    "deps": [
+      "swarmauri-base",
+      "swarmauri-core"
+    ],
+    "stage": 10
+  }
+]

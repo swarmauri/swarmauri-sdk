@@ -1,0 +1,135 @@
+{
+  "run": {
+    "started": "2026-12-27T15:14:32.246627+00:00",
+    "workers": 16,
+    "python": "3.12.13",
+    "sources": {
+      "__init__.py": "1f28a71fdd010db1e1776761be02ed81170401ed202ba34ff02e55e2787d73b3",
+      "_registration.py": "1eb1509831fe164f53eef11f543f2e759bd146318eebb1d323467fe7c9226824",
+      "_weights.py": "462dfb03fc5e24d3f82c60ea9c515ffc7c0668848ad5a81b51a7af8d6cb16131",
+      "HybridWatermark.py": "3fee8168b01ac2d861c56aec71f82531095b374a45debaa2e9ff8ccf0d770c02",
+      "NeuralWatermark.py": "b67996c1209290f70e938585f0a3c69525085438fafb8c9bf70b683a4642ed7e",
+      "provenance.py": "5b1fc33c255dac128ef24f051c8ff4e3bf82c5f90a65490005c0968d4402db30"
+    },
+    "versions": {
+      "pillow": "13.0.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-image": "0.26.0",
+      "reedsolo": "1.7.0",
+      "swarmauri_watermark_hybrid": "0.1.0"
+    },
+    "profiles": {
+      "HybridWatermark": {
+        "payload_bytes": 6,
+        "parity_bytes": 4,
+        "strength": 1.0,
+        "adaptive": true,
+        "geometry": true
+      },
+      "NeuralWatermark": {
+        "payload_bytes": 6,
+        "parity_bytes": 4,
+        "strength": 1.0,
+        "adaptive": true,
+        "geometry": true
+      }
+    },
+    "finished": "2026-12-27T23:17:45.092825+00:00"
+  },
+  "target_ppm": 1,
+  "one_sided_confidence": 0.975,
+  "cifar": {
+    "rows": 60000,
+    "distinct": 60000,
+    "hits": [
+      {
+        "requires_legacy": true,
+        "shard": 9,
+        "row": 9593,
+        "sha256": "834e3b01084bd119463fb3854936e3deb2fbffabda120d09e149b3709afbca78",
+        "provider": "HybridWatermark",
+        "payload": "b4da22dfb67f",
+        "native": true
+      },
+      {
+        "requires_legacy": true,
+        "shard": 17,
+        "row": 17151,
+        "sha256": "43573cfdeabea36a7f2fe1c3c28ebb4bc66d3679b991954862f9671da18cbc0a",
+        "provider": "HybridWatermark",
+        "payload": "46bebbb12dff",
+        "native": false
+      }
+    ],
+    "rates": {
+      "HybridWatermark": {
+        "positive": 2,
+        "n": 60000,
+        "ppm": 33.333333333333336,
+        "lower_ppm": 4.036846801587505,
+        "upper_ppm": 120.40621864048893,
+        "conclusion": "above"
+      },
+      "NeuralWatermark": {
+        "positive": 0,
+        "n": 60000,
+        "ppm": 0.0,
+        "lower_ppm": 0.0,
+        "upper_ppm": 61.47943429734957,
+        "conclusion": "inconclusive"
+      }
+    }
+  },
+  "coco": {
+    "rows": 5000,
+    "distinct": 5000,
+    "hits": [],
+    "rates": {
+      "HybridWatermark": {
+        "positive": 0,
+        "n": 5000,
+        "ppm": 0.0,
+        "lower_ppm": 0.0,
+        "upper_ppm": 737.5038011081051,
+        "conclusion": "inconclusive"
+      },
+      "NeuralWatermark": {
+        "positive": 0,
+        "n": 5000,
+        "ppm": 0.0,
+        "lower_ppm": 0.0,
+        "upper_ppm": 737.5038011081051,
+        "conclusion": "inconclusive"
+      }
+    }
+  },
+  "quickdraw": {
+    "rows": 3898500,
+    "distinct": 3897683,
+    "hits": [],
+    "rates": {
+      "HybridWatermark": {
+        "positive": 0,
+        "n": 3897683,
+        "ppm": 0.0,
+        "lower_ppm": 0.0,
+        "upper_ppm": 0.9464283546105737,
+        "conclusion": "below"
+      },
+      "NeuralWatermark": {
+        "positive": 0,
+        "n": 3897683,
+        "ppm": 0.0,
+        "lower_ppm": 0.0,
+        "upper_ppm": 0.9464283546105737,
+        "conclusion": "below"
+      }
+    }
+  },
+  "artifacts": {
+    "cifar-shards.json": "c194893428549a8af42907c6cc4883f47745e02ab2e52bf6eeec41639ae84f2e",
+    "draw-shards.json": "58a072978dd32c80f61b34186eae538139a4e33f066ca6acb4ccec9da348b44d",
+    "coco.json.gz": "2913c3db759133bfdaef0785a4bc661738238cf0a4dcc4f4e2e44bd8842ca576"
+  }
+}
