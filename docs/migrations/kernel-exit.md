@@ -63,7 +63,7 @@ The following table maps old module suffixes under swarmauri_standard to their o
 | utils.print_notebook_metadata | swarmauri_reflection.print_notebook_metadata |
 | utils.provider_chat_transport | swarmauri_chat_support.provider_chat_transport |
 | utils.sql_log | swarmauri_reflection.sql_log |
-| utils.timeout_wrapper | swarmauri_test_support.timeout_wrapper |
+| utils.timeout_wrapper | swarmauri_tests_support.timeout_wrapper |
 | utils.tool_decorator | swarmauri_tool_dynamic.tool_decorator |
 
 ## Behavior changes

@@ -1018,7 +1018,7 @@ dev = [
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
     { name = "ruff", specifier = ">=0.9.9" },
     { name = "swarmauri-evaluatorresult-evalresult", editable = "../../40-standards/swarmauri_evaluatorresult_evalresult" },
-    { name = "swarmauri-test-support", editable = "../../60-plugins/swarmauri_test_support" },
+    { name = "swarmauri-tests-support", editable = "../../95-tests/swarmauri_tests_support" },
     { name = "swarmauri-tests-pylicense", editable = "../../70-experimental/swarmauri_tests_pylicense" },
     { name = "toml", specifier = ">=0.10.2" },
 ]
@@ -1098,7 +1098,7 @@ dev = [
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
     { name = "ruff", specifier = ">=0.9.9" },
     { name = "swarmauri-base", editable = "../../20-bases/swarmauri_base" },
-    { name = "swarmauri-test-support", editable = "../../60-plugins/swarmauri_test_support" },
+    { name = "swarmauri-tests-support", editable = "../../95-tests/swarmauri_tests_support" },
 ]
 
 [[package]]
@@ -1195,7 +1195,7 @@ dev = [
     { name = "swarmauri-agent-tool", editable = "../../40-standards/swarmauri_agent_tool" },
     { name = "swarmauri-message-human", editable = "../../40-standards/swarmauri_message_human" },
     { name = "swarmauri-message-system", editable = "../../40-standards/swarmauri_message_system" },
-    { name = "swarmauri-test-support", editable = "../../60-plugins/swarmauri_test_support" },
+    { name = "swarmauri-tests-support", editable = "../../95-tests/swarmauri_tests_support" },
     { name = "swarmauri-tool-addition", editable = "../../40-standards/swarmauri_tool_addition" },
 ]
 
@@ -2229,7 +2229,7 @@ dev = [
     { name = "pytest", specifier = ">=8" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
     { name = "ruff", specifier = ">=0.9.9" },
-    { name = "swarmauri-test-support", editable = "../../60-plugins/swarmauri_test_support" },
+    { name = "swarmauri-tests-support", editable = "../../95-tests/swarmauri_tests_support" },
 ]
 
 [[package]]

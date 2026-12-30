@@ -11854,16 +11854,16 @@ maturity = "standard"
 workspace = true
 
 [[packages]]
-id = "swarmauri-test-support"
-path = "pkgs/60-plugins/swarmauri_test_support"
-layer = "60-plugins"
-order_reason = "single-capability package by default"
+id = "swarmauri-tests-support"
+path = "pkgs/95-tests/swarmauri_tests_support"
+layer = "95-tests"
+order_reason = "Share timeout helpers and opt-in wire ownership checks across SDK tests."
 order = 0
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
-family = "test"
-role = "atomic-concrete"
-maturity = "plugin"
+family = "tests"
+role = "pytest-plugin"
+maturity = "experimental"
 workspace = true
 
 [[packages]]

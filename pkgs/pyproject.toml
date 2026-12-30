@@ -917,7 +917,7 @@ members = [
     "50-community/swarmauri_tool_jsonrequests",
     "40-standards/swarmauri_tool_temperatureconverter",
     "40-standards/swarmauri_chat_support",
-    "60-plugins/swarmauri_test_support",
+    "95-tests/swarmauri_tests_support",
     "40-standards/swarmauri_reflection",
     "00-typing/swarmauri_typing",
 ]
@@ -1355,7 +1355,7 @@ swarmauri_tool_importmemorymodule = { workspace = true }
 swarmauri_tool_jsonrequests = { workspace = true }
 swarmauri_tool_temperatureconverter = { workspace = true }
 swarmauri_chat_support = { workspace = true }
-swarmauri_test_support = { workspace = true }
+swarmauri_tests_support = { workspace = true }
 swarmauri_reflection = { workspace = true }
 swarmauri_agent_skill = { workspace = true }
 swarmauri_agent_realtime = { workspace = true }

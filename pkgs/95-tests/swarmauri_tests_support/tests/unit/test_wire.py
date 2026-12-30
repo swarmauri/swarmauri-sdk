@@ -1,5 +1,5 @@
 import pytest
-from swarmauri_test_support.wire import _check_ownership
+from swarmauri_tests_support.wire import _check_ownership
 
 
 @pytest.mark.unit

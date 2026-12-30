@@ -57,7 +57,7 @@ dependencies = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
-swarmauri_test_support = { workspace = true }
+swarmauri_tests_support = { workspace = true }
 swarmauri_evaluatorresult_evalresult = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_values = { workspace = true }
@@ -114,7 +114,7 @@ label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
 dev = [
-    "swarmauri_test_support",
+    "swarmauri_tests_support",
     "swarmauri_evaluatorresult_evalresult",
 
     "toml>=0.10.2",

@@ -1,5 +1,5 @@
 [project]
-name = "swarmauri_test_support"
+name = "swarmauri_tests_support"
 version = "0.1.0"
 description = "Apply time limits to SDK test functions."
 readme = "README.md"
@@ -33,14 +33,14 @@ brand = "swarmauri"
 brand_catalog = "../../../tools/readme/brands.toml"
 repository = "https://github.com/swarmauri/swarmauri-sdk"
 ref = "master"
-package_path = "pkgs/60-plugins/swarmauri_test_support"
-layer = "plugins"
+package_path = "pkgs/95-tests/swarmauri_tests_support"
+layer = "tests"
 lifecycle = "active"
 license_file = "LICENSE"
 notice_file = "NOTICE"
 
 [tool.readme_standards.distributions.pypi]
-name = "swarmauri_test_support"
+name = "swarmauri_tests_support"
 published = false
 
 [tool.readme_standards.examples.quick_start]
@@ -61,11 +61,11 @@ url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-stand
 
 [tool.readme_standards.statuses.tests]
 label = "example source"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_test_support/tests/unit/test_readme_sources.py"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/95-tests/swarmauri_tests_support/tests/unit/test_readme_sources.py"
 
 [tool.readme_standards.statuses.certification]
 label = "not certified"
-url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/60-plugins/swarmauri_test_support/README.md#certification-status"
+url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/95-tests/swarmauri_tests_support/README.md#certification-status"
 
 [tool.readme_standards.statuses.governance]
 label = "repository policy"
@@ -83,7 +83,7 @@ asyncio_default_fixture_loop_scope = "function"
 markers = ["unit: Unit tests", "i9n: Integration tests"]
 
 [tool.poetry]
-packages = [{ include = "swarmauri_test_support", from = "src" }]
+packages = [{ include = "swarmauri_tests_support", from = "src" }]
 
 [build-system]
 requires = ["poetry-core>=1.0.0"]

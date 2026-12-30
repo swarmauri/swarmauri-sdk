@@ -1,6 +1,6 @@
 wave,distribution,member,target,status,previous_manifest,pypi_latest,dependencies
 1,swarmauri_specs,05-specs/swarmauri_specs,0.1.0,first,0.1.0,,
-1,swarmauri_test_support,60-plugins/swarmauri_test_support,0.1.0,first,0.1.0,,
+1,swarmauri_tests_support,95-tests/swarmauri_tests_support,0.1.0,first,0.1.0,,
 2,swarmauri_core,10-interfaces/swarmauri_core,0.12.0,prepared,0.12.0,0.11.10,swarmauri-specs
 3,swarmauri_chain_callable,40-standards/swarmauri_chain_callable,0.1.1,bumped,0.1.0,0.1.0,swarmauri-core
 3,swarmauri_inference_chatcompletions,40-standards/swarmauri_inference_chatcompletions,0.1.0,first,0.1.0,,swarmauri-core
