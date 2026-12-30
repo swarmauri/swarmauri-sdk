@@ -562,7 +562,7 @@ workspace = true
 id = "swarmauri-llm-default"
 path = "pkgs/40-standards/swarmauri_llm_default"
 layer = "40-standards"
-order = 2
+order = 1
 order_reason = "build after same-layer dependencies"
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
@@ -11482,8 +11482,8 @@ id = "swarmauri-inference-chatcompletions"
 path = "pkgs/40-standards/swarmauri_inference_chatcompletions"
 ecosystem = "pypi"
 layer = "40-standards"
-order = 0
-order_reason = "single-capability package by default"
+order = 2
+order_reason = "build after Chat Completions schema conversion and tool execution"
 [packages.metadata.swarmauri]
 family = "inference"
 role = "atomic-concrete"
@@ -11836,19 +11836,6 @@ order = 1
 ecosystem = "pypi"
 [packages.metadata.swarmauri]
 family = "tool"
-role = "atomic-concrete"
-maturity = "standard"
-workspace = true
-
-[[packages]]
-id = "swarmauri-chat-support"
-path = "pkgs/40-standards/swarmauri_chat_support"
-layer = "40-standards"
-order_reason = "build after same-layer dependencies"
-order = 1
-ecosystem = "pypi"
-[packages.metadata.swarmauri]
-family = "chat"
 role = "atomic-concrete"
 maturity = "standard"
 workspace = true

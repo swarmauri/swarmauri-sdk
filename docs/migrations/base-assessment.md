@@ -19,7 +19,7 @@ The CSV is the review baseline. The table below maps the 14 changed declarations
 | --- | --- |
 | SqliteRecords | SqliteTaskStore and SqliteGrantStore own their schema, identifier and conditional revision update. Both use sqlite3 transactions directly. This repeats a small amount of SQL, keeps standalone installs independent and removes table-name dispatch from base. |
 | IndexErrorWithContext | swarmauri_conversation_maxsystemcontext.errors chains the original error. Base keeps the legacy catch type. Neither constructor logs code or collects frames. |
-| DurationManager | Import from swarmauri_chat_support.timing. The former base module was removed. Elapsed seconds now use perf_counter. |
+| DurationManager | Import from swarmauri_tracing.timing. The former base module was removed. Elapsed seconds now use perf_counter. |
 | ExperimentPlan | swarmauri_base.experiments.ExperimentBinding binds callbacks to a values plan. The old plan import aliases it. |
 | BenchmarkPlan | swarmauri_base.benchmarks.BenchmarkBinding binds a runner and tasks to a values plan. The old plan import aliases it. |
 | ProviderConnectionConfig | swarmauri_base.model_providers.ResolvedProviderConnection retains the old import and discriminator. Use portable() for a public endpoint. Credentials, transport options and raw URLs stay out of repr and model dumps. |

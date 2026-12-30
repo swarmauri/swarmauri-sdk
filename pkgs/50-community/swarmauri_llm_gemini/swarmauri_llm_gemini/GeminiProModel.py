@@ -7,11 +7,10 @@ from pydantic import PrivateAttr, SecretStr
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.llms.LLMBase import LLMBase
 from swarmauri_base.messages.MessageBase import MessageBase
-
 from swarmauri_conversation_default.Conversation import Conversation
 from swarmauri_message_agent.AgentMessage import AgentMessage, UsageData
-from swarmauri_chat_support.timing import DurationManager
 from swarmauri_retry_http import retry_on_status_codes
+from swarmauri_tracing.timing import DurationManager
 
 
 @ComponentBase.register_type(LLMBase, "GeminiProModel")

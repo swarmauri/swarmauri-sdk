@@ -26,7 +26,7 @@ classifiers = [
 ]
 authors = [{ name = "Jacob Stewart", email = "jacob@swarmauri.com" }]
 dependencies = [
-    "swarmauri_chat_support>=0.1.0,<0.2",
+    "swarmauri_tracing>=0.1.1,<0.2",
     "swarmauri_conversation_default>=0.1.0,<0.2",
     "swarmauri_message_agent>=0.1.0,<0.2",
     "swarmauri_message_function>=0.1.0,<0.2",
@@ -60,7 +60,7 @@ keywords = [
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
-swarmauri_chat_support = { workspace = true }
+swarmauri_tracing = { workspace = true }
 swarmauri_conversation_default = { workspace = true }
 swarmauri_message_agent = { workspace = true }
 swarmauri_message_function = { workspace = true }

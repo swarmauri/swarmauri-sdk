@@ -1018,40 +1018,9 @@ dev = [
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
     { name = "ruff", specifier = ">=0.9.9" },
     { name = "swarmauri-evaluatorresult-evalresult", editable = "../../40-standards/swarmauri_evaluatorresult_evalresult" },
-    { name = "swarmauri-tests-support", editable = "../../95-tests/swarmauri_tests_support" },
     { name = "swarmauri-tests-pylicense", editable = "../../70-experimental/swarmauri_tests_pylicense" },
+    { name = "swarmauri-tests-support", editable = "../../95-tests/swarmauri_tests_support" },
     { name = "toml", specifier = ">=0.10.2" },
-]
-
-[[package]]
-name = "swarmauri-chat-support"
-version = "0.1.0"
-source = { editable = "../../40-standards/swarmauri_chat_support" }
-dependencies = [
-    { name = "httpx" },
-    { name = "swarmauri-base" },
-    { name = "swarmauri-message-agent" },
-    { name = "swarmauri-message-function" },
-    { name = "swarmauri-retry-http" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "httpx", specifier = ">=0.27,<0.29" },
-    { name = "swarmauri-base", editable = "../../20-bases/swarmauri_base" },
-    { name = "swarmauri-message-agent", editable = "../../40-standards/swarmauri_message_agent" },
-    { name = "swarmauri-message-function", editable = "../../40-standards/swarmauri_message_function" },
-    { name = "swarmauri-retry-http", editable = "../../40-standards/swarmauri_retry_http" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=8" },
-    { name = "pytest-asyncio" },
-    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
-    { name = "ruff", specifier = "==0.15.21" },
-    { name = "swarmauri-conversation-default", editable = "../../40-standards/swarmauri_conversation_default" },
-    { name = "swarmauri-message-human", editable = "../../40-standards/swarmauri_message_human" },
 ]
 
 [[package]]
@@ -1149,7 +1118,6 @@ dependencies = [
     { name = "httpx" },
     { name = "pydantic" },
     { name = "swarmauri-base" },
-    { name = "swarmauri-chat-support" },
     { name = "swarmauri-conversation-default" },
     { name = "swarmauri-core" },
     { name = "swarmauri-message-agent" },
@@ -1157,6 +1125,7 @@ dependencies = [
     { name = "swarmauri-retry-http" },
     { name = "swarmauri-schemaconverter-openai" },
     { name = "swarmauri-toolkit-default" },
+    { name = "swarmauri-tracing" },
     { name = "swarmauri-tts-openai" },
     { name = "typing-extensions" },
 ]
@@ -1167,7 +1136,6 @@ requires-dist = [
     { name = "httpx", specifier = ">=0.27,<0.29" },
     { name = "pydantic", specifier = ">=2.9.2" },
     { name = "swarmauri-base", editable = "../../20-bases/swarmauri_base" },
-    { name = "swarmauri-chat-support", editable = "../../40-standards/swarmauri_chat_support" },
     { name = "swarmauri-conversation-default", editable = "../../40-standards/swarmauri_conversation_default" },
     { name = "swarmauri-core", editable = "../../10-interfaces/swarmauri_core" },
     { name = "swarmauri-message-agent", editable = "../../40-standards/swarmauri_message_agent" },
@@ -1175,6 +1143,7 @@ requires-dist = [
     { name = "swarmauri-retry-http", editable = "../../40-standards/swarmauri_retry_http" },
     { name = "swarmauri-schemaconverter-openai", editable = "../../40-standards/swarmauri_schemaconverter_openai" },
     { name = "swarmauri-toolkit-default", editable = "../../40-standards/swarmauri_toolkit_default" },
+    { name = "swarmauri-tracing", editable = "../../40-standards/swarmauri_tracing" },
     { name = "swarmauri-tts-openai", editable = "../../40-standards/swarmauri_tts_openai" },
     { name = "typing-extensions" },
 ]
@@ -2153,6 +2122,32 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "pytest", specifier = ">=8.0" },
+    { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
+    { name = "ruff", specifier = ">=0.9.9" },
+]
+
+[[package]]
+name = "swarmauri-tracing"
+version = "0.1.1"
+source = { editable = "../../40-standards/swarmauri_tracing" }
+dependencies = [
+    { name = "swarmauri-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "swarmauri-core", editable = "../../10-interfaces/swarmauri_core" }]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "flake8", specifier = ">=7.0" },
+    { name = "httpx", specifier = ">=0.27" },
+    { name = "pytest", specifier = ">=8.0" },
+    { name = "pytest-asyncio", specifier = ">=0.24.0" },
+    { name = "pytest-benchmark", specifier = ">=4.0.0" },
+    { name = "pytest-json-report", specifier = ">=1.5.0" },
+    { name = "pytest-timeout", specifier = ">=2.3.1" },
+    { name = "pytest-xdist", specifier = ">=3.6.1" },
+    { name = "python-dotenv" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
     { name = "ruff", specifier = ">=0.9.9" },
 ]

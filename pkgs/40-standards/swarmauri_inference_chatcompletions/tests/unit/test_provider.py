@@ -2,17 +2,16 @@ from types import SimpleNamespace
 
 import httpx
 import pytest
-
 from swarmauri_conversation_default.Conversation import Conversation
-from swarmauri_message_function.FunctionMessage import FunctionMessage
-from swarmauri_message_human.HumanMessage import HumanMessage
-from swarmauri_chat_support.provider_chat_transport import (
+from swarmauri_inference_chatcompletions.provider import (
     apredict_chat,
     astream_chat,
     predict_chat,
     predict_tools,
     stream_chat,
 )
+from swarmauri_message_function.FunctionMessage import FunctionMessage
+from swarmauri_message_human.HumanMessage import HumanMessage
 
 
 def _model():
@@ -164,3 +163,59 @@ async def test_async_predict_and_stream_use_provider_hooks(monkeypatch):
     chunks = [chunk async for chunk in astream_chat(_model(), streaming)]
     assert chunks == ["ok"]
     assert streaming.get_last().content == "ok"
+
+
+@pytest.mark.unit
+@pytest.mark.asyncio
+async def test_async_tool_result_is_awaited_and_correlated(monkeypatch):
+    from swarmauri_inference_chatcompletions import provider
+
+    async def double(value):
+        return value * 2
+
+    async def post(model, payload):
+        if "tools" in payload:
+            return {
+                "role": "assistant",
+                "content": None,
+                "tool_calls": [
+                    {
+                        "id": "call-42",
+                        "type": "function",
+                        "function": {
+                            "name": "double",
+                            "arguments": '{"value":4}',
+                        },
+                    }
+                ],
+            }
+        assert payload["messages"][-1] == {
+            "role": "tool",
+            "tool_call_id": "call-42",
+            "name": "double",
+            "content": "8",
+        }
+        return {"content": "done"}
+
+    monkeypatch.setattr(provider, "_apost_tool", post)
+    model = _model()
+    model._schema_convert_tools = lambda tools: []
+    toolkit = SimpleNamespace(tools={}, get_tool_by_name=lambda name: double)
+    conversation = Conversation(messages=[HumanMessage(content="double 4")])
+    await provider.apredict_tools(model, conversation, toolkit)
+    assert conversation.get_last().content == "done"
+
+
+@pytest.mark.unit
+def test_failed_tool_does_not_record_a_success():
+    from swarmauri_inference_chatcompletions.provider import _execute_tools
+
+    def broken():
+        raise ValueError("tool failed")
+
+    toolkit = SimpleNamespace(get_tool_by_name=lambda name: broken)
+    calls = [
+        {"id": "call-1", "function": {"name": "broken", "arguments": "{}"}}
+    ]
+    with pytest.raises(RuntimeError, match="tool failed"):
+        _execute_tools(calls, toolkit)
