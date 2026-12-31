@@ -11,9 +11,9 @@ from swarmauri_certservice_openbao import OpenBaoCertService
 pytestmark = pytest.mark.unit
 
 
-def setup():
+def setup(curve=ec.SECP256R1):
     client = Mock(spec=IHttpClient)
-    priv = ec.generate_private_key(ec.SECP256R1())
+    priv = ec.generate_private_key(curve())
     pub = priv.public_key().public_bytes(
         ser.Encoding.PEM, ser.PublicFormat.SubjectPublicKeyInfo
     )
@@ -31,10 +31,23 @@ def setup():
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
-    "error", [None, "key", "subject", "extra", "permission"]
+    "error", [None, "key", "subject", "extra", "permission", "digest"]
 )
-async def test_pinned_csr(error):
-    service, ref, priv = setup()
+@pytest.mark.parametrize(
+    "curve,digest,alg",
+    [
+        (ec.SECP256R1, hashes.SHA256, "ES256"),
+        (ec.SECP384R1, hashes.SHA384, "ES384"),
+        (ec.SECP521R1, hashes.SHA512, "ES512"),
+    ],
+)
+async def test_pinned_csr(error, curve, digest, alg):
+    service, ref, priv = setup(curve)
+    with pytest.raises(ValueError):
+        await service.create_csr(
+            ref, {}, sig_alg="ES256" if alg != "ES256" else "ES384"
+        )
+    service.client.arequest.assert_not_called()
 
     async def post(method, url, *, json, follow_redirects):
         assert method == "POST" and not follow_redirects
@@ -49,10 +62,13 @@ async def test_pinned_csr(error):
             builder = builder.add_extension(
                 x509.BasicConstraints(True, None), True
             )
-        key = (
-            ec.generate_private_key(ec.SECP256R1()) if error == "key" else priv
+        key = ec.generate_private_key(curve()) if error == "key" else priv
+        csr = builder.sign(
+            key,
+            digest()
+            if error != "digest"
+            else (hashes.SHA384() if alg == "ES256" else hashes.SHA256()),
         )
-        csr = builder.sign(key, hashes.SHA256())
         reply = Mock(status_code=403 if error == "permission" else 200)
         reply.json.return_value = {
             "data": {"csr": csr.public_bytes(ser.Encoding.PEM).decode()}
