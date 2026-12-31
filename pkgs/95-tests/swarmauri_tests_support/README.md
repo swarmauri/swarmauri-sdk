@@ -49,6 +49,10 @@ Use this module to apply time limits to sdk test functions.
 - Enable the shared wire ownership check with
   `pytest_plugins = ("swarmauri_tests_support.wire",)` in a test module.
   Pass the installed package to the `assert_specs_ownership` fixture.
+- Enable shared evolution checks with `-p swarmauri_tests_support.evolution`
+  in pytest addopts. Import the relevant tests from
+  `swarmauri_tests_support.tests.evolution` in the participating package's
+  test module and declare the providers as development dependencies.
 - Use the helper without component registration.
 - Support Python 3.11, 3.12, 3.13, 3.14, and 3.15.
 

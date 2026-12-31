@@ -89,3 +89,27 @@ def test_image_storage_registry():
         ]
         == "swarmauri_storage_imgbb.ImgBBStorage"
     )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "key,base_name",
+    [
+        ("analyzers", "AnalyzerBase"),
+        ("analyzer_pools", "AnalyzerPoolBase"),
+        ("mutators", "MutatorBase"),
+        ("mutation_strategies", "MutationStrategyBase"),
+        ("recombinators", "RecombinatorBase"),
+        ("selectors", "SelectorBase"),
+        ("archives", "ArchiveBase"),
+        ("termination_criteria", "TerminationCriterionBase"),
+        ("evolution", "EvolutionEngineBase"),
+    ],
+)
+def test_evolution_resource(key, base_name):
+    assert (
+        InterfaceRegistry.get_interface_for_resource(
+            "swarmauri." + key
+        ).__name__
+        == base_name
+    )
