@@ -25,6 +25,12 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 DeleteMutator = "swarmauri_mutator_instruction_delete:DeleteMutator"
 
 [tool.uv.sources]
+swarmauri_mutationstrategy_adaptive = { workspace = true }
+swarmauri_mutationstrategy_exhaustive = { workspace = true }
+swarmauri_mutationstrategy_failure_directed = { workspace = true }
+swarmauri_mutationstrategy_weighted = { workspace = true }
+swarmauri_mutator_instruction_append = { workspace = true }
+swarmauri_tests_support = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_core = { workspace = true }
 
@@ -77,9 +83,17 @@ url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLIC
 label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
-dev = ["pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= '3.11'"]
+dev = [
+    "swarmauri_mutationstrategy_adaptive",
+    "swarmauri_mutationstrategy_exhaustive",
+    "swarmauri_mutationstrategy_failure_directed",
+    "swarmauri_mutationstrategy_weighted",
+    "swarmauri_mutator_instruction_append",
+    "swarmauri_tests_support",
+    "pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= '3.11'"]
 
 [tool.pytest.ini_options]
+addopts = "-p swarmauri_tests_support.evolution"
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 markers = ["unit: Unit tests", "i9n: Integration tests"]

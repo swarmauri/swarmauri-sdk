@@ -25,6 +25,22 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 ExhaustiveMutationStrategy = "swarmauri_mutationstrategy_exhaustive:ExhaustiveMutationStrategy"
 
 [tool.uv.sources]
+swarmauri_analyzer_mutation_effectiveness = { workspace = true }
+swarmauri_archive_pareto = { workspace = true }
+swarmauri_evolution_generational = { workspace = true }
+swarmauri_evolution_steady_state = { workspace = true }
+swarmauri_mutationstrategy_adaptive = { workspace = true }
+swarmauri_mutationstrategy_failure_directed = { workspace = true }
+swarmauri_mutationstrategy_uniform = { workspace = true }
+swarmauri_mutationstrategy_weighted = { workspace = true }
+swarmauri_mutator_instruction_delete = { workspace = true }
+swarmauri_mutator_instruction_prepend = { workspace = true }
+swarmauri_optimizer_evolution_strategy = { workspace = true }
+swarmauri_optimizer_genetic = { workspace = true }
+swarmauri_optimizer_hill_climbing = { workspace = true }
+swarmauri_optimizer_nsga2 = { workspace = true }
+swarmauri_recombinator_instruction_crossover = { workspace = true }
+swarmauri_tests_support = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_mutator_instruction_append = { workspace = true }
@@ -78,9 +94,27 @@ url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLIC
 label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
-dev = ["swarmauri_mutator_instruction_append>=0.1,<0.2", "pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= '3.11'"]
+dev = [
+    "swarmauri_analyzer_mutation_effectiveness",
+    "swarmauri_archive_pareto",
+    "swarmauri_evolution_generational",
+    "swarmauri_evolution_steady_state",
+    "swarmauri_mutationstrategy_adaptive",
+    "swarmauri_mutationstrategy_failure_directed",
+    "swarmauri_mutationstrategy_uniform",
+    "swarmauri_mutationstrategy_weighted",
+    "swarmauri_mutator_instruction_delete",
+    "swarmauri_mutator_instruction_prepend",
+    "swarmauri_optimizer_evolution_strategy",
+    "swarmauri_optimizer_genetic",
+    "swarmauri_optimizer_hill_climbing",
+    "swarmauri_optimizer_nsga2",
+    "swarmauri_recombinator_instruction_crossover",
+    "swarmauri_tests_support",
+    "swarmauri_mutator_instruction_append>=0.1,<0.2", "pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= '3.11'"]
 
 [tool.pytest.ini_options]
+addopts = "-p swarmauri_tests_support.evolution"
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 markers = ["unit: Unit tests", "i9n: Integration tests"]

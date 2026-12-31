@@ -3,7 +3,10 @@
 import pytest
 from swarmauri_core.optimizers import IDecisionOptimizer
 from swarmauri_optimizer_constraint_budget import ConstraintBudgetOptimizer
-from swarmauri_optimizer_pareto_archive import ParetoArchiveOptimizer, ParetoArchive
+from swarmauri_optimizer_pareto_archive import (
+    ParetoArchiveOptimizer,
+    ParetoArchive,
+)
 from swarmauri_optimizer_instruction import (
     InstructionOptimizer,
     propose_edits,
@@ -44,7 +47,9 @@ def test_independent_generation_and_pruning():
     assert activate_rules(
         ["a", "b"], signals=["x"], rules={"a": ("x", "A"), "b": ("x", "B")}
     ) == ("B",)
-    assert prune_rules(("A", "B"), lambda rules: (int("B" in rules),)) == ("B",)
+    assert prune_rules(("A", "B"), lambda rules: (int("B" in rules),)) == (
+        "B",
+    )
 
 
 def test_selection_and_archive_preserve_non_string_ids():
@@ -58,7 +63,9 @@ def test_selection_and_archive_preserve_non_string_ids():
     eligible = {10: True, 20: True, 30: False}
     assert (
         select_improvement(scores, incumbent=10, eligible=eligible)
-        == InstructionOptimizer().evaluate(scores, incumbent=10, eligible=eligible)
+        == InstructionOptimizer().evaluate(
+            scores, incumbent=10, eligible=eligible
+        )
         == 20
     )
     opts = dict(directions=("max", "min"), eligible=eligible)

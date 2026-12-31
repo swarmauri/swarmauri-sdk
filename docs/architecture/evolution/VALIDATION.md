@@ -13,3 +13,7 @@ Python 3.12 on Windows. SDK baseline 0fedd0ea3a, product f5dc898, optimization 4
 | 7. Local Peagen | Four driver tests plus one six-model interruption and replay test passed using the Peagen wheel in a separate target directory. Exact agreement across 36 checkpoints. The optional integration test skips in standalone mode. |
 
 See the sibling brachylogy-optimization repository's benchmarks/PARITY.md for the replay commands and scope. No live model inference, distributed gateway verification or release is implied.
+
+## Follow-up validation
+
+The shared suites now run from the installed swarmauri_tests_support pytest plugin. All 41 participating packages passed in separate Python 3.12 environments with 933 test executions including repeated shared tests. The 16 matrix participants each collected all 40 combinations. Both engines continued after incompatible parents and reported an unavailable convergence slope until two observations were present. The SDK architecture and catalog checks passed.

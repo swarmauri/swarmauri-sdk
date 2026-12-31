@@ -45,11 +45,17 @@ def test_front():
         return Scored(
             k,
             Fitness(
-                (Objective("quality", "pt"), Objective("cost", "usd", "min")), (x, y)
+                (Objective("quality", "pt"), Objective("cost", "usd", "min")),
+                (x, y),
             ),
         )
 
-    a, b, c, d = point("a", 1, 1), point("b", 2, 2), point("c", 3, 3), point("d", 1, 4)
+    a, b, c, d = (
+        point("a", 1, 1),
+        point("b", 2, 2),
+        point("c", 3, 3),
+        point("d", 1, 4),
+    )
     request = OptimizationContext((a, b), (d, c), size=2, crossover_rate=1)
     ns = NSGAIIOptimizer().optimize(request)
     assert ns.survivors == ("a", "c") and len(ns.pairs) == 2

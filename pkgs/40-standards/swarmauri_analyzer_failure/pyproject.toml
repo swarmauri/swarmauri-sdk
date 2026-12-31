@@ -25,6 +25,10 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 FailureAnalyzer = "swarmauri_analyzer_failure:FailureAnalyzer"
 
 [tool.uv.sources]
+swarmauri_analyzer_population = { workspace = true }
+swarmauri_analyzerpool_default = { workspace = true }
+swarmauri_recombinator_instruction_crossover = { workspace = true }
+swarmauri_tests_support = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_core = { workspace = true }
 
@@ -77,9 +81,15 @@ url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLIC
 label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
-dev = ["pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= '3.11'"]
+dev = [
+    "swarmauri_analyzer_population",
+    "swarmauri_analyzerpool_default",
+    "swarmauri_recombinator_instruction_crossover",
+    "swarmauri_tests_support",
+    "pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= '3.11'"]
 
 [tool.pytest.ini_options]
+addopts = "-p swarmauri_tests_support.evolution"
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 markers = ["unit: Unit tests", "i9n: Integration tests"]

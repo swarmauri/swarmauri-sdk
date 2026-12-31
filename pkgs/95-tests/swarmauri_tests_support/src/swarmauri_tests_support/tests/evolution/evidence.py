@@ -2,7 +2,10 @@ import asyncio
 import pytest
 from swarmauri_base.evaluator_pools.EvaluatorPoolBase import EvaluatorPoolBase
 from swarmauri_base.fitness.records import Objective, Fitness
-from swarmauri_evaluator_content_evidence import Content, ContentEvidenceEvaluator
+from swarmauri_evaluator_content_evidence import (
+    Content,
+    ContentEvidenceEvaluator,
+)
 from swarmauri_metric_jensenshannon import JensenShannonMetric
 from swarmauri_divergence_jensen_shannon import JensenShannonDivergence
 
@@ -18,8 +21,14 @@ def test_structured():
         checks = {"meaning": ContentEvidenceEvaluator()}
         reports = p.evaluate_batch(subjects, checks)
         assert reports == asyncio.run(p.evaluate_batch_async(subjects, checks))
-        spec = (Objective("retention", "fraction"), Objective("density", "claims/unit"))
-        a, b = [Fitness.from_results(spec, (r["meaning"],)) for r in reports.values()]
+        spec = (
+            Objective("retention", "fraction"),
+            Objective("density", "claims/unit"),
+        )
+        a, b = [
+            Fitness.from_results(spec, (r["meaning"],))
+            for r in reports.values()
+        ]
         assert sum(a.values) == sum(b.values) and a.feasible and not b.feasible
         with pytest.raises(ValueError):
             Fitness.from_results(

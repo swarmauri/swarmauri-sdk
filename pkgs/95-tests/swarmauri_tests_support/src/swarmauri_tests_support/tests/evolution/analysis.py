@@ -2,7 +2,9 @@ from swarmauri_base.fitness.records import Fitness, Objective
 from swarmauri_base.fitness.population import Scored, Study
 
 
-from swarmauri_analyzer_mutation_effectiveness import MutationEffectivenessAnalyzer
+from swarmauri_analyzer_mutation_effectiveness import (
+    MutationEffectivenessAnalyzer,
+)
 from swarmauri_analyzer_pareto import ParetoAnalyzer
 from swarmauri_measurement_beneficial_mutation_rate import (
     BeneficialMutationRateMeasurement,
@@ -32,7 +34,12 @@ study = Study(
     ("b",),
     (1, 2),
     (0,),
-    ((frozenset(), 0), (frozenset("a"), 0), (frozenset("b"), 0), (frozenset("ab"), 1)),
+    (
+        (frozenset(), 0),
+        (frozenset("a"), 0),
+        (frozenset("b"), 0),
+        (frozenset("ab"), 1),
+    ),
     ("a", "b"),
     ((True, False),),
     2,
@@ -51,4 +58,7 @@ def test_analyze():
     assert InteractionAnalyzer().analyze(study).measures == (("contrast", 1),)
     with pytest.raises(ValueError):
         MutationEffectivenessAnalyzer().analyze(Study((row("b", 1),)))
-    assert BeneficialMutationRateMeasurement().calculate(Study((row("a", 1),))) is None
+    assert (
+        BeneficialMutationRateMeasurement().calculate(Study((row("a", 1),)))
+        is None
+    )

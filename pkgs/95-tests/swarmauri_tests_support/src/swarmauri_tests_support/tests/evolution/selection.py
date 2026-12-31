@@ -13,7 +13,8 @@ def row(k, q, cost):
     return Scored(
         k,
         Fitness(
-            (Objective("q", "pt", limit=1), Objective("cost", "USD", "min")), (q, cost)
+            (Objective("q", "pt", limit=1), Objective("cost", "USD", "min")),
+            (q, cost),
         ),
         cost,
     )
@@ -33,8 +34,14 @@ def test_swap():
         for s in (ParetoImprovementSelector(), ConstraintBudgetSelector())
     ]
     assert ids == [("c",), ("d",)] and request.rows == rows
-    assert TournamentSelector().select(request) == TournamentSelector().select(request)
-    assert not ConstraintBudgetSelector().select(Selection(rows, budget=0)).feasible
+    assert TournamentSelector().select(request) == TournamentSelector().select(
+        request
+    )
+    assert (
+        not ConstraintBudgetSelector()
+        .select(Selection(rows, budget=0))
+        .feasible
+    )
     with pytest.raises(ValueError):
         Selection(rows + rows)
     snap = Snapshot()

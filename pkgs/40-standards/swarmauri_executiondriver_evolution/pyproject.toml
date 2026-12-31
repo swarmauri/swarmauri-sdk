@@ -25,6 +25,19 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 EvolutionDriver = "swarmauri_executiondriver_evolution:EvolutionDriver"
 
 [tool.uv.sources]
+swarmauri_analyzer_convergence = { workspace = true }
+swarmauri_archive_pareto = { workspace = true }
+swarmauri_evolution_generational = { workspace = true }
+swarmauri_evolution_steady_state = { workspace = true }
+swarmauri_mutationstrategy_uniform = { workspace = true }
+swarmauri_mutator_instruction_append = { workspace = true }
+swarmauri_optimizer_evolution_strategy = { workspace = true }
+swarmauri_optimizer_genetic = { workspace = true }
+swarmauri_recombinator_instruction_crossover = { workspace = true }
+swarmauri_termination_composite = { workspace = true }
+swarmauri_termination_convergence = { workspace = true }
+swarmauri_termination_stagnation = { workspace = true }
+swarmauri_tests_support = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_values = { workspace = true }
@@ -78,9 +91,24 @@ url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLIC
 label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
-dev = ["pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= '3.11'"]
+dev = [
+    "swarmauri_analyzer_convergence",
+    "swarmauri_archive_pareto",
+    "swarmauri_evolution_generational",
+    "swarmauri_evolution_steady_state",
+    "swarmauri_mutationstrategy_uniform",
+    "swarmauri_mutator_instruction_append",
+    "swarmauri_optimizer_evolution_strategy",
+    "swarmauri_optimizer_genetic",
+    "swarmauri_recombinator_instruction_crossover",
+    "swarmauri_termination_composite",
+    "swarmauri_termination_convergence",
+    "swarmauri_termination_stagnation",
+    "swarmauri_tests_support",
+    "pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= '3.11'"]
 
 [tool.pytest.ini_options]
+addopts = "-p swarmauri_tests_support.evolution"
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 markers = ["unit: Unit tests", "i9n: Integration tests"]

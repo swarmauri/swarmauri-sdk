@@ -351,17 +351,19 @@ def advance(request: Step, steady: bool) -> State:
             left_parent, right_parent = candidates[left], candidates[right]
             cut = min(len(left_parent.program), len(right_parent.program))
             if cut > 1:
-                proposed.append(
-                    exp.crossover.combine(
-                        Edit(
-                            left_parent,
-                            index=rng.randrange(1, cut),
-                            other=right_parent,
-                            seed=rng.getrandbits(63),
-                        )
-                    )
+                edit = Edit(
+                    left_parent,
+                    index=rng.randrange(1, cut),
+                    other=right_parent,
+                    seed=rng.getrandbits(63),
                 )
                 attempts += 1
+                try:
+                    child = exp.crossover.combine(edit)
+                except ValueError:
+                    invalid += 1
+                    continue
+                proposed.append(child)
     for key in decision.parents:
         if rng.random() >= decision.mutation_rate:
             continue

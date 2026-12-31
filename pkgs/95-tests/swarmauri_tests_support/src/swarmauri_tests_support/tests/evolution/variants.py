@@ -13,7 +13,10 @@ from swarmauri_analyzer_population import PopulationAnalyzer
 
 @pytest.mark.parametrize(
     "op,expected",
-    [(InstructionCrossover, ("a", "B", "C")), (AlternatingCrossover, ("a", "B", "c"))],
+    [
+        (InstructionCrossover, ("a", "B", "C")),
+        (AlternatingCrossover, ("a", "B", "c")),
+    ],
 )
 def test_recombination(op, expected):
     a, b = Candidate("a", ("a", "b", "c")), Candidate("b", ("A", "B", "C"))

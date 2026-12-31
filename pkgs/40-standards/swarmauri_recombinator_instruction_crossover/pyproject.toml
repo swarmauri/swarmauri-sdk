@@ -26,6 +26,31 @@ AlternatingCrossover = "swarmauri_recombinator_instruction_crossover:Alternating
 InstructionCrossover = "swarmauri_recombinator_instruction_crossover:InstructionCrossover"
 
 [tool.uv.sources]
+swarmauri_analyzer_convergence = { workspace = true }
+swarmauri_analyzer_failure = { workspace = true }
+swarmauri_analyzer_mutation_effectiveness = { workspace = true }
+swarmauri_analyzer_population = { workspace = true }
+swarmauri_analyzerpool_default = { workspace = true }
+swarmauri_archive_pareto = { workspace = true }
+swarmauri_evolution_generational = { workspace = true }
+swarmauri_evolution_steady_state = { workspace = true }
+swarmauri_executiondriver_evolution = { workspace = true }
+swarmauri_mutationstrategy_adaptive = { workspace = true }
+swarmauri_mutationstrategy_exhaustive = { workspace = true }
+swarmauri_mutationstrategy_failure_directed = { workspace = true }
+swarmauri_mutationstrategy_uniform = { workspace = true }
+swarmauri_mutationstrategy_weighted = { workspace = true }
+swarmauri_mutator_instruction_append = { workspace = true }
+swarmauri_mutator_instruction_prepend = { workspace = true }
+swarmauri_optimizer_evolution_strategy = { workspace = true }
+swarmauri_optimizer_genetic = { workspace = true }
+swarmauri_optimizer_hill_climbing = { workspace = true }
+swarmauri_optimizer_nsga2 = { workspace = true }
+swarmauri_termination_composite = { workspace = true }
+swarmauri_termination_convergence = { workspace = true }
+swarmauri_termination_stagnation = { workspace = true }
+swarmauri_tests_support = { workspace = true }
+swarmauri_values = { workspace = true }
 swarmauri_base = { workspace = true }
 swarmauri_core = { workspace = true }
 
@@ -78,9 +103,36 @@ url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLIC
 label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
-dev = ["pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= '3.11'"]
+dev = [
+    "swarmauri_analyzer_convergence",
+    "swarmauri_analyzer_failure",
+    "swarmauri_analyzer_mutation_effectiveness",
+    "swarmauri_analyzer_population",
+    "swarmauri_analyzerpool_default",
+    "swarmauri_archive_pareto",
+    "swarmauri_evolution_generational",
+    "swarmauri_evolution_steady_state",
+    "swarmauri_executiondriver_evolution",
+    "swarmauri_mutationstrategy_adaptive",
+    "swarmauri_mutationstrategy_exhaustive",
+    "swarmauri_mutationstrategy_failure_directed",
+    "swarmauri_mutationstrategy_uniform",
+    "swarmauri_mutationstrategy_weighted",
+    "swarmauri_mutator_instruction_append",
+    "swarmauri_mutator_instruction_prepend",
+    "swarmauri_optimizer_evolution_strategy",
+    "swarmauri_optimizer_genetic",
+    "swarmauri_optimizer_hill_climbing",
+    "swarmauri_optimizer_nsga2",
+    "swarmauri_termination_composite",
+    "swarmauri_termination_convergence",
+    "swarmauri_termination_stagnation",
+    "swarmauri_tests_support",
+    "swarmauri_values",
+    "pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= '3.11'"]
 
 [tool.pytest.ini_options]
+addopts = "-p swarmauri_tests_support.evolution"
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 markers = ["unit: Unit tests", "i9n: Integration tests"]

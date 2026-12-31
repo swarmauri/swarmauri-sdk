@@ -1,9 +1,11 @@
-"""Exercise the same typed engine with different optimizer and strategy pairs."""
+"""Swap optimizers and mutation strategies across typed engines."""
 
 import pytest
 from swarmauri_mutationstrategy_exhaustive import ExhaustiveMutationStrategy
 from swarmauri_mutationstrategy_weighted import WeightedMutationStrategy
-from swarmauri_mutationstrategy_failure_directed import FailureDirectedMutationStrategy
+from swarmauri_mutationstrategy_failure_directed import (
+    FailureDirectedMutationStrategy,
+)
 from swarmauri_base.fitness.records import Fitness, Objective
 from swarmauri_base.programs.variation import Candidate, Option
 from swarmauri_base.evolution.session import Answer, Experiment, run
@@ -19,7 +21,9 @@ from swarmauri_optimizer_nsga2 import NSGAIIOptimizer
 from swarmauri_optimizer_hill_climbing import HillClimbingOptimizer
 from swarmauri_evolution_generational import GenerationalEvolution
 from swarmauri_evolution_steady_state import SteadyStateEvolution
-from swarmauri_analyzer_mutation_effectiveness import MutationEffectivenessAnalyzer
+from swarmauri_analyzer_mutation_effectiveness import (
+    MutationEffectivenessAnalyzer,
+)
 
 
 @pytest.mark.parametrize(
@@ -31,7 +35,9 @@ from swarmauri_analyzer_mutation_effectiveness import MutationEffectivenessAnaly
         HillClimbingOptimizer,
     ],
 )
-@pytest.mark.parametrize("engine", [GenerationalEvolution, SteadyStateEvolution])
+@pytest.mark.parametrize(
+    "engine", [GenerationalEvolution, SteadyStateEvolution]
+)
 @pytest.mark.parametrize(
     "strategy",
     [
@@ -43,7 +49,10 @@ from swarmauri_analyzer_mutation_effectiveness import MutationEffectivenessAnaly
     ],
 )
 def test_design(opt, engine, strategy):
-    objectives = (Objective("coverage", "count"), Objective("length", "words", "min"))
+    objectives = (
+        Objective("coverage", "count"),
+        Objective("length", "words", "min"),
+    )
     exp = Experiment(
         "test",
         objectives,
@@ -58,7 +67,9 @@ def test_design(opt, engine, strategy):
         seed=22,
         generations=3,
         crossover=InstructionCrossover(),
-        analyze=lambda study: (MutationEffectivenessAnalyzer().analyze(study),),
+        analyze=lambda study: (
+            MutationEffectivenessAnalyzer().analyze(study),
+        ),
     )
 
     def score(work):

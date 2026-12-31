@@ -13,6 +13,8 @@ class ConvergenceAnalyzer(AnalyzerBase[Study, Analysis]):
     type: Literal["ConvergenceAnalyzer"] = "ConvergenceAnalyzer"
 
     def analyze(self, request: Study) -> Analysis:
+        if len(request.history) < 2:
+            return Analysis((("slope", None),))
         return Analysis(
             (
                 (

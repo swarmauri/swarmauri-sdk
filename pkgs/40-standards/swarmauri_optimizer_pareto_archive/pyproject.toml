@@ -25,6 +25,13 @@ Repository = "https://github.com/swarmauri/swarmauri-sdk"
 ParetoArchiveOptimizer = "swarmauri_optimizer_pareto_archive:ParetoArchiveOptimizer"
 
 [tool.uv.sources]
+swarmauri_core = { workspace = true }
+swarmauri_mutator_instruction_prepend = { workspace = true }
+swarmauri_optimizer_constraint_budget = { workspace = true }
+swarmauri_optimizer_instruction = { workspace = true }
+swarmauri_selector_constraint_budget = { workspace = true }
+swarmauri_selector_pareto_improvement = { workspace = true }
+swarmauri_tests_support = { workspace = true }
 swarmauri_archive_pareto = { workspace = true }
 swarmauri_base = { workspace = true }
 
@@ -77,9 +84,18 @@ url = "https://github.com/swarmauri/swarmauri-sdk/blob/master/tools/readme/POLIC
 label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
-dev = ["pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= '3.11'"]
+dev = [
+    "swarmauri_core",
+    "swarmauri_mutator_instruction_prepend",
+    "swarmauri_optimizer_constraint_budget",
+    "swarmauri_optimizer_instruction",
+    "swarmauri_selector_constraint_budget",
+    "swarmauri_selector_pareto_improvement",
+    "swarmauri_tests_support",
+    "pytest>=8", "pytest-asyncio", "ruff==0.15.21", "readme-standards==0.1.6; python_version >= '3.11'"]
 
 [tool.pytest.ini_options]
+addopts = "-p swarmauri_tests_support.evolution"
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 markers = ["unit: Unit tests", "i9n: Integration tests"]

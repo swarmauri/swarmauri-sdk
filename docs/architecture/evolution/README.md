@@ -27,7 +27,7 @@ Install the distributions listed in packages.csv with their dependencies and the
 ```sh
 python docs/architecture/evolution/verify_registry.py
 python docs/architecture/evolution/example.py
-python -m pytest --import-mode=importlib tests/evolution
+uv run --directory pkgs/40-standards/swarmauri_evolution_generational --isolated python -m pytest -v
 ```
 
-The [matrix](../../../tests/evolution/test_matrix.py) swaps four decision policies, two engines and five mutation strategies. [Variant examples](../../../tests/evolution/test_variants.py) exercise the two analyzer pools and two recombinators. Use a new run identity whenever model configuration, scoring policy, callbacks or dataset change. Preserve the feedback required by adaptive policies alongside the checkpoint. Work identities cover the experiment and task. Bind model-specific prompt digests separately when scheduling external inference.
+Participating packages enable the swarmauri_tests_support.evolution pytest plugin and import their shared suites from its installed distribution. Cross-package dependencies are development-only. The [matrix](../../../pkgs/95-tests/swarmauri_tests_support/src/swarmauri_tests_support/tests/evolution/matrix.py) swaps four decision policies, two engines and five mutation strategies. [Variant examples](../../../pkgs/95-tests/swarmauri_tests_support/src/swarmauri_tests_support/tests/evolution/variants.py) exercise the two analyzer pools and two recombinators. Use a new run identity whenever model configuration, scoring policy, callbacks or dataset change. Preserve the feedback required by adaptive policies alongside the checkpoint. Work identities cover the experiment and task. Bind model-specific prompt digests separately when scheduling external inference.
