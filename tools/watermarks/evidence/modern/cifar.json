@@ -1,0 +1,32 @@
+{
+  "rows": 60000,
+  "distinct": 60000,
+  "hits": [],
+  "rates": {
+    "HybridWatermark": {
+      "positive": 0,
+      "n": 60000,
+      "ppm": 0.0,
+      "lower_ppm": 0.0,
+      "upper_ppm": 61.47943429734957,
+      "conclusion": "inconclusive"
+    },
+    "NeuralWatermark": {
+      "positive": 0,
+      "n": 60000,
+      "ppm": 0.0,
+      "lower_ppm": 0.0,
+      "upper_ppm": 61.47943429734957,
+      "conclusion": "inconclusive"
+    }
+  },
+  "sources": {
+    "__init__.py": "1f28a71fdd010db1e1776761be02ed81170401ed202ba34ff02e55e2787d73b3",
+    "_registration.py": "1eb1509831fe164f53eef11f543f2e759bd146318eebb1d323467fe7c9226824",
+    "_weights.py": "462dfb03fc5e24d3f82c60ea9c515ffc7c0668848ad5a81b51a7af8d6cb16131",
+    "HybridWatermark.py": "c4f17036487d1572861d1d3b928c1acaa77511e541882973944c5e022e2a4407",
+    "NeuralWatermark.py": "784885edc6991fc7a2d90e46e95d105975268d90fecb1a9e6b906dc1925ed336",
+    "provenance.py": "5b1fc33c255dac128ef24f051c8ff4e3bf82c5f90a65490005c0968d4402db30"
+  },
+  "legacy_hits_reproduced": 2
+}

@@ -1,0 +1,273 @@
+{
+  "python": "3.12.13",
+  "versions": {
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "scipy": "1.18.1",
+    "scikit-image": "0.26.0",
+    "reedsolo": "1.7.0",
+    "swarmauri_watermark_hybrid": "0.1.0"
+  },
+  "sources": {
+    "__init__.py": "1f28a71fdd010db1e1776761be02ed81170401ed202ba34ff02e55e2787d73b3",
+    "_weights.py": "462dfb03fc5e24d3f82c60ea9c515ffc7c0668848ad5a81b51a7af8d6cb16131",
+    "HybridWatermark.py": "94a54b9d61c3919f4cfafc658d8713ee8eb4ef06a08189f409787abc40a7f9d1",
+    "NeuralWatermark.py": "b67996c1209290f70e938585f0a3c69525085438fafb8c9bf70b683a4642ed7e",
+    "provenance.py": "5b1fc33c255dac128ef24f051c8ff4e3bf82c5f90a65490005c0968d4402db30"
+  },
+  "cifar": {
+    "rows": 60000,
+    "distinct": 60000,
+    "hits": [
+      {
+        "requires_legacy": true,
+        "shard": 9,
+        "row": 9593,
+        "sha256": "834e3b01084bd119463fb3854936e3deb2fbffabda120d09e149b3709afbca78",
+        "provider": "HybridWatermark",
+        "payload": "b4da22dfb67f",
+        "native": true
+      },
+      {
+        "requires_legacy": true,
+        "shard": 17,
+        "row": 17151,
+        "sha256": "43573cfdeabea36a7f2fe1c3c28ebb4bc66d3679b991954862f9671da18cbc0a",
+        "provider": "HybridWatermark",
+        "payload": "46bebbb12dff",
+        "native": false
+      }
+    ],
+    "rates": {
+      "HybridWatermark": {
+        "positive": 2,
+        "n": 60000,
+        "ppm": 33.333333333333336,
+        "lower_ppm": 4.036846801587505,
+        "upper_ppm": 120.40621864048893,
+        "conclusion": "above"
+      },
+      "NeuralWatermark": {
+        "positive": 0,
+        "n": 60000,
+        "ppm": 0.0,
+        "lower_ppm": 0.0,
+        "upper_ppm": 61.47943429734957,
+        "conclusion": "inconclusive"
+      }
+    }
+  },
+  "coco": {
+    "rows": 5000,
+    "distinct": 5000,
+    "scores": {
+      "HybridWatermark": {
+        "negative": {
+          "positive": 0,
+          "n": 5000,
+          "ppm": 0.0,
+          "lower_ppm": 0.0,
+          "upper_ppm": 737.5038011081051,
+          "conclusion": "inconclusive"
+        },
+        "psnr": {
+          "mean": 43.49110926801454,
+          "p05": 42.789742961082226,
+          "at_target": 5000
+        },
+        "ssim": {
+          "mean": 0.9883163014372637,
+          "p05": 0.9814055482433027,
+          "at_target": 4866
+        },
+        "original": {
+          "correct": 5000,
+          "miss": 0,
+          "wrong": 0,
+          "ratio": 1.0
+        },
+        "jpeg70": {
+          "correct": 5000,
+          "miss": 0,
+          "wrong": 0,
+          "ratio": 1.0
+        },
+        "half": {
+          "correct": 4997,
+          "miss": 3,
+          "wrong": 0,
+          "ratio": 0.9994
+        },
+        "crop75": {
+          "correct": 0,
+          "miss": 5000,
+          "wrong": 0,
+          "ratio": 0.0
+        },
+        "half_jpeg85": {
+          "correct": 4996,
+          "miss": 4,
+          "wrong": 0,
+          "ratio": 0.9992
+        },
+        "crop75_jpeg70": {
+          "correct": 0,
+          "miss": 5000,
+          "wrong": 0,
+          "ratio": 0.0
+        },
+        "rotate90_jpeg85": {
+          "correct": 5000,
+          "miss": 0,
+          "wrong": 0,
+          "ratio": 1.0
+        },
+        "rotate90_half_jpeg85": {
+          "correct": 0,
+          "miss": 5000,
+          "wrong": 0,
+          "ratio": 0.0
+        },
+        "crop75_resize75_jpeg85": {
+          "correct": 0,
+          "miss": 5000,
+          "wrong": 0,
+          "ratio": 0.0
+        },
+        "rotate5_jpeg85": {
+          "correct": 0,
+          "miss": 5000,
+          "wrong": 0,
+          "ratio": 0.0
+        }
+      },
+      "NeuralWatermark": {
+        "negative": {
+          "positive": 0,
+          "n": 5000,
+          "ppm": 0.0,
+          "lower_ppm": 0.0,
+          "upper_ppm": 737.5038011081051,
+          "conclusion": "inconclusive"
+        },
+        "psnr": {
+          "mean": 42.62562803540021,
+          "p05": 41.71975055268887,
+          "at_target": 5000
+        },
+        "ssim": {
+          "mean": 0.986608090438613,
+          "p05": 0.9796986793257184,
+          "at_target": 4706
+        },
+        "original": {
+          "correct": 5000,
+          "miss": 0,
+          "wrong": 0,
+          "ratio": 1.0
+        },
+        "jpeg70": {
+          "correct": 5000,
+          "miss": 0,
+          "wrong": 0,
+          "ratio": 1.0
+        },
+        "half": {
+          "correct": 4973,
+          "miss": 27,
+          "wrong": 0,
+          "ratio": 0.9946
+        },
+        "crop75": {
+          "correct": 0,
+          "miss": 5000,
+          "wrong": 0,
+          "ratio": 0.0
+        },
+        "half_jpeg85": {
+          "correct": 4960,
+          "miss": 40,
+          "wrong": 0,
+          "ratio": 0.992
+        },
+        "crop75_jpeg70": {
+          "correct": 0,
+          "miss": 5000,
+          "wrong": 0,
+          "ratio": 0.0
+        },
+        "rotate90_jpeg85": {
+          "correct": 5000,
+          "miss": 0,
+          "wrong": 0,
+          "ratio": 1.0
+        },
+        "rotate90_half_jpeg85": {
+          "correct": 0,
+          "miss": 5000,
+          "wrong": 0,
+          "ratio": 0.0
+        },
+        "crop75_resize75_jpeg85": {
+          "correct": 0,
+          "miss": 5000,
+          "wrong": 0,
+          "ratio": 0.0
+        },
+        "rotate5_jpeg85": {
+          "correct": 0,
+          "miss": 5000,
+          "wrong": 0,
+          "ratio": 0.0
+        }
+      }
+    }
+  },
+  "crop_diagnostic": {
+    "HybridWatermark": {
+      "original_352": 250,
+      "center_264": 250,
+      "offset_264": 0,
+      "original_368": 250,
+      "center_276": 250,
+      "offset_276": 250,
+      "original_512": 250,
+      "center_384": 250,
+      "offset_384": 250
+    },
+    "NeuralWatermark": {
+      "original_352": 250,
+      "center_264": 250,
+      "offset_264": 0,
+      "original_368": 250,
+      "center_276": 250,
+      "offset_276": 250,
+      "original_512": 250,
+      "center_384": 250,
+      "offset_384": 250
+    }
+  },
+  "quickdraw": {
+    "rows": 3898500,
+    "distinct": 3897683,
+    "hits": [],
+    "rates": {
+      "HybridWatermark": {
+        "positive": 0,
+        "n": 3897683,
+        "ppm": 0.0,
+        "lower_ppm": 0.0,
+        "upper_ppm": 0.9464283546105737,
+        "conclusion": "below"
+      },
+      "NeuralWatermark": {
+        "positive": 0,
+        "n": 3897683,
+        "ppm": 0.0,
+        "lower_ppm": 0.0,
+        "upper_ppm": 0.9464283546105737,
+        "conclusion": "below"
+      }
+    }
+  }
+}

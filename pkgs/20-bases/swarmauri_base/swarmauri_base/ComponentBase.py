@@ -65,6 +65,7 @@ class ResourceTypes(Enum):
     DELEGATION_SERVICE = "DelegationService"
     EXECUTION_DRIVER = "ExecutionDriver"
     EXECUTION_CONTROLLER = "ExecutionController"
+    WATERMARK = "Watermark"
     WORKFLOW_DEFINITION = "WorkflowDefinition"
     DECISION_PROVIDER = "DecisionProvider"
     INTENT_RESOLVER = "IntentResolver"

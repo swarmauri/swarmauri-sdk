@@ -1,0 +1,151 @@
+{
+  "config": {
+    "target": 3700000,
+    "engine": "cuda",
+    "batch": 10,
+    "connections": 20,
+    "metadata": "\"00e903a1c2c02a793242ec4ede920d18-42\"",
+    "coco": {
+      "train": "\"62ff7d7fbcc7e0c0604cbb0f9047ce77-2306\"",
+      "unlabeled": "\"9a34e756dff70baa95970d77d1f9ccb7-2400\""
+    },
+    "initial_offsets": {
+      "train": 253978422,
+      "unlabeled": 255253644
+    },
+    "excluded": "545b076bbfc4e888ac403ceb5c6af2b19c9a3986e6dd0908afd24f6c764994da",
+    "providers": {
+      "__init__.py": "1f28a71fdd010db1e1776761be02ed81170401ed202ba34ff02e55e2787d73b3",
+      "_registration.py": "6f0c34c839183ee39b49d0a8bc4ec716bdc3d3d005b3d8793e7f94054aee5037",
+      "_weights.py": "462dfb03fc5e24d3f82c60ea9c515ffc7c0668848ad5a81b51a7af8d6cb16131",
+      "HybridWatermark.py": "56517f37e8e0f71f58f20314fdff72df4f338e26c84b1466389dddf8c90bea1e",
+      "NeuralWatermark.py": "784885edc6991fc7a2d90e46e95d105975268d90fecb1a9e6b906dc1925ed336",
+      "provenance.py": "5b1fc33c255dac128ef24f051c8ff4e3bf82c5f90a65490005c0968d4402db30"
+    },
+    "files": {
+      "batch_pilot.py": "dd1c56122c9b4d733653e254584c7f350ae35a05426b18b9e9141b12b51ba30a",
+      "deblur.cu": "3731e9164e3a1cbf59cee4869268666015c5ac86ccd4b1eea4664777b552ab55",
+      "device_batch.py": "e822a8db74e56c7d57caee194b73a38f5e0ff3e6702d9738a95cf262eed06772",
+      "false_positives.py": "0968deb187142047d6d4979582b651fc798af65b09a21ba359a651b01b01a54e",
+      "independent.py": "138afa3876e233a57d6dc23d6ad6d945f6811cbfabaf81df6d31b4ac86673df9",
+      "mixed_full.py": "796deca62ba471ae54d09f3c388641476f825b2a06e725d390630e2fa692b59e",
+      "mixed_index.py": "66e1807900f77186f85945290a4d6373b1f5c07217ff6834b4f7993deb7d3a3f",
+      "mixed_pilot.py": "034dd67d056daac51fe9d5471dc53ec793e18babed32ed5b053e2c286d03e954",
+      "native_controls.py": "3d38b9691e41e47011a26b7c6a1ac638b05a63859995932d3dabab17ce08dda9",
+      "paired.py": "719c3c13216e470482fa37970c6b040113e8d2d74c4311cd1cefd56a9b5f2c75",
+      "perspective.cu": "10333d37eb88e3a58ff34e497ab49c827154e27b4be9ae769abd584a4222aa81",
+      "scoring.py": "35d5616d3175db9731c1743c18333d21446909d8446edf3e4cd6b7c1d0a0973a",
+      "screen.cu": "d11dbc17b4bfcbcb0771f4801f2dde07c5c77233a7801dae8f7d51dafd5abb6a",
+      "stream_coco.py": "bd28469b379d539bd4254fbbc6a90e291bb7583fc81a38a64f6ac72a050dd3c0",
+      "throughput.py": "cd76048fb83f6bf6897ae7600146e142a3213fd8bfc2eecddf9834dce507a111"
+    },
+    "versions": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pillow": "13.0.0",
+      "cupy-cuda12x": "13.6.0",
+      "reedsolo": "1.7.0"
+    }
+  },
+  "created": "2026-12-29T12:42:15.982932+00:00",
+  "attempts": {
+    "changed_dimensions": 1028,
+    "duplicate": 8966,
+    "ok": 3700000,
+    "small": 720
+  },
+  "bytes": 3895807444512,
+  "all": {
+    "n": 3700000,
+    "target_met": true,
+    "rates": {
+      "HybridWatermark": {
+        "positive": 0,
+        "n": 3700000,
+        "ppm": 0.0,
+        "lower_ppm": 0.0,
+        "upper_ppm": 0.9969939500590221,
+        "conclusion": "below"
+      },
+      "NeuralWatermark": {
+        "positive": 0,
+        "n": 3700000,
+        "ppm": 0.0,
+        "lower_ppm": 0.0,
+        "upper_ppm": 0.9969939500590221,
+        "conclusion": "below"
+      }
+    }
+  },
+  "expanded": {
+    "n": 3700000,
+    "target_met": true,
+    "rates": {
+      "HybridWatermark": {
+        "positive": 0,
+        "n": 3700000,
+        "ppm": 0.0,
+        "lower_ppm": 0.0,
+        "upper_ppm": 0.9969939500590221,
+        "conclusion": "below"
+      },
+      "NeuralWatermark": {
+        "positive": 0,
+        "n": 3700000,
+        "ppm": 0.0,
+        "lower_ppm": 0.0,
+        "upper_ppm": 0.9969939500590221,
+        "conclusion": "below"
+      }
+    }
+  },
+  "larger": {
+    "n": 0,
+    "target_met": false,
+    "rates": {}
+  },
+  "observations_sha256": "36def1572bf840dda8dd9a87b32d4baf6d4385dc68c5e6f6200be1e356b982ee",
+  "audit": {
+    "utc": "2026-12-29T13:02:30.626389+00:00",
+    "sqlite_integrity": "ok",
+    "distinct_rgb": 3700000,
+    "distinct_ids": 3700000,
+    "matched_export_rows": 3700000,
+    "accepted_sources": {
+      "unlabeled": 108747,
+      "inat": 3482497,
+      "train": 108756
+    },
+    "at_least_one_megapixel": 3184743,
+    "verified_fingerprints": [
+      "providers",
+      "files",
+      "excluded",
+      "observations_sha256"
+    ],
+    "pinned_etags_checked": true,
+    "confidence_per_reader": 0.975,
+    "upper_ppm_independent": 0.9969939500590221,
+    "summary_sha256": "009dbc657d7606d4ed84ac699972414d34a2209b4bd2f843bdcfc6a3ef102d32",
+    "checkpoint": {
+      "accepted": 3700000,
+      "attempts": 3710714,
+      "coco": 218278,
+      "counts": {
+        "inat": 3482497,
+        "train": 108756,
+        "unlabeled": 108747
+      },
+      "hybrid": 0,
+      "inat": 3492436,
+      "neural": 0,
+      "offsets": {
+        "train": 18091199746,
+        "unlabeled": 18042414220
+      },
+      "rate": 29.951082848255552,
+      "seconds": 123534.76562919994,
+      "utc": "2026-12-29T12:41:33.917873+00:00"
+    }
+  }
+}

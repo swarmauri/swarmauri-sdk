@@ -118,6 +118,9 @@ class InterfaceRegistry:
         "swarmauri.experiments": "swarmauri_base.experiments.ExperimentBase",
         "swarmauri.benchmarks": "swarmauri_base.benchmarks.BenchmarkBase",
         "swarmauri.guardrails": "swarmauri_base.guardrails.GuardrailBase",
+        "swarmauri.watermarks": (
+            "swarmauri_base.watermarks.WatermarkEmbedderBase"
+        ),
         "swarmauri.measurements": (
             "swarmauri_base.measurements.MeasurementBase"
         ),

@@ -1,0 +1,67 @@
+{
+  "config": {
+    "count": 1200,
+    "engine": "cuda",
+    "manifest": "71e470b4c213ea236dc543a8e29900008b3afe0f1d68bb87ffd34559130d066f",
+    "providers": {
+      "HybridWatermark.py": "56517f37e8e0f71f58f20314fdff72df4f338e26c84b1466389dddf8c90bea1e",
+      "NeuralWatermark.py": "784885edc6991fc7a2d90e46e95d105975268d90fecb1a9e6b906dc1925ed336",
+      "__init__.py": "1f28a71fdd010db1e1776761be02ed81170401ed202ba34ff02e55e2787d73b3",
+      "_registration.py": "6f0c34c839183ee39b49d0a8bc4ec716bdc3d3d005b3d8793e7f94054aee5037",
+      "_weights.py": "462dfb03fc5e24d3f82c60ea9c515ffc7c0668848ad5a81b51a7af8d6cb16131",
+      "provenance.py": "5b1fc33c255dac128ef24f051c8ff4e3bf82c5f90a65490005c0968d4402db30"
+    },
+    "workers": 12
+  },
+  "attempts": 1200,
+  "accepted": 1192,
+  "elapsed_seconds": 154.63699210001505,
+  "images_per_second": 7.708375491609708,
+  "per_100_attempt_rates": [
+    6.51416609050953,
+    8.311386027119553,
+    7.017829447885299,
+    8.53577685081823,
+    6.96594502726529,
+    8.367035088639952,
+    6.929645176598701,
+    8.68686558295625,
+    8.283714237247365,
+    7.250080657142313,
+    7.3602092748985095,
+    9.417394047339762
+  ],
+  "worker_scoring_fraction": 0.9790774267132615,
+  "inat_contributors": 320,
+  "sources": {
+    "train2017": {
+      "images": 36,
+      "pixels": 10520540,
+      "bytes": 5994830,
+      "megapixel_or_larger": 0,
+      "hybrid_hits": 0,
+      "neural_hits": 0
+    },
+    "inat": {
+      "images": 1121,
+      "pixels": 2118931760,
+      "bytes": 1149781077,
+      "megapixel_or_larger": 691,
+      "hybrid_hits": 0,
+      "neural_hits": 0
+    },
+    "unlabeled2017": {
+      "images": 35,
+      "pixels": 9769500,
+      "bytes": 5662680,
+      "megapixel_or_larger": 0,
+      "hybrid_hits": 0,
+      "neural_hits": 0
+    }
+  },
+  "mean_pixels": 1794649.1610738256,
+  "states": {
+    "changed_dimensions": 8,
+    "ok": 1192
+  }
+}
