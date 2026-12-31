@@ -1,7 +1,7 @@
 [project]
 name = "swarmauri_signing_openbao"
 version = "0.2.0"
-description = "Sign and verify ES256 payloads using version-pinned OpenBao Transit keys and an injected Swarmauri HTTP transport."
+description = "Sign and verify ES256, ES384 and ES512 payloads using version-pinned OpenBao Transit keys and an injected Swarmauri HTTP transport."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11,<3.16"

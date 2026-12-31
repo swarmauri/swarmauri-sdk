@@ -14,6 +14,24 @@ from swarmauri_core.crypto import ICryptoKeyRef
 from swarmauri_base.crypto.enums import ExportPolicy, KeyType, KeyUse
 from swarmauri_core.transports import IHttpClient
 
+_PROFILES = {
+    "secp256r1": (
+        "ES256",
+        hashes.SHA256,
+        SignatureAlgorithmOID.ECDSA_WITH_SHA256,
+    ),
+    "secp384r1": (
+        "ES384",
+        hashes.SHA384,
+        SignatureAlgorithmOID.ECDSA_WITH_SHA384,
+    ),
+    "secp521r1": (
+        "ES512",
+        hashes.SHA512,
+        SignatureAlgorithmOID.ECDSA_WITH_SHA512,
+    ),
+}
+
 _FIELDS = {
     "C": NameOID.COUNTRY_NAME,
     "ST": NameOID.STATE_OR_PROVINCE_NAME,
@@ -52,7 +70,10 @@ class OpenBaoCertService(CertServiceBase):
         return url
 
     def supports(self):
-        return {"features": ("csr",), "algs": ("ES256",)}
+        return {
+            "features": ("csr",),
+            "algs": tuple(profile[0] for profile in _PROFILES.values()),
+        }
 
     async def create_csr(
         self,
@@ -81,7 +102,6 @@ class OpenBaoCertService(CertServiceBase):
             san
             or extensions
             or challenge_password is not None
-            or sig_alg not in (None, "ES256")
             or opts
             or subject.keys() - _FIELDS.keys()
         ):
@@ -96,10 +116,14 @@ class OpenBaoCertService(CertServiceBase):
             if raw.startswith(b"-----")
             else ser.load_der_public_key(raw)
         )
-        if not isinstance(pub, ec.EllipticCurvePublicKey) or not isinstance(
-            pub.curve, ec.SECP256R1
+        if (
+            not isinstance(pub, ec.EllipticCurvePublicKey)
+            or pub.curve.name not in _PROFILES
         ):
-            raise ValueError("Expected a P-256 public key")
+            raise ValueError("Expected a P-256, P-384 or P-521 public key")
+        alg, digest, expected_oid = _PROFILES[pub.curve.name]
+        if sig_alg not in (None, alg):
+            raise ValueError("CSR algorithm does not match the pinned curve")
         dn = x509.Name(
             [
                 x509.NameAttribute(oid, subject[k])
@@ -113,7 +137,7 @@ class OpenBaoCertService(CertServiceBase):
             template = (
                 x509.CertificateSigningRequestBuilder()
                 .subject_name(dn)
-                .sign(ec.generate_private_key(ec.SECP256R1()), hashes.SHA256())
+                .sign(ec.generate_private_key(pub.curve), digest())
             )
             body["csr"] = template.public_bytes(ser.Encoding.PEM).decode(
                 "ascii"
@@ -131,8 +155,7 @@ class OpenBaoCertService(CertServiceBase):
             raise ValueError("Invalid CSR response")
         csr = x509.load_pem_x509_csr(pem.encode("ascii"))
         if (
-            csr.signature_algorithm_oid
-            != SignatureAlgorithmOID.ECDSA_WITH_SHA256
+            csr.signature_algorithm_oid != expected_oid
             or not csr.is_signature_valid
             or csr.public_key() != pub
             or csr.subject != dn

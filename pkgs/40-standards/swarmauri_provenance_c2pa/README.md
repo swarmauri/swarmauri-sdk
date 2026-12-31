@@ -142,7 +142,7 @@ print(result.status.value)
 
 ### Configuration
 
-For local signing, supply a PEM P-256 key in `KeyRef.material` and a leaf-first PEM certificate chain in `certificate_chain`. For remote signing, pass an SDK `ISigning` instance and leave key material unset. Both modes support an approved RFC 3161 `timestamp_url`. The remote and managed trust examples require version 0.2.0 or later.
+For local signing, supply a PEM P-256, P-384 or P-521 key in `KeyRef.material` and a leaf-first PEM certificate chain in `certificate_chain`. For remote signing, pass an SDK `ISigning` instance and leave key material unset. Both modes support an approved RFC 3161 `timestamp_url`. The remote and managed trust examples require version 0.2.0 or later.
 
 ```python
 from swarmauri_core.crypto.types import ExportPolicy, KeyRef, KeyType, KeyUse
@@ -156,9 +156,9 @@ async def publish(image, chain, signer):
     return (await provider.sign(image, manifest, key)).artifact
 ```
 
-The signer implements `sign_bytes(key, payload, alg="ES256")` and returns one detached DER ECDSA signature over the exact payload using SHA-256. The provider verifies it with the leaf key. Signing has a 30-second callback timeout by default and never falls back to local signing on failure. Use the asynchronous tools with loop-bound clients.
+The leaf certificate selects ES256 (P-256), ES384 (P-384) or ES512 (P-521). The signer implements `sign_bytes(key, payload, alg=...)` and returns one detached DER ECDSA signature over the exact payload using SHA-256, SHA-384 or SHA-512 respectively. The provider verifies it with the leaf key. Signing has a 30-second callback timeout by default and never falls back to local signing on failure. Use the asynchronous tools with loop-bound clients.
 
-See the [Vault Transit example](docs/examples/vault_transit.py). Supply a dedicated authenticated `IHttpClient`, an HTTPS Vault origin, a P-256 key name and a pinned positive version. Restrict the credential to signing with that key. Configure authentication externally and keep the client open until signing completes.
+See the [OpenBao Transit example](docs/examples/vault_transit.py). Supply a dedicated authenticated `IHttpClient`, an HTTPS OpenBao origin, the matching `algorithm` on `OpenBaoSigner`, a key name and a pinned positive version. Restrict the credential to signing with that key. Configure authentication externally and keep the client open until signing completes.
 
 For private trust, pass PEM roots as `VerificationPolicy.trust_anchors`. For the [official lists](https://github.com/c2pa-org/conformance-public/tree/main/trust-list), install `swarmauri_transport_httpx` or supply another SDK streaming client. Keep signing credentials off this client.
 
