@@ -1,7 +1,7 @@
 import pytest
 import os
 from swarmauri_llm_leptonai.LeptonAIImgGenModel import LeptonAIImgGenModel
-from swarmauri_test_support.timeout_wrapper import timeout
+from swarmauri_tests_support.timeout_wrapper import timeout
 from dotenv import load_dotenv
 
 load_dotenv()

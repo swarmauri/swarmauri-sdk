@@ -46,7 +46,7 @@ The following table maps old module suffixes under swarmauri_standard to their o
 | utils.base64_to_file_path | swarmauri_utils_image.base64_to_file_path |
 | utils.base64_to_in_memory_img | swarmauri_utils_image.base64_to_in_memory_img |
 | utils.decorate | swarmauri_reflection.decorate |
-| utils.duration_manager | swarmauri_chat_support.timing |
+| utils.duration_manager | swarmauri_tracing.timing |
 | utils.file_path_to_base64 | swarmauri_utils_image.file_path_to_base64 |
 | utils.file_path_to_in_memory_img | swarmauri_utils_image.file_path_to_in_memory_img |
 | utils.get_class_hash | swarmauri_reflection.get_class_hash |
@@ -61,9 +61,9 @@ The following table maps old module suffixes under swarmauri_standard to their o
 | utils.memoize | swarmauri_reflection.memoize |
 | utils.method_signature_extractor_decorator | swarmauri_reflection.method_signature_extractor_decorator |
 | utils.print_notebook_metadata | swarmauri_reflection.print_notebook_metadata |
-| utils.provider_chat_transport | swarmauri_chat_support.provider_chat_transport |
+| utils.provider_chat_transport | swarmauri_inference_chatcompletions.provider for prediction and streaming, swarmauri_schemaconverter_chatcompletions.payloads for message and request conversion |
 | utils.sql_log | swarmauri_reflection.sql_log |
-| utils.timeout_wrapper | swarmauri_test_support.timeout_wrapper |
+| utils.timeout_wrapper | swarmauri_tests_support.timeout_wrapper |
 | utils.tool_decorator | swarmauri_tool_dynamic.tool_decorator |
 
 ## Behavior changes

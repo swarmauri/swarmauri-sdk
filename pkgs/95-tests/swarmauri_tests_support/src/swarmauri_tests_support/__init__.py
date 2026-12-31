@@ -3,5 +3,5 @@
 from importlib.metadata import version
 from .timeout_wrapper import timeout
 
-__version__ = version("swarmauri_test_support")
+__version__ = version("swarmauri_tests_support")
 __all__ = ["timeout"]

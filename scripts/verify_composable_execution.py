@@ -7,7 +7,7 @@ poetry-core pytest pytest-asyncio pytest-timeout pytest-mock pytest-json-report
 python-dotenv ruff==0.15.21
 
 Editable support members: typing, specs, core, values, base, swarmauri,
-swarmauri_message_question, swarmauri_message_answer, swarmauri_test_support,
+swarmauri_message_question, swarmauri_message_answer, swarmauri_tests_support,
 40-standards/swarmauri_agent_runner, swarmauri_runstore_sqlite,
 swarmauri_tool_askuser, swarmauri_tokens_jwt, swarmauri_keyprovider_local,
 swarmauri_transport_httpx, swarmauri_signing_jws, swarmauri_signing_hmac,

@@ -1,92 +1,21 @@
-"""HTTP transport helpers for provider-native chat model classes."""
+"""Chat Completions prediction, streamed responses and tool turns."""
 
 import asyncio
 import json
-from contextlib import asynccontextmanager, contextmanager
 from typing import Any, AsyncGenerator, Dict, Generator, List, Optional
-
-import httpx
 
 from swarmauri_message_agent.AgentMessage import AgentMessage, UsageData
 from swarmauri_message_function.FunctionMessage import FunctionMessage
-from swarmauri_chat_support.timing import DurationManager
 from swarmauri_retry_http import retry_on_status_codes
+from swarmauri_schemaconverter_chatcompletions.payloads import (
+    chat_payload,
+    format_messages,
+    tool_payload,
+)
+from swarmauri_toolexecutor_default import ToolExecutor
+from swarmauri_tracing.timing import DurationManager
 
-
-def _request(model: Any, method: str, url: str, **kwargs: Any):
-    client = getattr(model, "_http_client", None)
-    if client is not None:
-        return client.request(method, url, **kwargs)
-    with httpx.Client(timeout=model.timeout) as fallback:
-        return fallback.request(method, url, **kwargs)
-
-
-async def _arequest(model: Any, method: str, url: str, **kwargs: Any):
-    client = getattr(model, "_http_client", None)
-    if client is not None:
-        return await client.arequest(method, url, **kwargs)
-    async with httpx.AsyncClient(timeout=model.timeout) as fallback:
-        return await fallback.request(method, url, **kwargs)
-
-
-@contextmanager
-def _stream(model: Any, method: str, url: str, **kwargs: Any):
-    client = getattr(model, "_http_client", None)
-    if client is not None:
-        with client.stream(method, url, **kwargs) as response:
-            yield response
-        return
-    with httpx.Client(timeout=model.timeout) as fallback:
-        with fallback.stream(method, url, **kwargs) as response:
-            yield response
-
-
-@asynccontextmanager
-async def _astream(model: Any, method: str, url: str, **kwargs: Any):
-    client = getattr(model, "_http_client", None)
-    if client is not None:
-        async with client.astream(method, url, **kwargs) as response:
-            yield response
-        return
-    async with httpx.AsyncClient(timeout=model.timeout) as fallback:
-        async with fallback.stream(method, url, **kwargs) as response:
-            yield response
-
-
-def format_messages(messages: List[Any]) -> List[Dict[str, Any]]:
-    properties = ["content", "role", "name", "tool_call_id", "tool_calls"]
-    return [
-        message.model_dump(include=properties, exclude_none=True)
-        for message in messages
-    ]
-
-
-def chat_payload(
-    model: Any,
-    messages: List[Dict[str, Any]],
-    *,
-    temperature: float,
-    max_tokens: int,
-    top_p: float,
-    enable_json: bool,
-    stop: Optional[List[str]],
-    stream: bool = False,
-) -> Dict[str, Any]:
-    payload: Dict[str, Any] = {
-        "model": model.name,
-        "messages": messages,
-        "temperature": temperature,
-        "max_tokens": max_tokens,
-        "top_p": top_p,
-        "stop": stop or [],
-    }
-    if enable_json:
-        payload["response_format"] = {"type": "json_object"}
-    if stream:
-        payload["stream"] = True
-        if model.include_usage:
-            payload["stream_options"] = {"include_usage": True}
-    return payload
+from ._http import _arequest, _astream, _request, _stream
 
 
 def _usage(data: Dict[str, Any], prompt: float, completion: float = 0.0):
@@ -315,45 +244,42 @@ async def abatch_chat(
     return await asyncio.gather(*(run(item) for item in conversations))
 
 
-def tool_payload(
-    model: Any,
-    messages: List[Dict[str, Any]],
-    toolkit: Any,
-    tool_choice: Any,
-    temperature: float,
-    max_tokens: int,
-    stream: bool = False,
-) -> Dict[str, Any]:
-    payload: Dict[str, Any] = {
-        "model": model.name,
-        "messages": messages,
-        "temperature": temperature,
-        "max_tokens": max_tokens,
+def _tool_message(call, result):
+    if result.status != "completed":
+        raise RuntimeError(result.error or f"Tool call {result.status}")
+    return {
+        "role": "tool",
+        "tool_call_id": call["id"],
+        "name": call["function"]["name"],
+        "content": json.dumps(result.value),
     }
-    if toolkit is not None:
-        payload["tools"] = model._schema_convert_tools(toolkit.tools)
-        payload["tool_choice"] = tool_choice or "auto"
-    if stream:
-        payload["stream"] = True
-    return payload
 
 
-def _execute_tools(
-    model: Any, tool_calls: List[Dict[str, Any]], toolkit: Any
-) -> List[Dict[str, Any]]:
+def _execute_tools(tool_calls, toolkit):
     messages = []
-    for call in tool_calls:
-        name = call["function"]["name"]
-        function = toolkit.get_tool_by_name(name)
-        result = function(**json.loads(call["function"]["arguments"]))
-        messages.append(
-            {
-                "role": "tool",
-                "tool_call_id": call["id"],
-                "name": name,
-                "content": json.dumps(result),
-            }
-        )
+    with ToolExecutor() as executor:
+        for call in tool_calls:
+            spec = call["function"]
+            result = executor.execute(
+                toolkit.get_tool_by_name(spec["name"]),
+                json.loads(spec["arguments"]),
+                call_id=call["id"],
+            )
+            messages.append(_tool_message(call, result))
+    return messages
+
+
+async def _aexecute_tools(tool_calls, toolkit):
+    messages = []
+    with ToolExecutor() as executor:
+        for call in tool_calls:
+            spec = call["function"]
+            result = await executor.aexecute(
+                toolkit.get_tool_by_name(spec["name"]),
+                json.loads(spec["arguments"]),
+                call_id=call["id"],
+            )
+            messages.append(_tool_message(call, result))
     return messages
 
 
@@ -425,7 +351,7 @@ def predict_tools(
             AgentMessage(content=provider_message.get("content") or "")
         )
         return conversation
-    tool_messages = _execute_tools(model, calls, toolkit)
+    tool_messages = _execute_tools(calls, toolkit)
     _record_tool_turn(conversation, provider_message, tool_messages)
     if multiturn:
         follow_up = tool_payload(
@@ -464,7 +390,7 @@ async def apredict_tools(
             AgentMessage(content=provider_message.get("content") or "")
         )
         return conversation
-    tool_messages = _execute_tools(model, calls, toolkit)
+    tool_messages = await _aexecute_tools(calls, toolkit)
     _record_tool_turn(conversation, provider_message, tool_messages)
     if multiturn:
         follow_up = tool_payload(
@@ -504,7 +430,7 @@ def stream_tools(
         if content:
             yield content
         return
-    tool_messages = _execute_tools(model, calls, toolkit)
+    tool_messages = _execute_tools(calls, toolkit)
     _record_tool_turn(conversation, first, tool_messages)
     payload = tool_payload(
         model,
@@ -554,7 +480,7 @@ async def astream_tools(
         if content:
             yield content
         return
-    tool_messages = _execute_tools(model, calls, toolkit)
+    tool_messages = await _aexecute_tools(calls, toolkit)
     _record_tool_turn(conversation, first, tool_messages)
     payload = tool_payload(
         model,

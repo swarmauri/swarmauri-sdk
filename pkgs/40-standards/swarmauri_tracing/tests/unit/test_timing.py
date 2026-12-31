@@ -1,6 +1,5 @@
 import pytest
-
-from swarmauri_chat_support import timing
+from swarmauri_tracing import timing
 
 
 @pytest.mark.unit

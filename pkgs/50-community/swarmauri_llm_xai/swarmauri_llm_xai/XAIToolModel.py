@@ -5,16 +5,16 @@ from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.tool_llms.ToolLLMBase import ToolLLMBase
 from swarmauri_core.transports.i_http_client import IHttpClient
 from swarmauri_core.transports.i_http_retry_policy import IHttpRetryPolicy
-from swarmauri_provider_xai import XAIProvider, XAIToolSchemaConverter
-from swarmauri_chat_support.provider_chat_transport import (
+from swarmauri_inference_chatcompletions.provider import (
     abatch_tools,
     apredict_tools,
     astream_tools,
     batch_tools,
-    format_messages,
     predict_tools,
     stream_tools,
 )
+from swarmauri_provider_xai import XAIProvider, XAIToolSchemaConverter
+from swarmauri_schemaconverter_chatcompletions.payloads import format_messages
 
 from ._client import build_xai_client
 

@@ -957,7 +957,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-base"
-version = "0.12.0"
+version = "0.12.1"
 source = { editable = "../../20-bases/swarmauri_base" }
 dependencies = [
     { name = "httpx" },
@@ -974,22 +974,27 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "cryptography", marker = "extra == 'keys'", specifier = ">=43" },
+    { name = "cryptography", marker = "extra == 'watermark'", specifier = ">=43" },
     { name = "httpx", specifier = ">=0.27,<0.29" },
     { name = "numpy", specifier = ">=1.26.4" },
+    { name = "pillow", marker = "extra == 'watermark'", specifier = ">=10" },
     { name = "pydantic", specifier = ">=2.0" },
     { name = "pyyaml", specifier = ">=6.0.2" },
+    { name = "reedsolo", marker = "extra == 'watermark'", specifier = "==1.7.0" },
+    { name = "scipy", marker = "extra == 'watermark'", specifier = ">=1.12" },
     { name = "swarmauri-core", editable = "../../10-interfaces/swarmauri_core" },
     { name = "swarmauri-typing", editable = "../../00-typing/swarmauri_typing" },
     { name = "swarmauri-values", editable = "../../15-values/swarmauri_values" },
     { name = "toml", specifier = ">=0.10.2" },
     { name = "tomli", marker = "python_full_version < '3.11'", specifier = ">=2.0" },
 ]
-provides-extras = ["keys"]
+provides-extras = ["watermark", "keys"]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "httpx", specifier = ">=0.27,<0.29" },
     { name = "jsonschema", specifier = ">=4.18.5" },
+    { name = "pillow", specifier = ">=10" },
     { name = "pytest", specifier = ">=8.0.0" },
     { name = "pytest-asyncio", specifier = ">=0.24.0" },
     { name = "pytest-benchmark", specifier = ">=4.0.0" },
@@ -999,16 +1004,18 @@ dev = [
     { name = "pytest-xdist", specifier = ">=3.6.1" },
     { name = "python-dotenv", specifier = ">=1.0.0" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
+    { name = "reedsolo", specifier = "==1.7.0" },
     { name = "ruff", specifier = ">=0.9.9" },
+    { name = "scipy", specifier = ">=1.12" },
     { name = "swarmauri-evaluatorresult-evalresult", editable = "../../40-standards/swarmauri_evaluatorresult_evalresult" },
-    { name = "swarmauri-test-support", editable = "../../60-plugins/swarmauri_test_support" },
     { name = "swarmauri-tests-pylicense", editable = "../../70-experimental/swarmauri_tests_pylicense" },
+    { name = "swarmauri-tests-support", editable = "../../95-tests/swarmauri_tests_support" },
     { name = "toml", specifier = ">=0.10.2" },
 ]
 
 [[package]]
 name = "swarmauri-core"
-version = "0.12.0"
+version = "0.12.1"
 source = { editable = "../../10-interfaces/swarmauri_core" }
 dependencies = [
     { name = "swarmauri-specs" },
@@ -1029,7 +1036,7 @@ dev = [
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
     { name = "ruff", specifier = ">=0.9.9" },
     { name = "swarmauri-base", editable = "../../20-bases/swarmauri_base" },
-    { name = "swarmauri-test-support", editable = "../../60-plugins/swarmauri_test_support" },
+    { name = "swarmauri-tests-support", editable = "../../95-tests/swarmauri_tests_support" },
 ]
 
 [[package]]
@@ -1239,7 +1246,7 @@ dev = [
 
 [[package]]
 name = "swarmauri-typing"
-version = "0.11.3"
+version = "0.11.4"
 source = { editable = "../../00-typing/swarmauri_typing" }
 
 [package.metadata]
@@ -1284,7 +1291,7 @@ dev = [
     { name = "pytest", specifier = ">=8" },
     { name = "readme-standards", marker = "python_full_version >= '3.11'", specifier = "==0.1.6" },
     { name = "ruff", specifier = ">=0.9.9" },
-    { name = "swarmauri-test-support", editable = "../../60-plugins/swarmauri_test_support" },
+    { name = "swarmauri-tests-support", editable = "../../95-tests/swarmauri_tests_support" },
 ]
 
 [[package]]

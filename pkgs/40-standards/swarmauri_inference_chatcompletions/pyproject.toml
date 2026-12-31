@@ -15,13 +15,30 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["swarmauri_core>=0.12.0,<0.13"]
+dependencies = [
+    "swarmauri_core>=0.12.0,<0.13",
+    "httpx>=0.27,<0.29",
+    "swarmauri_message_agent>=0.1.0,<0.2",
+    "swarmauri_message_function>=0.1.0,<0.2",
+    "swarmauri_retry_http>=0.1.1,<0.2",
+    "swarmauri_schemaconverter_chatcompletions>=0.1.0,<0.2",
+    "swarmauri_toolexecutor_default>=0.1.0,<0.2",
+    "swarmauri_tracing>=0.1.1,<0.2",
+]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
 Repository = "https://github.com/swarmauri/swarmauri-sdk"
 
 [tool.uv.sources]
+swarmauri_conversation_default = { workspace = true }
+swarmauri_message_agent = { workspace = true }
+swarmauri_message_function = { workspace = true }
+swarmauri_message_human = { workspace = true }
+swarmauri_retry_http = { workspace = true }
+swarmauri_schemaconverter_chatcompletions = { workspace = true }
+swarmauri_toolexecutor_default = { workspace = true }
+swarmauri_tracing = { workspace = true }
 swarmauri_core = { workspace = true }
 
 [tool.readme_standards]
@@ -74,6 +91,8 @@ label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
 dev = [
+    "swarmauri_conversation_default>=0.1.0,<0.2",
+    "swarmauri_message_human>=0.1.0,<0.2",
     "pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.15",
     "readme-standards==0.1.6; python_version >= '3.11'",
 ]

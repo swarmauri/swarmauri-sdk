@@ -1415,7 +1415,7 @@ class PluginCitizenshipRegistry:
         ),
         "swarmauri.utils.sql_log": "swarmauri_reflection.sql_log",
         "swarmauri.utils.timeout_wrapper": (
-            "swarmauri_test_support.timeout_wrapper"
+            "swarmauri_tests_support.timeout_wrapper"
         ),
         ###
         # Vector Stores

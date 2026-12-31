@@ -47,7 +47,7 @@ dependencies = ["swarmauri_specs>=0.1.0,<0.2"]
 
 [dependency-groups]
 dev = [
-    "swarmauri_test_support",
+    "swarmauri_tests_support",
     "swarmauri_base>=0.12.0,<0.13",
 
 "flake8>=7.0",
@@ -151,6 +151,6 @@ ignore = [
 ]
 
 [tool.uv.sources]
-swarmauri_test_support = { workspace = true }
+swarmauri_tests_support = { workspace = true }
 swarmauri_specs = { workspace = true }
 swarmauri_base = { workspace = true }

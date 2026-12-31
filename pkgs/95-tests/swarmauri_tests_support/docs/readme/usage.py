@@ -1,5 +1,5 @@
 from inspect import signature
-from swarmauri_test_support import timeout
+from swarmauri_tests_support import timeout
 
 assert callable(timeout)
 

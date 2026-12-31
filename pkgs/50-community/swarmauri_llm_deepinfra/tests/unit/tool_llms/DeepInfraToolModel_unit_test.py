@@ -12,7 +12,7 @@ from swarmauri_llm_deepinfra.DeepInfraToolModel import (
 )
 from swarmauri_toolkit_default.Toolkit import Toolkit
 from swarmauri_tool_addition.AdditionTool import AdditionTool
-from swarmauri_test_support.timeout_wrapper import timeout
+from swarmauri_tests_support.timeout_wrapper import timeout
 
 load_dotenv()
 

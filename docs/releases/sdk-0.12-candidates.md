@@ -1,7 +1,7 @@
 # SDK 0.12 release candidates
 
 [Candidate inventory](sdk-0.12-candidates.csv) records the workspace dependency
-graph at the migration from master commit `40c1325711`. It is a planning
+graph after the provider migration on top of master commit `4f6cec17a6`. It is a planning
 snapshot. It does not trigger publication.
 
 ## Reading the inventory
@@ -20,7 +20,7 @@ separately. Development dependencies and demos do not determine release order.
   differ from the newest prerelease. Check every release with files again
   before upload.
 
-The inventory includes 44 first releases, 36 prepared upgrades and 752
+The inventory includes 100 first releases, 33 prepared upgrades and 756
 version changes. Packages already on the SDK 0.11 release line move to
 0.12. Independent stable 0.1 packages advance their patch versions.
 Alpha and development packages retain prerelease status. Existing candidate
@@ -31,10 +31,9 @@ versions, including the C2PA and OpenBao upgrades, are preserved.
 Use the new minimum versions together. Earlier distributions can require
 the retired standard kernel or restrict core and base to versions below
 0.12. The original 0.11 installations still need their existing dependencies.
-Keep those files available. The unchanged typing and image utility releases
-satisfy the graph. Deprecated members are excluded.
+Keep those files available. Use typing 0.11.4 and image utilities 0.1.1. Deprecated members are excluded.
 
-Specs precedes core, core precedes values, and values precedes base.
+Specs 0.1.0, Core 0.12.1 and Values 0.1.0 are published and excluded from the queue.
 Test support is a development dependency. Use the checkout to run package
 tests before its first release. The facade's standard extra selects the
 standalone owners documented in the [kernel migration](../migrations/kernel-exit.md).
