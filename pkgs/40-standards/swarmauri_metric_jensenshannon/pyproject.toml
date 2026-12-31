@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_metric_jensenshannon"
-version = "0.1.1"
+version = "0.1.2"
 description = "Compare aligned probabilities with Jensen-Shannon distance in square root nats."
 readme = "README.md"
 license = "Apache-2.0"
@@ -15,7 +15,7 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
 ]
-dependencies = ["swarmauri_divergence_jensen_shannon>=0.1.1,<0.2", "swarmauri_base>=0.12.0,<0.13"]
+dependencies = ["swarmauri_divergence_jensen_shannon>=0.1.2,<0.2", "swarmauri_base>=0.12.0,<0.13"]
 license-files = ["LICENSE", "NOTICE"]
 
 [project.urls]
