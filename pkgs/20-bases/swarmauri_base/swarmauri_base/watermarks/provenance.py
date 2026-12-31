@@ -1,13 +1,17 @@
 """Detached Ed25519 records for losslessly preserved RGB pixels."""
 
+from __future__ import annotations
+from typing import TYPE_CHECKING
 from hashlib import sha256
 import json
-from cryptography.exceptions import InvalidSignature
-from cryptography.hazmat.primitives.asymmetric.ed25519 import (
-    Ed25519PrivateKey,
-    Ed25519PublicKey,
-)
-from PIL import Image
+
+if TYPE_CHECKING:
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import (
+        Ed25519PrivateKey,
+        Ed25519PublicKey,
+    )
+    from PIL import Image
+
 from ._dwt_dct import DwtDctWatermarkBase
 
 
@@ -68,6 +72,8 @@ def verify_signed(
     key: Ed25519PublicKey,
 ) -> bool:
     """Verify against a trusted issuer/key pair and the extracted asset ID."""
+    from cryptography.exceptions import InvalidSignature
+
     if not isinstance(sidecar, bytes) or len(sidecar) > 16384:
         return False
     try:

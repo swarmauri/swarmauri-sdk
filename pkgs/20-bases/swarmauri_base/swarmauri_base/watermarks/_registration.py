@@ -1,12 +1,14 @@
 """Blind registration candidates for modest display and camera distortions."""
 
+from __future__ import annotations
+from typing import TYPE_CHECKING
 from collections.abc import Iterator
 from functools import lru_cache
 
 import numpy as np
-from PIL import Image
 
-_R = Image.Resampling
+if TYPE_CHECKING:
+    from PIL import Image
 
 
 @lru_cache(maxsize=4)
@@ -84,12 +86,16 @@ def rotation_angles(image: Image.Image) -> Iterator[float]:
 
 
 def rotations(image: Image.Image) -> Iterator[Image.Image]:
+    from PIL import Image
+
     for angle in rotation_angles(image):
-        yield image.rotate(-angle, _R.BICUBIC)
+        yield image.rotate(-angle, Image.Resampling.BICUBIC)
 
 
 def perspectives(image: Image.Image) -> Iterator[Image.Image]:
     """Invert a small horizontal or vertical projective denominator."""
+    from PIL import Image
+
     for magnitude in (0.04, 0.02, 0.06, 0.03, 0.05):
         for a, b in (
             (-magnitude, 0),
@@ -101,5 +107,5 @@ def perspectives(image: Image.Image) -> Iterator[Image.Image]:
                 image.size,
                 Image.Transform.PERSPECTIVE,
                 (1, 0, 0, 0, 1, 0, a / image.width, b / image.height),
-                resample=_R.BICUBIC,
+                resample=Image.Resampling.BICUBIC,
             )

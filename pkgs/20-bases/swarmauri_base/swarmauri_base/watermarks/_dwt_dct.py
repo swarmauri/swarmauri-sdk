@@ -1,19 +1,23 @@
 """Blind, center-anchored Haar/DCT quantization watermark."""
 
+from __future__ import annotations
+from typing import TYPE_CHECKING
 from abc import abstractmethod
 from typing import Literal
 from zlib import crc32
 from pydantic import Field
-from reedsolo import RSCodec, ReedSolomonError
 
 import numpy as np
-from PIL import Image
-from scipy.fft import dctn, idctn
-from scipy.ndimage import correlate1d
 from swarmauri_base.ComponentBase import ComponentBase
 from .WatermarkBase import WatermarkBase
 
 from ._registration import project, rotations, perspectives
+
+if TYPE_CHECKING:
+    from PIL import Image
+    from PIL.Image import Image as _ImageType
+else:
+    from typing import Any as _ImageType
 
 # Fixed spatial interleaving and polarity are part of the wire format.
 _ORDER = np.random.default_rng(703).permutation(64).reshape(8, 8)
@@ -41,6 +45,8 @@ def _synchronize(votes: np.ndarray) -> tuple[int, int]:
 
 def _pixel_phase(image: Image.Image, step: float) -> tuple[int, int]:
     """Estimate the block origin by strength at quantizer centers."""
+    from scipy.ndimage import correlate1d
+
     # Project each sliding 16x16 patch onto the separable Haar LL / DCT
     # basis for coefficient (1, 2). Use only complete patches.
     y = np.asarray(image.convert("L"), dtype=np.float32)
@@ -60,6 +66,8 @@ def _pixel_phase(image: Image.Image, step: float) -> tuple[int, int]:
 
 def _blocks(image: Image.Image):
     """Center complete blocks for symmetric crops."""
+    from scipy.fft import dctn
+
     w, h = image.size
     nx, ny = w // 32, h // 32
     if min(nx, ny) < 4:
@@ -85,7 +93,7 @@ def _blocks(image: Image.Image):
 
 
 @ComponentBase.register_model()
-class DwtDctWatermarkBase(WatermarkBase[Image.Image]):
+class DwtDctWatermarkBase(WatermarkBase[_ImageType]):
     """Shared Haar/DCT transform, frame correction and blind registration."""
 
     type: Literal["DwtDctWatermarkBase"] = "DwtDctWatermarkBase"
@@ -106,6 +114,8 @@ class DwtDctWatermarkBase(WatermarkBase[Image.Image]):
         return (self.payload_bytes + 4 + self.parity_bytes + 7) // 8
 
     def _pack(self, payload: bytes) -> bytes:
+        from reedsolo import RSCodec
+
         body = payload + crc32(payload).to_bytes(4, "big")
         coded = bytes(RSCodec(self.parity_bytes).encode(body))
         # Repeat the start of the codeword in unused coefficient slots.
@@ -114,6 +124,8 @@ class DwtDctWatermarkBase(WatermarkBase[Image.Image]):
     def _unpack(
         self, scores: np.ndarray, *, soft: bool = False
     ) -> bytes | None:
+        from reedsolo import RSCodec, ReedSolomonError
+
         size = self.payload_bytes + 4 + self.parity_bytes
         bits = scores.ravel().copy()
         extra = bits.size - size * 8
@@ -147,6 +159,9 @@ class DwtDctWatermarkBase(WatermarkBase[Image.Image]):
         return None
 
     def embed(self, image: Image.Image, payload: bytes) -> Image.Image:
+        from PIL import Image
+        from scipy.fft import idctn
+
         self.validate_payload(payload, self.payload_bytes)
         if image.mode != "RGB":
             raise ValueError("Supply an RGB image")
@@ -245,6 +260,8 @@ class DwtDctWatermarkBase(WatermarkBase[Image.Image]):
         return None
 
     def extract(self, image: Image.Image) -> bytes | None:
+        from PIL import Image
+
         side = min(image.size)
         if side >= 128:
             result = self._read(image)
@@ -330,6 +347,8 @@ class DwtDctWatermarkBase(WatermarkBase[Image.Image]):
 
     def _deblur(self, gray: Image.Image) -> bytes | None:
         """Bounded Gaussian deconvolution after registration has failed."""
+        from PIL import Image
+
         from scipy.ndimage import gaussian_filter
 
         for scale, sigma in ((1.0, 1.0), (1.25, 1.2)):
