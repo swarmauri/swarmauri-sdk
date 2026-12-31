@@ -67,6 +67,8 @@ def test_serialization():
         ("“Go!” They ran.", ["“Go!”", "They ran."]),
         ('She called it "easy" and smiled.', ['She called it "easy" and smiled.']),
         ('"That is it."', ['"That is it."']),
+        ("The “U.S.” policy changed.", ["The “U.S.” policy changed."]),
+        ('The "U.S." policy changed.', ['The "U.S." policy changed.']),
         (
             "Dr. Smith said, “Hello.” Then he left.",
             ["Dr. Smith said, “Hello.”", "Then he left."],

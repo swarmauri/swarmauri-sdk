@@ -27,11 +27,14 @@ class SentenceChunker(ChunkerBase):
             List[str]: A list of sentence chunks.
         """
         # Split on terminal punctuation followed by whitespace, allowing a
-        # straight or curly closing quote in between. Two fixed-width
-        # lookbehind branches keep Python's re happy while preserving the
-        # existing abbreviation guards.
+        # straight or curly closing quote in between. Abbreviation guards are
+        # also applied through the closing quote so “U.S.” does not start a
+        # new sentence; separate fixed-width lookbehind branches keep Python's
+        # re happy.
         sentence_pattern = (
-            r"(?<!\w\.\w.)(?<![A-Z][a-z]\.)(?<=[.!?][\"”])\s"
+            r"(?<!\w\.\w.)(?<![A-Z][a-z]\.)"
+            r"(?<!\w\.\w.[\"”])(?<![A-Z][a-z]\.[\"”])"
+            r"(?<=[.!?][\"”])\s"
             r"|(?<!\w\.\w.)(?<![A-Z][a-z]\.)(?<=[.!?])\s"
         )
         sentences = re.split(sentence_pattern, text)
