@@ -3,7 +3,7 @@
 from hashlib import sha256
 from typing import Literal
 from pydantic import TypeAdapter
-from swarmauri_specs.evolution import EvolutionEnvelope
+from swarmauri_values.evolution import EvolutionEnvelope
 from swarmauri_values.evolution.work import Work, Answer
 from .session import State
 

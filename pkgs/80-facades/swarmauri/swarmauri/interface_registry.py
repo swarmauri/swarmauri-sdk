@@ -107,15 +107,23 @@ class InterfaceRegistry:
         "swarmauri.knowledge_archives": (
             "swarmauri_base.knowledge_archives.KnowledgeArchiveBase"
         ),
-        "swarmauri.analyzer_pools": "swarmauri_base.analyzer_pools.AnalyzerPoolBase",
+        "swarmauri.analyzer_pools": (
+            "swarmauri_base.analyzer_pools.AnalyzerPoolBase"
+        ),
         "swarmauri.analyzers": "swarmauri_base.analyzers.AnalyzerBase",
         "swarmauri.archives": "swarmauri_base.archives.ArchiveBase",
         "swarmauri.evolution": "swarmauri_base.evolution.EvolutionEngineBase",
-        "swarmauri.mutation_strategies": "swarmauri_base.mutation_strategies.MutationStrategyBase",
+        "swarmauri.mutation_strategies": (
+            "swarmauri_base.mutation_strategies.MutationStrategyBase"
+        ),
         "swarmauri.mutators": "swarmauri_base.mutators.MutatorBase",
-        "swarmauri.recombinators": "swarmauri_base.recombinators.RecombinatorBase",
+        "swarmauri.recombinators": (
+            "swarmauri_base.recombinators.RecombinatorBase"
+        ),
         "swarmauri.selectors": "swarmauri_base.selectors.SelectorBase",
-        "swarmauri.termination_criteria": "swarmauri_base.termination_criteria.TerminationCriterionBase",
+        "swarmauri.termination_criteria": (
+            "swarmauri_base.termination_criteria.TerminationCriterionBase"
+        ),
         "swarmauri.optimizers": "swarmauri_base.optimizers.OptimizerBase",
         "swarmauri.search_strategies": (
             "swarmauri_base.search_strategies.SearchStrategyBase"
