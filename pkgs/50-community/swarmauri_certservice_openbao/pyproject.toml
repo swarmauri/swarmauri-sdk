@@ -1,7 +1,7 @@
 [project]
 name = "swarmauri_certservice_openbao"
 version = "0.2.0"
-description = "Generate and verify P-256 CSRs using version-pinned OpenBao Transit keys without exporting private material."
+description = "Generate and verify P-256, P-384 and P-521 CSRs using version-pinned OpenBao Transit keys without exporting private material."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11,<3.16"

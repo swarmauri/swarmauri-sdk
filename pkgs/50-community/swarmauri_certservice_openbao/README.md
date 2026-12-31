@@ -3,7 +3,7 @@
 <!-- readme-standards:begin branding -->
 <p align="center"><a href="https://github.com/swarmauri/swarmauri-sdk"><img src="https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri.brand.theme.svg" alt="Swarmauri SDK" width="300"></a></p>
 <p align="center"><strong>swarmauri_certservice_openbao</strong></p>
-<p align="center">Generate and verify P-256 CSRs using version-pinned OpenBao Transit keys without exporting private material.</p>
+<p align="center">Generate and verify P-256, P-384 and P-521 CSRs using version-pinned OpenBao Transit keys without exporting private material.</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_certservice_openbao/"><img alt="pypi: swarmauri_certservice_openbao unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=swarmauri_certservice_openbao%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_certservice_openbao/pyproject.toml"><img alt="Source version: 0.2.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -33,7 +33,7 @@
 
 ### Summary
 
-Generate and verify P-256 CSRs using version-pinned OpenBao Transit keys without exporting private material.
+Generate and verify P-256, P-384 and P-521 CSRs using version-pinned OpenBao Transit keys without exporting private material.
 
 ### Why This Package
 
@@ -41,7 +41,7 @@ Bind a certificate request to a specific remote key while keeping the enrollment
 
 ### When to Use
 
-You have an approved P-256 Transit key, its independently recorded public key and permission for the CSR endpoint.
+You have an approved P-256, P-384 or P-521 Transit key, its independently recorded public key and permission for the CSR endpoint.
 
 ### Features
 
@@ -59,7 +59,7 @@ The native CSR operation does not issue certificates or rotate keys. SANs, chall
 
 ### Prerequisites
 
-Use Python 3.11 through 3.15. The examples run offline. You have an approved P-256 Transit key, its independently recorded public key and permission for the CSR endpoint.
+Use Python 3.11 through 3.15. The examples run offline. You have an approved P-256, P-384 or P-521 Transit key, its independently recorded public key and permission for the CSR endpoint.
 
 ### Installation
 

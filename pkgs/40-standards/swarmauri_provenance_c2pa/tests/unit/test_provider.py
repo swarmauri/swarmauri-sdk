@@ -34,10 +34,10 @@ exercise = run_path(
 )["exercise"]
 
 
-def identity():
+def identity(curve=ec.SECP256R1):
     now = datetime.now(timezone.utc)
     root = ec.generate_private_key(ec.SECP256R1())
-    key = ec.generate_private_key(ec.SECP256R1())
+    key = ec.generate_private_key(curve())
 
     def name(cn):
         return x509.Name(
@@ -111,8 +111,9 @@ def sample_png():
 
 @pytest.mark.unit
 @pytest.mark.asyncio
-async def test_contract():
-    cert, key, policy = identity()
+@pytest.mark.parametrize("curve", [ec.SECP256R1, ec.SECP384R1, ec.SECP521R1])
+async def test_contract(curve):
+    cert, key, policy = identity(curve)
     provider = C2paProvenance(
         certificate_chain=cert, source_type="DIGITAL_CREATION"
     )
@@ -166,8 +167,16 @@ async def test_contract():
 
 @pytest.mark.unit
 @pytest.mark.asyncio
-async def test_callback_and_trust_domains():
-    cert, local, policy = identity()
+@pytest.mark.parametrize(
+    "curve,digest,expected",
+    [
+        (ec.SECP256R1, hashes.SHA256, "ES256"),
+        (ec.SECP384R1, hashes.SHA384, "ES384"),
+        (ec.SECP521R1, hashes.SHA512, "ES512"),
+    ],
+)
+async def test_callback_and_trust_domains(curve, digest, expected):
+    cert, local, policy = identity(curve)
     private = ser.load_pem_private_key(local.material, None)
     key = KeyRef(
         "kms-id",
@@ -181,8 +190,8 @@ async def test_callback_and_trust_domains():
 
     async def sign(ref, payload, *, alg):
         assert asyncio.get_running_loop() is loop
-        assert ref is key and ref.material is None and alg == "ES256"
-        signature = private.sign(payload, ec.ECDSA(hashes.SHA256()))
+        assert ref is key and ref.material is None and alg == expected
+        signature = private.sign(payload, ec.ECDSA(digest()))
         return [
             Signature(ref.kid, ref.version, "DER", "detached", alg, signature)
         ]

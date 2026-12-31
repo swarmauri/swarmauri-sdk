@@ -3,7 +3,7 @@
 <!-- readme-standards:begin branding -->
 <p align="center"><a href="https://github.com/swarmauri/swarmauri-sdk"><img src="https://raw.githubusercontent.com/swarmauri/swarmauri-sdk/master/assets/swarmauri.brand.theme.svg" alt="Swarmauri SDK" width="300"></a></p>
 <p align="center"><strong>swarmauri_signing_openbao</strong></p>
-<p align="center">Sign and verify ES256 payloads using version-pinned OpenBao Transit keys and an injected Swarmauri HTTP transport.</p>
+<p align="center">Sign and verify ES256, ES384 and ES512 payloads using version-pinned OpenBao Transit keys and an injected Swarmauri HTTP transport.</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_signing_openbao/"><img alt="pypi: swarmauri_signing_openbao unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=swarmauri_signing_openbao%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/50-community/swarmauri_signing_openbao/pyproject.toml"><img alt="Source version: 0.2.0" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.2.0&amp;labelColor=292421&amp;color=994525"></a>
@@ -33,7 +33,7 @@
 
 ### Summary
 
-OpenBaoSigner signs raw bytes with a remote P-256 key and verifies detached ES256 signatures through OpenBao Transit.
+OpenBaoSigner signs raw bytes with a version-pinned EC key and verifies detached signatures through OpenBao Transit.
 
 ### Why This Package
 
@@ -166,7 +166,7 @@ print(asyncio.run(publish(client, b"example"))[0].format)
 
 ### Configuration
 
-Pass client, vault, name and version_number. Configure TLS validation, authentication headers and finite timeouts on the client. Pass alg="ES256" explicitly.
+Pass client, vault, name and version_number. Configure TLS validation, authentication headers and finite timeouts on the client. Pin `algorithm` to ES256 (P-256, default), ES384 (P-384) or ES512 (P-521) and pass the same `alg` to sign_bytes.
 
 ### Error Handling
 
@@ -174,7 +174,7 @@ A mismatched signature returns false. Transport failures propagate. Reject the o
 
 ### Best Practices
 
-Keep the client dedicated to the approved origin. Give sign-only workloads update access only to transit/sign/KEY/sha2-256. Remote verification requires separate access to transit/verify/KEY/sha2-256.
+Keep the client dedicated to the approved origin. Give sign-only workloads update access only to transit/sign/KEY/DIGEST. Remote verification requires separate access to transit/verify/KEY/DIGEST.
 
 ---
 
@@ -224,7 +224,7 @@ The adapter buffers inputs and base64 encodes them. Enforce application size lim
 
 ### Compatibility
 
-The default transit mount must accept SHA-256 input and ASN.1 marshaling. Only ES256 is advertised.
+Allow only the corresponding Transit digest path (sha2-256, sha2-384 or sha2-512) and ASN.1 marshaling. Each instance advertises only its configured algorithm. Supply a PEM or DER public key in `key.public` to check the curve before signing and verify the returned signature locally.
 
 ---
 
