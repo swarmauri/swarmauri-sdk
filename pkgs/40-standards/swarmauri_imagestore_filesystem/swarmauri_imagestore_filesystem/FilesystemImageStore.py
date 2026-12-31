@@ -46,6 +46,35 @@ class FilesystemImageStore(ImageStoreBase):
             self._storage.put_blob, self._key(image.id), payload
         )
 
+    @staticmethod
+    def _parse_header(header: bytes) -> dict:
+        """Validate the JSON header without ever including image bytes in errors."""
+        try:
+            metadata = json.loads(header)
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise ValueError(
+                "image object has an invalid JSON metadata header"
+            ) from exc
+        if not isinstance(metadata, dict):
+            raise ValueError("image object has a non-object metadata header")
+        missing = [
+            key
+            for key in ("version", "id", "media_type", "sha256")
+            if key not in metadata
+        ]
+        if missing:
+            fields = ", ".join(missing)
+            raise ValueError(
+                f"image object metadata header is missing required fields: {fields}"
+            )
+        if metadata["version"] != 1:
+            raise ValueError("image object has an unexpected version")
+        if not all(
+            isinstance(metadata[key], str) for key in ("id", "media_type", "sha256")
+        ):
+            raise ValueError("image object metadata header has invalid field types")
+        return metadata
+
     async def get(self, image_id: str) -> StoredImage | None:
         try:
             payload = await asyncio.to_thread(
@@ -56,10 +85,11 @@ class FilesystemImageStore(ImageStoreBase):
         header, separator, data = payload.partition(b"\n")
         if not separator:
             raise ValueError("image object is missing its metadata header")
-        metadata = json.loads(header)
-        if metadata.pop("version") != 1 or metadata["id"] != image_id:
-            raise ValueError("image object has an unexpected version or id")
+        metadata = self._parse_header(header)
+        if metadata["id"] != image_id:
+            raise ValueError("image object has an unexpected id")
         expected_hash = metadata.pop("sha256")
+        metadata.pop("version")
         image = StoredImage(data=data, **metadata)
         if image.sha256 != expected_hash:
             raise ValueError("image object failed content verification")
