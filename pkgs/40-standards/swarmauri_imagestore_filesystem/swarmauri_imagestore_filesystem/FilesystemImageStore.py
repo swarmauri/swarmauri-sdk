@@ -2,7 +2,7 @@ import asyncio
 import json
 from hashlib import sha256
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import Field, PrivateAttr
 from swarmauri_base.ComponentBase import ComponentBase
@@ -47,8 +47,8 @@ class FilesystemImageStore(ImageStoreBase):
         )
 
     @staticmethod
-    def _parse_header(header: bytes) -> dict:
-        """Validate the JSON header without ever including image bytes in errors."""
+    def _parse_header(header: bytes) -> dict[str, Any]:
+        """Validate the JSON header without including image bytes in errors."""
         try:
             metadata = json.loads(header)
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
@@ -65,17 +65,32 @@ class FilesystemImageStore(ImageStoreBase):
         if missing:
             fields = ", ".join(missing)
             raise ValueError(
-                f"image object metadata header is missing required fields: {fields}"
+                "image object metadata header is missing required fields: "
+                f"{fields}"
             )
         if metadata["version"] != 1:
             raise ValueError("image object has an unexpected version")
         if not all(
-            isinstance(metadata[key], str) for key in ("id", "media_type", "sha256")
+            isinstance(metadata[key], str)
+            for key in ("id", "media_type", "sha256")
         ):
-            raise ValueError("image object metadata header has invalid field types")
+            raise ValueError(
+                "image object metadata header has invalid field types"
+            )
         return metadata
 
     async def get(self, image_id: str) -> StoredImage | None:
+        """Return a stored image, or ``None`` when it does not exist.
+
+        Args:
+            image_id (str): Identifier of the image to load.
+
+        Returns:
+            StoredImage | None: The stored image, or None when missing.
+
+        Raises:
+            ValueError: If the stored header or checksum is invalid.
+        """
         try:
             payload = await asyncio.to_thread(
                 self._storage.get_blob, self._key(image_id)

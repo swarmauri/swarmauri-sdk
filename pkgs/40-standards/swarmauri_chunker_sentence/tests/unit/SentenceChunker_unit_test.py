@@ -59,13 +59,22 @@ def test_serialization():
 @pytest.mark.parametrize(
     ("unchunked_text", "expected"),
     [
-        ('She said, "Hello." Then she left.', ['She said, "Hello."', "Then she left."]),
-        ("She said, “Hello.” Then she left.", ["She said, “Hello.”", "Then she left."]),
+        (
+            'She said, "Hello." Then she left.',
+            ['She said, "Hello."', "Then she left."],
+        ),
+        (
+            "She said, “Hello.” Then she left.",
+            ["She said, “Hello.”", "Then she left."],
+        ),
         ('"Ready?" We nodded.', ['"Ready?"', "We nodded."]),
         ("“Ready?” We nodded.", ["“Ready?”", "We nodded."]),
         ('"Go!" They ran.', ['"Go!"', "They ran."]),
         ("“Go!” They ran.", ["“Go!”", "They ran."]),
-        ('She called it "easy" and smiled.', ['She called it "easy" and smiled.']),
+        (
+            'She called it "easy" and smiled.',
+            ['She called it "easy" and smiled.'],
+        ),
         ('"That is it."', ['"That is it."']),
         ("The “U.S.” policy changed.", ["The “U.S.” policy changed."]),
         ('The "U.S." policy changed.', ['The "U.S." policy changed.']),

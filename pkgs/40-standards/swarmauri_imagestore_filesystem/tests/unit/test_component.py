@@ -6,6 +6,8 @@ import pytest
 from swarmauri_base.image_stores import StoredImage
 from swarmauri_imagestore_filesystem import FilesystemImageStore
 
+pytestmark = pytest.mark.unit
+
 
 def test_reopen_replace_and_delete(tmp_path):
     async def exercise():
@@ -25,7 +27,9 @@ def test_reopen_replace_and_delete(tmp_path):
     asyncio.run(exercise())
 
 
-def _write_payload(store: FilesystemImageStore, image_id: str, payload: bytes) -> None:
+def _write_payload(
+    store: FilesystemImageStore, image_id: str, payload: bytes
+) -> None:
     store._storage.put_blob(store._key(image_id), payload)
 
 
@@ -39,7 +43,8 @@ def _write_payload(store: FilesystemImageStore, image_id: str, payload: bytes) -
         b"{}",
         b'{"version": 1, "id": "../photo", "media_type": "image/png"}',
         b'{"version": 1, "id": 5, "media_type": "image/png", "sha256": "x"}',
-        b'{"version": 2, "id": "../photo", "media_type": "image/png", "sha256": "x"}',
+        b'{"version": 2, "id": "../photo", "media_type": "image/png", '
+        b'"sha256": "x"}',
     ],
 )
 def test_corrupt_metadata_header_raises_value_error_without_image_bytes(
