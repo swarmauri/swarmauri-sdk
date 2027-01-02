@@ -26,11 +26,17 @@ class SentenceChunker(ChunkerBase):
         Returns:
             List[str]: A list of sentence chunks.
         """
-        # Split text using a simple regex pattern that looks for periods,
-        # exclamation marks, or question marks.
-        # Note: This is a very simple approach and might not work well with
-        # abbreviations or other edge cases.
-        sentence_pattern = r"(?<!\w\.\w.)(?<![A-Z][a-z]\.)(?<=\.|\?|!)\s"
+        # Split on terminal punctuation followed by whitespace, allowing a
+        # straight or curly closing quote in between. Abbreviation guards are
+        # also applied through the closing quote so “U.S.” does not start a
+        # new sentence; separate fixed-width lookbehind branches keep Python's
+        # re happy.
+        sentence_pattern = (
+            r"(?<!\w\.\w.)(?<![A-Z][a-z]\.)"
+            r"(?<!\w\.\w.[\"”])(?<![A-Z][a-z]\.[\"”])"
+            r"(?<=[.!?][\"”])\s"
+            r"|(?<!\w\.\w.)(?<![A-Z][a-z]\.)(?<=[.!?])\s"
+        )
         sentences = re.split(sentence_pattern, text)
 
         # Filter out any empty or whitespace-only strings that may have
