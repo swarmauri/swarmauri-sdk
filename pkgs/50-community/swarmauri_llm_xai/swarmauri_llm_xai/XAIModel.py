@@ -5,8 +5,7 @@ from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.llms.LLMBase import LLMBase
 from swarmauri_core.transports.i_http_client import IHttpClient
 from swarmauri_core.transports.i_http_retry_policy import IHttpRetryPolicy
-from swarmauri_provider_xai import XAIProvider
-from swarmauri_chat_support.provider_chat_transport import (
+from swarmauri_inference_chatcompletions.provider import (
     abatch_chat,
     apredict_chat,
     astream_chat,
@@ -14,6 +13,7 @@ from swarmauri_chat_support.provider_chat_transport import (
     predict_chat,
     stream_chat,
 )
+from swarmauri_provider_xai import XAIProvider
 
 from ._client import build_xai_client
 

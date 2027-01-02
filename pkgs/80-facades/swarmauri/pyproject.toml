@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri"
-version = "0.12.0"
+version = "0.12.2"
 description = "Swarmauri namespace microkernel for registry-backed imports, plugin discovery, and composable intelligence infrastructure components."
 keywords = [
     "swarmauri",
@@ -48,8 +48,8 @@ dependencies = [
     "httpx>=0.27,<0.29",
     "pydantic>=2.9.2",
     "typing_extensions",
-    "swarmauri_core>=0.12.0,<0.13",
-    "swarmauri_base>=0.12.0,<0.13",
+    "swarmauri_core>=0.12.2,<0.13",
+    "swarmauri_base>=0.12.2,<0.13",
 ]
 license-files = ["LICENSE", "NOTICE"]
 
@@ -81,7 +81,7 @@ standard = [
     "swarmauri_tool_temperatureconverter>=0.1.0,<0.2",
     "swarmauri_toolexecutor_default>=0.1.0,<0.2",
     "swarmauri_toolkit_default>=0.1.0,<0.2",
-    "swarmauri_utils_image>=0.1.0,<0.2",
+    "swarmauri_utils_image>=0.1.1,<0.2",
     "swarmauri_vector_default>=0.1.1,<0.2",
 ]
 default = [

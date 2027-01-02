@@ -50,6 +50,603 @@ class PluginCitizenshipRegistry:
 
     # Class variables for registries
     FIRST_CLASS_REGISTRY: dict[str, str] = {
+        "swarmauri.analyzer_pools.AnalyzerPool": (
+            "swarmauri_analyzerpool_default.AnalyzerPool"
+        ),
+        "swarmauri.analyzer_pools.ThreadedAnalyzerPool": (
+            "swarmauri_analyzerpool_default.ThreadedAnalyzerPool"
+        ),
+        "swarmauri.analyzers.ConvergenceAnalyzer": (
+            "swarmauri_analyzer_convergence.ConvergenceAnalyzer"
+        ),
+        "swarmauri.analyzers.DiversityAnalyzer": (
+            "swarmauri_analyzer_diversity.DiversityAnalyzer"
+        ),
+        "swarmauri.analyzers.FailureAnalyzer": (
+            "swarmauri_analyzer_failure.FailureAnalyzer"
+        ),
+        "swarmauri.analyzers.InteractionAnalyzer": (
+            "swarmauri_analyzer_interaction.InteractionAnalyzer"
+        ),
+        "swarmauri.analyzers.InterferenceAnalyzer": (
+            "swarmauri_analyzer_interference.InterferenceAnalyzer"
+        ),
+        "swarmauri.analyzers.LineageAnalyzer": (
+            "swarmauri_analyzer_lineage.LineageAnalyzer"
+        ),
+        "swarmauri.analyzers.MutationEffectivenessAnalyzer": (
+            "swarmauri_analyzer_mutation_effectiveness."
+            "MutationEffectivenessAnalyzer"
+        ),
+        "swarmauri.analyzers.ParetoAnalyzer": (
+            "swarmauri_analyzer_pareto.ParetoAnalyzer"
+        ),
+        "swarmauri.analyzers.PopulationAnalyzer": (
+            "swarmauri_analyzer_population.PopulationAnalyzer"
+        ),
+        "swarmauri.archives.EliteArchive": (
+            "swarmauri_archive_elite.EliteArchive"
+        ),
+        "swarmauri.archives.ParetoArchive": (
+            "swarmauri_archive_pareto.ParetoArchive"
+        ),
+        "swarmauri.evaluators.ArgumentStructureEvaluator": (
+            "swarmauri_evaluator_argument_structure.ArgumentStructureEvaluator"
+        ),
+        "swarmauri.evaluators.AttributionEvaluator": (
+            "swarmauri_evaluator_attribution.AttributionEvaluator"
+        ),
+        "swarmauri.evaluators.ChannelBindingEvaluator": (
+            "swarmauri_evaluator_channel_binding.ChannelBindingEvaluator"
+        ),
+        "swarmauri.evaluators.ClaimFidelityEvaluator": (
+            "swarmauri_evaluator_claim_fidelity.ClaimFidelityEvaluator"
+        ),
+        "swarmauri.evaluators.CompressionEfficiencyEvaluator": (
+            "swarmauri_evaluator_compression_efficiency."
+            "CompressionEfficiencyEvaluator"
+        ),
+        "swarmauri.evaluators.ConstraintBudgetOptimizer": (
+            "swarmauri_optimizer_constraint_budget.ConstraintBudgetOptimizer"
+        ),
+        "swarmauri.evaluators.ContentEvidenceEvaluator": (
+            "swarmauri_evaluator_content_evidence.ContentEvidenceEvaluator"
+        ),
+        "swarmauri.evaluators.ConvergenceSignificanceEvaluator": (
+            "swarmauri_evaluator_convergence_significance."
+            "ConvergenceSignificanceEvaluator"
+        ),
+        "swarmauri.evaluators.ConvergenceStabilityEvaluator": (
+            "swarmauri_evaluator_convergence_stability."
+            "ConvergenceStabilityEvaluator"
+        ),
+        "swarmauri.evaluators.CrossModelRobustnessEvaluator": (
+            "swarmauri_evaluator_cross_model_robustness."
+            "CrossModelRobustnessEvaluator"
+        ),
+        "swarmauri.evaluators.EditUtilityEvaluator": (
+            "swarmauri_evaluator_edit_utility.EditUtilityEvaluator"
+        ),
+        "swarmauri.evaluators.GrammaticalityEvaluator": (
+            "swarmauri_evaluator_grammaticality.GrammaticalityEvaluator"
+        ),
+        "swarmauri.evaluators.InformationDensityEvaluator": (
+            "swarmauri_evaluator_information_density."
+            "InformationDensityEvaluator"
+        ),
+        "swarmauri.evaluators.InstructionAdherenceEvaluator": (
+            "swarmauri_evaluator_instruction_adherence."
+            "InstructionAdherenceEvaluator"
+        ),
+        "swarmauri.evaluators.InstructionOptimizer": (
+            "swarmauri_optimizer_instruction.InstructionOptimizer"
+        ),
+        "swarmauri.evaluators.ModalityEvaluator": (
+            "swarmauri_evaluator_modality.ModalityEvaluator"
+        ),
+        "swarmauri.evaluators.NegationEvaluator": (
+            "swarmauri_evaluator_negation.NegationEvaluator"
+        ),
+        "swarmauri.evaluators.NoninferiorityEvaluator": (
+            "swarmauri_evaluator_noninferiority.NoninferiorityEvaluator"
+        ),
+        "swarmauri.evaluators.ParetoArchiveOptimizer": (
+            "swarmauri_optimizer_pareto_archive.ParetoArchiveOptimizer"
+        ),
+        "swarmauri.evaluators.ParetoEvaluator": (
+            "swarmauri_evaluator_pareto.ParetoEvaluator"
+        ),
+        "swarmauri.evaluators.QuantityEvaluator": (
+            "swarmauri_evaluator_quantity.QuantityEvaluator"
+        ),
+        "swarmauri.evaluators.ReaderComprehensionEvaluator": (
+            "swarmauri_evaluator_reader_comprehension."
+            "ReaderComprehensionEvaluator"
+        ),
+        "swarmauri.evaluators.ReferencePanelEvaluator": (
+            "swarmauri_evaluator_reference_panel.ReferencePanelEvaluator"
+        ),
+        "swarmauri.evaluators.RelationBindingEvaluator": (
+            "swarmauri_evaluator_relation_binding.RelationBindingEvaluator"
+        ),
+        "swarmauri.evaluators.RelationEvaluator": (
+            "swarmauri_evaluator_relation.RelationEvaluator"
+        ),
+        "swarmauri.evaluators.ScopeEvaluator": (
+            "swarmauri_evaluator_scope.ScopeEvaluator"
+        ),
+        "swarmauri.evaluators.SemanticDependencyEvaluator": (
+            "swarmauri_evaluator_semantic_dependency."
+            "SemanticDependencyEvaluator"
+        ),
+        "swarmauri.evaluators.SemanticEquivalenceEvaluator": (
+            "swarmauri_evaluator_semantic_equivalence."
+            "SemanticEquivalenceEvaluator"
+        ),
+        "swarmauri.evaluators.SemanticRetentionEvaluator": (
+            "swarmauri_evaluator_semantic_retention.SemanticRetentionEvaluator"
+        ),
+        "swarmauri.evaluators.SpatialBindingEvaluator": (
+            "swarmauri_evaluator_spatial_binding.SpatialBindingEvaluator"
+        ),
+        "swarmauri.evaluators.SyntacticCompressionEvaluator": (
+            "swarmauri_evaluator_syntactic_compression."
+            "SyntacticCompressionEvaluator"
+        ),
+        "swarmauri.evaluators.TaskFulfillmentEvaluator": (
+            "swarmauri_evaluator_task_fulfillment.TaskFulfillmentEvaluator"
+        ),
+        "swarmauri.evaluators.TemporalBindingEvaluator": (
+            "swarmauri_evaluator_temporal_binding.TemporalBindingEvaluator"
+        ),
+        "swarmauri.evaluators.TemporalEvaluator": (
+            "swarmauri_evaluator_temporal.TemporalEvaluator"
+        ),
+        "swarmauri.evaluators.TrajectoryConvergenceEvaluator": (
+            "swarmauri_evaluator_trajectory_convergence."
+            "TrajectoryConvergenceEvaluator"
+        ),
+        "swarmauri.evaluators.TrendEvaluator": (
+            "swarmauri_evaluator_trend.TrendEvaluator"
+        ),
+        "swarmauri.evolution.GenerationalEvolution": (
+            "swarmauri_evolution_generational.GenerationalEvolution"
+        ),
+        "swarmauri.evolution.SteadyStateEvolution": (
+            "swarmauri_evolution_steady_state.SteadyStateEvolution"
+        ),
+        "swarmauri.execution_drivers.EvolutionDriver": (
+            "swarmauri_executiondriver_evolution.EvolutionDriver"
+        ),
+        "swarmauri.measurements.BeneficialMutationRateMeasurement": (
+            "swarmauri_measurement_beneficial_mutation_rate."
+            "BeneficialMutationRateMeasurement"
+        ),
+        "swarmauri.measurements.BlockBootstrapMeasurement": (
+            "swarmauri_measurement_block_bootstrap.BlockBootstrapMeasurement"
+        ),
+        "swarmauri.measurements.CompressionEfficiencyMeasurement": (
+            "swarmauri_measurement_compression_efficiency."
+            "CompressionEfficiencyMeasurement"
+        ),
+        "swarmauri.measurements.CompressionRatioMeasurement": (
+            "swarmauri_measurement_compression_ratio."
+            "CompressionRatioMeasurement"
+        ),
+        "swarmauri.measurements.ConstraintCoverageMeasurement": (
+            "swarmauri_measurement_constraint_coverage."
+            "ConstraintCoverageMeasurement"
+        ),
+        "swarmauri.measurements.ConstraintInteractionMeasurement": (
+            "swarmauri_measurement_constraint_interaction."
+            "ConstraintInteractionMeasurement"
+        ),
+        "swarmauri.measurements.ConstraintInterferenceMeasurement": (
+            "swarmauri_measurement_constraint_interference."
+            "ConstraintInterferenceMeasurement"
+        ),
+        "swarmauri.measurements.ConvergenceAccelerationMeasurement": (
+            "swarmauri_measurement_convergence_acceleration."
+            "ConvergenceAccelerationMeasurement"
+        ),
+        "swarmauri.measurements.ConvergenceVelocityMeasurement": (
+            "swarmauri_measurement_convergence_velocity."
+            "ConvergenceVelocityMeasurement"
+        ),
+        "swarmauri.measurements.CostAdjustedImprovementMeasurement": (
+            "swarmauri_measurement_cost_adjusted_improvement."
+            "CostAdjustedImprovementMeasurement"
+        ),
+        "swarmauri.measurements.DeleteriousMutationRateMeasurement": (
+            "swarmauri_measurement_deleterious_mutation_rate."
+            "DeleteriousMutationRateMeasurement"
+        ),
+        "swarmauri.measurements.DirectionalAlignmentMeasurement": (
+            "swarmauri_measurement_directional_alignment."
+            "DirectionalAlignmentMeasurement"
+        ),
+        "swarmauri.measurements.DispensableArticleRatioMeasurement": (
+            "swarmauri_measurement_dispensable_article_ratio."
+            "DispensableArticleRatioMeasurement"
+        ),
+        "swarmauri.measurements.EquivalenceMeasurement": (
+            "swarmauri_measurement_equivalence.EquivalenceMeasurement"
+        ),
+        "swarmauri.measurements.EvaluationsToImprovementMeasurement": (
+            "swarmauri_measurement_evaluations_to_improvement."
+            "EvaluationsToImprovementMeasurement"
+        ),
+        "swarmauri.measurements.FillerRatioMeasurement": (
+            "swarmauri_measurement_filler_ratio.FillerRatioMeasurement"
+        ),
+        "swarmauri.measurements.GenerationsToConvergenceMeasurement": (
+            "swarmauri_measurement_generations_to_convergence."
+            "GenerationsToConvergenceMeasurement"
+        ),
+        "swarmauri.measurements.InformationDensityMeasurement": (
+            "swarmauri_measurement_information_density."
+            "InformationDensityMeasurement"
+        ),
+        "swarmauri.measurements.LineageSurvivalMeasurement": (
+            "swarmauri_measurement_lineage_survival.LineageSurvivalMeasurement"
+        ),
+        "swarmauri.measurements.MannKendallMeasurement": (
+            "swarmauri_measurement_mann_kendall.MannKendallMeasurement"
+        ),
+        "swarmauri.measurements.ModifiedMannKendallMeasurement": (
+            "swarmauri_measurement_modified_mann_kendall."
+            "ModifiedMannKendallMeasurement"
+        ),
+        "swarmauri.measurements.MutationImprovementMagnitudeMeasurement": (
+            "swarmauri_measurement_mutation_improvement_magnitude."
+            "MutationImprovementMagnitudeMeasurement"
+        ),
+        "swarmauri.measurements.NeutralMutationRateMeasurement": (
+            "swarmauri_measurement_neutral_mutation_rate."
+            "NeutralMutationRateMeasurement"
+        ),
+        "swarmauri.measurements.PairedBootstrapMeasurement": (
+            "swarmauri_measurement_paired_bootstrap.PairedBootstrapMeasurement"
+        ),
+        "swarmauri.measurements.ParetoDominanceMeasurement": (
+            "swarmauri_measurement_pareto_dominance.ParetoDominanceMeasurement"
+        ),
+        "swarmauri.measurements.ParetoHypervolumeMeasurement": (
+            "swarmauri_measurement_pareto_hypervolume."
+            "ParetoHypervolumeMeasurement"
+        ),
+        "swarmauri.measurements.PopulationDiversityMeasurement": (
+            "swarmauri_measurement_population_diversity."
+            "PopulationDiversityMeasurement"
+        ),
+        "swarmauri.measurements.RecoverableCopulaRatioMeasurement": (
+            "swarmauri_measurement_recoverable_copula_ratio."
+            "RecoverableCopulaRatioMeasurement"
+        ),
+        "swarmauri.measurements.RelativeConvergenceMeasurement": (
+            "swarmauri_measurement_relative_convergence."
+            "RelativeConvergenceMeasurement"
+        ),
+        "swarmauri.measurements.SelectionPressureMeasurement": (
+            "swarmauri_measurement_selection_pressure."
+            "SelectionPressureMeasurement"
+        ),
+        "swarmauri.measurements.SemanticRetentionMeasurement": (
+            "swarmauri_measurement_semantic_retention."
+            "SemanticRetentionMeasurement"
+        ),
+        "swarmauri.measurements.StatisticalPowerMeasurement": (
+            "swarmauri_measurement_statistical_power."
+            "StatisticalPowerMeasurement"
+        ),
+        "swarmauri.measurements.SyntacticCompressionEfficiencyMeasurement": (
+            "swarmauri_measurement_syntactic_compression_efficiency."
+            "SyntacticCompressionEfficiencyMeasurement"
+        ),
+        "swarmauri.measurements.TheilSenInterceptMeasurement": (
+            "swarmauri_measurement_theil_sen_intercept."
+            "TheilSenInterceptMeasurement"
+        ),
+        "swarmauri.measurements.TheilSenSlopeMeasurement": (
+            "swarmauri_measurement_theil_sen_slope.TheilSenSlopeMeasurement"
+        ),
+        "swarmauri.measurements.UnnecessaryFunctionWordRatioMeasurement": (
+            "swarmauri_measurement_unnecessary_function_word_ratio."
+            "UnnecessaryFunctionWordRatioMeasurement"
+        ),
+        "swarmauri.mutation_strategies.AdaptiveMutationStrategy": (
+            "swarmauri_mutationstrategy_adaptive.AdaptiveMutationStrategy"
+        ),
+        "swarmauri.mutation_strategies.ExhaustiveMutationStrategy": (
+            "swarmauri_mutationstrategy_exhaustive.ExhaustiveMutationStrategy"
+        ),
+        "swarmauri.mutation_strategies.FailureDirectedMutationStrategy": (
+            "swarmauri_mutationstrategy_failure_directed."
+            "FailureDirectedMutationStrategy"
+        ),
+        "swarmauri.mutation_strategies.UniformMutationStrategy": (
+            "swarmauri_mutationstrategy_uniform.UniformMutationStrategy"
+        ),
+        "swarmauri.mutation_strategies.WeightedMutationStrategy": (
+            "swarmauri_mutationstrategy_weighted.WeightedMutationStrategy"
+        ),
+        "swarmauri.mutators.AppendMutator": (
+            "swarmauri_mutator_instruction_append.AppendMutator"
+        ),
+        "swarmauri.mutators.ConstraintInsertionMutator": (
+            "swarmauri_mutator_constraint_insertion.ConstraintInsertionMutator"
+        ),
+        "swarmauri.mutators.DeleteMutator": (
+            "swarmauri_mutator_instruction_delete.DeleteMutator"
+        ),
+        "swarmauri.mutators.PrependMutator": (
+            "swarmauri_mutator_instruction_prepend.PrependMutator"
+        ),
+        "swarmauri.mutators.ReorderMutator": (
+            "swarmauri_mutator_instruction_reorder.ReorderMutator"
+        ),
+        "swarmauri.mutators.RephraseMutator": (
+            "swarmauri_mutator_instruction_rephrase.RephraseMutator"
+        ),
+        "swarmauri.mutators.ReplaceMutator": (
+            "swarmauri_mutator_instruction_replace.ReplaceMutator"
+        ),
+        "swarmauri.optimizers.EvolutionStrategyOptimizer": (
+            "swarmauri_optimizer_evolution_strategy.EvolutionStrategyOptimizer"
+        ),
+        "swarmauri.optimizers.GeneticOptimizer": (
+            "swarmauri_optimizer_genetic.GeneticOptimizer"
+        ),
+        "swarmauri.optimizers.HillClimbingOptimizer": (
+            "swarmauri_optimizer_hill_climbing.HillClimbingOptimizer"
+        ),
+        "swarmauri.optimizers.NSGAIIOptimizer": (
+            "swarmauri_optimizer_nsga2.NSGAIIOptimizer"
+        ),
+        "swarmauri.recombinators.AlternatingCrossover": (
+            "swarmauri_recombinator_instruction_crossover.AlternatingCrossover"
+        ),
+        "swarmauri.recombinators.InstructionCrossover": (
+            "swarmauri_recombinator_instruction_crossover.InstructionCrossover"
+        ),
+        "swarmauri.selectors.ConstraintBudgetSelector": (
+            "swarmauri_selector_constraint_budget.ConstraintBudgetSelector"
+        ),
+        "swarmauri.selectors.ElitistSelector": (
+            "swarmauri_selector_elitist.ElitistSelector"
+        ),
+        "swarmauri.selectors.ParetoImprovementSelector": (
+            "swarmauri_selector_pareto_improvement.ParetoImprovementSelector"
+        ),
+        "swarmauri.selectors.ParetoSelector": (
+            "swarmauri_selector_pareto.ParetoSelector"
+        ),
+        "swarmauri.selectors.TournamentSelector": (
+            "swarmauri_selector_tournament.TournamentSelector"
+        ),
+        "swarmauri.termination_criteria.CompositeTermination": (
+            "swarmauri_termination_composite.CompositeTermination"
+        ),
+        "swarmauri.termination_criteria.ConvergenceTermination": (
+            "swarmauri_termination_convergence.ConvergenceTermination"
+        ),
+        "swarmauri.termination_criteria.GenerationLimitTermination": (
+            "swarmauri_termination_generation_limit.GenerationLimitTermination"
+        ),
+        "swarmauri.termination_criteria.ResourceBudgetTermination": (
+            "swarmauri_termination_resource_budget.ResourceBudgetTermination"
+        ),
+        "swarmauri.termination_criteria.StagnationTermination": (
+            "swarmauri_termination_stagnation.StagnationTermination"
+        ),
+        "swarmauri.evaluators.WatermarkCompositeEvaluator": (
+            "swarmauri_evaluator_watermark_composite."
+            "WatermarkCompositeEvaluator"
+        ),
+        "swarmauri.evaluators.WatermarkDetectionEvaluator": (
+            "swarmauri_evaluator_watermark_detection."
+            "WatermarkDetectionEvaluator"
+        ),
+        "swarmauri.evaluators.WatermarkFidelityEvaluator": (
+            "swarmauri_evaluator_watermark_fidelity.WatermarkFidelityEvaluator"
+        ),
+        "swarmauri.evaluators.WatermarkPerformanceEvaluator": (
+            "swarmauri_evaluator_watermark_performance."
+            "WatermarkPerformanceEvaluator"
+        ),
+        "swarmauri.evaluators.WatermarkProvenanceEvaluator": (
+            "swarmauri_evaluator_watermark_provenance."
+            "WatermarkProvenanceEvaluator"
+        ),
+        "swarmauri.evaluators.WatermarkRobustnessEvaluator": (
+            "swarmauri_evaluator_watermark_robustness."
+            "WatermarkRobustnessEvaluator"
+        ),
+        "swarmauri.evaluators.WatermarkVisibilityEvaluator": (
+            "swarmauri_evaluator_watermark_visibility."
+            "WatermarkVisibilityEvaluator"
+        ),
+        "swarmauri.measurements.AcceptanceRateMeasurement": (
+            "swarmauri_measurement_acceptancerate.AcceptanceRateMeasurement"
+        ),
+        "swarmauri.measurements.BitErrorRateMeasurement": (
+            "swarmauri_measurement_biterrorrate.BitErrorRateMeasurement"
+        ),
+        "swarmauri.measurements.BitsPerPixelMeasurement": (
+            "swarmauri_measurement_bitsperpixel.BitsPerPixelMeasurement"
+        ),
+        "swarmauri.measurements.BlurSurvivalMeasurement": (
+            "swarmauri_measurement_blursurvival.BlurSurvivalMeasurement"
+        ),
+        "swarmauri.measurements.CrossPlatformConsistencyMeasurement": (
+            "swarmauri_measurement_crossplatformconsistency."
+            "CrossPlatformConsistencyMeasurement"
+        ),
+        "swarmauri.measurements.DeltaEMeasurement": (
+            "swarmauri_measurement_deltae.DeltaEMeasurement"
+        ),
+        "swarmauri.measurements.DetectionConfidenceMeasurement": (
+            "swarmauri_measurement_detectionconfidence."
+            "DetectionConfidenceMeasurement"
+        ),
+        "swarmauri.measurements.DistinctImageCountMeasurement": (
+            "swarmauri_measurement_distinctimagecount."
+            "DistinctImageCountMeasurement"
+        ),
+        "swarmauri.measurements.EmbeddingLatencyMeasurement": (
+            "swarmauri_measurement_embeddinglatency."
+            "EmbeddingLatencyMeasurement"
+        ),
+        "swarmauri.measurements.ErrorCorrectionRateMeasurement": (
+            "swarmauri_measurement_errorcorrectionrate."
+            "ErrorCorrectionRateMeasurement"
+        ),
+        "swarmauri.measurements.ExportStrongCoverageMeasurement": (
+            "swarmauri_measurement_exportstrongcoverage."
+            "ExportStrongCoverageMeasurement"
+        ),
+        "swarmauri.measurements.ExtractionLatencyMeasurement": (
+            "swarmauri_measurement_extractionlatency."
+            "ExtractionLatencyMeasurement"
+        ),
+        "swarmauri.measurements.FailureCountMeasurement": (
+            "swarmauri_measurement_failurecount.FailureCountMeasurement"
+        ),
+        "swarmauri.measurements.FalsePositiveConfidenceMeasurement": (
+            "swarmauri_measurement_falsepositiveconfidence."
+            "FalsePositiveConfidenceMeasurement"
+        ),
+        "swarmauri.measurements.FalsePositiveRateMeasurement": (
+            "swarmauri_measurement_falsepositiverate."
+            "FalsePositiveRateMeasurement"
+        ),
+        "swarmauri.measurements.IncorrectPayloadRateMeasurement": (
+            "swarmauri_measurement_incorrectpayloadrate."
+            "IncorrectPayloadRateMeasurement"
+        ),
+        "swarmauri.measurements.IssuerVerificationRateMeasurement": (
+            "swarmauri_measurement_issuerverificationrate."
+            "IssuerVerificationRateMeasurement"
+        ),
+        "swarmauri.measurements.LPIPSMeasurement": (
+            "swarmauri_measurement_lpips.LPIPSMeasurement"
+        ),
+        "swarmauri.measurements.MSSSIMMeasurement": (
+            "swarmauri_measurement_msssim.MSSSIMMeasurement"
+        ),
+        "swarmauri.measurements.MaximumRecoverablePayloadMeasurement": (
+            "swarmauri_measurement_maximumrecoverablepayload."
+            "MaximumRecoverablePayloadMeasurement"
+        ),
+        "swarmauri.measurements.MeanDeltaMeasurement": (
+            "swarmauri_measurement_meandelta.MeanDeltaMeasurement"
+        ),
+        "swarmauri.measurements.MissRateMeasurement": (
+            "swarmauri_measurement_missrate.MissRateMeasurement"
+        ),
+        "swarmauri.measurements.NoiseSurvivalMeasurement": (
+            "swarmauri_measurement_noisesurvival.NoiseSurvivalMeasurement"
+        ),
+        "swarmauri.measurements.OCRReadabilityMeasurement": (
+            "swarmauri_measurement_ocrreadability.OCRReadabilityMeasurement"
+        ),
+        "swarmauri.measurements.OpacityConsistencyMeasurement": (
+            "swarmauri_measurement_opacityconsistency."
+            "OpacityConsistencyMeasurement"
+        ),
+        "swarmauri.measurements.PSNRMeasurement": (
+            "swarmauri_measurement_psnr.PSNRMeasurement"
+        ),
+        "swarmauri.measurements.PayloadRecoveryMeasurement": (
+            "swarmauri_measurement_payloadrecovery.PayloadRecoveryMeasurement"
+        ),
+        "swarmauri.measurements.PeakMemoryMeasurement": (
+            "swarmauri_measurement_peakmemory.PeakMemoryMeasurement"
+        ),
+        "swarmauri.measurements.PercentileMeasurement": (
+            "swarmauri_measurement_percentile.PercentileMeasurement"
+        ),
+        "swarmauri.measurements.PerspectiveSurvivalMeasurement": (
+            "swarmauri_measurement_perspectivesurvival."
+            "PerspectiveSurvivalMeasurement"
+        ),
+        "swarmauri.measurements.PlacementAccuracyMeasurement": (
+            "swarmauri_measurement_placementaccuracy."
+            "PlacementAccuracyMeasurement"
+        ),
+        "swarmauri.measurements.ROCAUCMeasurement": (
+            "swarmauri_measurement_rocauc.ROCAUCMeasurement"
+        ),
+        "swarmauri.measurements.RegionalCoverageMeasurement": (
+            "swarmauri_measurement_regionalcoverage."
+            "RegionalCoverageMeasurement"
+        ),
+        "swarmauri.measurements.RenderingLatencyMeasurement": (
+            "swarmauri_measurement_renderinglatency."
+            "RenderingLatencyMeasurement"
+        ),
+        "swarmauri.measurements.RepeatabilityMeasurement": (
+            "swarmauri_measurement_repeatability.RepeatabilityMeasurement"
+        ),
+        "swarmauri.measurements.RotationSurvivalMeasurement": (
+            "swarmauri_measurement_rotationsurvival."
+            "RotationSurvivalMeasurement"
+        ),
+        "swarmauri.measurements.SSIMMeasurement": (
+            "swarmauri_measurement_ssim.SSIMMeasurement"
+        ),
+        "swarmauri.measurements.ScreenshotSurvivalMeasurement": (
+            "swarmauri_measurement_screenshotsurvival."
+            "ScreenshotSurvivalMeasurement"
+        ),
+        "swarmauri.measurements.SignatureVerificationRateMeasurement": (
+            "swarmauri_measurement_signatureverificationrate."
+            "SignatureVerificationRateMeasurement"
+        ),
+        "swarmauri.measurements.StrongCoverageMeasurement": (
+            "swarmauri_measurement_strongcoverage.StrongCoverageMeasurement"
+        ),
+        "swarmauri.measurements.SuccessCountMeasurement": (
+            "swarmauri_measurement_successcount.SuccessCountMeasurement"
+        ),
+        "swarmauri.measurements.SymbolErrorRateMeasurement": (
+            "swarmauri_measurement_symbolerrorrate.SymbolErrorRateMeasurement"
+        ),
+        "swarmauri.measurements.TamperDetectionRateMeasurement": (
+            "swarmauri_measurement_tamperdetectionrate."
+            "TamperDetectionRateMeasurement"
+        ),
+        "swarmauri.measurements.TileUniformityMeasurement": (
+            "swarmauri_measurement_tileuniformity.TileUniformityMeasurement"
+        ),
+        "swarmauri.measurements.WatermarkContrastMeasurement": (
+            "swarmauri_measurement_watermarkcontrast."
+            "WatermarkContrastMeasurement"
+        ),
+        "swarmauri.measurements.WatermarkCoverageMeasurement": (
+            "swarmauri_measurement_watermarkcoverage."
+            "WatermarkCoverageMeasurement"
+        ),
+        "swarmauri.measurements.WatermarkLatencyMeasurement": (
+            "swarmauri_measurement_watermarklatency."
+            "WatermarkLatencyMeasurement"
+        ),
+        "swarmauri.measurements.WatermarkMeasurement": (
+            "swarmauri_measurement_watermark.WatermarkMeasurement"
+        ),
+        "swarmauri.measurements.WatermarkRetentionMeasurement": (
+            "swarmauri_measurement_watermarkretention."
+            "WatermarkRetentionMeasurement"
+        ),
+        "swarmauri.watermarks.HybridWatermark": (
+            "swarmauri_watermark_hybrid.HybridWatermark"
+        ),
+        "swarmauri.watermarks.NeuralWatermark": (
+            "swarmauri_watermark_neural.NeuralWatermark"
+        ),
+        "swarmauri.watermarks.VisibleWatermark": (
+            "swarmauri_watermark_visible.VisibleWatermark"
+        ),
         "swarmauri.tools.VerifyContentTool": (
             "swarmauri_tool_verifycontent.VerifyContentTool"
         ),
@@ -1207,7 +1804,7 @@ class PluginCitizenshipRegistry:
         ),
         "swarmauri.utils.sql_log": "swarmauri_reflection.sql_log",
         "swarmauri.utils.timeout_wrapper": (
-            "swarmauri_test_support.timeout_wrapper"
+            "swarmauri_tests_support.timeout_wrapper"
         ),
         ###
         # Vector Stores

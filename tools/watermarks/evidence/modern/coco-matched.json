@@ -1,0 +1,23 @@
+{
+  "rows": 5000,
+  "distinct": 5000,
+  "hits": [],
+  "rates": {
+    "HybridWatermark": {
+      "positive": 0,
+      "n": 5000,
+      "ppm": 0.0,
+      "lower_ppm": 0.0,
+      "upper_ppm": 737.5038011081051,
+      "conclusion": "inconclusive"
+    },
+    "NeuralWatermark": {
+      "positive": 0,
+      "n": 5000,
+      "ppm": 0.0,
+      "lower_ppm": 0.0,
+      "upper_ppm": 737.5038011081051,
+      "conclusion": "inconclusive"
+    }
+  }
+}

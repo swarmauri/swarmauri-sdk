@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_base"
-version = "0.12.0"
+version = "0.12.2"
 description = "Reusable Swarmauri base classes, mixins, and dynamic Pydantic component models for composable intelligence infrastructure."
 keywords = [
     "swarmauri",
@@ -48,16 +48,16 @@ dependencies = [
 "httpx>=0.27,<0.29",
 "numpy>=1.26.4",
 "pydantic>=2.0",
-"swarmauri_core>=0.12.0,<0.13",
-    "swarmauri_values>=0.1.0,<0.2",
-"swarmauri_typing>=0.11.3,<0.12",
+"swarmauri_core>=0.12.2,<0.13",
+    "swarmauri_values>=0.1.1,<0.2",
+"swarmauri_typing>=0.11.4,<0.12",
 "toml>=0.10.2",
 "tomli>=2.0; python_version < '3.11'"
 ]
 license-files = ["LICENSE", "NOTICE"]
 
 [tool.uv.sources]
-swarmauri_test_support = { workspace = true }
+swarmauri_tests_support = { workspace = true }
 swarmauri_evaluatorresult_evalresult = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_values = { workspace = true }
@@ -114,7 +114,8 @@ label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
 dev = [
-    "swarmauri_test_support",
+    "pillow>=10", "scipy>=1.12", "reedsolo==1.7.0",
+    "swarmauri_tests_support",
     "swarmauri_evaluatorresult_evalresult",
 
     "toml>=0.10.2",
@@ -183,4 +184,5 @@ ignore = [
 ]
 
 [project.optional-dependencies]
+watermark = ["pillow>=10", "scipy>=1.12", "reedsolo==1.7.0", "cryptography>=43"]
 keys = ["cryptography>=43"]

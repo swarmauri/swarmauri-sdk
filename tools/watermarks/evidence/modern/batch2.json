@@ -1,0 +1,90 @@
+{
+  "config": {
+    "batch": 10,
+    "connections": 20,
+    "count": 1200,
+    "engine": "cuda",
+    "manifest": "71e470b4c213ea236dc543a8e29900008b3afe0f1d68bb87ffd34559130d066f",
+    "providers": {
+      "HybridWatermark.py": "56517f37e8e0f71f58f20314fdff72df4f338e26c84b1466389dddf8c90bea1e",
+      "NeuralWatermark.py": "784885edc6991fc7a2d90e46e95d105975268d90fecb1a9e6b906dc1925ed336",
+      "__init__.py": "1f28a71fdd010db1e1776761be02ed81170401ed202ba34ff02e55e2787d73b3",
+      "_registration.py": "6f0c34c839183ee39b49d0a8bc4ec716bdc3d3d005b3d8793e7f94054aee5037",
+      "_weights.py": "462dfb03fc5e24d3f82c60ea9c515ffc7c0668848ad5a81b51a7af8d6cb16131",
+      "provenance.py": "5b1fc33c255dac128ef24f051c8ff4e3bf82c5f90a65490005c0968d4402db30"
+    },
+    "scoring": {
+      "batch_pilot.py": "ac482a7ee7362021b37fc176933213493e48ba9cddd737d224270e1c930654d2",
+      "deblur.cu": "3731e9164e3a1cbf59cee4869268666015c5ac86ccd4b1eea4664777b552ab55",
+      "device_batch.py": "d7e8105ba5e89ddad76d95d407fd4aaf1fc460a1ddba58423ca0c2ba7492981a",
+      "mixed_pilot.py": "034dd67d056daac51fe9d5471dc53ec793e18babed32ed5b053e2c286d03e954",
+      "native_controls.py": "3d38b9691e41e47011a26b7c6a1ac638b05a63859995932d3dabab17ce08dda9",
+      "paired.py": "719c3c13216e470482fa37970c6b040113e8d2d74c4311cd1cefd56a9b5f2c75",
+      "perspective.cu": "10333d37eb88e3a58ff34e497ab49c827154e27b4be9ae769abd584a4222aa81",
+      "screen.cu": "d7f1518fc994142aa0913631d53dcc613cdbfd938662f7c7e6c19accc1d18402",
+      "stream_coco.py": "bd28469b379d539bd4254fbbc6a90e291bb7583fc81a38a64f6ac72a050dd3c0"
+    },
+    "workers": 6
+  },
+  "attempts": 1200,
+  "accepted": 1192,
+  "elapsed_seconds": 33.570075999974506,
+  "images_per_second": 35.507813565894374,
+  "per_100_attempt_rates": [
+    19.174269199916292,
+    29.992570022298228,
+    30.916731685545304,
+    42.960441853422395,
+    60.82910804224249,
+    31.986481672770847,
+    38.08862010666786,
+    56.85778386499417,
+    33.67205242001366,
+    29.860100002191423,
+    32.89288661722704,
+    83.02135982012604
+  ],
+  "worker_scoring_fraction": null,
+  "inat_contributors": 320,
+  "sources": {
+    "train2017": {
+      "images": 36,
+      "pixels": 10520540,
+      "bytes": 5994830,
+      "megapixel_or_larger": 0,
+      "hybrid_hits": 0,
+      "neural_hits": 0
+    },
+    "inat": {
+      "images": 1121,
+      "pixels": 2118931760,
+      "bytes": 1149781077,
+      "megapixel_or_larger": 691,
+      "hybrid_hits": 0,
+      "neural_hits": 0
+    },
+    "unlabeled2017": {
+      "images": 35,
+      "pixels": 9769500,
+      "bytes": 5662680,
+      "megapixel_or_larger": 0,
+      "hybrid_hits": 0,
+      "neural_hits": 0
+    }
+  },
+  "mean_pixels": 1794649.1610738256,
+  "states": {
+    "changed_dimensions": 8,
+    "ok": 1192
+  },
+  "cpu_replays": 6,
+  "stage_seconds": {
+    "input_wait": 11.061179299867945,
+    "screen": 21.185449699987657,
+    "replay_wait": 0.3127445002319291
+  },
+  "symmetric_row_differences": {
+    "attempts": 0,
+    "samples": 0
+  }
+}

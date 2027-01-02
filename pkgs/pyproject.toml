@@ -49,11 +49,125 @@ requires-dist = ["numpy>=1.18.5", "scipy>=1.7.0", "smart_open>=1.8.1"]
 
 [tool.uv.workspace]
 members = [
+    "40-standards/swarmauri_analyzer_convergence",
+    "40-standards/swarmauri_analyzer_diversity",
+    "40-standards/swarmauri_analyzer_failure",
+    "40-standards/swarmauri_analyzer_interaction",
+    "40-standards/swarmauri_analyzer_interference",
+    "40-standards/swarmauri_analyzer_lineage",
+    "40-standards/swarmauri_analyzer_mutation_effectiveness",
+    "40-standards/swarmauri_analyzer_pareto",
+    "40-standards/swarmauri_analyzer_population",
+    "40-standards/swarmauri_analyzerpool_default",
+    "40-standards/swarmauri_archive_elite",
+    "40-standards/swarmauri_archive_pareto",
+    "40-standards/swarmauri_evaluator_argument_structure",
+    "40-standards/swarmauri_evaluator_attribution",
+    "40-standards/swarmauri_evaluator_channel_binding",
+    "40-standards/swarmauri_evaluator_claim_fidelity",
+    "40-standards/swarmauri_evaluator_compression_efficiency",
+    "40-standards/swarmauri_evaluator_content_evidence",
+    "40-standards/swarmauri_evaluator_convergence_significance",
+    "40-standards/swarmauri_evaluator_convergence_stability",
+    "40-standards/swarmauri_evaluator_cross_model_robustness",
+    "40-standards/swarmauri_evaluator_edit_utility",
+    "40-standards/swarmauri_evaluator_grammaticality",
+    "40-standards/swarmauri_evaluator_information_density",
+    "40-standards/swarmauri_evaluator_instruction_adherence",
+    "40-standards/swarmauri_evaluator_modality",
+    "40-standards/swarmauri_evaluator_negation",
+    "40-standards/swarmauri_evaluator_noninferiority",
+    "40-standards/swarmauri_evaluator_pareto",
+    "40-standards/swarmauri_evaluator_quantity",
+    "40-standards/swarmauri_evaluator_reader_comprehension",
+    "40-standards/swarmauri_evaluator_reference_panel",
+    "40-standards/swarmauri_evaluator_relation",
+    "40-standards/swarmauri_evaluator_relation_binding",
+    "40-standards/swarmauri_evaluator_scope",
+    "40-standards/swarmauri_evaluator_semantic_dependency",
+    "40-standards/swarmauri_evaluator_semantic_equivalence",
+    "40-standards/swarmauri_evaluator_semantic_retention",
+    "40-standards/swarmauri_evaluator_spatial_binding",
+    "40-standards/swarmauri_evaluator_syntactic_compression",
+    "40-standards/swarmauri_evaluator_task_fulfillment",
+    "40-standards/swarmauri_evaluator_temporal",
+    "40-standards/swarmauri_evaluator_temporal_binding",
+    "40-standards/swarmauri_evaluator_trajectory_convergence",
+    "40-standards/swarmauri_evaluator_trend",
+    "40-standards/swarmauri_evolution_generational",
+    "40-standards/swarmauri_evolution_steady_state",
+    "40-standards/swarmauri_executiondriver_evolution",
     "40-standards/swarmauri_guardrail_default",
+    "40-standards/swarmauri_measurement_beneficial_mutation_rate",
+    "40-standards/swarmauri_measurement_block_bootstrap",
+    "40-standards/swarmauri_measurement_compression_efficiency",
+    "40-standards/swarmauri_measurement_compression_ratio",
+    "40-standards/swarmauri_measurement_constraint_coverage",
+    "40-standards/swarmauri_measurement_constraint_interaction",
+    "40-standards/swarmauri_measurement_constraint_interference",
+    "40-standards/swarmauri_measurement_convergence_acceleration",
+    "40-standards/swarmauri_measurement_convergence_velocity",
+    "40-standards/swarmauri_measurement_cost_adjusted_improvement",
+    "40-standards/swarmauri_measurement_deleterious_mutation_rate",
+    "40-standards/swarmauri_measurement_directional_alignment",
+    "40-standards/swarmauri_measurement_dispensable_article_ratio",
+    "40-standards/swarmauri_measurement_equivalence",
+    "40-standards/swarmauri_measurement_evaluations_to_improvement",
+    "40-standards/swarmauri_measurement_filler_ratio",
+    "40-standards/swarmauri_measurement_generations_to_convergence",
+    "40-standards/swarmauri_measurement_information_density",
+    "40-standards/swarmauri_measurement_lineage_survival",
+    "40-standards/swarmauri_measurement_mann_kendall",
+    "40-standards/swarmauri_measurement_modified_mann_kendall",
+    "40-standards/swarmauri_measurement_mutation_improvement_magnitude",
+    "40-standards/swarmauri_measurement_neutral_mutation_rate",
+    "40-standards/swarmauri_measurement_paired_bootstrap",
+    "40-standards/swarmauri_measurement_pareto_dominance",
+    "40-standards/swarmauri_measurement_pareto_hypervolume",
+    "40-standards/swarmauri_measurement_population_diversity",
+    "40-standards/swarmauri_measurement_recoverable_copula_ratio",
+    "40-standards/swarmauri_measurement_relative_convergence",
+    "40-standards/swarmauri_measurement_selection_pressure",
+    "40-standards/swarmauri_measurement_semantic_retention",
+    "40-standards/swarmauri_measurement_statistical_power",
+    "40-standards/swarmauri_measurement_syntactic_compression_efficiency",
+    "40-standards/swarmauri_measurement_theil_sen_intercept",
+    "40-standards/swarmauri_measurement_theil_sen_slope",
+    "40-standards/swarmauri_measurement_unnecessary_function_word_ratio",
     "40-standards/swarmauri_message_agent",
     "40-standards/swarmauri_message_answer",
     "40-standards/swarmauri_message_question",
+    "40-standards/swarmauri_mutationstrategy_adaptive",
+    "40-standards/swarmauri_mutationstrategy_exhaustive",
+    "40-standards/swarmauri_mutationstrategy_failure_directed",
+    "40-standards/swarmauri_mutationstrategy_uniform",
+    "40-standards/swarmauri_mutationstrategy_weighted",
+    "40-standards/swarmauri_mutator_constraint_insertion",
+    "40-standards/swarmauri_mutator_instruction_append",
+    "40-standards/swarmauri_mutator_instruction_delete",
+    "40-standards/swarmauri_mutator_instruction_prepend",
+    "40-standards/swarmauri_mutator_instruction_reorder",
+    "40-standards/swarmauri_mutator_instruction_rephrase",
+    "40-standards/swarmauri_mutator_instruction_replace",
+    "40-standards/swarmauri_optimizer_constraint_budget",
+    "40-standards/swarmauri_optimizer_evolution_strategy",
+    "40-standards/swarmauri_optimizer_genetic",
+    "40-standards/swarmauri_optimizer_hill_climbing",
+    "40-standards/swarmauri_optimizer_instruction",
+    "40-standards/swarmauri_optimizer_nsga2",
+    "40-standards/swarmauri_optimizer_pareto_archive",
     "40-standards/swarmauri_parameter_default",
+    "40-standards/swarmauri_recombinator_instruction_crossover",
+    "40-standards/swarmauri_selector_constraint_budget",
+    "40-standards/swarmauri_selector_elitist",
+    "40-standards/swarmauri_selector_pareto",
+    "40-standards/swarmauri_selector_pareto_improvement",
+    "40-standards/swarmauri_selector_tournament",
+    "40-standards/swarmauri_termination_composite",
+    "40-standards/swarmauri_termination_convergence",
+    "40-standards/swarmauri_termination_generation_limit",
+    "40-standards/swarmauri_termination_resource_budget",
+    "40-standards/swarmauri_termination_stagnation",
     "40-standards/swarmauri_tool_dynamic",
     "40-standards/swarmauri_toolexecutor_default",
     "40-standards/media_signer",
@@ -142,6 +256,65 @@ members = [
     "40-standards/swarmauri_measurement_confusionmatrix",
     "40-standards/swarmauri_measurement_precision",
     "40-standards/swarmauri_measurement_recall",
+    "40-standards/swarmauri_evaluator_watermark_composite",
+    "40-standards/swarmauri_evaluator_watermark_detection",
+    "40-standards/swarmauri_evaluator_watermark_fidelity",
+    "40-standards/swarmauri_evaluator_watermark_performance",
+    "40-standards/swarmauri_evaluator_watermark_provenance",
+    "40-standards/swarmauri_evaluator_watermark_robustness",
+    "40-standards/swarmauri_evaluator_watermark_visibility",
+    "40-standards/swarmauri_measurement_acceptancerate",
+    "40-standards/swarmauri_measurement_biterrorrate",
+    "40-standards/swarmauri_measurement_bitsperpixel",
+    "40-standards/swarmauri_measurement_blursurvival",
+    "40-standards/swarmauri_measurement_crossplatformconsistency",
+    "40-standards/swarmauri_measurement_deltae",
+    "40-standards/swarmauri_measurement_detectionconfidence",
+    "40-standards/swarmauri_measurement_distinctimagecount",
+    "40-standards/swarmauri_measurement_embeddinglatency",
+    "40-standards/swarmauri_measurement_errorcorrectionrate",
+    "40-standards/swarmauri_measurement_exportstrongcoverage",
+    "40-standards/swarmauri_measurement_extractionlatency",
+    "40-standards/swarmauri_measurement_failurecount",
+    "40-standards/swarmauri_measurement_falsepositiveconfidence",
+    "40-standards/swarmauri_measurement_falsepositiverate",
+    "40-standards/swarmauri_measurement_incorrectpayloadrate",
+    "40-standards/swarmauri_measurement_issuerverificationrate",
+    "40-standards/swarmauri_measurement_lpips",
+    "40-standards/swarmauri_measurement_maximumrecoverablepayload",
+    "40-standards/swarmauri_measurement_meandelta",
+    "40-standards/swarmauri_measurement_missrate",
+    "40-standards/swarmauri_measurement_msssim",
+    "40-standards/swarmauri_measurement_noisesurvival",
+    "40-standards/swarmauri_measurement_ocrreadability",
+    "40-standards/swarmauri_measurement_opacityconsistency",
+    "40-standards/swarmauri_measurement_payloadrecovery",
+    "40-standards/swarmauri_measurement_peakmemory",
+    "40-standards/swarmauri_measurement_percentile",
+    "40-standards/swarmauri_measurement_perspectivesurvival",
+    "40-standards/swarmauri_measurement_placementaccuracy",
+    "40-standards/swarmauri_measurement_psnr",
+    "40-standards/swarmauri_measurement_regionalcoverage",
+    "40-standards/swarmauri_measurement_renderinglatency",
+    "40-standards/swarmauri_measurement_repeatability",
+    "40-standards/swarmauri_measurement_rocauc",
+    "40-standards/swarmauri_measurement_rotationsurvival",
+    "40-standards/swarmauri_measurement_screenshotsurvival",
+    "40-standards/swarmauri_measurement_signatureverificationrate",
+    "40-standards/swarmauri_measurement_ssim",
+    "40-standards/swarmauri_measurement_strongcoverage",
+    "40-standards/swarmauri_measurement_successcount",
+    "40-standards/swarmauri_measurement_symbolerrorrate",
+    "40-standards/swarmauri_measurement_tamperdetectionrate",
+    "40-standards/swarmauri_measurement_tileuniformity",
+    "40-standards/swarmauri_measurement_watermark",
+    "40-standards/swarmauri_measurement_watermarkcontrast",
+    "40-standards/swarmauri_measurement_watermarkcoverage",
+    "40-standards/swarmauri_measurement_watermarklatency",
+    "40-standards/swarmauri_measurement_watermarkretention",
+    "40-standards/swarmauri_watermark_hybrid",
+    "40-standards/swarmauri_watermark_neural",
+    "40-standards/swarmauri_watermark_visible",
     "40-standards/swarmauri_measurement_f1",
     "40-standards/swarmauri_measurement_hitrateatk",
     "40-standards/swarmauri_measurement_relativereduction",
@@ -917,18 +1090,121 @@ members = [
     "50-community/swarmauri_tool_importmemorymodule",
     "50-community/swarmauri_tool_jsonrequests",
     "40-standards/swarmauri_tool_temperatureconverter",
-    "40-standards/swarmauri_chat_support",
-    "60-plugins/swarmauri_test_support",
+    "95-tests/swarmauri_tests_support",
     "40-standards/swarmauri_reflection",
     "00-typing/swarmauri_typing",
 ]
 
 [tool.uv.sources]
+swarmauri_analyzer_convergence = { workspace = true }
+swarmauri_analyzer_diversity = { workspace = true }
+swarmauri_analyzer_failure = { workspace = true }
+swarmauri_analyzer_interaction = { workspace = true }
+swarmauri_analyzer_interference = { workspace = true }
+swarmauri_analyzer_lineage = { workspace = true }
+swarmauri_analyzer_mutation_effectiveness = { workspace = true }
+swarmauri_analyzer_pareto = { workspace = true }
+swarmauri_analyzer_population = { workspace = true }
+swarmauri_analyzerpool_default = { workspace = true }
+swarmauri_archive_elite = { workspace = true }
+swarmauri_archive_pareto = { workspace = true }
+swarmauri_evaluator_argument_structure = { workspace = true }
+swarmauri_evaluator_attribution = { workspace = true }
+swarmauri_evaluator_channel_binding = { workspace = true }
+swarmauri_evaluator_claim_fidelity = { workspace = true }
+swarmauri_evaluator_compression_efficiency = { workspace = true }
+swarmauri_evaluator_content_evidence = { workspace = true }
+swarmauri_evaluator_convergence_significance = { workspace = true }
+swarmauri_evaluator_convergence_stability = { workspace = true }
+swarmauri_evaluator_cross_model_robustness = { workspace = true }
+swarmauri_evaluator_edit_utility = { workspace = true }
+swarmauri_evaluator_grammaticality = { workspace = true }
+swarmauri_evaluator_information_density = { workspace = true }
+swarmauri_evaluator_instruction_adherence = { workspace = true }
+swarmauri_evaluator_modality = { workspace = true }
+swarmauri_evaluator_negation = { workspace = true }
+swarmauri_evaluator_noninferiority = { workspace = true }
+swarmauri_evaluator_pareto = { workspace = true }
+swarmauri_evaluator_quantity = { workspace = true }
+swarmauri_evaluator_reader_comprehension = { workspace = true }
+swarmauri_evaluator_reference_panel = { workspace = true }
+swarmauri_evaluator_relation = { workspace = true }
+swarmauri_evaluator_relation_binding = { workspace = true }
+swarmauri_evaluator_scope = { workspace = true }
+swarmauri_evaluator_semantic_dependency = { workspace = true }
+swarmauri_evaluator_semantic_equivalence = { workspace = true }
+swarmauri_evaluator_semantic_retention = { workspace = true }
+swarmauri_evaluator_spatial_binding = { workspace = true }
+swarmauri_evaluator_syntactic_compression = { workspace = true }
+swarmauri_evaluator_task_fulfillment = { workspace = true }
+swarmauri_evaluator_temporal = { workspace = true }
+swarmauri_evaluator_temporal_binding = { workspace = true }
+swarmauri_evaluator_trajectory_convergence = { workspace = true }
+swarmauri_evaluator_trend = { workspace = true }
+swarmauri_evolution_generational = { workspace = true }
+swarmauri_evolution_steady_state = { workspace = true }
+swarmauri_executiondriver_evolution = { workspace = true }
 swarmauri_inference_chatcompletions = { workspace = true }
+swarmauri_measurement_beneficial_mutation_rate = { workspace = true }
+swarmauri_measurement_block_bootstrap = { workspace = true }
+swarmauri_measurement_compression_efficiency = { workspace = true }
+swarmauri_measurement_compression_ratio = { workspace = true }
+swarmauri_measurement_constraint_coverage = { workspace = true }
+swarmauri_measurement_constraint_interaction = { workspace = true }
+swarmauri_measurement_constraint_interference = { workspace = true }
+swarmauri_measurement_convergence_acceleration = { workspace = true }
+swarmauri_measurement_convergence_velocity = { workspace = true }
+swarmauri_measurement_cost_adjusted_improvement = { workspace = true }
+swarmauri_measurement_deleterious_mutation_rate = { workspace = true }
+swarmauri_measurement_directional_alignment = { workspace = true }
+swarmauri_measurement_dispensable_article_ratio = { workspace = true }
+swarmauri_measurement_equivalence = { workspace = true }
+swarmauri_measurement_evaluations_to_improvement = { workspace = true }
+swarmauri_measurement_filler_ratio = { workspace = true }
+swarmauri_measurement_generations_to_convergence = { workspace = true }
+swarmauri_measurement_information_density = { workspace = true }
+swarmauri_measurement_lineage_survival = { workspace = true }
+swarmauri_measurement_mann_kendall = { workspace = true }
+swarmauri_measurement_modified_mann_kendall = { workspace = true }
+swarmauri_measurement_mutation_improvement_magnitude = { workspace = true }
+swarmauri_measurement_neutral_mutation_rate = { workspace = true }
+swarmauri_measurement_paired_bootstrap = { workspace = true }
+swarmauri_measurement_pareto_dominance = { workspace = true }
+swarmauri_measurement_pareto_hypervolume = { workspace = true }
+swarmauri_measurement_population_diversity = { workspace = true }
+swarmauri_measurement_recoverable_copula_ratio = { workspace = true }
+swarmauri_measurement_relative_convergence = { workspace = true }
+swarmauri_measurement_selection_pressure = { workspace = true }
+swarmauri_measurement_semantic_retention = { workspace = true }
+swarmauri_measurement_statistical_power = { workspace = true }
+swarmauri_measurement_syntactic_compression_efficiency = { workspace = true }
+swarmauri_measurement_theil_sen_intercept = { workspace = true }
+swarmauri_measurement_theil_sen_slope = { workspace = true }
+swarmauri_measurement_unnecessary_function_word_ratio = { workspace = true }
 swarmauri_message_agent = { workspace = true }
 swarmauri_message_answer = { workspace = true }
 swarmauri_message_question = { workspace = true }
+swarmauri_mutationstrategy_adaptive = { workspace = true }
+swarmauri_mutationstrategy_exhaustive = { workspace = true }
+swarmauri_mutationstrategy_failure_directed = { workspace = true }
+swarmauri_mutationstrategy_uniform = { workspace = true }
+swarmauri_mutationstrategy_weighted = { workspace = true }
+swarmauri_mutator_constraint_insertion = { workspace = true }
+swarmauri_mutator_instruction_append = { workspace = true }
+swarmauri_mutator_instruction_delete = { workspace = true }
+swarmauri_mutator_instruction_prepend = { workspace = true }
+swarmauri_mutator_instruction_reorder = { workspace = true }
+swarmauri_mutator_instruction_rephrase = { workspace = true }
+swarmauri_mutator_instruction_replace = { workspace = true }
+swarmauri_optimizer_constraint_budget = { workspace = true }
+swarmauri_optimizer_evolution_strategy = { workspace = true }
+swarmauri_optimizer_genetic = { workspace = true }
+swarmauri_optimizer_hill_climbing = { workspace = true }
+swarmauri_optimizer_instruction = { workspace = true }
+swarmauri_optimizer_nsga2 = { workspace = true }
+swarmauri_optimizer_pareto_archive = { workspace = true }
 swarmauri_parameter_default = { workspace = true }
+swarmauri_recombinator_instruction_crossover = { workspace = true }
 swarmauri_schemaconverter_chatcompletions = { workspace = true }
 swarmauri_schemaconverter_tool = { workspace = true }
 swarmauri_invocationendpoint_default = { workspace = true }
@@ -936,6 +1212,16 @@ swarmauri_authoritystrategy_delegated = { workspace = true }
 swarmauri_authoritystrategy_workload = { workspace = true }
 swarmauri_authoritystrategy_broker = { workspace = true }
 swarmauri_guardrail_default = { workspace = true }
+swarmauri_selector_constraint_budget = { workspace = true }
+swarmauri_selector_elitist = { workspace = true }
+swarmauri_selector_pareto = { workspace = true }
+swarmauri_selector_pareto_improvement = { workspace = true }
+swarmauri_selector_tournament = { workspace = true }
+swarmauri_termination_composite = { workspace = true }
+swarmauri_termination_convergence = { workspace = true }
+swarmauri_termination_generation_limit = { workspace = true }
+swarmauri_termination_resource_budget = { workspace = true }
+swarmauri_termination_stagnation = { workspace = true }
 swarmauri_tool_dynamic = { workspace = true }
 swarmauri_toolexecutor_default = { workspace = true }
 swarmauri_toolkit_gsvault = { workspace = true }
@@ -1026,6 +1312,65 @@ swarmauri_measurement_normalizeddeficiency = { workspace = true }
 swarmauri_measurement_confusionmatrix = { workspace = true }
 swarmauri_measurement_precision = { workspace = true }
 swarmauri_measurement_recall = { workspace = true }
+swarmauri_evaluator_watermark_composite = { workspace = true }
+swarmauri_evaluator_watermark_detection = { workspace = true }
+swarmauri_evaluator_watermark_fidelity = { workspace = true }
+swarmauri_evaluator_watermark_performance = { workspace = true }
+swarmauri_evaluator_watermark_provenance = { workspace = true }
+swarmauri_evaluator_watermark_robustness = { workspace = true }
+swarmauri_evaluator_watermark_visibility = { workspace = true }
+swarmauri_measurement_acceptancerate = { workspace = true }
+swarmauri_measurement_biterrorrate = { workspace = true }
+swarmauri_measurement_bitsperpixel = { workspace = true }
+swarmauri_measurement_blursurvival = { workspace = true }
+swarmauri_measurement_crossplatformconsistency = { workspace = true }
+swarmauri_measurement_deltae = { workspace = true }
+swarmauri_measurement_detectionconfidence = { workspace = true }
+swarmauri_measurement_distinctimagecount = { workspace = true }
+swarmauri_measurement_embeddinglatency = { workspace = true }
+swarmauri_measurement_errorcorrectionrate = { workspace = true }
+swarmauri_measurement_exportstrongcoverage = { workspace = true }
+swarmauri_measurement_extractionlatency = { workspace = true }
+swarmauri_measurement_failurecount = { workspace = true }
+swarmauri_measurement_falsepositiveconfidence = { workspace = true }
+swarmauri_measurement_falsepositiverate = { workspace = true }
+swarmauri_measurement_incorrectpayloadrate = { workspace = true }
+swarmauri_measurement_issuerverificationrate = { workspace = true }
+swarmauri_measurement_lpips = { workspace = true }
+swarmauri_measurement_maximumrecoverablepayload = { workspace = true }
+swarmauri_measurement_meandelta = { workspace = true }
+swarmauri_measurement_missrate = { workspace = true }
+swarmauri_measurement_msssim = { workspace = true }
+swarmauri_measurement_noisesurvival = { workspace = true }
+swarmauri_measurement_ocrreadability = { workspace = true }
+swarmauri_measurement_opacityconsistency = { workspace = true }
+swarmauri_measurement_payloadrecovery = { workspace = true }
+swarmauri_measurement_peakmemory = { workspace = true }
+swarmauri_measurement_percentile = { workspace = true }
+swarmauri_measurement_perspectivesurvival = { workspace = true }
+swarmauri_measurement_placementaccuracy = { workspace = true }
+swarmauri_measurement_psnr = { workspace = true }
+swarmauri_measurement_regionalcoverage = { workspace = true }
+swarmauri_measurement_renderinglatency = { workspace = true }
+swarmauri_measurement_repeatability = { workspace = true }
+swarmauri_measurement_rocauc = { workspace = true }
+swarmauri_measurement_rotationsurvival = { workspace = true }
+swarmauri_measurement_screenshotsurvival = { workspace = true }
+swarmauri_measurement_signatureverificationrate = { workspace = true }
+swarmauri_measurement_ssim = { workspace = true }
+swarmauri_measurement_strongcoverage = { workspace = true }
+swarmauri_measurement_successcount = { workspace = true }
+swarmauri_measurement_symbolerrorrate = { workspace = true }
+swarmauri_measurement_tamperdetectionrate = { workspace = true }
+swarmauri_measurement_tileuniformity = { workspace = true }
+swarmauri_measurement_watermark = { workspace = true }
+swarmauri_measurement_watermarkcontrast = { workspace = true }
+swarmauri_measurement_watermarkcoverage = { workspace = true }
+swarmauri_measurement_watermarklatency = { workspace = true }
+swarmauri_measurement_watermarkretention = { workspace = true }
+swarmauri_watermark_hybrid = { workspace = true }
+swarmauri_watermark_neural = { workspace = true }
+swarmauri_watermark_visible = { workspace = true }
 swarmauri_measurement_f1 = { workspace = true }
 swarmauri_measurement_hitrateatk = { workspace = true }
 swarmauri_measurement_relativereduction = { workspace = true }
@@ -1355,8 +1700,7 @@ swarmauri_tool_codeinterpreter = { workspace = true }
 swarmauri_tool_importmemorymodule = { workspace = true }
 swarmauri_tool_jsonrequests = { workspace = true }
 swarmauri_tool_temperatureconverter = { workspace = true }
-swarmauri_chat_support = { workspace = true }
-swarmauri_test_support = { workspace = true }
+swarmauri_tests_support = { workspace = true }
 swarmauri_reflection = { workspace = true }
 swarmauri_agent_skill = { workspace = true }
 swarmauri_agent_realtime = { workspace = true }
