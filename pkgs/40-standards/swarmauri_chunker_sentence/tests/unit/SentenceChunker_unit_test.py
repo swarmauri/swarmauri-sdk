@@ -53,3 +53,36 @@ def test_serialization():
         chunker.id
         == SentenceChunker.model_validate_json(chunker.model_dump_json()).id
     )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    ("unchunked_text", "expected"),
+    [
+        (
+            'She said, "Hello." Then she left.',
+            ['She said, "Hello."', "Then she left."],
+        ),
+        (
+            "She said, “Hello.” Then she left.",
+            ["She said, “Hello.”", "Then she left."],
+        ),
+        ('"Ready?" We nodded.', ['"Ready?"', "We nodded."]),
+        ("“Ready?” We nodded.", ["“Ready?”", "We nodded."]),
+        ('"Go!" They ran.', ['"Go!"', "They ran."]),
+        ("“Go!” They ran.", ["“Go!”", "They ran."]),
+        (
+            'She called it "easy" and smiled.',
+            ['She called it "easy" and smiled.'],
+        ),
+        ('"That is it."', ['"That is it."']),
+        ("The “U.S.” policy changed.", ["The “U.S.” policy changed."]),
+        ('The "U.S." policy changed.', ['The "U.S." policy changed.']),
+        (
+            "Dr. Smith said, “Hello.” Then he left.",
+            ["Dr. Smith said, “Hello.”", "Then he left."],
+        ),
+    ],
+)
+def test_chunk_text_quoted_sentences(unchunked_text, expected):
+    assert SentenceChunker().chunk_text(unchunked_text) == expected
