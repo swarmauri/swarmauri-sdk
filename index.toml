@@ -10940,6 +10940,19 @@ maturity = "community"
 workspace = true
 
 [[packages]]
+id = "swarmauri-parser-pdfplumber"
+path = "pkgs/50-community/swarmauri_parser_pdfplumber"
+layer = "50-community"
+order_reason = "single-capability package by default"
+order = 0
+ecosystem = "pypi"
+[packages.metadata.swarmauri]
+family = "parser"
+role = "atomic-concrete"
+maturity = "community"
+workspace = true
+
+[[packages]]
 id = "swarmauri-parser-pypdf2"
 path = "pkgs/50-community/swarmauri_parser_pypdf2"
 layer = "50-community"
