@@ -1,5 +1,7 @@
 import asyncio
 import json
+import traceback
+from hashlib import sha256
 
 import pytest
 
@@ -57,6 +59,55 @@ def test_corrupt_metadata_header_raises_value_error_without_image_bytes(
         asyncio.run(store.get("../photo"))
 
     assert "SECRET_IMAGE_BYTES" not in str(excinfo.value)
+
+
+@pytest.mark.parametrize(
+    ("changes", "message"),
+    [
+        ({"data": "duplicate"}, "unexpected fields"),
+        ({"unknown": 1}, "unexpected fields"),
+        ({"version": True}, "unexpected version"),
+        ({"version": 1.0}, "unexpected version"),
+        ({"width": 0}, "invalid dimensions"),
+        ({"height": -1}, "invalid dimensions"),
+        ({"width": True}, "invalid dimensions"),
+        ({"height": "2"}, "invalid dimensions"),
+        ({"provenance": []}, "invalid provenance"),
+        ({"media_type": "text/plain"}, "invalid image data or metadata"),
+    ],
+)
+def test_invalid_metadata_is_rejected_without_disclosing_data(
+    tmp_path, changes, message
+):
+    store = FilesystemImageStore(root=tmp_path)
+    data = b"SECRET_IMAGE_BYTES"
+    metadata = {
+        "version": 1,
+        "id": "photo",
+        "media_type": "image/png",
+        "sha256": sha256(data).hexdigest(),
+        **changes,
+    }
+    _write_payload(
+        store, "photo", json.dumps(metadata).encode() + b"\n" + data
+    )
+    with pytest.raises(ValueError, match=message) as error:
+        asyncio.run(store.get("photo"))
+
+    assert "SECRET_IMAGE_BYTES" not in str(error.value)
+    assert "SECRET_IMAGE_BYTES" not in "".join(
+        traceback.format_exception(error.value)
+    )
+
+
+def test_empty_image_is_rejected_before_checksum_verification(tmp_path):
+    store = FilesystemImageStore(root=tmp_path)
+    header = json.dumps(
+        {"version": 1, "id": "photo", "media_type": "image/png", "sha256": "x"}
+    ).encode()
+    _write_payload(store, "photo", header + b"\n")
+    with pytest.raises(ValueError, match="invalid image data or metadata"):
+        asyncio.run(store.get("photo"))
 
 
 def test_missing_separator_and_unexpected_id_still_fail(tmp_path):

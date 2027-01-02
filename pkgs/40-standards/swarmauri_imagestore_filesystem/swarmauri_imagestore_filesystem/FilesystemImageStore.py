@@ -4,7 +4,7 @@ from hashlib import sha256
 from pathlib import Path
 from typing import Any, Literal
 
-from pydantic import Field, PrivateAttr
+from pydantic import Field, PrivateAttr, ValidationError
 from swarmauri_base.ComponentBase import ComponentBase
 from swarmauri_base.image_stores import ImageStoreBase
 from swarmauri_base.image_stores import StoredImage
@@ -57,18 +57,18 @@ class FilesystemImageStore(ImageStoreBase):
             ) from exc
         if not isinstance(metadata, dict):
             raise ValueError("image object has a non-object metadata header")
-        missing = [
-            key
-            for key in ("version", "id", "media_type", "sha256")
-            if key not in metadata
-        ]
+        required = ("version", "id", "media_type", "sha256")
+        missing = [key for key in required if key not in metadata]
         if missing:
             fields = ", ".join(missing)
             raise ValueError(
                 "image object metadata header is missing required fields: "
                 f"{fields}"
             )
-        if metadata["version"] != 1:
+        if metadata.keys() - {*required, "width", "height", "provenance"}:
+            raise ValueError("image object metadata has unexpected fields")
+        version = metadata["version"]
+        if type(version) is not int or version != 1:
             raise ValueError("image object has an unexpected version")
         if not all(
             isinstance(metadata[key], str)
@@ -77,6 +77,15 @@ class FilesystemImageStore(ImageStoreBase):
             raise ValueError(
                 "image object metadata header has invalid field types"
             )
+        for key in ("width", "height"):
+            value = metadata.get(key)
+            if value is not None and (type(value) is not int or value <= 0):
+                raise ValueError(
+                    "image object metadata has invalid dimensions"
+                )
+        provenance = metadata.get("provenance")
+        if provenance is not None and not isinstance(provenance, str):
+            raise ValueError("image object metadata has invalid provenance")
         return metadata
 
     async def get(self, image_id: str) -> StoredImage | None:
@@ -105,7 +114,13 @@ class FilesystemImageStore(ImageStoreBase):
             raise ValueError("image object has an unexpected id")
         expected_hash = metadata.pop("sha256")
         metadata.pop("version")
-        image = StoredImage(data=data, **metadata)
+        try:
+            image = StoredImage(data=data, **metadata)
+        except ValidationError:
+            # Model errors can include the raw image in their input context.
+            raise ValueError(
+                "image object contains invalid image data or metadata"
+            ) from None
         if image.sha256 != expected_hash:
             raise ValueError("image object failed content verification")
         return image
