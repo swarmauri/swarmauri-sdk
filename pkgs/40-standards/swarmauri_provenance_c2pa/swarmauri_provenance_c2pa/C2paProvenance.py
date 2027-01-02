@@ -53,7 +53,7 @@ def _settings(anchors: str = "", tsa: str = "") -> c2pa.Settings:
 
 @ComponentBase.register_type(ProvenanceBase, "C2paProvenance")
 class C2paProvenance(ProvenanceBase, IEmbeddedProvenance, IProvenanceHistory):
-    """Embed ES256 credentials or inspect media without a key."""
+    """Embed ECDSA credentials or inspect media without a key."""
 
     type: Literal["C2paProvenance"] = "C2paProvenance"
     certificate_chain: bytes = b""
@@ -137,14 +137,28 @@ class C2paProvenance(ProvenanceBase, IEmbeddedProvenance, IProvenanceHistory):
         parent: Artifact | None,
     ) -> Artifact:
         if key.key_type != KeyType.EC or not self.certificate_chain:
-            raise ValueError("ES256 requires an EC key and certificate chain")
+            raise ValueError("ECDSA requires an EC key and certificate chain")
+        public = x509.load_pem_x509_certificate(
+            self.certificate_chain
+        ).public_key()
+        profiles = {
+            "secp256r1": ("ES256", hashes.SHA256),
+            "secp384r1": ("ES384", hashes.SHA384),
+            "secp521r1": ("ES512", hashes.SHA512),
+        }
+        if (
+            not isinstance(public, ec.EllipticCurvePublicKey)
+            or public.curve.name not in profiles
+        ):
+            raise ValueError("Unsupported signing certificate curve")
+        alg, digest = profiles[public.curve.name]
         if self.signer is None:
             material = self.signing_material(manifest, key)
 
             def factory():
                 return c2pa.Signer.from_info(
                     c2pa.C2paSignerInfo(
-                        b"es256",
+                        alg.lower().encode("ascii"),
                         self.certificate_chain,
                         material,
                         self.timestamp_url.encode()
@@ -161,28 +175,28 @@ class C2paProvenance(ProvenanceBase, IEmbeddedProvenance, IProvenanceHistory):
                 raise ValueError(
                     "Expected C2PA, SIGN usage and no local key material"
                 )
-            factory = self._remote_factory(key, self.signer)
+            factory = self._remote_factory(
+                key, self.signer, public, alg, digest()
+            )
         return await asyncio.to_thread(
             self._embed, artifact, manifest, factory, parent
         )
 
     def _remote_factory(
-        self, key: KeyRef, signer: IByteSigning
+        self,
+        key: KeyRef,
+        signer: IByteSigning,
+        public: ec.EllipticCurvePublicKey,
+        alg: str,
+        digest: hashes.HashAlgorithm,
     ) -> Callable[[], c2pa.Signer]:
         chain = self.certificate_chain.decode("ascii")
-        public = x509.load_pem_x509_certificate(
-            self.certificate_chain
-        ).public_key()
-        if not isinstance(public, ec.EllipticCurvePublicKey) or not isinstance(
-            public.curve, ec.SECP256R1
-        ):
-            raise ValueError("Expected a P-256 signing certificate")
         loop = asyncio.get_running_loop()
 
         def callback(payload: bytes) -> bytes:
             # Keep the signer on its original event loop.
             pending = asyncio.run_coroutine_threadsafe(
-                signer.sign_bytes(key, payload, alg="ES256"), loop
+                signer.sign_bytes(key, payload, alg=alg), loop
             )
             try:
                 signatures = pending.result(timeout=self.signing_timeout)
@@ -190,18 +204,18 @@ class C2paProvenance(ProvenanceBase, IEmbeddedProvenance, IProvenanceHistory):
                 pending.cancel()
                 raise
             if len(signatures) != 1 or signatures[0]["alg"] not in (
-                "ES256",
-                "ECDSA-P256-SHA256",
+                alg,
+                f"ECDSA-P{public.key_size}-SHA{alg[2:]}",
             ):
-                raise ValueError("Expected exactly one ES256 signature")
+                raise ValueError(f"Expected exactly one {alg} signature")
             signature = signatures[0]["sig"]
             if not isinstance(signature, bytes):
                 raise ValueError("Expected a DER signature")
-            public.verify(signature, payload, ec.ECDSA(hashes.SHA256()))
+            public.verify(signature, payload, ec.ECDSA(digest))
             return signature
 
         return lambda: c2pa.Signer.from_callback(
-            callback, c2pa.C2paSigningAlg.ES256, chain, self.timestamp_url
+            callback, c2pa.C2paSigningAlg[alg], chain, self.timestamp_url
         )
 
     def _embed(

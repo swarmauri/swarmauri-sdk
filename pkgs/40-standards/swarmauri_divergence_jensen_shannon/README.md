@@ -6,7 +6,7 @@
 <p align="center">Measure Jensen-Shannon divergence in nats for aligned discrete probability vectors.</p>
 <p align="center">
 <a href="https://pypi.org/project/swarmauri_divergence_jensen_shannon/"><img alt="pypi: swarmauri_divergence_jensen_shannon unpublished" src="https://img.shields.io/static/v1?label=pypi&amp;message=swarmauri_divergence_jensen_shannon%20unpublished&amp;labelColor=292421&amp;color=805500"></a>
-<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_divergence_jensen_shannon/pyproject.toml"><img alt="Source version: 0.1.1" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.1&amp;labelColor=292421&amp;color=994525"></a>
+<a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_divergence_jensen_shannon/pyproject.toml"><img alt="Source version: 0.1.2" src="https://img.shields.io/static/v1?label=Source%20version&amp;message=0.1.2&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_divergence_jensen_shannon/pyproject.toml"><img alt="Python: &gt;=3.11,&lt;3.16" src="https://img.shields.io/static/v1?label=Python&amp;message=%3E%3D3.11%2C%3C3.16&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_divergence_jensen_shannon/pyproject.toml"><img alt="Layer: standards" src="https://img.shields.io/static/v1?label=Layer&amp;message=standards&amp;labelColor=292421&amp;color=994525"></a>
 <a href="https://github.com/swarmauri/swarmauri-sdk/blob/master/pkgs/40-standards/swarmauri_divergence_jensen_shannon/README.md#lifecycle-and-migration"><img alt="Lifecycle: active" src="https://img.shields.io/static/v1?label=Lifecycle&amp;message=active&amp;labelColor=292421&amp;color=24654A"></a>
@@ -44,6 +44,8 @@ Use JensenShannonDivergence to measure Jensen-Shannon divergence in nats for ali
 Use this provider when you need reproducible results from explicit inputs.
 
 ### Features
+
+- The default uses natural logarithms. Set `unit="bits"` for the historical base-two scale. Distance takes the square root of the divergence in the selected unit.
 
 - Measure Jensen-Shannon divergence in nats for aligned discrete probability vectors.
 - Use the public import shown below. The examples include complete inputs and expected output.

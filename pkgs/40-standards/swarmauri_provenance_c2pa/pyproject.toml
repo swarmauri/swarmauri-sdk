@@ -39,6 +39,7 @@ Source = "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standar
 Documentation = "https://github.com/swarmauri/swarmauri-sdk/tree/master/pkgs/40-standards/swarmauri_provenance_c2pa#readme"
 
 [tool.uv.sources]
+swarmauri_signing_openbao = { workspace = true }
 swarmauri_transport_httpx = { workspace = true }
 swarmauri_core = { workspace = true }
 swarmauri_base = { workspace = true }
@@ -112,6 +113,7 @@ label = "source and CI"
 url = "https://github.com/swarmauri/swarmauri-sdk/actions/workflows/readme-standards.yml"
 [dependency-groups]
 dev = [
+    "swarmauri_signing_openbao>=0.2.0,<0.3",
     "httpx>=0.28,<1",
     "swarmauri_transport_httpx>=0.1.1,<0.2",
     "pytest>=8.0",

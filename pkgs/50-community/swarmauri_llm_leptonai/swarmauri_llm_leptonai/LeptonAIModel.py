@@ -1,14 +1,14 @@
-import json
-from openai import OpenAI, AsyncOpenAI
-from typing import List, Dict, Literal, Optional, Iterator, AsyncIterator
 import asyncio
-from pydantic import Field, SecretStr
-from swarmauri_base.messages.MessageBase import MessageBase
-from swarmauri_base.llms.LLMBase import LLMBase
+import json
+from typing import AsyncIterator, Dict, Iterator, List, Literal, Optional
 
-from swarmauri_message_agent.AgentMessage import AgentMessage, UsageData
-from swarmauri_chat_support.timing import DurationManager
+from openai import AsyncOpenAI, OpenAI
+from pydantic import Field, SecretStr
 from swarmauri_base.ComponentBase import ComponentBase, SubclassUnion
+from swarmauri_base.llms.LLMBase import LLMBase
+from swarmauri_base.messages.MessageBase import MessageBase
+from swarmauri_message_agent.AgentMessage import AgentMessage, UsageData
+from swarmauri_tracing.timing import DurationManager
 
 
 @ComponentBase.register_type(LLMBase, "LeptonAIModel")

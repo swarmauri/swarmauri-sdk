@@ -7,7 +7,7 @@ from swarmauri_message_human.HumanMessage import HumanMessage
 from swarmauri_tool_addition.AdditionTool import AdditionTool
 from swarmauri_toolkit_default.Toolkit import Toolkit
 from dotenv import load_dotenv
-from swarmauri_test_support.timeout_wrapper import timeout
+from swarmauri_tests_support.timeout_wrapper import timeout
 from swarmauri_agent_tool.ToolAgent import ToolAgent
 
 failing_llms = ["claude-3-haiku-20240307", "claude-3-5-sonnet-20240620"]

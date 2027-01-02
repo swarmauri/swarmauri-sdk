@@ -3,7 +3,7 @@
 import pytest
 import swarmauri_values
 
-pytest_plugins = ("swarmauri_test_support.wire",)
+pytest_plugins = ("swarmauri_tests_support.wire",)
 
 
 @pytest.mark.unit

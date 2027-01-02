@@ -1,3 +1,10 @@
+from collections.abc import Mapping
+from swarmauri_core.evaluator_pools.IStructuredPool import (
+    IStructuredPool,
+    BoundEvaluator,
+    Report,
+    S,
+)
 import asyncio
 import logging
 import threading
@@ -23,7 +30,7 @@ P = TypeVar("P", bound=IProgram)
 
 
 @ComponentBase.register_model()
-class EvaluatorPoolBase(IEvaluatorPool, ComponentBase):
+class EvaluatorPoolBase(IEvaluatorPool, IStructuredPool, ComponentBase):
     """
     Thread-safe evaluator-pool base class with registry, dispatch and
     aggregation.
@@ -154,6 +161,36 @@ class EvaluatorPoolBase(IEvaluatorPool, ComponentBase):
                 raise RuntimeError(f"Evaluator {name} failed") from exc
             results[name] = result
         return results
+
+    def evaluate_batch(
+        self,
+        subjects: Mapping[str, S],
+        evaluators: Mapping[str, BoundEvaluator[S]],
+    ) -> Report:
+        """Return named evidence. A failed evaluation aborts the batch."""
+        jobs, checks = dict(subjects), dict(evaluators)
+        if (
+            not jobs
+            or not checks
+            or any(
+                not isinstance(k, str) or not k.strip()
+                for k in (*jobs, *checks)
+            )
+        ):
+            raise ValueError("Require named subjects and checks")
+        return {
+            key: self.evaluate_structured(value, checks)
+            for key, value in jobs.items()
+        }
+
+    async def evaluate_batch_async(
+        self,
+        subjects: Mapping[str, S],
+        evaluators: Mapping[str, BoundEvaluator[S]],
+    ) -> Report:
+        return await asyncio.to_thread(
+            self.evaluate_batch, dict(subjects), dict(evaluators)
+        )
 
     def _dispatch(self, programs: Sequence[P]) -> Sequence[IEvalResult]:
         with self.lock:

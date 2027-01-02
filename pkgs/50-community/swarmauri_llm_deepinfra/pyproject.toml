@@ -66,7 +66,7 @@ swarmauri_message_agent = { workspace = true }
 swarmauri_message_function = { workspace = true }
 swarmauri_message_human = { workspace = true }
 swarmauri_message_system = { workspace = true }
-swarmauri_test_support = { workspace = true }
+swarmauri_tests_support = { workspace = true }
 swarmauri_tool_addition = { workspace = true }
 swarmauri_toolkit_default = { workspace = true }
 swarmauri_agent_tool = { workspace = true }
@@ -154,7 +154,7 @@ build-backend = "poetry.core.masonry.api"
 dev = [
     "swarmauri_message_human>=0.1.0,<0.2",
     "swarmauri_message_system>=0.1.0,<0.2",
-    "swarmauri_test_support>=0.1.0,<0.2",
+    "swarmauri_tests_support>=0.1.0,<0.2",
     "swarmauri_tool_addition>=0.1.0,<0.2",
     "swarmauri_agent_tool>=0.1.1,<0.2",
 

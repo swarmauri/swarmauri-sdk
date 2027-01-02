@@ -1,6 +1,6 @@
 [project]
 name = "swarmauri_specs"
-version = "0.1.0"
+version = "0.1.1"
 
 description = "Dependency-free wire shapes for SDK certificates, cipher suites, ASGI messages and queued lip-sync events."
 keywords = ["swarmauri", "specifications", "typed-dict", "wire-format", "asgi", "certificates", "cipher-suites", "lip-sync", "python-typing"]

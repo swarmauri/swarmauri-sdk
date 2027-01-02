@@ -8,7 +8,7 @@ from swarmauri_llm_leptonai.LeptonAIModel import LeptonAIModel as LLM
 from swarmauri_conversation_default.Conversation import Conversation
 from swarmauri_message_human.HumanMessage import HumanMessage
 from swarmauri_message_system.SystemMessage import SystemMessage
-from swarmauri_test_support.timeout_wrapper import timeout
+from swarmauri_tests_support.timeout_wrapper import timeout
 
 from swarmauri_message_agent.AgentMessage import UsageData
 from dotenv import load_dotenv

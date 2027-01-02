@@ -12,6 +12,8 @@ class JensenShannonMetric(MetricBase):
 
     type: Literal["JensenShannonMetric"] = "JensenShannonMetric"
 
+    unit: Literal["bits", "nats"] = "nats"
+
     def evaluate(self, x, y):
-        d = JensenShannonDivergence().evaluate(x, y)
+        d = JensenShannonDivergence(unit=self.unit).evaluate(x, y)
         return sqrt(d)

@@ -6,17 +6,17 @@ from swarmauri_base.tool_llms.ToolLLMBase import ToolLLMBase
 from swarmauri_core.transports.i_http_client import IHttpClient
 from swarmauri_core.transports.i_http_retry_policy import IHttpRetryPolicy
 from swarmauri_core.transports.i_managed_http_client import IManagedHttpClient
-from swarmauri_schemaconverter_openai.OpenAISchemaConverter import (
-    OpenAISchemaConverter,
-)
-from swarmauri_chat_support.provider_chat_transport import (
+from swarmauri_inference_chatcompletions.provider import (
     abatch_tools,
     apredict_tools,
     astream_tools,
     batch_tools,
-    format_messages,
     predict_tools,
     stream_tools,
+)
+from swarmauri_schemaconverter_chatcompletions.payloads import format_messages
+from swarmauri_schemaconverter_openai.OpenAISchemaConverter import (
+    OpenAISchemaConverter,
 )
 
 from ._client import build_nvidia_nim_client
